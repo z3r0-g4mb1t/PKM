@@ -41,7 +41,7 @@ Hay dos versiones de la respuesta, y la diferencia es puramente la calidad cript
 
 # Por qué el NetNTLMv2 capturado NO es Pass-the-Hash
 
-Esta es la confusión que esta nota existe para matar. Cuando `Responder` envenena LLMNR ([[18 - Envenenamiento LLMNR y NBT-NS]]) y "captura un hash", lo que captura es el **mensaje 3**, la respuesta `NetNTLMv2`. Y esa respuesta:
+Esta es la confusión que esta nota existe para matar. Cuando `Responder` envenena LLMNR ([[19 - Envenenamiento LLMNR y NBT-NS]]) y "captura un hash", lo que captura es el **mensaje 3**, la respuesta `NetNTLMv2`. Y esa respuesta:
 
 1. Es el resultado de `HMAC-MD5(NT_hash, nonce_servidor + nonce_cliente + timestamp + ...)`. Es una **función de un solo sentido** del NT hash combinado con nonces **irrepetibles**.
 2. <mark style="background: #FFB86CA6;">No contiene el NT hash y no se puede invertir para obtenerlo</mark> (salvo adivinando la contraseña por fuerza bruta).
@@ -73,7 +73,7 @@ sequenceDiagram
 
 <mark style="background: #FF5582A6;">El truco: el atacante no genera el challenge, lo **reenvía** desde el objetivo real</mark>. Así la respuesta que da la víctima es válida para el objetivo, y el atacante acaba autenticado en el objetivo **como la víctima**, sin su contraseña ni su hash. Con eso vuelca la SAM del objetivo, escribe `msDS-AllowedToActOnBehalfOfOtherIdentity` (RBCD) vía LDAP, o pide un certificado en ADCS (ESC8).
 
-Lo único que lo para es la **firma** (`signing`): si el objetivo exige que la sesión vaya firmada con una clave derivada de la credencial real, el atacante —que no la tiene— no puede firmar los mensajes siguientes y el relay muere. Por eso "SMB signing / LDAP signing + channel binding" es la mitigación, y por eso el *downgrade* o los *bugs* que saltan la firma (como `CVE-2026-70229`, [[30 - Vulnerabilidades bleeding-edge]]) son tan valiosos. El detalle operativo del combo coacción→relay está en [[18 - Envenenamiento LLMNR y NBT-NS]] y [[30 - Vulnerabilidades bleeding-edge]].
+Lo único que lo para es la **firma** (`signing`): si el objetivo exige que la sesión vaya firmada con una clave derivada de la credencial real, el atacante —que no la tiene— no puede firmar los mensajes siguientes y el relay muere. Por eso "SMB signing / LDAP signing + channel binding" es la mitigación, y por eso el *downgrade* o los *bugs* que saltan la firma (como `CVE-2026-70229`, [[47 - Vulnerabilidades bleeding-edge]]) son tan valiosos. El detalle operativo del combo coacción→relay está en [[19 - Envenenamiento LLMNR y NBT-NS]] y [[47 - Vulnerabilidades bleeding-edge]].
 
 # Dónde encaja NTLM hoy
 

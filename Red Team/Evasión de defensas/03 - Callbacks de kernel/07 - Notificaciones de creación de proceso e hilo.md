@@ -69,7 +69,7 @@ Cuando se crea un proceso, el callback recibe un puntero a `PS_CREATE_NOTIFY_INF
 >   [2] : WdFilter+0x45e00     <-- Microsoft Defender
 >   [6] : CI!I_PEProcessNotify <-- Code Integrity
 > ```
-> Es la forma más rápida de **identificar el driver del EDR sin hacer ingeniería inversa** — el punto de partida del [[23 - Reconocimiento de defensas y perfilado del EDR|perfilado de defensas]] y el prerrequisito de [[22 - BYOVD y kill del EDR|cualquier ataque al propio driver]].
+> Es la forma más rápida de **identificar el driver del EDR sin hacer ingeniería inversa** — el punto de partida del [[24 - Reconocimiento de defensas y perfilado del EDR|perfilado de defensas]] y el prerrequisito de [[23 - BYOVD y kill del EDR|cualquier ataque al propio driver]].
 
 # Notificaciones de hilo
 
@@ -95,7 +95,7 @@ La razón por la que los EDR escrutan tanto la creación de procesos es históri
 El problema operativo es evidente con lo visto arriba: cada tarea genera **una creación de proceso + una inyección remota**, o sea EID 1 + EID 8 + telemetría de memoria. Por eso el tradecraft se movió a ejecutar **dentro del propio agente**: los **BOF** (*Beacon Object Files*, Cobalt Strike 4.1) son objetos COFF en C que corren en el proceso del agente y eliminan por completo esos dos eventos.
 
 > [!warning]+ Los BOF no son una bala de plata
-> Quitan la telemetría del proceso sacrificial, **no la del trabajo en sí**: el tráfico de red, las escrituras en disco, los handles a `lsass.exe` y las llamadas a API siguen ocurriendo igual — y ahora dentro de tu agente, que pasa a acumular todos los indicadores en un único proceso de larga vida. Si el BOF revienta, te llevas el agente por delante. Es un intercambio de riesgo, no una eliminación. Ver [[24 - Inyección moderna y EDR blinding]].
+> Quitan la telemetría del proceso sacrificial, **no la del trabajo en sí**: el tráfico de red, las escrituras en disco, los handles a `lsass.exe` y las llamadas a API siguen ocurriendo igual — y ahora dentro de tu agente, que pasa a acumular todos los indicadores en un único proceso de larga vida. Si el BOF revienta, te llevas el agente por delante. Es un intercambio de riesgo, no una eliminación. Ver [[25 - Inyección moderna y EDR blinding]].
 
 # Qué se puede hacer contra estos callbacks
 
@@ -103,8 +103,8 @@ Poco de forma frontal, y conviene decirlo claro: <mark style="background: #FFB8E
 
 1. **Mentir en los datos que el callback recibe** — argumentos y padre → [[08 - Command-line y PPID spoofing]].
 2. **Mentir sobre la imagen ejecutada** — explotando que la notificación llega en el paso 7 de 12 del arranque → [[09 - Manipulación de la imagen de proceso]].
-3. **No generar el evento** — no crear procesos ni hilos remotos (BOF, ejecución in-process) → [[24 - Inyección moderna y EDR blinding]].
+3. **No generar el evento** — no crear procesos ni hilos remotos (BOF, ejecución in-process) → [[25 - Inyección moderna y EDR blinding]].
 
-Queda una cuarta, cara y ruidosa: **quitar el callback del array** con un driver propio ([[22 - BYOVD y kill del EDR|BYOVD]]). Funciona, pero requiere kernel y deja su propio rastro.
+Queda una cuarta, cara y ruidosa: **quitar el callback del array** con un driver propio ([[23 - BYOVD y kill del EDR|BYOVD]]). Funciona, pero requiere kernel y deja su propio rastro.
 
 Fuentes: Matt Hand, *Evading EDR* cap. 3 · [Microsoft — `PsSetCreateProcessNotifyRoutineEx2`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-pssetcreateprocessnotifyroutineex2) · [Microsoft — `PS_CREATE_NOTIFY_INFO`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/ns-ntddk-_ps_create_notify_info) · [Sysmon — Event ID 1 y 8](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [Cobalt Strike — Beacon Object Files](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/beacon-object-files_main.htm).

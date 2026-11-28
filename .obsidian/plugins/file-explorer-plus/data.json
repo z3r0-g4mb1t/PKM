@@ -416,6 +416,13 @@
         "type": "FILES",
         "pattern": "02 - Recursos/🛠️ Tools/02 - Evaluación de vulnerabilidades/Nessus/Nessus.base",
         "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "02 - Recursos/🛠️ Tools/05 - Credenciales/John the Ripper/John the Ripper.base",
+        "patternType": "STRICT"
       }
     ],
     "frontMatter": [

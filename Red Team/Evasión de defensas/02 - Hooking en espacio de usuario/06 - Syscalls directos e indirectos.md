@@ -70,7 +70,7 @@ Se usa `jmp` y no `call` a propósito: no se apila un marco extra, y cuando el k
 Los indirectos **no son invisibles**; suben el listón. Dos cosas siguen delatándote:
 
 1. **Mismatch SSN ↔ dirección de `syscall`.** Cada instrucción `syscall` de `ntdll` pertenece al `stub` de *una* función concreta. Si saltas a la `syscall` de `NtDrawText` con el SSN de `NtAllocateVirtualMemory` en `EAX`, el par es imposible en un flujo real. Un detector que enumere los `stub` al arrancar y compare puede pillarlo — es justo lo que hacen PoC defensivos como `HallWatch`. **Mitigación**: usa la dirección de `syscall` de la **misma** función cuyo SSN vas a invocar (lo que hace Hell's Hall bien implementado); si la función está enganchada, resuelve la dirección desde una copia limpia por [[05 - Unhooking y remapping de ntdll|`\KnownDlls`]] en lugar de reciclar la del vecino.
-2. **El resto de la pila.** El marco superior ya es `ntdll`, pero justo debajo sigue estando **tu módulo**. Un EDR que hace *stack unwinding* ve `ntdll!syscall → memoria no respaldada por imagen` y no ve el `kernelbase` que debería estar en medio. Esta es la razón de ser del [[20 - Call-stack spoofing|call-stack spoofing]]: sin él, los syscalls indirectos son la mitad del trabajo.
+2. **El resto de la pila.** El marco superior ya es `ntdll`, pero justo debajo sigue estando **tu módulo**. Un EDR que hace *stack unwinding* ve `ntdll!syscall → memoria no respaldada por imagen` y no ve el `kernelbase` que debería estar en medio. Esta es la razón de ser del [[21 - Call-stack spoofing|call-stack spoofing]]: sin él, los syscalls indirectos son la mitad del trabajo.
 
 # La tabla de decisión
 
@@ -80,7 +80,7 @@ Los indirectos **no son invisibles**; suben el listón. Dos cosas siguen delatá
 | [[05 - Unhooking y remapping de ntdll\|Unhooking]] | ✅ | ✅ | ✅ | Ruidoso (`RWX` sobre imagen) |
 | Syscall **directo** | ✅ | ❌ | ❌ | Quemado |
 | Syscall **indirecto** | ✅ | ✅ | ❌ | Estándar actual |
-| Indirecto + [[20 - Call-stack spoofing\|spoofing de pila]] | ✅ | ✅ | ✅ | Tradecraft de 2026 |
+| Indirecto + [[21 - Call-stack spoofing\|spoofing de pila]] | ✅ | ✅ | ✅ | Tradecraft de 2026 |
 
 # Cómo se detecta y cómo se audita
 

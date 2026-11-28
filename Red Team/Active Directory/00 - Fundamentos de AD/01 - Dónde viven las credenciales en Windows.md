@@ -51,7 +51,7 @@ flowchart TD
 
 **LSA secrets** (en la *hive* `SECURITY`) guarda secretos de servicios, tareas programadas y —clave— la contraseña de la **cuenta de máquina** (`EQUIPO$`), que es una credencial de dominio válida. También en [[06 - Ataque a SAM, SYSTEM y SECURITY]].
 
-**NTDS.dit** es la base de datos de AD, y **solo existe en los DC**. Contiene los hashes NT (y claves Kerberos) de **todas** las cuentas del dominio. Es el premio final: quien lo lee tiene el dominio entero, incluido `krbtgt`. Se obtiene copiándolo (con VSS, por `SeBackupPrivilege`) o, en caliente y sin tocar el disco, por replicación — que es [[27 - DCSync|DCSync]]. Extracción offline en [[09 - Ataque a Active Directory y NTDS.dit]].
+**NTDS.dit** es la base de datos de AD, y **solo existe en los DC**. Contiene los hashes NT (y claves Kerberos) de **todas** las cuentas del dominio. Es el premio final: quien lo lee tiene el dominio entero, incluido `krbtgt`. Se obtiene copiándolo (con VSS, por `SeBackupPrivilege`) o, en caliente y sin tocar el disco, por replicación — que es [[31 - DCSync|DCSync]]. Extracción offline en [[09 - Ataque a Active Directory y NTDS.dit]].
 
 **DPAPI** (`Data Protection API`) es el sistema con el que Windows cifra los secretos "de usuario": contraseñas guardadas del navegador, credenciales del `Credential Manager`, claves wifi, certificados. La clave de cifrado deriva de la contraseña del usuario (o de una *backup key* del dominio que solo el DC tiene). Es una mina frecuentemente ignorada; detalle en [[08 - Ataque a Credential Manager y DPAPI]].
 

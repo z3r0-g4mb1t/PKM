@@ -70,4 +70,4 @@ Para ataque a Windows/AD, a menudo más precisos que MSF:
 > - **Active Directory / lateral movement** → **Impacket** + **NetExec**, MSF como apoyo.
 > - **Red team sigiloso** → C2 dedicado (*Sliver/Havoc/Cobalt Strike*), MSF solo como handler.
 
-MSF sigue siendo la navaja suiza para aprender y para gran parte del pentest, pero <mark style="background: #FFB86CA6;">reconocer sus límites y combinarlo con el arsenal adecuado es lo que distingue al profesional</mark>. Este toolkit enlaza con el [[12 - Arsenal de herramientas|arsenal de Shells & Payloads]] y con el [[18 - Arsenal de footprinting|de footprinting]].
+MSF sigue siendo la navaja suiza para aprender y para gran parte del pentest, pero <mark style="background: #FFB86CA6;">reconocer sus límites y combinarlo con el arsenal adecuado es lo que distingue al profesional</mark>. Este toolkit enlaza con el [[12 - Arsenal de herramientas|arsenal de Shells & Payloads]] y con el [[21 - Arsenal de footprinting|de footprinting]].

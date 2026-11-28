@@ -1,8 +1,7 @@
 views:
   - type: table
     name: Notas
-    filters:
-      Area == link("John the Ripper.base", "John the Ripper")
+    filters: Area == link("John the Ripper.base", "John the Ripper")
     order:
       - file.name
       - Descripción

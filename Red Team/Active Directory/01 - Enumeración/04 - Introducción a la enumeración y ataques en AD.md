@@ -6,9 +6,9 @@ tags:
   - Introduccion
   - Tipo/Introduccion
 Descripción: "Active Directory (AD) es el servicio de directorio de Microsoft para redes Windows empresariales: una base de datos jerárquica y distribuida que centraliza la identidad y el…"
-Fecha de actualización: 2026-07-21
+Fecha de actualización: 2026-11-23
 Nota previa: "[[03 - Kerberos por dentro]]"
-Nota siguiente: "[[05 - Reconocimiento y enumeración externa]]"
+Nota siguiente: "[[05 - Operar AD desde un C2]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
 ---
@@ -32,7 +32,7 @@ AD no se rompe solo por *bugs*: <mark style="background: #FFB8EBA6;">gran parte 
 <mark style="background: #8000E1A6;">La consecuencia práctica: la enumeración no es un paso inicial que se cierra, sino un bucle continuo</mark> que acompaña a cada fase. Cada credencial, grupo o ACL descubiertos reabren el mapa de ataque.
 
 > [!info]+ AD on-prem vs. Entra ID (contexto 2026)
-> Este material cubre **Active Directory on-premises** (`AD DS`). Su primo en la nube, **Microsoft Entra ID** (renombrado desde "Azure AD" en 2023), usa protocolos y ataques distintos (OAuth, tokens, *consent phishing*). En los entornos **híbridos** —los más comunes hoy— ambos coexisten y se sincronizan vía `Entra Connect`, y ese puente es una vía de escalada por derecho propio. Aquí nos centramos en el on-prem clásico.
+> El grueso de esta área cubre **Active Directory on-premises** (`AD DS`). Su primo en la nube, **Microsoft Entra ID** (renombrado desde "Azure AD" en 2023), usa protocolos y ataques distintos (OAuth, tokens, *consent phishing*). En los entornos **híbridos** —los más comunes hoy— ambos coexisten y se sincronizan vía `Entra Connect`, y ese puente es una vía de escalada por derecho propio: el sub-tema [[AD Identidad híbrida.base|Identidad híbrida]] lo desarrolla en los dos sentidos (on-prem↔cloud).
 
 # Piezas clave del vocabulario
 
@@ -43,7 +43,7 @@ Para moverse por el resto del área conviene tener claro:
 - **Domain Controller (DC)**: servidor que ejecuta `AD DS`, autentica peticiones y aloja `NTDS.dit`, la base de datos con **todos** los hashes del dominio.
 - **Objeto y ACL**: cada usuario, equipo o grupo es un objeto con una lista de control de acceso que define quién puede leerlo o modificarlo — el terreno del abuso de ACLs.
 - **Kerberos y NTLM**: los dos protocolos de autenticación de Windows; su funcionamiento a bajo nivel ya está en [[05 - Autenticación de Windows - NTLM y Kerberos]].
-- **LDAP**: el protocolo con el que se consulta el directorio. Es la vía principal para enumerar AD —con credenciales o incluso sin ellas vía `rootDSE`— y la mecánica de filtros, atributos de alto valor y su detección viven en su propio sub-tema: [[10 - LDAP en Active Directory]].
+- **LDAP**: el protocolo con el que se consulta el directorio. Es la vía principal para enumerar AD —con credenciales o incluso sin ellas vía `rootDSE`— y la mecánica de filtros, atributos de alto valor y su detección viven en su propio sub-tema: [[11 - LDAP en Active Directory]].
 
 # El modelo de "assumed breach"
 
@@ -61,6 +61,7 @@ flowchart TD
     D --> E[Escalada en el dominio<br/>Abuso de ACLs · DCSync]
     E --> F[Movimiento lateral<br/>y dominio total]
     F --> G[Trusts: hijo→padre<br/>y cross-forest]
+    G --> H[Identidad híbrida<br/>salto al tenant Entra ID]
     D -.nuevas credenciales.-> C
 ```
 
@@ -68,23 +69,33 @@ No es lineal: cada credencial nueva devuelve a la fase de enumeración con más 
 
 # Cómo está organizada esta área
 
-El módulo se divide en seis bloques que siguen ese *kill-chain*:
+El área recorre el *kill-chain* completo, de los fundamentos a la dominación del bosque, en estos sub-temas (en orden de lectura):
 
 | Sub-tema | Qué cubre |
 | --- | --- |
+| [[Fundamentos AD.base\|Fundamentos de AD]] | Modelo de identidad (SIDs/tokens/ACLs), dónde viven las credenciales, NTLM y Kerberos por dentro. |
 | [[AD Enumeración.base\|Enumeración]] | Recon externo, enumeración del dominio con y sin credenciales, controles de seguridad, *living off the land*. |
-| [[AD Ataques de credenciales.base\|Ataques de credenciales]] | Envenenamiento `LLMNR`/`NBT-NS`, password spraying, Kerberoasting. |
+| [[AD LDAP.base\|LDAP y enumeración]] | Filtros LDAP, atributos de alto valor, bind anónimo, enumeración con y sin credenciales. |
+| [[AD Ataques de credenciales.base\|Ataques de credenciales]] | Envenenamiento `LLMNR`/`NBT-NS`, password spraying, Kerberoasting, AS-REP roasting. |
 | [[AD Abuso de ACLs.base\|Abuso de ACLs]] | Primer y enumeración de ACLs, tácticas de abuso, DCSync. |
+| [[AD Delegación de Kerberos.base\|Delegación de Kerberos]] | Unconstrained, constrained (S4U) y RBCD. |
+| [[AD ADCS.base\|ADCS]] | Catálogo `ESC1`-`ESC16`, Certipy, golden certificate. |
 | [[AD Escalada y movimiento.base\|Escalada y movimiento]] | Acceso privilegiado, *double hop*, vulnerabilidades *bleeding-edge*, misconfiguraciones. |
+| [[AD Abuso de GPO.base\|Abuso de GPO]] | Abuso de permisos sobre GPO y enlaces de OU para ejecución masiva. |
+| [[AD MSSQL y SCCM.base\|MSSQL y SCCM]] | MSSQL en AD (enlaces, coerción) y ataques a SCCM/MECM. |
 | [[AD Trusts de dominio.base\|Trusts de dominio]] | Confianzas hijo→padre y *cross-forest*. |
-| [[AD Defensa y arsenal.base\|Defensa y arsenal]] | Hardening, auditoría, detección/evasión y arsenal de herramientas. |
+| [[AD Dominación de dominio.base\|Dominación y persistencia]] | Golden/silver/diamond/sapphire y persistencia de directorio. |
+| [[AD Defensa y arsenal.base\|Defensa, detección y arsenal]] | Hardening, auditoría, detección/evasión y arsenal de herramientas. |
+| [[Evasión y OPSEC.base\|Evasión y OPSEC]] | OPSEC a nivel CRTO: mindset, recon sigiloso, Kerberos, tickets, credential access, movimiento lateral. |
+| [[AD Identidad híbrida.base\|Identidad híbrida]] | El puente on-prem↔Entra ID: Entra Connect, Seamless SSO, PRT, pivotes en ambos sentidos. |
+| [[AD Playbook.base\|Playbook]] | La cadena completa encadenada, con puntos de decisión y callejones sin salida. |
 
 # Atacar AD desde Linux y desde Windows
 
-Aunque AD es tecnología Windows, <mark style="background: #FFB8EBA6;">rara vez atacarás solo desde Windows</mark>: el host de ataque suele ser Linux —con `impacket`, `NetExec`, `BloodHound`, `Responder`— y en otras ocasiones un Windows unido al dominio —con `PowerView`, `Rubeus`, `SharpHound`, `Inveigh`—. Por eso cada técnica de esta área cubre **ambos toolsets**. El inventario completo, con el estado 2026 de cada herramienta, vive en [[38 - Arsenal de herramientas AD]].
+Aunque AD es tecnología Windows, <mark style="background: #FFB8EBA6;">rara vez atacarás solo desde Windows</mark>: el host de ataque suele ser Linux —con `impacket`, `NetExec`, `BloodHound`, `Responder`— y en otras ocasiones un Windows unido al dominio —con `PowerView`, `Rubeus`, `SharpHound`, `Inveigh`—. Por eso cada técnica de esta área cubre **ambos toolsets**. El inventario completo, con el estado 2026 de cada herramienta, vive en [[65 - Arsenal de herramientas AD]].
 
 > [!warning]+ Todo esto se registra
-> El AD moderno está fuertemente instrumentado: DCs con auditoría avanzada y, sobre todo, **Microsoft Defender for Identity** (MDI), que detecta Kerberoasting, DCSync, reconocimiento LDAP y movimiento lateral casi en tiempo real. Cada técnica de esta área tiene su contrapartida de telemetría; la opsec se trata en [[37 - Detección y evasión en AD]].
+> El AD moderno está fuertemente instrumentado: DCs con auditoría avanzada y, sobre todo, **Microsoft Defender for Identity** (MDI), que detecta Kerberoasting, DCSync, reconocimiento LDAP y movimiento lateral casi en tiempo real. Cada técnica de esta área tiene su contrapartida de telemetría; la opsec se trata en [[64 - Detección y evasión en AD]].
 
 > [!example]+ Estas técnicas encadenadas en un engagement real
-> El capstone [[13 - Compromiso del dominio]] muestra la cadena `GenericWrite → Kerberoasting dirigido → GenericAll → DCSync` sobre una red completa, integrada con la parte web, de infraestructura y de pivoting — un pentest de principio a fin donde AD es solo el último tramo.
+> El [[78 - Playbook de un compromiso de AD]] encadena toda el área en el recorrido de un engagement, con los puntos de decisión y los callejones sin salida. Y el capstone [[13 - Compromiso del dominio]] muestra la cadena `GenericWrite → Kerberoasting dirigido → GenericAll → DCSync` sobre una red completa, integrada con la parte web, de infraestructura y de pivoting — un pentest de principio a fin donde AD es solo el último tramo.

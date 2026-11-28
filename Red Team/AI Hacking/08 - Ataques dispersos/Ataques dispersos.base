@@ -1,8 +1,7 @@
 views:
   - type: table
     name: Notas
-    filters:
-      Area == link("Ataques dispersos.base", "Ataques dispersos")
+    filters: Area == link("Ataques dispersos.base", "Ataques dispersos")
     order:
       - file.name
       - Descripción

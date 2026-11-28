@@ -51,7 +51,7 @@ Umbral: **≥500 → alerta**; **>750 → matan el proceso y sus hijos**. Cada a
 <mark style="background: #FFB86CA6;">En ese punto crítico, las opciones son tres</mark>:
 
 - **Aceptar la detección** y moverse rápido para adelantar a la respuesta (o asumir quemar la operación).
-- **Esperar**: como el agente solo correla eventos dentro de una ventana temporal, dejar que el estado *recicle* y el score vuelva a cero. Es la base de por qué el [[21 - Sleep obfuscation y escáneres de memoria|sleep con jitter]] no es solo para el C2.
+- **Esperar**: como el agente solo correla eventos dentro de una ventana temporal, dejar que el estado *recicle* y el score vuelva a cero. Es la base de por qué el [[22 - Sleep obfuscation y escáneres de memoria|sleep con jitter]] no es solo para el C2.
 - **Cambiar de método**: dropear el script y ejecutarlo localmente, o *proxyar* el tráfico del post-exploit para eliminar indicadores de host.
 
 Ninguna evasión funcionó *universalmente* en el ejemplo: se combinaron técnicas apuntando a **las detecciones más relevantes para cada acción**. Ese es el oficio.
@@ -61,6 +61,6 @@ Ninguna evasión funcionó *universalmente* en el ejemplo: se combinaron técnic
 
 # El mapa del resto del área
 
-Con esto montado, el recorrido: [[04 - Function-hooking DLLs|hooking de userland]] → [[07 - Notificaciones de creación de proceso e hilo|callbacks de kernel]] → [[12 - Minifilter drivers de filesystem|minifilters y red]] → [[14 - Event Tracing for Windows|ETW/EtwTi]] → [[17 - Scanners de firmas y YARA|scanners, AMSI y ELAM]] → [[20 - Call-stack spoofing|tradecraft moderno]] → [[25 - Ataque detection-aware de principio a fin|caso práctico]]. Cada sensor, su telemetría y su evasión.
+Con esto montado, el recorrido: [[04 - Function-hooking DLLs|hooking de userland]] → [[07 - Notificaciones de creación de proceso e hilo|callbacks de kernel]] → [[12 - Minifilter drivers de filesystem|minifilters y red]] → [[14 - Event Tracing for Windows|ETW/EtwTi]] → [[17 - Scanners de firmas y YARA|scanners, AMSI y ELAM]] → [[21 - Call-stack spoofing|tradecraft moderno]] → [[28 - Ataque detection-aware de principio a fin|caso práctico]]. Cada sensor, su telemetría y su evasión.
 
 Fuentes: Matt Hand, *Evading EDR* cap. 1 · [J. Johnson — *Evadere Classifications*](https://medium.com/@jsecurity101) · [J. Atkinson — *Funnel of Fidelity*](https://www.specterops.io/) · [MITRE ATT&CK](https://attack.mitre.org).

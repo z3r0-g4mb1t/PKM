@@ -163,14 +163,14 @@ Buena parte del path — **los módulos web (5, 14–24)** — ya está cubierta
 | 1  | Penetration Testing Process | `Pentesting/00 - Fases del Pentesting/` (14 notas 00-13 + `.base`; renombradas de los 6 placeholders emoji a la convención numérica; net-new: `Marco legal y regulatorio` [España CP 197bis/264 + RGPD art. 28 + NIS2/DORA/CRA UE + CFAA/DMCA], `Niveles de evasividad y TLPT` [eje 2, TIBER-EU/DORA], `Arsenal de gestión del engagement` [eje 3]; modernizado NVD 2026, EUVD, CVSS v4/EPSS/KEV, MITRE ATT&CK v19, DBIR 2026) | ✅ Completado (2026-07-31) |
 | 2  | Getting Started | *(se salta / cherry-pick — primer generalista, contenido cubierto en otros módulos)* | — |
 | 3  | Network Enumeration with Nmap | `02 - Recursos/🛠️ Tools/Nmap/` (herramienta → Tools; 10 notas 00-09 + `Nmap.base`) | ✅ Completado (2026-07-18) |
-| 4  | Footprinting | `Pentesting/01 - Footprinting/` (19 notas 00-18 + `Footprinting.base`; fundamentos de protocolo en `Redes/Protocolos/` [11 notas + `Protocolos de red.base`] y BBDD en `Ingenieria/Bases de Datos/` [MSSQL, Oracle]) | ✅ Completado (2026-07-18) |
+| 4  | Footprinting | `Pentesting/01 - Footprinting/` (22 notas 00-21 + `Footprinting.base`; **net-new 2026-11-28**: `17 - Data stores NoSQL y caché` [Redis/Mongo/ES/Memcached], `18 - Servicios de gestión y contenedores` [Docker API/Kubelet/JMX/AJP-Ghostcat], `19 - Acceso remoto misceláneo` [VNC/Telnet/X11] — Detección/Arsenal renumeradas a 20/21 vía `renameFile`; fundamentos de protocolo en `Redes/Protocolos/` [11 notas + `Protocolos de red.base`] y BBDD en `Ingenieria/Bases de Datos/` [MSSQL, Oracle]) · **overhaul a nivel RTO senior (2026-11-28, ADR 032)**: notas por servicio (04-16) reescritas de 0 con tradecraft, OPSEC a fondo (Event IDs, telemetría) y CVEs 2024-26; fundamentos de `Redes/Protocolos` [FTP, SMB, NFS, DNS, SMTP, IMAP-POP3, SNMP, IPMI, SSH, RDP, WinRM, WMI] e `Ingenieria/BBDD` [MSSQL, Oracle] modernizados (`==`→`<mark>`, callouts, FTPS/SFTP, SPF/DKIM/DMARC, RAKP, Terrapin, double-hop) | ✅ Completado (2026-07-18) · ✅ Overhaul senior (2026-11-28) |
 | 5  | Information Gathering – Web Edition | `Hacking web/02 - Reconocimiento Web/` | ✅ Contenido web |
 | 6  | Vulnerability Assessment | `Pentesting/02 - Evaluación de vulnerabilidades/` (7 notas 00-06 + `.base`; **Nessus** [4 notas] y **OpenVAS** [2 notas] → `02 - Recursos/🛠️ Tools/`, como Nmap) | ✅ Completado (2026-07-18) |
 | 7  | File Transfers | `Pentesting/03 - Transferencia de archivos/` (12 notas 00-11 + `.base`; misc/protegidas/catching/LotL + detección/evasión + arsenal) | ✅ Completado (2026-07-19) |
 | 8  | Shells & Payloads | `Pentesting/04 - Shells y Payloads/` (13 notas 00-12 + `.base`; incl. detección/evasión + arsenal) | ✅ Completado (2026-07-18) |
 | 9  | Using the Metasploit Framework | `02 - Recursos/🛠️ Tools/Metasploit/` (**rehecho desde 0**: 14 notas 00-13 + `Metasploit.base`, patrón Nmap) | ✅ Completado (2026-07-18) |
 | 10 | Password Attacks | `Pentesting/05 - Ataques a contraseñas/` (19 notas 00-18 + `.base`; **John the Ripper** y **Hashcat** → `Tools/` con `.base` propio) | ✅ Completado (2026-07-18) |
-| 11 | Attacking Common Services | `Pentesting/06 - Ataque a servicios comunes/` (12 notas 00-11 + `.base`; SMB dividido en 2 [acceso / RCE-lateral]; Latest Vulns fusionadas y modernizadas [EternalBlue, SMBGhost, BlueKeep, ProxyLogon/ProxyShell]; detección/evasión + arsenal net-new; NetExec sobre CrackMapExec; tag `Servicios-Comunes`) | ✅ Completado (2026-07-23) |
+| 11 | Attacking Common Services | `Pentesting/06 - Ataque a servicios comunes/` (12 notas 00-11 + `.base`; SMB dividido en 2 [acceso / RCE-lateral]; Latest Vulns fusionadas y modernizadas [EternalBlue, SMBGhost, BlueKeep, ProxyLogon/ProxyShell]; detección/evasión + arsenal net-new; NetExec sobre CrackMapExec; tag `Servicios-Comunes`) · **overhaul a nivel RTO senior (2026-11-28, ADR 032)**: ataques por servicio reescritos de 0 (FTP, SMB [acceso + RCE/lateral con coerción→relay→ADCS], SQL [impersonation, Kerberoasting, UDF/CLR/OLE], RDP, DNS [ADIDNS, tunneling], correo [device-code phishing, SPF/DMARC bypass]); `crackmapexec`→`nxc` migrado en todos los comandos; CVEs 2024-26 (CrushFTP 54309/31161, GoAnywhere 10035, regreSSHion); OPSEC a fondo con Event IDs; notas transversales (00/01/02/10/11) verificadas ya-senior | ✅ Completado (2026-07-23) · ✅ Overhaul senior (2026-11-28) |
 | 12 | Pivoting, Tunneling & Port Forwarding | `Pentesting/07 - Pivoting y túneles/` (17 notas 00-16 + `.base`; **Ligolo-ng** net-new, detección/evasión, arsenal; rpivot plegado en arsenal; **`14 - Canales encubiertos y salto de air-gap`** net-new de *Cyberjutsu*, modernizado con la investigación de Guri/BGU — RAMBO/PIXHELL 2024) | ✅ Completado (2026-07-19; air-gap 2026-08-03) |
 | 13 | Active Directory Enumeration & Attacks | `Red Team/Active Directory/Enumeración y Ataques/` (**área propia** · 6 sub-temas Level-2 · 27 notas 00-26 · Linux/Windows unificados por técnica; las 5 notas AD de `05` [NTLM-Kerberos/PtH/PtT/Pass the Certificate/NTDS.dit] **cross-linkeadas, no movidas**) | ✅ Completado (2026-07-21) |
 | 14 | Using Web Proxies | `Hacking web/01 - Proxies web/` | ✅ Contenido web |
@@ -353,7 +353,7 @@ Path "Active Directory Penetration Tester" de HTB Academy (id **417**) — **15 
 **Solapamiento con CPTS**: el módulo #1 (143, *AD Enumeration & Attacks*) **ya está hecho** como CPTS #13 → `Red Team/Active Directory/`, y se reutiliza. El resto son net-new, más profundos y por herramienta/técnica concreta.
 
 **Ubicación del contenido** (sigue el patrón del área AD ya existente):
-- **Contenido ofensivo de AD** → `Red Team/Active Directory/`, en Level-2 por sub-tema. El módulo 22 (*Active Directory LDAP*) entró como sub-tema **`02 - LDAP y enumeración`** (8 notas, hoy 10-17 + `AD LDAP.base`): ver "Estructura del área Active Directory" abajo.
+- **Contenido ofensivo de AD** → `Red Team/Active Directory/`, en Level-2 por sub-tema. El módulo 22 (*Active Directory LDAP*) entró como sub-tema **`02 - LDAP y enumeración`** (8 notas, hoy 11-18 + `AD LDAP.base`): ver "Estructura del área Active Directory" abajo.
 - **Fundamentos** (LDAP como protocolo) → cross-link a `Red Team/Hacking web/21 - LDAP Injection` (la vuln) y a los fundamentos; no se reexplica.
 - **Herramientas** → `02 - Recursos/🛠️ Tools/` con su Level-2, como siempre.
 
@@ -377,23 +377,32 @@ Path "Active Directory Penetration Tester" de HTB Academy (id **417**) — **15 
 
 > ⚠️ **Acrónimo CAPE verificado** contra la API de HTB (`certification_acronym` del path 417). Foco: ampliación auto-dirigida (no es el foco de estudio activo, que es CPTS→CWEE→COAE).
 
-#### Estructura del área Active Directory (actualizada 2026-11-20, ADR 028)
+#### Estructura del área Active Directory (actualizada 2026-11-23, ADR 030)
 
-El área `Red Team/Active Directory/` quedó con **9 Level-2 y 45 notas** (secuencia global 00-44), tras dos renumerados vía API (`app.fileManager.renameFile`, receta ADR 017) ya **ejecutados**:
+El área `Red Team/Active Directory/` quedó con **15 Level-2 y 79 notas** (secuencia global 00-78), tras **cuatro** renumerados ya **ejecutados** (los dos primeros y el cuarto vía API `app.fileManager.renameFile`; el tercero, ADR 029, vía **PowerShell con Obsidian cerrado**). El de ADR 030 se hizo con Obsidian **abierto** vía un script `obsidian eval` que recorre la cadena `prev`/`next` en memoria y renombra en orden de lectura: `renameFile` reescribe los wikilinks vault-wide **incluido el frontmatter `prev`/`next`** (su única carencia son los links dentro de bloques de código, inexistentes entre notas AD). Verificado: 0 wikilinks rotos, cadena 00→71 íntegra.
 
 | Folder | Sub-tema | Notas | Origen |
 | - | - | - | - |
-| `00 - Fundamentos de AD` | Fundamentos AD.base | 00-03 | **net-new** (ADR 028): modelo de identidad, dónde viven las credenciales, NTLM por dentro, Kerberos por dentro |
-| `01 - Enumeración` | AD Enumeración.base | 04-09 | CPTS #13 (era 00-05) |
-| `02 - LDAP y enumeración` | AD LDAP.base | 10-17 | CAPE #2 (era 06-13) |
-| `03 - Ataques de credenciales` | AD Ataques de credenciales.base | 18-23 | CPTS #13 |
-| `04 - Abuso de ACLs` | AD Abuso de ACLs.base | 24-27 | CPTS #13 |
-| `05 - Escalada y movimiento` | AD Escalada y movimiento.base | 28-31 | CPTS #13 |
-| `06 - Trusts de dominio` | AD Trusts de dominio.base | 32-34 | CPTS #13 |
-| `07 - Defensa, detección y arsenal` | AD Defensa y arsenal.base | 35-38 | CPTS #13 (hardening, auditoría, hub de detección 37, arsenal) |
-| `08 - Evasión y OPSEC` | Evasión y OPSEC.base | 39-44 | **net-new** (ADR 028, foco CRTO): modelo de detección/mindset, recon sigiloso, OPSEC de Kerberos, forjado de tickets y su detección, OPSEC de credential access, movimiento lateral/ejecución/deception |
+| `00 - Fundamentos de AD` | Fundamentos AD.base | 00-03 | **net-new** (ADR 028): modelo de identidad, dónde viven las credenciales, NTLM, Kerberos |
+| `01 - Enumeración` | AD Enumeración.base | 04-10 | CPTS #13 + **`05 - Operar AD desde un C2` net-new** (ADR 030, puente CRTO Beacon↔impacket) |
+| `02 - LDAP y enumeración` | AD LDAP.base | 11-18 | CAPE #2 |
+| `03 - Ataques de credenciales` | AD Ataques de credenciales.base | 19-27 | CPTS #13 + AS-REP (ADR 029) + **`20 - Coerción de autenticación` y `21 - NTLM Relay` net-new** (ADR 030) |
+| `04 - Abuso de ACLs` | AD Abuso de ACLs.base | 28-31 | CPTS #13 |
+| `05 - Delegación de Kerberos` | AD Delegación de Kerberos.base | 32-36 | **net-new** (ADR 029): primer, unconstrained, constrained (S4U), RBCD, detección/OPSEC |
+| `06 - ADCS` | AD ADCS.base | 37-42 | **net-new** (ADR 029): primer, enumeración, ESC1-4, ESC6/7/8/11, ESC9-16, persistencia/golden cert |
+| `07 - Escalada y movimiento` | AD Escalada y movimiento.base | 43-48 | CPTS #13 + **`44 - Movimiento lateral` y `45 - LAPS y DPAPI de dominio` net-new** (ADR 030) |
+| `08 - Abuso de GPO` | AD Abuso de GPO.base | 49-50 | **net-new** (ADR 029): abuso + detección/OPSEC |
+| `09 - MSSQL y SCCM en AD` | AD MSSQL y SCCM.base | 51-53 | **net-new** (ADR 029): MSSQL en AD, SCCM/MECM, detección/OPSEC |
+| `10 - Trusts de dominio` | AD Trusts de dominio.base | 54-56 | CPTS #13 |
+| `11 - Dominación y persistencia de dominio` | AD Dominación de dominio.base | 57-61 | **net-new** (ADR 029): primer, golden, silver, diamond/sapphire, persistencia de directorio (AdminSDHolder/DSRM/SSP/DCShadow/golden gMSA/BadSuccessor) |
+| `12 - Defensa, detección y arsenal` | AD Defensa y arsenal.base | 62-65 | CPTS #13 (hub de detección 64, arsenal 65) |
+| `13 - Evasión y OPSEC` | Evasión y OPSEC.base | 66-71 | **net-new** (ADR 028, foco CRTO) |
+| `14 - Identidad híbrida y Entra ID` | AD Identidad híbrida.base | 72-77 | **net-new** (ADR 031, más allá de CRTO): puente on-prem↔Entra ID, Entra Connect, Seamless SSO, PRT, pivotes en ambos sentidos, detección |
+| `15 - Playbook` | AD Playbook.base | 78 | **net-new** (ADR 031): síntesis/capstone de la cadena completa en modo playbook |
 
-El área quedó con **9 Level-2 y 45 notas** (00-44). La cadena Zettelkasten es una sola: fundamentos 00→01→02→03 → `04 - Introducción` → … → `38 - Arsenal` → `39 - OPSEC` → … → `44 - Movimiento lateral`. La nota `37 - Detección y evasión en AD` es la referencia rápida "ataque→telemetría"; el sub-tema `08` es la OPSEC a fondo. Gotcha confirmado **dos veces**: `app.fileManager.renameFile` **no** reescribe wikilinks dentro de bloques de código (el `[[… - Kerberoasting]]` del comentario `Get-DomainUser -SPN` en `Enumeración con credenciales` hubo que corregirlo a mano en ambos renumerados).
+La cadena Zettelkasten es una sola, 00→78, en orden de lectura CRTO: fundamentos → **C2** → enum/LDAP → credenciales (+**coerción/relay**, +AS-REP) → ACLs → **delegación → ADCS** → escalada (+**movimiento lateral**, +**LAPS/DPAPI**) → **GPO → MSSQL/SCCM** → trusts → **dominación/persistencia** → defensa → OPSEC → **identidad híbrida** → **playbook**. La nota `64 - Detección y evasión en AD` es la referencia rápida "ataque→telemetría"; el sub-tema `13` es la OPSEC a fondo. Las notas de dominación (golden/silver/diamond) cross-linkean a `69 - Forjado de tickets` para la detección, sin duplicar. **ADR 030 (foco CRTO)**: añadió esas 5 notas net-new, modernizó la pasada de las notas CPTS de julio (PSOs, `badPwdCount`/PDC, smart lockout cloud, `windapsearch` muerto, ángulo Beacon, fix del link `[[12 - MSSQL]]`), y creó la herramienta **`BloodHound`** en `Tools/01 - Recon y escaneo/` (3 notas + `.base`; CE v8, SharpHound, aristas/Cypher). Gotcha del renumerado: el script `obsidian eval` debe ser **ASCII puro** (lee los nombres acentuados del vault en memoria; nada de literales acentuados ni `$`/backticks al pasarlo por PowerShell).
+
+**ADR 031 (mejoras más allá de CRTO, 2026-11-23)**: seis mejoras auto-dirigidas sobre el área ya madura, **sin renumerar** las notas 00-71 (los dos sub-temas net-new se **añadieron al final** de la cadena, 72-78). (1) **Identidad híbrida** (`14`, notas 72-77) como el mayor hueco profesional: el puente on-prem↔Entra ID (Entra Connect/sync account, PHS/PTA/Seamless SSO/`AZUREADSSOACC$` silver ticket, Golden SAML, PRT/pass-the-PRT, Intune y Cloud Kerberos Trust, detección). Tag nuevo **`Entra-ID`**. (2) **Playbook** (`15`, nota 78): capstone que encadena toda el área con puntos de decisión. (3) **Diagramas** (Mermaid) en relay (21), ADCS (árbol de decisión ESC en 37) y forjado de tickets (69). (4) **Mapeo MITRE ATT&CK** en el hub de detección (64). (5) **Huecos on-prem** como enriquecimientos (sin notas nuevas): Timeroasting (27), abuso de ADIDNS + WSUS sobre HTTP + RODC (48). (6) **5 herramientas net-new en `Tools/`**: `Rubeus` y `Mimikatz` (`05 - Credenciales`), `Certipy` e `impacket` (`06 - Explotación`), `PowerView` (`01 - Recon y escaneo`), cada una con `.base` + 2 notas, cross-linkeadas desde el arsenal (65). Fix de paso: 2 wikilinks mal numerados en la nota 21 (`[[32→35]]`, `[[27→30]]`) y el folder-trap `[[11 - Ataque a redes empresariales]]`. **Pendiente deliberado**: un área cloud/Entra standalone (tipo CARTP) con su propio grilling, si en el futuro se profundiza en la nube.
 
 ### Módulos extra (fuera de los paths CWES/CWEE)
 

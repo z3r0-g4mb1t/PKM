@@ -45,9 +45,9 @@ El EDR no engancha `ntdll` entera; se centra en el puñado de `Nt*` que sostiene
 | `NtSuspendThread`, `NtResumeThread`, `NtQueueApcThread` | Inyección de shellcode vía `APC` |
 | `NtCreateSection`, `NtMapViewOfSection`, `NtUnmapViewOfSection` | Inyección vía **secciones de memoria mapeadas** |
 | `NtProtectVirtualMemory` | Cambio de permisos a `RX`/`RWX` (marcar shellcode ejecutable) |
-| `NtLoadDriver` | Carga de driver desde config del registro ([[22 - BYOVD y kill del EDR\|BYOVD]]) |
+| `NtLoadDriver` | Carga de driver desde config del registro ([[23 - BYOVD y kill del EDR\|BYOVD]]) |
 
-Cada fila es un patrón de la [[09 - Manipulación de la imagen de proceso|inyección de procesos]] y de la [[24 - Inyección moderna y EDR blinding|inyección moderna]]. Si tu tooling llama a estas APIs de la forma ingenua, el hook lo ve.
+Cada fila es un patrón de la [[09 - Manipulación de la imagen de proceso|inyección de procesos]] y de la [[25 - Inyección moderna y EDR blinding|inyección moderna]]. Si tu tooling llama a estas APIs de la forma ingenua, el hook lo ve.
 
 # Cómo se implementa el hook: detour + trampoline
 
@@ -88,7 +88,7 @@ El libro (2023) presenta el hooking como pieza central. Hoy es un **complemento*
 - Por eso **cegar el hook no ciega el EDR**: la misma `NtAllocateVirtualMemory` que esquivas en userland la ve el driver de kernel y el provider ETW-TI (la redundancia de sensores de [[01 - Mapa de telemetría de Windows]]).
 
 > [!important]+ Necesario, no suficiente
-> Defeat del hook = quitar **una** fuente de telemetría (la más barata y ruidosa). Pero aunque hagas el `syscall` sin tocar el `stub`, el **kernel** ([[07 - Notificaciones de creación de proceso e hilo|callback de proceso]]) y ETW-TI siguen viendo la operación, y desde 2023 el EDR mira además **desde dónde** se hizo la llamada — el [[20 - Call-stack spoofing|call stack]]. La evasión de hooks (notas 05-06) es el **paso 0** del tradecraft de endpoint, no la meta.
+> Defeat del hook = quitar **una** fuente de telemetría (la más barata y ruidosa). Pero aunque hagas el `syscall` sin tocar el `stub`, el **kernel** ([[07 - Notificaciones de creación de proceso e hilo|callback de proceso]]) y ETW-TI siguen viendo la operación, y desde 2023 el EDR mira además **desde dónde** se hizo la llamada — el [[21 - Call-stack spoofing|call stack]]. La evasión de hooks (notas 05-06) es el **paso 0** del tradecraft de endpoint, no la meta.
 
 La DLL se inyecta en tu proceso normalmente por **KAPC injection** desde el driver del EDR (el `AppInit_DLLs` clásico está deprecado y bloqueado con Secure Boot). El mecanismo se detalla en [[11 - Image-load y registro - KAPC injection]].
 

@@ -10,8 +10,6 @@ Nota previa: "[[01 - ElasticNet (EAD) y la mezcla L1 + L2]]"
 Nota siguiente: "[[03 - El objetivo de EAD, margen C&W y binary search]]"
 Area: "[[Ataques dispersos.base|Ataques dispersos]]"
 ---
----
-
 [[02 - FGSM, el ataque de un solo paso|FGSM]] tiene solución cerrada: un gradiente, un `sign`, listo. [[04 - DeepFool y la perturbación mínima|DeepFool]] resuelve proyecciones lineales con fórmula. <mark style="background: #ADCCFFA6;">El objetivo mixto de EAD no admite ninguna de las dos cosas, porque el término $L_1$ no es diferenciable justo donde nace la dispersión.</mark> `FISTA` (*Fast Iterative Shrinkage-Thresholding Algorithm*) es la herramienta que resuelve ese tipo de problema: descompone el objetivo en una parte suave y otra no suave, trata cada una con lo que le corresponde, y acelera con momento de Nesterov.
 
 > [!info]+ Fuente primaria

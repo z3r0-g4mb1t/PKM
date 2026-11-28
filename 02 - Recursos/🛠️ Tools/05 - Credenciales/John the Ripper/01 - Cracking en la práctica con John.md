@@ -8,21 +8,19 @@ Nota previa: "[[00 - Introducción a John the Ripper]]"
 Nota siguiente: 
 Area: "[[John the Ripper.base|John the Ripper]]"
 ---
----
-
-Más allá de los modos, el valor de John en un engagement está en dos cosas: los `*2john` que convierten cualquier fichero protegido en un hash crackeable, y las reglas que multiplican una wordlist.
+Más allá de los modos, el valor de John en un engagement está en dos cosas: los `*2john` que <mark style="background: #ADCCFFA6;">convierten cualquier fichero protegido en un hash crackeable</mark>, y las<mark style="background: #ADCCFFA6;"> reglas que multiplican una wordlist</mark>.
 
 # Los `*2john`: de un fichero a un hash
 
 <mark style="background: #ADCCFFA6;">Los scripts `*2john` extraen un hash crackeable del material protegido</mark> — clave SSH, ZIP, documento, base de KeePass…:
 
-| Utilidad | Origen |
-| --- | --- |
-| `zip2john` / `rar2john` / `7z2john` | Archivos comprimidos protegidos |
-| `ssh2john` | Claves privadas SSH con passphrase |
-| `pdf2john` / `office2john` | PDF y documentos Office |
-| `keepass2john` | Bases de KeePass (`.kdbx`) |
-| `bitlocker2john` | Volúmenes BitLocker |
+| **Utilidad**                            | **Origen**                             |
+| ----------------------------------- | ---------------------------------- |
+| `zip2john` / `rar2john` / `7z2john` | Archivos comprimidos protegidos    |
+| `ssh2john`                          | Claves privadas SSH con passphrase |
+| `pdf2john` / `office2john`          | PDF y documentos Office            |
+| `keepass2john`                      | Bases de KeePass (`.kdbx`)         |
+| `bitlocker2john`                    | Volúmenes BitLocker                |
 
 ```shell-session
 $ zip2john secret.zip > zip.hash
@@ -39,7 +37,7 @@ Esto es la base de [[02 - Cracking de ficheros y archivos protegidos|cracking de
 <mark style="background: #FFB86CA6;">Las reglas transforman cada palabra de la lista</mark> (añadir números, capitalizar, sustituir `a→@`) para cubrir las mutaciones que la gente hace sobre contraseñas base:
 
 ```shell-session
-$ john --wordlist=rockyou.txt --rules=Jumbo hashes.txt      # ruleset amplio
+$ john --wordlist=rockyou.txt --rules=Jumbo hashes.txt       # ruleset amplio
 $ john --wordlist=rockyou.txt --rules=Single hashes.txt      # rápido
 ```
 
@@ -49,14 +47,14 @@ Las reglas se definen en `john.conf`; los rulesets `Jumbo` y `KoreLogic` son un 
 
 Los hashes que realmente aparecen en un test de intrusión Windows/Linux:
 
-| `--format` | Origen |
-| --- | --- |
-| `nt` | NTLM — hashes de la [[06 - Ataque a SAM, SYSTEM y SECURITY\|SAM]] |
-| `netntlmv2` | NetNTLMv2 capturado con Responder |
-| `krb5tgs` | Kerberoasting (TGS de servicio) |
-| `krb5asrep` | AS-REP Roasting |
+| **`--format`**    | **Origen**                                                                               |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `nt`          | NTLM — hashes de la [[06 - Ataque a SAM, SYSTEM y SECURITY\|SAM]]                    |
+| `netntlmv2`   | NetNTLMv2 capturado con Responder                                                    |
+| `krb5tgs`     | Kerberoasting (TGS de servicio)                                                      |
+| `krb5asrep`   | AS-REP Roasting                                                                      |
 | `sha512crypt` | `/etc/shadow` (`$6$`) en [[11 - Autenticación y credential hunting en Linux\|Linux]] |
-| `bcrypt` | `$2y$` (apps modernas) |
+| `bcrypt`      | `$2y$` (apps modernas)                                                               |
 
 <mark style="background: #FF5582A6;">`nt`, `netntlmv2` y `krb5tgs`/`krb5asrep` son el pan de cada día de un pentest de AD</mark> — enlazan con la [[05 - Autenticación de Windows - NTLM y Kerberos|autenticación de Windows]].
 

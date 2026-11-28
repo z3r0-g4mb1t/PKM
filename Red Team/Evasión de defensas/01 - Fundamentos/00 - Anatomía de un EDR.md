@@ -53,7 +53,7 @@ Los sensores son de dos clases:
 No todos los EDR son iguales. Hand los clasifica en tres niveles de sofisticación:
 
 - **Básico** — scanner estático + driver de kernel + hooking DLL + servicio agente. Ve creación de procesos, llamadas a APIs sensibles (`CreateRemoteThread`) y firmas de ficheros. **No** ve creación/borrado de ficheros ni red.
-- **Intermedio** — <mark style="background: #FFB8EBA6;">donde cae la **mayoría** de EDR que encontrarás</mark>. Añade [[13 - Filtros de red y WFP|network filter drivers]], [[12 - Minifilter drivers de filesystem|minifilters]], consumidores [[14 - Event Tracing for Windows|ETW]] y [[19 - ELAM drivers|ELAM]]. Cubre red, filesystem y provee redundancia (si un sensor falla, otro recoge el testigo).
+- **Intermedio** — <mark style="background: #FFB8EBA6;">donde cae la **mayoría** de EDR que encontrarás</mark>. Añade [[13 - Filtros de red y WFP|network filter drivers]], [[12 - Minifilter drivers de filesystem|minifilters]], consumidores [[14 - Event Tracing for Windows|ETW]] y [[20 - ELAM drivers|ELAM]]. Cubre red, filesystem y provee redundancia (si un sensor falla, otro recoge el testigo).
 - **Avanzado** — hipervisores (interceptan syscalls, virtualizan componentes, sandbox), *adversary deception*. Poco común aún; más orientado a prevención que a detección.
 
 ```mermaid

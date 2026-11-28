@@ -10,8 +10,6 @@ Nota previa: "[[01 - Normas Lp y el presupuesto de perturbación]]"
 Nota siguiente: "[[03 - I-FGSM, PGD y el refinamiento iterativo]]"
 Area: "[[Ataques de primer orden.base|Ataques de primer orden]]"
 ---
----
-
 <mark style="background: #ADCCFFA6;">FGSM genera un ejemplo adversarial en **un solo paso**: calcula el gradiente respecto a la entrada y mueve cada píxel una cantidad fija $\epsilon$ en la dirección que más aumenta la pérdida.</mark> Es el ataque fundacional del ML adversarial moderno, y su simplicidad —una pasada, un paso, listo— lo convirtió en la línea base para medir robustez. Lo introdujeron Goodfellow et al. en 2014 ([*Explaining and Harnessing Adversarial Examples*](https://arxiv.org/abs/1412.6572)).
 
 # La fórmula

@@ -9,8 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Buscadores de brechas - HIBP, Dehashed e IntelX]]"
 Area: "[[Brechas y filtraciones.base|Brechas y filtraciones]]"
 ---
----
-
 Las credenciales filtradas son una de las vías de acceso más fiables del red teamer moderno. No por volumen —que es brutal— sino porque <mark style="background: #FFB86CA6;">una credencial válida no necesita exploit: entras por la puerta</mark>. Esta sub-área es sensible: trata datos robados, y la frontera legal es estricta.
 
 # Dónde ranquea en 2026 (con honestidad)

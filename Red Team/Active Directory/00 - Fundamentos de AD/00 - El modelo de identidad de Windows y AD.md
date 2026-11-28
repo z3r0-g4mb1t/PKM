@@ -10,8 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Dónde viven las credenciales en Windows]]"
 Area: "[[Fundamentos AD.base|Fundamentos AD]]"
 ---
----
-
 Casi todo lo que se ataca en AD —abuso de ACLs, escalada por grupos, `adminCount`, delegación, suplantación— es, por debajo, el mismo mecanismo: **quién eres** (tu identidad), **qué llevas encima** (tu token) y **quién puede tocar qué** (el descriptor de seguridad de cada objeto). Esta nota construye ese mecanismo desde cero, sin asumir nada, porque sin él las notas de ataque parecen magia y con él se vuelven obvias.
 
 # El SID: el verdadero nombre de un principal
@@ -38,10 +36,10 @@ Las dos piezas que importan al atacante:
 | `500` | Administrator del dominio | La cuenta de admin integrada; su RID es 500 aunque la renombren |
 | `502` | `krbtgt` | La cuenta cuyo hash firma todos los tickets Kerberos → Golden Ticket |
 | `512` | Domain Admins | — |
-| `519` | Enterprise Admins | El objetivo del abuso de trust hijo→padre ([[33 - Ataque a trust hijo a padre]]) |
+| `519` | Enterprise Admins | El objetivo del abuso de trust hijo→padre ([[55 - Ataque a trust hijo a padre]]) |
 | `520` | Group Policy Creator Owners | — |
 
-<mark style="background: #FF5582A6;">Reconocer que un SID acaba en `-500` o `-519` te dice al instante que estás ante una cuenta crítica</mark>, sin resolver el nombre. Y los SID que **no** empiezan por `S-1-5-21-<dominio>` son *well-known*: `S-1-1-0` es `Everyone`, `S-1-5-18` es `SYSTEM`, `S-1-5-11` es `Authenticated Users`. Los ataques de SID History ([[33 - Ataque a trust hijo a padre]]) consisten precisamente en **inyectar** el SID `-519` del dominio padre en un ticket forjado.
+<mark style="background: #FF5582A6;">Reconocer que un SID acaba en `-500` o `-519` te dice al instante que estás ante una cuenta crítica</mark>, sin resolver el nombre. Y los SID que **no** empiezan por `S-1-5-21-<dominio>` son *well-known*: `S-1-1-0` es `Everyone`, `S-1-5-18` es `SYSTEM`, `S-1-5-11` es `Authenticated Users`. Los ataques de SID History ([[55 - Ataque a trust hijo a padre]]) consisten precisamente en **inyectar** el SID `-519` del dominio padre en un ticket forjado.
 
 # El token de acceso: lo que llevas encima
 
@@ -61,7 +59,7 @@ Que los grupos se resuelvan **dentro del token** es la razón de ser de BloodHou
 
 Cada objeto con el que Windows trata —un fichero, una clave de registro, un proceso y, en AD, **cada usuario, grupo, equipo, OU y el propio dominio**— lleva adosado un **security descriptor**. Sus dos partes:
 
-- El **owner** (un SID): quien posee el objeto puede siempre reescribir sus permisos, tenga o no acceso explícito. De ahí que `WriteOwner` sea una vía de escalada ([[26 - Tácticas de abuso de ACLs]]).
+- El **owner** (un SID): quien posee el objeto puede siempre reescribir sus permisos, tenga o no acceso explícito. De ahí que `WriteOwner` sea una vía de escalada ([[30 - Tácticas de abuso de ACLs]]).
 - La **DACL** (`Discretionary Access Control List`): la lista de quién puede hacer qué sobre el objeto.
 
 La DACL es una lista de **ACE** (`Access Control Entry`). Cada ACE es una terna:
@@ -70,11 +68,11 @@ La DACL es una lista de **ACE** (`Access Control Entry`). Cada ACE es una terna:
 ACE = [ SID del principal ] + [ derecho concedido/denegado ] + [ sobre qué atributo/objeto ]
 ```
 
-Por ejemplo: *«el SID del grupo Help Desk — `ForceChangePassword` — sobre el usuario adunn»*. Cuando `adunn` quiere ser tocado, el sistema recorre su DACL comparando los SID del ACE con los SID del **token** del que intenta el acceso. <mark style="background: #8000E1A6;">Aquí se cierra el círculo: identidad (SID) → token (SID + grupos + privilegios) → DACL del objeto (ACE que casan SID con derechos)</mark>. Todo el abuso de ACLs ([[24 - Primer de abuso de ACLs]]) es encontrar ACE mal puestos que dan a un principal que controlas un derecho peligroso sobre un objetivo valioso.
+Por ejemplo: *«el SID del grupo Help Desk — `ForceChangePassword` — sobre el usuario adunn»*. Cuando `adunn` quiere ser tocado, el sistema recorre su DACL comparando los SID del ACE con los SID del **token** del que intenta el acceso. <mark style="background: #8000E1A6;">Aquí se cierra el círculo: identidad (SID) → token (SID + grupos + privilegios) → DACL del objeto (ACE que casan SID con derechos)</mark>. Todo el abuso de ACLs ([[28 - Primer de abuso de ACLs]]) es encontrar ACE mal puestos que dan a un principal que controlas un derecho peligroso sobre un objetivo valioso.
 
-Hay un segundo tipo de ACE, los **derechos extendidos**, identificados por un GUID en vez de por un bit genérico (`ForceChangePassword`, `DS-Replication-Get-Changes` para [[27 - DCSync|DCSync]], la lectura de LAPS). Por eso al enumerar ACLs con PowerView hace falta `-ResolveGUIDs`: sin él esos derechos aparecen como un GUID ilegible ([[25 - Enumeración de ACLs]]).
+Hay un segundo tipo de ACE, los **derechos extendidos**, identificados por un GUID en vez de por un bit genérico (`ForceChangePassword`, `DS-Replication-Get-Changes` para [[31 - DCSync|DCSync]], la lectura de LAPS). Por eso al enumerar ACLs con PowerView hace falta `-ResolveGUIDs`: sin él esos derechos aparecen como un GUID ilegible ([[29 - Enumeración de ACLs]]).
 
-La otra lista del descriptor, la **SACL** (`System ACL`), no concede acceso: define **qué accesos se auditan**, y es la que genera los eventos `4662`. Para el defensor es la palanca de detección (ver [[37 - Detección y evasión en AD]]); para el atacante, saber que un objeto tiene SACL de lectura significa que tocarlo deja rastro.
+La otra lista del descriptor, la **SACL** (`System ACL`), no concede acceso: define **qué accesos se auditan**, y es la que genera los eventos `4662`. Para el defensor es la palanca de detección (ver [[64 - Detección y evasión en AD]]); para el atacante, saber que un objeto tiene SACL de lectura significa que tocarlo deja rastro.
 
 # Cómo encaja todo
 
