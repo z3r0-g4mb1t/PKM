@@ -35,8 +35,8 @@ $ go install github.com/OJ/gobuster/v3@latest
 # feroxbuster — forced browsing recursivo en Rust
 $ curl -sL https://raw.githubusercontent.com/epi052/feroxbuster/main/install-nix.sh | sudo bash -s $HOME/.local/bin
 
-# wenum — fork mantenido de wfuzz, especializado en fuzzing de parámetros
-$ pipx install git+https://github.com/WebFuzzForge/wenum
+# wfuzz — clásico para fuzzing multi-posición de parámetros (Python)
+$ pipx install wfuzz
 ```
 
 # Cuál usar para qué
@@ -48,7 +48,10 @@ $ pipx install git+https://github.com/WebFuzzForge/wenum
 | `feroxbuster` | *Forced browsing* **recursivo** de contenido no enlazado | Rust, muy rápido; más "navegador forzado" que fuzzer |
 | `wfuzz`/`wenum` | Fuzzing de **parámetros**, múltiples posiciones `FUZZ` a la vez | Muy configurable |
 
-<mark style="background: #FFB8EBA6;">No hay una "mejor": `ffuf` cubre el 90 % de los casos por su flexibilidad</mark>, `feroxbuster` brilla cuando quieres recursión automática, y `wfuzz`/`wenum` cuando necesitas fuzzear varias posiciones simultáneamente. En bug bounty también verás `dirsearch` (Python) y el veterano `dirb`.
+<mark style="background: #FFB8EBA6;">No hay una "mejor": `ffuf` cubre el 90 % de los casos por su flexibilidad</mark>, `feroxbuster` brilla cuando quieres recursión automática, y `wfuzz` (o su fork `wenum`) para fuzzear varias posiciones a la vez. En bug bounty también verás `dirsearch` (Python) y el veterano `dirb`.
+
+> [!warning]+ `wfuzz`/`wenum` son legacy — para parámetros, usa lo vivo
+> <mark style="background: #FFB8EBA6;">`wfuzz` está prácticamente sin mantenimiento, y su fork `wenum` (`WebFuzzForge`) no recibe cambios desde 2023</mark>. Para fuzzear **varias posiciones** simultáneamente, `ffuf` lo hace hoy con sus modos `clusterbomb`/`pitchfork` (ver la [[00 - Introducción a ffuf|referencia de ffuf]]). Y para **descubrir nombres de parámetros**, las herramientas vivas son `x8` y `arjun` ([[19 - Fuzzing de parámetros y valores]]), no `wfuzz`.
 
 > [!info]+ Las wordlists son media herramienta
 > Ninguna de estas tools sirve sin una buena `wordlist`. El estándar es `SecLists`, bajo `/usr/share/seclists/Discovery/Web-Content/`:
@@ -56,6 +59,7 @@ $ pipx install git+https://github.com/WebFuzzForge/wenum
 > - `raft-*-directories.txt` / `raft-*-files.txt` — generadas de datos reales, excelente relación señal/ruido.
 > - `directory-list-2.3-medium.txt` — exhaustiva (220k+), para pasadas profundas.
 > Para tecnologías concretas hay listas dedicadas (`CMS/`, `Web-Content/IIS.txt`, etc.). Elegir la lista adecuada al objetivo importa más que la velocidad de la herramienta.
+> Y el nivel senior: una lista **construida a partir del propio objetivo** (su contenido, su historial, su JS) bate a cualquier genérica → [[30 - Wordlists a medida]].
 
 # El concepto `FUZZ`
 

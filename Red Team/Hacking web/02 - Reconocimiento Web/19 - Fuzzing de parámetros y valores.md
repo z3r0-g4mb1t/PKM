@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Fuzzing
 Descripción: "Tras descubrir rutas, el siguiente objetivo son los parámetros: las variables que transportan información entre el navegador y el servidor"
-Fecha de actualización: 2026-06-02
+Fecha de actualización: 2026-12-03
 Nota previa: "[[18 - Fuzzing recursivo]]"
 Nota siguiente: "[[20 - Fuzzing de vhosts y subdominios]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -98,7 +98,8 @@ Herramientas dedicadas, más potentes que el `ffuf` a pelo:
 
 - `arjun`: descubre parámetros GET/POST/JSON probando en lotes y comparando respuestas — el estándar.
 - `x8`: muy rápido, detecta parámetros que alteran la respuesta de forma sutil.
-- `param-miner` (extensión de Burp): encuentra parámetros y cabeceras ocultas, base de hallazgos como *web cache poisoning*.
+- `param-miner` (extensión de Burp): encuentra parámetros y cabeceras ocultas. Un parámetro **no incluido en la clave de caché** (*unkeyed*) que sí influye en la respuesta es la base del *web cache poisoning*.
+- `ParamSpider`: extrae nombres de parámetros de las [[13 - Web Archives|URLs históricas]] del objetivo sin tocarlo — alimenta una [[30 - Wordlists a medida|wordlist de parámetros a medida]] que bate a la genérica.
 
 Un parámetro oculto que reactive un modo *debug*, permita *mass assignment* (`?role=admin`) o sirva de punto de inyección es un hallazgo de alto impacto.
 

@@ -73,8 +73,8 @@ Found: blog.inlanefreight.com
 - `-d`: dominio objetivo.
 - Cada línea `Found:` es un subdominio que resuelve.
 
-> [!warning]+ Gotcha de versión: `-d` cambió de significado
-> En las últimas versiones de `gobuster`, `-d` define el **retardo** entre peticiones, no el dominio. Para el dominio usa `--do` / `--domain`. Un fallo silencioso aquí hace que el escaneo no enumere nada — comprueba tu versión con `gobuster version`.
+> [!warning]+ Gotcha de versión: el flag del dominio
+> En `gobuster dns` el dominio se pasa con `-d` / `--domain` (verificado en los `manpages` actuales, 3.6+). El lío es que `gobuster` tiene además un flag **global** `--delay`, que en algunas *builds* 3.x reclama el corto `-d` y provoca un choque. Para no depender de la versión, usa **siempre el largo `--domain`** y confirma con `gobuster dns --help`. <mark style="background: #FF5582A6;">(El `--do` que circula por algunos apuntes —el mío incluido en una versión previa— no existe.)</mark>
 
 Vhost (cabecera `Host`, no resuelve DNS) frente a subdominio (resuelve DNS): usa **ambos** contra un objetivo, porque encuentran cosas distintas.
 

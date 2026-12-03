@@ -423,6 +423,13 @@
         "type": "FILES",
         "pattern": "02 - Recursos/🛠️ Tools/05 - Credenciales/John the Ripper/John the Ripper.base",
         "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Red Team/Hacking web/02 - Reconocimiento Web/Mapa de decisión del recon web.canvas",
+        "patternType": "STRICT"
       }
     ],
     "frontMatter": [

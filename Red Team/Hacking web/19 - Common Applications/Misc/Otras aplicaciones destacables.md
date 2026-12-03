@@ -3,9 +3,9 @@ tags:
   - Web/Red-Team
   - Common-Applications
   - Pentesting/Explotacion
-Descripción: "Ninguna lista cubre todas las aplicaciones"
+Descripción: Ninguna lista cubre todas las aplicaciones
 Fecha de actualización: 2026-07-16
-Nota previa: "[[Attacking Applications Connecting to Services]]"
+Nota previa: "[[Ataque a aplicaciones conectadas a servicios]]"
 Nota siguiente: "[[Endurecimiento de aplicaciones]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
@@ -33,7 +33,7 @@ Ninguna lista cubre todas las aplicaciones. <mark style="background: #8000E1A6;"
 > 1. **Identifícala y versiónala** (`nuclei`, `whatweb`, metadatos, cabeceras).
 > 2. **Credenciales por defecto** — casi siempre el primer intento.
 > 3. **Busca la CVE** (`searchsploit`, `nuclei -tags <app>`, NVD).
-> 4. Si no hay CVE, <mark style="background: #FFB86CA6;">abusa de la funcionalidad legítima</mark>: consola de scripts, subida de plugins/plantillas, tareas, o conexión a servicios ([[Attacking Applications Connecting to Services|extraer connection strings]]).
+> 4. Si no hay CVE, <mark style="background: #FFB86CA6;">abusa de la funcionalidad legítima</mark>: consola de scripts, subida de plugins/plantillas, tareas, o conexión a servicios ([[Ataque a aplicaciones conectadas a servicios|extraer connection strings]]).
 
 > [!info]+ Adiciones modernas (post-2021)
 > A la lista de HTB (de 2021) hay que sumar los objetivos calientes de hoy: <mark style="background: #FFB86CA6;">**Atlassian Confluence** (OGNL RCE, CVE-2022-26134 no auth), **Grafana** (LFI, CVE-2021-43798), **ManageEngine** (múltiples RCE), y los appliances de acceso (Ivanti, Citrix, Fortinet)</mark> — todos vectores de red team y bug bounty actuales que siguen la misma lógica: versión → CVE o funcionalidad.

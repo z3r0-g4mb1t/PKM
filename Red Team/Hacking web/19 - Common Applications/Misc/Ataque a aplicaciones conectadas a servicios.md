@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - Common-Applications
   - Pentesting/Explotacion
-Descripción: "Las aplicaciones que se conectan a servicios (bases de datos, LDAP, APIs) llevan connection strings con credenciales"
+Descripción: Las aplicaciones que se conectan a servicios (bases de datos, LDAP, APIs) llevan connection strings con credenciales
 Fecha de actualización: 2026-07-16
-Nota previa: "[[Web Mass Assignment Vulnerabilities]]"
-Nota siguiente: "[[Other Notable Applications]]"
+Nota previa: "[[Vulnerabilidades de Mass Assignment]]"
+Nota siguiente: "[[Otras aplicaciones destacables]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
 ---
@@ -45,4 +45,4 @@ Las credenciales extraídas casi nunca sirven solo para su servicio: probar **pa
 > [!info]+ Herramientas
 > `gdb`+`PEDA`/`gef` (ELF), `dnSpy`/`ILSpy` (.NET), `strings` para un primer barrido rápido, `Get-FileMetaData` para identificar el runtime. La idea transversal con [[01 - Vulnerabilidades web en thick clients|thick clients]]: cualquier secreto embebido en un binario accesible está comprometido.
 
-El módulo no puede cubrir cada aplicación; la metodología es lo que transfiere: [[Other Notable Applications]].
+El módulo no puede cubrir cada aplicación; la metodología es lo que transfiere: [[Otras aplicaciones destacables]].

@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "e05b360fb1531748",
+        "id": "4509724f8bf84da7",
         "type": "tabs",
         "children": [
           {
-            "id": "9c7a0852700f5e4c",
+            "id": "e7a7b303c61786dc",
             "type": "leaf",
             "pinned": true,
             "state": {
@@ -22,8 +22,26 @@
               "icon": "lucide-file",
               "title": "🏡 Home"
             }
+          },
+          {
+            "id": "43864b1cda1f56ae",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Red Team/Hacking web/02 - Reconocimiento Web/Mapa de decisión del recon web.canvas",
+                "viewState": {
+                  "x": -160,
+                  "y": 1180,
+                  "zoom": -1.6766919958339417
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Mapa de decisión del recon web"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -202,44 +220,45 @@
       "homepage:Open homepage": false
     }
   },
-  "active": "a5984c00f83c5aee",
+  "active": "43864b1cda1f56ae",
   "lastOpenFiles": [
-    "Red Team/Pentesting/01 - Footprinting/00 - Principios y metodología de enumeración.md.tmp.22712.cab2770a5bfe",
-    "Red Team/Pentesting/01 - Footprinting/19 - Acceso remoto misceláneo.md",
-    "Red Team/Pentesting/01 - Footprinting/18 - Servicios de gestión y contenedores.md",
-    "Red Team/Pentesting/01 - Footprinting/17 - Data stores NoSQL y caché.md",
-    "CLAUDE.md.tmp.22712.98e2829cbe38",
-    "Red Team/Pentesting/01 - Footprinting/10 - SNMP.md.tmp.22712.728347f27e65",
-    "02 - Recursos/Decisiones estructurales/032 - Overhaul a nivel RTO senior de servicios y protocolos de red.md",
-    "02 - Recursos/Decisiones estructurales/032 - Overhaul a nivel RTO senior de servicios y protocolos de red.md.tmp.22712.2c0f8b960b95",
-    "Red Team/Pentesting/01 - Footprinting/04 - FTP.md",
     "🏡 Home.md",
-    "Red Team/Pentesting/01 - Footprinting/05 - SMB.md",
-    "Redes/Protocolos/FTP (21)/📂🔄 FTP.md",
-    "Red Team/Pentesting/06 - Ataque a servicios comunes/03 - Ataque a FTP.md",
-    "Redes/Protocolos/FTP (21)/📂🚀 TFTP.md",
-    "Red Team/Hacking web/09 - Brute Forcing/00 - Introducción al brute forcing.md",
-    "Red Team/Pentesting/06 - Ataque a servicios comunes/01 - Metodología de ataque a servicios comunes.md",
-    "Red Team/Pentesting/06 - Ataque a servicios comunes/00 - Interacción con servicios comunes.md",
-    "Red Team/OSINT/08 - GEOINT, imágenes y metadatos/00 - GEOINT e IMINT - qué dice una imagen.md",
-    "Red Team/Command and Control (C2)/Command and Control (C2).base",
-    "Red Team/Red-Team.base",
-    "Red Team/Desarrollo ofensivo (GO)/14 - Arsenal y OPSEC/01 - Herramientas del ecosistema Go ofensivo.md",
-    "Red Team/Desarrollo ofensivo (GO)/14 - Arsenal y OPSEC/00 - Arsenal de librerías Go ofensivas.md",
-    "Red Team/Desarrollo ofensivo (GO)/14 - Arsenal y OPSEC/02 - OPSEC del binario Go.md",
-    "Red Team/Desarrollo ofensivo (GO)/00 - Fundamentos/12 - JSON, XML y datos estructurados.md",
-    "Red Team/Desarrollo ofensivo (GO)/00 - Fundamentos/08 - Punteros.md",
-    "Red Team/Desarrollo ofensivo (GO)/00 - Fundamentos/01 - Entorno moderno y módulos.md",
-    "Red Team/Desarrollo ofensivo (GO)/00 - Fundamentos/00 - Por qué Go para el hacking.md",
-    "02 - Recursos/🛠️ Tools/01 - Recon y escaneo/Firewalk/02 - Límites, detección y contramedidas.md",
-    "02 - Recursos/🛠️ Tools/01 - Recon y escaneo/Firewalk/01 - Implementaciones vivas del firewalking.md",
-    "02 - Recursos/🛠️ Tools/01 - Recon y escaneo/BloodHound/00 - BloodHound CE - qué es y arquitectura.md",
-    "02 - Recursos/🛠️ Tools/01 - Recon y escaneo/BloodHound/01 - Recolección con SharpHound.md",
-    "Red Team/Command and Control (C2)/00 - Fundamentos de C2/02 - Canales y protocolos de C2.md.tmp.13540.b749fce10b93",
-    "Red Team/Command and Control (C2)/02 - Detección y caza de C2/Detección de C2.base",
-    "Red Team/Command and Control (C2)/02 - Detección y caza de C2",
-    "Red Team/Command and Control (C2)/01 - Infraestructura de C2/Infraestructura de C2.base",
-    "Red Team/Command and Control (C2)/01 - Infraestructura de C2",
+    "Red Team/Hacking web/02 - Reconocimiento Web/33 - Scope, programa y gestión de datos de recon.md",
+    "Red Team/Hacking web/02 - Reconocimiento Web/32 - Recon visual a escala.md",
+    "Red Team/Hacking web/02 - Reconocimiento Web/Mapa de decisión del recon web.canvas",
+    "Red Team/Hacking web/02 - Reconocimiento Web/31 - Bypass de 403 y 401.md",
+    "Red Team/Hacking web/02 - Reconocimiento Web/30 - Wordlists a medida.md",
+    "Red Team/Hacking web/02 - Reconocimiento Web/29 - Recon de JavaScript.md",
+    "Red Team/Hacking web/02 - Reconocimiento Web/Reconocimiento Web.base",
+    "Red Team/Hacking web/04 - XSS/04 - Descubrimiento de XSS.md",
+    "Red Team/Hacking web/02 - Reconocimiento Web/00 - Reconocimiento web.md.tmp.19728.ac7ab3e07c5b",
+    "Red Team/Hacking web/04 - XSS/02 - XSS Reflejado.md",
+    "Red Team/Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md",
+    "02 - Recursos/Decisiones estructurales/035 - Overhaul senior del Reconocimiento Web y capa operativa (capstone).md",
+    "02 - Recursos/Decisiones estructurales/035 - Overhaul senior del Reconocimiento Web y capa operativa (capstone).md.tmp.19728.84854ac8831f",
+    "CLAUDE.md.tmp.6104.0e1a9654b7d1",
+    "CLAUDE.md.tmp.6104.c7023057f4af",
+    "02 - Recursos/Decisiones estructurales/034 - Expansión AppSec a nivel RTO senior - desyncs, lógica de negocio, identidad, whitebox y encadenamiento.md",
+    "Red Team/Hacking web/Web Pentesting.base.tmp.6104.bf77360e01fb",
+    "Red Team/Hacking web/35 - Whitebox Pentesting/00 - Qué es el whitebox pentesting.md.tmp.6104.ae35601a5671",
+    "Red Team/Hacking web/40 - Encadenamiento de exploits/02 - Del primitivo al impacto demostrable.md",
+    "Red Team/Hacking web/40 - Encadenamiento de exploits/01 - Catálogo de cadenas canónicas.md",
+    "Red Team/Hacking web/40 - Encadenamiento de exploits/00 - Anatomía de una cadena de explotación.md",
+    "Red Team/Hacking web/40 - Encadenamiento de exploits/Encadenamiento de exploits.base",
+    "Red Team/Hacking web/40 - Encadenamiento de exploits",
+    "Red Team/Hacking web/37 - Whitebox Attacks/08 - Arsenal del whitebox attacks.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/07 - Del sink al exploit - caso práctico end-to-end.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/06 - Internals de framework III - Node, Laravel y .NET.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/05 - Internals de framework II - Django, Flask y Rails.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/04 - Internals de framework I - Spring (Java).md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/03 - Sinks peligrosos por lenguaje.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/02 - Variant analysis - de un bug a toda su familia.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/01 - Taint tracking manual - de la source al sink.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/00 - De whitebox pentesting a whitebox attacks.md",
+    "Red Team/Hacking web/37 - Whitebox Attacks/Whitebox Attacks.base",
+    "Red Team/Hacking web/10 - Authentication/Avanzado/19 - WebAuthn, passkeys y MFA moderno.md",
+    "Red Team/Hacking web/10 - Authentication/Avanzado/18 - Gestión de sesión y cookies modernas.md",
+    "Red Team/Hacking web/10 - Authentication/Avanzado/17 - JWT avanzado - inyección de jwk, JWE y psychic signatures.md",
     "03 - Archivos/Images/Vulnerability_assessment/VulnerabilityAssessment_Diagram_05.png",
     "03 - Archivos/Images/Vulnerability_assessment/threat_vulnerability_risk.png",
     "03 - Archivos/Images/Vulnerability_assessment/VulnerabilityAssessment_Diagram_06b.png",

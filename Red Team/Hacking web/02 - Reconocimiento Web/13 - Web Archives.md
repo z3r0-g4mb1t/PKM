@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "Las webs cambian y desaparecen, pero su rastro queda"
-Fecha de actualización: 2026-06-02
+Fecha de actualización: 2026-12-03
 Nota previa: "[[12 - Search Engine Discovery]]"
 Nota siguiente: "[[14 - Automatización del recon]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -37,7 +37,7 @@ No archiva todo: prioriza sitios de valor cultural, histórico o de investigaci�
 > - `waybackurls example.com` y `gau example.com` (getallurls) vuelcan cada URL que el archivo conoce del objetivo, incluidos endpoints muertos y rutas con parámetros.
 > - `waymore` combina varias fuentes (Wayback, Common Crawl, URLScan, VirusTotal) y descarga incluso el contenido archivado.
 >
-> ¿Por qué importa? Esas URLs históricas contienen <mark style="background: #FFB86CA6;">parámetros antiguos (`?id=`, `?file=`, `?redirect=`) que siguen funcionando en el backend pero ya no se enlazan</mark> — candidatos directos a `IDOR`, `SQLi`, `LFI` u `open redirect`—. Filtrar esa lista por parámetros (`gf` patterns) y probarlos es un flujo de bug bounty de altísimo rendimiento.
+> ¿Por qué importa? Esas URLs históricas contienen <mark style="background: #FFB86CA6;">parámetros antiguos (`?id=`, `?file=`, `?redirect=`) que siguen funcionando en el backend pero ya no se enlazan</mark> — candidatos directos a `IDOR`, `SQLi`, `LFI` u `open redirect`—. Filtrar esa lista por parámetros (`gf` patterns) y probarlos es un flujo de bug bounty de altísimo rendimiento. Y esas mismas URLs, troceadas en rutas y nombres de parámetro, construyen [[30 - Wordlists a medida|wordlists a medida del objetivo]].
 
 > [!info]+ La CDX API y otros archivos
 > El Internet Archive expone una API programable (`CDX`) para consultar capturas sin la interfaz:

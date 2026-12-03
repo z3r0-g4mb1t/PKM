@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - ColdFusion
   - Pentesting/Explotacion
-Descripción: "Fijada la versión (ColdFusion 8 en el ejemplo), el primer paso es searchsploit adobe coldfusion para cruzar versión ↔ exploit"
+Descripción: Fijada la versión (ColdFusion 8 en el ejemplo), el primer paso es searchsploit adobe coldfusion para cruzar versión ↔ exploit
 Fecha de actualización: 2026-07-16
 Nota previa: "[[00 - Descubrimiento y enumeración de ColdFusion]]"
-Nota siguiente: "[[IIS Tilde Enumeration]]"
+Nota siguiente: "[[Enumeración de tilde en IIS]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
 ---
@@ -48,4 +48,4 @@ $ python3 50057.py        # → uploads .jsp → nc shell en C:\ColdFusion8\...
 > [!info]+ Modernización: la CVE de 2023
 > Lo anterior es CF8 (viejo). En despliegues actuales, hay dos críticas de 2023 con **mecanismos distintos** (no confundirlas): <mark style="background: #FF5582A6;">**CVE-2023-26360** es *improper access control* (CWE-284) — lectura de ficheros arbitraria que deriva en RCE</mark>, explotada activamente ([CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), ataques a infraestructura gubernamental en 2023); la RCE **no autenticada por deserialización (WDDX)** es otra CVE distinta: **CVE-2023-26359** (mismo boletín APSB23-25) y **CVE-2023-29300** (APSB23-40, julio 2023), ambas CVSS 9.8, en CF 2018/2021; y **CVE-2024-20767** (lectura de ficheros). Herramientas: `searchsploit`, `nuclei -tags coldfusion`, módulos `exploit/multi/http/coldfusion_*` de Metasploit.
 
-Siguiente, una técnica de enumeración específica de IIS: [[IIS Tilde Enumeration]].
+Siguiente, una técnica de enumeración específica de IIS: [[Enumeración de tilde en IIS]].

@@ -11,20 +11,20 @@ Area: "[[OPSEC OSINT.base|OPSEC OSINT]]"
 ---
 El OSINT parece de sentido único —tú miras, el objetivo no— pero no lo es. <mark style="background: #FF5582A6;">Cada plataforma que consultas te ve consultarla</mark>, y algunas se lo cuentan al objetivo. Si investigas a ACME con tu cuenta real de LinkedIn, dejas un patrón —tu perfil visitando a 40 empleados de la misma empresa— que su equipo puede ver y atribuirte. Peor aún en bug bounty o red team contra un adversario capaz: quemar tu identidad real puede costarte la operación, la cuenta o la seguridad personal.
 
-<mark style="background: #ADCCFFA6;">El `OPSEC` del investigador (o **atribución gestionada**, *managed attribution*) es el conjunto de medidas para que tu actividad de recolección no se pueda vincular ni a tu identidad real ni entre sí</mark>. No es paranoia: es la diferencia entre un investigador profesional y un aficionado que se delata en la primera búsqueda.
+<mark style="background: #ADCCFFA6;">El `OPSEC` del investigador (o atribución gestionada, managed attribution) es el conjunto de medidas para que tu actividad de recolección no se pueda vincular ni a tu identidad real ni entre sí</mark>. No es paranoia: es la diferencia entre un investigador profesional y un aficionado que se delata en la primera búsqueda.
 
 # El modelo de las cuatro capas
 
 La atribución gestionada se construye en cuatro capas independientes. Fallar en una compromete todo el conjunto —la cadena es tan fuerte como su eslabón más débil—:
 
-| Capa | Qué protege | Se desarrolla en |
-| - | - | - |
-| **Identidad separada** | Que la actividad no apunte a ti | [[01 - Sock puppets - crear y mantener identidades de investigación\|Sock puppets]] |
-| **Máquina aislada** | Que un enlace/pixel malicioso no infecte tu equipo real | [[02 - Infraestructura de investigación - VM, red y navegador\|VM e infra]] |
-| **Red anonimizada** | Que tu IP real no quede en los logs | [[02 - Infraestructura de investigación - VM, red y navegador\|VM e infra]] |
-| **Conducta disciplinada** | Que no te delates tú mismo (fugas, correlación) | [[03 - Cómo no quemar la operación - fugas y errores comunes\|Fugas y errores]] |
+| **Capa**                | **Qué protege**                                         | **Se desarrolla en**                                                                |
+| ----------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| *Identidad separada*    | Que la actividad no apunte a ti                         | [[01 - Sock puppets - crear y mantener identidades de investigación\|Sock puppets]] |
+| *Máquina aislada*       | Que un enlace/pixel malicioso no infecte tu equipo real | [[02 - Infraestructura de investigación - VM, red y navegador\|VM e infra]]         |
+| *Red anonimizada*       | Que tu IP real no quede en los logs                     | [[02 - Infraestructura de investigación - VM, red y navegador\|VM e infra]]         |
+| *Conducta disciplinada* | Que no te delates tú mismo (fugas, correlación)         | [[03 - Cómo no quemar la operación - fugas y errores comunes\|Fugas y errores]]     |
 
-<mark style="background: #8000E1A6;">La capa que más se descuida y más delata es la cuarta</mark>: la mejor VM y el mejor sock puppet no sirven de nada si buscas al objetivo con tu Google logueado, reutilizas tu avatar de siempre o tu navegador filtra tu zona horaria real.
+<mark style="background: #FFB86CA6;">La capa que más se descuida y más delata es la cuarta</mark>: la mejor *VM* y el mejor sock puppet no sirven de nada si buscas al objetivo con tu Google logueado, reutilizas tu avatar de siempre o tu navegador filtra tu zona horaria real.
 
 # Autorización primero
 

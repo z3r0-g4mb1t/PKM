@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "El crawling manual no escala. Para mapear un sitio entero se automatiza con herramientas que recorren y extraen los datos por ti, dejándote la parte de analizar"
-Fecha de actualización: 2026-06-02
+Fecha de actualización: 2026-12-03
 Nota previa: "[[10 - Crawling web]]"
 Nota siguiente: "[[12 - Search Engine Discovery]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -69,7 +69,7 @@ No todas las claves valen lo mismo. Las que de verdad mueven un pentest:
 > - `SecretFinder` y `trufflehog` buscan claves de API, tokens y secretos *hardcodeados*.
 > - `getJS` / `subjs` recopilan todos los `.js` de un objetivo para procesarlos en lote.
 > - Si el JS está **ofuscado** (minificado, *packed*, obfuscator.io), primero hay que revertirlo para poder leerlo: [[00 - Introducción y código fuente|desofuscación de JavaScript]].
-> Encontrar una clave de AWS o un endpoint de admin en un bundle de JavaScript es un patrón recurrente de bug bounty.
+> Encontrar una clave de AWS o un endpoint de admin en un bundle de JavaScript es un patrón recurrente de bug bounty. El tratamiento senior completo —recolección en masa, `jsluice` sobre AST, *source maps* y *diffing* de bundles entre builds— está en [[29 - Recon de JavaScript]].
 
 > [!info]+ Crawlers modernos *JS-aware*
 > `ReconSpider` y los spiders clásicos no ejecutan JavaScript, así que pierden el contenido de las SPA (React, Vue, Angular). `katana -jc` (con *crawling* de JS) y `gospider` renderizan o parsean el JS para descubrir rutas dinámicas. Para sitios modernos, un crawler que entienda JS es imprescindible.

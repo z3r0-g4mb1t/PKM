@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "El recon manual funciona, pero es lento y propenso a errores"
-Fecha de actualización: 2026-06-02
+Fecha de actualización: 2026-12-03
 Nota previa: "[[13 - Web Archives]]"
 Nota siguiente: "[[15 - Introducción al web fuzzing]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -73,9 +73,9 @@ Reconoces aquí, encadenadas, técnicas de notas anteriores: [[01 - WHOIS|WHOIS]
 
 > [!info]+ El stack de automatización moderno
 > En bug bounty actual conviven dos enfoques:
-> - **Pipeline de herramientas atómicas** (ProjectDiscovery): `subfinder | dnsx | httpx | nuclei`, encadenadas con `anew` (acumula solo lo nuevo) y `notify` (alerta a Slack/Discord). Modular y combinable a tu gusto.
+> - **Pipeline de herramientas atómicas** (ProjectDiscovery): `subfinder | dnsx | httpx | nuclei`, encadenadas con `anew` (acumula solo lo nuevo) y `notify` (alerta a Slack/Discord). Modular y combinable a tu gusto; añade `gowitness`/`httpx -screenshot` para [[32 - Recon visual a escala|triar cientos de hosts de un vistazo]].
 > - **Frameworks orquestadores todo-en-uno**: `reconFTW`, `Osmedeus`, `reNgine` automatizan el flujo completo —subdominios, resolución, fingerprinting, fuzzing, *nuclei*— en un comando, ideales para recon continuo y monitorización de superficie.
-> Para escala masiva, `axiom` distribuye el trabajo entre múltiples VMs efímeras —su uso para evadir *rate-limits* está en [[27 - Evasión en recon y fuzzing]]—.
+> Para escala masiva, `axiom` distribuye el trabajo entre múltiples VMs efímeras —su uso para evadir *rate-limits* está en [[27 - Evasión en recon y fuzzing]]—. El proceso que convierte el pipeline en **recon continuo** —organización de datos, `anew` para *diffing*, scope y elección de programa— vive en [[33 - Scope, programa y gestión de datos de recon]].
 > El escaneo dirigido con `nuclei` se detalla en [[26 - Escaneo dirigido con nuclei]], y el recon de activos en la nube en [[25 - Cloud asset recon]].
 
 > [!warning]+ La automatización da amplitud, no profundidad

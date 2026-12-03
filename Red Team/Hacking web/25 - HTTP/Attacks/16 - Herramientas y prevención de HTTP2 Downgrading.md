@@ -7,7 +7,7 @@ tags:
 Descripción: "Cierre del bloque HTTP/2 y del módulo: cómo detectar el downgrade smuggling con herramientas y la prevención de fondo"
 Fecha de actualización: 2026-07-14
 Nota previa: "[[15 - Más vulnerabilidades HTTP2]]"
-Nota siguiente: ""
+Nota siguiente: "[[17 - Client-side desync y browser-powered desync]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
 ---

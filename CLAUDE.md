@@ -110,10 +110,10 @@ Las certis/áreas futuras (no solo web) siguen esta receta — evita re-improvis
 | 2   | Introduction to Web Applications    | `Hacking web/Web Applications/` *(lo saltamos, no lo tratamos)*                                                      | -                         |
 | 3   | Using Web Proxies                   | `Hacking web/01 - Proxies web/`                                                                                           | Completado                |
 | 4   | Information Gathering – Web Edition | `Hacking web/02 - Reconocimiento Web/` (notas 00-14)                                                                      | Completado                |
-| 5   | Web Fuzzing                         | `Hacking web/02 - Reconocimiento Web/` (notas 15-24, tag `Fuzzing`)                                                       | Completado                |
+| 5   | Web Fuzzing                         | `Hacking web/02 - Reconocimiento Web/` (notas 15-24, tag `Fuzzing`; el área incluye además **net-new 25-28** [cloud/nuclei/evasión/origen tras WAF] y la **capa operativa senior 29-34**: recon de JS, wordlists a medida, bypass 40x, recon visual, scope/datos y **capstone** `34` [playbook + Canvas de árbol de decisión] — ADR 035)                                                       | Completado                |
 | 6   | JavaScript Deobfuscation            | `Hacking web/03 - JavaScript Deobfuscation/` *(crear)*                                                                    | Completado                |
 | 7   | Cross-Site Scripting (XSS)          | `Hacking web/04 - XSS/`                                                                                                   | Completado                |
-| 8   | SQL Injection Fundamentals          | `Hacking web/05 - SQL Injection/1️⃣ Introducción/` (fundamentos DB/SQL en `Ingenieria/Bases de Datos/`)   | Completado                |
+| 8   | SQL Injection Fundamentals          | `Hacking web/05 - SQL Injection/01 - Introducción/` (fundamentos DB/SQL en `Ingenieria/Bases de Datos/`)   | Completado                |
 | 9   | SQLMap Essentials                   | `02 - Recursos/🛠️ Tools/SQLMap/` (herramienta → Tools, NO bajo SQL Injection)                                       | Completado                |
 | 10  | Command Injections                  | `Hacking web/06 - Command Injection/`                                                                                     | Completado                |
 | 11  | File Upload Attacks                 | `Hacking web/07 - File Upload/`                                                                                           | Completado                |
@@ -138,14 +138,14 @@ Las certis/áreas futuras (no solo web) siguen esta receta — evita re-improvis
 | 5 | HTTPs/TLS Attacks | `Hacking web/26 - HTTPs-TLS/` | Completado |
 | 6 | Abusing HTTP Misconfigurations | `Hacking web/25 - HTTP/Misconfigurations/` | Completado |
 | 7 | HTTP Attacks | `Hacking web/25 - HTTP/Attacks/` | Completado |
-| 8 | Blind SQL Injection | `Hacking web/05 - SQL Injection/2️⃣ Nivel avanzado/Blind/` | Completado |
+| 8 | Blind SQL Injection | `Hacking web/05 - SQL Injection/02 - Nivel avanzado/Blind/` | Completado |
 | 9 | Intro to Whitebox Pentesting | `Hacking web/35 - Whitebox Pentesting/` (19 notas 00-18 + `.base`; metodología ASVS 5.0/WSTG/Secure Code Review Cheat Sheet + caso práctico eval injection NodeJS; net-new: `Detección y evasión`, `Arsenal`. **SAST → `Tools/`**: `Semgrep` [+Opengrep, 4 notas] y `CodeQL` [4 notas]. Tags nuevos `Whitebox`, `Code-Injection`. ADR 016) | ✅ Completado (2026-08-01) |
 | 10 | Modern Web Exploitation Techniques | `Hacking web/28 - Modern Exploitation/` (DNS rebinding · second-order · WebSockets · notas 00-17) | Completado |
 | 11 | Introduction to Deserialization Attacks | `Hacking web/36 - Deserialización/` (15 notas 00-14 + `.base`; fundamentos [formato PHP byte a byte + `mangling` de propiedades privadas], PHP [sink/lab, object injection, magic methods→RCE, PHAR, PHPGGC], Python [máquina pickle, object injection+RCE, bypass de filtros, jsonpickle/PyYAML/ruamel]; net-new: `Detección y evasión` + `Defensa` + `Arsenal`. Modernizado a 2026: **OWASP A08:2025** [antes 2021], CWE 5.0, `yaml.load` TypeError desde PyYAML 6.0, `jsonpickle safe=True` no asegura, PHAR vive vía `getMetadata()`, erratas de HTB [PHP7 55,1%→24,5%], PEAS muerto→`fickling`, `gASV`→`gAWV` en pickle 3.14. ADR 027) | ✅ Completado (2026-11-20) |
-| 12 | Whitebox Attacks | `Hacking web/37 - Whitebox Attacks/` *(crear · Level 2 hermano de 35, no anidado — ADR 016; renumerado de 36→37 porque 36 lo ocupa Deserialización)* | Pendiente |
-| 13 | Advanced SQL Injections | `Hacking web/05 - SQL Injection/2️⃣ Nivel avanzado/Advanced/` | Completado |
-| 14 | Advanced Deserialization Attacks | `Hacking web/38 - Deserialización avanzada/` *(crear · Level-2 hermano de 36, no anidado)* | Pendiente |
-| 15 | Parameter Logic Bugs | `Hacking web/Parameter Logic Bugs/` *(crear)* | Pendiente |
+| 12 | Whitebox Attacks | `Hacking web/37 - Whitebox Attacks/` (9 notas 00-08 + `.base`; Level 2 hermano de 35 — ADR 016. Net-new senior: taint tracking manual sink→source, variant analysis + patch-diffing, catálogo de sinks por lenguaje [PHP/Python/Node/Java/.NET/Ruby], internals de framework [Spring+Spring4Shell/SpEL/actuators · Django/Flask/Rails · Node/Laravel/.NET], caso práctico source→sink→PoC, arsenal Semgrep/CodeQL con reglas de variante. ADR 034) | ✅ Completado (2026-12-03) |
+| 13 | Advanced SQL Injections | `Hacking web/05 - SQL Injection/02 - Nivel avanzado/Advanced/` | Completado |
+| 14 | Advanced Deserialization Attacks | `Hacking web/38 - Deserialización avanzada/` (18 notas 00-17 + `.base`; **Java + .NET** — HTB solo cubre .NET [módulo 240]; **Java es net-new puro**: formato/`readObject`, modelo de gadget chain, URLDNS, Commons-Collections paso a paso [CC1/5/6/7 vs versión de lib y JDK], TemplatesImpl/bytecode [JPMS no lo mata si hay Xalan *shaded* · Atredis 2026], JNDI/Log4Shell [trustURLCodebase], Jackson/Fastjson/XStream/SnakeYAML, ysoserial+GadgetProbe, defensa JEP 290; .NET: formatters [BinaryFormatter retirado .NET 9], decompilación dnSpyEx, ObjectDataProvider, TypeConfuseDelegate, **ViewState end-to-end** [machineKey/blacklist3r/`CVE-2025-53690` Sitecore KEV], ysoserial.net, defensa; net-new: detección/evasión + arsenal cross-link a `36/14`. Primer workstream del push AppSec senior · ADR 033) | ✅ Completado (2026-12-03) |
+| 15 | Parameter Logic Bugs | `Hacking web/39 - Lógica de negocio y Parameter Logic Bugs/` (7 notas 00-06 + `.base`; sub-tema net-new de lógica de negocio que cubre los parameter logic bugs: parameter tampering + mass assignment, flujo y máquina de estados, numéricos/moneda/cantidad, límites/descuentos/concurrencia [race de negocio], detección y arsenal. ADR 034) | ✅ Completado (2026-12-03) |
 
 ### Path CPTS (Penetration Tester)
 
@@ -508,6 +508,23 @@ Enriquecimiento **auto-dirigido** (no sale de un path HTB): el vault solo tenía
 - **Marco legal**: el OSINT de datos personales **es tratamiento** bajo RGPD aunque el dato sea público; frontera penal en acceso ilícito (art. 197 bis CP) y uso de datos robados (197.2); jurisprudencia de scraping (hiQ, Meta v. Bright Data 2024). Las notas de brechas/dark web llevan avisos reforzados: observar/reportar, no descargar/usar fuera de alcance.
 - **Pendiente de cierre** (no ejecutado por límite de uso): auditoría `pkm-structure-audit` formal del área y decisión sobre entrada de OSINT en `📋 Temario.md` como bloque de estudio (no es certificación).
 
+### Área net-new: AppSec a nivel RTO senior (ADR 034)
+
+Expansión **auto-dirigida** de `Red Team/Hacking web/` para llevar el AppSec a nivel Red Team Operator senior (no junior), tras una auditoría dirigida con sesgo a 4 fronteras (whitebox/code review · identidad moderna · clase HTTP avanzada · lógica y encadenamiento). La cobertura existente estaba ya sólida y current (verificado: JWT alg-confusion, GraphQL, smuggling clásico); el salto fue **net-new de profundidad**, en modo *append* (cero ruptura de cadenas). Continúa el push arrancado en ADR 033 (deserialización avanzada).
+
+| Frontera | Dónde | Contenido |
+| - | - | - |
+| Clase HTTP — desyncs modernos | `25 - HTTP/Attacks/` (17-19) | client-side/browser-powered desync · 0.CL, CL.0 y doble desync (*HTTP/1.1 Must Die*, Kettle BH/DEF CON 2025) · response queue poisoning + pause-based + H2.CL/H2.TE |
+| Clase HTTP — cache | `25 - HTTP/Misconfigurations/` (18) | Web Cache Deception (Doyhenard, *Gotta cache 'em all*, DEF CON 32 2024; distinta del poisoning) |
+| Identidad moderna | `10 - Authentication/Avanzado/` (15-19) | OIDC · ataques OIDC + OAuth 2.1 (RFC 9700/9207) · JWT avanzado (jwk-injection, JWE, psychic signatures CVE-2022-21449, kid-injection) · sesión/cookies modernas (`__Host-`, SameSite bypass, DPoP) · WebAuthn/passkeys |
+| Whitebox / code review | `37 - Whitebox Attacks/` (CWEE #12) | ver tabla CWEE |
+| Lógica y parameter logic | `39 - Lógica de negocio y Parameter Logic Bugs/` (CWEE #15) | ver tabla CWEE |
+| Encadenamiento | `40 - Encadenamiento de exploits/` (00-02 + `.base`) | anatomía de cadena · catálogo de cadenas canónicas (SSRF→metadata, redirect→OAuth, XSS→ATO, XXE→SSRF→RCE…) · del primitivo al impacto demostrable |
+
+Fix de paso: el Level-1 `Web Pentesting.base` hardcodea `familia`/`certificación` por nº de carpeta → añadidos 37/39/40 y corregido que **38 Deserialización avanzada** caía en "Sin clasificar"/CWES (→ Inyección server-side / CWEE).
+
+**Seguimiento estructural ejecutado al cierre (2026-12-03, sobre "termina con lo que queda")**: (1) carpetas emoji `05 - SQL Injection/1️⃣ Introducción`→`01 - Introducción` y `2️⃣ Nivel avanzado`→`02 - Nivel avanzado` (API `renameFile`, convención ADR 017; bases internos Area-based intactos, literales de ruta en Temario/CLAUDE.md corregidos); (2) 4 de las 5 notas de `19 - Common Applications/Misc/` traducidas al español (`IIS Tilde Enumeration`→`Enumeración de tilde en IIS`, etc.) — se mantiene en inglés el **puente intencional** `Attacking LDAP`, cuyo `prev`/`next` se reescribieron solos; 0 wikilinks colgando; (3) `📋 Temario.md` ticado (CWEE #12/#14/#15 — #14 Deserialización avanzada estaba sin marcar pese a existir desde ADR 033); (4) validación mecánica corrida (`dev:errors` limpio, `Area`+cadenas verificadas por `Grep`, caché de Dataview tirada y refrescada tras los renames). **Sin deuda pendiente de este push.**
+
 ## Convenciones de nota
 
 > **Fuente autoritativa: skill `pkm-note-format`** — frontmatter, glosario de colores con ejemplos, callouts, bloques de código (lenguaje declarado siempre), enlaces, imágenes, voz/estilo y checklist final. Se activa al crear/editar cualquier nota. Aquí queda solo lo esencial (siempre en contexto); el detalle vive en la skill.
@@ -662,7 +679,7 @@ Cuando un tema supera ~15 sub-temas, añadir una vista con `groupBy` sobre una *
 ### Gotchas verificados contra Obsidian (2026-07-29)
 
 - **`file.name` de un `.base` incluye la extensión.** `file.name != "Web Pentesting"` **no excluye nada** — hay que escribir `!= "Web Pentesting.base"`. Los 8 Level 1 se autolistaban por esto.
-- **`base:query` del CLI no indexa ficheros `.base`**, solo `.md`: cualquier vista Level 0/1 devuelve `[]` por CLI aunque funcione en la app. **Validar Level 0/1 con `dev:screenshot`**, Level 2 con `base:query`.
+- **`base:query` del CLI no indexa ficheros `.base`**, solo `.md`: cualquier vista Level 0/1 devuelve `[]` por CLI aunque funcione en la app. **Validar Level 0/1 con `dev:screenshot`**, Level 2 con `base:query`. ⚠️ **Verificado 2026-12-03: `base:query` ya no existe en el CLI actual** (sale exit `127` incluso sobre `XSS.base`/`Notas`). Validación de un Level 2 sin él: `dev:errors` (limpio ⇒ fórmulas y `.base` parsean) + comprobar el `Area` de las notas con `Grep` (es la invariante real del filtro `Area == link(...)`). Y: los subcomandos del CLI dependen del PATH del perfil — una llamada `Bash` en sub-shell paralela puede dar `127`; invocar el binario por **ruta completa** (`C:\Users\z3r0\AppData\Local\Programs\Obsidian\obsidian`) lo evita.
 - **Tras editar ficheros fuera de Obsidian hay que ejecutar `obsidian command id="app:reload"`** (+ ~20 s) antes de validar: el caché de metadatos devuelve conteos obsoletos.
 - **Abrir un `.base` en la app puede reescribirlo** (normaliza `columnSize`, reordena `groupBy`). No editarlo por fuera mientras está abierto.
 - En fórmulas, la propiedad de la nota es `note["Fecha de actualización"]` (**no** `this[...]`). Antigüedad: `(now() - note["Fecha de actualización"]).days.round(0)`; guardar con `if(file.hasProperty(...), ..., "")`.

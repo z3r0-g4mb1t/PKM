@@ -124,14 +124,14 @@ En pausa. Web Pentesting avanzado.
 - [x] 05 · HTTPs/TLS Attacks — `Hacking web/26 - HTTPs-TLS/`
 - [x] 06 · Abusing HTTP Misconfigurations — `Hacking web/25 - HTTP/Misconfigurations/`
 - [x] 07 · HTTP Attacks — `Hacking web/25 - HTTP/Attacks/`
-- [x] 08 · Blind SQL Injection — `Hacking web/05 - SQL Injection/2️⃣ Nivel avanzado/Blind/`
+- [x] 08 · Blind SQL Injection — `Hacking web/05 - SQL Injection/02 - Nivel avanzado/Blind/`
 - [x] 09 · Intro to Whitebox Pentesting — `Hacking web/35 - Whitebox Pentesting/` (19 notas) + `Tools/{Semgrep,CodeQL}/`
 - [x] 10 · Modern Web Exploitation Techniques — `Hacking web/28 - Modern Exploitation/`
 - [x] 11 · Introduction to Deserialization Attacks — `Hacking web/36 - Deserialización/` (15 notas)
-- [ ] 12 · Whitebox Attacks — `Hacking web/37 - Whitebox Attacks/` (crear)
-- [x] 13 · Advanced SQL Injections — `Hacking web/05 - SQL Injection/2️⃣ Nivel avanzado/Advanced/`
-- [ ] 14 · Advanced Deserialization Attacks — `Hacking web/Deserialization/Advanced/` (crear)
-- [ ] 15 · Parameter Logic Bugs — `Hacking web/Parameter Logic Bugs/` (crear)
+- [x] 12 · Whitebox Attacks — `Hacking web/37 - Whitebox Attacks/` (9 notas) ✅ 2026-12-03
+- [x] 13 · Advanced SQL Injections — `Hacking web/05 - SQL Injection/02 - Nivel avanzado/Advanced/`
+- [x] 14 · Advanced Deserialization Attacks — `Hacking web/38 - Deserialización avanzada/` (18 notas, Java+.NET) ✅ 2026-12-03
+- [x] 15 · Parameter Logic Bugs — `Hacking web/39 - Lógica de negocio y Parameter Logic Bugs/` (7 notas) ✅ 2026-12-03
 
 ## CAPE · Active Directory Penetration Tester
 
@@ -190,7 +190,7 @@ Estados: `[ ]` pendiente · `[/]` en progreso · `[x]` hecha · `[-]` cancelada.
 - [ ] Semana 5 · CPTS · Web I: Proxies, Ffuf, Brute Forcing, SQLi + CWEE Blind SQLi [[SQL Injection.base|SQL Injection]] 🛫 2026-12-07 📅 2026-12-13 🔼 [esfuerzo:: 22h]
 - [ ] Semana 6 · CPTS · Web II: SQLMap, XSS, File Inclusion + CWEE Advanced XSS & CSRF [[XSS.base|XSS]] 🛫 2026-12-14 📅 2026-12-20 🔼 [esfuerzo:: 23h]
 - [ ] Semana 7 · CPTS · Web III: Command Injection, File Upload y Web Attacks (festivos) [[Web Attacks.base|Web Attacks]] 🛫 2026-12-21 📅 2026-12-27 🔼 [esfuerzo:: 20h]
-- [/] Semana 8 · CPTS · Attacking Common Applications (festivos) [[Common Applications.base|Common Applications]] 🛫 2026-12-28 📅 2027-01-03 🔼 [esfuerzo:: 21h]
+- [ ] Semana 8 · CPTS · Attacking Common Applications (festivos) [[Common Applications.base|Common Applications]] 🛫 2026-12-28 📅 2027-01-03 🔼 [esfuerzo:: 21h]
 - [ ] Semana 9 · CPTS · Pivoting y túneles + escalada Linux [[Pivoting y túneles.base|Pivoting y túneles]] 🛫 2027-01-04 📅 2027-01-10 ⏫ [esfuerzo:: 16h]
 - [ ] Semana 10 · CPTS · Active Directory (1/2): enumeración y credenciales [[AD Enumeración.base|AD Enumeración]] 🛫 2027-01-11 📅 2027-01-17 ⏫ [esfuerzo:: 19h]
 - [ ] Semana 11 · CPTS · Active Directory (2/2): ACLs, escalada, movimiento y trusts [[AD Escalada y movimiento.base|AD Escalada y movimiento]] 🛫 2027-01-18 📅 2027-01-24 ⏫ [esfuerzo:: 19h]

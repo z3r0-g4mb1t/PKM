@@ -1,0 +1,61 @@
+views:
+  - type: table
+    name: Notas
+    filters: Area == link("Deserialización avanzada.base", "Deserialización avanzada")
+    order:
+      - file.name
+      - file.tags
+      - Fecha de actualización
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 440
+      file.tags: 440
+      note.Fecha de actualización: 150
+  - type: table
+    name: Java
+    filters:
+      and:
+        - Area == link("Deserialización avanzada.base", "Deserialización avanzada")
+        - file.name < "09"
+    order:
+      - file.name
+      - Descripción
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 420
+      note.Descripción: 520
+  - type: table
+    name: .NET
+    filters:
+      and:
+        - Area == link("Deserialización avanzada.base", "Deserialización avanzada")
+        - file.name >= "09"
+        - file.name < "16"
+    order:
+      - file.name
+      - Descripción
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 420
+      note.Descripción: 520
+  - type: table
+    name: Defensa y operativa
+    filters:
+      and:
+        - Area == link("Deserialización avanzada.base", "Deserialización avanzada")
+        - file.name >= "16"
+    order:
+      - file.name
+      - Descripción
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 420
+      note.Descripción: 520

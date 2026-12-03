@@ -1,8 +1,7 @@
 views:
   - type: table
     name: Notas
-    filters:
-      Area == link("AD Enumeración.base", "Enumeración")
+    filters: Area == link("AD Enumeración.base", "Enumeración")
     order:
       - file.name
       - Descripción

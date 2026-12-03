@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Fuzzing
 Descripción: "Las aplicaciones web tienen directorios y archivos que no se enlazan en ninguna parte del interfaz"
-Fecha de actualización: 2026-06-02
+Fecha de actualización: 2026-12-03
 Nota previa: "[[16 - Herramientas de fuzzing]]"
 Nota siguiente: "[[18 - Fuzzing recursivo]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -50,7 +50,7 @@ Aquí `ffuf` descubrió el directorio `w2ksvrus` (código `301`, *Moved Permanen
 > | `405` | Method Not Allowed | Existe, pero ese método HTTP no se permite — prueba otros verbos |
 > | `500` | Error interno | El recurso rompe algo — posible bug |
 >
-> Un `403` o un `401` confirman que la ruta existe aunque no puedas verla: candidatos a *bypass* (`/admin/` vs `/admin/.`, cabeceras `X-Original-URL`, etc.).
+> Un `403` o un `401` confirman que la ruta existe aunque no puedas verla: candidatos a *bypass* (`/admin/` vs `/admin/.`, cabeceras `X-Original-URL`, etc.) → el catálogo completo de técnicas en [[31 - Bypass de 403 y 401]].
 
 # File fuzzing
 

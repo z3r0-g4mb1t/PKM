@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "La fuerza bruta adivina subdominios uno a uno"
-Fecha de actualización: 2026-06-02
+Fecha de actualización: 2026-12-03
 Nota previa: "[[03 - Enumeración DNS con dig]]"
 Nota siguiente: "[[05 - Enumeración de subdominios]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -66,6 +66,20 @@ $ dig axfr @ns2.example.com example.com
 ```
 
 Herramientas como `dnsrecon -d dominio -t axfr`, `dnsenum` y `fierce` <mark style="background: #ADCCFFA6;">automatizan</mark> este "probar `AXFR` en todos los `NS`" por ti.
+
+# Cuando el AXFR está cerrado: *zone walking* por DNSSEC
+
+Que el `AXFR` esté bien cerrado no siempre significa que la zona sea privada. <mark style="background: #ADCCFFA6;">Si el dominio usa `DNSSEC` con registros `NSEC`, se puede reconstruir la zona entera sin transferencia</mark>. `NSEC` (*Next Secure*) existe para probar **de forma firmada** que un nombre no existe, y para ello cada registro apunta al **siguiente nombre** de la zona en orden canónico, formando una cadena circular. Recorrer esa cadena —*zone walking*— enumera todos los nombres:
+
+```shell-session
+$ ldns-walk @ns1.example.com example.com      # caso NSEC: la zona entera en claro
+$ dnsrecon -d example.com -t zonewalk
+```
+
+- <mark style="background: #FFB86CA6;">`NSEC` es el caso regalado</mark>: la cadena se sigue sin crackear nada y devuelve la lista completa, igual que un `AXFR` pero por la puerta de atrás.
+- <mark style="background: #FFB8EBA6;">`NSEC3` lo complica a propósito</mark>: en vez del nombre siguiente en claro publica su **hash** (`SHA-1` salado e iterado). No enumeras directamente, pero sí **recoges todos los hashes** y los crackeas *offline* contra una wordlist (`nsec3map` —mantenido—, el clásico `nsec3walker`, o `hashcat -m 8300`), porque el espacio de nombres DNS es corto y predecible.
+
+Comprueba si la zona está firmada: `dig +dnssec DNSKEY example.com`. Si al pedir un nombre inexistente (`dig +dnssec noexiste.example.com`) aparecen registros `NSEC`/`NSEC3`, el *zone walking* está sobre la mesa.
 
 # Remediación
 

@@ -7,9 +7,7 @@ Descripción: "SMB de 0: protocolo cliente-servidor de ficheros/IPC, dialectos S
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
-
-<mark style="background: #ADCCFFA6;">`SMB` (*Server Message Block*) es un protocolo **cliente-servidor** de capa de aplicación que regula el acceso a recursos compartidos de red</mark>: ficheros, directorios, impresoras, y —lo que más nos interesa al atacar— **comunicación entre procesos** (*IPC*, *Inter-Process Communication*). Es el pilar sobre el que Windows comparte ficheros y sobre el que Active Directory ejecuta buena parte de su administración remota. Entenderlo bien no es opcional: <mark style="background: #FFB86CA6;">la mitad de un pentest de red interna transcurre hablando SMB</mark>.
+<mark style="background: #ADCCFFA6;">`SMB` (Server Message Block) es un protocolo cliente-servidor de capa de aplicación que regula el acceso a recursos compartidos de red</mark>: ficheros, directorios, impresoras, y —lo que más nos interesa al atacar— **comunicación entre procesos** (*IPC*, *Inter-Process Communication*). Es el pilar sobre el que Windows comparte ficheros y sobre el que Active Directory ejecuta buena parte de su administración remota. Entenderlo bien no es opcional: <mark style="background: #FFB86CA6;">la mitad de un pentest de red interna transcurre hablando SMB</mark>.
 
 Funciona con un modelo **petición-respuesta**: el cliente abre una conexión TCP, manda una petición SMB (abre un fichero, lista un directorio, llama a una función remota) y el servidor responde. Sobre esa mecánica simple se construye todo lo demás.
 
@@ -17,14 +15,14 @@ Funciona con un modelo **petición-respuesta**: el cliente abre una conexión TC
 
 SMB nació a mediados de los 80 (IBM/Microsoft, sobre LAN Manager y OS/2) y Microsoft lo ha mantenido **retrocompatible** durante cuarenta años: un equipo nuevo sabe hablar con uno viejo negociando el **dialecto** común más alto. Esa retrocompatibilidad es precisamente la fuente de los problemas de seguridad.
 
-| Dialecto | Aparece en | Nota de seguridad |
-| - | - | - |
-| **SMB 1.0 / CIFS** | Windows hasta 7/2008, legacy | <mark style="background: #FF5582A6;">Obsoleto y peligroso</mark>. Vector de `EternalBlue`/WannaCry (MS17-010). **Debe estar desactivado** (lo está por defecto desde Win10 1709). |
-| **SMB 2.0 / 2.1** | Vista/2008, 7/2008 R2 | Rediseño: de ~100 comandos a 19, *compounding* de peticiones, mejor rendimiento. |
-| **SMB 3.0 / 3.0.2 / 3.1.1** | Win8/2012 → Win11/2025 | Cifrado extremo a extremo (AES), *pre-authentication integrity* (3.1.1), firma más robusta. |
+| **Dialecto**              | **Aparece en**               | **Nota de seguridad**                                                                                                                                                             |
+| ------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| *SMB 1.0 / CIFS*          | Windows hasta 7/2008, legacy | <mark style="background: #FF5582A6;">Obsoleto y peligroso</mark>. Vector de `EternalBlue`/WannaCry (MS17-010). **Debe estar desactivado** (lo está por defecto desde Win10 1709). |
+| *SMB 2.0 / 2.1*           | Vista/2008, 7/2008 R2        | Rediseño: de ~100 comandos a 19, *compounding* de peticiones, mejor rendimiento.                                                                                                  |
+| *SMB 3.0 / 3.0.2 / 3.1.1* | Win8/2012 → Win11/2025       | Cifrado extremo a extremo (AES), *pre-authentication integrity* (3.1.1), firma más robusta.                                                                                       |
 
 > [!important]+ CIFS no es "otra cosa", es SMB1
-> Verás "CIFS" (*Common Internet File System*) usado como sinónimo de SMB. <mark style="background: #ADCCFFA6;">CIFS es en realidad **el dialecto concreto de SMB1** que Microsoft publicó en los 90</mark>. Cuando un sistema o un montaje Linux (`mount -t cifs`) habla "CIFS" normalmente negocia igualmente un dialecto SMB2/3 moderno — el nombre quedó por inercia. No te confunda: SMB1 = CIFS = legacy a desactivar.
+> Verás "CIFS" (*Common Internet File System*) usado como sinónimo de SMB. <mark style="background: #ADCCFFA6;">CIFS es en realidad el dialecto concreto de SMB1 que Microsoft publicó en los 90</mark>. Cuando un sistema o un montaje Linux (`mount -t cifs`) habla "CIFS" normalmente negocia igualmente un dialecto SMB2/3 moderno — el nombre quedó por inercia. No te confunda: <mark style="background: #FF5582A6;">SMB1 = CIFS = legacy a desactivar</mark>.
 
 # Puertos: NetBIOS vs SMB directo
 

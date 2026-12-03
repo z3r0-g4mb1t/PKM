@@ -90,7 +90,7 @@ Según **quién** usa CL y quién TE, hay tres variantes clásicas:
 Según la discrepancia: <mark style="background: #FFB86CA6;">robo de datos de otros usuarios, secuestro de sus peticiones, XSS masivo, envenenamiento de [[01 - Introducción a Web Cache Poisoning|caché]], y **bypass de WAF**</mark> (cuelas una petición prohibida "escondida" dentro de una permitida).
 
 > [!info] Contexto: la era Kettle y los desyncs modernos
-> El request smuggling lo resucitó **James Kettle** con *HTTP Desync Attacks* (2019). El material de HTB cubre lo clásico (CL.TE/TE.CL/TE.TE), pero desde entonces han aparecido vectores que veremos en la [[11 - Explotación de Request Smuggling|explotación]]: **CL.0** (el back-end ignora el CL), **client-side desync** y **browser-powered desync** (2022, explotables **sin** proxy intermedio, desde el propio navegador de la víctima), y el smuggling sobre [[13 - Introducción a HTTP2|HTTP/2]]. Es de los campos mejor pagados en bug bounty porque un solo desync afecta a **todos** los usuarios.
+> El request smuggling lo resucitó **James Kettle** con *HTTP Desync Attacks* (2019). El material de HTB cubre lo clásico (CL.TE/TE.CL/TE.TE), pero desde entonces han aparecido vectores que desarrollan las notas siguientes: [[17 - Client-side desync y browser-powered desync|client-side y browser-powered desync]] (2022, explotables **sin** proxy intermedio), [[18 - Desync a nivel de conexión - 0.CL, CL.0 y el doble desync|0.CL/CL.0 y el doble desync]] (*HTTP/1.1 Must Die*, 2025), [[19 - Response queue poisoning y pause-based desync|response queue poisoning]], y el smuggling sobre [[13 - Introducción a HTTP2|HTTP/2]]. Es de los campos mejor pagados en bug bounty porque un solo desync afecta a **todos** los usuarios.
 
 ## Referencias
 

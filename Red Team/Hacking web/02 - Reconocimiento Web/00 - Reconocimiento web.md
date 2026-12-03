@@ -5,12 +5,15 @@ tags:
   - Recon
   - Tipo/Introduccion
 Descripción: El reconocimiento web (web reconnaissance) es la recopilación sistemática y metódica de información sobre un sitio o aplicación web objetivo
-Fecha de actualización: 2026-11-08
+Fecha de actualización: 2026-12-03
 Nota previa:
 Nota siguiente: "[[01 - WHOIS]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
 <mark style="background: #ADCCFFA6;">El reconocimiento web (`web reconnaissance`) es la recopilación sistemática y metódica de información sobre un sitio o aplicación web objetivo</mark>. Es la fase preparatoria que precede a cualquier análisis o explotación: define **qué** vas a atacar antes de plantearte el **cómo**. En la metodología del pentest se encuadra dentro de la fase `Information Gathering`, y en bug bounty es —sin discusión— la actividad que más separa a un cazador mediocre de uno rentable: <mark style="background: #FF5582A6;">cada activo que el objetivo expuso por descuido y olvidó es un punto de entrada que el resto de cazadores aún no ha mirado</mark>.
+
+> [!important]+ ¿Primera vez ante este objetivo? Empieza por el mapa
+> Esta nota explica **qué es** el recon y cómo encaja cada pieza. Cuando ya estés **delante de una web real** y quieras saber *qué hacer y en qué orden según lo que vayas obteniendo*, salta al [[34 - Playbook y árbol de decisión del recon web|playbook y árbol de decisión]] (con su [[Mapa de decisión del recon web.canvas|mapa visual]]): es el índice operativo de toda la fase, enlazado a cada técnica. Vuelve aquí para el **porqué**; usa el mapa para el **cómo**.
 
 > [!info]+ Recon web ≠ OSINT como disciplina
 > Esta área cubre el recon **técnico de web**. La disciplina **OSINT** completa —personas, SOCMINT, empresas, brechas, GEOINT, dark web, OPSEC del investigador— vive en su propia área: [[OSINT.base|OSINT]]. Se cruzan (el [[OSINT de infraestructura.base|OSINT de infraestructura]] enlaza aquí), pero el grueso del OSINT humano/social no es web.
@@ -71,14 +74,21 @@ En la práctica la separación activo/pasivo no es una pared, sino un gradiente.
 > [!info]+ Recon continuo en bug bounty
 > En programas grandes la superficie de ataque cambia a diario: nuevos subdominios, despliegues, *staging* expuesto. Los cazadores serios automatizan el recon (`amass`, `subfinder`, `httpx`, `nuclei`) y lo ejecutan en bucle para detectar activos nuevos en cuanto aparecen —a menudo el bug está en el subdominio que se desplegó ayer y nadie revisó—. La automatización se trata en [[14 - Automatización del recon]].
 
-# Cómo se organiza este tema
+# El embudo del recon — el modelo mental
 
-Este sub-tema recorre el recon web de lo más pasivo a lo más activo, y termina entrando en el **fuzzing** como forma avanzada de descubrimiento de contenido:
+Lo que vuelve esta fase **confusa** no es la dificultad de cada técnica, sino la falta de un **orden mental**: son muchas herramientas y casos de uso, y ante una web real cuesta saber por dónde empezar. El antídoto es ver el recon como un **embudo** que va de lo ancho y barato (preguntar a terceros) a lo estrecho y caro (tocar el objetivo), donde <mark style="background: #8000E1A6;">la salida de cada etapa es la entrada de la siguiente</mark>:
 
-1. **Inteligencia de dominio** — [[01 - WHOIS]] (registro) y la familia DNS: [[02 - DNS - fundamentos]], [[03 - Enumeración DNS con dig]], [[04 - Transferencias de zona DNS]].
-2. **Expansión de superficie** — [[05 - Enumeración de subdominios]], [[06 - Fuerza bruta de subdominios]], [[07 - Certificate Transparency logs]] y [[08 - Virtual Hosts]].
-3. **Caracterización del objetivo** — [[09 - Fingerprinting web]], [[10 - Crawling web]] y [[11 - Spidering con Scrapy]].
-4. **Fuentes externas y automatización** — [[12 - Search Engine Discovery]], [[13 - Web Archives]] y el [[14 - Automatización del recon|encadenado de todo el pipeline]].
-5. **Fuzzing** — la evolución activa del recon: forzar al servidor a revelar directorios, parámetros, *vhosts* y endpoints de API que no enlaza en ninguna parte. Empieza en [[15 - Introducción al web fuzzing]].
+| # | Etapa | Qué produce | Dónde |
+| - | - | - | - |
+| 0 | **Scope y semilla** | el conjunto de dominios/IPs que SÍ puedes tocar | [[33 - Scope, programa y gestión de datos de recon\|scope]] |
+| 1 | **Inteligencia de dominio** | quién, dónde y sobre qué infraestructura vive el objetivo | [[01 - WHOIS\|WHOIS/RDAP]] · [[02 - DNS - fundamentos\|DNS]] ([[03 - Enumeración DNS con dig\|dig]], [[04 - Transferencias de zona DNS\|AXFR]]) |
+| 2 | **Expansión de superficie** | la lista completa de hosts | [[05 - Enumeración de subdominios\|subs]] · [[07 - Certificate Transparency logs\|CT]] · [[08 - Virtual Hosts\|vhosts]] · [[25 - Cloud asset recon\|cloud]] |
+| 3 | **Resolución y sondeo** | de esa lista, qué resuelve y qué sirve HTTP de verdad | `dnsx` → `httpx` (en [[06 - Fuerza bruta de subdominios\|06]]) |
+| 4 | **Caracterización** | qué tecnología corre en cada host vivo | [[09 - Fingerprinting web\|fingerprint]] · [[10 - Crawling web\|crawling]]/[[11 - Spidering con Scrapy\|spidering]] · [[29 - Recon de JavaScript\|JS]] · [[32 - Recon visual a escala\|visual]] |
+| 5 | **Descubrimiento forzado (fuzzing)** | rutas, parámetros, vhosts y endpoints que nadie enlaza | [[15 - Introducción al web fuzzing\|fuzzing]] · [[30 - Wordlists a medida\|wordlists]] · [[31 - Bypass de 403 y 401\|40x]] |
+| 6 | **Escaneo dirigido** | de todo lo anterior, qué tiene vulnerabilidades conocidas | [[26 - Escaneo dirigido con nuclei\|nuclei]] |
+| 7 | **Validación** | separar el hallazgo real del ruido antes de reportar | [[22 - Validación de hallazgos\|validación]] |
 
-La primera parada es el protocolo `WHOIS`: la vía más rápida para saber quién está detrás de un dominio y qué infraestructura lo sostiene.
+Dos ejes **cruzan** todo el embudo en vez de ocupar una etapa: la **evasión** cuando hay WAF/CDN/rate-limit ([[27 - Evasión en recon y fuzzing|volumen y huella]] y [[28 - Origen real tras WAF, CDN y balanceadores|origen real]]) y el **recon continuo**, porque la superficie cambia a diario y el bug suele estar en lo que se desplegó ayer ([[14 - Automatización del recon|automatización]] y [[33 - Scope, programa y gestión de datos de recon|diffing]]). Las fuentes externas de apoyo —[[12 - Search Engine Discovery|buscadores/dorking]] y [[13 - Web Archives|archivos históricos]]— alimentan sobre todo las etapas 2, 4 y 5.
+
+Las notas de este sub-tema siguen ese orden, de lo más pasivo a lo más activo, y rematan con el [[34 - Playbook y árbol de decisión del recon web|playbook]] que lo encadena todo en un árbol de decisión. La primera parada es el protocolo `WHOIS`: la vía más rápida para saber quién está detrás de un dominio y qué infraestructura lo sostiene.

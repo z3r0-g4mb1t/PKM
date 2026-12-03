@@ -26,7 +26,7 @@ Si además el endpoint de compra **no** tiene rate-limiting (sufre [[04 - Unrest
 
 # El patrón general (más allá del lab)
 
-Los *sensitive business flows* son el terreno del **abuso de lógica de negocio**, muy rentable y casi invisible a los escáneres porque cada petición es "válida". Ejemplos reales de bug bounty:
+Los *sensitive business flows* son el terreno del **abuso de lógica de negocio** (sub-tema dedicado: [[00 - Introducción a la lógica de negocio|Lógica de negocio y Parameter Logic Bugs]]), muy rentable y casi invisible a los escáneres porque cada petición es "válida". Ejemplos reales de bug bounty:
 
 - **Scalping / hoarding**: comprar todo el stock de un producto limitado para revender.
 - **Abuso de cupones / referidos**: crear cuentas en masa para acumular créditos de bienvenida o bonos de referido.

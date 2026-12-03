@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - LDAP
   - Pentesting/Explotacion
-Descripción: "LDAP es el protocolo para acceder a servicios de directorio (usuarios, grupos, equipos)"
+Descripción: LDAP es el protocolo para acceder a servicios de directorio (usuarios, grupos, equipos)
 Fecha de actualización: 2026-07-16
-Nota previa: "[[IIS Tilde Enumeration]]"
-Nota siguiente: "[[Web Mass Assignment Vulnerabilities]]"
+Nota previa: "[[Enumeración de tilde en IIS]]"
+Nota siguiente: "[[Vulnerabilidades de Mass Assignment]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
 ---
@@ -49,4 +49,4 @@ $ ldapsearch -H ldap://host:389 -D "cn=admin,dc=example,dc=com" -w secret123 -b 
 > [!info]+ Modernización
 > El caso **Redash** (`GHSL-2024-009`) del [[05 - Arsenal de herramientas LDAP|arsenal LDAP]] prueba que la LDAP injection en apps corporativas sigue **muy viva** (ojo: el caso Ivanti EPMM de 2025 que a veces se cita junto a él **no** es LDAP injection, sino EL injection — ver la nota del arsenal). Ante cualquier app con login "domain account" o `389`/`636` detrás, `*`/`*` es un test de 30 segundos.
 
-Siguiente vulnerabilidad de lógica: [[Web Mass Assignment Vulnerabilities]].
+Siguiente vulnerabilidad de lógica: [[Vulnerabilidades de Mass Assignment]].

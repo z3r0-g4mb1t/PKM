@@ -24,7 +24,7 @@ Ese hueco —acciones **intencionadas** vs **no intencionadas**— es donde vive
 
 # Encadenar: donde está el dinero
 
-<mark style="background: #FFB86CA6;">Un bug de severidad baja, encadenado con otro, se vuelve crítico</mark>. Esto separa el reporte de $50 del de $5.000, y es lo que más valora el triager. Un cazador experto no reporta un open redirect suelto: busca **qué desbloquea**. Cadenas clásicas que conviene tener en la cabeza:
+<mark style="background: #FFB86CA6;">Un bug de severidad baja, encadenado con otro, se vuelve crítico</mark>. Esto separa el reporte de $50 del de $5.000, y es lo que más valora el triager. Un cazador experto no reporta un open redirect suelto: busca **qué desbloquea**. Cadenas clásicas que conviene tener en la cabeza (el catálogo completo y el método para construirlas, en [[01 - Catálogo de cadenas canónicas|Encadenamiento de exploits]]):
 
 | Cadena | Resultado |
 | - | - |

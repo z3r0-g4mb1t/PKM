@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "El fingerprinting extrae los detalles técnicos de las tecnologías que sostienen un sitio web: servidor, sistema operativo, lenguaje, framework, CMS, WAF. Igual que una huella…"
-Fecha de actualización: 2026-11-08
+Fecha de actualización: 2026-12-03
 Nota previa: "[[08 - Virtual Hosts]]"
 Nota siguiente: "[[10 - Crawling web]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -92,7 +92,8 @@ Hallazgos accionables: servidor Apache **desactualizado** (mapeable a `CVE`), Wo
 > [!info]+ Técnicas modernas que HTB omite
 > - **Favicon hashing**: el hash `MMH3` del `favicon.ico` identifica frameworks y paneles con altísima precisión. En `Shodan`, `http.favicon.hash:<hash>` encuentra **todos** los hosts que sirven ese mismo favicon — vía brutal para localizar instancias de un mismo software. Detalle clave: Shodan hashea el favicon en **base64 con saltos de línea cada 76 caracteres** (`RFC 2045`), no el binario crudo —`mmh3.hash(base64.encodebytes(data))`— o el hash no cuadra. Y **no es portable**: `FOFA` y `Censys` usan esquemas de hash distintos.
 > - **`httpx`**: sonda listas de hosts y devuelve servidor, tecnología (`-td`), título y código de estado en masa — el fingerprinting a escala del recon continuo.
-> - **`nuclei -t technologies/`**: plantillas de detección de tecnología que además encadenan con plantillas de `CVE`.
+> - **`nuclei -t technologies/`** (o `nuclei -as`, *automatic scan*): plantillas de detección de tecnología que además encadenan con plantillas de `CVE`.
+> - **Huella TLS (`JA4+` / `JARM`)**: el `ClientHello`/`ServerHello` de TLS tiene firma propia. <mark style="background: #ADCCFFA6;">**`JA4+`** (FoxIO, 2023, sucesor de `JA3`) identifica cliente y servidor</mark>; **`JARM`** (Salesforce) es una huella **activa** del servidor TLS muy usada para **cazar C2** y agrupar infraestructura que comparte stack. `tlsx` y `httpx` las calculan a escala — útil también para confirmar que dos hosts distintos son el mismo backend ([[28 - Origen real tras WAF, CDN y balanceadores|origen tras el CDN]]).
 > - **Cookies de framework**: `PHPSESSID` (PHP), `JSESSIONID` (Java), `laravel_session`, `csrftoken` (Django), `ci_session` (CodeIgniter) delatan el stack sin necesidad de más sondeo.
 
 > [!important]+ De la versión al exploit

@@ -9,8 +9,6 @@ Nota previa: "[[09 - Enumeración con credenciales]]"
 Nota siguiente: "[[11 - LDAP en Active Directory]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
----
-
 A veces no puedes soltar herramientas: EDR agresivo, AppLocker, `Constrained Language Mode` o un host sin salida a internet. <mark style="background: #ADCCFFA6;">*Living off the land* (LotL) es enumerar el dominio con lo que Windows ya trae</mark> —binarios firmados y cmdlets nativos— para no dejar artefactos ni despertar al AV.
 
 # Reconocimiento con comandos nativos

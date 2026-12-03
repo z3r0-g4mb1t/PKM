@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - Mass-Assignment
   - Pentesting/Explotacion
-Descripción: "El *mass assignment* ocurre cuando un framework enlaza automáticamente los parámetros de la petición a los atributos de un objeto, sin una lista blanca"
+Descripción: El *mass assignment* ocurre cuando un framework enlaza automáticamente los parámetros de la petición a los atributos de un objeto, sin una lista blanca
 Fecha de actualización: 2026-07-16
 Nota previa: "[[Attacking LDAP]]"
-Nota siguiente: "[[Attacking Applications Connecting to Services]]"
+Nota siguiente: "[[Ataque a aplicaciones conectadas a servicios]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
 ---
@@ -64,4 +64,4 @@ Clásicos a inyectar: `admin`, `is_admin`, `role`, `confirmed`, `verified`, `bal
 > [!info]+ Modernización
 > Es un *staple* de bug bounty en **APIs JSON**: en cada endpoint de creación/actualización, probar a añadir `isAdmin`, `role`, `verified`, `user_id`. Misma raíz que la [[06 - Server-Side JavaScript Injection|confusión de tipos en NoSQLi]] y la [[11 - Inyección en ORMs|inyección en ORMs]]: confiar en la entrada del usuario para construir objetos. Fuzzear nombres de campo con wordlists de parámetros comunes.
 
-Siguiente, aplicaciones que se conectan a servicios y cómo abusar esa confianza: [[Attacking Applications Connecting to Services]].
+Siguiente, aplicaciones que se conectan a servicios y cómo abusar esa confianza: [[Ataque a aplicaciones conectadas a servicios]].
