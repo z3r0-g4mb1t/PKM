@@ -8,7 +8,6 @@ Nota previa: "[[02 - Buscar en la dark web - motores y directorios]]"
 Nota siguiente:
 Area: "[[Dark web OSINT.base|Dark web OSINT]]"
 ---
----
 
 La búsqueda puntual en la dark web da una foto; la **monitorización** da una película. Para un cliente, lo valioso no es "¿aparecía ACME el día que miré?" sino "avísame en cuanto ACME aparezca". Es el solapamiento del OSINT ofensivo con la *Cyber Threat Intelligence* (CTI).
 

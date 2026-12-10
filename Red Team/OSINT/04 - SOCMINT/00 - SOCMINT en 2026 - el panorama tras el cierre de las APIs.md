@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - LinkedIn - la mina del red teamer]]"
 Area: "[[SOCMINT.base|SOCMINT]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El `SOCMINT` (*Social Media Intelligence*) es el OSINT sobre redes sociales: perfiles, publicaciones, relaciones y los metadatos que arrastran</mark>. Es, para el red teamer, la fuente de pretextos de ingeniería social, de la estructura humana de la organización y de la rutina de un objetivo. Pero <mark style="background: #FF5582A6;">el SOCMINT de 2026 no se parece al de los tutoriales de hace tres años</mark>: la mayoría de las vías automáticas están muertas. Entender qué cambió evita perder el tiempo con herramientas que ya no funcionan.
 

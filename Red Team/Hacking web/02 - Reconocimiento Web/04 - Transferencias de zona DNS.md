@@ -52,7 +52,7 @@ asfdbbox.zonetransfer.me. 7200  IN  A   127.0.0.1
 ;; XFR size: 50 records (messages 1, bytes 2085)
 ```
 
-Si el servidor está mal configurado, recibes la zona entera. `zonetransfer.me` (de Robin Wood / digi.ninja) es un servicio creado **a propósito** para practicar: siempre devuelve la zona completa.
+<mark style="background: #ADCCFFA6;">Si el servidor está mal configurado, recibes la zona entera</mark>. `zonetransfer.me` (de Robin Wood / digi.ninja) es un servicio creado **a propósito** para practicar: siempre devuelve la zona completa.
 
 > [!success]+ Cómo leer un AXFR exitoso
 > La línea `XFR size: 50 records` y la cascada de registros confirman el vuelco. A partir de ahí <mark style="background: #FF5582A6;">tienes el inventario completo de la zona sin haber tocado ni un solo servidor web del objetivo</mark>.
@@ -76,14 +76,14 @@ $ ldns-walk @ns1.example.com example.com      # caso NSEC: la zona entera en cla
 $ dnsrecon -d example.com -t zonewalk
 ```
 
-- <mark style="background: #FFB86CA6;">`NSEC` es el caso regalado</mark>: la cadena se sigue sin crackear nada y devuelve la lista completa, igual que un `AXFR` pero por la puerta de atrás.
-- <mark style="background: #FFB8EBA6;">`NSEC3` lo complica a propósito</mark>: en vez del nombre siguiente en claro publica su **hash** (`SHA-1` salado e iterado). No enumeras directamente, pero sí **recoges todos los hashes** y los crackeas *offline* contra una wordlist (`nsec3map` —mantenido—, el clásico `nsec3walker`, o `hashcat -m 8300`), porque el espacio de nombres DNS es corto y predecible.
+- <mark style="background: #FFB86CA6;">`NSEC` es el caso regalado</mark>: la <mark style="background: #ADCCFFA6;">cadena se sigue sin crackear nada y devuelve la lista completa</mark>, igual que un `AXFR` pero por la puerta de atrás.
+- <mark style="background: #FFB8EBA6;">`NSEC3` lo complica a propósito</mark>: en vez del nombre siguiente en claro publica su **hash** (`SHA-1` con *salt* e iterado). No enumeras directamente, pero sí **recoges todos los hashes** y los crackeas *offline* contra una wordlist (`nsec3map` —mantenido—, el clásico `nsec3walker`, o `hashcat -m 8300`), porque el <mark style="background: #FF5582A6;">espacio de nombres DNS es corto y predecible</mark>.
 
 Comprueba si la zona está firmada: `dig +dnssec DNSKEY example.com`. Si al pedir un nombre inexistente (`dig +dnssec noexiste.example.com`) aparecen registros `NSEC`/`NSEC3`, el *zone walking* está sobre la mesa.
 
 # Remediación
 
-Hoy la mayoría de servidores restringen el `AXFR` a secundarios de confianza (cláusula `allow-transfer` en BIND) y lo autentican con `TSIG` (claves compartidas). Aun así, <mark style="background: #FFB8EBA6;">las *misconfigs* siguen apareciendo por error humano o sistemas legacy</mark> —sobre todo en DNS internos, entornos corporativos antiguos y máquinas de CTF—. Por eso intentar el `AXFR` (con autorización) sigue mereciendo la pena: <mark style="background: #ADCCFFA6;">aunque falle, la respuesta del servidor revela datos sobre su configuración y postura de seguridad</mark>.
+Hoy la mayoría de servidores restringen el `AXFR` a secundarios de confianza (cláusula `allow-transfer` en BIND) y lo autentican con `TSIG` (claves compartidas). Aun así, <mark style="background: #FFB8EBA6;">las misconfigs siguen apareciendo por error humano o sistemas legacy</mark> —sobre todo en DNS internos, entornos corporativos antiguos y máquinas de CTF—. Por eso intentar el `AXFR` (con autorización) sigue mereciendo la pena: <mark style="background: #ADCCFFA6;">aunque falle, la respuesta del servidor revela datos sobre su configuración y postura de seguridad</mark>.
 
 > [!info]+ AXFR vs IXFR
 > `IXFR` (*Incremental Zone Transfer*) transfiere solo los cambios desde un número de serie dado, en lugar de la zona completa. En recon te interesa `AXFR` (todo); `IXFR` es una optimización operativa de los administradores.

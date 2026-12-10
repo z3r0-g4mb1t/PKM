@@ -9,7 +9,6 @@ Nota previa: "[[La pila MERN]]"
 Nota siguiente: "[[La especificación JavaScript]]"
 Area: "[[Fundamentos.base|Fundamentos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">CRUD es el acrónimo de Create, Read, Update, Delete: las cuatro maneras básicas de operar sobre información almacenada.</mark>. Aunque normalmente se refieren a operaciones sobre una base de datos, también se aplican a funciones de nivel superior. A bajo nivel, las funciones concretas dependen del lenguaje y del sistema gestor de base de datos.
 

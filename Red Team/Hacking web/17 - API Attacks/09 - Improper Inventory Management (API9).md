@@ -9,7 +9,6 @@ Nota previa: "[[08 - Security Misconfiguration (API8)]]"
 Nota siguiente: "[[10 - Unsafe Consumption of APIs (API10)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 A medida que una API evoluciona, un **versionado** descuidado deja versiones viejas, incompatibles o de prueba **accesibles**, ampliando la superficie de ataque. `Improper Inventory Management` es exactamente eso: <mark style="background: #ADCCFFA6;">no saber (ni controlar) qué endpoints y versiones están realmente expuestos</mark>.
 

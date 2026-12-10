@@ -9,7 +9,6 @@ Nota previa: "[[08 - PostgreSQL lectura y escritura de archivos]]"
 Nota siguiente: "[[10 - Prevención de SQL Injection]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 La escalada máxima en PostgreSQL: convertir la SQLi en ejecución de comandos del sistema —el equivalente a [[10 - MSSQL ejecución de comandos con xp_cmdshell|`xp_cmdshell` en MSSQL]] o la [[08 - Escritura de archivos|web shell en MySQL]]—. Dos métodos: `COPY FROM PROGRAM` (directo) y extensiones C (para cuando el primero está restringido). Ambos requieren privilegios elevados y corren como el usuario `postgres`.
 

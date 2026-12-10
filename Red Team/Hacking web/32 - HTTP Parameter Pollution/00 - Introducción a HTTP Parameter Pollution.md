@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Parsing por stack, WAF bypass y defensa de HPP]]"
 Area: "[[HTTP Parameter Pollution.base|HTTP Parameter Pollution]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La *HTTP Parameter Pollution* (HPP) consiste en manipular cómo una aplicación trata los parámetros que recibe</mark>, inyectando parámetros extra —normalmente duplicando uno existente— que el backend procesa de forma inesperada. El resultado depende de **qué hace el servidor** con esos parámetros y **cuál** de los duplicados elige, algo invisible desde fuera; por eso encontrar HPP es sobre todo experimentación. Se da en dos planos: *server-side* y *client-side*.
 

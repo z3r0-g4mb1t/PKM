@@ -10,7 +10,6 @@ Nota previa: "[[03-CRUD, métodos HTTP y códigos de estado]]"
 Nota siguiente: "[[05-Seguridad de APIs REST (tokens y JWT)]]"
 Area: "[[Express.js.base|Express.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un ODM (Object Document Mapper) es un mapeador que traduce entre un modelo de objetos y una base de datos de documentos</mark> (como MongoDB), igual que un **ORM** (Object Relational Mapper) lo hace con una base de datos relacional. Aporta un **alto nivel de abstracción**: se manipulan los datos como objetos, sin escribir consultas a mano, logrando independencia entre los modelos y la fuente de datos.
 

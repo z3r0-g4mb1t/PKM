@@ -16,7 +16,6 @@ Estado: Pendiente
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 
 # The Ghidra Book
 

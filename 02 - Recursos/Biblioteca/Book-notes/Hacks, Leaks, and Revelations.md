@@ -15,7 +15,6 @@ Estado: Pendiente
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 
 # Hacks, Leaks, and Revelations
 

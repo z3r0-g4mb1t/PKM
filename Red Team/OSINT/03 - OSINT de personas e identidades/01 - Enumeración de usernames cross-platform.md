@@ -8,7 +8,6 @@ Nota previa: "[[00 - OSINT de personas - el pegamento de la investigación]]"
 Nota siguiente: "[[02 - OSINT de correo electrónico]]"
 Area: "[[OSINT de personas.base|OSINT de personas]]"
 ---
----
 
 Dado un alias (`jdoe_1987`), quieres saber **en qué plataformas existe esa cuenta**. Reunir todas las cuentas de un username abre docenas de pivotes: cada perfil tiene bio, foto, enlaces y actividad que llevan al nombre real, al correo y a más alias.
 

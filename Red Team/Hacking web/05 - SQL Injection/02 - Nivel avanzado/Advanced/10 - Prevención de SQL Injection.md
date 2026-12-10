@@ -10,7 +10,6 @@ Nota previa: "[[09 - PostgreSQL ejecución de comandos]]"
 Nota siguiente: "[[11 - Inyección en ORMs]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 `BlueBird` acumulaba varias SQLi: una protegida por un [[05 - Bypass de caracteres comunes|filtro burlado]], una [[06 - SQL Injection basada en errores|error-based]] y una de [[07 - SQL Injection de segundo orden|segundo orden]]. Todas tienen la misma raíz —concatenar entrada en la consulta— y la misma cura. Esta nota cierra el path; la referencia maestra de defensa es [[09 - Mitigación de SQL Injection|Mitigación de SQL Injection]], y aquí se añade lo específico de PostgreSQL.
 

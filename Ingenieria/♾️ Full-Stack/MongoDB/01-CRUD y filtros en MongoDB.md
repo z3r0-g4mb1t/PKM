@@ -10,7 +10,6 @@ Nota previa: "[[00-MongoDB y el modelo NoSQL documental]]"
 Nota siguiente: "[[00-Node.js, entorno de ejecución del servidor]]"
 Area: "[[MongoDB.base|MongoDB]]"
 ---
----
 
 Operaciones CRUD sobre MongoDB desde la **shell** (`mongo`). Es la base sobre la que luego trabajan el ODM [[04-Mongoose y el patrón ODM en Express|mongoose]] y la API REST. Para la correspondencia conceptual CRUD↔SQL↔HTTP, ver [[Operaciones CRUD, HTTP y SQL]].
 

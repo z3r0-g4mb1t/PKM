@@ -9,7 +9,6 @@ Nota previa: "[[04 - Object injection en PHP]]"
 Nota siguiente: "[[06 - Deserialización PHAR - sinks que no parecen sinks]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 La deserialización se convierte en ejecución de código a través de los **`magic methods`**: funciones con nombre `__` que PHP invoca automáticamente en momentos del ciclo de vida de un objeto. <mark style="background: #ADCCFFA6;">El atacante no llama a ninguna función; se limita a provocar el evento —deserializar— y PHP dispara el hook por él</mark>. Si ese hook hace algo peligroso con una propiedad controlada, hay RCE.
 

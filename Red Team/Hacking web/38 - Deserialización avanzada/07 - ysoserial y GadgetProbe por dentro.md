@@ -9,7 +9,6 @@ Nota previa: "[[06 - Formatos no nativos - Jackson, Fastjson, XStream y SnakeYAM
 Nota siguiente: "[[08 - Defensa en Java - ObjectInputFilter, JEP 290 y sus límites]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 `ysoserial` es la navaja del tema, pero usarla bien no es `java -jar ysoserial.jar CommonsCollections6 id` a ciegas: es saber **qué cadena** pedir, y eso exige enumerar primero qué hay en el `classpath`. Esta nota cierra el flujo Java —confirmar alcance ([[02 - URLDNS - la sonda ciega de deserialización Java|URLDNS]]) → enumerar → elegir cadena— y deja claro qué del ecosistema sigue vivo en 2026. El catálogo de herramientas completo vive en [[14 - Arsenal de herramientas de deserialización|el arsenal de deserialización]]; aquí interesa el *cómo* por dentro.
 

@@ -10,7 +10,6 @@ Nota previa: "[[02 - Same-Origin Policy y CORS]]"
 Nota siguiente: "[[04 - Bypass de tokens CSRF vía CORS]]"
 Area: "[[CSRF.base|CSRF]]"
 ---
----
 
 Una `CORS misconfiguration` concede a un origen atacante una excepción a la [[02 - Same-Origin Policy y CORS|Same-Origin Policy]]. <mark style="background: #FFB86CA6;">El resultado es más grave que un CSRF: además de enviar peticiones autenticadas, el atacante puede **leer** la respuesta y exfiltrar datos sensibles de la sesión de la víctima</mark>. La mayoría de estos ataques requieren `Access-Control-Allow-Credentials: true`; sin él, solo son explotables aplicaciones internas sin autenticación.
 

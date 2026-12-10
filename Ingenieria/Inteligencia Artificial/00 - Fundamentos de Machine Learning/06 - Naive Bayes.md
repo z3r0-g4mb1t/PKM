@@ -8,7 +8,6 @@ Nota previa: "[[05 - Árboles de decisión y ensembles]]"
 Nota siguiente: "[[07 - Máquinas de vectores de soporte (SVM)]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Naive Bayes` es un clasificador probabilístico basado en el teorema de Bayes que asume que todas las features son independientes entre sí dada la clase.</mark> Esa asunción es casi siempre falsa —de ahí el "naive"— y aun así el algoritmo funciona sorprendentemente bien, entrena en segundos y necesita muy pocos datos. Fue el motor de los filtros antispam durante dos décadas y sigue siendo el punto de partida de cualquier clasificador de texto.
 

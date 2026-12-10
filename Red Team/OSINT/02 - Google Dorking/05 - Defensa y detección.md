@@ -9,7 +9,6 @@ Nota previa: "[[04 - Dorking más allá de Google]]"
 Nota siguiente:
 Area: "[[Google Dorking.base|Google Dorking]]"
 ---
----
 
 El eje defensivo del dorking tiene una asimetría incómoda para el *blue team*: <mark style="background: #FF5582A6;">el dorking es casi **indetectable**, porque la consulta la recibe Google, no tú</mark>. No hay un log en tu servidor que diga "alguien me está dorkeando". La defensa, por tanto, no es detectar al atacante: es **no tener nada que encontrar** y **vigilarte a ti mismo**.
 

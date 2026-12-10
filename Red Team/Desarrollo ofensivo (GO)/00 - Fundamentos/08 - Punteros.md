@@ -9,7 +9,6 @@ Nota previa: "[[07 - Strings, runes y bytes]]"
 Nota siguiente: "[[09 - Structs y métodos]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un puntero guarda la dirección de memoria donde vive un valor, en lugar del valor en sí.</mark> Si vienes de C, la sintaxis `&` y `*` te resultará familiar, pero Go quita los pies de plomo: no hay aritmética de punteros y el recolector de basura gestiona la memoria — nada de `malloc`/`free` ni de punteros colgantes.
 

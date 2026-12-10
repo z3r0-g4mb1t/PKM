@@ -9,7 +9,6 @@ Nota previa: "[[09 - Explotación del gateway inalámbrico]]"
 Nota siguiente: "[[11 - Post-explotación y valor para el cliente]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Esta nota **no reexplica** las técnicas de Active Directory: cada una tiene su desarrollo en [[04 - Introducción a la enumeración y ataques en AD|el área de AD]]. Lo que documenta es <mark style="background: #ADCCFFA6;">la secuencia de decisiones que lleva de una credencial capturada por radio hasta el dominio</mark>, incluidos los intentos que no llevan a ninguna parte, que son la mitad del trabajo real.
 

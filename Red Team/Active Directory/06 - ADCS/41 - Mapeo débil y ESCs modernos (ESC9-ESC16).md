@@ -10,7 +10,6 @@ Nota previa: "[[40 - Escalada por la CA y sus endpoints (ESC6, ESC7, ESC8, ESC11
 Nota siguiente: "[[42 - Persistencia por ADCS y detección]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
----
 
 Los ESC "clásicos" (1-8) atacan qué certificado se emite. Los modernos atacan **cómo el DC asocia ese certificado a una cuenta** — el *mapeo*. Son los relevantes en 2026, porque el *strong certificate mapping* ([[37 - Primer de ADCS]]) rompió a varios de los clásicos y estos son justo la forma de **saltárselo**.
 

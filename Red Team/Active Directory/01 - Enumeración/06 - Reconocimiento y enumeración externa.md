@@ -8,7 +8,6 @@ Nota previa: "[[05 - Operar AD desde un C2]]"
 Nota siguiente: "[[07 - Enumeración inicial del dominio]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
----
 
 En una evaluación *assumed breach* el reconocimiento externo no busca el acceso inicial (ya lo damos por hecho), pero sigue aportando: <mark style="background: #ADCCFFA6;">el recon externo mapea la huella pública de la organización</mark> y produce insumos que alimentan directamente las fases internas —formatos de usuario para el *password spraying*, credenciales filtradas para reutilizar y servicios expuestos (VPN, OWA, RDWeb) que explican por dónde entró el atacante que simulamos—.
 

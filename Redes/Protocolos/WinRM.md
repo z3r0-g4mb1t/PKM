@@ -7,7 +7,6 @@ Descripción: "WinRM de 0: WS-Management y PowerShell Remoting, por qué 5985 no
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`WinRM` (*Windows Remote Management*) es la implementación de Microsoft del protocolo **WS-Management**</mark>: administración remota de Windows mediante mensajes **SOAP sobre HTTP(S)**. Es el motor que hay debajo de **PowerShell Remoting** (`Enter-PSSession`, `Invoke-Command`) y de muchas herramientas de administración modernas.
 

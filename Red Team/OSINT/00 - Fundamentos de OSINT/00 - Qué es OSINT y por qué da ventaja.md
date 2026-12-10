@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - El ciclo de inteligencia aplicado al OSINT]]"
 Area: "[[Fundamentos OSINT.base|Fundamentos OSINT]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`OSINT` (*Open-Source Intelligence*) es la inteligencia producida a partir de información de fuentes públicamente disponibles, recopilada, evaluada y difundida para responder a un requisito concreto</mark>. La definición doctrinal estadounidense (recogida en la *National Defense Authorization Act* de 2006 y en el manual del ejército `ATP 2-22.9 Open-Source Intelligence`) insiste en ese final: **para responder a un requisito**. No es acumular datos, es producir inteligencia.
 

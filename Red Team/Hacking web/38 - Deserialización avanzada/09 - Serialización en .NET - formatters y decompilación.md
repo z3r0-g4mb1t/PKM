@@ -8,7 +8,6 @@ Nota previa: "[[08 - Defensa en Java - ObjectInputFilter, JEP 290 y sus límites
 Nota siguiente: "[[10 - Identificar y depurar deserialización en .NET]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 .NET es el otro gran ecosistema de gadget chains, y el único que HTB sí cubre (módulo *Advanced Deserialization*). El modelo mental es idéntico al de Java —el atacante controla qué tipo se instancia—, pero cambian dos cosas que conviene fijar antes de los gadgets: **cuál de la docena de serializadores de .NET es peligroso**, y el hecho de que en .NET la **decompilación** devuelve algo casi igual al código fuente, lo que hace el whitebox mucho más rentable.
 

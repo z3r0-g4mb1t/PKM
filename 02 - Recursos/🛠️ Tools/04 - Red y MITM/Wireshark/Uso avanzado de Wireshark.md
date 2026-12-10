@@ -9,7 +9,6 @@ Nota previa: "[[Wireshark]]"
 Nota siguiente: "[[Desencriptar conexiones]]"
 Area: "[[Wireshark.base|Wireshark]]"
 ---
----
 # Complementos
 ## Las estadísticas y las pestañas de análisis
 Las pestañas `Estadísticas` y `Análisis` pueden proporcionarnos una gran visión de los datos que estamos examinando. A partir de estos puntos, podemos utilizar muchos de los complementos integrados que [[Wireshark]] tiene para ofrecer. Los complementos aquí pueden brindarnos informes detallados sobre el [[Análisis del tráfico de red |tráfico de red]] que se utiliza. 

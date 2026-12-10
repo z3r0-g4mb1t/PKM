@@ -9,7 +9,6 @@ Nota previa: "[[04 - Estructuras de control]]"
 Nota siguiente: "[[06 - Slices, arrays y maps]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 Las funciones en Go son **valores de primera clase**: las asignas a variables, las pasas como argumento y las devuelves desde otras funciones. Y pueden devolver **varios valores a la vez**, un detalle que define el estilo de manejo de errores de todo el lenguaje. Esta nota cubre la mecánica que usarás en cada herramienta que escribas.
 

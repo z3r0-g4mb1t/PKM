@@ -10,7 +10,6 @@ Nota previa: "[[61 - Persistencia de directorio]]"
 Nota siguiente: "[[63 - Auditoría avanzada en AD]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
 ---
----
 
 La otra cara del módulo: cómo se defiende AD. Para el pentester no es relleno — <mark style="background: #ADCCFFA6;">saber qué controles esperar te dice qué ataques van a fallar, y recomendar la remediación es parte del trabajo</mark>.
 

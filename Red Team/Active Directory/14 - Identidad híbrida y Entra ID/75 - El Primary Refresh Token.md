@@ -10,7 +10,6 @@ Nota previa: "[[74 - Del on-prem a la nube]]"
 Nota siguiente: "[[76 - De la nube al on-prem]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---
----
 
 El <mark style="background: #ADCCFFA6;">**Primary Refresh Token (PRT)** es el "TGT de la nube": un token de larga vida que Entra emite a un dispositivo unido/registrado al iniciar sesión y que concede **SSO a todas las aplicaciones de Entra**</mark>. Vive en `CloudAP` dentro de `LSASS`, se renueva cada ~4 horas y dura hasta **90 días**. Para el atacante de AD es el puente natural: ya tomas estaciones de trabajo en el movimiento lateral ([[44 - Movimiento lateral]]); de una unida a Entra puedes llevarte su identidad cloud.
 

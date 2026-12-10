@@ -8,7 +8,6 @@ Nota previa:
 Nota siguiente: "[[002 - Planificación de Proyectos Software]]"
 Area: "[[GPSI.base|GPSI]]"
 ---
----
 
 > [!note]+ Foco de examen
 > El profesor prioriza: **¿para qué sirve la PE?** y sus componentes (diap. 15-20), **niveles y tipos de planes** (31-32), **propiedades** (36), el **modelo de Boar completo** (38-51), **PESI** (53-54) y **proyecto/programa/cartera** (61, 65-66) y el **procedimiento de alineamiento** (69-72). El resto es contexto.

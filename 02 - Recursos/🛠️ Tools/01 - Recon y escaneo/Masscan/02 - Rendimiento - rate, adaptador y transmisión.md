@@ -9,7 +9,6 @@ Nota previa: "[[01 - Sintaxis, rangos y exclusiones]]"
 Nota siguiente: "[[03 - Salidas y pipeline hacia Nmap]]"
 Area: "[[Masscan.base|Masscan]]"
 ---
----
 
 masscan tiene un único mando de velocidad y es el que más daño hace mal puesto. Esta nota cubre cómo elegirlo con criterio, cómo fijar por dónde salen los paquetes y cómo repartir un escaneo grande entre varias máquinas sin duplicar trabajo.
 

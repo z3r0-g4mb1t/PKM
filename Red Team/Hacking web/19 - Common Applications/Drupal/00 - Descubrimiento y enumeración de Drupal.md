@@ -10,7 +10,6 @@ Nota previa: "[[01 - Ataques a Joomla]]"
 Nota siguiente: "[[01 - Ataques a Drupal]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Drupal es un CMS open-source en PHP</mark> (backend MySQL, PostgreSQL o SQLite), extensible con temas y módulos, y el tercer CMS más usado tras WordPress y Joomla. Lo usan desde Tesla hasta el 56% de webs gubernamentales — un objetivo frecuente en externos.
 

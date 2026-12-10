@@ -8,7 +8,6 @@ Nota previa: "[[10 - Del Wi-Fi al dominio - la cadena]]"
 Nota siguiente: "[[12 - Detección y evasión en entorno corporativo]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Llegar a *Domain Admin* impresiona a un público técnico y no le dice nada al comité de dirección que paga la auditoría. <mark style="background: #ADCCFFA6;">La post-explotación es la fase que traduce el privilegio en impacto de negocio</mark>, y en un hospital eso significa historias clínicas, no hashes.
 

@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Capturar el material criptográfico]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Crackear una red Wi-Fi es un problema de **recolección**, no de cómputo. La GPU importa mucho menos que la respuesta a dos preguntas que se contestan durante el reconocimiento: <mark style="background: #ADCCFFA6;">¿este protocolo deja un verificador que se pueda atacar offline, y tengo forma de provocarlo?</mark> Si la respuesta a cualquiera de las dos es no, ningún rig arregla el ataque.
 

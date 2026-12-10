@@ -9,7 +9,6 @@ Nota previa: "[[29 - Recon de JavaScript]]"
 Nota siguiente: "[[31 - Bypass de 403 y 401]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 [[16 - Herramientas de fuzzing|Ya quedó dicho]] que la `wordlist` es media herramienta. Aquí va la otra mitad de esa idea, a nivel senior: <mark style="background: #ADCCFFA6;">contra un objetivo que cientos de cazadores ya han barrido con `common.txt` y `directory-list-2.3`, la ventaja no está en fuzzear más rápido, sino en una `wordlist` construida **a partir del propio objetivo**</mark> —su contenido, su historial y su stack—. Lo que todos encuentran ya está reportado; lo que paga es lo que solo tu lista contiene.
 

@@ -8,7 +8,6 @@ Nota previa: "[[00 - Contra-OSINT - por qué casi no se detecta y qué hacer]]"
 Nota siguiente: "[[02 - Detección y deception contra OSINT]]"
 Area: "[[Contra-OSINT.base|Contra-OSINT]]"
 ---
----
 
 La defensa de raíz: si no hay dato expuesto, no hay OSINT. Reducir huella es tedioso y nunca total (lo público reaparece), pero recorta mucho lo que un atacante encuentra. Dos planos: el personal y el corporativo.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Serialización y deserialización - el formato por dentro]]
 Nota siguiente: "[[02 - Identificar datos serializados y sus sinks]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 La regla cabe en una frase: <mark style="background: #FF5582A6;">si una aplicación deserializa datos que el usuario controla, hay una vulnerabilidad de deserialización en potencia</mark>. El ataque consiste en tomar los bytes serializados que genera la aplicación y modificarlos para beneficio propio, o directamente fabricar y enviar bytes nuevos. Lo que determina el impacto no es esa manipulación, sino lo que el deserializador haga con ella.
 

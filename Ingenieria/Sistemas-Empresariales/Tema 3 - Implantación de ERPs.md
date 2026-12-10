@@ -9,7 +9,6 @@ Nota previa: "[[Tema 2 - Soluciones de negocio]]"
 Nota siguiente: ""
 Area: "[[Sistemas-Empresariales.base|Sistemas-Empresariales]]"
 ---
----
 
 # Tema 3 — Implantación de ERPs
 

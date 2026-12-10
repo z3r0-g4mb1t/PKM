@@ -9,7 +9,6 @@ Nota previa: "[[01 - Python para Odoo]]"
 Nota siguiente: "[[03 - Docker para Odoo]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Ejercicios Python resueltos
 

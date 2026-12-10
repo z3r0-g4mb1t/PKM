@@ -9,7 +9,6 @@ Nota previa: "[[03 - Pillaging del sistema de ficheros]]"
 Nota siguiente: 
 Area: "[[Bases de datos y filesystem.base|Bases de datos y filesystem]]"
 ---
----
 
 Un engagement genera montañas de salida: el XML de Nmap, el de `testssl`/`sslscan`, los resultados de tus propios [[00 - Motor de fuzzing web|escáneres]]. El paso de "datos crudos" a "informe" es transformación de datos estructurados, y Go lo hace con la stdlib: `encoding/xml` para consumir, `encoding/csv`/`encoding/json` para producir. La documentación y reporting como fase del pentest vive en Red Team [[00 - Introducción a la documentación y el reporting]]; aquí el plumbing en Go.
 

@@ -9,7 +9,6 @@ Nota previa: "[[02 - Data mining - buscar datos jugosos]]"
 Nota siguiente: "[[04 - Parsear salidas de herramientas a CSV y JSON]]"
 Area: "[[Bases de datos y filesystem.base|Bases de datos y filesystem]]"
 ---
----
 
 El último tool del capítulo saquea el disco: recorre un árbol de directorios buscando ficheros jugosos — claves SSH, `.env`, bases de KeePass, credenciales de cloud, ficheros de despliegue con contraseñas. Es looting puro de post-explotación, y Go lo hace casi trivial con `path/filepath`. Modernizamos el recorrido del libro y lo llevamos más allá del match por nombre.
 

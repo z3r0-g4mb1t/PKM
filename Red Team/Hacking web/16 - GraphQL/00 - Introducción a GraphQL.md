@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Information Disclosure]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`GraphQL` es un lenguaje de consulta para APIs, alternativa a [[00 - Introducción a las API Attacks|REST]]</mark>. El cliente pide **exactamente** los datos que necesita con una sintaxis simple, evitando el *over-fetching*/*under-fetching* de REST. Como REST, puede leer, actualizar, crear y borrar datos — pero con una diferencia clave para el atacante: <mark style="background: #FFB86CA6;">toda la API vive en un **único endpoint**</mark> (normalmente `/graphql` o `/api/graphql`) que atiende todas las consultas.
 

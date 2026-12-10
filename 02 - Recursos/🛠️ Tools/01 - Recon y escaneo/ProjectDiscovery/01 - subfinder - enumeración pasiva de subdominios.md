@@ -9,7 +9,6 @@ Nota previa: "[[00 - La suite ProjectDiscovery y el pipeline de recon]]"
 Nota siguiente: "[[02 - alterx y dnsx - permutación y resolución masiva]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`subfinder` descubre subdominios consultando fuentes pasivas que ya los tienen indexados</mark> — registros de *Certificate Transparency*, buscadores, bases de datos de DNS pasivo, repositorios de código. Su propia documentación lo define como *«construido para hacer una sola cosa: enumeración pasiva de subdominios, y hacerla muy bien»*.
 

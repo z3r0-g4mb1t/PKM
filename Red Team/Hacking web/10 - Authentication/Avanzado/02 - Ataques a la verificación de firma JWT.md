@@ -10,7 +10,6 @@ Nota previa: "[[01 - Introducción a JWT]]"
 Nota siguiente: "[[03 - Ataque al secreto de firma JWT]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 La [[01 - Introducción a JWT|firma]] es lo único que impide manipular el payload. Los dos primeros ataques no rompen la firma: explotan que la app **no la verifica** correctamente. Cuando funcionan, cambiar `"isAdmin": false` a `true` es account takeover instantáneo.
 

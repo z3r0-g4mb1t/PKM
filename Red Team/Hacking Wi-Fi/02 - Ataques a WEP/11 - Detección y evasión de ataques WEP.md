@@ -9,7 +9,6 @@ Nota previa: "[[10 - Cracking - PTW, FMS y KoreK]]"
 Nota siguiente: "[[12 - WEP en 2026 y arsenal]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 Los ataques a WEP son, con diferencia, **los más ruidosos** del pentesting Wi-Fi: cientos de tramas por segundo inyectadas durante minutos. <mark style="background: #ADCCFFA6;">La paradoja es que el entorno donde WEP sobrevive suele carecer por completo de capacidad de detección</mark>, así que el ruido rara vez tiene consecuencias — pero el **impacto operativo** sí las tiene, y ése es el riesgo real.
 

@@ -8,7 +8,6 @@ Nota previa: "[[02 - Búsqueda inversa de imágenes y geolocalización por IA]]"
 Nota siguiente: "[[04 - Cronolocalización, vídeo y satélite]]"
 Area: "[[GEOINT e imágenes.base|GEOINT e imágenes]]"
 ---
----
 
 Cuando no hay EXIF (la mayoría de fotos de RRSS) y la IA solo da una región, toca geolocalizar **por el contenido**. Es el método que popularizó Bellingcat: observación sistemática + bases de datos abiertas + confirmación visual. Parece magia; es método.
 

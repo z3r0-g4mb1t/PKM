@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Superlativos]]"
 Area: "[[Adjetivos y adverbios.base|Adjetivos y adverbios]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El comparativo enfrenta dos elementos: uno tiene más, igual o menos de una cualidad que el otro</mark>.
 

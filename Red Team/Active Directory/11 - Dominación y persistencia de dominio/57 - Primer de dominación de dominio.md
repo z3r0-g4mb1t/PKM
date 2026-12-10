@@ -10,7 +10,6 @@ Nota previa: "[[56 - Abuso de trust cross-forest]]"
 Nota siguiente: "[[58 - Golden ticket]]"
 Area: "[[AD Dominación de dominio.base|Dominación de dominio]]"
 ---
----
 
 Llegaste a `Domain Admin` o volcaste el hash de `krbtgt` ([[31 - DCSync]]). Este sub-tema es **qué hacer con eso**: suplantar a cualquiera a voluntad y, sobre todo, **persistir** de forma que sobreviva al reseteo de contraseñas que un equipo de respuesta a incidentes lanzará en cuanto te detecte. En un Red Team y en CRTO, la dominación no es el final: es el punto desde el que demuestras control duradero.
 

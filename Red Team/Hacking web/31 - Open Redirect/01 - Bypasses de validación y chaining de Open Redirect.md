@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a Open Redirect]]"
 Nota siguiente: "[[02 - Detección, prevención y arsenal de Open Redirect]]"
 Area: "[[Open Redirect.base|Open Redirect]]"
 ---
----
 
 Cuando el sitio valida el destino, la explotación es un juego de **confundir al validador**. La clave que hay que interiorizar (Claroty Team82, Snyk, Orange Tsai): <mark style="background: #ADCCFFA6;">el bug moderno no es que los navegadores parseen distinto entre sí —Chrome/Firefox/Safari/Edge ya convergieron en el estándar WHATWG— sino el **desacuerdo entre el parser del navegador y el validador del backend**</mark>. El backend valida con regex/strings sobre semántica RFC-3986; el navegador normaliza según WHATWG. Ese hueco es el bypass.
 

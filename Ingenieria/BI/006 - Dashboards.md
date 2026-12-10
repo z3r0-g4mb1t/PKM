@@ -9,7 +9,6 @@ Nota previa: "[[005 - Análisis de datos]]"
 Nota siguiente:
 Area: "[[Inteligencia del negocio.base|Inteligencia del negocio]]"
 ---
----
 
 # 1. Principios de la Visualización
 ## 1.1. Conceptos y Tipos

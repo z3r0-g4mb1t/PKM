@@ -9,7 +9,6 @@ Nota previa: "[[12 - Detección y evasión de deserialización]]"
 Nota siguiente: "[[14 - Arsenal de herramientas de deserialización]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 La defensa tiene una jerarquía clara, y el error habitual —el que comete el propio módulo al presentar el HMAC como solución— es quedarse en el escalón equivocado. <mark style="background: #FF5582A6;">La única defensa que cierra la clase de vulnerabilidad es no deserializar datos no confiables; todo lo demás es mitigación compensatoria con agujeros conocidos</mark>.
 

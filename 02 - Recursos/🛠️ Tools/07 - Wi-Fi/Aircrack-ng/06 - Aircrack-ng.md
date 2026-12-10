@@ -9,7 +9,6 @@ Nota previa: "[[05 - Airdecap-ng]]"
 Nota siguiente: 
 Area: "[[Aircrack-ng.base|Aircrack-ng]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`aircrack-ng` es la pieza que convierte una captura en una clave</mark>. Trabaja **offline**, sobre ficheros, sin volver a tocar la red: una vez se tiene el `.cap`, el resto se puede hacer a kilómetros del objetivo y días después.
 

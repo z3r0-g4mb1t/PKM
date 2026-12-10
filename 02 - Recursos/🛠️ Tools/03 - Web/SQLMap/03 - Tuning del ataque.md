@@ -9,7 +9,6 @@ Nota previa: "[[02 - SQLMap sobre peticiones HTTP]]"
 Nota siguiente: "[[04 - Enumeración de bases de datos con SQLMap]]"
 Area: "[[SQLMap.base|SQLMap]]"
 ---
----
 
 SQLMap funciona "de fábrica" en la mayoría de casos, pero saber afinar la detección marca la diferencia cuando un objetivo no responde a la configuración por defecto. Todo payload que SQLMap envía tiene dos partes: el <mark style="background: #ADCCFFA6;">**vector** (el SQL útil, p. ej. `UNION ALL SELECT 1,2,VERSION()`) y los **boundaries** (el prefijo y sufijo que insertan el vector en la consulta vulnerable, p. ej. `'<vector>-- -`)</mark>. Afinar el ataque es controlar qué vectores y boundaries se prueban.
 

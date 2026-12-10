@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Reconocimiento de un parque de APs]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Un pentest Wi-Fi corporativo no es una sucesión de ataques a redes sueltas: es <mark style="background: #ADCCFFA6;">una cadena que empieza en el aparcamiento y puede terminar en el controlador de dominio</mark>. Este sub-tema recorre esa cadena completa, en modo playbook, sobre un caso realista de tres sedes.
 

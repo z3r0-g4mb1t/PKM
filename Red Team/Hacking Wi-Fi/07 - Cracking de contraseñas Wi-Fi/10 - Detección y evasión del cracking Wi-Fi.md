@@ -9,7 +9,6 @@ Nota previa: "[[09 - Contraseñas de dispositivos de red Cisco]]"
 Nota siguiente: "[[11 - Arsenal de cracking Wi-Fi]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El crackeo en sí es invisible</mark>: ocurre en una GPU, sin tocar la red, y ningún sensor del mundo lo detecta. Toda la exposición está en la fase anterior — conseguir el material. Eso invierte la intuición habitual: lo que hay que planificar con sigilo no es el ataque, es la captura.
 

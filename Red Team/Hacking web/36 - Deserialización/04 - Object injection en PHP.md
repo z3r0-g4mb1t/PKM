@@ -9,7 +9,6 @@ Nota previa: "[[03 - PHP - del sink al laboratorio local]]"
 Nota siguiente: "[[05 - Magic methods de PHP y la ruta a RCE]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 El primer grado del ataque no toca el sistema operativo: manipula los valores del objeto que el servidor reconstruye. Es menos vistoso que una RCE, pero en una aplicación real suele ser el camino que de verdad rompe la lógica de negocio, porque <mark style="background: #FFB86CA6;">permite inyectar valores que los controles de la aplicación nunca habrían aceptado por la vía normal</mark>.
 

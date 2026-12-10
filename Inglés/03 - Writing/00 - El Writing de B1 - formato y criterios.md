@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Part 1 - el email]]"
 Area: "[[Writing.base|Writing]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El Writing dura 45 minutos y tiene dos partes, cada una de ~100 palabras y 20 puntos</mark>: un **email** obligatorio y, a elegir, un **artículo** o una **historia**. La nota se promedia con las otras destrezas (ver [[02 - Escala de puntuación y cómo aprobar]]). Fuente: [Cambridge · B1 Preliminary Writing](https://www.cambridgeenglish.org/exams-and-tests/preliminary/exam-format/).
 

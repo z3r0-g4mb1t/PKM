@@ -15,7 +15,6 @@ Dificultad: 2
 Esfuerzo: 2 semanas
 Lenguaje: Python
 ---
----
 
 **Nombre propuesto**: `sandbreak`
 

@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Módulos clave de Mimikatz]]"
 Area: "[[Mimikatz.base|Mimikatz]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Mimikatz` (Benjamin Delpy, `gentilkiwi`) es la herramienta canónica de robo y abuso de credenciales en Windows</mark>: extrae secretos de la memoria de `LSASS`, hace DCSync, forja tickets, descifra DPAPI y manipula tokens. Lleva más de una década definiendo la ofensiva de credenciales en AD — tanto que media telemetría defensiva existe para cazarlo.
 

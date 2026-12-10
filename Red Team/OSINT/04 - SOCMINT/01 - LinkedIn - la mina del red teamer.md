@@ -8,7 +8,6 @@ Nota previa: "[[00 - SOCMINT en 2026 - el panorama tras el cierre de las APIs]]"
 Nota siguiente: "[[02 - X-Twitter, Reddit y foros abiertos]]"
 Area: "[[SOCMINT.base|SOCMINT]]"
 ---
----
 
 LinkedIn es, con diferencia, la fuente SOCMINT más valiosa para un engagement corporativo. <mark style="background: #ADCCFFA6;">Es un organigrama público: empleados, cargos, tecnologías, proyectos y jerarquía, mantenido y actualizado por la propia plantilla</mark>. La nota de [[03 - Enumeración de personal|enumeración de personal]] ya introdujo su valor; aquí va la ejecución y cómo no quemarte.
 

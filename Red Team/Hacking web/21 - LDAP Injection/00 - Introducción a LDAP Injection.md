@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Detección de LDAP Injection]]"
 Area: "[[LDAP Injection.base|LDAP Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">LDAP (Lightweight Directory Access Protocol) es el protocolo para consultar servidores de directorio</mark> como Active Directory u OpenLDAP. Muchas aplicaciones —sobre todo corporativas— lo usan para autenticar usuarios o buscar datos contra el directorio. Si la entrada del usuario se concatena en un *search filter* LDAP sin sanitizar, surge la **LDAP injection**: <mark style="background: #FFB86CA6;">bypass de autenticación y exfiltración de datos del directorio, incluido el atributo `userPassword`</mark>.
 

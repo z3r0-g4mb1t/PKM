@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[Tema 2 - Soluciones de negocio]]"
 Area: "[[Sistemas-Empresariales.base|Sistemas-Empresariales]]"
 ---
----
 
 # Parte 1 — Información y empresa
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a Prototype Pollution]]"
 Nota siguiente: "[[02 - Gadgets y RCE server-side]]"
 Area: "[[Prototype Pollution.base|Prototype Pollution]]"
 ---
----
 
 La misma primitiva de [[00 - Introducción a Prototype Pollution|contaminar `Object.prototype`]], pero en el proceso Node del servidor. Cambia todo: el impacto sube (de XSS a RCE) y la dificultad de explotación también.
 

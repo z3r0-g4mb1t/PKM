@@ -9,7 +9,6 @@ Nota previa: "[[17 - Detección, herramientas y prevención de Session Puzzling]
 Nota siguiente: ""
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El [[01 - Introducción a Web Cache Poisoning|cache poisoning]] mete **tu** contenido malicioso en una respuesta cacheada para que lo reciban **otros**. El **web cache deception (WCD)** hace lo contrario: <mark style="background: #ADCCFFA6;">engaña a la caché para que almacene la respuesta **privada de una víctima** y después te la sirve a **ti**</mark>. No inyectas nada; cosechas datos ajenos (perfiles, tokens, PII) de la caché. Descrito por Omer Gil (2017), medido a escala en *Cached and Confused* (USENIX 2020) y llevado al estado del arte por Martin Doyhenard en *Gotta cache 'em all* (DEF CON 32, 2024).
 

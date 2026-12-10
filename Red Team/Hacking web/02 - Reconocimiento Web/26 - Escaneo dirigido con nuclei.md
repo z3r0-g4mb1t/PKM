@@ -9,7 +9,6 @@ Nota previa: "[[25 - Cloud asset recon]]"
 Nota siguiente: "[[27 - Evasión en recon y fuzzing]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 El recon y el fuzzing producen una lista de hosts y endpoints vivos; el siguiente paso es comprobar, a escala, cuáles tienen vulnerabilidades **conocidas**. <mark style="background: #ADCCFFA6;">`nuclei` (ProjectDiscovery) es un escáner basado en plantillas `YAML` que envía peticiones definidas en *templates* y reporta coincidencias</mark>. Su valor no está en la herramienta sino en su biblioteca comunitaria —miles de templates de CVEs, exposiciones y *misconfigurations*— que la convierten en el estándar de detección dirigida en bug bounty actual. La [[14 - Automatización del recon|nota de automatización]] lo nombra dentro del pipeline; aquí lo desarrollamos.
 

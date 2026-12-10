@@ -10,7 +10,6 @@ Nota previa: "[[00 - Inyección XSLT]]"
 Nota siguiente: ""
 Area: "[[XSLT.base|XSLT]]"
 ---
----
 
 Como toda inyección de este módulo, la XSLT Injection se previene impidiendo que el input del usuario **se inserte en los datos XSL antes** de que el procesador los transforme — más unas medidas de *hardening* del propio procesador.
 

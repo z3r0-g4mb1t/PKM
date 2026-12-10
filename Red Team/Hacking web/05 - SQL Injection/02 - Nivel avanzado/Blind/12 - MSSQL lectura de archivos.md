@@ -9,7 +9,6 @@ Nota previa: "[[11 - MSSQL robo de hashes NetNTLM]]"
 Nota siguiente: "[[13 - Herramientas para Blind SQLi]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 Con los permisos adecuados, una SQLi en MSSQL permite leer ficheros arbitrarios del servidor —el equivalente al [[07 - Lectura de archivos|`LOAD_FILE` de MySQL]]—. La función es `OPENROWSET` con una operación `BULK`, y la lectura a ciegas reutiliza el [[03 - Diseño del oráculo booleano|oráculo]] que ya tenemos.
 

@@ -8,7 +8,6 @@ Nota previa: "[[00 - Introducción a OpenVAS]]"
 Nota siguiente:
 Area: "[[OpenVAS.base|OpenVAS]]"
 ---
----
 
 # Configurar y lanzar un escaneo
 

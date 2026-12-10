@@ -8,7 +8,6 @@ Nota previa: "[[05 - Trabajo, estudios y tecnología]]"
 Nota siguiente: "[[07 - Ocio, entretenimiento y medios]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Viajes, transporte y vacaciones</mark>: uno de los temas estrella del examen, tanto en reading como en speaking.
 

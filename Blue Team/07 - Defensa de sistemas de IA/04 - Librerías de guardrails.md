@@ -11,7 +11,6 @@ Nota previa: "[[03 - Guardrails basados en IA]]"
 Nota siguiente: "[[05 - Servicios gestionados de guardrails]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 Muchos casos de uso de guardrail se repiten entre aplicaciones —detección de inyección, lenguaje ofensivo, secretos en la salida—, así que reimplementarlos es tirar tiempo. <mark style="background: #ADCCFFA6;">Las librerías de guardrails aportan implementaciones probadas y, sobre todo, una **línea base legible**: leer su código dice qué hace de verdad un guardrail antes de comprometerse con él.</mark> Las dos referencias son `guardrails-ai` y `deepeval`; aquí se detalla la primera.
 

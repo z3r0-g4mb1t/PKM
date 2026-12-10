@@ -33,14 +33,14 @@ dns-Jhaddix.txt
 
 # Herramientas
 
-| Herramienta | Descripción |
-| - | - |
-| `dnsenum` | Toolkit clásico en Perl: enumera registros, intenta `AXFR` y *brute-force* |
-| `fierce` | Recursivo, con detección de *wildcard*, interfaz sencilla |
-| `dnsrecon` | Combina técnicas y formatos de salida exportables |
-| `amass` | Agregación **pasiva** multi-fuente (su modo *brute-force* está deshabilitado por defecto) |
-| `assetfinder` | Agregación **pasiva** ligera (no hace *brute-force* per se) |
-| `puredns` | *Brute-force* DNS masivo: resuelve y filtra a gran escala |
+| **Herramienta**   | **Descripción**                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `dnsenum`     | Toolkit clásico en Perl: enumera registros, intenta `AXFR` y *brute-force*                |
+| `fierce`      | Recursivo, con detección de *wildcard*, interfaz sencilla                                 |
+| `dnsrecon`    | Combina técnicas y formatos de salida exportables                                         |
+| `amass`       | Agregación **pasiva** multi-fuente (su modo *brute-force* está deshabilitado por defecto) |
+| `assetfinder` | Agregación **pasiva** ligera (no hace *brute-force* per se)                               |
+| `puredns`     | *Brute-force* DNS masivo: resuelve y filtra a gran escala                                 |
 
 # `dnsenum` en acción
 
@@ -68,7 +68,7 @@ Los flags clave:
 Además del *brute-force*, `dnsenum` intenta automáticamente `AXFR` contra los `NS` descubiertos, hace `reverse lookups`, *scraping* de Google y `WHOIS` — un toolkit completo para una primera pasada.
 
 > [!warning]+ `dnsenum` no escala
-> `dnsenum` está escrito en Perl y resuelve de forma secuencial: para una `wordlist` de 20k aguanta, pero para listas de cientos de miles o resolución de millones de candidatos es **demasiado lento**. Para volumen real usa el stack rápido.
+> `dnsenum` está escrito en Perl y resuelve de forma secuencial: para una `wordlist` de 20k aguanta, pero para listas de cientos de miles o resolución de millones de candidatos es **demasiado lento**. <mark style="background: #ADCCFFA6;">Para volumen real usa el stack rápido</mark>.
 
 > [!info]+ El stack rápido de brute-force DNS
 > - `puredns bruteforce <wordlist> <dominio>` apoyado en `massdns` resuelve a gran escala —cientos de miles de nombres por minuto con una buena lista de *resolvers* de confianza (`-r resolvers.txt`)—, órdenes de magnitud por encima de `dnsenum`. Maneja la detección de *wildcard* y el descarte de *resolvers* envenenados o con *rate-limit*.
@@ -78,7 +78,7 @@ Además del *brute-force*, `dnsenum` intenta automáticamente `AXFR` contra los 
 
 # Permutación: exprimir lo que ya tienes
 
-Una técnica que HTB omite y que dispara los resultados: <mark style="background: #FF5582A6;">generar variaciones a partir de los subdominios ya descubiertos</mark>. Si existe `dev.example.com`, probablemente existan `dev1`, `dev2`, `dev-staging`, `staging-dev`, `dev.internal`… Herramientas como `gotator`, `dnsgen`, `altdns` o `ripgen` toman tu lista de subdominios conocidos y producen permutaciones que luego resuelves con `puredns`. <mark style="background: #8000E1A6;">Este bucle "descubrir → permutar → resolver" encuentra hosts que ninguna `wordlist` genérica contiene</mark>.
+Una técnica que HTB omite y que dispara los resultados: <mark style="background: #FF5582A6;">generar variaciones a partir de los subdominios ya descubiertos</mark>. Si existe `dev.example.com`, probablemente existan `dev1`, `dev2`, `dev-staging`, `staging-dev`, `dev.internal`… Herramientas como `gotator`, `dnsgen`, `altdns` o `ripgen` toman tu lista de subdominios conocidos y producen permutaciones que luego resuelves con `puredns`. Este <mark style="background: #FFB86CA6;">bucle "descubrir → permutar → resolver" encuentra hosts que ninguna `wordlist` genérica contiene</mark>.
 
 > [!important]+ Brute-force de DNS ≠ brute-force de vhost
 > Aquí resolvemos nombres por **DNS**: el subdominio debe tener su propio registro y resolver a una IP. Pero hay hosts que **no** están en DNS y solo responden si envías la cabecera `Host` correcta a la IP — son `Virtual Hosts`, y se descubren con otra técnica (fuzzing de la cabecera `Host`). Esa distinción se trata en [[08 - Virtual Hosts]] y en el fuzzing de [[20 - Fuzzing de vhosts y subdominios]].

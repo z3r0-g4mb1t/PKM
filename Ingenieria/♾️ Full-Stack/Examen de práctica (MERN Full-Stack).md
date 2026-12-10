@@ -5,7 +5,6 @@ tags:
   - Repaso
 Fecha de actualización: 2026-06-22
 ---
----
 
 > [!info]+ Instrucciones
 > **Parte I** — 10 preguntas de desarrollo (respuesta breve: un par de párrafos como mucho).

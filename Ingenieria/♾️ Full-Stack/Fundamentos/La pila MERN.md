@@ -9,7 +9,6 @@ Nota previa: "[[Patrones de diseño web (MVC y SPA)]]"
 Nota siguiente: "[[Operaciones CRUD, HTTP y SQL]]"
 Area: "[[Fundamentos.base|Fundamentos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">MERN es un stack de desarrollo web full-stack formado por cuatro tecnologías: MongoDB, Express.js, React.js y Node.js</mark> —sus iniciales forman el acrónimo—. Su rasgo definitorio: <mark style="background: #8000E1A6;">permite desarrollar la aplicación completa usando JavaScript como lenguaje único, en el cliente y en el servidor.</mark>
 

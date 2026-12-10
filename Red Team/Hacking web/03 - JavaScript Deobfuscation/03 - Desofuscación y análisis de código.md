@@ -9,7 +9,6 @@ Nota previa: "[[02 - Ofuscación avanzada]]"
 Nota siguiente: "[[04 - Peticiones HTTP y decodificación]]"
 Area: "[[JavaScript Deobfuscation.base|JavaScript Deobfuscation]]"
 ---
----
 
 Igual que hay herramientas para ofuscar, las hay para revertir. El proceso tiene dos pasos que conviene no confundir: **beautify** (formatear) y **deobfuscate** (revertir la ofuscación).
 

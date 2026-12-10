@@ -8,7 +8,6 @@ Nota previa: "[[06 - Algoritmos de generación de PIN]]"
 Nota siguiente: "[[08 - Ejecución del ataque Pixie Dust]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Pixie Dust convierte la fuerza bruta *online* de 11.000 intentos contra el AP en un cálculo *offline* de milisegundos</mark>. Lo descubrió **Dominique Bongard** en el verano de 2014 y lo presentó en [hack.lu](http://archive.hack.lu/2014/Hacklu2014_offline_bruteforce_attack_on_wps.pdf). No explota el protocolo WPS, sino la **implementación** del generador de números aleatorios de determinados chipsets.
 

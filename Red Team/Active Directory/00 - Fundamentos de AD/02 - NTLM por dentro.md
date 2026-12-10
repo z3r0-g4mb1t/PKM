@@ -10,7 +10,6 @@ Nota previa: "[[01 - Dónde viven las credenciales en Windows]]"
 Nota siguiente: "[[03 - Kerberos por dentro]]"
 Area: "[[Fundamentos AD.base|Fundamentos AD]]"
 ---
----
 
 NTLM es el protocolo de autenticación **heredado** de Windows: anterior a Kerberos, todavía activo por defecto, y el que entra en juego cuando Kerberos no puede (autenticación por IP en vez de por nombre, host fuera del dominio, protocolos antiguos). Entenderlo byte a byte aclara de golpe tres cosas que confunden a todo el mundo: por qué Pass-the-Hash funciona, por qué lo que captura `Responder` **no** es Pass-the-Hash, y por qué el *relay* es tan potente.
 

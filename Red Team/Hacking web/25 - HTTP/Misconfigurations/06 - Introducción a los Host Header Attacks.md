@@ -10,7 +10,6 @@ Nota previa: "[[05 - Detección, herramientas y prevención de Cache Poisoning]]
 Nota siguiente: "[[07 - Bypass de autenticación por Host Header]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 La cabecera **`Host`** es obligatoria desde HTTP/1.1 e indica a qué host va la petición. Su razón de ser son los **Virtual Hosts** (`vhosts`): un mismo servidor, en una misma IP y puerto, aloja varias aplicaciones y decide cuál servir según el `Host`. Es independiente del DNS. Los **CDN** (Cloudflare, Akamai) también enrutan por `Host` a través de sus proxies y balanceadores.
 

@@ -15,7 +15,6 @@ Estado: Aceptada
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 
 # Attacking Network Protocols
 

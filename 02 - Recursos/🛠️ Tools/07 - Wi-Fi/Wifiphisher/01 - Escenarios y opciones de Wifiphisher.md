@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a Wifiphisher]]"
 Nota siguiente: 
 Area: "[[Wifiphisher.base|Wifiphisher]]"
 ---
----
 
 # Escenarios
 

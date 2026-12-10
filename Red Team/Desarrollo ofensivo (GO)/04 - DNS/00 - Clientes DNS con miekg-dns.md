@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Enumeración concurrente de subdominios]]"
 Area: "[[DNS.base|DNS]]"
 ---
----
 
 DNS es un arma de recon, C2 y exfiltración en un protocolo que casi todas las redes dejan salir y pocas vigilan de verdad. Este bloque construye clientes, servidores y un canal de tunneling en Go. Empezamos por el cliente: resolver nombres y registros con control total sobre qué servidor consultas y qué respuestas inspeccionas.
 

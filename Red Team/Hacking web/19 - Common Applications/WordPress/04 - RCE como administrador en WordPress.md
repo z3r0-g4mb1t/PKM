@@ -9,7 +9,6 @@ Nota previa: "[[03 - Explotación de plugins vulnerables]]"
 Nota siguiente: "[[05 - Detección y evasión en WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Con credenciales de **Administrator** ([[02 - Login y fuerza bruta en WordPress]]), la ejecución de código es casi inmediata: el panel permite editar el PHP del sitio. Hay tres vías que llevan al mismo sitio — una *web shell* corriendo como el usuario del servidor web.
 

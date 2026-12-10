@@ -9,7 +9,6 @@ Nota previa: "[[04 - Redirigir el tráfico hacia tu proxy]]"
 Nota siguiente: "[[06 - Dissectors de Wireshark en Lua]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 Aquí es donde se hace el trabajo. Tienes tráfico capturado de un protocolo que nadie ha documentado y hay que convertirlo en una gramática. La técnica clave no es mirar el volcado hasta que aparezca el patrón — es <mark style="background: #ADCCFFA6;">escribir un *parser* desechable que falle ruidosamente en cuanto la hipótesis sea falsa</mark>.
 

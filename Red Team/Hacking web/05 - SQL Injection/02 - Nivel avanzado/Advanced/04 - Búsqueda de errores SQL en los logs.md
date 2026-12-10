@@ -9,7 +9,6 @@ Nota previa: "[[03 - Live-debugging de aplicaciones Java]]"
 Nota siguiente: "[[05 - Bypass de caracteres comunes]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 La tercera vía para confirmar qué consultas ejecuta la aplicación —y para depurar payloads mientras se desarrolla el exploit— es leer los logs del propio motor. En un assessment [[00 - Introducción a PostgreSQL|white-box]] con acceso al servidor, <mark style="background: #ADCCFFA6;">los logs SQL muestran la consulta exacta que llega al motor</mark>, sin ambigüedad de decompilación.
 

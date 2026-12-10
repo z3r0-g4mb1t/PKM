@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Herramientas del ecosistema Go ofensivo]]"
 Area: "[[Arsenal y OPSEC.base|Arsenal y OPSEC]]"
 ---
----
 
 Referencia transversal: las **librerías** con las que se construye tooling ofensivo en Go, mapeadas a la tarea que resuelven y con su estado en 2026. La regla de Go —*"a little copying is better than a little dependency"*— sigue vigente: la stdlib cubre sorprendentemente mucho (HTTP, TLS, cripto, syscalls), y solo sales a terceros cuando de verdad hace falta.
 

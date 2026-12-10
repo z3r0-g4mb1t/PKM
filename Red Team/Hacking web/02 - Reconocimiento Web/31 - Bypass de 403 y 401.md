@@ -9,7 +9,6 @@ Nota previa: "[[30 - Wordlists a medida]]"
 Nota siguiente: "[[32 - Recon visual a escala]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 El [[17 - Fuzzing de directorios y archivos|content discovery]] devuelve, además de `200`, un montón de `403 Forbidden` y `401 Unauthorized`. <mark style="background: #FF5582A6;">Un `403`/`401` confirma que la ruta **existe**</mark> —el servidor la conoce y decide no servírtela—. El bypass intenta alcanzar su contenido de todos modos. No es relleno de recon: un panel de administración al que llegas por un `403` saltado es un hallazgo de **broken access control** reportable por sí mismo.
 

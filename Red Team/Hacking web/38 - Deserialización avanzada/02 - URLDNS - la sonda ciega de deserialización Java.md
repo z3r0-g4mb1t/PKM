@@ -9,7 +9,6 @@ Nota previa: "[[01 - El modelo de gadget chain - de readObject a RCE]]"
 Nota siguiente: "[[03 - Commons-Collections paso a paso]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 Antes de construir una cadena de RCE hay que responder a dos preguntas que suelen ser ciegas: ¿el `readObject` es realmente alcanzable con mi input?, y ¿lo es aunque no vea ninguna respuesta? <mark style="background: #FF5582A6;">`URLDNS` es la sonda que lo confirma sin necesidad de que haya un solo gadget explotable en el `classpath`</mark>, y es casi siempre el primer payload que se lanza contra un sink Java sospechoso.
 

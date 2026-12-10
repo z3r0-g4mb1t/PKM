@@ -9,7 +9,6 @@ Nota previa: "[[03 - Ataques de Web Cache Poisoning]]"
 Nota siguiente: "[[05 - Detección, herramientas y prevención de Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Cuando no hay entradas unkeyed reflejadas obvias, la caché parece segura. Las técnicas avanzadas la rompen creando una **discrepancia entre lo que la caché usa para la cache key y lo que el servidor usa para generar la respuesta**. <mark style="background: #ADCCFFA6;">Si la caché "ve" un parámetro y el servidor "ve" otro, puedes envenenar una key legítima con un payload que la caché ni siquiera registra</mark>. Es, en esencia, el eje de **evasión** del cache poisoning.
 

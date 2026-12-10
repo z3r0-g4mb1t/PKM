@@ -8,7 +8,6 @@ Nota previa: ""
 Nota siguiente: ""
 Area: "[[Sistemas-Empresariales.base|Sistemas-Empresariales]]"
 ---
----
 
 # Examen — Respuestas a preguntas seleccionadas
 

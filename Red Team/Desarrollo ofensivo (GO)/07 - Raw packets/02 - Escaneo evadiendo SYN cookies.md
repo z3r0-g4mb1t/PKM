@@ -9,7 +9,6 @@ Nota previa: "[[01 - Sniffer de credenciales en claro]]"
 Nota siguiente: ""
 Area: "[[Raw packets.base|Raw packets]]"
 ---
----
 
 El escáner concurrente de [[01 - Escáner TCP - de secuencial a concurrente]] tiene un punto ciego: contra objetivos con protección anti-SYN-flood, **todos** los puertos parecen abiertos. Leer los flags TCP en crudo con gopacket resuelve ese falso positivo — el caso donde el stack normal del SO no te basta y necesitas *raw packets*.
 

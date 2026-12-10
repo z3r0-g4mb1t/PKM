@@ -8,7 +8,6 @@ Descripción: "Qué define IEEE 802.11, cómo se organiza en enmiendas y qué ap
 Fecha de actualización: 2026-08-01
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`IEEE 802.11` es la familia de estándares que define las capas física (`PHY`) y de control de acceso al medio (`MAC`) de las redes de área local inalámbricas</mark>. "Wi-Fi" no es el estándar: es la marca comercial de la **Wi-Fi Alliance**, el consorcio que certifica la interoperabilidad entre productos que implementan 802.11. Un dispositivo puede cumplir 802.11 y no estar certificado Wi-Fi, y la certificación añade requisitos propios —especialmente de seguridad— que el estándar IEEE deja como opcionales.
 

@@ -8,7 +8,6 @@ Nota previa: "[[00 - Present simple]]"
 Nota siguiente: "[[02 - Present simple vs present continuous]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *present continuous* describe algo en curso ahora o alrededor de ahora, situaciones temporales y planes futuros acordados</mark>.
 

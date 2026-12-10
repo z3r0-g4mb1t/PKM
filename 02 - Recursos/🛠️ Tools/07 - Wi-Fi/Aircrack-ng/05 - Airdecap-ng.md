@@ -8,7 +8,6 @@ Nota previa: "[[04 - Aireplay-ng]]"
 Nota siguiente: "[[06 - Aircrack-ng]]"
 Area: "[[Aircrack-ng.base|Aircrack-ng]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`airdecap-ng` toma una captura cifrada y la clave de la red, y produce una captura en claro</mark>. Es el paso que convierte un `.cap` lleno de tramas 802.11 opacas en tráfico analizable — y por tanto el paso que convierte "he recuperado la contraseña" en un hallazgo con impacto demostrable.
 

@@ -9,7 +9,6 @@ Nota previa: "[[11 - Detección y evasión de ataques WPS]]"
 Nota siguiente: 
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El ecosistema de herramientas WPS está mayoritariamente congelado</mark>: son proyectos de 2011–2016 que resuelven un problema que no ha cambiado. Eso no las invalida —el protocolo es el mismo— pero sí obliga a saber cuáles siguen recibiendo correcciones y cuáles arrastran dependencias muertas.
 

@@ -9,7 +9,6 @@ Nota previa: "[[Ataque a aplicaciones conectadas a servicios]]"
 Nota siguiente: "[[Endurecimiento de aplicaciones]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Ninguna lista cubre todas las aplicaciones. <mark style="background: #8000E1A6;">Lo importante es la **metodología**, que transfiere a cualquier app nueva</mark>: filtrar el ruido de los escaneos (un EyeWitness de 500 páginas esconde joyas) y buscar credenciales por defecto, repos abiertos, o funcionalidad abusable — como el Nexus Repository OSS de la introducción del módulo.
 

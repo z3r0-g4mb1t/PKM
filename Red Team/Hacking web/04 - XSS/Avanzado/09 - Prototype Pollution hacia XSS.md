@@ -9,7 +9,6 @@ Nota previa: "[[08 - DOM Clobbering]]"
 Nota siguiente: "[[10 - XSS en frameworks modernos]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 En JavaScript, casi todos los objetos heredan de `Object.prototype`. La `prototype pollution` (client-side) explota esto: <mark style="background: #ADCCFFA6;">si el atacante consigue escribir una propiedad en `Object.prototype`, **todos** los objetos de la página la heredan</mark>, incluidos los que el código asume vacíos o de confianza. Cuando esa propiedad contaminada llega a un *sink* peligroso, el resultado es XSS. Es uno de los vectores client-side más rentables de 2026 —y la [[06 - Evasión de filtros XSS y ofuscación|cadena de bypasses de DOMPurify]] se apoya precisamente en él (CVE-2024-45801)—.
 

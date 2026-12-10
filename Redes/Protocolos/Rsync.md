@@ -7,7 +7,6 @@ Descripción: "Rsync es una utilidad de copia y sincronización de ficheros ráp
 Fecha de actualización: 2026-07-18
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Rsync` es una utilidad de copia y **sincronización** de ficheros rápida y versátil</mark>, muy usada para backups y espejos. Transfiere solo las diferencias entre origen y destino (algoritmo *delta*), lo que la hace muy eficiente.
 

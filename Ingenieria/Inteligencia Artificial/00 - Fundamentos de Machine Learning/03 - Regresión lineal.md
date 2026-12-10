@@ -8,7 +8,6 @@ Nota previa: "[[02 - Aprendizaje supervisado]]"
 Nota siguiente: "[[04 - Regresión logística]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La `linear regression` predice un valor continuo asumiendo una relación lineal entre las variables predictoras y el objetivo.</mark> Es el algoritmo supervisado más simple que existe y sigue siendo relevante por dos motivos muy concretos: es completamente interpretable —cada coeficiente dice exactamente cuánto pesa cada feature— y es el caso base contra el que se compara cualquier modelo más complejo. Si una red neuronal no bate a una regresión lineal, el problema no necesitaba una red neuronal.
 

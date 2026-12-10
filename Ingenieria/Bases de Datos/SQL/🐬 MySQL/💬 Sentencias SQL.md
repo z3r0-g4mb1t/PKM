@@ -8,7 +8,6 @@ Nota previa: "[[🐬 MySQL]]"
 Nota siguiente: "[[Consultas y operadores SQL]]"
 Area: "[[Bases de Datos.base|Bases de Datos]]"
 ---
----
 
 Sobre la estructura ya creada en [[🐬 MySQL]], las sentencias de manipulación (`DML`) y definición (`DDL`) son las operaciones reales que la aplicación —y, por extensión, el atacante— ejecuta contra los datos. <mark style="background: #ADCCFFA6;">`SELECT` es la sentencia central de la SQL injection clásica</mark>, porque la inmensa mayoría de consultas vulnerables que devuelven contenido al usuario (logins, búsquedas, listados) son `SELECT`. El resto —`INSERT`, `UPDATE`, `DROP`, `ALTER`— gana relevancia en escenarios concretos como las *stacked queries* y la inyección de [[07 - SQL Injection de segundo orden|segundo orden]].
 

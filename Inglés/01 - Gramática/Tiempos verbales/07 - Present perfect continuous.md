@@ -8,7 +8,6 @@ Nota previa: "[[06 - Present perfect vs past simple]]"
 Nota siguiente: "[[08 - Past perfect]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *present perfect continuous* enfatiza la **duración** de una actividad que empezó en el pasado y sigue (o acaba de parar) con efecto visible ahora</mark>.
 

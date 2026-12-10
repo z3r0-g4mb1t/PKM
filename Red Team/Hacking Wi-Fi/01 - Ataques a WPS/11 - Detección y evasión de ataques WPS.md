@@ -9,7 +9,6 @@ Nota previa: "[[10 - DoS contra WPS con MDK4]]"
 Nota siguiente: "[[12 - Arsenal y estado de WPS en 2026]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 WPS deja un rastro distinto al del resto de ataques Wi-Fi: <mark style="background: #ADCCFFA6;">no son tramas forjadas sino **intercambios EAP legítimos que fallan**, y eso queda registrado en el propio AP</mark>, no sólo en un sensor externo. Un router doméstico apunta los intentos WPS fallidos aunque nadie esté vigilando el espectro.
 

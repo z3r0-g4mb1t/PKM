@@ -9,7 +9,6 @@ Nota previa: "[[03 - Staging - stagers, stageless y las etapas]]"
 Nota siguiente: "[[05 - Diseño de infraestructura por capas]]"
 Area: "[[Fundamentos de C2.base|Fundamentos de C2]]"
 ---
----
 
 No hay un "mejor" C2: hay el que encaja con el presupuesto, la madurez del equipo y lo que el defensor de enfrente sabe cazar. Este es el mapa en 2026 para situar a [[00 - Qué es Sliver y por qué|Sliver]] entre sus alternativas.
 

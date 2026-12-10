@@ -10,7 +10,6 @@ Nota previa: "[[05 - Detección y metodología de la lógica de negocio]]"
 Nota siguiente: ""
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
----
 
 Ninguna herramienta **encuentra** un logic bug — eso lo hace el cerebro con el método de [[05 - Detección y metodología de la lógica de negocio|la nota anterior]]. Lo que sí hacen las herramientas es **acelerar las tres tareas mecánicas**: descubrir parámetros ocultos sobre los que probar, barrer valores a gran escala, y ejecutar condiciones de carrera con fiabilidad. Este es el set que merece la pena en 2026.
 

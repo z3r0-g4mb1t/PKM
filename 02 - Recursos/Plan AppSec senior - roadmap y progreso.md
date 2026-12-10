@@ -4,7 +4,6 @@ tags:
 Fecha de actualización: 2026-12-03
 Estado: En ejecución
 ---
----
 
 Roadmap vivo del push para llevar **AppSec ofensiva a nivel RTO senior** (auditoría + plan del 2026-12-03). Se marca cada workstream al cerrarlo. El detalle de cada decisión estructural va a su ADR; el detalle de cada módulo, a la tabla de `CLAUDE.md`.
 

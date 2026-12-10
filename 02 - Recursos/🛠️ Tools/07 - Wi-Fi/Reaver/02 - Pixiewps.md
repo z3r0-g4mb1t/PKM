@@ -8,7 +8,6 @@ Nota previa: "[[01 - Bully]]"
 Nota siguiente: "[[03 - OneShot y el estado del arte]]"
 Area: "[[Reaver.base|Reaver]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`pixiewps` es el motor de cálculo del ataque Pixie Dust</mark>. No habla con ninguna red: recibe los valores de un intercambio WPS y recupera el PIN offline explotando la baja entropía de los nonces `E-S1` y `E-S2`. [[00 - Reaver y wash|`reaver -K`]] y [[01 - Bully|`bully -d`]] lo invocan internamente; se puede usar suelto cuando ya se tienen los datos.
 

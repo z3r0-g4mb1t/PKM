@@ -9,7 +9,6 @@ Nota previa: "[[05 - Optimización de la extracción]]"
 Nota siguiente: "[[07 - Diseño del oráculo temporal]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 La SQLi `time-based` es el recurso cuando **no hay ninguna diferencia observable** en la respuesta: ni datos, ni errores, ni cambios de contenido. El oráculo se construye sobre el **tiempo de respuesta**: se fuerza al servidor a esperar si una condición es verdadera. Es más lenta que la [[02 - Identificar SQLi basada en booleanos|boolean]], pero funciona donde aquella no.
 

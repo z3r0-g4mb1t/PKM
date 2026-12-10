@@ -9,7 +9,6 @@ Nota previa: "[[12 - Proxying de apps móviles]]"
 Nota siguiente:
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 El módulo enseña las features; esta nota es cómo se **usan de verdad** en un engagement, y qué hay más allá de Burp/ZAP en 2026. Es la diferencia entre conocer los botones y trabajar con fluidez.
 

@@ -8,7 +8,6 @@ Nota previa: "[[03 - Part 3 - tarea colaborativa]]"
 Nota siguiente: "[[05 - Frases útiles y funciones comunicativas]]"
 Area: "[[Speaking.base|Speaking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En la Parte 4 el examinador amplía el tema de la Parte 3 con preguntas más generales de opinión</mark> (p. ej. si la tarea era sobre regalos: "Do you think it's better to give or receive presents? Why?"). Ahora hablas de ti y de tu visión, no de decidir.
 

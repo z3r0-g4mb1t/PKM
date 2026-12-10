@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Identificación y explotación de Subdomain Takeover]]"
 Area: "[[Subdomain Takeover.base|Subdomain Takeover]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un *subdomain takeover* ocurre cuando un atacante reclama un subdominio de un sitio legítimo</mark> — y a partir de ahí sirve su propio contenido o intercepta tráfico desde un dominio de confianza. Nace de un **registro DNS colgante** (*dangling*): un `CNAME` o `A` que apunta a un recurso de terceros que ya no existe.
 

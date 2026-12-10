@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a mitmproxy]]"
 Nota siguiente: 
 Area: "[[mitmproxy.base|mitmproxy]]"
 ---
----
 
 Los *addons* son lo que convierte a mitmproxy en el sustituto de `Canape`. Un fichero de Python con funciones de nombre reservado que mitmproxy invoca en cada evento del flujo.
 

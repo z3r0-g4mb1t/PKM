@@ -9,7 +9,6 @@ Nota previa: "[[04 - Internals de framework I - Spring (Java)]]"
 Nota siguiente: "[[06 - Internals de framework III - Node, Laravel y .NET]]"
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
----
 
 Django, Flask y Rails son "seguros por defecto" en muchas cosas (ORM parametrizado, autoescape de plantillas), lo que engaña: <mark style="background: #ADCCFFA6;">sus bugs viven justo en los puntos donde el desarrollador **sale** del camino seguro</mark>, y en el valor único de su `SECRET_KEY`. Saber esos puntos es la diferencia entre auditar a ciegas y ir directo al grano.
 

@@ -8,7 +8,6 @@ Nota previa: "[[05 - ARP Request Replay]]"
 Nota siguiente: "[[07 - KoreK ChopChop]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 Cuando no hay tráfico ARP que reinyectar, el [ataque de fragmentación](https://www.aircrack-ng.org/doku.php?id=fragmentation) fabrica el material desde cero. <mark style="background: #ADCCFFA6;">Su objetivo no es la clave sino el **keystream**: 1500 bytes de `PRGA` que permiten cifrar cualquier paquete arbitrario para ese IV</mark>.
 

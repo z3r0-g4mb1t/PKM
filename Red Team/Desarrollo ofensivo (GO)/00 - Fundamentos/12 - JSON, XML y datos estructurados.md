@@ -9,7 +9,6 @@ Nota previa: "[[11 - Manejo de errores]]"
 Nota siguiente: "[[13 - Goroutines, channels y concurrencia]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 Un pentester escribe código que habla con APIs y protocolos constantemente: consultar Shodan, pilotar el RPC de Metasploit, parsear la respuesta de un servicio, mover mensajes por un canal C2. Todo eso es **datos estructurados** — JSON, XML, y formatos binarios. Go los serializa con los paquetes `encoding/*`, y el patrón es idéntico para todos.
 

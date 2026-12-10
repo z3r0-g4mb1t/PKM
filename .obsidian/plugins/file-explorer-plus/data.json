@@ -29,13 +29,6 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "03 - Recursos/Biblioteca/Biblioteca.base",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
         "pattern": "Red Team/Hacking web/Web Pentesting.base",
         "patternType": "STRICT"
       },
@@ -57,35 +50,21 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "03 - Recursos/🛠️ Tools/Burp Suite/Burp Suite.md",
+        "pattern": "02 - Recursos/🛠️ Tools/03 - Web/Burp Suite/Burp Suite.base",
         "patternType": "STRICT"
       },
       {
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "03 - Recursos/🛠️ Tools/ZAP/Proxy de ataque OWASP Zed (ZAP).md",
+        "pattern": "02 - Recursos/🛠️ Tools/03 - Web/ZAP/ZAP.base",
         "patternType": "STRICT"
       },
       {
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "03 - Recursos/🛠️ Tools/Metasploit/Ⓜ️🧨 Metasploit.md",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "03 - Recursos/🛠️ Tools/Metasploit/👨‍💻 MSFconsole.md",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "Red Team/Pentesting/00 - Fases del Pentesting/Pentesting.md",
+        "pattern": "Red Team/Pentesting/00 - Fases del Pentesting/Fases del Pentesting.base",
         "patternType": "STRICT"
       },
       {
@@ -99,7 +78,7 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "02 - Areas/Ingenieria/BI/Inteligencia del negocio.base",
+        "pattern": "Ingenieria/BI/Inteligencia del negocio.base",
         "patternType": "STRICT"
       },
       {
@@ -113,13 +92,6 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Reparación Razer Basilisk V3 Pro 35k.md",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
         "pattern": "Optimizaciones/OPTIMIZAR WINDOWS 11 PRO.md",
         "patternType": "STRICT"
       },
@@ -127,42 +99,14 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Red Team/AI Hacking/AI Pentesting.base",
+        "pattern": "Ingenieria/Sistemas-Empresariales/Examen - Respuestas a preguntas seleccionadas.md",
         "patternType": "STRICT"
       },
       {
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "02 - Areas/Ingenieria/Sistemas-Empresariales/Sistemas-Empresariales.base",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "02 - Areas/Ingenieria/Sistemas-Empresariales/Laboratorios/Laboratorios.base",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "02 - Areas/Ingenieria/Sistemas-Empresariales/Laboratorios/00 - Plan de lectura 3 días (BORRAR antes del examen).md",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "02 - Areas/Ingenieria/Sistemas-Empresariales/Examen - Respuestas a preguntas seleccionadas.md",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "02 - Areas/Ingenieria/GPSI/GPSI.base",
+        "pattern": "Ingenieria/GPSI/GPSI.base",
         "patternType": "STRICT"
       },
       {
@@ -429,6 +373,13 @@
         "active": true,
         "type": "FILES",
         "pattern": "Red Team/Hacking web/02 - Reconocimiento Web/Mapa de decisión del recon web.canvas",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Red Team/Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md",
         "patternType": "STRICT"
       }
     ],

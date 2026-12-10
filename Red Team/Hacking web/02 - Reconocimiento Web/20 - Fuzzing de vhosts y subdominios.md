@@ -9,17 +9,15 @@ Nota previa: "[[19 - Fuzzing de parámetros y valores]]"
 Nota siguiente: "[[21 - Filtrado de la salida de fuzzing]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
-
 La última posición que fuzzear es el propio **host**. Dos técnicas relacionadas pero distintas, ya introducidas en el bloque de recon: el fuzzing de `Virtual Hosts` (cabecera `Host`) y el de subdominios (resolución DNS).
 
 # Vhost vs subdominio (recordatorio)
 
-| Característica | Virtual Hosts | Subdominios |
-| - | - | - |
-| **Identificación** | Por la cabecera `Host` de la petición | Por registros DNS que apuntan a IPs |
-| **Propósito** | Servir varios sitios en una sola IP | Organizar secciones/servicios de un dominio |
-| **Riesgo** | Un vhost mal configurado <mark style="background: #FFB86CA6;">expone aplicaciones internas o datos sensibles</mark> | `subdomain takeover` por DNS mal gestionado |
+| **Característica**   | **Virtual Hosts**                                                                                                       | **Subdominios**                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| *Identificación* | Por la cabecera `Host` de la petición                                                                               | Por registros DNS que apuntan a IPs         |
+| *Propósito*      | Servir varios sitios en una sola IP                                                                                 | Organizar secciones/servicios de un dominio |
+| *Riesgo*         | Un vhost mal configurado <mark style="background: #FFB86CA6;">expone aplicaciones internas o datos sensibles</mark> | `subdomain takeover` por DNS mal gestionado |
 
 La diferencia operativa clave —vhost fuzzing encuentra hosts que **no** están en DNS— se detalla en [[08 - Virtual Hosts]]; el descubrimiento de subdominios por DNS, en [[05 - Enumeración de subdominios]] y [[06 - Fuerza bruta de subdominios]]. Aquí vemos el ángulo de **fuzzing** con herramientas.
 

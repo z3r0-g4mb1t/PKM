@@ -9,7 +9,6 @@ Nota previa: "[[01 - Introducción a Blind SQL Injection]]"
 Nota siguiente: "[[03 - Diseño del oráculo booleano]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 La SQLi `boolean-based` se identifica en dos pasos: encontrar el punto de inyección y confirmar que la respuesta cambia de forma binaria según la lógica inyectada. El escenario que sigue —una tienda con un registro de usuarios— ilustra dónde aparece hoy la SQLi: <mark style="background: #FF5582A6;">no en un formulario que muestra resultados, sino en un endpoint de API JSON consumido por JavaScript</mark>.
 

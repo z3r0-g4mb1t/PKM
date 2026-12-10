@@ -8,7 +8,6 @@ Nota previa: "[[00 - Interfaces como contrato de plugins]]"
 Nota siguiente: "[[02 - Plugins con Lua embebido]]"
 Area: "[[Plugins y extensibilidad.base|Plugins y extensibilidad]]"
 ---
----
 
 El contrato de interfaz de [[00 - Interfaces como contrato de plugins]] ya te da extensibilidad compilando todo junto. El paquete `plugin` de Go añade una cosa más: cargar plugins de ficheros `.so` **en runtime**, sin recompilar el binario. Suena ideal para un framework — y es donde el libro (2020) se queda corto: en 2026 el `plugin` nativo casi no se usa en producción, y conviene saber por qué.
 

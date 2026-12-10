@@ -10,7 +10,6 @@ Nota previa: "[[04 - Abuso de límites, descuentos y concurrencia de negocio]]"
 Nota siguiente: "[[06 - Arsenal para lógica de negocio]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
----
 
 La lógica de negocio no tiene firma, así que la "detección" no es escanear sino **razonar y experimentar con método**. Este es el proceso que convierte la intuición en una caza sistemática y repetible, y lo que separa encontrar un logic bug por suerte de encontrarlos a propósito.
 

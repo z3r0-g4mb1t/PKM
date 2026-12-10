@@ -9,7 +9,6 @@ Nota previa: "[[Consumo de APIs REST con axios]]"
 Nota siguiente: "[[Hooks en React]]"
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 Cuando una aplicación tiene muchos componentes con estados que cambian constantemente, gestionarlos de forma eficiente se vuelve complejo. Ahí entran los **reducers** y la librería **Redux**.
 

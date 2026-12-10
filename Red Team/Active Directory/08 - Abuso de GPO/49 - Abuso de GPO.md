@@ -10,7 +10,6 @@ Nota previa: "[[48 - Configuraciones erróneas varias]]"
 Nota siguiente: "[[50 - Detección y OPSEC de GPO]]"
 Area: "[[AD Abuso de GPO.base|Abuso de GPO]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una GPO (Group Policy Object) aplica configuración a todos los equipos y usuarios de las unidades organizativas a las que está enlazada</mark>. Si puedes **modificar** una GPO —o enlazar una nueva a una OU—, puedes empujar lo que quieras (una tarea programada, un script de logon, un admin local, un derecho de usuario) a **todos** esos objetos a la vez. Es escalada y movimiento lateral masivo en un solo paso, y una misconfiguración de ACL más común de lo que parece.
 

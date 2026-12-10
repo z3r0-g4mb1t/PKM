@@ -8,7 +8,6 @@ Nota previa: "[[04 - Transformers y el mecanismo de atención]]"
 Nota siguiente: "[[06 - Grandes modelos de lenguaje (LLM)]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un modelo generativo aprende la distribución de los datos de entrenamiento y sabe producir muestras nuevas que provienen de esa misma distribución.</mark> Es el corte que separa a estos modelos de todo lo anterior: un clasificador responde `P(etiqueta | dato)`; un generativo modela `P(dato)` y puede muestrear de él.
 

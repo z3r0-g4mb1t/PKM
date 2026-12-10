@@ -13,7 +13,6 @@ Estado: Idea
 Dificultad: 4
 Esfuerzo: 4-5 semanas
 ---
----
 
 **Nombre propuesto**: `protoforge`
 

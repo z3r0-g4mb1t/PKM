@@ -9,7 +9,6 @@ Nota previa: "[[08 - Mitigaciones modernas y cómo se saltan]]"
 Nota siguiente: 
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 Estado verificado el **2026-08-03**. <mark style="background: #FFB8EBA6;">El apéndice del libro cita `Sulley`, `PEiD` e `IDA Pro Free 5`; los tres han sido sustituidos</mark>.
 

@@ -8,7 +8,6 @@ Nota previa: "[[004 - Estimación del Software]]"
 Nota siguiente:
 Area: "[[GPSI.base|GPSI]]"
 ---
----
 
 > [!note]+ Foco de examen
 > El profesor prioriza: **procesos** (diap. 8-11), **riesgo** (13), **objetivo** (15), **5 niveles** (16), **checklist** (24-25), **exposición** (29), **priorización** (35), **EMV** (39), **registro** (43), **estrategias** (44) y **riesgos residuales/secundarios** (46). La **supervisión y control** detallada (diap. 47-final) **no entra**; va resumida.

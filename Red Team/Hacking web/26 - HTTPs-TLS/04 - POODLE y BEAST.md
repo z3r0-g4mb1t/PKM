@@ -9,7 +9,6 @@ Nota previa: "[[03 - Padding Oracle Attacks]]"
 Nota siguiente: "[[05 - Bleichenbacher y DROWN]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 **POODLE** (*Padding Oracle On Downgraded Legacy Encryption*) y **BEAST** (*Browser Exploit Against SSL/TLS*) son dos [[03 - Padding Oracle Attacks|padding oracles]] concretos contra el modo `CBC` en **SSL 3.0** y **TLS 1.0**. Ambos permiten a un `man-in-the-middle` <mark style="background: #FFB86CA6;">descifrar tráfico y robar datos confidenciales como credenciales o cookies de sesión</mark>, pero requieren interceptar el tráfico y forzar al cliente a emitir peticiones concretas (típicamente con JavaScript en el navegador de la víctima).
 

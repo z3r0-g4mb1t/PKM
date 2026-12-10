@@ -9,8 +9,6 @@ Nota previa: "[[12 - Search Engine Discovery]]"
 Nota siguiente: "[[14 - Automatización del recon]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
-
 Las webs cambian y desaparecen, pero su rastro queda. <mark style="background: #ADCCFFA6;">La `Wayback Machine` (del Internet Archive) es un archivo digital de la web que guarda instantáneas de los sitios tal como eran en distintos momentos desde 1996</mark>. Permite "viajar al pasado" y ver versiones antiguas de un sitio: su diseño, su contenido y —lo que nos importa— sus rutas y parámetros de entonces.
 
 # Cómo funciona

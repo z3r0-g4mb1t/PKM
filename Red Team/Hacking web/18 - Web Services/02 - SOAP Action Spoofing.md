@@ -9,7 +9,6 @@ Nota previa: "[[01 - WSDL - enumeración y descubrimiento]]"
 Nota siguiente: "[[03 - Command Injection en Web Services]]"
 Area: "[[Web Services.base|Web Services]]"
 ---
----
 
 Un mensaje SOAP lleva la operación a ejecutar en el primer hijo de `soap:Body`. Pero cuando el transporte es HTTP, se permite además una cabecera **`SOAPAction`** con el nombre de la operación, para que el servicio la identifique **sin parsear el XML**. Ahí está el fallo: <mark style="background: #ADCCFFA6;">si el servicio decide qué operación ejecutar mirando **solo** la cabecera `SOAPAction`, es vulnerable a *SOAPAction spoofing*</mark> — un desincronismo entre lo que autoriza una capa y lo que ejecuta otra.
 

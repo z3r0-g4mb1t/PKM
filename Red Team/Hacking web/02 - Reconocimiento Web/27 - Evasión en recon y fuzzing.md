@@ -10,7 +10,6 @@ Nota previa: "[[26 - Escaneo dirigido con nuclei]]"
 Nota siguiente: "[[28 - Origen real tras WAF, CDN y balanceadores]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 El recon y el fuzzing a escala generan **mucho** tráfico, y eso choca de frente con las defensas perimetrales: WAFs, *rate limiting* y baneo de IP. <mark style="background: #ADCCFFA6;">La evasión en esta fase no es de payload —eso pertenece a cada vulnerabilidad— sino de **volumen y huella**</mark>: cómo lanzar miles de peticiones sin que te corten ni te delaten. Esta nota reúne la doctrina que en el resto del sub-tema aparece como avisos sueltos ([[09 - Fingerprinting web|fingerprinting]], [[17 - Fuzzing de directorios y archivos|dirs]], [[18 - Fuzzing recursivo|recursivo]], [[26 - Escaneo dirigido con nuclei|nuclei]]).
 

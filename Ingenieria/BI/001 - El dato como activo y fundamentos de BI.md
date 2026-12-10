@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[002 - Implantación de sistemas BI]]"
 Area: "[[Inteligencia del negocio.base|Inteligencia del negocio]]"
 ---
----
 
 # 1. El dato como activo
 ## 1.1. Definición y contexto

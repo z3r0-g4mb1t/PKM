@@ -8,7 +8,6 @@ Nota previa: "[[00 - Qué es OSINT y por qué da ventaja]]"
 Nota siguiente: "[[02 - Pasivo, semipasivo y activo - el gradiente de huella]]"
 Area: "[[Fundamentos OSINT.base|Fundamentos OSINT]]"
 ---
----
 
 El error más común del OSINT amateur es **recolectar sin plan**: abrir veinte pestañas, volcar nombres y correos en un `.txt` y acabar con un montón de datos que no responden a ninguna pregunta. El antídoto es el **ciclo de inteligencia**, el proceso que la doctrina militar (`JP 2-0`, `ATP 2-22.9`) usa para convertir requisitos en inteligencia, y que se aplica igual a un engagement.
 

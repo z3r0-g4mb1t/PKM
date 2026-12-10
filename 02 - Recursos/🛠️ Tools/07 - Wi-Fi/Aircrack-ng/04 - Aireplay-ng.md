@@ -8,7 +8,6 @@ Nota previa: "[[03 - Airgraph-ng]]"
 Nota siguiente: "[[05 - Airdecap-ng]]"
 Area: "[[Aircrack-ng.base|Aircrack-ng]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`aireplay-ng` es la herramienta de inyección de la suite: genera y transmite tramas 802.11 forjadas</mark>. Todo lo que no sea escuchar pasa por aquí — desconectar clientes, autenticarse falsamente contra un AP WEP, reinyectar tráfico para acelerar la recolección de IVs.
 

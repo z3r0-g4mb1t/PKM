@@ -10,7 +10,6 @@ Nota previa: "[[39 - Escalada por plantillas (ESC1-ESC4)]]"
 Nota siguiente: "[[41 - Mapeo débil y ESCs modernos (ESC9-ESC16)]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
----
 
 Cuando ninguna plantilla es vulnerable, el fallo puede estar en la **propia CA**: su configuración global, su ACL o sus interfaces de red. Estos ESC no dependen de una plantilla concreta.
 

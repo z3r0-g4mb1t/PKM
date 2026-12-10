@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Implantar un payload en un chunk PNG]]"
 Area: "[[Esteganografía.base|Esteganografía]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Esteganografía es ocultar datos dentro de otros datos —una imagen, por ejemplo— para extraerlos más tarde</mark>. En ofensiva: escondes un payload que recuperas una vez entregado al objetivo, sin que salte a la vista. El vehículo de este capítulo es el PNG. Antes de implantar nada, hay que saber leer su estructura byte a byte — y Go lo hace cómodo con `encoding/binary` (nota [[01 - Codificación binaria a medida - reflection y struct tags]]).
 

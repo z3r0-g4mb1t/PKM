@@ -10,7 +10,6 @@ Nota previa: "[[08 - Enumeración de controles de seguridad]]"
 Nota siguiente: "[[10 - Living Off the Land]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
----
 
 Con credenciales de dominio en la mano —aunque sean de un usuario sin privilegios— la enumeración cambia de marcha: ahora preguntas al dominio, **autenticado**, por <mark style="background: #ADCCFFA6;">usuarios, grupos, equipos, sesiones, ACLs y las rutas que llevan hasta `Domain Admin`</mark>. El host de ataque marca el toolset; la meta es la misma. Aquí van ambos.
 
@@ -50,7 +49,7 @@ Get-ADTrust -Filter *
 **PowerView** es más ofensivo y expresivo:
 
 ```powershell
-Get-DomainUser -SPN | select samaccountname     # candidatos a Kerberoasting → [[23 - Kerberoasting]]
+Get-DomainUser -SPN | select samaccountname     # candidatos a Kerberoasting → [[26 - Kerberoasting]]
 Get-DomainGroupMember "Domain Admins" -Recurse
 Find-LocalAdminAccess                             # dónde soy admin local
 ```

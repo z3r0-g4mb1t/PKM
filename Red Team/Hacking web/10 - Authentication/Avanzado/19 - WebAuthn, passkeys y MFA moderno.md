@@ -10,7 +10,6 @@ Nota previa: "[[18 - Gestión de sesión y cookies modernas]]"
 Nota siguiente: ""
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 Las **passkeys** (credenciales WebAuthn/FIDO2) son la mayor mejora de autenticación de la década y ya son el método por defecto de Google, Apple y Microsoft. Un pentester senior necesita entender **por qué son resistentes al phishing** —algo que ninguna contraseña ni OTP logra— y, sobre todo, **dónde se desplaza el ataque** cuando el login directo deja de ser atacable. Porque el eslabón débil no desaparece: se mueve.
 

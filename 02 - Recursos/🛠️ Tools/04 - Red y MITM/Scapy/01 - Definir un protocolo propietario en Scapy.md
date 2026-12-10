@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a Scapy]]"
 Nota siguiente:
 Area: "[[Scapy.base|Scapy]]"
 ---
----
 
 El catálogo de Scapy cubre los protocolos estándar. Para uno propietario —el que has deducido analizando el cable ([[05 - Del hex dump a la estructura del protocolo]])— defines tu propia capa, y a partir de ahí Scapy la **construye, la disecciona, la muestra y la fuzzea** como si fuera nativa.
 

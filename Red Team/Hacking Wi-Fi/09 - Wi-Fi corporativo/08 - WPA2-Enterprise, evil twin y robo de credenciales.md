@@ -8,7 +8,6 @@ Nota previa: "[[07 - Karma y MANA]]"
 Nota siguiente: "[[09 - Explotación del gateway inalámbrico]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Una red `WPA2-Enterprise` no tiene contraseña compartida: cada usuario se autentica contra RADIUS con **su credencial de dominio**. Eso la hace más segura frente al crackeo y mucho más peligrosa cuando falla, porque <mark style="background: #FFB86CA6;">lo que se roba no es la clave del Wi-Fi, es una cuenta de Active Directory</mark>.
 

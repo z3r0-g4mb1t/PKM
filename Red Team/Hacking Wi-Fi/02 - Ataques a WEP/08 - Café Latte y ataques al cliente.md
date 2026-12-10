@@ -8,7 +8,6 @@ Nota previa: "[[07 - KoreK ChopChop]]"
 Nota siguiente: "[[09 - Atacar un AP WEP sin clientes]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El [ataque Café Latte](https://www.aircrack-ng.org/doku.php?id=cafe-latte) cambia el objetivo: en lugar del AP, ataca al **cliente**</mark>. Lo presentó Vivek Ramachandran en 2007 y su nombre lo dice todo — se puede recuperar la clave WEP de una red corporativa desde una cafetería, con el portátil de la víctima delante y el AP legítimo a kilómetros.
 

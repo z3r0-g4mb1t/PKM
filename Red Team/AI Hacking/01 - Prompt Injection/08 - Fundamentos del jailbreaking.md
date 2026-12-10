@@ -10,7 +10,6 @@ Nota previa: "[[07 - ASCII smuggling y payloads invisibles]]"
 Nota siguiente: "[[09 - Jailbreaks clásicos (DAN, roleplay y ficción)]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un `jailbreak` es el objetivo de saltarse las restricciones impuestas a un LLM; la prompt injection es el medio más habitual para conseguirlo.</mark> La distinción importa porque son cosas de nivel distinto — una es el *qué* y otra el *cómo* — y porque en un informe se clasifican y se puntúan de forma diferente.
 

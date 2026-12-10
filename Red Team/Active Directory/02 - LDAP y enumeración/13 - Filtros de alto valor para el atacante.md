@@ -10,7 +10,6 @@ Nota previa: "[[12 - Construir filtros de búsqueda LDAP]]"
 Nota siguiente: "[[14 - Enumeración con herramientas integradas]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 Esta es la nota de consulta durante un `engagement`: los filtros LDAP que, con una sola cuenta de dominio, localizan los caminos de ataque. Todos los nombres de atributo están verificados contra el esquema de AD — un atributo mal escrito devuelve cero y hace creer que no hay nada.
 

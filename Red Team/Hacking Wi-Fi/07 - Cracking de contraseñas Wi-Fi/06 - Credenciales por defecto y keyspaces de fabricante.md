@@ -9,7 +9,6 @@ Nota previa: "[[05 - Wordlists dirigidas a redes Wi-Fi]]"
 Nota siguiente: "[[07 - Precomputación de PMK y su vigencia real]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Una contraseña de fábrica parece fuerte —`sleeksalamander113` tiene 18 caracteres— pero <mark style="background: #ADCCFFA6;">no se genera al azar, sino con una plantilla</mark>. Si se conoce la plantilla, el espacio de búsqueda cae de 10¹⁵ a unos pocos millones, y el ataque pasa de imposible a instantáneo.
 

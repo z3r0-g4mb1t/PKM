@@ -9,7 +9,6 @@ Nota previa: "[[02 - Rendimiento - rate, adaptador y transmisión]]"
 Nota siguiente: "[[04 - Banner grabbing y modo stateful]]"
 Area: "[[Masscan.base|Masscan]]"
 ---
----
 
 El valor de masscan no está en su salida —que es pobre a propósito— sino en lo que alimenta después. <mark style="background: #8000E1A6;">La regla del pentest moderno es de dos fases: masscan descubre *dónde* hay algo, Nmap averigua *qué* es</mark>. Esta nota cubre los formatos y el pegamento entre ambas.
 

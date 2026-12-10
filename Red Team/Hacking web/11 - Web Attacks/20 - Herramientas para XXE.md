@@ -9,7 +9,6 @@ Nota previa: "[[19 - Detección, evasión y prevención de XXE]]"
 Nota siguiente: ""
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Arsenal para detectar y explotar XXE: exploitation automática, entrega vía ficheros (el vector moderno), y detección ciega con canales OOB. Cierra el módulo [[00 - Introducción a los Web Attacks|Web Attacks]].
 

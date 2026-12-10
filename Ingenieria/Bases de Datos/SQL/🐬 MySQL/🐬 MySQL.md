@@ -8,7 +8,6 @@ Nota previa: "[[Introducción a las bases de datos]]"
 Nota siguiente: "[[💬 Sentencias SQL]]"
 Area: "[[Bases de Datos.base|Bases de Datos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">MySQL y su fork MariaDB son los `RDBMS` de referencia para aprender SQL injection</mark>: son los más desplegados en la web (todo el stack LAMP/LEMP, WordPress, etc.) y su dialecto es el que asumen la mayoría de payloads "genéricos". Dominar la sintaxis desde el lado del desarrollador es imprescindible para atacarla: un inyector escribe exactamente las mismas consultas que un programador, solo que desde el lado equivocado del parámetro. Esta nota cubre los fundamentos de [[Introducción a las bases de datos|MySQL como DBMS]]; la manipulación de datos vive en [[💬 Sentencias SQL]].
 

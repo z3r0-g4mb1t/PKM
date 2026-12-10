@@ -9,7 +9,6 @@ Nota previa: "[[02 - Bypass de autenticación con LDAP]]"
 Nota siguiente: "[[04 - Evasión de filtros en LDAP Injection]]"
 Area: "[[LDAP Injection.base|LDAP Injection]]"
 ---
----
 
 Más allá del bypass de login, la LDAP injection permite **extraer datos del directorio** —usuarios, contraseñas, atributos internos—. Hay dos casos: cuando la aplicación **muestra** los resultados (extracción directa con `*`) y cuando **no** los muestra pero responde distinto (extracción ciega, bit a bit, como en la [[05 - XPath ciega y basada en tiempo|blind XPath]]).
 

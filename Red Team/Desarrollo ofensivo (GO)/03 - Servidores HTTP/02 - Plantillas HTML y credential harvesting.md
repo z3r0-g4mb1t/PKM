@@ -9,7 +9,6 @@ Nota previa: "[[01 - Middleware - el patrón de envoltura]]"
 Nota siguiente: "[[03 - Keylogging con WebSockets]]"
 Area: "[[Servidores HTTP.base|Servidores HTTP]]"
 ---
----
 
 Generar HTML dinámico de forma segura (`html/template`) y aplicarlo al ataque estrella del capítulo: el **credential harvesting** — clonar una página de login, servírsela a la víctima y capturar lo que teclea. Go es ideal para esto: levantas un servidor en minutos, parseas la entrada del usuario sin esfuerzo y lo compilas en un binario que dejas caer donde quieras. La técnica de pentest (pretexto, señuelo, entrega) vive en Red Team; aquí, la construcción en Go.
 

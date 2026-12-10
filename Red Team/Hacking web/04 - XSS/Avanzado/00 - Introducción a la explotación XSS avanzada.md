@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Ataques desde la sesión de la víctima]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 El [[00 - Introducción a XSS|XSS básico]] se queda en robar cookies y desfigurar páginas. La explotación avanzada parte de otra idea: <mark style="background: #ADCCFFA6;">un XSS ejecuta JavaScript arbitrario **dentro de la sesión y el navegador de la víctima**, así que puede hacer cualquier cosa que la víctima pueda hacer</mark> — leer datos privados, ejecutar acciones privilegiadas y, combinado con [[01 - Fundamentos y defensas de CSRF|CSRF]], pivotar hacia la red interna. Este sub-tema desarrolla ese salto. Las primitivas (`XHR`/`Fetch`, servidor de exfiltración, OPSEC) son las de [[00 - Primitivas y entorno de explotación]].
 

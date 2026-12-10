@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Registros mercantiles y financieros]]"
 Area: "[[OSINT corporativo.base|OSINT corporativo]]"
 ---
----
 
 Cuando el objetivo es una empresa, el OSINT corporativo mapea **todo lo que la compone** para definir la superficie de ataque real — que casi siempre es más grande de lo que el cliente cree. <mark style="background: #ADCCFFA6;">Una organización no es un dominio: es un conjunto de entidades legales, filiales, activos digitales, personas, tecnología y proveedores, cada uno con su propia exposición</mark>.
 

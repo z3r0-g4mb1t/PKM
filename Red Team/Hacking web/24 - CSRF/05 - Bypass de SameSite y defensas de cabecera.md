@@ -10,7 +10,6 @@ Nota previa: "[[04 - Bypass de tokens CSRF vía CORS]]"
 Nota siguiente: "[[06 - Tokens CSRF débiles y CSRF con JSON]]"
 Area: "[[CSRF.base|CSRF]]"
 ---
----
 
 Cuando no hay una [[03 - CORS Misconfigurations|CORS misconfiguration]] que explotar, quedan varias vías para sortear las defensas CSRF "modernas". Casi todas explotan un detalle: <mark style="background: #ADCCFFA6;">`SameSite` razona en términos de **site**, no de **origin**</mark>, y esa diferencia abre huecos.
 

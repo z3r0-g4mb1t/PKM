@@ -9,7 +9,6 @@ Nota previa: "[[02 - Fallos de flujo y máquina de estados]]"
 Nota siguiente: "[[04 - Abuso de límites, descuentos y concurrencia de negocio]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
----
 
 Los campos numéricos concentran una familia entera de logic bugs porque el desarrollador valida el **formato** ("¿es un número?") pero no el **rango y el signo** que el negocio asume ("un número positivo, con dos decimales, por debajo del stock"). Cuando el dinero o la cantidad salen de esos límites tácitos, el resultado suele ser <mark style="background: #FFB86CA6;">dinero gratis, saldo generado de la nada o reembolsos inventados</mark>.
 

@@ -10,7 +10,6 @@ Nota previa: "[[00 - Inyección SSI (Server-Side Includes)]]"
 Nota siguiente: ""
 Area: "[[SSI.base|SSI]]"
 ---
----
 
 La SSI Injection se previene como cualquier inyección —**no dejar que el input del usuario forme directivas**— más una capa de configuración del servidor que acota dónde y qué se ejecuta.
 

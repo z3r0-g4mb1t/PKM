@@ -8,7 +8,6 @@ Nota previa: "[[03 - La Google Hacking Database y la automatización]]"
 Nota siguiente: "[[05 - Defensa y detección]]"
 Area: "[[Google Dorking.base|Google Dorking]]"
 ---
----
 
 Google no es el único índice, y no es el mejor para todo. <mark style="background: #8000E1A6;">Cada motor indexa cosas distintas: un dork que no da nada en Google puede acertar en otro</mark>. Y para código y secretos, los buscadores generalistas se quedan cortos frente a los especializados.
 

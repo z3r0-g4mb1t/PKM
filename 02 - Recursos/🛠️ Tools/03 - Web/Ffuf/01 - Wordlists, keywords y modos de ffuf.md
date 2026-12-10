@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a ffuf]]"
 Nota siguiente: "[[02 - Fuzzing de directorios y archivos con ffuf]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 `FUZZ` es el keyword por defecto, pero `ffuf` admite **varias listas con nombres propios** y distintos **modos** de combinarlas. Dominar esto es lo que separa un fuzz de una posición de un ataque de credenciales multi-posición.
 

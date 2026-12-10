@@ -10,7 +10,6 @@ Nota previa: "[[24 - Construir la lista de usuarios objetivo]]"
 Nota siguiente: "[[26 - Kerberoasting]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 Con la lista de usuarios ([[24 - Construir la lista de usuarios objetivo]]) y la política ([[23 - Enumerar políticas de contraseñas]]) en la mano, toca rociar — respetando siempre la ventana de observación para no bloquear nada.
 

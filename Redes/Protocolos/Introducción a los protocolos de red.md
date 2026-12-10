@@ -7,7 +7,6 @@ Descripción: "Un protocolo de red es el contrato que fija cómo dos máquinas i
 Fecha de actualización: 2026-07-29
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un protocolo de red es el contrato que fija cómo dos máquinas intercambian datos: qué bytes se envían, en qué orden, qué significa cada campo y qué se hace cuando algo falla</mark>. Sin ese acuerdo previo dos equipos pueden estar perfectamente conectados a nivel eléctrico y no entenderse en absoluto.
 

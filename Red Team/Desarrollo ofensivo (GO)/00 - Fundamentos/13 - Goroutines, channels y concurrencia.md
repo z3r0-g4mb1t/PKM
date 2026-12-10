@@ -9,7 +9,6 @@ Nota previa: "[[12 - JSON, XML y datos estructurados]]"
 Nota siguiente: 
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 La concurrencia es <mark style="background: #ADCCFFA6;">la razón principal por la que Go domina el tooling de red</mark>: un escáner de miles de puertos cabe en veinte líneas. El libro enseña lo básico pero con un anti-patrón grave (`time.Sleep` para sincronizar). Esta nota es la versión moderna y correcta, y termina en el patrón que sostiene el escáner concurrente del Cap. 2.
 

@@ -9,7 +9,6 @@ Nota previa: "[[07 - Herramientas para CSRF y CORS]]"
 Nota siguiente:
 Area: "[[CSRF.base|CSRF]]"
 ---
----
 
 El `clickjacking` (o *UI redress*) es el ataque hermano del [[01 - Fundamentos y defensas de CSRF|CSRF]]: también consigue que la víctima ejecute una acción no intencionada en una aplicación donde está autenticada, pero por otra vía. <mark style="background: #ADCCFFA6;">Superpone la web víctima en un `iframe` invisible sobre un señuelo atractivo, de modo que la víctima cree pulsar el señuelo cuando en realidad clica en la aplicación real</mark>. Su relevancia hoy: <mark style="background: #FFB86CA6;">funciona justo donde el CSRF clásico ya no —cuando hay token anti-CSRF—</mark>, porque el clic ocurre sobre la página auténtica cargada en el iframe, con su token legítimo presente.
 

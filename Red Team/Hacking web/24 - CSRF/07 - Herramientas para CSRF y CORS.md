@@ -10,7 +10,6 @@ Nota previa: "[[06 - Tokens CSRF débiles y CSRF con JSON]]"
 Nota siguiente: "[[08 - Clickjacking]]"
 Area: "[[CSRF.base|CSRF]]"
 ---
----
 
 La detección de CSRF y CORS se hace en buena parte a mano —el [[03 - CORS Misconfigurations|test de `Origin` en Repeater]] es insustituible—, pero hay instrumental que la acelera y la escala. Este es el set para un engagement real.
 

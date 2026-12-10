@@ -9,7 +9,6 @@ Nota previa: "[[Enumeración de tilde en IIS]]"
 Nota siguiente: "[[Vulnerabilidades de Mass Assignment]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">LDAP es el protocolo para acceder a servicios de directorio</mark> (usuarios, grupos, equipos). Dos implementaciones: **OpenLDAP** (open-source, multiplataforma) y **Active Directory** (Microsoft; usa LDAP como uno de sus protocolos, más Kerberos y DNS). Puertos 389 (plano) / 636 (LDAPS). Muchas apps corporativas lo usan para **autenticación central** → cuando construyen el *search filter* con entrada sin sanitizar, hay **LDAP injection**.
 

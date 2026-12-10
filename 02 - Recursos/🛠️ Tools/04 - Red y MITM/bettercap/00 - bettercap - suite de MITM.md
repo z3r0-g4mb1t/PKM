@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: 
 Area: "[[bettercap.base|bettercap]]"
 ---
----
 
 `bettercap` es una suite modular de ataques de red escrita en Go. Sustituye funcionalmente a `ettercap` —que **sigue vivo**, con release en abril de 2026, pero con peor ergonomía— y añade módulos que aquél no tiene: proxies HTTP/HTTPS integrados, spoofing de DHCPv6, Wi-Fi, BLE y CAN bus.
 

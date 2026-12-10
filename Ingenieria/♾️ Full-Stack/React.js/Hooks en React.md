@@ -9,7 +9,6 @@ Nota previa: "[[Reducers y Redux]]"
 Nota siguiente: 
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Los hooks son funciones, incorporadas en React 16.8, que permiten "enganchar" el estado y el ciclo de vida desde componentes funcionales.</mark> Con ellos los componentes ya no necesitan ser clases: se escriben como **funciones**, más legibles, con menos código y optimizadas. Son compatibles con los componentes-clase existentes (a partir de React 16.8).
 

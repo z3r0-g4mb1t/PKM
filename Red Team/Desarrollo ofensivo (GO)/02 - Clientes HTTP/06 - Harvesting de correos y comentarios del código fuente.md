@@ -9,7 +9,6 @@ Nota previa: "[[05 - Screenshots con headless Chrome (chromedp)]]"
 Nota siguiente: "[[07 - Fingerprinting web y librerías JS obsoletas]]"
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 El HTML que sirve el objetivo filtra inteligencia. Dos vetas clásicas: <mark style="background: #ADCCFFA6;">direcciones de correo</mark> (objetivos de phishing y semillas para password spraying) y <mark style="background: #ADCCFFA6;">comentarios en el código</mark> (`<!-- TODO -->`, notas de desarrollo, endpoints ocultos, a veces credenciales de debug). Encadenando esto con el [[04 - Crawler web concurrente|crawler]] mineas todo el sitio de una pasada. La metodología OSINT vive en Red Team [[00 - Reconocimiento web]]; aquí está el extractor en Go.
 

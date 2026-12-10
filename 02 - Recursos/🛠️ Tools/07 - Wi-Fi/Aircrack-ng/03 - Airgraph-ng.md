@@ -8,7 +8,6 @@ Nota previa: "[[02 - Airodump-ng]]"
 Nota siguiente: "[[04 - Aireplay-ng]]"
 Area: "[[Aircrack-ng.base|Aircrack-ng]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`airgraph-ng` es un script de Python que convierte los `.csv` de `airodump-ng` en grafos con Graphviz</mark>. Produce dos vistas y ninguna más, pero ambas responden preguntas que la tabla de `airodump-ng` no contesta de un vistazo: quién habla con quién, y quién anda buscando redes que no están ahí.
 

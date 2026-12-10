@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Habilidad - can, could, be able to]]"
 Area: "[[Modales.base|Modales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Los verbos modales (`can, could, must, should, may, might, will, would, shall`) modifican el significado del verbo principal</mark>: expresan habilidad, obligación, consejo, posibilidad, permiso… No son verbos plenos, y por eso siguen reglas propias.
 

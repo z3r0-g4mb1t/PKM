@@ -9,7 +9,6 @@ Nota previa: "[[Tema 3 - Implantación de ERPs]]"
 Nota siguiente: "[[Tema 5 - Parte II - Gestión de procesos de negocio]]"
 Area: "[[Sistemas-Empresariales.base|Sistemas-Empresariales]]"
 ---
----
 
 # Tema 5 — Parte I — Inteligencia de negocio (BI + Data Mining)
 

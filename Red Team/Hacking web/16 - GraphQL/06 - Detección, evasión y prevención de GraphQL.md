@@ -10,7 +10,6 @@ Nota previa: "[[05 - Mutations]]"
 Nota siguiente: "[[07 - Herramientas para GraphQL]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 Nota dedicada a **detectar** de forma sistemática las malas configuraciones de un GraphQL, **evadir** las defensas (introspección deshabilitada, filtros), y **prevenir**. GraphQL tiene una superficie de misconfiguración muy concreta, y una auditoría rápida la mapea entera.
 

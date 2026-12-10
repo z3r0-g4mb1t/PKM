@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a RustScan]]"
 Nota siguiente: "[[02 - Precisión, evasión y detección]]"
 Area: "[[RustScan.base|RustScan]]"
 ---
----
 
 Como RustScan usa sockets del sistema operativo y no paquetes crudos ([[00 - Introducción a RustScan]]), su rendimiento no lo limita el ancho de banda sino **cuántos descriptores de fichero le deja abrir el sistema a la vez**. Esa es la peculiaridad que hay que dominar.
 

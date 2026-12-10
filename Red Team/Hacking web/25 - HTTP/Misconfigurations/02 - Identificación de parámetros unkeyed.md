@@ -9,7 +9,6 @@ Nota previa: "[[01 - Introducción a Web Cache Poisoning]]"
 Nota siguiente: "[[03 - Ataques de Web Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El primer paso de todo cache poisoning es **encontrar una entrada unkeyed** que llegue reflejada a la respuesta. <mark style="background: #ADCCFFA6;">El parámetro que entrega el payload **debe** ser unkeyed</mark>: si fuese keyed, la víctima tendría que enviarlo ella misma para que su cache key coincidiera con la envenenada — y eso ya es un [[02 - XSS Reflejado|XSS reflejado]] normal, sin el multiplicador de la caché.
 

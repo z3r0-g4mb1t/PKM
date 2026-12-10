@@ -9,7 +9,6 @@ Nota previa: "[[31 - Bypass de 403 y 401]]"
 Nota siguiente: "[[33 - Scope, programa y gestión de datos de recon]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 En un programa con *scope* amplio, el pipeline de [[05 - Enumeración de subdominios|subdominios]] + [[06 - Fuerza bruta de subdominios|`httpx`]] escupe **cientos o miles** de hosts vivos. Visitarlos uno a uno es imposible. <mark style="background: #ADCCFFA6;">El recon visual captura una pantalla de cada host para triarlos de un vistazo</mark>: en una galería, los paneles de administración, logins, páginas de error, instalaciones por defecto y apps olvidadas <mark style="background: #FFB86CA6;">saltan a la vista en minutos</mark> en lugar de en días.
 

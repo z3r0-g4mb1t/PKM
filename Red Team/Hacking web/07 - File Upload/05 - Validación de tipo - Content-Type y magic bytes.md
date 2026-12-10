@@ -9,7 +9,6 @@ Nota previa: "[[04 - Bypass de whitelist y doble extensión]]"
 Nota siguiente: "[[06 - Uploads limitados - SVG, polyglots y metadatos]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 Validar solo la extensión no basta —ya hemos visto que `shell.php.jpg` puede ejecutar código—, así que las apps serias **inspeccionan también el contenido** para confirmar que el fichero es del tipo declarado. Hay dos mecanismos, de robustez muy distinta: la <mark style="background: #ADCCFFA6;">cabecera `Content-Type`</mark>, que pone el cliente y por tanto controlamos, y los <mark style="background: #ADCCFFA6;">`magic bytes`</mark> (la firma real del fichero), que se imitan anteponiéndolos al payload.
 

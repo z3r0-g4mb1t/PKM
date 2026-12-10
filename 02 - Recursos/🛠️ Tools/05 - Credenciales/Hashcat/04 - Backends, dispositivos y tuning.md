@@ -8,7 +8,6 @@ Nota previa: "[[03 - Máscaras y charsets personalizados]]"
 Nota siguiente: "[[05 - Cracking en la nube y rigs]]"
 Area: "[[Hashcat.base|Hashcat]]"
 ---
----
 
 Ajustar hashcat es media docena de opciones, pero varias se explican mal de forma sistemática. <mark style="background: #ADCCFFA6;">La diferencia entre un rig bien configurado y uno mal configurado es un factor 2-3</mark>; la diferencia entre entender `-O` y no entenderlo puede ser dar por agotado un espacio que nunca se recorrió.
 

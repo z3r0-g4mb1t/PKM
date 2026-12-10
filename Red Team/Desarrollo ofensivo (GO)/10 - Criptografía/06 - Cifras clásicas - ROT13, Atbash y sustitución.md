@@ -9,7 +9,6 @@ Nota previa: "[[05 - Brute-forcing RC2 concurrente]]"
 Nota siguiente: "[[07 - Ataque a reuso de one-time pad]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 Cripto clásica: cifras monoalfabéticas que no protegen nada pero aparecen en CTFs, retos, malware simple y ofuscación casera. ROT13 y Atbash son reversibles a ojo; la sustitución general se rompe por **análisis de frecuencia**. Son utilidades de "reconoce y descifra", no defensa.
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - ModelScan en el pipeline]]"
 Area: "[[ModelScan.base|ModelScan]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`ModelScan` escanea ficheros de modelo buscando código inseguro, **sin cargarlos**.</mark> Es un proyecto abierto de **Protect AI** y fue el primer escáner de modelos que soportó varios formatos, no solo `pickle`.
 
@@ -51,7 +50,7 @@ Es su diferencia principal frente a [[00 - Qué es picklescan|picklescan]]:
 
 Su papel es el **barrido**: pasar todo el inventario de artefactos y ver qué salta. Lo que salte se analiza con [[00 - Qué es fickling y análisis de pickle|`fickling`]] para saber qué hace exactamente.
 
-Encaja en el paso 2 del [[15 - Arsenal de herramientas para ataques a los datos#Flujo sugerido para un engagement|flujo de auditoría]], y es de las comprobaciones que más rápido producen un hallazgo crítico:
+Encaja en el paso 2 del [[18 - Arsenal de herramientas para ataques a los datos#Flujo sugerido para un engagement|flujo de auditoría]], y es de las comprobaciones que más rápido producen un hallazgo crítico:
 
 ```shell-session
 # Todos los artefactos que la aplicación carga en producción

@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Sensores defensivos - tipos y colocación]]"
 Area: "[[Doctrina defensiva.base|Doctrina defensiva]]"
 ---
----
 
 Esta área es la cara defensiva de la doctrina de *Cyberjutsu*: donde [[00 - El mindset del atacante persistente|Doctrina pentesting]] lee los pergaminos ninja como el atacante que evade, aquí se leen como el ingeniero de seguridad que <mark style="background: #ADCCFFA6;">diseña la defensa antes de que el ataque ocurra</mark>, en lugar de reaccionar a él. El punto de partida es el *threat modeling*: modelar sistemáticamente qué puede salir mal en un sistema, sin esperar a un incidente que lo demuestre.
 

@@ -9,7 +9,6 @@ Nota previa: "[[09 - Modelos y tipos de campo]]"
 Nota siguiente: "[[11 - Herencia de modelos y de vistas]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Relaciones entre modelos
 

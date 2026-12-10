@@ -10,7 +10,6 @@ Nota previa: "[[58 - Golden ticket]]"
 Nota siguiente: "[[60 - Diamond y Sapphire tickets]]"
 Area: "[[AD Dominación de dominio.base|Dominación de dominio]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un **silver ticket** es un TGS forjado para **un servicio concreto**, usando la clave de la cuenta que posee ese servicio</mark> —no la de `krbtgt`—. A diferencia del golden ([[58 - Golden ticket]]), no fabrica un TGT ni pasa por el DC: construye directamente el ticket de servicio y lo presenta al servicio objetivo. Es más limitado (un solo servicio) pero mucho más **sigiloso**.
 

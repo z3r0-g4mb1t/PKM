@@ -10,7 +10,6 @@ Nota previa: "[[08 - Robo de tokens de acceso OAuth]]"
 Nota siguiente: "[[10 - Vulnerabilidades adicionales y prevención OAuth]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 El parámetro [[07 - Introducción a OAuth 2.0|`state`]] es opcional en OAuth pero crítico: es el token anti-[[01 - Fundamentos y defensas de CSRF|CSRF]] del flujo. <mark style="background: #ADCCFFA6;">Si falta o es predecible, el flujo OAuth es vulnerable a CSRF</mark>, y el ataque más directo es el **Login CSRF**: forzar a la víctima a iniciar sesión en la cuenta del **atacante**.
 

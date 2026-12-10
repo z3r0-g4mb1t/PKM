@@ -8,7 +8,6 @@ Nota previa: "[[01 - Habilidad - can, could, be able to]]"
 Nota siguiente: "[[03 - Consejo - should, ought to, had better]]"
 Area: "[[Modales.base|Modales]]"
 ---
----
 
 # Obligación: must vs have to
 

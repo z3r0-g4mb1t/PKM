@@ -5,12 +5,11 @@ tags:
   - IA/LLM
   - Pentesting/Reporting
   - Tipo/Defensa
-Descripción: "La única mitigación que garantiza al 100 % que no habrá prompt injection es no usar un LLM. No es una boutade: dado el carácter no determinista del modelo y la ausencia de un…"
+Descripción: "Por qué el filtrado, las listas y las instrucciones defensivas suben el coste del ataque sin cerrarlo, y cuál es el límite estructural"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[11 - Jailbreaks multi-turno y de contexto]]"
 Nota siguiente: "[[13 - Defensas modernas contra prompt injection]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
----
 ---
 
 <mark style="background: #FF5582A6;">La única mitigación que garantiza al 100 % que no habrá prompt injection es no usar un LLM.</mark> No es una boutade: dado el carácter no determinista del modelo y la ausencia de un canal separado para instrucciones y datos ([[01 - Prompt injection y por qué no tiene parche|el fallo de diseño]]), es matemáticamente imposible eliminar el riesgo. Todo lo demás **reduce probabilidad o impacto**, y hay que evaluarlo con ese criterio.

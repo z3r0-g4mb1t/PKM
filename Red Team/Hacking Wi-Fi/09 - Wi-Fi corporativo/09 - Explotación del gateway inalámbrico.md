@@ -8,7 +8,6 @@ Nota previa: "[[08 - WPA2-Enterprise, evil twin y robo de credenciales]]"
 Nota siguiente: "[[10 - Del Wi-Fi al dominio - la cadena]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Recuperar la clave de una red no es el final: es el punto desde el que empieza el trabajo. <mark style="background: #ADCCFFA6;">El primer objetivo tras asociarse es siempre la puerta de enlace</mark>, porque un AP o controlador comprometido entrega la configuración de todas las redes que sirve — incluidas las PSK que no se lograron crackear y el secreto compartido del RADIUS.
 

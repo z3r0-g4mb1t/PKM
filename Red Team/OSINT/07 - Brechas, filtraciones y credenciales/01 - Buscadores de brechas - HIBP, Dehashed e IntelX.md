@@ -8,7 +8,6 @@ Nota previa: "[[00 - Brechas y credenciales - la economía del credencial robado
 Nota siguiente: "[[02 - Stealer logs e infostealers]]"
 Area: "[[Brechas y filtraciones.base|Brechas y filtraciones]]"
 ---
----
 
 Cada buscador de brechas responde a una pregunta distinta. Elegir mal te hace pagar por lo que otro da gratis, o buscar credenciales donde solo hay exposición. Esta es la guía de cuál usar para qué.
 

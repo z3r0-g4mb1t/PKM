@@ -9,7 +9,6 @@ Nota previa: "[[10 - Software vulnerable a smuggling]]"
 Nota siguiente: "[[12 - Herramientas y prevención de Request Smuggling]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 Confirmada una desync (CL.TE/TE.CL/TE.TE), esta nota reúne **qué se hace con ella**. El impacto es alto y variado: <mark style="background: #FFB86CA6;">bypass de WAF, forzar acciones autenticadas, **capturar los datos de otros usuarios**, robar sesiones (ATO) y XSS reflejado masivo</mark>.
 

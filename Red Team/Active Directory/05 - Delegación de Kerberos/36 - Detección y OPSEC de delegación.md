@@ -10,7 +10,6 @@ Nota previa: "[[35 - Delegación basada en recursos (RBCD)]]"
 Nota siguiente: "[[37 - Primer de ADCS]]"
 Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
 ---
----
 
 La delegación es potente pero deja rastro característico: creación de cuentas de máquina, modificación de atributos sensibles y un patrón S4U que el tráfico Kerberos normal rara vez produce. Esta nota consolida la telemetría de las tres variantes y cómo reducirla, como contraparte del sub-tema. El marco general de OPSEC de Kerberos está en [[68 - OPSEC de Kerberos]]; aquí se concreta a la delegación.
 

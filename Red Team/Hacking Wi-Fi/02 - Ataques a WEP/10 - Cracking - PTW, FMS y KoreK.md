@@ -9,7 +9,6 @@ Nota previa: "[[09 - Atacar un AP WEP sin clientes]]"
 Nota siguiente: "[[11 - Detección y evasión de ataques WEP]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Recuperar una clave WEP no es fuerza bruta: es **criptoanálisis estadístico**</mark>. Cada IV capturado es una observación sobre la misma clave fija, y con suficientes observaciones cada byte queda determinado con alta probabilidad. Por eso la métrica es el número de IVs y no el tamaño de la clave.
 

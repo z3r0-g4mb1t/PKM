@@ -10,7 +10,6 @@ Nota previa: "[[13 - Ataque de envoltura de firma XML (XSW)]]"
 Nota siguiente: "[[15 - OpenID Connect (OIDC) - de OAuth a la identidad federada]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 SAML es XML, y eso abre una segunda superficie además de los [[12 - Ataque de exclusión de firma SAML|ataques de firma]]: <mark style="background: #ADCCFFA6;">todo lo que afecta a un parser XML mal configurado aplica a la `SAMLResponse`.</mark> Las dos clases principales son `XXE` y `XSLT injection`. Y, por fin, el tooling que automatiza todo el módulo.
 

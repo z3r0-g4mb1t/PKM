@@ -9,7 +9,6 @@ Nota previa: "[[04 - Detección de anomalías de red con Random Forest]]"
 Nota siguiente: "[[06 - Clasificación de malware por byteplots]]"
 Area: "[[IA defensiva.base|IA defensiva]]"
 ---
----
 
 # Entrenamiento
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Escaneo estático de servidores MCP]]"
 Area: "[[MCP-Scan.base|MCP-Scan]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`mcp-scan` es el escáner de seguridad de referencia para MCP.</mark> Analiza las configuraciones y servidores MCP de una máquina en busca de las amenazas específicas del protocolo —[[06 - Tool poisoning y prompt injection vía descripción|tool poisoning]], [[07 - Rug pull y tool shadowing|rug pull y shadowing]]— y opera además como proxy de runtime que aplica guardrails al tráfico. Es a MCP lo que [[00 - Qué es garak y cuándo usarlo|garak]] es a un LLM: la primera pasada de cobertura amplia, la que se lanza antes de auditar a mano.
 

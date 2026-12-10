@@ -10,7 +10,6 @@ Nota previa: "[[La especificación JavaScript]]"
 Nota siguiente: "[[01-CRUD y filtros en MongoDB]]"
 Area: "[[MongoDB.base|MongoDB]]"
 ---
----
 
 MongoDB es el motor de base de datos de la pila MERN y la pieza sobre la que se asienta el modelo de datos de la aplicación. <mark style="background: #ADCCFFA6;">MongoDB es una base de datos NoSQL orientada a documentos, una de las más extendidas y populares.</mark>
 

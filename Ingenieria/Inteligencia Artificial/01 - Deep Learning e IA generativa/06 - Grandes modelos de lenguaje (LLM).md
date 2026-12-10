@@ -9,7 +9,6 @@ Nota previa: "[[05 - IA generativa]]"
 Nota siguiente: "[[07 - Modelos de difusión]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un `Large Language Model` es un `transformer` de solo decoder, entrenado sobre volúmenes masivos de texto, que genera texto prediciendo el siguiente token una y otra vez.</mark> Toda su aparente capacidad de razonar, traducir o programar emerge de esa única operación repetida sobre una arquitectura suficientemente grande y unos datos suficientemente variados.
 

@@ -10,7 +10,6 @@ Nota previa: "[[01 - Ataques a GitLab]]"
 Nota siguiente: "[[01 - Shellshock]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 El **CGI Servlet** de [[00 - Descubrimiento y enumeración de Tomcat|Tomcat]] permite ejecutar scripts externos (Perl, Python, Bash, `.bat`). En Windows, con `enableCmdLineArguments=true`, un fallo de validación abre **command injection**.
 

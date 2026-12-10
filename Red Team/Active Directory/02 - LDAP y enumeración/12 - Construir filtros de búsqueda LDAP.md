@@ -10,7 +10,6 @@ Nota previa: "[[11 - LDAP en Active Directory]]"
 Nota siguiente: "[[13 - Filtros de alto valor para el atacante]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 Enumerar AD con LDAP es construir filtros de búsqueda. Dominar su sintaxis separa al que depende de que sus herramientas funcionen del que, sin ninguna, *vive off the land* con los cmdlets integrados. La sintaxis está definida en [RFC 4515](https://www.rfc-editor.org/info/rfc4515), y entenderla también explica cómo funcionan por debajo PowerView, BloodHound o `ldapsearch`.
 

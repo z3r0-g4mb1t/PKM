@@ -8,7 +8,6 @@ Nota previa: "[[00 - El Reading de B1 - partes y estrategia]]"
 Nota siguiente: "[[02 - Técnicas de examen]]"
 Area: "[[Reading y Listening.base|Reading y Listening]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El Listening dura ~30 minutos, tiene 4 partes y 25 preguntas, y cada grabación se escucha **dos veces**</mark>.
 

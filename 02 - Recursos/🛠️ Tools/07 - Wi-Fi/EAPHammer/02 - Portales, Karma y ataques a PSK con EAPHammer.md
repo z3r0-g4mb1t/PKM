@@ -9,7 +9,6 @@ Nota previa: "[[01 - Ataques a WPA-Enterprise con EAPHammer]]"
 Nota siguiente: 
 Area: "[[EAPHammer.base|EAPHammer]]"
 ---
----
 
 `EAPHammer` es conocida por el ataque a 802.1X, pero cubre también redes PSK y abiertas. <mark style="background: #ADCCFFA6;">Su ventaja frente a herramientas más especializadas es que todo comparte la misma gestión de interfaces y de listas de alcance</mark>, lo que evita el trasiego de configuraciones entre `hostapd`, `dnsmasq` y el resto.
 

@@ -9,7 +9,6 @@ Nota previa: "[[07 - Modelos de difusión]]"
 Nota siguiente: "[[01 - Librerías de Python para IA]]"
 Area: "[[Pipeline de ML.base|Pipeline de ML]]"
 ---
----
 
 Montar el entorno de trabajo para ML tiene dos aristas: la práctica —que las dependencias no se peleen entre sí— y la de seguridad —que ese entorno es, en sí mismo, una superficie de ataque que aparece expuesta en engagements reales con más frecuencia de la esperable.
 

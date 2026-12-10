@@ -9,7 +9,6 @@ Nota previa: "[[16 - Detección y evasión en deserialización de lenguajes comp
 Nota siguiente: ""
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 El catálogo general de deserialización (PHP, Python, Java, .NET y detección en Burp) ya vive en [[14 - Arsenal de herramientas de deserialización|el arsenal de `36`]]. Esta nota no lo repite: añade lo **específico de lenguajes compilados** que el flujo Java/.NET necesita y que en el otro arsenal solo se nombra — decompiladores, recuperación de claves y servidores maliciosos.
 

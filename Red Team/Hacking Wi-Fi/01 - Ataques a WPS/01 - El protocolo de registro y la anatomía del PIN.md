@@ -8,7 +8,6 @@ Nota previa: "[[00 - Qué es WPS y por qué sigue vivo]]"
 Nota siguiente: "[[02 - Reconocimiento de WPS]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 WPS se ejecuta sobre **EAP**, encapsulado en EAPOL, mediante una secuencia de ocho mensajes numerados `M1`–`M8`. <mark style="background: #ADCCFFA6;">Cada mensaje revela información, y esa información es exactamente la que permite los dos ataques</mark>.
 

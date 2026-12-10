@@ -10,7 +10,6 @@ Nota previa: "[[09 - Manipulación de la imagen de proceso]]"
 Nota siguiente: "[[11 - Image-load y registro - KAPC injection]]"
 Area: "[[Callbacks de kernel.base|Callbacks de kernel]]"
 ---
----
 
 Los callbacks de proceso e hilo te ven **nacer**; los *object callbacks* te ven **tocar**. En Windows casi todo recurso —fichero, proceso, token, clave de registro— se abstrae como un **objeto**, y de su ciclo de vida se encarga un broker centralizado: el <mark style="background: #ADCCFFA6;">**object manager**, que además avisa a los drivers registrados cuando alguien pide un *handle* a un proceso, a un hilo o a un escritorio</mark>. Como media tonelada de tradecraft pasa por abrir un handle —volcar credenciales, inyectar, matar el agente—, este es el sensor más rentable que tiene un EDR, y el que mejor aguanta.
 

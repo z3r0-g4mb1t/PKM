@@ -10,7 +10,6 @@ Nota previa: "[[00 - Smap - escaneo pasivo con datos de Shodan]]"
 Nota siguiente:
 Area: "[[Smap.base|Smap]]"
 ---
----
 
 `Smap` es la única herramienta de este arsenal donde la pregunta "¿cómo evado el firewall?" no aplica: **no hay nada que evadir porque no hay tráfico hacia el objetivo**. Lo que sí hay son límites en el dato y una traza distinta, y eso es lo que toca entender.
 

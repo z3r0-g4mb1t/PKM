@@ -8,7 +8,6 @@ Nota previa: "[[02 - Combinator e híbridos a fondo]]"
 Nota siguiente: "[[04 - Backends, dispositivos y tuning]]"
 Area: "[[Hashcat.base|Hashcat]]"
 ---
----
 
 Una máscara describe la **forma** del candidato, posición a posición. Es la herramienta correcta cuando se conoce la estructura pero no el contenido — una política de contraseñas, un prefijo corporativo, un número de teléfono. La sintaxis básica está en [[01 - Ataques avanzados y optimización con Hashcat]]; aquí van los detalles que deciden si la máscara es viable.
 

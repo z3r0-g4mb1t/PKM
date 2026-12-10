@@ -3,14 +3,12 @@ tags:
   - IA/Red-Team
   - IA
   - IA/LLM
-  - Pentesting/Reporting
   - Tipo/Defensa
-Descripción: "Las mitigaciones tradicionales operan sobre el texto"
+Descripción: "Las únicas defensas con datos que respalden una reducción seria del riesgo: las que operan sobre los pesos del modelo o sobre la arquitectura del sistema"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[12 - Mitigaciones tradicionales y sus límites]]"
 Nota siguiente: "[[14 - Detección y evasión en prompt injection]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
----
 ---
 
 Las [[12 - Mitigaciones tradicionales y sus límites|mitigaciones tradicionales]] operan sobre el texto. Las de esta nota operan sobre los **pesos del modelo** o sobre la **arquitectura del sistema**, y son las únicas con datos que respalden una reducción seria del riesgo. Conocerlas sirve para dos cosas: saber contra qué se está peleando en un engagement, y poder recomendar algo que no sea "poned un filtro mejor".
@@ -110,4 +108,4 @@ El trabajo de [Beurer-Kellner et al., *Design Patterns for Securing LLM Agents a
 Y en todos los casos, la constante: **el impacto se acota en la arquitectura, no en el prompt**.
 
 > [!info]+ La construcción de estas defensas, en Blue Team
-> Esta nota cubre las defensas desde el punto de vista del atacante: qué hay enfrente y qué recomendar. Cómo se **construyen** —guardrails de entrada y salida paso a paso, `LLM-as-a-judge` con diseño *fail-closed*, librerías, servicios gestionados, y *safety fine-tuning* con LoRA contra jailbreaks y ataques de *prefill*— está en [[00 - Defensa en profundidad para sistemas de IA|Defensa de sistemas de IA]]. En particular, [[08 - Adversarial tuning con LoRA para seguridad|el adversarial tuning]] es la implementación concreta del entrenamiento adversarial mencionado arriba, y [[10 - Límites de las defensas y cómo se rompen|la nota de límites]] es el mapa cruzado ataque↔defensa de las tres capas.
+> Esta nota cubre las defensas desde el punto de vista del atacante: qué hay enfrente y qué recomendar. Cómo se **construyen** —guardrails de entrada y salida paso a paso, `LLM-as-a-judge` con diseño *fail-closed*, librerías, servicios gestionados, y *safety fine-tuning* con LoRA contra jailbreaks y ataques de *prefill*— está en [[00 - Defensa en profundidad para sistemas de IA|Defensa de sistemas de IA]]. En particular, [[08 - Adversarial tuning con LoRA para seguridad|el adversarial tuning]] es la implementación concreta del entrenamiento adversarial mencionado arriba, y [[13 - Límites de las defensas y cómo se rompen|la nota de límites]] es el mapa cruzado ataque↔defensa de las tres capas.

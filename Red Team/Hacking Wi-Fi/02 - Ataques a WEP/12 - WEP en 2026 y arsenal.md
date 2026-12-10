@@ -9,7 +9,6 @@ Nota previa: "[[11 - Detección y evasión de ataques WEP]]"
 Nota siguiente: 
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 WEP es el único tema de este path donde <mark style="background: #ADCCFFA6;">las herramientas de hace quince años siguen siendo exactamente las correctas</mark>: el protocolo no ha cambiado, los ataques no han mejorado porque no les hace falta, y `aircrack-ng` lo cubre entero. Lo que sí ha cambiado es dónde se encuentra WEP y qué significa encontrarlo.
 

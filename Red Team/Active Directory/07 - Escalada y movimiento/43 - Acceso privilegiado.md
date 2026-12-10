@@ -10,7 +10,6 @@ Nota previa: "[[42 - Persistencia por ADCS y detección]]"
 Nota siguiente: "[[44 - Movimiento lateral]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
----
 
 Con credenciales válidas, el siguiente paso suele ser **ejecutar en otros hosts**. AD ofrece varias vías de acceso remoto según a qué grupos pertenezca tu usuario; <mark style="background: #ADCCFFA6;">BloodHound las marca como aristas `CanRDP`, `CanPSRemote` y `SQLAdmin`</mark> — mira ahí antes de probar a ciegas.
 

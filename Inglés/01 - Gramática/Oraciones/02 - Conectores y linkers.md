@@ -8,7 +8,6 @@ Nota previa: "[[01 - Preguntas y question tags]]"
 Nota siguiente: ""
 Area: "[[Oraciones.base|Oraciones]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Los conectores enlazan ideas y son lo que sube la nota del writing</mark>: hacen que el texto fluya en vez de ser frases sueltas.
 

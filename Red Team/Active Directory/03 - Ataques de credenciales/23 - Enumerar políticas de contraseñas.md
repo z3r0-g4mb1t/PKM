@@ -9,7 +9,6 @@ Nota previa: "[[22 - Password Spraying - visión general]]"
 Nota siguiente: "[[24 - Construir la lista de usuarios objetivo]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 Antes de rociar necesitas la política de contraseñas del dominio: sobre todo <mark style="background: #ADCCFFA6;">el umbral de bloqueo (`lockout threshold`) y la ventana de observación (`observation window`)</mark>, que marcan cuántos intentos y cada cuánto puedes probar sin bloquear cuentas.
 

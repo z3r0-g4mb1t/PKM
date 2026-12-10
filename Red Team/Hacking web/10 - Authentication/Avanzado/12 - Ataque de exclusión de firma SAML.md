@@ -10,7 +10,6 @@ Nota previa: "[[11 - Introducción a SAML]]"
 Nota siguiente: "[[13 - Ataque de envoltura de firma XML (XSW)]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 El ataque SAML más simple y devastador cuando funciona. <mark style="background: #ADCCFFA6;">La `signature exclusion` explota un SP que solo verifica la firma **si está presente**, y acepta la respuesta por defecto cuando no la hay.</mark> Quitas la firma, manipulas la assertion libremente y te haces pasar por quien quieras.
 

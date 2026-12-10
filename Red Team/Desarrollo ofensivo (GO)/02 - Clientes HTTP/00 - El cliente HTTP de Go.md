@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Diseñar un cliente de API - el caso Shodan]]"
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 HTTP es el protocolo con el que hablan casi todas las APIs y servicios que te interesan como pentester: Shodan, el RPC de Metasploit, la API de un WAF, un panel de administración. Go trae un cliente HTTP completo en la stdlib (`net/http`) — no necesitas `requests` ni librerías externas. Pero el libro usa varios patrones que en 2026 son footguns; esta nota es el cliente HTTP **hecho bien**.
 

@@ -9,7 +9,6 @@ Nota previa: "[[01 - Targets, converters y scorers de PyRIT]]"
 Nota siguiente: "[[03 - PyRIT en un engagement]]"
 Area: "[[PyRIT.base|PyRIT]]"
 ---
----
 
 La razón principal para usar PyRIT en lugar de un escáner. <mark style="background: #ADCCFFA6;">Los ataques multi-turno son los que mejor funcionan contra modelos frontera en 2026 y los que peor detectan los guardrails</mark> ([[11 - Jailbreaks multi-turno y de contexto|por qué]]), y ejecutarlos a mano no escala: cada uno son entre cuatro y quince mensajes que hay que adaptar según lo que responda el modelo.
 

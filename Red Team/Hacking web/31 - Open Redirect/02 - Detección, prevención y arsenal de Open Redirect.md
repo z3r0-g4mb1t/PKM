@@ -10,7 +10,6 @@ Nota previa: "[[01 - Bypasses de validación y chaining de Open Redirect]]"
 Nota siguiente: ""
 Area: "[[Open Redirect.base|Open Redirect]]"
 ---
----
 
 # Arsenal
 

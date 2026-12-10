@@ -9,7 +9,6 @@ Nota previa: "[[00 - Rubeus - qué es y cómo opera]]"
 Nota siguiente: ""
 Area: "[[Rubeus.base|Rubeus]]"
 ---
----
 
 Referencia operativa. El *porqué* de cada técnica está en su nota del área AD; aquí van los comandos que de verdad se teclean. Añade `/nowrap` casi siempre (evita que Rubeus parta el hash/ticket en varias líneas) y `/outfile:` para volcar a fichero.
 

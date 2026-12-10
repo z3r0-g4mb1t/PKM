@@ -9,7 +9,6 @@ Nota previa: "[[02 - Bypass de autenticación con XPath]]"
 Nota siguiente: "[[04 - Exfiltración avanzada (schema walking)]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 Más allá del bypass de login, la XPath injection permite **volcar el documento XML entero**, igual que una [[05 - Inyección UNION|SQLi UNION-based]] extrae tablas completas. La técnica base explota dos puntos a la vez: el predicado de búsqueda y —la clave— el **campo de salida** de la consulta.
 

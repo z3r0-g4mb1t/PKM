@@ -8,7 +8,6 @@ Nota previa: "[[00 - Cómo estudiar vocabulario]]"
 Nota siguiente: "[[02 - Casa, ciudad y lugares]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Vocabulario para hablar de ti, tu familia y tus relaciones</mark> — de los temas más frecuentes en la Parte 1 del speaking.
 

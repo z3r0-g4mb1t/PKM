@@ -9,7 +9,6 @@ Nota previa: "[[01 - Ataques desde la sesión de la víctima]]"
 Nota siguiente: "[[03 - Pivote a aplicaciones internas]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 El payload XSS ejecuta en el navegador de la víctima, así que <mark style="background: #FFB86CA6;">alcanza recursos que el atacante no puede tocar directamente: APIs internas accesibles solo desde la red de la víctima</mark>. Al exfiltrar un panel admin solemos encontrar referencias a una API interna (`https://api.internal-apis.htb/`) que devuelve `403` si la pedimos desde fuera. La vía es enumerarla desde el navegador de la víctima.
 

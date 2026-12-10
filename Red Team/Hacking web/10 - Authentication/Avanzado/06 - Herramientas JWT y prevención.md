@@ -11,7 +11,6 @@ Nota previa: "[[05 - Más ataques JWT - jku, kid y x5c]]"
 Nota siguiente: "[[07 - Introducción a OAuth 2.0]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 Todos los ataques JWT de las notas anteriores se ejecutan a mano, pero en un engagement real se automatizan. Este es el instrumental y la pasada de prevención.
 

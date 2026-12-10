@@ -9,7 +9,6 @@ Nota previa: "[[03 - Keylogging con WebSockets]]"
 Nota siguiente: 
 Area: "[[Servidores HTTP.base|Servidores HTTP]]"
 ---
----
 
 El último tema del capítulo monta infraestructura de **Command and Control (C2)**: un servidor que multiplexa varias conexiones de mando y control hacia distintos *listeners* de backend. En la práctica es un **reverse proxy** que enruta por la cabecera `Host` — la misma idea del *virtual hosting* — actuando de **redirector** delante de tus listeners reales. Es la base de la infraestructura de C2, que se desarrolla a fondo en [[Command and Control.base|Command and Control]] (Cap. 14).
 

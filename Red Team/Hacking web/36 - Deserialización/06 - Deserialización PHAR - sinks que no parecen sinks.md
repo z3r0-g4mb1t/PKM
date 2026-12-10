@@ -9,7 +9,6 @@ Nota previa: "[[05 - Magic methods de PHP y la ruta a RCE]]"
 Nota siguiente: "[[07 - PHPGGC y cadenas de gadgets]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 El `sink` más peligroso es el que no se escribe `unserialize`. <mark style="background: #FF5582A6;">En PHP, cualquier operación de ficheros sobre una ruta `phar://` deserializa los metadatos del archivo PHAR, sin que aparezca ninguna función de deserialización en el código</mark>. Esto convierte funciones aparentemente inofensivas —`file_exists`, `fopen`, `getimagesize`, `is_file`— en puntos de deserialización, y es la vía que explota un `sink` cuando la aplicación no llama a `unserialize` por ninguna parte.
 

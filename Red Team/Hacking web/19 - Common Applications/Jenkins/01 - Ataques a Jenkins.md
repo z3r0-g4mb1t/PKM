@@ -9,7 +9,6 @@ Nota previa: "[[00 - Descubrimiento y enumeración de Jenkins]]"
 Nota siguiente: "[[00 - Descubrimiento y enumeración de Splunk]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Con acceso a Jenkins (credenciales débiles o sin auth), <mark style="background: #FFB86CA6;">la **Script Console** es una victoria casi inmediata</mark>: ejecuta Groovy arbitrario en el runtime del controlador, y Jenkins suele correr como `root`/`SYSTEM`.
 

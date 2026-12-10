@@ -8,7 +8,6 @@ Nota previa: "[[03 - Cifrado y descifrado WEP paso a paso]]"
 Nota siguiente: "[[05 - ARP Request Replay]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 Todo ataque a WEP se reduce a **acumular IVs distintos**. Antes de acelerarlos con inyección conviene ver de dónde salen y cómo se leen, porque es lo que permite saber si una captura sirve o hay que seguir.
 

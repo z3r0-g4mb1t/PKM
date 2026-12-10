@@ -10,7 +10,6 @@ Nota previa: "[[02 - Identificar datos serializados y sus sinks]]"
 Nota siguiente: "[[04 - Object injection en PHP]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 Encontrar la cadena serializada en una petición es el primer paso, no el hallazgo. Lo que convierte eso en una vulnerabilidad es que exista un **`sink` alcanzable** y que nada firme ni valide el dato por el camino. En whitebox esa comprobación se hace leyendo; en blackbox se infiere. Esta nota recorre el camino completo sobre el escenario del módulo —una aplicación Laravel con una función de exportar/importar ajustes— y añade la parte que HTB no desarrolla: **cómo se monta el laboratorio local y por qué no es opcional**.
 

@@ -10,7 +10,6 @@ Nota previa: "[[Tcpdump]]"
 Nota siguiente:
 Area: "[[Tcpdump.base|Tcpdump]]"
 ---
----
 [[Tcpdump]] proporciona una forma sólida y eficiente de analizar los datos incluidos en nuestras capturas mediante filtros de paquetes.
 
 ---

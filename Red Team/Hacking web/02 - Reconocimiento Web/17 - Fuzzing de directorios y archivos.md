@@ -9,8 +9,6 @@ Nota previa: "[[16 - Herramientas de fuzzing]]"
 Nota siguiente: "[[18 - Fuzzing recursivo]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
-
 Las aplicaciones web tienen directorios y archivos que no se enlazan en ninguna parte del interfaz. <mark style="background: #ADCCFFA6;">El fuzzing de directorios y archivos descubre esos recursos ocultos probando nombres candidatos de una `wordlist` y analizando la respuesta del servidor</mark>. Es la técnica de descubrimiento de contenido más usada.
 
 # Qué se esconde ahí

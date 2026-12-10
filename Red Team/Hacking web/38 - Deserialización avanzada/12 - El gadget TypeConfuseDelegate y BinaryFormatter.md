@@ -8,7 +8,6 @@ Nota previa: "[[11 - El gadget ObjectDataProvider]]"
 Nota siguiente: "[[13 - ViewState de ASP.NET de punta a punta]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 `TypeConfuseDelegate` es el gadget por defecto de `BinaryFormatter` y el "ejemplo binario" de HTB. Su valor es que <mark style="background: #FFB86CA6;">no depende de WPF ni de ninguna librería externa: abusa de cómo .NET serializa los **delegados**, que están en el núcleo del runtime</mark>. Donde `ObjectDataProvider` falla por no haber `PresentationFramework` (ver [[11 - El gadget ObjectDataProvider]]), éste suele funcionar.
 

@@ -9,7 +9,6 @@ Nota previa: "[[04 - Crawler web concurrente]]"
 Nota siguiente: "[[06 - Harvesting de correos y comentarios del código fuente]]"
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 Cuando el scope tiene cientos de hosts, no los abres uno a uno en el navegador: los **capturas en lote** y los trias visualmente. Una rejilla de screenshots te dice de un vistazo cuáles son paneles de login, instalaciones por defecto, páginas de error o apps jugosas. Es la técnica de `EyeWitness` / `Aquatone` / `gowitness`. La metodología de triaje visual vive en Red Team [[09 - Fingerprinting web]]; aquí montamos el capturador en Go.
 

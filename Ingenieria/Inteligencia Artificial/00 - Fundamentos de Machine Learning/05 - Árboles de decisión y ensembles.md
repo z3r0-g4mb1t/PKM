@@ -8,7 +8,6 @@ Nota previa: "[[04 - Regresión logística]]"
 Nota siguiente: "[[06 - Naive Bayes]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un `decision tree` predice encadenando preguntas binarias sobre las features hasta llegar a una hoja con la respuesta.</mark> Sirve para clasificación y regresión, y su gran ventaja es que el modelo entrenado **se puede leer**: el camino desde la raíz hasta la hoja es literalmente la explicación de la decisión. En seguridad esto importa mucho, porque un analista necesita saber por qué se disparó una alerta.
 
@@ -110,9 +109,9 @@ Pero esa aparente robustez engaña. <mark style="background: #FFB86CA6;">Las par
 Dos vectores más, específicos de esta familia:
 
 - **La interpretabilidad juega para ambos bandos.** Los `feature importances` de un árbol —cuánto reduce la impureza cada feature— y los valores **`SHAP`** —la contribución de cada feature a *una predicción concreta*, repartida según la teoría de juegos cooperativos— existen para que el defensor pueda justificar por qué el modelo decidió lo que decidió. <mark style="background: #FF5582A6;">Ese mismo artefacto le dice al atacante exactamente qué variables mover y en qué dirección</mark>, y con `SHAP` incluso para el caso puntual que quiere evadir. Publicar explicabilidad detallada de un modelo de detección es publicar el mapa de su evasión.
-- **Extracción de modelo.** La estructura discreta de un árbol lo hace reconstruible con relativamente pocas consultas: el espacio de hipótesis es finito y cada respuesta acota los umbrales. Un ensemble complica la tarea, pero no la impide. Ver [[07 - Ataques a los componentes del modelo]].
+- **Extracción de modelo.** La estructura discreta de un árbol lo hace reconstruible con relativamente pocas consultas: el espacio de hipótesis es finito y cada respuesta acota los umbrales. Un ensemble complica la tarea, pero no la impide. Ver [[08 - Ataques a los componentes del modelo]].
 
-La ubicación de esta familia dentro del mapa general de superficies está en [[11 - Superficie de ataque por familia de modelos]], y su evasión práctica sobre un detector real en [[08 - Límites y evasión de los detectores ML]].
+La ubicación de esta familia dentro del mapa general de superficies está en [[12 - Superficie de ataque por familia de modelos]], y su evasión práctica sobre un detector real en [[08 - Límites y evasión de los detectores ML]].
 
 ## Fuentes
 

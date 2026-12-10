@@ -9,7 +9,6 @@ Nota previa: "[[08 - Detección y fuzzing automatizado]]"
 Nota siguiente: "[[10 - Prevención de File Inclusion]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Los [[02 - Bypasses básicos - traversal, null byte y encoding|bypasses básicos]] esquivan el filtro que la propia app escribe en su código. En un objetivo real hay dos capas más: un **WAF** delante inspeccionando cada petición, y el **hardening de PHP** detrás (`allow_url_include`, `open_basedir`). La evasión aquí es de otra naturaleza, y es lo que separa un PoC de laboratorio de un hallazgo en producción.
 

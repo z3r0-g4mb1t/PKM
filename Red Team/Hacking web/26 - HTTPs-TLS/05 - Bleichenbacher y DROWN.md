@@ -9,7 +9,6 @@ Nota previa: "[[04 - POODLE y BEAST]]"
 Nota siguiente: "[[06 - Ataques de compresión (CRIME y BREACH)]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 Los ataques anteriores atacaban el padding de la criptografía **simétrica** (`CBC`). **Bleichenbacher** y **DROWN** atacan el padding de la **asimétrica**: el esquema `PKCS#1 v1.5` usado con `RSA`. Son padding oracles también, pero contra el intercambio de claves — y su premio es <mark style="background: #FFB86CA6;">la clave de sesión completa, lo que descifra **toda** la comunicación</mark>.
 

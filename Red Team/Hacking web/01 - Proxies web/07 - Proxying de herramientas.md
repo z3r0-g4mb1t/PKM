@@ -9,7 +9,6 @@ Nota previa: "[[06 - Codificación y decodificación]]"
 Nota siguiente: "[[08 - Fuzzing web - Burp Intruder y ZAP Fuzzer]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 El proxy no es solo para el navegador. <mark style="background: #ADCCFFA6;">Cualquier herramienta CLI o cliente pesado se puede enrutar por Burp/ZAP</mark> apuntando su proxy a `http://127.0.0.1:8080`. Esto te da transparencia total sobre lo que esas herramientas envían — y la capacidad de interceptarlo, repetirlo y modificarlo con todas las features del proxy.
 

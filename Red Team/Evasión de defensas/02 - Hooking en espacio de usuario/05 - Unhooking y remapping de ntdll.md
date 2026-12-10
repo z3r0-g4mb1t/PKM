@@ -10,7 +10,6 @@ Nota previa: "[[04 - Function-hooking DLLs]]"
 Nota siguiente: "[[06 - Syscalls directos e indirectos]]"
 Area: "[[Hooking userland.base|Hooking userland]]"
 ---
----
 
 Si el hook es un parche de bytes en la copia de `ntdll.dll` que vive **en tu proceso**, la respuesta obvia es deshacerlo: <mark style="background: #ADCCFFA6;">**unhooking** consiste en sobrescribir la sección `.text` de la `ntdll` mapeada (contaminada con los `jmp` del EDR) con una copia **limpia** del mismo código</mark>. A partir de ahí las `Nt*` vuelven a ser el `syscall stub` original y las llamadas ya no pasan por la DLL del producto. La técnica es de manual y sigue funcionando contra productos de gama baja; contra un EDR puntero de 2026 es **ruidosa** y hay que saber por qué antes de usarla.
 

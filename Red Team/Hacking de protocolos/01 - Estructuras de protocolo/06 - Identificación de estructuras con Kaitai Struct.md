@@ -9,7 +9,6 @@ Nota previa: "[[05 - Codificación de binario en texto]]"
 Nota siguiente: 
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
 ---
----
 
 El *script* de Python de [[05 - Del hex dump a la estructura del protocolo]] sirve para validar una hipótesis y se tira. Cuando el protocolo va a acompañarte semanas —una auditoría larga, un producto que revisas cada versión, un formato que quieres fuzzear— reescribir ese parser en cada herramienta es trabajo tirado. <mark style="background: #ADCCFFA6;">**Kaitai Struct** resuelve eso: describes la estructura **una vez** en YAML y el compilador te genera el parser</mark>.
 

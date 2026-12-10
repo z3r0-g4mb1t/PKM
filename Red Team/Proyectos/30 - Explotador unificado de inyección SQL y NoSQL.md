@@ -16,7 +16,6 @@ Dificultad: 5
 Esfuerzo: 5-6 semanas
 Lenguaje: Go
 ---
----
 
 **Nombre propuesto**: `janus`
 

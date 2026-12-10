@@ -8,7 +8,6 @@ Nota previa: "[[10 - Word formation - prefijos y sufijos]]"
 Nota siguiente: "[[12 - Confusing words y falsos amigos]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una colocación es una combinación de palabras que suena natural en inglés</mark> (*make a mistake*, no *do a mistake*). Dominarlas es lo que distingue un B1 sólido: se puntúan en writing y speaking.
 

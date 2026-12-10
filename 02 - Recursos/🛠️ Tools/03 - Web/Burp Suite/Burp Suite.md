@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente:
 Area: "[[Burp Suite.base|Burp Suite]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">[Burp Suite](https://portswigger.net/burp) (PortSwigger) es el proxy de interceptación **estándar de facto** del pentest de aplicaciones web.</mark> Se sitúa entre el navegador y el servidor y deja ver, modificar, repetir, fuzzear y escanear cada petición HTTP(S). Trae un **Chromium embebido** preconfigurado para probar sin tocar el navegador del sistema.
 

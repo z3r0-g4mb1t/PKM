@@ -8,7 +8,6 @@ Nota previa: "[[07 - Present perfect continuous]]"
 Nota siguiente: "[[09 - Futuro con will]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *past perfect* es "el pasado antes del pasado": marca que una acción ocurrió **antes** que otra acción pasada</mark>. Ordena dos hechos en el tiempo.
 

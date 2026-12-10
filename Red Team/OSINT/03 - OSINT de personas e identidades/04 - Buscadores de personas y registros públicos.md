@@ -8,7 +8,6 @@ Nota previa: "[[03 - OSINT de teléfono]]"
 Nota siguiente: "[[05 - De un dato a la persona - pivote completo]]"
 Area: "[[OSINT de personas.base|OSINT de personas]]"
 ---
----
 
 Cuando tienes un **nombre** y quieres dirección, familiares, edad, teléfonos o historial, entran los buscadores de personas y los registros públicos. La gran advertencia: <mark style="background: #FF5582A6;">casi todo este ecosistema es **estadounidense**</mark>; para objetivos en España y la UE, el RGPD recorta a los *data brokers* y las fuentes son otras.
 

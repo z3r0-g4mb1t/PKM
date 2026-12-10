@@ -10,7 +10,6 @@ Nota previa: "[[14 - Enumeración con herramientas integradas]]"
 Nota siguiente: "[[16 - Enumeración LDAP con credenciales]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 Antes de tener una sola credencial, LDAP ya puede dar información. Cuánta depende de la configuración, y aquí el material clásico de HTB enseña una premisa que en 2026 es falsa. Conviene separar tres vías: el bind anónimo (raro), el `rootDSE` legible (universal) y el *LDAP ping* (para validar nombres de usuario).
 

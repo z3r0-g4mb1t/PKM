@@ -9,7 +9,6 @@ Nota previa: "[[11 - Más allá de pickle - JSONPickle, PyYAML y ruamel]]"
 Nota siguiente: "[[13 - Defensa - formatos seguros y restricción de clases]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 El lab deserializa en la misma petición y devuelve el resultado al instante. En producción, el `sink` suele estar detrás de un WAF, el resultado no vuelve (deserialización **ciega**), y cada intento queda registrado. Esta nota cubre las tres caras del problema real: detectar un `sink` que no responde, saber qué rastro deja el ataque, y evadir el filtrado perimetral.
 

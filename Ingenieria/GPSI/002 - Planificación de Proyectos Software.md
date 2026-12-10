@@ -9,7 +9,6 @@ Nota previa: "[[001 - Planificación Estratégica de SI]]"
 Nota siguiente: "[[003 - SCRUM]]"
 Area: "[[GPSI.base|GPSI]]"
 ---
----
 
 > [!note]+ Foco de examen
 > El profesor prioriza: **conceptos** (diap. 4-6), **estructura PMBOK** (16, 19-20) con los *Apuntes PMBOK 6* (5 grupos / 10 áreas), **conclusiones de PMBOK 7** (71), **estimación** (76-77) y, sobre todo, **TODAS las preguntas tipo PMP** (87-112). El recorrido detallado de los 49 procesos (diap. 21-63) **no entra como tal**, pero ayuda a responder las preguntas PMP, así que va resumido.

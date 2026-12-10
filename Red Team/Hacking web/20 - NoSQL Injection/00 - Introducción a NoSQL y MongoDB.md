@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Introducción a la NoSQL injection]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">NoSQL ("Not only SQL") agrupa las bases de datos no relacionales</mark>: en lugar de tablas, filas y columnas, guardan los datos en estructuras flexibles. Hay cuatro familias —documentales, clave-valor, *wide-column* y grafo—; <mark style="background: #FFB8EBA6;">MongoDB, documental, es la más usada</mark> y en la que se centra este sub-tema (y casi toda la NoSQL injection que verás en la práctica).
 

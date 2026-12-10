@@ -8,7 +8,6 @@ Nota previa: "[[01 - Motores de búsqueda de dispositivos - Shodan, Censys y FOF
 Nota siguiente: "[[03 - Inteligencia de certificados y DNS pasivo]]"
 Area: "[[OSINT de infraestructura.base|OSINT de infraestructura]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un `ASN` (*Autonomous System Number*) identifica un conjunto de rangos IP bajo un mismo control administrativo</mark>. Si el objetivo tiene su propio ASN, puedes pasar del **nombre de la empresa** a **todos sus rangos de red** de una sola vez — y de ahí a todas sus IPs. Es recon pasivo puro: la información vive en los registros de enrutamiento BGP y en los RIR, no en el objetivo.
 

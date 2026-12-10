@@ -8,7 +8,6 @@ Nota previa: "[[01 - El Listening de B1 - partes y estrategia]]"
 Nota siguiente: ""
 Area: "[[Reading y Listening.base|Reading y Listening]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La técnica de examen sube nota casi tanto como el nivel</mark>: gestionar el tiempo, no dejar respuestas en blanco y controlar los nervios marca la diferencia entre un 138 y un 145.
 

@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Explotación clásica de Race Conditions]]"
 Area: "[[Race Conditions.base|Race Conditions]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una *race condition* ocurre cuando dos o más procesos compiten por completarse a partir de una condición inicial que deja de ser válida mientras se ejecutan</mark>. El caso de manual — transferir dinero:
 

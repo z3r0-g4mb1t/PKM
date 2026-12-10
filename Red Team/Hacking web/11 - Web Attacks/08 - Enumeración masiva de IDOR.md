@@ -9,7 +9,6 @@ Nota previa: "[[07 - Identificación de IDORs]]"
 Nota siguiente: "[[09 - Bypass de referencias codificadas]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Localizada la referencia, el objetivo es <mark style="background: #FFB86CA6;">extraer los datos de **todos** los usuarios, no solo de uno</mark>. Aquí está el impacto real de un IDOR: una fuga masiva automatizada.
 

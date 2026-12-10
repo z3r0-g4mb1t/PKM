@@ -9,7 +9,6 @@ Nota previa: "[[09 - Prototype Pollution hacia XSS]]"
 Nota siguiente: "[[11 - HTML Injection, Content Spoofing y Dangling Markup]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 La web moderna corre sobre React, Angular y Vue, y los tres <mark style="background: #ADCCFFA6;">escapan la salida por defecto</mark>: interpolar `{{ dato }}` o `{dato}` produce texto, no HTML, lo que mata el XSS clásico por reflexión. Por eso el XSS en un *target* serio hoy rara vez es el `<script>` de manual —vive en los **escape hatches** del framework, en las **URLs**, y en la inyección de **plantillas** (CSTI)—. Saber dónde mira cada framework es lo que diferencia probar `alert(1)` de encontrar el bug real.
 

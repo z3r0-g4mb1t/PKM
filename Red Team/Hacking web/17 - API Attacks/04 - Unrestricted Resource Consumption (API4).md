@@ -9,7 +9,6 @@ Nota previa: "[[03 - Broken Object Property Level Authorization (API3)]]"
 Nota siguiente: "[[05 - Broken Function Level Authorization (API5)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 Una API es vulnerable a `Unrestricted Resource Consumption` si <mark style="background: #ADCCFFA6;">no limita las peticiones que consumen recursos</mark> — ancho de banda, CPU, memoria, almacenamiento. Estos recursos cuestan dinero, así que el impacto no es solo `DoS`, sino <mark style="background: #FFB86CA6;">daño económico directo</mark> (*denial-of-wallet*). En el lab: `CWE-400: Uncontrolled Resource Consumption` en una subida de ficheros.
 

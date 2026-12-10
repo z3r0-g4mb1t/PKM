@@ -9,7 +9,6 @@ Nota previa: "[[06 - Dissectors de Wireshark en Lua]]"
 Nota siguiente: "[[08 - Detección y evasión del análisis activo]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 Un proxy que solo mira es un *sniffer* caro. Lo que justifica el coste de interponerse es poder **reescribir**: y la primera aplicación no es atacar, es <mark style="background: #8000E1A6;">quitarle al protocolo todo lo que estorba para entenderlo</mark>.
 

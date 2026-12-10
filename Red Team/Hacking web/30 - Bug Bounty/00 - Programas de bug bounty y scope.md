@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Reglas, legalidad y conducta]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un programa de bug bounty (o *Vulnerability Rewards Program*, VRP) es testing de seguridad continuo y proactivo</mark> que complementa las auditorías internas y los pentests puntuales dentro de la estrategia de gestión de vulnerabilidades de una organización. A diferencia de un pentest con reloj, es *crowdsourcing*: muchos ojos, pago por resultados.
 

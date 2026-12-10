@@ -14,7 +14,6 @@ Estado: Idea
 Dificultad: 2
 Esfuerzo: 2-3 semanas
 ---
----
 
 **Nombre propuesto**: `mirror`
 

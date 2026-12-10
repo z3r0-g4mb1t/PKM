@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: 
 Area: "[[AFL++.base|AFL++]]"
 ---
----
 
 `AFL++` es el sucesor mantenido de `american fuzzy lop`, y el fuzzer guiado por cobertura de referencia. Instrumenta el objetivo para saber **qué ramas ejecuta cada entrada**, conserva las que descubren código nuevo y las muta: convierte una búsqueda ciega en una búsqueda con retroalimentación.
 

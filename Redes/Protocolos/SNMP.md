@@ -6,7 +6,6 @@ Descripción: "SNMP de 0: modelo gestor/agente, operaciones PDU (Get/GetNext/Get
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`SNMP` (*Simple Network Management Protocol*) monitoriza y gestiona dispositivos de red</mark> —routers, switches, servidores, impresoras, IoT— y permite **cambiar su configuración** en remoto. Es omnipresente en cualquier infraestructura, y mal configurado es una de las fugas de información más brutales que existen.
 

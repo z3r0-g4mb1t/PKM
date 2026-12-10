@@ -10,7 +10,6 @@ Nota previa: "[[06 - Arsenal de herramientas para WordPress]]"
 Nota siguiente: "[[00 - Descubrimiento y enumeración de Joomla]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Cierro el sub-tema por la cara defensiva, pero leída como atacante: <mark style="background: #ADCCFFA6;">la checklist de *hardening* es la checklist de ataque invertida</mark>. Cada medida de abajo tapa una técnica que hemos visto — saber cuáles suelen aplicarse (y cuáles no) te dice dónde merece la pena insistir en un objetivo real.
 

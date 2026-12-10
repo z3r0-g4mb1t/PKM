@@ -9,7 +9,6 @@ Nota previa: "[[08 - Detección y evasión del análisis activo]]"
 Nota siguiente: 
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 *Attacking Network Protocols* es de 2018 y su apéndice de herramientas ha envejecido de forma desigual: parte sigue siendo el estándar, parte está muerta y parte ha sido superada por cosas que en 2018 no existían. Esta nota es el mapa actualizado, con **versiones verificadas el 2026-08-03** contra la API de GitHub y las páginas oficiales.
 

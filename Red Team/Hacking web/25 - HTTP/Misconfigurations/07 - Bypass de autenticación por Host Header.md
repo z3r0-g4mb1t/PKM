@@ -9,7 +9,6 @@ Nota previa: "[[06 - Introducción a los Host Header Attacks]]"
 Nota siguiente: "[[08 - Password Reset Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El primer ataque concreto: una aplicación que <mark style="background: #ADCCFFA6;">decide el control de acceso a partir del `Host`</mark>. Es una variante de "bypass de autenticación por confiar en input del cliente", hermana de las de [[08 - Bypass de autenticación - acceso directo|acceso directo]] y [[09 - Bypass de autenticación - modificación de parámetros|modificación de parámetros]] del módulo de autenticación — aquí el parámetro manipulable es la cabecera `Host`.
 

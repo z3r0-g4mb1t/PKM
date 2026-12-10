@@ -11,7 +11,6 @@ Nota previa: "[[10 - Living Off the Land]]"
 Nota siguiente: "[[12 - Construir filtros de búsqueda LDAP]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">LDAP (Lightweight Directory Access Protocol) es el idioma con el que se consulta un servicio de directorio</mark>. La analogía que lo fija: Active Directory es a LDAP lo que Apache a HTTP. AD es el servidor de directorio; LDAP es el protocolo con el que se le habla. La especificación vigente es **LDAPv3**, publicada en [RFC 4511](https://www.rfc-editor.org/info/rfc4511) (junio 2006) — lleva 20 años en estado *Proposed Standard* y nada la ha sustituido.
 

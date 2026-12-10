@@ -11,7 +11,6 @@ Nota previa: "[[10 - Prevención de File Inclusion]]"
 Nota siguiente: ""
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Inventario de las herramientas que cubren el ciclo completo de file inclusion: descubrimiento de parámetros → [[08 - Detección y fuzzing automatizado|detección]] → explotación (RCE y lectura ciega) → [[09 - Evasión de WAF y restricciones del servidor|evasión]] → hosting para RFI. <mark style="background: #FFB8EBA6;">El testing manual sigue ganando en casos con WAF o configuración rara</mark>; las herramientas ahorran tiempo en los triviales. Estado de mantenimiento verificado a 2026.
 

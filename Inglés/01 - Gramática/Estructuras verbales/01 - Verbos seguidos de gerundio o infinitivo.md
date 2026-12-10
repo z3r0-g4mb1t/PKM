@@ -8,7 +8,6 @@ Nota previa: "[[00 - Gerundios e infinitivos]]"
 Nota siguiente: "[[02 - La voz pasiva]]"
 Area: "[[Estructuras verbales.base|Estructuras verbales]]"
 ---
----
 
 Muchos verbos rigen una forma fija cuando les sigue otro verbo. Hay que memorizar los grupos.
 

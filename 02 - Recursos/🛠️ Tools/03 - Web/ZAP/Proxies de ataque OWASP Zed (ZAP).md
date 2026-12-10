@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente:
 Area: "[[ZAP.base|ZAP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">[ZAP](https://www.zaproxy.org/) (*Zed Attack Proxy*) es el proxy de interceptación **libre y open-source** de referencia</mark> (licencia Apache 2.0). Cubre lo mismo que [[Burp Suite.base|Burp]] —interceptar, repetir, fuzzear, escanear— pero <mark style="background: #FFB86CA6;">sin edición de pago: su **escáner activo y la automatización para CI/CD son gratuitos</mark>, justo lo que en Burp exige la licencia Professional.
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Interpretación de la salida de SQLMap]]"
 Area: "[[SQLMap.base|SQLMap]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`SQLMap` es la herramienta estándar para automatizar la detección y explotación de [[00 - Introducción a SQL Injection|SQL injection]]</mark>. Es software libre escrito en Python, desarrollado desde 2006 y mantenido activamente. Donde la explotación manual se vuelve tediosa —enumerar una base entera carácter a carácter en una inyección a ciegas—, SQLMap brilla; pero conviene dominarla *después* de entender la SQLi manual, porque su salida y sus decisiones solo tienen sentido con esa base.
 

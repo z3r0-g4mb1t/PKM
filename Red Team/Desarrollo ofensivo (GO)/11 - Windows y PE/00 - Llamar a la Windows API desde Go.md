@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Process injection clásica]]"
 Area: "[[Windows y PE.base|Windows y PE]]"
 ---
----
 
 Atacar Windows desde Go pasa por hablar con la **Windows API**: las funciones que exportan las DLLs del sistema (`kernel32.dll`, `user32.dll`, `advapi32.dll`). Go no tiene bindings nativos para todo, así que cargas la DLL y llamas la función por su nombre. El reto no es la llamada — es reconciliar los tipos de C/Windows con los de Go y pelearte con el recolector de basura.
 

@@ -110,7 +110,7 @@ Las certis/áreas futuras (no solo web) siguen esta receta — evita re-improvis
 | 2   | Introduction to Web Applications    | `Hacking web/Web Applications/` *(lo saltamos, no lo tratamos)*                                                      | -                         |
 | 3   | Using Web Proxies                   | `Hacking web/01 - Proxies web/`                                                                                           | Completado                |
 | 4   | Information Gathering – Web Edition | `Hacking web/02 - Reconocimiento Web/` (notas 00-14)                                                                      | Completado                |
-| 5   | Web Fuzzing                         | `Hacking web/02 - Reconocimiento Web/` (notas 15-24, tag `Fuzzing`; el área incluye además **net-new 25-28** [cloud/nuclei/evasión/origen tras WAF] y la **capa operativa senior 29-34**: recon de JS, wordlists a medida, bypass 40x, recon visual, scope/datos y **capstone** `34` [playbook + Canvas de árbol de decisión] — ADR 035)                                                       | Completado                |
+| 5   | Web Fuzzing                         | `Hacking web/02 - Reconocimiento Web/` (notas 15-24, tag `Fuzzing`; el área incluye además **net-new 25-28** [cloud/nuclei/evasión/origen tras WAF] y la **capa operativa senior 29-34**: recon de JS, wordlists a medida, bypass 40x, recon visual, scope/datos y **capstone** `34` [playbook + Canvas de árbol de decisión] — ADR 035. **Canvas rediseñado** (ADR 036): un lienzo por zonas 0-7 con entrada según el tipo de scope [wildcard · apex/lista · IP/ASN · app única], nodos de técnica + herramienta + flag + enlace, puentes a otras áreas y huecos pendientes `35 - Recon autenticado` y `36 - Recon de aplicaciones móviles`)                                                       | Completado                |
 | 6   | JavaScript Deobfuscation            | `Hacking web/03 - JavaScript Deobfuscation/` *(crear)*                                                                    | Completado                |
 | 7   | Cross-Site Scripting (XSS)          | `Hacking web/04 - XSS/`                                                                                                   | Completado                |
 | 8   | SQL Injection Fundamentals          | `Hacking web/05 - SQL Injection/01 - Introducción/` (fundamentos DB/SQL en `Ingenieria/Bases de Datos/`)   | Completado                |
@@ -206,14 +206,45 @@ Path "AI Red Teamer" de HTB Academy (id 418, desarrollado con **Google**) — **
 | 2  | 292 | Applications of AI in InfoSec | **Partido**: pipeline → `Ingenieria/Inteligencia Artificial/02 - Entorno y pipeline de ML/` (6 notas); detectores → `Blue Team/05 - IA aplicada a la defensa/` (9 notas, incl. `Límites y evasión de los detectores ML` net-new) | ✅ Completado (2026-07-28) |
 | 3  | 294 | Introduction to Red Teaming AI | `Red Team/AI Hacking/00 - Fundamentos de Red Teaming AI/` (14 notas 00-13 + `Red Teaming AI.base`; net-new: `MITRE ATLAS y NIST AI RMF`, `Superficie de ataque por familia de modelos`, `Detección y evasión`, `Arsenal`) | ✅ Completado (2026-07-28) |
 | 4  | 297 | Prompt Injection Attacks | `AI Hacking/01 - Prompt Injection/` (16 notas 00-15 + `Prompt Injection.base`; **`garak` extraído a `02 - Recursos/🛠️ Tools/Garak/`** [4 notas + `Garak.base`]; net-new: `EchoLeak y la exfiltración zero-click`, `ASCII smuggling y payloads invisibles`, `Jailbreaks multi-turno y de contexto`, `Detección y evasión`) | ✅ Completado (2026-07-28) |
-| 5  | 307 | LLM Output Attacks | `AI Hacking/02 - LLM Output Attacks/` (17 notas 00-16 + `.base`; net-new: `Slopsquatting y alucinación de paquetes`, `Detección y evasión`, `Arsenal`; regulación actualizada al **Digital Omnibus on AI** de julio 2026) | ✅ Completado (2026-07-28) |
-| 6  | 302 | AI Data Attacks | `AI Hacking/03 - Ataques a los datos/` (16 notas 00-15 + `.base`; label flipping · clean label · trojan/backdoor CNN · pickle y esteganografía en tensores; net-new: `Detección y evasión`, `Arsenal`; **errata OWASP de HTB corregida**) | ✅ Completado (2026-07-28) |
-| 7  | 315 | Attacking AI - Application and System | **Partido en 2 Level-2 hermanos** (ADR 011): `AI Hacking/04 - Aplicación y sistema/` (11 notas 00-10 + `.base`; reverse engineering/robo · DoS/sponge · componentes integrados · rogue actions · almacenamiento inseguro · deployment tampering · stack ML · MLflow · detección · arsenal) + `AI Hacking/05 - MCP y seguridad de agentes/` (13 notas 00-12 + `MCP.base`; **`mcp-scan` → `02 - Recursos/🛠️ Tools/MCP-Scan/`** [3 notas + `.base`]; net-new: OAuth/spec security, CVEs 2025-2026, detección, arsenal). **MCP modernizado a la spec final 2026-07-28 stateless** (HTB enseña el handshake ya eliminado) | ✅ Completado (2026-07-29) |
-| 8  | 318 | AI Evasion - Foundations | `AI Hacking/06 - Evasión de modelos/` (6 notas 00-05 + `.base`; GoodWords sobre Naive Bayes · caja blanca/negra con bandits UCB; net-new: `Detección y defensa`, `Arsenal` [compartidos con #9]) | ✅ Completado (2026-07-29) |
-| 9  | 319 | AI Evasion - First-Order Attacks | `AI Hacking/07 - Ataques de primer orden/` (5 notas 00-04 + `.base`; normas Lp · FGSM/Hölder · I-FGSM/PGD · DeepFool/ρ_adv; detección y arsenal reutilizan los de #8) | ✅ Completado (2026-07-29) |
-| 10 | 320 | AI Evasion - Sparsity Attacks | `AI Hacking/08 - Ataques dispersos/` (10 notas 00-09 + `.base`; EAD/ElasticNet con operadores proximales y FISTA · JSMA de un píxel y por pares; **detección/defensa y arsenal reutilizan los de #8**, extendidos con el hueco $L_0$: ablación aleatoria, filtrado de mediana, sAT/sTRADES, σ-zero, Sparse-RS, SparseFool) | ✅ Completado (2026-07-29) |
-| 11 | 335 | AI Privacy | `AI Hacking/09 - Privacidad en IA/` (12 notas 00-11 + `.base`; MIA con shadow models · DP-SGD/Opacus · PATE; net-new: `Detección y evasión`, `Arsenal para auditoría`. **Errata metodológica de HTB corregida**: la "ventaja" del ataque está mal calculada por el desbalance 2:1 — la real es ~5 puntos, no 19. Modernizado con LiRA, RMIA y TPR@low-FPR) | ✅ Completado (2026-07-29) |
-| 12 | 322 | AI Defense | `Blue Team/07 - Defensa de sistemas de IA/` (11 notas 00-10 + `Defensa de IA.base`; guardrails [tradicionales · IA · librerías · servicios] · entrenamiento adversarial min-max · adversarial tuning con LoRA; net-new: `Límites de las defensas y cómo se rompen` como puente ofensivo) | ✅ Completado (2026-07-29) |
+| 5  | 307 | LLM Output Attacks | `AI Hacking/03 - LLM Output Attacks/` (17 notas 00-16 + `.base`; net-new: `Slopsquatting y alucinación de paquetes`, `Detección y evasión`, `Arsenal`; regulación actualizada al **Digital Omnibus on AI** de julio 2026) | ✅ Completado (2026-07-28) |
+| 6  | 302 | AI Data Attacks | `AI Hacking/10 - Ataques a los datos/` (**19 notas 00-18** tras ADR 038, antes 16 + `.base`; label flipping · clean label · trojan/backdoor CNN · pickle y esteganografía en tensores; net-new: `Detección y evasión`, `Arsenal`; **errata OWASP de HTB corregida**) | ✅ Completado (2026-07-28) |
+| 7  | 315 | Attacking AI - Application and System | **Partido en 2 Level-2 hermanos** (ADR 011): `AI Hacking/11 - Aplicación y sistema/` (**13 notas 00-12** tras ADR 038, antes 11 + `.base`; reverse engineering/robo · DoS/sponge · componentes integrados · rogue actions · almacenamiento inseguro · deployment tampering · stack ML · MLflow · detección · arsenal) + `AI Hacking/05 - MCP y seguridad de agentes/` (13 notas 00-12 + `MCP.base`; **`mcp-scan` → `02 - Recursos/🛠️ Tools/MCP-Scan/`** [3 notas + `.base`]; net-new: OAuth/spec security, CVEs 2025-2026, detección, arsenal). **MCP modernizado a la spec final 2026-07-28 stateless** (HTB enseña el handshake ya eliminado) | ✅ Completado (2026-07-29) |
+| 8  | 318 | AI Evasion - Foundations | `AI Hacking/12 - Evasión de modelos/` (**7 notas 00-06** tras ADR 038, antes 6 + `.base`; GoodWords sobre Naive Bayes · caja blanca/negra con bandits UCB; net-new: `Detección y defensa`, `Arsenal` [compartidos con #9]) | ✅ Completado (2026-07-29) |
+| 9  | 319 | AI Evasion - First-Order Attacks | `AI Hacking/13 - Ataques de primer orden/` (5 notas 00-04 + `.base`; normas Lp · FGSM/Hölder · I-FGSM/PGD · DeepFool/ρ_adv; detección y arsenal reutilizan los de #8) | ✅ Completado (2026-07-29) |
+| 10 | 320 | AI Evasion - Sparsity Attacks | `AI Hacking/14 - Ataques dispersos/` (10 notas 00-09 + `.base`; EAD/ElasticNet con operadores proximales y FISTA · JSMA de un píxel y por pares; **detección/defensa y arsenal reutilizan los de #8**, extendidos con el hueco $L_0$: ablación aleatoria, filtrado de mediana, sAT/sTRADES, σ-zero, Sparse-RS, SparseFool) | ✅ Completado (2026-07-29) |
+| 11 | 335 | AI Privacy | `AI Hacking/15 - Privacidad en IA/` (**14 notas 00-13** tras ADR 038, antes 12 + `.base`; MIA con shadow models · DP-SGD/Opacus · PATE; net-new: `Detección y evasión`, `Arsenal para auditoría`. **Errata metodológica de HTB corregida**: la "ventaja" del ataque está mal calculada por el desbalance 2:1 — la real es ~5 puntos, no 19. Modernizado con LiRA, RMIA y TPR@low-FPR) | ✅ Completado (2026-07-29) |
+| 12 | 322 | AI Defense | `Blue Team/07 - Defensa de sistemas de IA/` (**14 notas 00-13** tras ADR 038, antes 11; guardrails [tradicionales · IA · librerías · servicios] · entrenamiento adversarial min-max · adversarial tuning con LoRA; net-new: `Límites de las defensas y cómo se rompen` como puente ofensivo) | ✅ Completado (2026-07-29) |
+
+#### Expansión senior y reestructura topológica del área (ADR 038, 2026-12-09)
+
+El área `Red Team/AI Hacking/` pasó de **10 sub-temas numerados por módulo del path** a **18 en orden topológico** (del modelo al sistema agéntico, y de ahí al engagement), con **8 net-new intercalados** —no apilados al final— porque el problema *era* el orden de lectura. El renumerado se hizo con Obsidian **cerrado**, vía `sed` sobre los wikilinks, con verificación de resolución contra el índice de nombres del vault (0 enlaces rotos).
+
+| # | Sub-tema | Notas | Origen |
+| - | - | - | - |
+| 00 | Fundamentos de Red Teaming AI | 14 | COAE #3 |
+| 01 | Prompt Injection | 16 | COAE #4 |
+| 02 | **Ataques multimodales** | 8 | **net-new** (imagen · capa visual/OCR · cross-modal · audio/vídeo · metadatos y contenedores · detección/evasión · arsenal) |
+| 03 | LLM Output Attacks | 17 | COAE #5 |
+| 04 | **RAG y bases vectoriales** | 9 | **net-new** (envenenamiento del corpus · retriever/re-ranker · fuga del corpus · MIA sobre RAG · inversión de embeddings · multi-tenant) |
+| 05 | MCP y seguridad de agentes | 13 | COAE #7 |
+| 06 | **Sistemas multiagente y A2A** | 8 | **net-new** (protocolo A2A · identidad y delegación · propagación/jailbreak infeccioso · agent card spoofing · envenenamiento del plan) |
+| 07 | **Memoria y persistencia en agentes** | 6 | **net-new** (sleeper memory · blanqueo de origen · auditoría) |
+| 08 | **Navegadores agénticos y computer-use** | 7 | **net-new** (la serie de Brave de 5 casos · toma de cuenta vía truco del punto final · computer-use) |
+| 09 | **Agentes de código y SDLC** | 8 | **net-new** (ficheros de reglas como vector · el repo como canal · CVEs · CI/CD · escalada a supply chain) |
+| 10 | Ataques a los datos | 19 | COAE #6 + 3 net-new (`trust_remote_code` · chat templates/Jinja · LoRA/abliteración/merging) |
+| 11 | Aplicación y sistema | 13 | COAE #7 + 2 net-new (canales laterales de inferencia · escape de sandbox) |
+| 12 | Evasión de modelos | 7 | COAE #8 + 1 net-new (evasión contra sistemas en producción) |
+| 13 | Ataques de primer orden | 5 | COAE #9 |
+| 14 | Ataques dispersos | 10 | COAE #10 |
+| 15 | Privacidad en IA | 14 | COAE #11 + 2 net-new (memorización/extracción en LLM · desaprendizaje) |
+| 16 | **Metodología y reporting de IA** | 6 | **net-new** (metodología · alcance/legal · medición y ASR · AIVSS · redactar el hallazgo · arsenal de gestión) |
+| 17 | **Playbook de red teaming de IA** | 2 | **net-new** (capstone: árbol de decisión + 8 cadenas canónicas) |
+
+**Defensa pura a Blue Team**: `Blue Team/07 - Defensa de sistemas de IA/` creció de 11 a **14 notas** con `10 - Defender un RAG, procedencia y permisos`, `11 - Defender la memoria de un agente` y `12 - Mitigar los canales laterales de inferencia`, insertadas antes de `Límites de las defensas` (que pasó de `10` a **`13`**). Se mantiene la distinción: `Blue Team/05` es *IA para defender*, `07` es *defender la IA*.
+
+**Herramientas net-new en `Tools/10 - Seguridad de IA/`**: `promptfoo` (3 notas + `.base`), `Inspect` (2), `AgentDojo` (2). **`Garak` actualizado** de v0.14 a **v0.18.0** (4-dic-2026), con los recuentos corregidos (42 → **44 módulos de probes**, 32 detectors) y una sección sobre lo que esa release cambia. `Tools.base` las recoge sola: su fórmula deriva la categoría de la carpeta padre (deuda resuelta en ADR 026).
+
+**Tags nuevos** (familia jerárquica `IA/…`): `IA/Multimodal`, `IA/RAG`, `IA/Agentes`, `IA/Supply-Chain`.
 
 #### COAE — notas operativas
 
@@ -232,6 +263,49 @@ Path "AI Red Teamer" de HTB Academy (id 418, desarrollado con **Google**) — **
 - **Tag nuevo**: `IA/Privacidad` (módulo 335). Los demás tags de IA se reutilizaron.
 - **Imágenes**: las del módulo **320** viven en `/storage/modules/320/…` y son públicas (verificado 200 sin cookies). Las de **335** (`/content/sections/335_*.png`) y las de entrenamiento adversarial de **322** dan **404 en todas las rutas probadas** — no se incrustaron; solo `/storage/modules/322/diagram.png` responde.
 - **Decisión estructural (ADR 011)**: 315 se partió en 2 Level-2 hermanos (`04 - Aplicación y sistema` + `05 - MCP y seguridad de agentes`) por la superficie propia y creciente de MCP. 318+319 son el tema **Evasión** unificado en 2 carpetas hermanas (`06`/`07`) que **comparten** las notas de detección/defensa y arsenal (viven en `06`, `07` las referencia) — no se duplican los ejes 2/3 cuando dos módulos forman un solo tema.
+
+##### Pasada senior de 2026-12-09 — verificaciones que cambiaron el contenido
+
+**Fuentes secundarias equivocadas, tres veces, cazadas por ir a la primaria.** El patrón del vault se repite: lo que falla no es solo la fuente de HTB, es el resumen de terceros.
+
+1. **Caché de prompts**: un resumen daba «8 de 17 proveedores». El resumen del paper dice *"global cache sharing across users in **seven** API providers, including OpenAI"*. Y la precisión que los resúmenes se saltan: lo que se detecta es el **acierto de caché**, no el contenido del prompt — no es recuperación de prompts ajenos.
+2. **OWASP AIVSS**: la cobertura secundaria lo describe como **extensión de CVSS** con **diez** factores agregados en un «**AARS**». En el calculador de referencia `aivss_calculatorV4.py` **no hay ninguna entrada de CVSS**, son **nueve** métricas, y las cadenas «AARS» / «Agentic AI Risk Score» **no aparecen en el fichero**.
+3. **CVEs de CrewAI**: los artículos los describen como «ejecución en el host». Esa expresión **no está en los registros de NVD**, que hablan de *fallback* a `SandboxPython` y de un ajuste permisivo de sandbox.
+
+> [!danger]+ Hallazgo propio reportable: el calculador de AIVSS no puede pasar de 1,06 sobre 10
+> `ai_score` es el **producto** de nueve factores acotados en 0,90, así que vale como máximo $0{,}90^9 \times 1{,}50 = 0{,}581$. Con el perfil General y **todo al máximo**, el `aivss_score` sale **1,055**, y sus propias bandas (`>= 9.0` Critical · `>= 7.0` High · `>= 4.0` Medium) etiquetan eso como «**Low**». <mark style="background: #FF5582A6;">Todo hallazgo posible puntúa bajo.</mark>
+>
+> Verificado con aritmética propia sobre las constantes del código, no estimado. **No atribuible a la especificación v0.8**: su PDF (4,38 MB, generado por Google Docs) no se pudo extraer a texto, así que no se sabe si el fallo es del calculador o de la especificación. Documentado en `16/03` y **merece reportarse a OWASP**.
+
+**Verificaciones que desmintieron una sospecha mía** y evitaron meter una errata propia:
+
+- **Los chat templates de HuggingFace sí están en sandbox.** Iba a escribir que un template malicioso es ejecución de código; `chat_template_utils.py` usa `ImmutableSandboxedEnvironment` y lleva un *guard* `jinja2 >= 3.1.6` cuyo comentario dice *"Older versions have known sandbox escapes, and chat templates from the Hub are untrusted code"*. **Es un límite de seguridad real que la documentación de HF no menciona en ninguna parte**, lo que convierte la versión de `jinja2` en un hallazgo comprobable. La severidad se parte: siempre manipulación de prompt, candidato a ejecución de código **solo** si `jinja2 < 3.1.6`.
+- **`weights_only=True` ya es el valor por defecto** en `torch.load`, así que el pickle está cerrado salvo petición explícita. Cambia la pregunta de auditoría: ya no es «¿usan `torch.load`?» sino una búsqueda de texto por `weights_only=False`.
+- **`resolve_trust_remote_code` falla cerrado** (`TIME_OUT_REMOTE_CODE = 15`, y en CI/Windows no pregunta). El diseño es correcto; **el vector real es la prosa del README del modelo** que enseña al usuario a poner la flag.
+
+**Erratas propias detectadas y corregidas en la misma sesión:**
+
+- **Atribución inventada**: creí que `arXiv:2310.10683` era *«Who's Harry Potter?»* de Eldan & Russinovich. Es ***Large Language Model Unlearning*** de Yao, Xu & Liu. Verificado **antes** de escribir, así que no se publicó nada mal.
+- **Intervalo de confianza a ojo**: escribí «21-55 %» para 11/30. Calculado el intervalo de Wilson al 95 % da **[21,9 %, 54,5 %]** → corregido a «22-54 %».
+- **Claim obsoleto en nota propia**: `09/03` afirmaba que no había CVEs de 2026 verificados contra Claude Code. Al verificar `CVE-2026-25725` contra NVD pasó a ser falso; reescrito para acotar la no-verificación a Copilot y Windsurf, y añadida la tabla de los cuatro CVEs de 2026.
+- **Folder-trap introducido por mí**: un wikilink al nombre de una **carpeta** en `16/00`. Es exactamente el error que avisa este archivo. Barrido completo del área: **6 casos** encontrados y corregidos a su `.base` — uno de ellos recién escrito por mí en la nota de Inspect.
+- **28 wikilinks rotos**: 15 apuntaban al nombre que *planifiqué* para una nota y no al definitivo (p. ej. `[[00 - Taxonomía de los ataques a la salida]]` → `[[00 - Tratamiento inseguro de la salida del LLM]]`), y 13 eran deuda preexistente del área. <mark style="background: #FFB86CA6;">Escribir el enlace al nombre que planeaste y no al que existe es el fallo más silencioso del vault.</mark> Verificación mecánica: extraer todos los targets del área, normalizar (quitar alias escapados y anclas `#`) y restarlos del índice de nombres del vault con `comm -23`. Resultado final: **0 roto**.
+
+**Dato operativo de herramienta que afecta a un engagement**: **`promptfoo` es ahora parte de OpenAI** (su `README`: *"Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed"*) y su generación de ataques *"defaults to OpenAI"* como proveedor distinto del objetivo. <mark style="background: #FF5582A6;">Eso envía el prompt de sistema y la descripción de la aplicación del cliente a un tercero, y la herramienta no lo pregunta.</mark> Tratado como el primer problema a resolver en `Tools/promptfoo/02`.
+
+**Cita de fabricante que respalda el eje de sandbox**: la documentación de *sandboxing* de **Inspect (UK AI Security Institute)** dice que el runtime por defecto de Docker comparte el kernel del host, que un agente escapado *"puede obtener root en el host de Docker"*, y literalmente *"Don't count on a non-root container user to contain an adversarial model"*. Utilizable cuando un cliente responde «pero corre en un contenedor».
+
+##### Deuda detectada en el repaso del 2026-12-10
+
+Tres cosas que el repaso mecánico del área encontró y que **no** se tocaron porque son decisiones tuyas o trabajo de otro alcance:
+
+1. **57 notas de julio sin ninguna fuente citada.** De las 220 notas del área (IA + Blue Team 07 + Tools de IA), **131 no tienen sección `## Fuentes`** y **todas son de la extracción original del 28-29 de julio** — ninguna de la pasada senior. De esas 131, **74 sí citan inline** (hueco cosmético: les falta solo la sección) pero <mark style="background: #FF5582A6;">**57 no tienen ni un enlace externo**</mark>, lo que incumple el eje 4 del vault. Arreglarlo bien es un workstream de investigación por nota, no un retoque; poner una sección de relleno con «módulo X de HTB» no aporta nada.
+2. **El tag paraguas `IA` está en las 202 notas del área**, junto a su variante jerárquica `IA/*` en todas ellas. Divergente con la convención documentada del propio vault: `OSINT` lo usa como paraguas en **1** nota cross-cutting y `Wi-Fi` en **9**, no en todas. Cambiarlo afecta a 202 notas y es decisión estructural (grilling), no limpieza.
+3. **Fechas no bumpeadas a propósito.** Se reescribieron 18 `Descripción` de notas de julio (12 pasaban de 180 caracteres y 6 eran el primer párrafo truncado en `…`, que no dicen qué resuelve la nota y rompen la legibilidad del índice `.base`). <mark style="background: #FFB8EBA6;">La `Fecha de actualización` se dejó en julio **deliberadamente**: bumpearla las sacaría del radar de deuda de la Home cuando su cuerpo sigue siendo de julio y 57 siguen sin fuentes.</mark>
+
+Y dos de fuera del área, **ya resueltas el 2026-12-10**: `Games/Sin título.base` (stub vacío de 39 bytes, sin filtros ni backlinks) enviado a la papelera vía `app.fileManager.trashFile()`; y los **pines obsoletos de `file-explorer-plus`**, que no eran uno sino **16**, arreglados vía su API (`plugin.settings` + `plugin.saveSettings()`, porque pisa el disco desde memoria). <mark style="background: #FFB86CA6;">La lección: casi todos tenían **equivalente vivo en la ruta nueva**, así que lo correcto no era borrarlos sino **repuntarlos** — eran accesos perdidos en silencio en las migraciones `03 - Recursos/`→`02 - Recursos/`, `02 - Areas/Ingenieria/`→`Ingenieria/` y los renombres de notas-emoji de ADR 026.</mark> Resultado: 6 repuntados (Burp Suite, ZAP, Fases del Pentesting, BI, GPSI, Examen de Sistemas-Empresariales), 9 eliminados por ser duplicado del pin vivo y 1 por haber desaparecido la nota; 61 → 53 pines, **0 roto**. Conviene repasar esos pines tras cualquier renombrado masivo: el plugin no los reescribe y falla en silencio.
+
+**Lo que el repaso sí corrigió fuera del área** (deuda preexistente, enlaces silenciosamente rotos): 3 folder-traps reales (`[[07 - Pivoting y túneles]]` en Ataque a FTP, `[[24 - CSRF]]` y `[[31 - Open Redirect]]` en Authentication/Avanzado) · 3 `.base` enlazados con prefijo numérico que no existe (`[[07 - Pivoting y túneles.base]]`, `[[00 - Fases del Pentesting.base]]`, `[[GO.base]]`) · 5 enlaces a nombres inexistentes (`[[23 - Kerberoasting]]`→`26`, `[[🔨📦 Scapy]]`→`00 - Introducción a Scapy` [renombrado en ADR 026], `[[Deserialización Java]]`/`[[Deserialización PHP]]`/`[[Whitebox]]`→ sus `.base`). <mark style="background: #FFB86CA6;">Verificado: **todos** los `.base` enlazados del vault resuelven, y los únicos `[[…]]` sin destino que quedan son fantasmas deliberados de proyectos en pausa (C2/Sliver, EDR, Go, Full-Stack) y placeholders de documentación.</mark>
 
 ### Path CWPE (Wi-Fi Penetration Tester)
 
@@ -531,7 +605,7 @@ Fix de paso: el Level-1 `Web Pentesting.base` hardcodea `familia`/`certificació
 
 ### Frontmatter
 
-Bloque YAML inicial, seguido de **dos** líneas `---` (la primera cierra el YAML; la segunda es regla horizontal visible):
+Bloque YAML inicial, cerrado por **una sola** línea `---`. Sin regla horizontal extra debajo; la convención antigua del doble `---` quedó retirada el 2026-12-08 y se quitó de todo el vault (ADR 037):
 
 ```yaml
 ---
@@ -545,7 +619,6 @@ Fecha de actualización: 2026-05-11
 Nota previa: "[[Nombre nota anterior]]"
 Nota siguiente: "[[Nombre nota siguiente]]"
 Area: "[[XSS.base|XSS]]"       # ← .base Level 2 del sub-tema, NO Level 1
----
 ---
 ```
 
@@ -751,15 +824,15 @@ Alimenta el panel de planificación de la Home. Una tarea por línea, editable d
 
 - **Estado** (nativo de Tasks, ya configurado): `[ ]` pendiente · `[/]` en progreso · `[x]` hecha · `[-]` cancelada.
 - **Fechas**: `🛫` inicio · `📅` límite. **Prioridad**: `⏫` alta · `🔼` media · `🔽` baja.
-- **Campos inline de Dataview** para lo que Tasks no cubre: `esfuerzo`, `depende`, `nota`. Todos opcionales.
+- **Campos inline de Dataview** para lo que Tasks no cubre: `esfuerzo`, `hecho` (porcentaje completado de una tarea a medias, `[hecho:: 40%]`), `depende`, `nota`. Todos opcionales.
 - El `[[wikilink]]` apunta al bloque del PKM que prepara esa tarea; la Home lo convierte en enlace.
 
 **Lo que calcula la Home** (nada de esto se escribe):
 
 - **Plazo consumido** — 0 % el día de inicio, 100 % el del límite. Es la barra de cada fila.
-- **Diagnóstico**, por orden de gravedad: `vencida` (pasó el límite) · `sin arrancar` (pasó el inicio y sigue pendiente) · `en riesgo` (≥60 % del plazo gastado sin empezar) · `bloqueada` (tiene `depende`).
+- **Diagnóstico**, por orden de gravedad: `vencida` (pasó el límite) · `sin arrancar` (pasó el inicio y sigue pendiente) · `en riesgo` (≥60 % del plazo gastado sin empezar; **o**, si la tarea lleva `hecho`, a partir del 50 % del plazo el avance va 25 puntos o más por detrás del plazo consumido — la fila dice el porqué: «Avance 20 % con el 70 % del plazo gastado») · `bloqueada` (tiene `depende`). Con `hecho` > 0 una tarea no sale `sin arrancar` aunque siga marcada `[ ]`. Los umbrales son las constantes `AVANCE_DESDE`/`AVANCE_HOLGURA` del bloque del plan; antes de la mitad no se evalúa porque el estudio no es lineal y daría falsas alarmas al principio de semana.
 - **Orden**: primero lo que arde, luego por fecha límite. **`bloqueada` no adelanta puesto** — lo urgente no es la tarea que espera, sino la que la desbloquea.
-- **Indicadores**: vencidas · en progreso · vencen en 7 días · bloqueadas · suma de horas pendientes (de `esfuerzo`, para repartir carga).
+- **Indicadores**: vencidas · en progreso · vencen en 7 días · bloqueadas · carga pendiente: suma de `esfuerzo × (1 − hecho)` de las tareas vivas, redondeada al final (sin `hecho`, una semana a medias contaría entera).
 
 **La Home escribe en el temario** — es el único punto del vault donde el panel no solo lee:
 
@@ -769,7 +842,7 @@ Alimenta el panel de planificación de la Home. Una tarea por línea, editable d
 - Las tareas **cerradas siguen listadas** (atenuadas, al final). Sin eso, un clic por error sería irreversible desde la Home, porque la fila desaparecería.
 - El botón **«+ Nueva tarea»** inserta una plantilla al final de la sección, abre el temario **por el ancla `#Plan de estudio`** y deja el cursor con el placeholder `Tarea nueva` **ya seleccionado**, para escribir el título sin buscar nada. Se dejó así a propósito: un formulario completo en la Home sería más vistoso y bastante más frágil que editar en el editor. El posicionado del cursor reintenta hasta 12 veces cada 60 ms, porque `openLinkText` resuelve antes de que el editor esté montado.
 
-**El `esfuerzo` sale de HTB, no de una estimación a ojo**: es la suma de `estimated_time_of_completion_in_minutes` de los módulos de esa semana, que se consulta en `GET /api/v2/modules` (devuelve los 354 módulos con su duración oficial; requiere Chrome logueado en HTB Academy).
+**El `esfuerzo` sale de HTB, no de una estimación a ojo**: es la suma de `estimated_time_of_completion_in_minutes` de los módulos de esa semana, que se consulta en `GET /api/v2/modules` (devuelve los ~358 módulos con su duración oficial; requiere Chrome logueado en HTB Academy). **Sin coeficientes** (decisión del 2026-12-06): el ×⅔ «de segunda pasada» que había antes no tenía fuente, contradecía su propio texto (AD/IA más lentos) y redondeaba siempre hacia abajo. El HTB «día» son 8 h. `GET /api/v2/paths` da los `module_ids` de cada path y su total —sirve para cuadrar que la suma del plan es la del path—. **Módulo partido entre semanas**: se corta por los bloques de `/api/v3/modules/<id>/sections` y las horas van en proporción al nº de secciones (redondeo al entero; la última parte se lleva el resto, así que suman el total oficial). El desglose por módulo vive en la tabla `### Desglose por módulo` al final de `## Plan de estudio` del temario — `###` no corta la sección y las filas de tabla no se parsean como tareas.
 
 - **El orden de los anillos** es el orden de los encabezados en el temario; **el color** es automático (las 4 siglas originales tienen tono fijo para que no cambien al añadir otra).
 - **Los saltados van sin casilla a propósito.** Un checkbox solo alterna vacío ↔ marcado, así que un clic destruiría el estado «saltado» — pasó con `02 · Getting Started` el 2026-07-31.

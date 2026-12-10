@@ -10,7 +10,6 @@ Nota previa: "[[05 - Unhooking y remapping de ntdll]]"
 Nota siguiente: "[[07 - Notificaciones de creación de proceso e hilo]]"
 Area: "[[Hooking userland.base|Hooking userland]]"
 ---
----
 
 El [[05 - Unhooking y remapping de ntdll|unhooking]] repara `ntdll`; los *syscalls* la **saltan**. La idea: si el `stub` de `ntdll` no hace más que meter un número en `EAX` y ejecutar `syscall`, puedes reproducir esas cuatro instrucciones tú mismo y hablar con el kernel sin pasar por la función enganchada. Es la evasión de hooks más usada de la historia reciente… y también la que peor ha envejecido. <mark style="background: #FF5582A6;">La diferencia entre *directo* e *indirecto* es hoy la diferencia entre disparar una alerta y no disparar nada</mark>, y hay que entender exactamente por qué.
 

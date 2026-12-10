@@ -9,7 +9,6 @@ Nota previa: "[[02 - Localizar el código de red en un binario]]"
 Nota siguiente: "[[04 - Aplicaciones gestionadas - .NET, Java y ofuscación]]"
 Area: "[[Reversing de protocolos.base|Reversing de protocolos]]"
 ---
----
 
 El análisis estático te dice qué **puede** hacer el programa; el dinámico, qué **hace**. Para criptografía propietaria, compresión rara o *framing* calculado, ejecutar y observar es órdenes de magnitud más rápido que leer desensamblado: en vez de reconstruir el algoritmo, <mark style="background: #8000E1A6;">te colocas justo antes de que cifre y justo después de que descifre</mark>.
 

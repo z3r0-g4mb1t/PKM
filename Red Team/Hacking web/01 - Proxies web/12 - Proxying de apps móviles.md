@@ -9,7 +9,6 @@ Nota previa: "[[11 - OPSEC y evasión de detección]]"
 Nota siguiente: "[[13 - Flujo profesional y alternativas modernas]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 Las apps móviles hablan con el mismo tipo de back-end que una web, pero **no usan el navegador**, así que el [[01 - Instalación y configuración del proxy|setup del proxy]] no basta. Hay que enrutar el dispositivo o emulador por Burp/ZAP/[[13 - Flujo profesional y alternativas modernas|Caido]], y superar dos obstáculos que la web no tiene: <mark style="background: #ADCCFFA6;">cómo confía la app en tu certificado, y el `certificate pinning`.</mark>
 

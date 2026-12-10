@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a HTTPS y TLS]]"
 Nota siguiente: "[[02 - Handshake TLS 1.2 y 1.3]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 TLS combina cifrado simétrico y asimétrico, y la parte asimétrica se apoya en una **Public Key Infrastructure (PKI)**. <mark style="background: #ADCCFFA6;">Una PKI es el conjunto de roles y procesos que gestionan los certificados digitales: su creación, distribución y revocación</mark>. Sin ella, la criptografía de clave pública sería impracticable a escala de Internet. Entender la PKI es el prerrequisito para el resto del módulo: casi todos los ataques atacan un paso de la negociación de claves o un fallo en la validación del certificado.
 

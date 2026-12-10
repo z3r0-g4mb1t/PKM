@@ -9,7 +9,6 @@ Nota previa: "[[04 - Extracción de datos in-band]]"
 Nota siguiente: "[[06 - Server-Side JavaScript Injection]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 Cuando la aplicación **no refleja** el dato —solo responde distinto según la consulta case algo o no— estamos en **blind NoSQL injection**. Se extrae bit a bit con un oráculo booleano y `$regex` anclado, exactamente igual que en la [[04 - Extracción de datos boolean-based|blind SQLi]] pero con operadores en vez de `substring()`.
 

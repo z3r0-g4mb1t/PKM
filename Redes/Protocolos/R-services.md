@@ -7,7 +7,6 @@ Descripción: "Los r-services (o *r-commands*) son la suite Berkeley de administ
 Fecha de actualización: 2026-07-18
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Los `r-services` (o *r-commands*) son la suite Berkeley de administración remota **anterior a SSH**</mark>: `rlogin`, `rsh` y `rexec`. Siguen apareciendo en sistemas Unix legacy y son <mark style="background: #FF5582A6;">intrínsecamente inseguros</mark>: no cifran nada y basan la confianza en la **IP/hostname del cliente**, no en credenciales robustas.
 

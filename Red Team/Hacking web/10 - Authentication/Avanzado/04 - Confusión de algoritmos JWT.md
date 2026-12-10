@@ -10,7 +10,6 @@ Nota previa: "[[03 - Ataque al secreto de firma JWT]]"
 Nota siguiente: "[[05 - Más ataques JWT - jku, kid y x5c]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 El ataque JWT más elegante y de mayor impacto. <mark style="background: #ADCCFFA6;">La `algorithm confusion` fuerza a la app a verificar la firma con un algoritmo distinto del que la creó</mark>, convirtiendo la clave **pública** —que cualquiera puede obtener— en el secreto con el que forjas tokens.
 

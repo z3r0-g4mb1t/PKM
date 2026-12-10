@@ -8,7 +8,6 @@ Nota previa: "[[00 - Preposiciones de tiempo]]"
 Nota siguiente: "[[02 - Phrasal verbs frecuentes]]"
 Area: "[[Preposiciones.base|Preposiciones]]"
 ---
----
 
 # at / in / on para el lugar
 

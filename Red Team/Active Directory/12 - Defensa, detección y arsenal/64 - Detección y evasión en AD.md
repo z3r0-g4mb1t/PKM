@@ -10,7 +10,6 @@ Nota previa: "[[63 - Auditoría avanzada en AD]]"
 Nota siguiente: "[[65 - Arsenal de herramientas AD]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
 ---
----
 
 Todas las notas de esta área apuntan aquí. <mark style="background: #ADCCFFA6;">El AD moderno está fuertemente instrumentado</mark>: `Microsoft Defender for Identity` (MDI) analiza el tráfico del DC, el EDR vigila los endpoints y el SIEM correla los eventos de seguridad de Windows. Esta nota consolida <mark style="background: #FFB86CA6;">qué rastro deja cada técnica y cómo reducirlo</mark>.
 

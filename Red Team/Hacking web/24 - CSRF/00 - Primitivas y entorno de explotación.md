@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Fundamentos y defensas de CSRF]]"
 Area: "[[CSRF.base|CSRF]]"
 ---
----
 
 Los navegadores modernos han desactivado el `CSRF` clásico. Tres mecanismos —la [[02 - Same-Origin Policy y CORS|Same-Origin Policy]], `CORS` y las cookies `SameSite`— bloquean por defecto la mayoría de ataques CSRF "de libro". <mark style="background: #FFB8EBA6;">Hoy un CSRF plano que cambie estado es cada vez más raro de explotar</mark>. Pero eso no cierra el capítulo: <mark style="background: #FFB86CA6;">cuando existe un `XSS`, combinarlo con CSRF convierte un fallo de cliente en un pivote hacia la aplicación vulnerable y hacia la red interna de la víctima</mark>. Este sub-tema desarrolla esa explotación avanzada. Empezamos por las dos primitivas que la sostienen y el entorno donde se construye el exploit.
 

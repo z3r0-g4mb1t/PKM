@@ -10,7 +10,6 @@ Nota previa: "[[01 - El protocolo MCP - mensajes, transportes y ciclo de vida]]"
 Nota siguiente: "[[03 - Reconocimiento de servidores MCP]]"
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La forma más rápida de entender MCP —y de tener un cliente con el que auditar— es montar un servidor y un cliente propios con `fastmcp`.</mark> Es la librería Python de referencia y la que usan los laboratorios. El objetivo de esta nota no es aprender a programar servidores MCP, sino **tener el cliente de ataque** que se usará en las notas siguientes.
 

@@ -9,7 +9,6 @@ Nota previa: "[[03 - Bypass de blacklist de extensiones]]"
 Nota siguiente: "[[05 - Validación de tipo - Content-Type y magic bytes]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 Una **lista blanca** invierte la lógica de la [[03 - Bypass de blacklist de extensiones|blacklist]]: <mark style="background: #ADCCFFA6;">solo permite las extensiones que enumera y deniega todo lo demás</mark>. Es más robusta —no necesita prever cada extensión peligrosa— pero su implementación suele tener un fallo recurrente: <mark style="background: #FF5582A6;">el regex comprueba que el nombre *contiene* una extensión válida, no que *termina* en ella</mark>. Esa diferencia de un carácter es la que explotamos.
 

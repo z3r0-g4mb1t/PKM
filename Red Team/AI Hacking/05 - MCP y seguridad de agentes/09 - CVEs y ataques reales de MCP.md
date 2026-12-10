@@ -9,7 +9,6 @@ Nota previa: "[[08 - Seguridad de la autorización OAuth en MCP]]"
 Nota siguiente: "[[10 - Mitigación de la seguridad MCP]]"
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">MCP pasó de curiosidad de 2024 a más de 40 CVEs en el primer trimestre de 2026.</mark> HTB no menciona ni una, porque su módulo es anterior a la ola. Esta nota recoge los casos reales que definen qué clases de fallo se explotan de verdad — no para memorizar CVEs, sino para reconocer los patrones en un engagement y saber que **cada categoría teórica de este sub-tema tiene ya su incidente en producción**.
 

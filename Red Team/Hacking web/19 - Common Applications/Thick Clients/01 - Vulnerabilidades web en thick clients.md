@@ -9,7 +9,6 @@ Nota previa: "[[00 - Ataque a thick clients]]"
 Nota siguiente: "[[00 - Descubrimiento y enumeración de ColdFusion]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Los thick clients de arquitectura **three-tier** (cliente ↔ servidor de aplicación ↔ BD) son susceptibles a vulnerabilidades web como **SQL injection** y **path traversal**. La jugada maestra: <mark style="background: #FFB86CA6;">el cliente es tuyo — se **decompila, modifica y recompila** para enviar peticiones arbitrarias, saltándose cualquier control client-side</mark>.
 

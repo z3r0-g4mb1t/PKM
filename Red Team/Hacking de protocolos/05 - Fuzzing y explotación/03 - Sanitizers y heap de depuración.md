@@ -9,7 +9,6 @@ Nota previa: "[[02 - Triage de crashes con depurador]]"
 Nota siguiente: "[[04 - Explotación de desbordamiento de pila]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 El problema del triaje es que **el crash ocurre lejos del bug**. Los sanitizers lo resuelven de raíz: instrumentan cada acceso a memoria y abortan <mark style="background: #8000E1A6;">en el instante exacto en que se produce el error</mark>, con fichero, línea y pila de llamadas. Es la diferencia entre horas de depuración y treinta segundos.
 

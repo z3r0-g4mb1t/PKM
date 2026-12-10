@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: 
 Area: "[[Ghidra.base|Ghidra]]"
 ---
----
 
 `Ghidra` es el marco de ingeniería inversa publicado por la NSA en 2019: libre, de código abierto, con **decompilador para todas las arquitecturas que soporta** y —el detalle que decide— <mark style="background: #ADCCFFA6;">uso comercial permitido</mark>.
 

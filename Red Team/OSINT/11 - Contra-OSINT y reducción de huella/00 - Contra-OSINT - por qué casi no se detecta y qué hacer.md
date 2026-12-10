@@ -8,7 +8,6 @@ Nota previa:
 Nota siguiente: "[[01 - Reducción de huella personal y corporativa]]"
 Area: "[[Contra-OSINT.base|Contra-OSINT]]"
 ---
----
 
 El eje 2 del vault —detección y evasión— tiene en OSINT una forma peculiar. <mark style="background: #FF5582A6;">La recolección OSINT pasiva es **casi indetectable** para el objetivo: las consultas van a terceros, no a él</mark>. Eso invierte el problema defensivo: no puedes "detectar al que te hace OSINT", así que la defensa es **no tener nada que encontrar** y **sembrar trampas** para los pocos momentos en que el atacante sí deja rastro.
 

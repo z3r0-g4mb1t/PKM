@@ -9,7 +9,6 @@ Nota previa: "[[15 - Campos computados y onchange]]"
 Nota siguiente: "[[17 - Cómo programa el profesor (estilo y buenas prácticas)]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Informes QWeb
 

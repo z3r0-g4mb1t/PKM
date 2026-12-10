@@ -10,7 +10,6 @@ Nota previa: "[[37 - Primer de ADCS]]"
 Nota siguiente: "[[39 - Escalada por plantillas (ESC1-ESC4)]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
----
 
 Antes de explotar hay que saber **qué hay**: si existe una CA, qué plantillas están publicadas, quién puede inscribirse en ellas y cuáles caen en cada `ESC`. La enumeración de AD CS es rápida y, hecha con cabeza, poco ruidosa — toda la información vive en el contenedor de configuración de AD, consultable por LDAP.
 

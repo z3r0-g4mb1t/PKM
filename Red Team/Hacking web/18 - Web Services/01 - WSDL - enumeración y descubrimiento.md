@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a Web Services y APIs]]"
 Nota siguiente: "[[02 - SOAP Action Spoofing]]"
 Area: "[[Web Services.base|Web Services]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El WSDL (Web Service Description Language) es un fichero XML que describe un web service</mark>: qué **operaciones/métodos** ofrece, dónde residen y cómo invocarlos (parámetros, tipos, *bindings*). Es el **contrato** del servicio y, para un atacante, <mark style="background: #FF5582A6;">un mapa completo de la superficie de ataque</mark>: nombres de operaciones internas, parámetros ocultos, tipos esperados.
 

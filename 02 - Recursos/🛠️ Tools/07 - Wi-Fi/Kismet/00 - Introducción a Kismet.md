@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Fuentes de datos y uso operativo]]"
 Area: "[[Kismet.base|Kismet]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Kismet` es un detector, husmeador y sistema de detección de intrusiones inalámbrico</mark>, y la diferencia práctica con [[02 - Airodump-ng|`airodump-ng`]] es que **mantiene estado**: no muestra una instantánea del canal actual, sino un modelo acumulado de todo lo que ha visto, con la relación entre cada cliente y cada AP a lo largo del tiempo.
 

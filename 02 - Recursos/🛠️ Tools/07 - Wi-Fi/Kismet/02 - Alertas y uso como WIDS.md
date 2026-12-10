@@ -9,7 +9,6 @@ Nota previa: "[[01 - Fuentes de datos y uso operativo]]"
 Nota siguiente: 
 Area: "[[Kismet.base|Kismet]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El catálogo de alertas de Kismet es público, y eso lo convierte en la mejor referencia disponible de qué detecta un WIDS</mark>. Los productos comerciales —Cisco aWIPS, Aruba RFProtect, Meraki Air Marshal— no publican sus firmas, pero comparten el mismo repertorio de fenómenos observables.
 

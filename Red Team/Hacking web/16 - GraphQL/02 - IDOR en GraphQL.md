@@ -10,7 +10,6 @@ Nota previa: "[[01 - Information Disclosure]]"
 Nota siguiente: "[[03 - Injection Attacks]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 La autorización rota —el [[06 - Introducción a IDOR|IDOR]] web, o [[01 - Broken Object Level Authorization (API1)|BOLA]] en el mundo API— es tan común en GraphQL como en REST. Y GraphQL lo agrava: además de acceder a **objetos** ajenos, la naturaleza de "pide los campos que quieras" permite <mark style="background: #FFB86CA6;">sacar campos sensibles que la UI nunca muestra</mark>.
 

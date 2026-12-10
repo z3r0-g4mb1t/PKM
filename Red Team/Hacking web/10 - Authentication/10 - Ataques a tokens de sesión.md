@@ -9,7 +9,6 @@ Nota previa: "[[09 - Bypass de autenticación - modificación de parámetros]]"
 Nota siguiente: "[[11 - Detección y metodología en autenticación]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 Tras autenticarse, el usuario se identifica en cada petición con un **token de sesión**. <mark style="background: #ADCCFFA6;">Quien obtiene o forja un token de sesión válido se hace pasar por su dueño</mark> — sin contraseña, sin MFA. Por eso el manejo de la sesión es tan crítico como el login mismo, y un token débil tira abajo todo lo demás.
 

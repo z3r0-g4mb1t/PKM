@@ -9,7 +9,6 @@ Nota previa: "[[05 - Frases útiles y funciones comunicativas]]"
 Nota siguiente: ""
 Area: "[[Speaking.base|Speaking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El speaking es lo más difícil de entrenar solo, pero hoy la IA te da un compañero de conversación 24/7</mark>. Combina tres capas.
 

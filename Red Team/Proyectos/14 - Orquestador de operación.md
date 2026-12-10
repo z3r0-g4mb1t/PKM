@@ -13,7 +13,6 @@ Estado: Idea
 Dificultad: 5
 Esfuerzo: 6-8 semanas
 ---
----
 
 **Nombre propuesto**: `overwatch`
 

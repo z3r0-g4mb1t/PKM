@@ -10,7 +10,6 @@ Nota previa: "[[01 - Identificación y explotación de Subdomain Takeover]]"
 Nota siguiente: ""
 Area: "[[Subdomain Takeover.base|Subdomain Takeover]]"
 ---
----
 
 # Arsenal de detección
 

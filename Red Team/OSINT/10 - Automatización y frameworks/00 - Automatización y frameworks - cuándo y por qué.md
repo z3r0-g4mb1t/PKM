@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - SpiderFoot]]"
 Area: "[[Frameworks OSINT.base|Frameworks OSINT]]"
 ---
----
 
 Las dimensiones anteriores enseñan el OSINT "a mano". A escala —un dominio con cientos de activos, un pipeline de recon continuo, decenas de selectores que vigilar— eso no es viable. Los frameworks automatizan la recolección y la correlación. Pero automatizar tiene un coste, y conviene saber cuándo vale la pena.
 

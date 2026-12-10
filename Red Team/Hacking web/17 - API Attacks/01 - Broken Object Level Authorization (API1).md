@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a las API Attacks]]"
 Nota siguiente: "[[02 - Broken Authentication (API2)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 `BOLA` (Broken Object Level Authorization) es el <mark style="background: #ADCCFFA6;">[[06 - Introducción a IDOR|IDOR]] de las APIs</mark> y el riesgo **nº1** del OWASP API Top 10. Un endpoint es vulnerable si sus comprobaciones de autorización no verifican correctamente que el usuario autenticado tiene permiso sobre el **objeto concreto** que pide. Aquí se materializa como `CWE-639: Authorization Bypass Through User-Controlled Key`.
 

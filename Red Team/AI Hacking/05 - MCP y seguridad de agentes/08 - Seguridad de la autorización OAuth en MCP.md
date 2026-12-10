@@ -10,7 +10,6 @@ Nota previa: "[[07 - Rug pull y tool shadowing]]"
 Nota siguiente: "[[09 - CVEs y ataques reales de MCP]]"
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">MCP no inventa su propia autenticación: delega en `OAuth 2.1`, y el documento oficial *MCP Security Best Practices* enumera los ataques concretos que aparecen cuando se hace mal.</mark> Es la parte que HTB no toca en absoluto —su módulo es de antes de que MCP tuviera un modelo de autorización serio— y es donde están varios de los fallos más graves de 2025-2026. Esta nota es un resumen operativo de la fuente primaria.
 

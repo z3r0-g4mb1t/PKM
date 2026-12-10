@@ -8,7 +8,6 @@ Nota previa: "[[04 - Autenticación mutua con TLS]]"
 Nota siguiente: "[[06 - Cifras clásicas - ROT13, Atbash y sustitución]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 RC2 es un cifrado de bloque de Rivest (1987) con clave de **40 bits** — débil por diseño (el gobierno de EE. UU. exigió que fuese rompible por fuerza bruta). <mark style="background: #FFB86CA6;">Hoy un PC casero agota el espacio de 40 bits en días</mark>. El cifrado está muerto, pero el proyecto vale por el **patrón concurrente** de fuerza bruta: *producer/consumer* que reparte el trabajo entre goroutines — reutilizable para crackear cualquier cosa.
 

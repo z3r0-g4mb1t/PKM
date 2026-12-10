@@ -9,7 +9,6 @@ Nota previa: "[[02 - hcxpcapngtool]]"
 Nota siguiente: 
 Area: "[[hcxtools.base|hcxtools]]"
 ---
----
 
 Tras la conversión quedan tres tareas que deciden el rendimiento del ataque: **acotar** lo que se va a crackear, **generar** candidatas baratas y **verificar** el resultado. Un binario para cada una.
 

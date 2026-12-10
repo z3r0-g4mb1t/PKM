@@ -10,7 +10,6 @@ Nota previa: "[[15 - Más vulnerabilidades HTTP2]]"
 Nota siguiente: "[[17 - Client-side desync y browser-powered desync]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 Cierre del bloque HTTP/2 y del módulo: cómo **detectar** el downgrade smuggling con herramientas y la **prevención** de fondo.
 

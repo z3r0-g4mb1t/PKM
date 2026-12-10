@@ -10,7 +10,6 @@ Nota previa: "[[07 - Vectores avanzados - procesamiento, ZIP Slip y race conditi
 Nota siguiente: "[[09 - Prevención de File Upload Attacks]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 En el lab, detectar es trivial: hay un formulario, subes un `.php` y ves el resultado. En un objetivo real con defensas, <mark style="background: #FFB86CA6;">el trabajo está en encontrar la superficie, identificar qué valida cada endpoint y confirmar el éxito cuando no ves nada</mark>. Esta nota sistematiza esa metodología —la parte que HTB da por supuesta— para pentest y bug bounty.
 

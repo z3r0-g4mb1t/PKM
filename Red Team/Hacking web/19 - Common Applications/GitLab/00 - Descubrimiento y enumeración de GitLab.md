@@ -10,7 +10,6 @@ Nota previa: "[[00 - Enumeración y ataques a osTicket]]"
 Nota siguiente: "[[01 - Ataques a GitLab]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">GitLab es una plataforma de repositorios Git con wiki, issue tracking y CI/CD</mark> (Ruby on Rails + Go + Vue). Un GitLab comprometido es acceso al **código fuente, secretos y pipelines** — de los objetivos más rentables. Lo usan Goldman Sachs, Nvidia o Siemens. Repos en tres niveles: **público** (sin auth), **interno** (usuarios autenticados) y **privado** (usuarios concretos).
 

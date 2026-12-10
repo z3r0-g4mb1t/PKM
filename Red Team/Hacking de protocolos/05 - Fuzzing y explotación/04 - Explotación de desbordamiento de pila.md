@@ -9,7 +9,6 @@ Nota previa: "[[03 - Sanitizers y heap de depuración]]"
 Nota siguiente: "[[05 - Explotación de heap y VTables]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 Es el caso canónico: un búfer local se desborda y la escritura alcanza la **dirección de retorno** guardada en la pila. <mark style="background: #FFB86CA6;">Cuando la función ejecuta `ret`, salta a donde tú digas</mark>.
 

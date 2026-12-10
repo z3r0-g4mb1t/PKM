@@ -9,7 +9,6 @@ Nota previa: "[[13 - Acciones y menús]]"
 Nota siguiente: "[[15 - Campos computados y onchange]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Seguridad y datos demo
 

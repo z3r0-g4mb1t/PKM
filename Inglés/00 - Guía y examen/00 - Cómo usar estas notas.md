@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Formato del examen B1 Preliminary]]"
 Area: "[[Guía y examen.base|Guía y examen]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Este área es material de estudio autocontenido para alcanzar el nivel B1 de inglés</mark> y aprobar un examen oficial de ese nivel. La referencia es el **Cambridge B1 Preliminary (PET)** por ser el estándar mejor documentado, pero **todo sirve igual para Linguaskill, Aptis o la EOI**: cambia el formato de las tareas, no la gramática ni el vocabulario.
 

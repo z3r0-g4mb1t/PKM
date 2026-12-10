@@ -9,7 +9,6 @@ Nota previa: "[[08 - Cracking de identidades WPA-Enterprise]]"
 Nota siguiente: "[[10 - Detección y evasión del cracking Wi-Fi]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Esta nota es la única del sub-tema que no trata de radio. Está aquí porque, en un engagement inalámbrico, <mark style="background: #ADCCFFA6;">la configuración de un controlador o de un switch es la vía más corta entre la Wi-Fi y el resto de la red</mark> — y porque HTB enseña a crackearla sin explicar nunca qué pinta en un módulo de Wi-Fi.
 

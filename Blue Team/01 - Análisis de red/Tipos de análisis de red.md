@@ -9,7 +9,6 @@ Nota previa: "[[Análisis del tráfico de red]]"
 Nota siguiente: "[[Proceso de análisis]]"
 Area: "[[Análisis de red.base|Análisis de red]]"
 ---
----
 
 # Análisis descriptivo
 El análisis descriptivo es un paso esencial en cualquier análisis de datos. Sirve para describir un conjunto de datos basado en características individuales. Ayuda a detectar posibles errores en la recopilación de datos y/o valores atípicos en el conjunto de datos.

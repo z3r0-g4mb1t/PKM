@@ -9,7 +9,6 @@ Nota previa: "[[00 - Descubrimiento y enumeración de Drupal]]"
 Nota siguiente: "[[00 - Descubrimiento y enumeración de Tomcat]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Conseguir shell en Drupal no es tan directo como editar un tema PHP (como en [[04 - RCE como administrador en WordPress|WordPress]]). Hay tres vías: abusar del **PHP Filter**, subir un **módulo con backdoor**, o explotar una **CVE de core (Drupalgeddon)**.
 

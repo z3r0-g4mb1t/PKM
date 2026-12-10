@@ -8,7 +8,6 @@ Nota previa: "[[02 - Part 2 - el artículo]]"
 Nota siguiente: "[[04 - Conectores y frases útiles para el writing]]"
 Area: "[[Writing.base|Writing]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La historia te da la **primera frase** y tienes que continuarla</mark>. Es la otra opción de la Parte 2; premia la narración con tiempos del pasado y conectores de secuencia.
 

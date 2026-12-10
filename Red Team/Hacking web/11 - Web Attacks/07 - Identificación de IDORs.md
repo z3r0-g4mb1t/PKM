@@ -9,7 +9,6 @@ Nota previa: "[[06 - Introducción a IDOR]]"
 Nota siguiente: "[[08 - Enumeración masiva de IDOR]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Antes de explotar hay que **localizar las referencias directas**. Un IDOR se caza estudiando cómo la app identifica los objetos. Cuatro frentes: parámetros/APIs, código front-end, referencias codificadas/hasheadas, y comparación entre roles.
 

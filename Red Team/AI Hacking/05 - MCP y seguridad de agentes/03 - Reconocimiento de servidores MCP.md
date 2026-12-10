@@ -10,7 +10,6 @@ Nota previa: "[[02 - FastMCP - servidor y cliente en la práctica]]"
 Nota siguiente: "[[04 - Inyecciones en servidores MCP]]"
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La superficie de un servidor MCP es exactamente el conjunto de sus `prompts`, `resources` y `tools`.</mark> Enumerarlos —con sus parámetros y sus descripciones— es el primer paso, y a menudo el que ya revela el hallazgo, porque el propio protocolo está diseñado para que un cliente descubra todo lo que el servidor ofrece.
 

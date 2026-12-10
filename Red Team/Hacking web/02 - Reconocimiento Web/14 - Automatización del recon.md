@@ -9,7 +9,6 @@ Nota previa: "[[13 - Web Archives]]"
 Nota siguiente: "[[15 - Introducción al web fuzzing]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 El recon manual funciona, pero es lento y propenso a errores. <mark style="background: #ADCCFFA6;">Automatizar el reconocimiento encadena las técnicas vistas en un flujo reproducible que las ejecuta a escala</mark>, dejándote a ti el análisis y la decisión.
 

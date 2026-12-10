@@ -9,7 +9,6 @@ Nota previa: "[[Uso avanzado de Wireshark]]"
 Nota siguiente:
 Area: "[[Wireshark.base|Wireshark]]"
 ---
----
 
 Una captura cifrada no es un muro. <mark style="background: #ADCCFFA6;">Wireshark descifra el tráfico si le proporcionas el material de claves adecuado</mark>, y lo hace de forma **retroactiva**: cargas la clave y re-disecciona el `pcap` ya capturado. Los dos casos que más salen en un engagement son **TLS** (HTTPS, RDP moderno, casi todo) y **WPA/WPA2** (Wi-Fi).
 

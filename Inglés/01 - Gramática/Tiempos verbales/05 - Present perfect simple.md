@@ -8,7 +8,6 @@ Nota previa: "[[04 - Past continuous]]"
 Nota siguiente: "[[06 - Present perfect vs past simple]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *present perfect* conecta el pasado con el presente</mark>: la acción ocurrió antes, pero importa **ahora** (por su resultado, por ser experiencia, o porque continúa). Es el tiempo que más cuesta al hispanohablante porque no siempre equivale al pretérito perfecto español.
 

@@ -10,7 +10,6 @@ Nota previa: "[[67 - Recon y enumeración sigilosa]]"
 Nota siguiente: "[[69 - Forjado de tickets y su detección]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
 ---
----
 
 Kerberos es el terreno donde más se juega la OPSEC en AD, porque casi todo pasa por el DC y queda en sus eventos `4768`/`4769`. La mecánica del protocolo está en [[03 - Kerberos por dentro]]; esta nota es cómo usarlo sin que cada acción sea una bandera roja. El hilo conductor es uno: <mark style="background: #ADCCFFA6;">el **tipo de cifrado** del ticket es tu mayor indicador, y casi siempre está en tu mano elegirlo</mark>.
 

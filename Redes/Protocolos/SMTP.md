@@ -6,7 +6,6 @@ Descripción: "SMTP de 0: la arquitectura del correo (MUA/MSA/MTA/MDA), sobre vs
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`SMTP` (*Simple Mail Transfer Protocol*, [RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321)) es el protocolo para **enviar** correo</mark>. Sólo envía: la **recuperación** la hacen [[IMAP-POP3|IMAP o POP3]]. Entenderlo de 0 importa porque en SMTP viven dos de los ataques de correo más rentables —enumeración de usuarios y suplantación— y ambos nacen de cómo está diseñado el protocolo.
 

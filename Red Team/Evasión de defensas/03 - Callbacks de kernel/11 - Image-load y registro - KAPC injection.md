@@ -10,7 +10,6 @@ Nota previa: "[[10 - Object callbacks y robo de handles]]"
 Nota siguiente: "[[12 - Minifilter drivers de filesystem]]"
 Area: "[[Callbacks de kernel.base|Callbacks de kernel]]"
 ---
----
 
 Quedan los dos últimos tipos de notificación del kernel, y van juntos por una razón práctica: <mark style="background: #ADCCFFA6;">la notificación de **image-load** es el mecanismo con el que el propio EDR inyecta su DLL de hooking en tu proceso</mark>, y la de **registro** es la que más telemetría genera y, precisamente por eso, la que más huecos deja. Entender la primera cierra el círculo del [[04 - Function-hooking DLLs|capítulo de hooking]]: ahora sabes de dónde sale esa DLL. La segunda enseña una lección transferible a todo el área — los compromisos de rendimiento del defensor son superficie de evasión.
 

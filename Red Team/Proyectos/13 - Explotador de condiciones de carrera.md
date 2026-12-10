@@ -14,7 +14,6 @@ Estado: Idea
 Dificultad: 5
 Esfuerzo: 5 semanas
 ---
----
 
 **Nombre propuesto**: `photofinish`
 

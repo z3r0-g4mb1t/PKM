@@ -9,7 +9,6 @@ Nota previa: "[[04 - Fragmentación y evasión a nivel IP y TCP]]"
 Nota siguiente: "[[06 - Rotación de origen e infraestructura sacrificable]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 Las notas anteriores tratan el perímetro que decide por **puerto y forma de paquete**. Este trata el que decide por **contenido**: el que abre el sobre, o que sin abrirlo reconoce quién lo escribió. Es el salto de la ACL al *deep packet inspection* y a la inspección TLS, y cambia por completo qué significa "salir por el 443".
 

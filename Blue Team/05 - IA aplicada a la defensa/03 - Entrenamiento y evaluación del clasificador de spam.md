@@ -9,7 +9,6 @@ Nota previa: "[[02 - Preprocesamiento de texto y extracción de features]]"
 Nota siguiente: "[[04 - Detección de anomalías de red con Random Forest]]"
 Area: "[[IA defensiva.base|IA defensiva]]"
 ---
----
 
 # Pipeline y búsqueda de hiperparámetros
 

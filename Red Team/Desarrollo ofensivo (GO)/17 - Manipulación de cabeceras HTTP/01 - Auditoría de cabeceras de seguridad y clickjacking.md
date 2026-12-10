@@ -9,7 +9,6 @@ Nota previa: "[[00 - Testing de métodos HTTP y fingerprinting]]"
 Nota siguiente: "[[02 - Cookies inseguras y session fixation]]"
 Area: "[[Manipulación de cabeceras HTTP.base|Manipulación de cabeceras HTTP]]"
 ---
----
 
 Las cabeceras de respuesta que **faltan** son hallazgos. Sin `Content-Security-Policy` el XSS no tiene freno; sin `Strict-Transport-Security` cabe el downgrade a HTTP; sin control de framing, la página se embebe en un iframe atacante → clickjacking. La teoría de cada defensa vive en Red Team ([[08 - Clickjacking]], [[04 - Content Security Policy (CSP)]]); aquí el auditor en Go.
 

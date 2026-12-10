@@ -76,7 +76,6 @@ Estado: Pendiente
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 ```
 
 ## Por qué estas notas son diferentes (excepciones al resto del vault)

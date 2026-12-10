@@ -10,7 +10,6 @@ Nota previa: "[[03 - Pivote a aplicaciones internas]]"
 Nota siguiente: "[[05 - Bypass de CSP]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una `Content Security Policy` (CSP) es una medida de *defense-in-depth* que reduce la explotabilidad de un XSS limitando de dónde puede cargarse y ejecutarse código</mark>. Se configura en la cabecera `Content-Security-Policy` de la respuesta. No previene la inyección — la limita: aunque el atacante inyecte un `<script>`, el navegador se niega a ejecutarlo si la CSP no lo autoriza.
 

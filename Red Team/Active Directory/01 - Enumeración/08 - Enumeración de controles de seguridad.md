@@ -9,7 +9,6 @@ Nota previa: "[[07 - Enumeración inicial del dominio]]"
 Nota siguiente: "[[09 - Enumeración con credenciales]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
----
 
 Antes de lanzar payloads o herramientas ruidosas conviene saber **contra qué defensas** juegas en el host donde tienes ejecución. <mark style="background: #ADCCFFA6;">Enumerar los controles de seguridad no los desactiva; te dice qué técnicas son viables y cuáles te van a quemar</mark>. Es reconocimiento defensivo del propio terreno.
 

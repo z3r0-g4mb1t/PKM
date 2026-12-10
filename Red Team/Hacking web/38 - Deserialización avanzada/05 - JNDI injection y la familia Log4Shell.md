@@ -8,7 +8,6 @@ Nota previa: "[[04 - TemplatesImpl y la ejecución de bytecode]]"
 Nota siguiente: "[[06 - Formatos no nativos - Jackson, Fastjson, XStream y SnakeYAML]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 JNDI es el sink de RCE más universal de Java y está íntimamente ligado a la deserialización: muchas cadenas de gadgets terminan en un `lookup()`, y un servidor LDAP malicioso puede devolver justamente un objeto serializado que reactiva `ObjectInputStream`. Entenderlo bien es lo que conecta la deserialización con Log4Shell —el mismo mecanismo— y explica por qué <mark style="background: #FFB86CA6;">una JVM "parcheada" sigue siendo explotable si hay el gadget local adecuado</mark>.
 

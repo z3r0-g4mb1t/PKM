@@ -9,7 +9,6 @@ Nota previa: "[[08 - Enumeración masiva de IDOR]]"
 Nota siguiente: "[[10 - IDOR en APIs inseguras]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Cuando la referencia no está en claro sino **hasheada o codificada**, la enumeración se complica pero rara vez es imposible. La clave suele estar en el **front-end**: si la app calcula el hash en JavaScript, podemos replicar el cálculo.
 

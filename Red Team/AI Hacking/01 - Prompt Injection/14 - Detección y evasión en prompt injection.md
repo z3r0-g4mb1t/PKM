@@ -11,10 +11,9 @@ Nota previa: "[[13 - Defensas modernas contra prompt injection]]"
 Nota siguiente: "[[15 - Arsenal de herramientas para prompt injection]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 > [!info]+ Nota añadida al temario
-> HTB no cubre detección ni evasión en este módulo. Eje 2 del vault. La telemetría **general** de un sistema de IA está en [[12 - Detección y evasión en sistemas de IA]]; aquí se cubre lo específico de prompt injection: dónde queda registrado exactamente, qué reglas monta un defensor competente y cómo se trabaja sin encenderlas.
+> HTB no cubre detección ni evasión en este módulo. Eje 2 del vault. La telemetría **general** de un sistema de IA está en [[13 - Detección y evasión en sistemas de IA]]; aquí se cubre lo específico de prompt injection: dónde queda registrado exactamente, qué reglas monta un defensor competente y cómo se trabaja sin encenderlas.
 
 # Dónde queda registrado el ataque
 
@@ -47,7 +46,7 @@ Específicas de prompt injection, y todas baratas de implementar:
 
 ## Mapeo a MITRE ATLAS
 
-Para reportar y para correlacionar con la detección del cliente ([[05 - MITRE ATLAS y NIST AI RMF]]):
+Para reportar y para correlacionar con la detección del cliente ([[06 - MITRE ATLAS y NIST AI RMF]]):
 
 | Técnica | ID |
 | - | - |

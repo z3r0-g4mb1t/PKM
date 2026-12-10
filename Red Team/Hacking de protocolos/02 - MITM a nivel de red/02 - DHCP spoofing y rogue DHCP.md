@@ -9,7 +9,6 @@ Nota previa: "[[01 - ARP poisoning]]"
 Nota siguiente: "[[03 - IPv6 - RA spoofing y DHCPv6 con mitm6]]"
 Area: "[[MITM de red.base|MITM de red]]"
 ---
----
 
 `ARP` te mete en el camino de un host **ya configurado**. `DHCP` te deja configurarlo tú desde el principio: si controlas la respuesta, decides su **gateway por defecto**, sus **servidores DNS**, su dominio de búsqueda, su ruta estática y su servidor WPAD. Es más limpio, dura toda la concesión y <mark style="background: #8000E1A6;">el objetivo no está siendo engañado: está haciendo exactamente lo que le mandaron</mark>.
 

@@ -8,7 +8,6 @@ Nota previa: "[[00 - La suite Aircrack-ng]]"
 Nota siguiente: "[[02 - Airodump-ng]]"
 Area: "[[Aircrack-ng.base|Aircrack-ng]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`airmon-ng` es un script de shell que envuelve las llamadas de `iw` para activar el modo monitor, y añade lo que `iw` no hace: detectar y matar los procesos que van a estropear la captura</mark>. Ese segundo trabajo es su verdadero valor — el cambio de modo se puede hacer a mano, la gestión de conflictos es lo que ahorra tiempo.
 

@@ -9,7 +9,6 @@ Nota previa: "[[10 - XSS en frameworks modernos]]"
 Nota siguiente:
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La *HTML injection* y el *content spoofing* inyectan contenido en el HTML de la página **sin ejecutar JavaScript**</mark> — el primo "sin JS" del [[00 - Introducción a XSS|XSS]]. En aislado son de impacto bajo (phishing, *virtual defacement*), pero una de sus técnicas —el *dangling markup injection*— escala a **exfiltración de datos** cuando el XSS completo está bloqueado, y por eso merece sitio en el arsenal avanzado.
 

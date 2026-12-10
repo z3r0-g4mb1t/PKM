@@ -9,7 +9,6 @@ Nota previa: "[[00-React.js, SPA y Virtual DOM]]"
 Nota siguiente: "[[Componentes de React (tipos y ciclo de vida)]]"
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">JSX es una extensión de la sintaxis de JavaScript, creada por Facebook, que permite mezclar código JavaScript y HTML (XML) para describir componentes de interfaz.</mark> Los ficheros suelen llevar extensión `.jsx` (aunque también valen `.js`). Es una sintaxis específica de React.
 

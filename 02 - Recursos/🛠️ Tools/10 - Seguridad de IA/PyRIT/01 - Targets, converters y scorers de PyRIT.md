@@ -9,7 +9,6 @@ Nota previa: "[[00 - Qué es PyRIT y cuándo usarlo]]"
 Nota siguiente: "[[02 - Ataques multi-turno con PyRIT]]"
 Area: "[[PyRIT.base|PyRIT]]"
 ---
----
 
 Las tres piezas que hay que configurar antes de lanzar cualquier ataque: **a quién se ataca**, **cómo se transforma el payload** y **cómo se decide si funcionó**.
 

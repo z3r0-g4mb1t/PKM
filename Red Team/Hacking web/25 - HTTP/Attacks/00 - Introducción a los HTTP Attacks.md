@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Introducción a CRLF Injection]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 Este módulo ataca el **protocolo HTTP en sí** cuando varios sistemas —navegador, proxy inverso, servidor— lo interpretan de forma **inconsistente**. Es el terreno más rentable de todo el path para bug bounty: los desync attacks comprometen a otros usuarios y saltan WAFs. Cubre tres vectores: [[01 - Introducción a CRLF Injection|CRLF Injection]], [[06 - Introducción a HTTP Request Smuggling|Request Smuggling/Desync]] y [[13 - Introducción a HTTP2|HTTP/2 Downgrading]].
 

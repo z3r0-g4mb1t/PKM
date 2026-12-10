@@ -10,7 +10,6 @@ Nota previa: "[[01 - Tipos de escaneo con sx]]"
 Nota siguiente:
 Area: "[[sx.base|sx]]"
 ---
----
 
 `sx` es el único escáner de este arsenal que trae los escaneos de flags exóticos, así que aquí toca explicarlos bien — incluida la parte que las guías repiten mal desde hace veinte años.
 

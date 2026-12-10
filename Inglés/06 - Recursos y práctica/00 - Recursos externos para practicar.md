@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Simulacros y cómo autoevaluarte]]"
 Area: "[[Recursos y práctica.base|Recursos y práctica]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La teoría vive en estas notas; las webs sirven para lo que aquí no cabe: hacer muchos ejercicios y exámenes completos cronometrados</mark>. Casi todo gratis.
 

@@ -10,7 +10,6 @@ Nota previa: "[[16 - Ataques a OpenID Connect y OAuth moderno]]"
 Nota siguiente: "[[18 - Gestión de sesión y cookies modernas]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 Las notas [[02 - Ataques a la verificación de firma JWT|alg:none]], [[04 - Confusión de algoritmos JWT|confusión de algoritmos]] y [[05 - Más ataques JWT - jku, kid y x5c|jku/kid/x5c]] cubren el núcleo. Esta añade los vectores que un senior tiene en el arsenal y que suelen escaparse: la **inyección de `jwk`**, los ataques contra **JWE** (JWT cifrado) y la **Psychic Signature** de Java, un fallo que convirtió en triviales las firmas ECDSA de medio ecosistema.
 

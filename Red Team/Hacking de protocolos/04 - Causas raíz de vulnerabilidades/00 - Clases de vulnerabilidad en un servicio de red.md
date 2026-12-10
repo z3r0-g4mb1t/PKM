@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Desbordamientos de búfer - fijos y variables]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 Este bloque es el catálogo de **cómo se rompe la implementación** de un protocolo. Son fallos distintos de los de diseño —cifrado débil, ausencia de autenticación, *replay* posible— que van en [[HTTPs-TLS.base|HTTPs-TLS]] y en las notas de criptografía: aquí el protocolo puede ser correcto sobre el papel y estar mal escrito.
 

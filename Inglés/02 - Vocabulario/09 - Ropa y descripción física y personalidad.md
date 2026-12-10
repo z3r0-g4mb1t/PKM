@@ -8,7 +8,6 @@ Nota previa: "[[08 - Naturaleza, tiempo y medio ambiente]]"
 Nota siguiente: "[[10 - Word formation - prefijos y sufijos]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Ropa y descripción de personas</mark>: imprescindible para la Parte 2 del speaking (describir una foto).
 

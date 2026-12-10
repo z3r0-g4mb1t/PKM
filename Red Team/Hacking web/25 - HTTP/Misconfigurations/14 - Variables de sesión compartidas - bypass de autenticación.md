@@ -9,7 +9,6 @@ Nota previa: "[[13 - Session IDs débiles]]"
 Nota siguiente: "[[15 - Población prematura de sesión]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El session puzzling por excelencia: <mark style="background: #ADCCFFA6;">una misma variable de sesión se usa en **dos flujos distintos**</mark>, y escribirla desde el flujo "débil" engaña al flujo "fuerte". Detectarlo se parece a cazar un bug de **lógica de negocio**: hay que mapear **dónde** se escriben y leen las variables de sesión y buscar el cruce peligroso.
 

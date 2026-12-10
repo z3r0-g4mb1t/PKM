@@ -9,7 +9,6 @@ Nota previa: "[[00 - Descubrimiento y enumeración de Splunk]]"
 Nota siguiente: "[[PRTG Network Monitor]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Con acceso admin (o a un [[00 - Descubrimiento y enumeración de Splunk|Splunk Free]]), el RCE se consigue <mark style="background: #FFB86CA6;">subiendo una **aplicación Splunk custom** que ejecuta un script</mark> (Python en Linux, PowerShell/Batch en Windows).
 

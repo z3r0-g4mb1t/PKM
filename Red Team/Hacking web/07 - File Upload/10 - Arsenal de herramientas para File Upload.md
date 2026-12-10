@@ -11,7 +11,6 @@ Nota previa: "[[09 - Prevención de File Upload Attacks]]"
 Nota siguiente: ""
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 El resto del sub-tema enseña la vulnerabilidad a bajo nivel —imprescindible para reconocerla y exprimirla—. Esta nota es el complemento operativo: el set de herramientas que se usa hoy en un engagement real, organizado por las cuatro fases del trabajo (**detección, evasión, explotación, registro**). El estado de mantenimiento está verificado a junio de 2026, porque <mark style="background: #FFB8EBA6;">en este sub-tema abundan las herramientas abandonadas que la gente sigue recomendando</mark>.
 

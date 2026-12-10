@@ -9,7 +9,6 @@ Nota previa: "[[00 - Mimikatz - qué es y su realidad en 2026]]"
 Nota siguiente: ""
 Area: "[[Mimikatz.base|Mimikatz]]"
 ---
----
 
 Todo empieza por habilitar el privilegio de depuración; sin él, `sekurlsa` falla:
 

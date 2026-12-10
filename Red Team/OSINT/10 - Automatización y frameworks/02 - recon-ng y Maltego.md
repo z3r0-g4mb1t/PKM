@@ -8,7 +8,6 @@ Nota previa: "[[01 - SpiderFoot]]"
 Nota siguiente: "[[03 - Pipelines, OSINT asistido por IA y deconfliction]]"
 Area: "[[Frameworks OSINT.base|Frameworks OSINT]]"
 ---
----
 
 Frente al "todo automático" de [[01 - SpiderFoot|SpiderFoot]], estos dos dan **control**: recon-ng te deja elegir y encadenar módulos; Maltego te deja **ver** las relaciones en un grafo que exploras. Son complementarios.
 

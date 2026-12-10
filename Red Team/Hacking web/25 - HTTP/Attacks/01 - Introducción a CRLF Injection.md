@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a los HTTP Attacks]]"
 Nota siguiente: "[[02 - Log Injection]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 La **CRLF Injection** consiste en inyectar **saltos de línea** en un contexto donde el inicio de una nueva línea tiene <mark style="background: #FFB8EBA6;">significado semántico</mark> y la aplicación no sanea la entrada. Muchos protocolos y formatos (HTTP, SMTP, logs) separan sus elementos con una nueva línea, así que colar un salto de línea permite **inyectar elementos nuevos** — cabeceras, entradas de log, líneas de protocolo.
 

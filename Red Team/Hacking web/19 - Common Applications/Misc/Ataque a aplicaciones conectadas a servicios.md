@@ -9,7 +9,6 @@ Nota previa: "[[Vulnerabilidades de Mass Assignment]]"
 Nota siguiente: "[[Otras aplicaciones destacables]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Las aplicaciones que se conectan a servicios (bases de datos, LDAP, APIs) llevan **connection strings** con credenciales. Si el binario es accesible, <mark style="background: #FFB86CA6;">se pueden extraer esas credenciales por ingeniería inversa</mark> y reutilizarlas para moverse lateralmente o escalar. Es primo directo del análisis de [[00 - Ataque a thick clients|thick clients]].
 

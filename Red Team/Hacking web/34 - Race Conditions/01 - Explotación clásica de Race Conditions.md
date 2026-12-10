@@ -9,7 +9,6 @@ Nota previa: "[[00 - Fundamentos de Race Conditions (TOCTOU)]]"
 Nota siguiente: "[[02 - El single-packet attack (modernización 2023)]]"
 Area: "[[Race Conditions.base|Race Conditions]]"
 ---
----
 
 El libro (2019) enmarca las race conditions casi solo como *limit-overrun* (canjear dos veces, exceder un límite). La investigación de James Kettle *"[Smashing the state machine](https://portswigger.net/research/smashing-the-state-machine)"* (PortSwigger, 2023 — #1 técnica del año) las reorganizó en un mapa de categorías que <mark style="background: #FFB86CA6;">multiplica la superficie a testear</mark>. Conviene conocerlo antes de ver los casos.
 

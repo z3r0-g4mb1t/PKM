@@ -9,7 +9,6 @@ Nota previa: "[[00 - Ataque a Tomcat CGI]]"
 Nota siguiente: "[[00 - Ataque a thick clients]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Los scripts CGI (en `/cgi-bin/`, escritos en Perl, C, Bash…) corren en el contexto del servidor web (normalmente `www-data`). <mark style="background: #ADCCFFA6;">Shellshock (**CVE-2014-6271**) es un fallo en **Bash** (≤ 4.3)</mark>: al importar una definición de función desde una variable de entorno, ejecuta el código que va **después**. Los scripts CGx que invocan Bash exponen las cabeceras HTTP como variables de entorno → command injection por cabecera.
 

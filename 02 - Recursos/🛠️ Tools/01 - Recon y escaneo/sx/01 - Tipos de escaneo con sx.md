@@ -9,7 +9,6 @@ Nota previa: "[[00 - sx - escaneo componible en Go]]"
 Nota siguiente: "[[02 - Evasión de firewalls y detección con sx]]"
 Area: "[[sx.base|sx]]"
 ---
----
 
 Cada técnica es un subcomando independiente. Esta nota los recorre en el orden en que se usan durante un pentest interno: primero saber quién está, luego qué tiene abierto, luego lo que sirve para pivotar.
 

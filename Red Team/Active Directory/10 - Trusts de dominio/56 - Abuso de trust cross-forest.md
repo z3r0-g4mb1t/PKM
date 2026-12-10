@@ -10,7 +10,6 @@ Nota previa: "[[55 - Ataque a trust hijo a padre]]"
 Nota siguiente: "[[57 - Primer de dominación de dominio]]"
 Area: "[[AD Trusts de dominio.base|Trusts de dominio]]"
 ---
----
 
 Entre bosques distintos, el truco del SID History suele estar bloqueado: <mark style="background: #ADCCFFA6;">el `SID filtering` está activo por defecto en los trusts de bosque</mark> y descarta el ExtraSid. Pero un trust cross-forest sigue filtrando acceso por otras vías.
 

@@ -8,7 +8,6 @@ Nota previa: "[[03 - Regresión lineal]]"
 Nota siguiente: "[[05 - Árboles de decisión y ensembles]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Pese al nombre, la `logistic regression` es un algoritmo de **clasificación**, no de regresión.</mark> Predice la probabilidad de que una entrada pertenezca a una clase, y esa probabilidad se convierte en decisión aplicando un umbral. Es el clasificador base de la industria: rápido, interpretable, y con probabilidades **bien calibradas** — un 0,8 suyo significa de verdad que acierta ~8 de cada 10 veces que dice 0,8, propiedad que ni [[06 - Naive Bayes]], ni las [[07 - Máquinas de vectores de soporte (SVM)]], ni los [[05 - Árboles de decisión y ensembles]] tienen. Sale así porque se entrena minimizando `log-loss`, que es una regla de puntuación propia: el óptimo se alcanza justo cuando las probabilidades predichas son las reales.
 

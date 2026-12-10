@@ -9,7 +9,6 @@ Nota previa: "[[06 - Server-Side JavaScript Injection]]"
 Nota siguiente: "[[08 - Arsenal de herramientas para NoSQL]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 Igual que en el resto de inyecciones, lo que separa al profesional es explotar **a pesar de los filtros**. En NoSQLi hay dos capas: el **filtro de aplicación** (sanitizadores que quitan `$`, casting de tipo) y el **WAF**.
 

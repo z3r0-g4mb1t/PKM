@@ -8,7 +8,6 @@ Nota previa: "[[00 - Qué es el Google Dorking]]"
 Nota siguiente: "[[02 - Dorks por objetivo]]"
 Area: "[[Google Dorking.base|Google Dorking]]"
 ---
----
 
 Los operadores son el lenguaje de precisión del buscador. Dominarlos es la diferencia entre "buscar en Google" y hacer *dorking*. Esta es la referencia **actualizada a 2026** —con los que han muerto marcados— y cómo encadenarlos.
 

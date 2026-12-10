@@ -9,7 +9,6 @@ Nota previa: "[[01 - Process injection clásica]]"
 Nota siguiente: "[[03 - CGO - mezclar C y Go]]"
 Area: "[[Windows y PE.base|Windows y PE]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El PE (*Portable Executable*) es el formato de los `.exe`, `.dll` y object files de Windows</mark>. Entender su estructura sirve para analizar un binario (malware analysis), verificar qué hace, o modificar un ejecutable existente. Go trae un parser en la stdlib —`debug/pe`— que hace el trabajo pesado; parsear los offsets a mano es el ejercicio para *entender* qué hay dentro.
 

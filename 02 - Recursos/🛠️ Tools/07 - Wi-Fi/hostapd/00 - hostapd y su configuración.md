@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - AP falso con hostapd]]"
 Area: "[[hostapd.base|hostapd]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`hostapd` es el demonio que convierte una tarjeta Wi-Fi en punto de acceso</mark>, e incluye además un servidor de autenticación IEEE 802.1X/EAP integrado. Es la implementación de referencia: casi todo el ecosistema —desde los routers domésticos hasta `EAPHammer` o `airgeddon`— lo lleva dentro.
 

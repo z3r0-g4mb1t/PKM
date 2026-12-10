@@ -8,7 +8,6 @@ Nota previa: "[[02 - Dorks por objetivo]]"
 Nota siguiente: "[[04 - Dorking más allá de Google]]"
 Area: "[[Google Dorking.base|Google Dorking]]"
 ---
----
 
 Lanzar dorks a mano no escala. Esta nota cubre el **catálogo** del que tirar (la GHDB) y cómo **automatizar**, con el matiz que todo el mundo descubre tarde: Google combate activamente la automatización.
 

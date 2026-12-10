@@ -9,7 +9,6 @@ Nota previa: "[[Tema 5 - Parte I - Inteligencia de negocio]]"
 Nota siguiente: ""
 Area: "[[Sistemas-Empresariales.base|Sistemas-Empresariales]]"
 ---
----
 
 # Tema 5 — Parte II — Gestión de procesos de negocio (BPM)
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Límites, frescura del dato y OPSEC]]"
 Area: "[[Smap.base|Smap]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Smap` es un escáner que se comporta como Nmap pero **no manda ni un paquete al objetivo**</mark>: consulta la API **InternetDB** de Shodan y presenta el resultado con los mismos flags y los mismos formatos de salida que Nmap. Su autor lo describe como *«un escáner pasivo tipo Nmap construido con shodan.io»*.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Qué es mcp-scan y qué detecta]]"
 Nota siguiente: "[[02 - Proxy de runtime, guardrails y tool pinning]]"
 Area: "[[MCP-Scan.base|MCP-Scan]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El escaneo estático analiza las definiciones de herramientas de los servidores MCP configurados y las verifica contra el motor de detección, sin ejecutar ningún ataque.</mark> Es la auditoría puntual: descubre las configuraciones, se conecta a cada servidor, extrae las definiciones crudas de `prompts`, `resources` y `tools`, y las pasa por los detectores de [[06 - Tool poisoning y prompt injection vía descripción|tool poisoning]], [[07 - Rug pull y tool shadowing|shadowing]] y flujos tóxicos.
 

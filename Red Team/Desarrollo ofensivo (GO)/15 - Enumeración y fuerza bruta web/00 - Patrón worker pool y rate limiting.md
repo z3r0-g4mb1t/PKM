@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Content discovery - directorios y ficheros]]"
 Area: "[[Enumeración y fuerza bruta web.base|Enumeración y fuerza bruta web]]"
 ---
----
 
 Ya sabes descubrir la superficie del objetivo (recon: [[04 - Crawler web concurrente|crawler]], [[07 - Fingerprinting web y librerías JS obsoletas|fingerprinting]]). Ahora la **atacas a escala**: content discovery, enumeración de usuarios, fuerza bruta de login, fuzzing. Todas esas herramientas tienen la **misma forma** — una lista grande de candidatos (rutas, usuarios, contraseñas, payloads) → una petición por candidato → filtrar las respuestas interesantes. <mark style="background: #ADCCFFA6;">Este es el patrón reutilizable</mark> que instancian las notas siguientes, y es donde Go entierra al Python secuencial del recetario.
 

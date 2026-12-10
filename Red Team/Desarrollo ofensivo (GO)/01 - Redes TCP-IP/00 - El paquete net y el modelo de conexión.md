@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Escáner TCP - de secuencial a concurrente]]"
 Area: "[[Redes TCP-IP.base|Redes TCP-IP]]"
 ---
----
 
 Empieza la parte práctica: aplicar el Go de los fundamentos a construir tooling real. Todo lo que harás en este bloque —escáner de puertos, proxy, reverse shell— sale de **un solo paquete de la stdlib, `net`**. Esta nota fija el modelo mental: cómo Go representa una conexión y las dos caras (cliente y servidor) que usarás en todo lo demás.
 

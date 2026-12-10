@@ -10,7 +10,6 @@ Nota previa: "[[23 - Enumerar políticas de contraseñas]]"
 Nota siguiente: "[[25 - Password Spraying interno]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 El spraying necesita combustible: <mark style="background: #ADCCFFA6;">una lista de usuarios válidos del dominio</mark>. Cuanto más completa y depurada, más probable el acierto. Se construye combinando lo que ya sabes hacer, con un objetivo distinto: no explorar, sino **producir un `valid_users.txt`**.
 

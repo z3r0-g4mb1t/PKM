@@ -9,7 +9,6 @@ Nota previa: "[[Front-end, back-end y full-stack]]"
 Nota siguiente: "[[La pila MERN]]"
 Area: "[[Fundamentos.base|Fundamentos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un patrón de diseño es una solución reutilizable a un problema típico y recurrente del desarrollo de software.</mark> El objetivo es hacer la aplicación **más robusta y mantenible**, controlando la **cohesión** y el **acoplamiento** y favoreciendo la **reutilización de código**.
 

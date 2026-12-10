@@ -8,7 +8,6 @@ Nota previa: "[[04 - Posibilidad y deducción - may, might, could]]"
 Nota siguiente: ""
 Area: "[[Modales.base|Modales]]"
 ---
----
 
 Estos usos son puro **speaking y writing** funcional: pedir cosas con educación. El modal elegido marca el **registro**.
 

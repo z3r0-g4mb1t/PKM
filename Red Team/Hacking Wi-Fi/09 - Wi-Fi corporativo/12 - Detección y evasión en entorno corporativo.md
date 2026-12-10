@@ -9,7 +9,6 @@ Nota previa: "[[11 - Post-explotación y valor para el cliente]]"
 Nota siguiente: "[[13 - Arsenal del engagement Wi-Fi corporativo]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Un engagement inalámbrico atraviesa tres planos de detección muy distintos, y <mark style="background: #ADCCFFA6;">el más ruidoso —la radio— es también el que menos organizaciones vigilan</mark>. Entender qué mira cada uno decide dónde conviene ser paciente y dónde da igual.
 

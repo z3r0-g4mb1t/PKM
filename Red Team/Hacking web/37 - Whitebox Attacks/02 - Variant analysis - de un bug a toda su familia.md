@@ -9,7 +9,6 @@ Nota previa: "[[01 - Taint tracking manual - de la source al sink]]"
 Nota siguiente: "[[03 - Sinks peligrosos por lenguaje]]"
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
----
 
 El **variant analysis** es la técnica que explica por qué un buen revisor de código encuentra diez bugs donde un escáner encuentra uno: una vez entiendes **por qué** un sitio es vulnerable, ese "por qué" es un **patrón**, y el patrón casi nunca aparece una sola vez. <mark style="background: #ADCCFFA6;">Caracterizas el fallo como una regla y la buscas en todo el código base; cada coincidencia es un hermano del bug original</mark>. Es el multiplicador de impacto más barato del whitebox.
 

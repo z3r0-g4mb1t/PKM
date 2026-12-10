@@ -9,7 +9,6 @@ Nota previa: "[[00 - Fuzzing de protocolos de red]]"
 Nota siguiente: "[[02 - Triage de crashes con depurador]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 Un fuzzer bien montado con un corpus mediocre encuentra menos que un fuzzer sencillo con un corpus bueno. <mark style="background: #ADCCFFA6;">La calidad de las semillas y del arnés determina el resultado mucho más que la elección de herramienta</mark>.
 

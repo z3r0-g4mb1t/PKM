@@ -10,7 +10,6 @@ Nota previa: "[[07 - Notificaciones de creación de proceso e hilo]]"
 Nota siguiente: "[[09 - Manipulación de la imagen de proceso]]"
 Area: "[[Callbacks de kernel.base|Callbacks de kernel]]"
 ---
----
 
 De los seis campos que el kernel entrega al [[07 - Notificaciones de creación de proceso e hilo|callback de creación de proceso]], dos concentran la mayoría de las reglas: **la línea de comandos** y **el proceso padre**. Casi toda detección frágil vive en la primera (`-kerberoast`, `-enc`, `IEX(New-Object Net.WebClient)`) y casi toda detección robusta de acceso inicial vive en la segunda (`WINWORD.EXE` → `powershell.exe`). Esta nota cubre cómo se falsean los dos, **con qué precisión se detecta cada uno**, y cuál es la alternativa que sigue funcionando en 2026.
 

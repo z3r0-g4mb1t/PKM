@@ -10,7 +10,6 @@ Nota previa: "[[08 - Cómo te ve el defensor]]"
 Nota siguiente:
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 Este arsenal es para **cruzar el perímetro sin que te bloqueen ni te cacen**, no para escanear rápido. La velocidad y la profundidad —el pipeline `masscan`/`naabu` → `nmap` → `httpx`— viven en [[09 - Arsenal de herramientas de escaneo|el arsenal de escaneo]]; aquí las herramientas se ordenan por la **capa que evades**, que es como se eligen en un engagement real.
 

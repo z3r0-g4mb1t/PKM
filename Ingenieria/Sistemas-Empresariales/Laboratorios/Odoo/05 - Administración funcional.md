@@ -9,7 +9,6 @@ Nota previa: "[[04 - Instalación con Docker]]"
 Nota siguiente: "[[06 - Operativa compra-venta]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Administración funcional de Odoo
 

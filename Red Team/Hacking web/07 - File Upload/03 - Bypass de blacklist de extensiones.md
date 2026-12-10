@@ -9,7 +9,6 @@ Nota previa: "[[02 - Bypass de validación en cliente]]"
 Nota siguiente: "[[04 - Bypass de whitelist y doble extensión]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 Cuando la validación se mueve al servidor, la forma más débil es comparar la extensión contra una **lista negra** de tipos prohibidos. <mark style="background: #ADCCFFA6;">Una blacklist deniega lo que enumera y permite todo lo demás</mark>, y ahí está su fallo estructural: <mark style="background: #8000E1A6;">es prácticamente imposible enumerar todas las extensiones que un servidor ejecuta como código</mark>. Basta encontrar una que el filtro olvidó y que el web server siga interpretando.
 

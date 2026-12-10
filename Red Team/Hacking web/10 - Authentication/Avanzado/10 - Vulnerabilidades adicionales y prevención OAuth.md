@@ -11,7 +11,6 @@ Nota previa: "[[09 - Protección CSRF deficiente en OAuth]]"
 Nota siguiente: "[[11 - Introducción a SAML]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 Más allá de los fallos en el flujo mismo, OAuth se rompe **encadenado** con otras vulnerabilidades. Estas son las que aparecen en reportes reales de bug bounty con cuentas tomadas a millones de usuarios.
 

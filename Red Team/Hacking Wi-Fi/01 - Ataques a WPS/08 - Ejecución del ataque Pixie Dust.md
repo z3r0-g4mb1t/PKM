@@ -8,7 +8,6 @@ Nota previa: "[[07 - Pixie Dust y el fallo de entropía]]"
 Nota siguiente: "[[09 - Push Button Configuration y sus abusos]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 Dos herramientas cubren el ataque: **`reaver`** con `-K`, que integra `pixiewps` internamente, y **`OneShot`**, que no necesita modo monitor. El motor de cálculo es el mismo — [`pixiewps`](https://github.com/wiire-a/pixiewps) — y ambas lo invocan por debajo.
 

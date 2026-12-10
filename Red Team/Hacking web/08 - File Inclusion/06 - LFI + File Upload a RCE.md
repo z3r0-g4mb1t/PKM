@@ -9,7 +9,6 @@ Nota previa: "[[05 - Remote File Inclusion (RFI)]]"
 Nota siguiente: "[[07 - Log Poisoning y envenenamiento de sesiones]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Casi cualquier app moderna deja subir ficheros (avatar, adjuntos, documentos). Eso abre una vía de RCE para una LFI **sin necesitar `allow_url_include` ni acceso a logs**. La clave que lo hace tan potente: <mark style="background: #ADCCFFA6;">el formulario de subida **no tiene que ser vulnerable** — basta con que nos deje subir algún fichero</mark>. La vulnerabilidad real no está en el upload, sino en la inclusión.
 
@@ -91,7 +90,7 @@ Tras subir `shell.jpg`, lo incluimos con `phar://` apuntando al sub-fichero `/sh
 ```
 
 > [!info]+ `phar://` es además un vector de deserialización
-> Al acceder a un `.phar`, PHP **deserializa** sus metadatos automáticamente. Si la app llama a una función de sistema de ficheros (`file_exists`, `fopen`, `include`…) sobre una ruta `phar://` que controlamos, se dispara un ataque de deserialización aunque no haya `unserialize()` explícito. Se trata en [[Deserialización PHP|deserialización PHP]].
+> Al acceder a un `.phar`, PHP **deserializa** sus metadatos automáticamente. Si la app llama a una función de sistema de ficheros (`file_exists`, `fopen`, `include`…) sobre una ruta `phar://` que controlamos, se dispara un ataque de deserialización aunque no haya `unserialize()` explícito. Se trata en [[Deserialización.base|deserialización PHP]].
 
 <mark style="background: #8000E1A6;">El método 1 es la primera opción</mark>: es el más fiable y vale para cualquier framework con inclusión ejecutable. `zip://` y `phar://` son específicos de PHP y dependen de wrappers que pueden estar desactivados — resérvalos como plan B.
 

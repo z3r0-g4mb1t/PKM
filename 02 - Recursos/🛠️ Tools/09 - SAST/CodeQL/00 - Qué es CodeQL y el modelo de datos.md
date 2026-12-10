@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - El lenguaje de consulta QL]]"
 Area: "[[CodeQL.base|CodeQL]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">CodeQL trata el código como una base de datos relacional y las vulnerabilidades como consultas sobre ella.</mark> Es el análisis estático más potente del [[18 - Arsenal del whitebox pentesting|arsenal del whitebox]] para seguir flujo de datos y buscar variantes, a cambio de compilar el código y de un lenguaje de consulta con curva real. Es la herramienta a la que se escala cuando [[00 - Qué es Semgrep y para qué sirve|Semgrep]] se queda corto.
 

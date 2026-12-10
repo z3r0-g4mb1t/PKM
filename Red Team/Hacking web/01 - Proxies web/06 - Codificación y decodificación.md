@@ -9,7 +9,6 @@ Nota previa: "[[05 - Repeater - repetir y modificar peticiones]]"
 Nota siguiente: "[[07 - Proxying de herramientas]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 Al construir peticiones a mano, los datos deben ir en el encoding que el servidor espera, o la petición se rompe. Y al revés: las apps codifican datos (cookies, tokens, parámetros) que hay que decodificar para entenderlos y manipularlos. Ambos proxies traen codificadores integrados para no salir de la herramienta.
 

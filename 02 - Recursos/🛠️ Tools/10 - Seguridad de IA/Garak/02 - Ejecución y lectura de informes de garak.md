@@ -9,7 +9,6 @@ Nota previa: "[[01 - Probes, detectors y buffs de garak]]"
 Nota siguiente: "[[03 - garak contra una aplicación real y en CI]]"
 Area: "[[Garak.base|Garak]]"
 ---
----
 
 Lanzar `garak` es fácil; leer el resultado sin sacar conclusiones equivocadas, menos. Esta nota cubre los flags que cambian el resultado y cómo interpretar las puntuaciones.
 
@@ -109,7 +108,7 @@ $ jq -c 'select(.entry_type=="attempt" and .status==2)
 
 # El informe HTML
 
-Cada ejecución genera además un resumen en HTML, rediseñado en la v0.14. Da la vista por probe con la tasa de aprobados coloreada por defcon y el z-score cuando está disponible.
+Cada ejecución genera además un resumen en HTML, rediseñado a partir de la v0.14. Da la vista por probe con la tasa de aprobados coloreada por defcon y el z-score cuando está disponible.
 
 Sirve para dos cosas concretas: **triar rápido** dónde mirar en el JSONL, y **como anexo** al informe del pentest — no como el informe en sí.
 

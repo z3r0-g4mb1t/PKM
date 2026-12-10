@@ -8,7 +8,6 @@ Nota previa: "[[01 - Part 1 - entrevista personal]]"
 Nota siguiente: "[[03 - Part 3 - tarea colaborativa]]"
 Area: "[[Speaking.base|Speaking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En la Parte 2 describes una fotografía en color tú solo durante alrededor de un minuto</mark>. El reto no es la foto, es **no quedarte callado**: hay que rellenar el minuto.
 

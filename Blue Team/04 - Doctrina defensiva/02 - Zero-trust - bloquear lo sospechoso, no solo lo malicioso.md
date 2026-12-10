@@ -9,7 +9,6 @@ Nota previa: "[[01 - Sensores defensivos - tipos y colocación]]"
 Nota siguiente: "[[03 - Deception defensiva - honeypots, tiger traps y captura en vivo]]"
 Area: "[[Doctrina defensiva.base|Doctrina defensiva]]"
 ---
----
 
 *Cyberjutsu* llama a esto "seguridad xenófoba": el shinobi que intentaba infiltrarse en una aldea medieval japonesa se enfrentaba a comunidades que <mark style="background: #ADCCFFA6;">desconfiaban de cualquier forastero por defecto</mark> — dialecto, vestimenta y costumbres únicas delataban al de fuera. La lección defensiva es que la mayoría de las redes hacen lo contrario: están construidas sobre estándares universales (PnP, DHCP, ARP, SMB) diseñados para **aceptar** lo desconocido sin fricción. El zero-trust es la formalización moderna de la desconfianza que McCarty proponía.
 

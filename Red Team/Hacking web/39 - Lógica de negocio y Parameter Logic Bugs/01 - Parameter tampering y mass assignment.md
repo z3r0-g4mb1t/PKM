@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a la lógica de negocio]]"
 Nota siguiente: "[[02 - Fallos de flujo y máquina de estados]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
----
 
 El **parameter tampering** es el logic bug más directo: cambiar en la petición un valor que la interfaz presenta como fijo (un precio en un campo oculto, un `role` deshabilitado, un `userId` prerelleno) y comprobar si el servidor lo re-valida. Su forma más peligrosa y sistemática es el **mass assignment** (también *autobinding* o *object injection* en algunos frameworks): <mark style="background: #ADCCFFA6;">cuando el framework mapea **automáticamente** todos los campos del cuerpo de la petición a los atributos de un objeto del modelo, incluidos los que no estaban en el formulario</mark>.
 

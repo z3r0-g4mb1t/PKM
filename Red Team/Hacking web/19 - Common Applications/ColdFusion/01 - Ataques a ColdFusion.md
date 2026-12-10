@@ -9,7 +9,6 @@ Nota previa: "[[00 - Descubrimiento y enumeración de ColdFusion]]"
 Nota siguiente: "[[Enumeración de tilde en IIS]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Fijada la versión ([[00 - Descubrimiento y enumeración de ColdFusion|ColdFusion 8]] en el ejemplo), el primer paso es `searchsploit adobe coldfusion` para cruzar versión ↔ exploit. Para CF8, dos joyas: **directory traversal** (CVE-2010-2861) y **RCE no autenticada** (CVE-2009-2265).
 

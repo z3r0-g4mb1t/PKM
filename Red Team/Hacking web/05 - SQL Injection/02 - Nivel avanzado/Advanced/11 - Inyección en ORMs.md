@@ -9,7 +9,6 @@ Nota previa: "[[10 - Prevención de SQL Injection]]"
 Nota siguiente:
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 La [[10 - Prevención de SQL Injection|prevención]] concluye que parametrizar separa código y datos y elimina la SQLi. Los `ORM` (Object-Relational Mappers) hacen justo eso **por defecto**: `User.objects.filter(name=x)` genera una consulta parametrizada sin que el desarrollador piense en ello. <mark style="background: #8000E1A6;">Esa comodidad crea una falsa sensación de inmunidad</mark>, y como casi toda aplicación moderna accede a datos a través de un ORM (Hibernate, Django ORM, Sequelize, Prisma, SQLAlchemy, Eloquent), <mark style="background: #FF5582A6;">es exactamente donde sobrevive la SQLi en 2026</mark>: en los huecos donde el ORM deja de parametrizar. HTB no cubre esto; en bug bounty real es de lo más rentable.
 

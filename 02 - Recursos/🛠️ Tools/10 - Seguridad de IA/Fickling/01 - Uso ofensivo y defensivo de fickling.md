@@ -9,7 +9,6 @@ Nota previa: "[[00 - Qué es fickling y análisis de pickle]]"
 Nota siguiente: 
 Area: "[[Fickling.base|Fickling]]"
 ---
----
 
 `fickling` no solo lee `pickle`: **lo reescribe**. Es lo que la convierte en herramienta de red team y no solo en escáner.
 

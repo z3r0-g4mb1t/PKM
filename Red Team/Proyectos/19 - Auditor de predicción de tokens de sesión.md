@@ -15,7 +15,6 @@ Dificultad: 3
 Esfuerzo: 2-3 semanas
 Lenguaje: Python
 ---
----
 
 **Nombre propuesto**: `tokenseer`
 

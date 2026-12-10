@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Escáner de path traversal]]"
 Area: "[[Escáner de vulnerabilidades web.base|Escáner de vulnerabilidades web]]"
 ---
----
 
 El [[00 - Patrón worker pool y rate limiting|motor de barrido]] probaba candidatos como valores completos (rutas, usuarios). Un fuzzer de vulnerabilidades hace algo distinto: <mark style="background: #ADCCFFA6;">inyecta payloads en un punto marcado de una petición-plantilla</mark> y analiza la respuesta buscando síntomas de vulnerabilidad — el modelo `FUZZ` de ffuf. Este motor lo reusan los escáneres de path traversal, XSS y Shellshock de esta carpeta. La metodología de fuzzing y validación vive en Red Team [[15 - Introducción al web fuzzing]] y [[22 - Validación de hallazgos]].
 

@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - PowerView - funciones de enumeración]]"
 Area: "[[PowerView.base|PowerView]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`PowerView` es un *script* de PowerShell para enumerar y abusar de Active Directory</mark>: usuarios, grupos, ACLs, trusts, GPOs, sesiones y *shares*, todo traducido a consultas LDAP bajo el capó. Fue parte de `PowerSploit` y durante años el estándar de enumeración desde un host Windows ya comprometido. Sus funciones siguen siendo la referencia mental con la que todo el mundo describe la enumeración de AD.
 

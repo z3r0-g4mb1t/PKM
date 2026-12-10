@@ -9,7 +9,6 @@ Nota previa: "[[01 - Infraestructura de Clave Pública (PKI)]]"
 Nota siguiente: "[[03 - Padding Oracle Attacks]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 El **handshake** es el proceso donde cliente y servidor negocian todos los parámetros de la sesión TLS y derivan la clave simétrica compartida. <mark style="background: #ADCCFFA6;">Sigue un esquema predefinido y es, literalmente, donde se decide la seguridad de la conexión</mark>: la versión de TLS y el *cipher suite* que aquí se acuerdan determinan qué ataques del resto del módulo son posibles. Por eso esta nota es el punto de pivote entre la teoría y los ataques.
 

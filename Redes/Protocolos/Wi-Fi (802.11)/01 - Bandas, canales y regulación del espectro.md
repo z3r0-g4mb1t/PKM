@@ -7,7 +7,6 @@ Descripción: "Cómo se numeran los canales en 2,4/5/6 GHz, qué límites de pot
 Fecha de actualización: 2026-08-01
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">802.11 opera en bandas de **uso común**: no hacen falta licencia ni asignación individual, pero sí respetar unos límites técnicos —frecuencia, potencia, ciclo de trabajo— que fija cada regulador nacional</mark>. Esos límites no son burocracia: determinan qué canales ve una tarjeta, con qué potencia puede transmitir y, en un pentest, dónde acaba lo legal.
 

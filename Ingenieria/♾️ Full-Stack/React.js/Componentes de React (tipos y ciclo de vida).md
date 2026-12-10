@@ -9,7 +9,6 @@ Nota previa: "[[01-JSX]]"
 Nota siguiente: "[[Propiedades y estado en React]]"
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un componente es un elemento software visual con su propio estado, que recibe propiedades (props) e implementa su propia lógica de renderizado.</mark> Las aplicaciones React están formadas por componentes; cada página puede desplegar uno o muchos.
 

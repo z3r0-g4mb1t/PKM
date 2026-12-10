@@ -10,7 +10,6 @@ Nota previa: "[[60 - Diamond y Sapphire tickets]]"
 Nota siguiente: "[[62 - Hardening de Active Directory]]"
 Area: "[[AD Dominación de dominio.base|Dominación de dominio]]"
 ---
----
 
 Más allá de los tickets, hay un catálogo de técnicas para **persistir en el directorio** tras dominar el dominio — algunas que sobreviven a la rotación de contraseñas, otras que se reinstalan solas. Son el repertorio de persistencia de un Red Team maduro y de CRTO. Cada una deja rastro específico: la detección consolidada está en [[69 - Forjado de tickets y su detección]] y [[64 - Detección y evasión en AD]].
 

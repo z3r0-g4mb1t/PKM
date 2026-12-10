@@ -8,7 +8,6 @@ Nota previa: "[[00 - Serialización en Java y el flujo readObject]]"
 Nota siguiente: "[[02 - URLDNS - la sonda ciega de deserialización Java]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 Tener un `readObject()` alcanzable no basta para ejecutar comandos: el hook de la clase objetivo rara vez hace algo útil por sí solo. El salto de "puedo deserializar" a RCE es la **cadena de gadgets**, y entenderla por dentro es lo que separa a quien lanza `ysoserial` a ciegas de quien sabe por qué una cadena funciona y otra no.
 

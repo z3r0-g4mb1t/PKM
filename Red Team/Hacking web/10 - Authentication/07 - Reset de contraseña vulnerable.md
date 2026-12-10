@@ -9,7 +9,6 @@ Nota previa: "[[06 - Credenciales por defecto]]"
 Nota siguiente: "[[08 - Bypass de autenticación - acceso directo]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 [[03 - Fuerza bruta de tokens de reset|Forzar el token]] ataca su **valor**. Pero aunque el token sea fuerte y haya rate limiting, la **lógica** del flujo de reset suele estar rota — y un fallo de lógica vale un account takeover completo sin adivinar nada. Es uno de los terrenos más productivos en bug bounty.
 

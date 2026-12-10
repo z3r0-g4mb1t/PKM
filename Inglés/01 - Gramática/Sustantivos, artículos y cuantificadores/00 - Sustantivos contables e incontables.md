@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Artículos - a, an, the y el artículo cero]]"
 Area: "[[Sustantivos, artículos y cuantificadores.base|Sustantivos, artículos y cuantificadores]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un sustantivo **contable** se puede numerar (one book, two books); uno **incontable** no (agua, dinero, información)</mark>. Esta distinción decide qué artículo y qué cuantificador puedes usar.
 

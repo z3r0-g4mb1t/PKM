@@ -8,7 +8,6 @@ Nota previa: "[[06 - Grandes modelos de lenguaje (LLM)]]"
 Nota siguiente: "[[00 - Entorno de trabajo para IA]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un modelo de difusión aprende a generar destruyendo: añade ruido a los datos hasta convertirlos en ruido puro y entrena una red para revertir ese proceso paso a paso.</mark> Generar consiste entonces en partir de ruido aleatorio y aplicar la reversión hasta obtener una muestra coherente. Es la arquitectura dominante en imagen, audio y vídeo.
 

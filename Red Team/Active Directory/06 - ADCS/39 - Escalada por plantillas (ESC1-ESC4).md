@@ -10,7 +10,6 @@ Nota previa: "[[38 - Enumeración de ADCS]]"
 Nota siguiente: "[[40 - Escalada por la CA y sus endpoints (ESC6, ESC7, ESC8, ESC11)]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
----
 
 Los abusos de **plantilla** son los más directos: un usuario de dominio cualquiera consigue un certificado de autenticación **a nombre de un administrador** porque la plantilla está mal configurada. Cuatro variantes, de la más limpia (ESC1) a la indirecta (ESC4).
 

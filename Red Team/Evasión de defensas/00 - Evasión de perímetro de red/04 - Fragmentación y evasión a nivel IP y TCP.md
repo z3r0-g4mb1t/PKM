@@ -9,7 +9,6 @@ Nota previa: "[[03 - Egress filtering - por dónde se sale]]"
 Nota siguiente: "[[05 - DPI, inspección TLS y blending de tráfico]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 Esta es la caja de herramientas que **todo el material antiguo llama "evasión de firewalls"**: fragmentar, meter *decoys*, falsear el origen, romper el checksum. La nota [[00 - El perímetro moderno - firewall, NGFW, IDS-IPS, NDR y WAF|de introducción]] ya adelantó el veredicto —casi todo está muerto—; esta explica **por qué funcionaba, por qué murió y qué queda**, porque entender el mecanismo es lo que te deja usar estas técnicas como **diagnóstico** en vez de creerte que evaden algo.
 

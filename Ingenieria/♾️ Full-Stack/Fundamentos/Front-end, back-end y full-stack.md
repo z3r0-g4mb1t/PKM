@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[Patrones de diseño web (MVC y SPA)]]"
 Area: "[[Fundamentos.base|Fundamentos]]"
 ---
----
 
 El desarrollo de aplicaciones web agrupa un conjunto de habilidades que se reparten en tres especialidades con nombre propio: **front-end**, **back-end** y **full-stack**. La distinción no es solo de herramientas: separa **en qué lado de la aplicación se ejecuta el código** y qué responsabilidades asume cada perfil.
 

@@ -10,7 +10,6 @@ Nota previa: "[[36 - Detección y OPSEC de delegación]]"
 Nota siguiente: "[[38 - Enumeración de ADCS]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Active Directory Certificate Services (AD CS) es la PKI de Microsoft integrada en el dominio</mark>: emite certificados para autenticación, firma, cifrado y más. Está en casi todos los entornos empresariales, y desde la investigación *Certified Pre-Owned* (Schroeder & Christensen, SpecterOps, 2021) es una de las superficies de escalada a `Domain Admin` más fiables y, a menudo, **limpias**. Este sub-tema recorre el catálogo de abusos (`ESC1`-`ESC16`); esta nota explica las piezas para que ese catálogo no sea una lista de siglas.
 

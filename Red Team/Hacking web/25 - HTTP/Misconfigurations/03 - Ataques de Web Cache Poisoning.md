@@ -9,7 +9,6 @@ Nota previa: "[[02 - Identificación de parámetros unkeyed]]"
 Nota siguiente: "[[04 - Técnicas avanzadas de Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El cache poisoning casi nunca es el bug final: es el **multiplicador** que distribuye otra vulnerabilidad de la aplicación a muchos usuarios. Por eso su explotación depende del bug subyacente. Aquí vemos los vectores más comunes y —lo más difícil— **cómo lograr que la respuesta maliciosa se cachee**.
 

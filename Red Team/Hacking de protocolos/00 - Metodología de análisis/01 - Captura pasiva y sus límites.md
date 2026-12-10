@@ -9,7 +9,6 @@ Nota previa: "[[00 - Modelo de análisis de protocolos de red]]"
 Nota siguiente: "[[02 - Aislar el tráfico de una aplicación con trazado de syscalls]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 La captura pasiva extrae los datos **según pasan por el cable**, sin interponerse. Es el punto de partida natural: no requiere hardware especial, no modifica nada y —crucialmente— <mark style="background: #ADCCFFA6;">no altera el comportamiento de las aplicaciones que estás analizando</mark>, así que no introduce artefactos que luego confundan el análisis.
 

@@ -9,8 +9,6 @@ Nota previa: "[[15 - Introducción al web fuzzing]]"
 Nota siguiente: "[[17 - Fuzzing de directorios y archivos]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
-
 El fuzzing web se apoya en un puñado de herramientas especializadas. La estrella del tema es <mark style="background: #ADCCFFA6;">`ffuf` (Fuzz Faster U Fool), un fuzzer web rápido escrito en Go</mark>, pero conviene conocer las alternativas y cuándo usar cada una.
 
 # Preparar el entorno
@@ -41,12 +39,12 @@ $ pipx install wfuzz
 
 # Cuál usar para qué
 
-| Herramienta | Fuerte en | Carácter |
-| - | - | - |
-| `ffuf` | Todo: dirs, archivos, parámetros, vhosts; la palabra `FUZZ` va donde quieras | Fuzzer flexible y rápido |
-| `gobuster` | Content discovery directo, con modos `dir`/`dns`/`vhost` | Simple y veloz, ideal para empezar |
-| `feroxbuster` | *Forced browsing* **recursivo** de contenido no enlazado | Rust, muy rápido; más "navegador forzado" que fuzzer |
-| `wfuzz`/`wenum` | Fuzzing de **parámetros**, múltiples posiciones `FUZZ` a la vez | Muy configurable |
+| **Herramienta**     | **Fuerte en**                                                                    | **Carácter**                                             |
+| --------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `ffuf`          | Todo: dirs, archivos, parámetros, vhosts; la palabra `FUZZ` va donde quieras | Fuzzer flexible y rápido                             |
+| `gobuster`      | Content discovery directo, con modos `dir`/`dns`/`vhost`                     | Simple y veloz, ideal para empezar                   |
+| `feroxbuster`   | *Forced browsing* **recursivo** de contenido no enlazado                     | Rust, muy rápido; más "navegador forzado" que fuzzer |
+| `wfuzz`/`wenum` | Fuzzing de **parámetros**, múltiples posiciones `FUZZ` a la vez              | Muy configurable                                     |
 
 <mark style="background: #FFB8EBA6;">No hay una "mejor": `ffuf` cubre el 90 % de los casos por su flexibilidad</mark>, `feroxbuster` brilla cuando quieres recursión automática, y `wfuzz` (o su fork `wenum`) para fuzzear varias posiciones a la vez. En bug bounty también verás `dirsearch` (Python) y el veterano `dirb`.
 
@@ -66,9 +64,9 @@ $ pipx install wfuzz
 La idea central de `ffuf` es la palabra clave <mark style="background: #FFB86CA6;">`FUZZ`: un marcador que colocas en cualquier punto de la petición, y que `ffuf` sustituye por cada entrada de la `wordlist`</mark>:
 
 ```shell-session
-$ ffuf -u https://target/FUZZ -w wordlist.txt          # fuzz de ruta
-$ ffuf -u https://target/?FUZZ=test -w params.txt      # fuzz de nombre de parámetro
-$ ffuf -u https://target/ -H "Host: FUZZ.target" -w subs.txt   # fuzz de vhost
+$ ffuf -u https://target/FUZZ -w wordlist.txt                   # fuzz de ruta
+$ ffuf -u https://target/?FUZZ=test -w params.txt               # fuzz de nombre de parámetro
+$ ffuf -u https://target/ -H "Host: FUZZ.target" -w subs.txt    # fuzz de vhost
 ```
 
 Mover el marcador `FUZZ` de sitio es lo que convierte a `ffuf` en una sola herramienta para todas las técnicas del tema. Con `-w lista:KEYWORD` puedes incluso definir varias posiciones con nombres propios.

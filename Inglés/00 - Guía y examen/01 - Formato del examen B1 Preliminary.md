@@ -8,7 +8,6 @@ Nota previa: "[[00 - Cómo usar estas notas]]"
 Nota siguiente: "[[02 - Escala de puntuación y cómo aprobar]]"
 Area: "[[Guía y examen.base|Guía y examen]]"
 ---
----
 
 El B1 Preliminary consta de **cuatro pruebas** (*papers*), y <mark style="background: #ADCCFFA6;">cada una vale el 25 % de la nota final</mark>. Conocer el formato al dedillo es media batalla: sabes exactamente qué practicar y no pierdes puntos por desconocer la mecánica. Fuente: [Cambridge English · B1 Preliminary exam format](https://www.cambridgeenglish.org/exams-and-tests/preliminary/exam-format/).
 

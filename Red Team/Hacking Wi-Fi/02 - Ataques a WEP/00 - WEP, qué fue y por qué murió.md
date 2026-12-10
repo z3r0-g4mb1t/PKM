@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - RC4 y la generación del keystream]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`WEP` (*Wired Equivalent Privacy*) fue el primer mecanismo de cifrado de 802.11, publicado con el estándar en 1997</mark>. Su nombre declara su ambición: dar a una red inalámbrica una privacidad *equivalente* a la de un cable. No lo consiguió, y su autopsia sigue siendo el mejor ejemplo de cómo un diseño criptográfico se rompe por las decisiones de alrededor, no por el cifrado en sí.
 

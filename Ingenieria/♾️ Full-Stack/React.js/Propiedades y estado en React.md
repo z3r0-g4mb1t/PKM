@@ -9,7 +9,6 @@ Nota previa: "[[Componentes de React (tipos y ciclo de vida)]]"
 Nota siguiente: "[[Enrutado con React Router]]"
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 Las **props** (propiedades) y el **state** (estado) son objetos JavaScript planos; un cambio en cualquiera de los dos dispara el método `render()` del componente. La diferencia entre ambos es una de las preguntas clásicas de examen.
 

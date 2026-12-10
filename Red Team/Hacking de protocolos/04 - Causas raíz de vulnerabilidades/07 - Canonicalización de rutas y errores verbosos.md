@@ -9,7 +9,6 @@ Nota previa: "[[06 - Format strings e inyección en servicios de red]]"
 Nota siguiente: "[[08 - Fallos de autenticación y autorización en protocolos]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 Todo protocolo que da acceso a recursos —ficheros compartidos, plantillas, adjuntos, actualizaciones de firmware— tiene que traducir un identificador que envía el cliente a un recurso local. Ese paso de traducción es donde se rompe.
 

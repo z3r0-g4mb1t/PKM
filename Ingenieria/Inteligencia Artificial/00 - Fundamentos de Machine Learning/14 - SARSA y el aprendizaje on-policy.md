@@ -8,7 +8,6 @@ Nota previa: "[[13 - Q-Learning]]"
 Nota siguiente: "[[00 - Deep learning y el perceptrón]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 `SARSA` —*State, Action, Reward, State, Action*— es un algoritmo `model-free` casi idéntico a [[13 - Q-Learning]] salvo por un detalle de la regla de actualización. Ese detalle define la distinción más importante del aprendizaje por refuerzo: **on-policy frente a off-policy**.
 

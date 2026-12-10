@@ -8,7 +8,6 @@ Nota previa: "[[00 - Entorno de trabajo para IA]]"
 Nota siguiente: "[[02 - Datasets para seguridad]]"
 Area: "[[Pipeline de ML.base|Pipeline de ML]]"
 ---
----
 
 Dos librerías cubren casi todo lo que se hace en ML aplicado: <mark style="background: #ADCCFFA6;">`scikit-learn` para el ML clásico sobre datos tabulares y `PyTorch` para deep learning.</mark> No compiten — resuelven problemas distintos, y saber cuál toca es parte del criterio profesional.
 

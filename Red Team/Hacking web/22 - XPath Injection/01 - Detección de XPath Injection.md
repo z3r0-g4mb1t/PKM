@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a XPath Injection]]"
 Nota siguiente: "[[02 - Bypass de autenticación con XPath]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 HTB da la detección por supuesta y salta directo a explotar. En un test real el reto es doble: <mark style="background: #ADCCFFA6;">reconocer que hay un backend XML/XPath detrás</mark> —algo poco habitual— y confirmar la inyección sin falsos positivos. Sistematizamos la fase igual que en la [[01 - Detección de SQL Injection|detección de SQLi]].
 

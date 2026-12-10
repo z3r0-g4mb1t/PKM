@@ -7,7 +7,6 @@ Descripción: "SSH de 0: las tres capas del protocolo, verificación de host key
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`SSH` (*Secure Shell*) es el protocolo criptográfico estándar para administrar sistemas en remoto sobre una red insegura</mark>. Sustituyó a `telnet` y a las [[R-services|r-services]] precisamente porque **cifra** toda la sesión y autentica al servidor. Escucha en **`TCP/22`** y su implementación dominante es **OpenSSH** (config del servidor en `/etc/ssh/sshd_config`).
 

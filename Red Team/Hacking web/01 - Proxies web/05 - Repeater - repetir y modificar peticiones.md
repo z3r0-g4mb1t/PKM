@@ -9,7 +9,6 @@ Nota previa: "[[04 - Modificación automática (Match and Replace)]]"
 Nota siguiente: "[[06 - Codificación y decodificación]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 Interceptar, modificar, reenviar y comprobar en el navegador son 5-6 pasos por cada intento. Para enumerar un sistema probando comando tras comando, es inviable. <mark style="background: #ADCCFFA6;">`Repeater` (Burp) y el `Request Editor` (ZAP) permiten reenviar cualquier petición ya capturada, modificarla al vuelo y ver la respuesta en la misma ventana</mark> — sin interceptar nada. Es donde el pentester pasa la mayor parte del tiempo.
 

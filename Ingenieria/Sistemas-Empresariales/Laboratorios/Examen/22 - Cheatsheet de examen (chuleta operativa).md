@@ -9,7 +9,6 @@ Nota previa: "[[21 - Ejercicio de práctica - Biblioteca (resuelto)]]"
 Nota siguiente: ""
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Cheatsheet de examen (chuleta operativa)
 

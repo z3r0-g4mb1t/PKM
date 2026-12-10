@@ -10,7 +10,6 @@ Nota previa: "[[05 - Detección y evasión en Web Services]]"
 Nota siguiente: ""
 Area: "[[Web Services.base|Web Services]]"
 ---
----
 
 Herramientas actuales para atacar web services SOAP/WSDL. Como el testing de SOAP es sobre todo **manual** —los escáneres genéricos apenas lo cubren—, estas son las que de verdad rinden.
 

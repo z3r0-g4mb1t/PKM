@@ -11,7 +11,6 @@ Nota previa: "[[05 - Métricas de evaluación de modelos]]"
 Nota siguiente: "[[01 - Clasificación de spam con Naive Bayes]]"
 Area: "[[IA defensiva.base|IA defensiva]]"
 ---
----
 
 Tres modelos, tres problemas defensivos reales y tres tipos de dato distintos. <mark style="background: #ADCCFFA6;">El objetivo no es solo construirlos, sino entender qué hacen bien y dónde se rompen</mark> — porque los mismos modelos son el objetivo de las técnicas de evasión adversarial.
 

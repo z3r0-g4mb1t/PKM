@@ -9,7 +9,6 @@ Nota previa: "[[01 - Reconocimiento de un parque de APs]]"
 Nota siguiente: "[[03 - WPA2-PSK en un engagement]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Una red de invitados abierta no tiene contraseña que romper, así que el objetivo cambia: <mark style="background: #ADCCFFA6;">demostrar qué se puede alcanzar **desde dentro** de esa red y si está realmente separada del resto</mark>. Casi siempre el hallazgo no es el portal cautivo, es la segmentación.
 

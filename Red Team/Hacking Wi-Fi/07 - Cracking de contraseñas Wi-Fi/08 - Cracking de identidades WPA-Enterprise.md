@@ -9,7 +9,6 @@ Nota previa: "[[07 - Precomputación de PMK y su vigencia real]]"
 Nota siguiente: "[[09 - Contraseñas de dispositivos de red Cisco]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 En WPA-Enterprise no hay PSK que recuperar: la autenticación la hace un servidor RADIUS contra un directorio, casi siempre Active Directory. <mark style="background: #ADCCFFA6;">El objetivo deja de ser una contraseña de red y pasa a ser **una credencial de usuario del dominio**</mark>, lo que cambia por completo el impacto: no se entra en la Wi-Fi, se entra en la organización.
 

@@ -8,7 +8,6 @@ Nota previa: "[[Otras aplicaciones destacables]]"
 Nota siguiente: ""
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 La cara defensiva del módulo. <mark style="background: #FF5582A6;">El primer paso de cualquier organización es un **inventario de aplicaciones** preciso</mark> (internas y externas) — sin saber qué existe, no se sabe qué proteger. Herramientas como Nmap y EyeWitness sirven también al *blue team*, y el inventario destapa *shadow IT*, apps deprecadas y sorpresas (un Splunk *trial* convertido en Free sin autenticación).
 

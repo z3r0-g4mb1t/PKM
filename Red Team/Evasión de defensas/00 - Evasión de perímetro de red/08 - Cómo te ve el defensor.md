@@ -10,7 +10,6 @@ Nota previa: "[[07 - Low-and-slow y evasión de umbrales]]"
 Nota siguiente: "[[09 - Arsenal de evasión de perímetro]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 No se evade lo que no se entiende. Esta nota es la vista **desde el otro lado**: qué ve el SOC cuando cruzas su perímetro, no sección por sección —eso está en las notas de cada técnica— sino **en conjunto**. La detección del escaneo en sí, con su telemetría de red y nube, la desarrolla [[08 - Detección de escaneos y evasión moderna|la nota de Nmap]]; aquí se ensambla el cuadro completo de una operación de perímetro.
 

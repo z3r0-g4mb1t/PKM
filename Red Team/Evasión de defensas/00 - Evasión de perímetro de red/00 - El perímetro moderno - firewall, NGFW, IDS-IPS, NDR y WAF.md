@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Perfilar el perímetro antes de escanear]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 El resto de esta área trata la evasión **del endpoint**: EDR, hooks, callbacks de kernel, ETW. Este bloque trata lo que hay **antes**: el conjunto de dispositivos y servicios que inspeccionan el tráfico entre tu máquina y el objetivo. Son dos problemas distintos con contramedidas distintas, y el orden en un ataque real es este primero.
 

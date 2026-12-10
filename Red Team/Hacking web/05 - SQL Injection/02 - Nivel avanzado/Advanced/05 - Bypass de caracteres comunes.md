@@ -9,7 +9,6 @@ Nota previa: "[[04 - Búsqueda de errores SQL en los logs]]"
 Nota siguiente: "[[06 - SQL Injection basada en errores]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 La habilidad que de verdad separa al profesional en 2026 es **explotar SQLi a pesar de los filtros**: allowlists de caracteres, bloqueo de comillas o espacios, WAFs. Esta es la cara manual de la [[05 - Bypass de protecciones web con SQLMap|evasión que SQLMap automatiza con tamper scripts]], y conviene dominarla porque las herramientas fallan ante filtros a medida. El caso de `BlueBird` (`/find-user`) ilustra el método.
 

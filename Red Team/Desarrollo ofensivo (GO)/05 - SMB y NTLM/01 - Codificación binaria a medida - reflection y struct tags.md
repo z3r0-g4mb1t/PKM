@@ -9,7 +9,6 @@ Nota previa: "[[00 - SMB en Go - usar go-smb2]]"
 Nota siguiente: "[[02 - Password spraying y pass-the-hash sobre SMB]]"
 Area: "[[SMB y NTLM.base|SMB y NTLM]]"
 ---
----
 
 La técnica más **reutilizable** del capítulo: codificar y decodificar un protocolo binario a medida en Go. El libro la usa para SMB, pero —como para SMB ya usas `go-smb2` (nota [[00 - SMB en Go - usar go-smb2]])— lo que de verdad te llevas es el patrón, que sirve para **cualquier formato binario posicional**: parsear paquetes crudos, cabeceras de fichero (PE, PNG), otros protocolos sin librería. Esta es la lección de Go que sobrevive a la obsolescencia del resto del capítulo.
 

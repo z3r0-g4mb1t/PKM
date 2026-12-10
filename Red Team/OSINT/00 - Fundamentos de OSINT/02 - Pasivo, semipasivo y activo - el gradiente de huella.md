@@ -8,7 +8,6 @@ Nota previa: "[[01 - El ciclo de inteligencia aplicado al OSINT]]"
 Nota siguiente: "[[03 - Taxonomía de fuentes y disciplinas OSINT]]"
 Area: "[[Fundamentos OSINT.base|Fundamentos OSINT]]"
 ---
----
 
 La distinción pasivo/activo es la que gobierna **cuánto rastro dejas** y **cuándo necesitas autorización**. El recon web ya trae [[00 - Reconocimiento web#Reconocimiento activo vs pasivo|la tabla clásica activo vs pasivo]]; esta nota no la repite, la afina con dos matices que el OSINT real obliga a entender: el escalón **semipasivo** y el hecho de que <mark style="background: #FF5582A6;">"pasivo respecto al objetivo" no es lo mismo que "invisible" ni "sin rastro"</mark>.
 

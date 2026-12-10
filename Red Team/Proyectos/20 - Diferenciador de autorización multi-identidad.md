@@ -16,7 +16,6 @@ Dificultad: 3
 Esfuerzo: 3 semanas
 Lenguaje: Python
 ---
----
 
 **Nombre propuesto**: `authdiff`
 

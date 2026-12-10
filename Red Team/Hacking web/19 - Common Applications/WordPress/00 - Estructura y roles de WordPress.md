@@ -10,7 +10,6 @@ Nota previa: "[[01 - Descubrimiento y enumeración de aplicaciones]]"
 Nota siguiente: "[[01 - Enumeración de WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">WordPress es el CMS más usado de la web</mark> — mueve en torno al 43% de todos los sitios de internet (W3Techs, 2025) y más del 60% del mercado de CMS. Corre en PHP sobre un stack LAMP (Linux + Apache + MySQL + PHP), y su fuerza es también su talón de Aquiles: se extiende con **temas** y **plugins** de terceros. Ese ecosistema es donde vive el grueso de las vulnerabilidades. Según el desglose histórico de [WPScan](https://wpscan.com/), de las miles de vulnerabilidades catalogadas <mark style="background: #FFB86CA6;">el ~54% están en plugins, el ~31,5% en el core y el ~14,5% en temas</mark>. Lo usan desde The New York Times hasta Sony: el impacto de un fallo se multiplica por la cuota de mercado.
 

@@ -9,7 +9,6 @@ Nota previa: "[[03 - Exfiltración de datos con XPath]]"
 Nota siguiente: "[[05 - XPath ciega y basada en tiempo]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 El volcado directo con `| //text()` falla cuando la aplicación **limita la salida** (devuelve solo N resultados, o filtra qué campos muestra). Entonces hay que reconstruir el documento **nodo a nodo**, recorriendo el árbol XML por índices. Dos vías: manipular la selección de nodos (`/*[N]`) o el predicado (`position()`).
 

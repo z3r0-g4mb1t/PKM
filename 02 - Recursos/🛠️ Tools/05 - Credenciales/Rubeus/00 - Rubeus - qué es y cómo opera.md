@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Referencia de comandos de Rubeus]]"
 Area: "[[Rubeus.base|Rubeus]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Rubeus` es el conjunto de herramientas en C# de GhostPack para interactuar con Kerberos a bajo nivel desde Windows</mark>: pedir y manipular tickets, roasting, delegación, forjado y cosecha. Es el equivalente Windows de lo que `impacket` hace desde Linux, y la herramienta de referencia cuando ya tienes ejecución dentro del dominio — el caso de CRTO, donde corre **desde el Beacon**.
 

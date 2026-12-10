@@ -9,7 +9,6 @@ Nota previa: "[[06 - tlsx - inteligencia desde TLS]]"
 Nota siguiente: "[[08 - notify y automatización del pipeline]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`uncover` es un envoltorio sobre las APIs de los buscadores de dispositivos expuestos</mark>: haces una consulta, la lanza contra varios motores a la vez y devuelve `ip:puerto` listo para encadenar. La mejor evasión sigue siendo no escanear, y esta es la herramienta que la materializa dentro del pipeline.
 

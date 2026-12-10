@@ -9,7 +9,6 @@ Nota previa: "[[05 - Internals de framework II - Django, Flask y Rails]]"
 Nota siguiente: "[[07 - Del sink al exploit - caso práctico end-to-end]]"
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
----
 
 Cierro el recorrido de internals con los tres stacks restantes. Cada uno tiene una "llave maestra" o un sink característico que un senior busca de primero: en Node la **prototype pollution**, en Laravel el **`APP_KEY`**, en .NET el **model binding** y el **ViewState**.
 

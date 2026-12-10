@@ -8,7 +8,6 @@ Nota previa: "[[11 - Colocaciones y expresiones frecuentes]]"
 Nota siguiente: ""
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Aquí se reúnen las palabras que más caen en el examen por parecerse entre sí o por parecerse al español y significar otra cosa</mark>.
 

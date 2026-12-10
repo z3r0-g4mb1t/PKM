@@ -9,7 +9,6 @@ Nota previa: "[[00 - Qué es Sliver y por qué]]"
 Nota siguiente: "[[02 - La consola de Sliver]]"
 Area: "[[Sliver.base|Sliver]]"
 ---
----
 
 # Instalación
 

@@ -8,7 +8,6 @@ Nota previa: "[[02 - URLDNS - la sonda ciega de deserialización Java]]"
 Nota siguiente: "[[04 - TemplatesImpl y la ejecución de bytecode]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 Apache Commons-Collections (CC) es la cadena de gadgets por antonomasia: es una dependencia transitiva de medio ecosistema Java, así que está en el `classpath` de innumerables aplicaciones sin que nadie la haya puesto a propósito. Desmontarla pieza a pieza enseña el patrón que se repite en todas las demás cadenas, y explica <mark style="background: #FF5582A6;">por qué tener CC en el `classpath` no garantiza que la cadena funcione: depende de la versión de la librería y de la del JDK</mark>.
 

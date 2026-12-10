@@ -9,7 +9,6 @@ Nota previa: "[[07 - uncover - recon pasivo vía motores de búsqueda]]"
 Nota siguiente: "[[09 - Evasión, rate-limiting y detección de la suite]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 Un pipeline que se lanza a mano es una foto. <mark style="background: #8000E1A6;">El salto de calidad en bug bounty está en convertirlo en un proceso continuo que corre solo y **solo te avisa de lo que ha cambiado**</mark>: el subdominio que apareció esta madrugada, el puerto que se abrió, el panel que alguien publicó sin querer. Esta nota cubre las piezas que faltan para eso.
 

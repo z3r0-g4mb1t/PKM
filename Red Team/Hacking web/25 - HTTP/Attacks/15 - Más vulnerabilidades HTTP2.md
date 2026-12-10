@@ -9,7 +9,6 @@ Nota previa: "[[14 - HTTP2 Downgrading]]"
 Nota siguiente: "[[16 - Herramientas y prevención de HTTP2 Downgrading]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 El [[14 - HTTP2 Downgrading|H2.CL/H2.TE]] básico requiere que el proxy arrastre un `CL`/`TE` mentido. Pero hay casos más sutiles: aunque el proxy valide `CL`/`TE`, se le puede **engañar para que inyecte un `TE`** aprovechando que HTTP/2 y HTTP/1.1 representan los datos de forma distinta. La clave es la misma [[01 - Introducción a CRLF Injection|CRLF injection]], ahora en la frontera de la reescritura.
 

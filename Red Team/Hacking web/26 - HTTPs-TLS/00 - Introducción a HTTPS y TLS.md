@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Infraestructura de Clave Pública (PKI)]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 Este módulo ataca la **criptografía de transporte**, no la lógica de la aplicación. El objetivo son los protocolos [[HTTPS]] y `TLS`/`SSL` que se supone que protegen la comunicación. <mark style="background: #ADCCFFA6;">TLS y su predecesor SSL son protocolos criptográficos que aportan confidencialidad, integridad y autenticidad al tráfico</mark> combinando cifrado simétrico, asimétrico y códigos de autenticación de mensaje (`MAC`).
 

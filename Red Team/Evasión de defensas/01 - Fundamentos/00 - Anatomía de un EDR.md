@@ -11,7 +11,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Mapa de telemetría de Windows]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
 ---
----
 
 Esta área trata de operar contra sistemas **protegidos** — los que encuentras en cualquier cliente real, no en el lab. La pieza que más duele en la post-explotación es el <mark style="background: #ADCCFFA6;">**EDR** (*Endpoint Detection and Response*): software instalado en workstations y servidores que recoge datos de seguridad del host (*telemetría*), los correla con lógica de detección y **responde**</mark> (alerta, bloquea o engaña). No es un antivirus: el AV clásico decide *fichero a fichero* con firmas estáticas; el EDR razona sobre **secuencias de comportamiento** en todo el endpoint y reenvía todo a un backend central donde un SOC caza al atacante. Evadir el AV es evitar una firma; evadir el EDR es no generar la constelación de eventos que dispara la alerta.
 

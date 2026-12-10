@@ -8,7 +8,6 @@ Nota previa: "[[02 - Infraestructura de investigación - VM, red y navegador]]"
 Nota siguiente:
 Area: "[[OPSEC OSINT.base|OPSEC OSINT]]"
 ---
----
 
 La cuarta capa —la conducta— es la que más operaciones quema. <mark style="background: #FF5582A6;">No te delata la plataforma, te delatas tú</mark>: una fuga técnica del navegador, un username reutilizado, una búsqueda con tu cuenta real. Este es el catálogo de los fallos y cómo cerrarlos.
 

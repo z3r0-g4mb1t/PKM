@@ -11,7 +11,6 @@ Nota previa:
 Nota siguiente: "[[01 - Wordlists, keywords y modos de ffuf]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`ffuf` (*Fuzz Faster U Fool*) es un fuzzer web escrito en Go: rápido, y sobre todo **flexible**</mark>. La *metodología* del web fuzzing —cuándo, por qué y qué fuzzear, y cómo analizar respuestas— vive en [[15 - Introducción al web fuzzing|Reconocimiento Web]]; este sub-tema es la **referencia profunda de la herramienta**: cada modo, cada matcher/filtro, rendimiento y evasión.
 

@@ -9,7 +9,6 @@ Nota previa: "[[05 - Funciones]]"
 Nota siguiente: "[[07 - Strings, runes y bytes]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 Los **slices** y los **maps** son las dos colecciones que de verdad manejarás en tooling: listas de puertos, resultados de escaneo, hosts vistos, cabeceras HTTP. Los **arrays** casi nunca se usan directamente, pero conviene saber qué son porque sostienen a los slices por debajo.
 

@@ -10,7 +10,6 @@ Nota previa: "[[10 - Downgrade Attacks]]"
 Nota siguiente: ""
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 Esta es la nota operativa del módulo: <mark style="background: #ADCCFFA6;">en un pentest real casi nunca explotas los ataques anteriores; **auditas la configuración** y reportas lo que la habilita</mark>. Una config TLS mala no solo arriesga al servidor, sino a **todos** los clientes que se conectan a él. El objetivo es un veredicto rápido, reproducible y con severidad justificada.
 

@@ -8,7 +8,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Present continuous]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *present simple* expresa rutinas, hábitos, hechos permanentes y verdades generales</mark> — lo que ocurre siempre o de forma regular, no lo que pasa ahora mismo.
 

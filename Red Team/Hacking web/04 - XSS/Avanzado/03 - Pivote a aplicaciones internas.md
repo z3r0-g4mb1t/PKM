@@ -9,7 +9,6 @@ Nota previa: "[[02 - Enumeración de APIs internas]]"
 Nota siguiente: "[[04 - Content Security Policy (CSP)]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 Un paso más allá de [[02 - Enumeración de APIs internas|enumerar APIs internas]]: usar el XSS para **identificar y explotar vulnerabilidades** en aplicaciones internas completas que el atacante no alcanza. <mark style="background: #FFB86CA6;">El navegador de la víctima es el pivote: ejecuta el payload, llega a la app interna y nos devuelve los resultados</mark>. La metodología es siempre la misma; cambia la vulnerabilidad del objetivo.
 

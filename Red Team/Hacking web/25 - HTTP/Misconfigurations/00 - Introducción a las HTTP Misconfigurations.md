@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Introducción a Web Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Este módulo no ataca la aplicación en aislamiento, sino su **despliegue real**: los sistemas que la rodean —**cachés web**, **proxies inversos**, **balanceadores**— y las peculiaridades del propio protocolo [[HTTP]]. <mark style="background: #ADCCFFA6;">Mirar la web holísticamente, con toda su infraestructura, expone una superficie de ataque que no existe cuando analizas el código en solitario</mark>. Son bugs de configuración e interpretación, no de lógica de negocio, y por eso escapan al escáner y aparecen tarde en un pentest.
 

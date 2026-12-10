@@ -9,7 +9,6 @@ Nota previa: "[[03 - Reversing dinámico - debuggers y hooking]]"
 Nota siguiente: 
 Area: "[[Reversing de protocolos.base|Reversing de protocolos]]"
 ---
----
 
 Antes de sufrir con desensamblado, comprueba con qué estás tratando. Si el cliente es **.NET o Java**, no hace falta reversing: hace falta un decompilador, y en diez minutos tienes código fuente legible. Es la diferencia entre días y una tarde.
 

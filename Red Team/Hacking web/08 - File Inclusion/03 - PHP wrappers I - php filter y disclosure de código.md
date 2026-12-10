@@ -9,7 +9,6 @@ Nota previa: "[[02 - Bypasses básicos - traversal, null byte y encoding]]"
 Nota siguiente: "[[04 - PHP wrappers II - RCE y filter chains]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 En aplicaciones PHP, una LFI se potencia muchísimo con los [PHP wrappers](https://www.php.net/manual/en/wrappers.php.php): esquemas como `php://` que dan acceso a streams de I/O. <mark style="background: #ADCCFFA6;">El wrapper `php://filter` aplica filtros a un recurso mientras se lee</mark>, y eso resuelve un problema central: cuando incluimos un `.php`, el `include()` lo **ejecuta** en vez de mostrar su código. Con el filtro adecuado, recuperamos el código fuente en lugar de su salida.
 

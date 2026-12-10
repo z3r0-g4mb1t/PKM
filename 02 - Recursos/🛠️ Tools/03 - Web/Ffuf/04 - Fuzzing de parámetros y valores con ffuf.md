@@ -9,7 +9,6 @@ Nota previa: "[[03 - Fuzzing de dominios con ffuf]]"
 Nota siguiente: "[[05 - Matching y filtrado de resultados]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 Mover `FUZZ` a los parámetros descubre superficie que no se ve navegando: parámetros ocultos que activan funciones de debug, `admin=true`, endpoints de API sin documentar. Se hace en dos fases — descubrir el **nombre** del parámetro y luego fuzzear su **valor**.
 

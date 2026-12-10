@@ -9,7 +9,6 @@ Nota previa: "[[12 - MSSQL lectura de archivos]]"
 Nota siguiente: "[[14 - Defensa contra Blind SQL Injection]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 Escribir el [[03 - Diseño del oráculo booleano|oráculo]] y los [[05 - Optimización de la extracción|algoritmos de extracción]] a mano es imprescindible para entender la blind SQLi y para los casos raros, pero en el día a día se automatiza. Las herramientas implementan exactamente lo que hemos construido —oráculo, bisección, multithreading— pero gestionando reintentos, sesión y evasión.
 

@@ -22,26 +22,8 @@
               "icon": "lucide-file",
               "title": "🏡 Home"
             }
-          },
-          {
-            "id": "43864b1cda1f56ae",
-            "type": "leaf",
-            "state": {
-              "type": "canvas",
-              "state": {
-                "file": "Red Team/Hacking web/02 - Reconocimiento Web/Mapa de decisión del recon web.canvas",
-                "viewState": {
-                  "x": -160,
-                  "y": 1180,
-                  "zoom": -1.6766919958339417
-                }
-              },
-              "icon": "lucide-layout-dashboard",
-              "title": "Mapa de decisión del recon web"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -75,7 +57,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:Introduccion",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": true,
                 "collapseAll": true,
@@ -220,45 +202,44 @@
       "homepage:Open homepage": false
     }
   },
-  "active": "43864b1cda1f56ae",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
     "🏡 Home.md",
-    "Red Team/Hacking web/02 - Reconocimiento Web/33 - Scope, programa y gestión de datos de recon.md",
-    "Red Team/Hacking web/02 - Reconocimiento Web/32 - Recon visual a escala.md",
+    "sedhllRK6",
+    "Red Team/Hacking web/08 - File Inclusion/sedWNPSLz",
+    "Red Team/Hacking web/07 - File Upload/sedNi5w1H",
+    "Red Team/Hacking web/10 - Authentication/Avanzado/sedaw9z2j",
+    "sed3wnRNR",
+    "02 - Recursos/Decisiones estructurales/038 - Reestructura topológica y expansión senior del área AI Hacking.md",
+    "Red Team/AI Hacking/00 - Fundamentos de Red Teaming AI/sedIZr2m4",
+    "Red Team/AI Hacking/10 - Ataques a los datos/sed78FfAs",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/AgentDojo/sed8xdjjp",
+    "Blue Team/07 - Defensa de sistemas de IA/13 - Límites de las defensas y cómo se rompen.md",
+    "Blue Team/07 - Defensa de sistemas de IA/12 - Mitigar los canales laterales de inferencia.md",
+    "Blue Team/07 - Defensa de sistemas de IA/11 - Defender la memoria de un agente.md",
+    "Red Team/AI Hacking/17 - Playbook de red teaming de IA/00 - Playbook de red teaming de IA.md",
+    "Red Team/AI Hacking/17 - Playbook de red teaming de IA/01 - Cadenas canónicas y casos de referencia.md",
+    "Red Team/AI Hacking/15 - Privacidad en IA/00 - Amenazas de privacidad en modelos de ML.md",
+    "Blue Team/07 - Defensa de sistemas de IA/11 - Límites de las defensas y cómo se rompen.md",
+    "Blue Team/07 - Defensa de sistemas de IA/10 - Defender un RAG, procedencia y permisos.md",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/AgentDojo/01 - Leer los resultados de AgentDojo.md",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/AgentDojo/00 - Qué es AgentDojo y cuándo usarlo.md",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/AgentDojo/AgentDojo.base",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/AgentDojo",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/Inspect/01 - Inspect para red teaming de agentes.md",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/Inspect/00 - Qué es Inspect y cuándo usarlo.md",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/promptfoo/02 - promptfoo en un engagement.md",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/promptfoo/01 - Plugins y strategies de promptfoo.md",
+    "02 - Recursos/🛠️ Tools/10 - Seguridad de IA/promptfoo/00 - Qué es promptfoo y cuándo usarlo.md",
+    "Red Team/AI Hacking/16 - Metodología y reporting de IA/05 - Arsenal de gestión de un engagement de IA.md",
+    "Red Team/AI Hacking/16 - Metodología y reporting de IA/04 - Redactar un hallazgo de IA.md",
+    "Red Team/AI Hacking/16 - Metodología y reporting de IA/03 - AIVSS, puntuar un hallazgo agéntico.md",
+    "Red Team/AI Hacking/16 - Metodología y reporting de IA/02 - Medir un ataque, ASR y benchmarks.md",
+    "Red Team/AI Hacking/16 - Metodología y reporting de IA/01 - Alcance, autorización y límites legales.md",
+    "Red Team/AI Hacking/16 - Metodología y reporting de IA/00 - Metodología de un engagement de IA.md",
+    "Red Team/AI Hacking/15 - Privacidad en IA/11 - Desaprendizaje y el derecho al olvido.md",
+    "Red Team/AI Hacking/15 - Privacidad en IA/10 - Memorización y extracción de datos de entrenamiento en LLM.md",
     "Red Team/Hacking web/02 - Reconocimiento Web/Mapa de decisión del recon web.canvas",
-    "Red Team/Hacking web/02 - Reconocimiento Web/31 - Bypass de 403 y 401.md",
-    "Red Team/Hacking web/02 - Reconocimiento Web/30 - Wordlists a medida.md",
-    "Red Team/Hacking web/02 - Reconocimiento Web/29 - Recon de JavaScript.md",
-    "Red Team/Hacking web/02 - Reconocimiento Web/Reconocimiento Web.base",
-    "Red Team/Hacking web/04 - XSS/04 - Descubrimiento de XSS.md",
-    "Red Team/Hacking web/02 - Reconocimiento Web/00 - Reconocimiento web.md.tmp.19728.ac7ab3e07c5b",
-    "Red Team/Hacking web/04 - XSS/02 - XSS Reflejado.md",
-    "Red Team/Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md",
-    "02 - Recursos/Decisiones estructurales/035 - Overhaul senior del Reconocimiento Web y capa operativa (capstone).md",
-    "02 - Recursos/Decisiones estructurales/035 - Overhaul senior del Reconocimiento Web y capa operativa (capstone).md.tmp.19728.84854ac8831f",
-    "CLAUDE.md.tmp.6104.0e1a9654b7d1",
-    "CLAUDE.md.tmp.6104.c7023057f4af",
-    "02 - Recursos/Decisiones estructurales/034 - Expansión AppSec a nivel RTO senior - desyncs, lógica de negocio, identidad, whitebox y encadenamiento.md",
-    "Red Team/Hacking web/Web Pentesting.base.tmp.6104.bf77360e01fb",
-    "Red Team/Hacking web/35 - Whitebox Pentesting/00 - Qué es el whitebox pentesting.md.tmp.6104.ae35601a5671",
-    "Red Team/Hacking web/40 - Encadenamiento de exploits/02 - Del primitivo al impacto demostrable.md",
-    "Red Team/Hacking web/40 - Encadenamiento de exploits/01 - Catálogo de cadenas canónicas.md",
-    "Red Team/Hacking web/40 - Encadenamiento de exploits/00 - Anatomía de una cadena de explotación.md",
-    "Red Team/Hacking web/40 - Encadenamiento de exploits/Encadenamiento de exploits.base",
-    "Red Team/Hacking web/40 - Encadenamiento de exploits",
-    "Red Team/Hacking web/37 - Whitebox Attacks/08 - Arsenal del whitebox attacks.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/07 - Del sink al exploit - caso práctico end-to-end.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/06 - Internals de framework III - Node, Laravel y .NET.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/05 - Internals de framework II - Django, Flask y Rails.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/04 - Internals de framework I - Spring (Java).md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/03 - Sinks peligrosos por lenguaje.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/02 - Variant analysis - de un bug a toda su familia.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/01 - Taint tracking manual - de la source al sink.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/00 - De whitebox pentesting a whitebox attacks.md",
-    "Red Team/Hacking web/37 - Whitebox Attacks/Whitebox Attacks.base",
-    "Red Team/Hacking web/10 - Authentication/Avanzado/19 - WebAuthn, passkeys y MFA moderno.md",
-    "Red Team/Hacking web/10 - Authentication/Avanzado/18 - Gestión de sesión y cookies modernas.md",
-    "Red Team/Hacking web/10 - Authentication/Avanzado/17 - JWT avanzado - inyección de jwk, JWE y psychic signatures.md",
     "03 - Archivos/Images/Vulnerability_assessment/VulnerabilityAssessment_Diagram_05.png",
     "03 - Archivos/Images/Vulnerability_assessment/threat_vulnerability_risk.png",
     "03 - Archivos/Images/Vulnerability_assessment/VulnerabilityAssessment_Diagram_06b.png",

@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Preposiciones de lugar y movimiento]]"
 Area: "[[Preposiciones.base|Preposiciones]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`at`, `in` y `on` se reparten el tiempo según la escala: puntos, periodos largos y días</mark>.
 

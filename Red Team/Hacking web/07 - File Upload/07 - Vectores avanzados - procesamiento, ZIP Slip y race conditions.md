@@ -9,7 +9,6 @@ Nota previa: "[[06 - Uploads limitados - SVG, polyglots y metadatos]]"
 Nota siguiente: "[[08 - Detección y metodología en entornos reales]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 Los vectores anteriores atacan el *contenido* del fichero. Esta nota ataca lo que el servidor **hace** con él: procesarlo con una librería, descomprimirlo, usar su nombre, gestionar la ventana entre validación y borrado. <mark style="background: #FFB86CA6;">En el stack moderno, donde el `.php` directo rara vez ejecuta, estos son los vectores que cobran bounties</mark> —y casi todos son posteriores al módulo original de HTB.
 

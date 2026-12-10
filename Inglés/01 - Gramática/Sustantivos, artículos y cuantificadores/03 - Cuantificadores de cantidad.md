@@ -8,7 +8,6 @@ Nota previa: "[[02 - some, any y sus compuestos]]"
 Nota siguiente: ""
 Area: "[[Sustantivos, artículos y cuantificadores.base|Sustantivos, artículos y cuantificadores]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Los cuantificadores dicen "cuánto/cuántos", y elegir bien depende de si el sustantivo es contable o incontable</mark>.
 

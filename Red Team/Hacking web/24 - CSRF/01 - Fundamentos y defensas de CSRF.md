@@ -10,7 +10,6 @@ Nota previa: "[[00 - Primitivas y entorno de explotación]]"
 Nota siguiente: "[[02 - Same-Origin Policy y CORS]]"
 Area: "[[CSRF.base|CSRF]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El `Cross-Site Request Forgery` (CSRF) fuerza al navegador de la víctima a realizar, sin que ella lo sepa, acciones en una aplicación donde está autenticada</mark>. El payload vive en un sitio controlado por el atacante y lanza una petición *cross-origin* contra la aplicación vulnerable; el navegador adjunta automáticamente las cookies de sesión de la víctima, autenticando la petición. <mark style="background: #8000E1A6;">El atacante nunca ve la sesión ni roba la cookie: abusa de que el navegador la envía solo</mark>.
 

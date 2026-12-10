@@ -7,7 +7,6 @@ Descripción: "RDP de 0: acceso gráfico a Windows, las capas de seguridad (Stan
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`RDP` (*Remote Desktop Protocol*) es el protocolo de Microsoft para acceso remoto **gráfico** a escritorios Windows</mark>. Escucha en **`TCP/3389`** y transmite pantalla, teclado y ratón entre cliente y servidor. Por debajo multiplexa canales (vídeo, portapapeles, impresoras, unidades redirigidas) sobre una conexión que puede ir cifrada de varias maneras — y *cómo* se cifra y autentica es justo lo que decide su seguridad.
 

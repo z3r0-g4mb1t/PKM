@@ -9,7 +9,6 @@ Nota previa: "[[01 - Explotación básica - web shells y reverse shells]]"
 Nota siguiente: "[[03 - Bypass de blacklist de extensiones]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 Muchas aplicaciones validan el formato del fichero **solo** con JavaScript en el navegador, antes de enviarlo. <mark style="background: #ADCCFFA6;">La validación en cliente es un control de UX, no de seguridad</mark>: <mark style="background: #8000E1A6;">todo el código que corre en el navegador está bajo nuestro control absoluto</mark>. El servidor envía el front-end, pero quien lo ejecuta y renderiza somos nosotros, así que podemos saltarnos cualquier comprobación que viva ahí. Si el back-end no revalida, esto basta para subir cualquier tipo de fichero.
 

@@ -9,7 +9,6 @@ Nota previa: "[[08 - Estructura de un módulo y scaffold]]"
 Nota siguiente: "[[10 - Relaciones entre modelos]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Modelos y tipos de campo
 

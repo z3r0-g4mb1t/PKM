@@ -15,7 +15,6 @@ Dificultad: 5
 Esfuerzo: 3 semanas
 Lenguaje: Python
 ---
----
 
 **Nombre propuesto**: `parsergap`
 

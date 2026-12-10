@@ -6,7 +6,6 @@ Descripción: "IMAP vs POP3 de 0: filosofía online/offline, puertos y TLS, el m
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 `IMAP` y `POP3` son los protocolos para **recuperar** correo de un buzón (frente a [[SMTP]], que lo envía). Difieren en filosofía, y la diferencia marca qué botín dan:
 

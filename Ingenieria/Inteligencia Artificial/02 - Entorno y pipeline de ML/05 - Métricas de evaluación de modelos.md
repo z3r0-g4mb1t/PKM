@@ -8,7 +8,6 @@ Nota previa: "[[04 - Transformación de datos]]"
 Nota siguiente: "[[00 - Machine learning aplicado a la defensa]]"
 Area: "[[Pipeline de ML.base|Pipeline de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Las métricas cuantifican la relación entre lo que el modelo predice y la verdad conocida.</mark> Elegir la métrica equivocada es la forma más habitual de creerse un modelo que no funciona — y, del otro lado, la forma más habitual de que un proveedor te venda uno que no funciona.
 

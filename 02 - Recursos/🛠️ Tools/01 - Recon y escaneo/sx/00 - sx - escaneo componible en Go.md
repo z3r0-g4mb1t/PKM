@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Tipos de escaneo con sx]]"
 Area: "[[sx.base|sx]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`sx` es un escáner de red en Go construido con filosofía UNIX: cada tipo de escaneo es un subcomando que lee de `stdin`, escribe JSONL a `stdout` y se encadena con tuberías</mark>. Su autor lo presenta como *«el escáner de red más rápido con código limpio y simple»* y afirma ser **30 veces más rápido que Nmap** (cifra del proyecto, no verificada de forma independiente).
 

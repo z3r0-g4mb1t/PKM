@@ -10,7 +10,6 @@ Nota previa: "[[05 - Detección y evasión en WordPress]]"
 Nota siguiente: "[[07 - Hardening de WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Set de herramientas actuales para atacar WordPress, organizado por **propósito**. Ninguna sustituye a las demás: el flujo real combina detección sigilosa, correlación de CVEs y explotación manual.
 

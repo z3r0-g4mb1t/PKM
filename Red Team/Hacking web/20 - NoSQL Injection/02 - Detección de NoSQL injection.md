@@ -10,7 +10,6 @@ Nota previa: "[[01 - Introducción a la NoSQL injection]]"
 Nota siguiente: "[[03 - Bypass de autenticación]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 Antes de explotar hay que <mark style="background: #ADCCFFA6;">reconocer que el backend es NoSQL (MongoDB) y confirmar la inyección de operadores</mark>. En stacks modernos (Node/Express, PHP, Python) es más frecuente de lo que se cree, precisamente porque las defensas pensadas para SQLi no aplican. Sistematizamos igual que en la [[01 - Detección de XPath Injection|detección de XPath]] y [[01 - Detección de LDAP Injection|LDAP]].
 

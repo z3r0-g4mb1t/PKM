@@ -14,7 +14,6 @@ Estado: Aceptada
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 
 # Cyberjutsu
 

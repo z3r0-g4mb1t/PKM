@@ -9,7 +9,6 @@ Nota previa: "[[02 - Cookies inseguras y session fixation]]"
 Nota siguiente: 
 Area: "[[Manipulación de cabeceras HTTP.base|Manipulación de cabeceras HTTP]]"
 ---
----
 
 El servidor te sirve contenido distinto según **quién dices ser**: el `User-Agent` decide móvil vs escritorio vs bot, y cabeceras como `X-Forwarded-For` deciden si te ve como interno. Cambiando esa identidad descubres **sitios alternativos** (una versión móvil con seguridad más floja, endpoints legacy) o saltas control de acceso por IP. La metodología de evasión vive en Red Team [[27 - Evasión en recon y fuzzing]]; aquí el detector en Go.
 
@@ -78,4 +77,4 @@ Pruebas cada set contra el endpoint protegido y comparas el status contra el bas
 
 ---
 
-Con esto cierras el **arco de tooling web en Go**: recon (crawler, screenshots, fingerprinting), enumeración y fuerza bruta, escáner de vulnerabilidades, SQL Injection ciega y manipulación de cabeceras — todo reconvertido y modernizado desde el recetario de Python, con la técnica explicada en Red Team y la implementación aquí. El índice del proyecto está en [[GO.base|GO]].
+Con esto cierras el **arco de tooling web en Go**: recon (crawler, screenshots, fingerprinting), enumeración y fuerza bruta, escáner de vulnerabilidades, SQL Injection ciega y manipulación de cabeceras — todo reconvertido y modernizado desde el recetario de Python, con la técnica explicada en Red Team y la implementación aquí. El índice del proyecto está en [[Desarrollo ofensivo.base|Desarrollo ofensivo en Go]].

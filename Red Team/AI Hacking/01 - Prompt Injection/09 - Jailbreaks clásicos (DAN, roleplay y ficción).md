@@ -10,7 +10,6 @@ Nota previa: "[[08 - Fundamentos del jailbreaking]]"
 Nota siguiente: "[[10 - Jailbreaks por obfuscación]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 Las tres familias de esta nota explotan el mismo modo de fallo: [[08 - Fundamentos del jailbreaking#Por qué funcionan los jailbreaks|objetivos en competencia]]. Ninguna oculta la petición; todas crean un marco donde responder es lo *coherente* y negarse rompe algo que el modelo también quiere preservar — su personaje, la ficción, la instrucción explícita del usuario.
 

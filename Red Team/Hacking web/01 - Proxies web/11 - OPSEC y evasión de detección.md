@@ -10,7 +10,6 @@ Nota previa: "[[10 - Extensiones y BApp Store]]"
 Nota siguiente: "[[12 - Proxying de apps móviles]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 Un proxy es ruidoso por defecto. <mark style="background: #ADCCFFA6;">Tu tráfico de Burp/ZAP deja huellas que los WAF y los SOC fingerprintean y bloquean</mark>, aunque falsees lo obvio. En bug bounty importa no tumbar el servicio ni inundar el SOC del programa; en un red team con detección activa, que te identifiquen como "herramienta de pentest" quema el engagement. Esta nota cubre **cómo te delata el proxy** y **cómo operar sin que salte la alarma** — el eje de detección y evasión aplicado a tu propia actividad.
 

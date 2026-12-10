@@ -9,7 +9,6 @@ Nota previa: "[[75 - El Primary Refresh Token]]"
 Nota siguiente: "[[77 - Detección y OPSEC en identidad híbrida]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---
----
 
 El sentido inverso: tienes un rol alto en el tenant —típicamente **Global Admin** conseguido por *phishing*, robo de token o la vía de [[75 - El Primary Refresh Token]]— y quieres bajar al Active Directory on-prem. La nube no habla Kerberos, pero controla las **tuberías de gestión** que llegan a los equipos del dominio.
 

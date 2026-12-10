@@ -9,7 +9,6 @@ Nota previa: "[[03 - Herramientas de crackeo y su estado en 2026]]"
 Nota siguiente: "[[05 - Wordlists dirigidas a redes Wi-Fi]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Los patrones humanos genéricos —nombres de mascotas, `leet`, años al final— están desarrollados en [[01 - Wordlists y reglas personalizadas]] y valen igual aquí. Lo que cambia en Wi-Fi son **dos restricciones estructurales** que ninguna otra contraseña tiene, y que reordenan por completo qué ataque merece la pena.
 

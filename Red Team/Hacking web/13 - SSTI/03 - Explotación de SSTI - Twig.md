@@ -9,7 +9,6 @@ Nota previa: "[[02 - Explotación de SSTI - Jinja2]]"
 Nota siguiente: "[[04 - Evasión de filtros y sandbox en SSTI]]"
 Area: "[[SSTI.base|SSTI]]"
 ---
----
 
 **Twig** es el motor de plantillas de PHP (el que usa el framework `Symfony`). El recorrido es el mismo que en [[02 - Explotación de SSTI - Jinja2|Jinja2]] —fuga de información → LFI → RCE—, pero la sintaxis y las funciones cambian: aquí ejecutamos **PHP**, no Python. <mark style="background: #ADCCFFA6;">La idea de fondo es idéntica; lo que cambia es el catálogo de funciones del motor.</mark>
 

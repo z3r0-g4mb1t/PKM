@@ -8,7 +8,6 @@ Nota previa: "[[02 - Datasets para seguridad]]"
 Nota siguiente: "[[04 - Transformación de datos]]"
 Area: "[[Pipeline de ML.base|Pipeline de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El preprocesado convierte datos crudos en algo que un algoritmo pueda digerir.</mark> Cubre cuatro tipos de trabajo: **limpieza** (ausentes, duplicados, ruido), **transformación** (normalizar, codificar, escalar), **integración** (fusionar fuentes) y **formateo** (tipos y estructura).
 

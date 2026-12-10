@@ -9,7 +9,6 @@ Nota previa: "[[21 - NTLM Relay]]"
 Nota siguiente: "[[23 - Enumerar políticas de contraseñas]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *password spraying* prueba UNA contraseña contra MUCHOS usuarios</mark>, al revés que la fuerza bruta (muchas contraseñas contra un usuario). El motivo es puramente defensivo: <mark style="background: #FFB86CA6;">evitar el bloqueo de cuentas</mark>. El concepto general —spraying vs stuffing vs *defaults*, patrones de contraseña— ya está en [[04 - Password spraying, stuffing y defaults]]; aquí va el flujo concreto contra un dominio.
 

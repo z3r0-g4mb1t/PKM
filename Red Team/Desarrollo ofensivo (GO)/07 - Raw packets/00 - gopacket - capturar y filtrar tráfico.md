@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Sniffer de credenciales en claro]]"
 Area: "[[Raw packets.base|Raw packets]]"
 ---
----
 
 Hasta ahora todo el tráfico pasaba por el stack del SO: `net.Dial` te da un socket ya montado ([[00 - El paquete net y el modelo de conexión]]). <mark style="background: #ADCCFFA6;">Procesar *raw packets* es saltarse ese stack y leer las tramas directamente de la interfaz</mark> — capa por capa, con acceso a cabeceras que un socket normal esconde. Con eso capturas credenciales en claro, detectas puertos tras protecciones anti-SYN-flood, o falseas y envenenas tráfico. La librería estándar de facto para esto es **gopacket**.
 

@@ -8,7 +8,6 @@ Nota previa: "[[01 - Personal, familia y relaciones]]"
 Nota siguiente: "[[03 - Comida, compras y dinero]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Vocabulario de la vivienda y de la ciudad</mark>, útil para describir dónde vives (speaking Parte 1) y para describir fotos (Parte 2).
 

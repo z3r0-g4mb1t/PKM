@@ -9,7 +9,6 @@ Nota previa: "[[00 - Anatomía de un EDR]]"
 Nota siguiente: "[[02 - Cómo se construye una detección]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
 ---
----
 
 Esta nota es el **índice funcional** del área: un mapa de *qué sensor recoge qué dato* en Windows y de a qué nota ir para evadir cada uno. La idea central: <mark style="background: #ADCCFFA6;">una misma acción del atacante deja rastro en **varias capas a la vez**</mark> (una llamada a API se ve en el hook de userland, pero también en un callback de kernel y quizá en un provider ETW). Por eso la evasión no es una bala de plata — es apagar/normalizar la telemetría **capa por capa** hasta caer por debajo del umbral de alerta.
 

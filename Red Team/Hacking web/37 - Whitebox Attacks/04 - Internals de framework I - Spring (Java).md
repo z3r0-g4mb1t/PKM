@@ -9,7 +9,6 @@ Nota previa: "[[03 - Sinks peligrosos por lenguaje]]"
 Nota siguiente: "[[05 - Internals de framework II - Django, Flask y Rails]]"
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
----
 
 Saber **dónde** un framework esconde sus sinks te ahorra horas de lectura. Spring (el stack web dominante en Java empresarial) concentra su superficie en cuatro sitios: el **data binding**, la **evaluación de SpEL**, los **actuators** y la **deserialización**. Conocerlos convierte "auditar una app Spring" en una lista de comprobaciones dirigidas.
 

@@ -8,7 +8,6 @@ Nota previa: "[[02 - X-Twitter, Reddit y foros abiertos]]"
 Nota siguiente: "[[04 - Telegram y Discord - las plataformas abiertas]]"
 Area: "[[SOCMINT.base|SOCMINT]]"
 ---
----
 
 Instagram, Facebook y TikTok son las plataformas más cerradas al OSINT, pero siguen conteniendo lo más personal de un objetivo: fotos, ubicaciones, rutinas, círculo social. El enfoque es manual y quirúrgico.
 

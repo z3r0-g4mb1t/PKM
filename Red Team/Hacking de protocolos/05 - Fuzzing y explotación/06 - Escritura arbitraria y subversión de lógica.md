@@ -8,7 +8,6 @@ Nota previa: "[[05 - Explotación de heap y VTables]]"
 Nota siguiente: "[[07 - Shellcode - de las syscalls al payload]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 Una **escritura arbitraria** —poner el valor que quieras en la dirección que quieras— es la primitiva más potente que puedes obtener, y llega por varias vías: un índice sin validar ([[03 - Indexación fuera de límites y expansión de datos]]), un `%n` de format string ([[06 - Format strings e inyección en servicios de red]]), corrupción de metadatos del heap, o un puntero de la aplicación que puedes redirigir.
 

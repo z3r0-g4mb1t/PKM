@@ -10,7 +10,6 @@ Nota previa: "[[09 - Evasión de WAF y restricciones del servidor]]"
 Nota siguiente: "[[11 - Arsenal de herramientas para File Inclusion]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Saber explotar una file inclusion es saber dónde falla la defensa. Esta nota cierra el ciclo desde el otro lado: cómo se **parchea** y se **endurece** una app para que la vulnerabilidad no ocurra y, si ocurre, su impacto sea mínimo. La defensa es por capas: código, configuración y perímetro.
 

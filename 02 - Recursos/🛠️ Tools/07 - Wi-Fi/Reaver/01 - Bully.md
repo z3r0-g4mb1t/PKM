@@ -8,7 +8,6 @@ Nota previa: "[[00 - Reaver y wash]]"
 Nota siguiente: "[[02 - Pixiewps]]"
 Area: "[[Reaver.base|Reaver]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`bully` es una reimplementación en C del ataque al PIN de WPS, escrita desde cero para corregir problemas de robustez y de rendimiento de reaver</mark>. Hace lo mismo y a menudo funciona en APs donde reaver se atasca, lo que lo convierte en la segunda opción obligada antes de dar un objetivo por perdido.
 

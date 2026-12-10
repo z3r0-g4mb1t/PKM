@@ -8,7 +8,6 @@ Nota previa: "[[03 - Consejo - should, ought to, had better]]"
 Nota siguiente: "[[05 - Permiso, peticiones y ofrecimientos]]"
 Area: "[[Modales.base|Modales]]"
 ---
----
 
 # Posibilidad: may, might, could
 

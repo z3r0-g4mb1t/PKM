@@ -9,7 +9,6 @@ Nota previa: "[[05 - Administración funcional]]"
 Nota siguiente: "[[07 - Servicios web XML-RPC]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Operativa de compra y venta
 

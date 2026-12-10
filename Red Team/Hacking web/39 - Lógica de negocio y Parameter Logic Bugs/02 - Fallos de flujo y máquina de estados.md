@@ -9,7 +9,6 @@ Nota previa: "[[01 - Parameter tampering y mass assignment]]"
 Nota siguiente: "[[03 - Bugs numéricos, de moneda y de cantidad]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
----
 
 Casi toda funcionalidad sensible es un **flujo de varios pasos**: añadir al carrito → dirección → pago → confirmación; o registro → verificar email → activar; o login → introducir 2FA → sesión completa. El desarrollador implementa ese flujo como una **máquina de estados implícita** y asume que <mark style="background: #ADCCFFA6;">sólo se llega a un estado pasando por el anterior</mark>. Casi nunca lo comprueba en cada endpoint: confía en que la interfaz te lleva de la mano. Romper esa secuencia es una de las vetas más rentables de la lógica de negocio.
 

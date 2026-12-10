@@ -10,16 +10,14 @@ Nota previa: "[[14 - Automatización del recon]]"
 Nota siguiente: "[[16 - Herramientas de fuzzing]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
-
 <mark style="background: #ADCCFFA6;">El `web fuzzing` prueba automáticamente entradas inesperadas o masivas contra una aplicación web para descubrir lo que no enlaza ni revela por sí sola</mark>. Es la evolución activa del [[14 - Automatización del recon|reconocimiento]]: donde el crawling sigue enlaces existentes, el fuzzing **fuerza** al servidor a confirmar la existencia de directorios, archivos, parámetros, *vhosts* y endpoints ocultos probándolos uno a uno.
 
 # Fuzzing vs brute-forcing
 
 Los términos se usan como sinónimos y, para empezar, no pasa nada por tratarlos igual. La distinción fina:
 
-- **Fuzzing**: lanza una red amplia. Alimenta la aplicación con entradas inesperadas —datos mal formados, caracteres inválidos, combinaciones sin sentido— para ver cómo reacciona y destapar fallos en el manejo de datos.
-- **Brute-forcing**: enfoque dirigido. Prueba sistemáticamente muchas posibilidades para **un** valor concreto (una contraseña, un ID) usando diccionarios predefinidos.
+- **Fuzzing**: <mark style="background: #ADCCFFA6;">lanza una red amplia</mark>. Alimenta la aplicación con entradas inesperadas —datos mal formados, caracteres inválidos, combinaciones sin sentido— para ver cómo reacciona y destapar fallos en el manejo de datos.
+- **Brute-forcing**: <mark style="background: #ADCCFFA6;">enfoque dirigido</mark>. Prueba sistemáticamente muchas posibilidades para **un** valor concreto (una contraseña, un ID) usando diccionarios predefinidos.
 
 > [!example]+ La analogía de la puerta
 > Imagina que intentas abrir una puerta cerrada. El **fuzzing** sería lanzarle todo lo que encuentres —llaves, destornilladores, hasta un pato de goma— a ver si algo la abre. El **brute-force** sería probar cada combinación de un llavero hasta dar con la que encaja.
@@ -39,15 +37,15 @@ Las apps web manejan datos sensibles y son objetivo prioritario. El testing manu
 
 # Conceptos esenciales
 
-| Concepto | Descripción | Ejemplo |
-| - | - | - |
-| `Wordlist` | Diccionario de palabras, rutas, nombres o valores usados como entrada | Genérica: `admin`, `login`, `backup` · Específica: `productID`, `checkout` |
-| `Payload` | El dato concreto que se envía a la app | `' OR 1=1 --` (para SQLi) |
-| `Response Analysis` | Examinar las respuestas (códigos, errores, tamaño) para detectar anomalías | Normal: `200 OK` · Sospechoso: `500` con error de BD |
-| `Fuzzer` | Herramienta que automatiza el envío de payloads y el análisis de respuestas | `ffuf`, `wfuzz`, Burp Intruder |
-| `False Positive` | Resultado marcado como hallazgo que no lo es | Un *soft-404* (`200` con página de "no encontrado") tomado como ruta válida |
-| `False Negative` | Vulnerabilidad real que el fuzzer no detecta | Un fallo lógico sutil en el pago |
-| `Fuzzing Scope` | Las partes de la app a las que diriges el fuzzing | Solo el login, o un endpoint de API concreto |
+| **Concepto**            | **Descripción**                                                                 | **Ejemplo**                                                                     |
+| ------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `Wordlist`          | Diccionario de palabras, rutas, nombres o valores usados como entrada       | Genérica: `admin`, `login`, `backup` · Específica: `productID`, `checkout`  |
+| `Payload`           | El dato concreto que se envía a la app                                      | `' OR 1=1 --` (para SQLi)                                                   |
+| `Response Analysis` | Examinar las respuestas (códigos, errores, tamaño) para detectar anomalías  | Normal: `200 OK` · Sospechoso: `500` con error de BD                        |
+| `Fuzzer`            | Herramienta que automatiza el envío de payloads y el análisis de respuestas | `ffuf`, `wfuzz`, Burp Intruder                                              |
+| `False Positive`    | Resultado marcado como hallazgo que no lo es                                | Un *soft-404* (`200` con página de "no encontrado") tomado como ruta válida |
+| `False Negative`    | Vulnerabilidad real que el fuzzer no detecta                                | Un fallo lógico sutil en el pago                                            |
+| `Fuzzing Scope`     | Las partes de la app a las que diriges el fuzzing                           | Solo el login, o un endpoint de API concreto                                |
 
 <mark style="background: #FF5582A6;">El análisis de respuestas es el verdadero arte del fuzzing</mark>: lanzar miles de peticiones es trivial; distinguir la respuesta que importa del ruido de falsos positivos es donde se gana o se pierde. Esa disciplina la desarrollamos en [[21 - Filtrado de la salida de fuzzing]] y [[22 - Validación de hallazgos]].
 

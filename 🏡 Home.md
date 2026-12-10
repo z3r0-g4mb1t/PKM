@@ -106,7 +106,7 @@ function limpiar(texto) {
 }
 
 /* Una línea del plan de estudio a objeto. Todo menos la tarea es opcional:
-   `- [/] Tarea [[bloque]] 🛫 2026-08-01 📅 2026-08-20 ⏫ [esfuerzo:: 8h]`   */
+   `- [/] Tarea [[bloque]] 🛫 2026-08-01 📅 2026-08-20 ⏫ [esfuerzo:: 8h] [hecho:: 40%]`   */
 function parsearTarea(marca, resto) {
   const campo = (nombre) => {
     const m = resto.match(new RegExp("\\[" + nombre + "\\s*::\\s*([^\\]]+)\\]", "i"));
@@ -143,6 +143,12 @@ function parsearTarea(marca, resto) {
     inicio: fecha("🛫"),
     limite: fecha("📅"),
     esfuerzo: campo("esfuerzo"),
+    /* Porcentaje ya hecho de una tarea a medias, acotado a 0-100. Sin él, la
+       carga pendiente contaría entera una semana que ya va por la mitad. */
+    hecho: (() => {
+      const m = String(campo("hecho") ?? "").match(/([\d.]+)/);
+      return m ? Math.max(0, Math.min(100, parseFloat(m[1]))) : null;
+    })(),
     depende: campo("depende"),
     nota: campo("nota"),
   };
@@ -399,16 +405,26 @@ ${chispas}
           : (restan < 0 ? 100 : 0);
       }
 
-      /* El diagnóstico es lo que convierte la lista en un panel de control. */
-      let alerta = null;
+      /* El diagnóstico es lo que convierte la lista en un panel de control.
+         Con `hecho` se compara el avance con el plazo gastado: a partir de la
+         mitad del plazo, ir AVANCE_HOLGURA puntos o más por detrás es riesgo.
+         No se mira antes de la mitad porque el estudio no es lineal (se
+         concentra en días sueltos) y daría falsas alarmas el lunes. */
+      const AVANCE_DESDE = 50, AVANCE_HOLGURA = 25;
+      const conAvance = t.hecho !== null;
+      let alerta = null, motivo = null;
       if (t.estado === "hecha") alerta = null;
       else if (t.estado === "cancelada") alerta = null;
       else if (restan !== null && restan < 0) alerta = "vencida";
       else if (t.depende) alerta = "bloqueada";
-      else if (desdeInicio !== null && desdeInicio <= 0 && t.estado === "pendiente") alerta = "sin arrancar";
-      else if (consumido !== null && consumido >= 60 && t.estado === "pendiente") alerta = "en riesgo";
+      else if (desdeInicio !== null && desdeInicio <= 0 && t.estado === "pendiente" && !(t.hecho > 0)) alerta = "sin arrancar";
+      else if (consumido !== null && consumido >= 60 && t.estado === "pendiente" && !conAvance) alerta = "en riesgo";
+      else if (consumido !== null && conAvance && consumido >= AVANCE_DESDE && consumido - t.hecho >= AVANCE_HOLGURA) {
+        alerta = "en riesgo";
+        motivo = `Avance ${t.hecho} % con el ${consumido} % del plazo gastado`;
+      }
 
-      return { ...t, restan, consumido, alerta, viva };
+      return { ...t, restan, consumido, alerta, motivo, viva };
     });
 
     /* Orden: primero lo que arde, luego por fecha límite. «Bloqueada» NO
@@ -433,11 +449,14 @@ ${chispas}
     const estaSemana = cuenta((t) => t.viva && t.restan !== null && t.restan >= 0 && t.restan <= 7);
     const hechas = cuenta((t) => t.estado === "hecha");
 
-    /* Carga: suma de las horas de lo que sigue vivo. */
-    const horas = vivas.reduce((n, t) => {
+    /* Carga: horas que faltan de lo que sigue vivo — el esfuerzo menos la
+       parte `hecho`. Se redondea al final, no por tarea, para no acumular
+       error. */
+    const horas = Math.round(vivas.reduce((n, t) => {
       const m = String(t.esfuerzo ?? "").match(/([\d.]+)\s*h/i);
-      return n + (m ? parseFloat(m[1]) : 0);
-    }, 0);
+      const h = m ? parseFloat(m[1]) : 0;
+      return n + h * (1 - (t.hecho ?? 0) / 100);
+    }, 0));
 
     const chivato = (n, etiqueta, tono) =>
       `<div class="pkm-kpi" data-tono="${tono}"><span class="pkm-kpi-n">${n}</span><span class="pkm-kpi-t">${etiqueta}</span></div>`;
@@ -477,9 +496,13 @@ ${chispas}
       if (PRIO[t.prioridad]) {
         marcas.push(`<span class="pkm-tag-prio" data-p="${PRIO[t.prioridad]}">${PRIO[t.prioridad]}</span>`);
       }
-      if (t.esfuerzo) marcas.push(`<span class="pkm-tag-info">${esc(t.esfuerzo)}</span>`);
+      if (t.esfuerzo) {
+        const avance = t.hecho && t.estado !== "hecha" ? ` · ${t.hecho} % hecho` : "";
+        marcas.push(`<span class="pkm-tag-info">${esc(t.esfuerzo)}${avance}</span>`);
+      }
 
       const pie = [];
+      if (t.motivo) pie.push(esc(t.motivo));
       if (t.depende) pie.push(`<b>Depende de:</b> ${esc(t.depende)}`);
       if (t.nota) pie.push(esc(t.nota));
 

@@ -7,7 +7,6 @@ Descripción: "BSS, ESS y sistema de distribución, la estructura real de la tra
 Fecha de actualización: 2026-08-04
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 Toda comunicación 802.11 —desde un beacon hasta un paquete de datos cifrado— viaja dentro de la misma estructura: <mark style="background: #ADCCFFA6;">la **trama MAC 802.11**, cuyos dos primeros bytes (el campo *Frame Control*) determinan cómo se interpreta todo lo demás</mark>. Entender esos dos bytes es la diferencia entre copiar un filtro de Wireshark y saber por qué funciona.
 

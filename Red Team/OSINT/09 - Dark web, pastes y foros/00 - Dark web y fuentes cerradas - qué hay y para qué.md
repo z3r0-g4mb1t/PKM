@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Acceso y OPSEC en Tor]]"
 Area: "[[Dark web OSINT.base|Dark web OSINT]]"
 ---
----
 
 La dark web tiene fama de inaccesible y peligrosa; parte de eso es cierto, pero para el OSINT la realidad práctica es más matizada. <mark style="background: #ADCCFFA6;">La "dark web" son servicios ocultos accesibles solo por redes de anonimato (`.onion` sobre Tor, `.i2p` sobre I2P)</mark>, y lo relevante para un engagement es un subconjunto concreto.
 

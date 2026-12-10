@@ -9,7 +9,6 @@ Nota previa: "[[Operaciones CRUD, HTTP y SQL]]"
 Nota siguiente: "[[00-MongoDB y el modelo NoSQL documental]]"
 Area: "[[Fundamentos.base|Fundamentos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">JavaScript es el lenguaje base del desarrollo web: junto con HTML y CSS forma la tríada del front-end.</mark> Nació para manejar el comportamiento de los elementos de la interfaz —originalmente documentos HTML estáticos con estilo CSS— y su **orientación a eventos** lo convierte en una herramienta potente para manipular el comportamiento de cualquier página o aplicación web.
 

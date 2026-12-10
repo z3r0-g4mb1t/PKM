@@ -9,7 +9,6 @@ Nota previa: "[[28 - Primer de abuso de ACLs]]"
 Nota siguiente: "[[30 - Tácticas de abuso de ACLs]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
 ---
----
 
 Enumerar ACLs es buscar, entre miles de ACE, los pocos que te dan ventaja. Dos caminos: PowerView (preciso, manual) y BloodHound (visual, encadenado). <mark style="background: #ADCCFFA6;">En la práctica, BloodHound primero para ver la ruta, PowerView después para confirmar y ejecutar.</mark>
 

@@ -9,7 +9,6 @@ Nota previa: "[[05 - Extracción de datos ciega y automatización]]"
 Nota siguiente: "[[07 - Evasión de filtros y WAF en NoSQL]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 La **Server-Side JavaScript Injection (SSJI)** es un tipo de inyección **único de NoSQL**: cuando el servidor evalúa JavaScript controlado por el atacante mediante el operador `$where`. Escala de "leer datos" a "ejecutar lógica JS arbitraria sobre cada documento".
 

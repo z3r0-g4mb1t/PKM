@@ -9,7 +9,6 @@ Nota previa: "[[00 - Descubrimiento y enumeración de Tomcat]]"
 Nota siguiente: "[[00 - Descubrimiento y enumeración de Jenkins]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 El camino clásico: <mark style="background: #FFB86CA6;">acceder al `/manager` con credenciales débiles → subir un `.war` con web shell → RCE</mark>. Y si el AJP está expuesto, Ghostcat como alternativa.
 

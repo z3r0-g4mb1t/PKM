@@ -9,7 +9,6 @@ Nota previa: "[[01 - El lenguaje de consulta QL]]"
 Nota siguiente: "[[03 - CodeQL en un engagement y análisis de variantes]]"
 Area: "[[CodeQL.base|CodeQL]]"
 ---
----
 
 El motivo por el que CodeQL existe en un [[18 - Arsenal del whitebox pentesting|arsenal de whitebox]] es este: <mark style="background: #ADCCFFA6;">modelar una vulnerabilidad como un flujo de datos desde una fuente no confiable hasta un sumidero peligroso, y dejar que el motor encuentre todos los caminos posibles a través del programa completo</mark>. Es el mismo modelo `source → sink → sanitizer` del [[02 - Taint mode - seguir el flujo de datos|taint mode de Semgrep]], pero con seguimiento global sin coste extra de licencia.
 

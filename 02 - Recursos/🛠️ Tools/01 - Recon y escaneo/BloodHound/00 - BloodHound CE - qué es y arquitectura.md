@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Recolección con SharpHound]]"
 Area: "[[BloodHound.base|BloodHound]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">BloodHound modela Active Directory (y Entra ID) como un **grafo**: los principales —usuarios, grupos, equipos, GPOs, CAs— son nodos, y los derechos y relaciones entre ellos son aristas</mark>. Su valor es encontrar lo que a mano es invisible: la **ruta más corta** desde el usuario que controlas hasta Domain Admin, encadenando permisos que ningún humano ve de un vistazo. Es el mapa central de casi cualquier operación en AD, y la herramienta sobre la que CRTO apoya la fase de *domain reconnaissance*.
 

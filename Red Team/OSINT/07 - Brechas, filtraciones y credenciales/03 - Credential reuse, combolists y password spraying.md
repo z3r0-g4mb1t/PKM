@@ -8,7 +8,6 @@ Nota previa: "[[02 - Stealer logs e infostealers]]"
 Nota siguiente:
 Area: "[[Brechas y filtraciones.base|Brechas y filtraciones]]"
 ---
----
 
 Tener credenciales de brecha no es tener acceso: hay que convertir el dato en entrada. El puente es un hecho humano —la gente **reutiliza contraseñas**— y dos técnicas que lo explotan. La ejecución del ataque vive en [[Ataques a contraseñas.base|Password Attacks]]; aquí se ve **cómo el OSINT de brechas lo alimenta**.
 

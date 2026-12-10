@@ -10,7 +10,6 @@ Nota previa: "[[04 - Confusión de algoritmos JWT]]"
 Nota siguiente: "[[06 - Herramientas JWT y prevención]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 Más allá de `alg`, el header de un JWT admite claims que indican **qué clave** usar para verificar. Si la app confía en ellos sin restricción, le dictas la clave — y firmas tus propios tokens. Aquí están los vectores menos conocidos pero de alto impacto.
 

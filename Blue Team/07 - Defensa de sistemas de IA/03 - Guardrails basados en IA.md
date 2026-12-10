@@ -11,7 +11,6 @@ Nota previa: "[[02 - Validación tradicional por caracteres y contenido]]"
 Nota siguiente: "[[04 - Librerías de guardrails]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 Las listas y las expresiones regulares no tienen contexto, y sin contexto no se detecta [[01 - Prompt injection y por qué no tiene parche|prompt injection]] ni [[08 - Fundamentos del jailbreaking|jailbreaking]]. <mark style="background: #ADCCFFA6;">La solución es usar un modelo como validador: `LLM-as-a-judge`.</mark> Los LLM procesan texto bien; se les pasa el prompt del usuario o la respuesta generada y deciden si cumple los requisitos.
 

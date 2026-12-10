@@ -9,7 +9,6 @@ Nota previa: "[[01 - Capturar el material criptográfico]]"
 Nota siguiente: "[[03 - Herramientas de crackeo y su estado en 2026]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 El formato `hc22000` no es un detalle de fontanería entre `hcxpcapngtool` y `hashcat`: <mark style="background: #ADCCFFA6;">es donde está escrito **qué calidad tiene lo que has capturado**</mark>. El último byte de la línea decide si el resultado del crackeo es la contraseña de la red o sólo la que un cliente creía tener.
 

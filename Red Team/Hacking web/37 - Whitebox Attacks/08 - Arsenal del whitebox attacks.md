@@ -9,7 +9,6 @@ Nota previa: "[[07 - Del sink al exploit - caso práctico end-to-end]]"
 Nota siguiente: ""
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
----
 
 El [[18 - Arsenal del whitebox pentesting|arsenal del sub-tema 35]] cubre lo general del code review (IDEs, grep, decompiladores, débuggers). Esta nota se centra en lo que da potencia **ofensiva** al whitebox attack: el análisis estático que encuentra [[02 - Variant analysis - de un bug a toda su familia|variantes]] y el flujo de datos que confirma reachability — y cómo **escribir tus propias reglas**, que es donde está el valor senior, no en correr las por defecto.
 

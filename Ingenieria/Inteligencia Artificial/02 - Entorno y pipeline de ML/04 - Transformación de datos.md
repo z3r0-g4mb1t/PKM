@@ -8,7 +8,6 @@ Nota previa: "[[03 - Preprocesamiento de datos]]"
 Nota siguiente: "[[05 - Métricas de evaluación de modelos]]"
 Area: "[[Pipeline de ML.base|Pipeline de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La transformación cambia la **representación** de las features para que el modelo pueda aprovecharlas.</mark> Cubre tres tareas: convertir categorías en números, corregir distribuciones asimétricas y separar los datos en conjuntos de entrenamiento, validación y test.
 

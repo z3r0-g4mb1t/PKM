@@ -8,7 +8,6 @@ Nota previa: "[[02 - La voz pasiva]]"
 Nota siguiente: ""
 Area: "[[Estructuras verbales.base|Estructuras verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *reported speech* cuenta lo que alguien dijo sin repetir sus palabras exactas</mark>. Al pasar de estilo directo a indirecto, los tiempos "retroceden".
 

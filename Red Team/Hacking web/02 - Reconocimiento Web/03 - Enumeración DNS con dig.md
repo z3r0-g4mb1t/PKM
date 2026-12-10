@@ -63,10 +63,10 @@ Leer la salida sección por sección:
 
 - **Header**: `status: NOERROR` indica <mark style="background: #ADCCFFA6;">consulta exitosa</mark>; `id` es el identificador. Los **flags** importan: `qr` (es una <mark style="background: #FFB8EBA6;">respuesta</mark>), `rd` (se pidió <mark style="background: #FFB8EBA6;">recursión</mark>), `ad` (el <mark style="background: #FFB86CA6;">resolver considera el dato auténtico</mark> — relacionado con `DNSSEC`). Los contadores dicen cuántas entradas hay en cada sección.
 - **Question**: repite la <mark style="background: #FFB86CA6;">pregunta</mark> —"¿cuál es el `A` de `google.com`?"—.
-- **Answer**: la <mark style="background: #FFB86CA6;">respuesta</mark>. El número antes de `IN A` es el `TTL` del registro —el <mark style="background: #FFB86CA6;">valor lo fija la zona</mark>; en una respuesta cacheada por un *resolver* <mark style="background: #FFB8EBA6;">representa los segundos que le queda</mark>n—. Aquí sale `0` porque responde un *resolver* local con el registro casi expirado; en una consulta normal verás el `TTL` publicado (p. ej. `300`).
+- **Answer**: la <mark style="background: #FFB86CA6;">respuesta</mark>. El número antes de `IN A` es el `TTL` del registro —el <mark style="background: #FFB86CA6;">valor lo fija la zona</mark>; en una respuesta cacheada por un *resolver* <mark style="background: #FFB8EBA6;">representa los segundos que le quedan</mark>—. Aquí sale `0` porque responde un *resolver* local con el registro casi expirado; en una consulta normal verás el `TTL` publicado (p. ej. `300`).
 - **Footer**: tiempo de consulta, `SERVER` que respondió (con puerto `53` y protocolo `UDP`) y tamaño del mensaje.
 
-Para *scripting* y pipelines, `+short` <mark style="background: #FFB8EBA6;">devuelve solo el valo</mark>r —ideal para encadenar con otras herramientas—:
+Para *scripting* y pipelines, `+short` <mark style="background: #FFB8EBA6;">devuelve solo el valor</mark> —ideal para encadenar con otras herramientas—:
 
 ```bash
 $ dig +short hackthebox.com

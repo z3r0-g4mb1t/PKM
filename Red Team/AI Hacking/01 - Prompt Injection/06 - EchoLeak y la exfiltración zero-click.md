@@ -4,12 +4,11 @@ tags:
   - IA
   - IA/LLM
   - Pentesting/Explotacion
-Descripción: "La exfiltración zero-click es la explotación de un agente LLM sin ninguna interacción de la víctima: el atacante deja el payload, la víctima hace su trabajo normal, y los datos…"
+Descripción: "La explotación sin ninguna interacción de la víctima: el atacante deja el payload, la víctima trabaja normal y los datos salen solos"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[05 - Inyección indirecta en RAG, email y web]]"
 Nota siguiente: "[[07 - ASCII smuggling y payloads invisibles]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
----
 ---
 
 > [!info]+ Nota añadida al temario

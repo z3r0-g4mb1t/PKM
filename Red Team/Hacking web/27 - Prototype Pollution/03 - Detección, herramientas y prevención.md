@@ -10,7 +10,6 @@ Nota previa: "[[02 - Gadgets y RCE server-side]]"
 Nota siguiente: ""
 Area: "[[Prototype Pollution.base|Prototype Pollution]]"
 ---
----
 
 En un target real rara vez hay [[01 - Prototype Pollution server-side|reflexión de propiedad]], y contaminar propiedades de negocio a ciegas puede tumbar la app de forma persistente (DoS). La detección seria resuelve ambos problemas con **gadgets seguros**: <mark style="background: #ADCCFFA6;">propiedades internas de frameworks comunes cuyo efecto es observable **y** no destructivo</mark>.
 

@@ -9,7 +9,6 @@ Nota previa: "[[02 - Password spraying y pass-the-hash sobre SMB]]"
 Nota siguiente: 
 Area: "[[SMB y NTLM.base|SMB y NTLM]]"
 ---
----
 
 Los dos ataques anteriores giran en torno al **hash NTLM**. Esta última nota cierra el círculo: de dónde sale ese hash, por qué a veces necesitas la contraseña en claro (y no solo el hash), y cómo se crackea. El libro monta un cracker por diccionario; en la práctica se usa `hashcat`/`john`, pero entender el cálculo es lo que hace que el resto tenga sentido.
 

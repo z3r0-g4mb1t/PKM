@@ -10,7 +10,6 @@ Nota previa: "[[57 - Primer de dominación de dominio]]"
 Nota siguiente: "[[59 - Silver ticket]]"
 Area: "[[AD Dominación de dominio.base|Dominación de dominio]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un **golden ticket** es un TGT forjado desde cero con la clave de `krbtgt`</mark>. Como `krbtgt` firma todos los TGT del dominio ([[57 - Primer de dominación de dominio]]), quien tiene su clave fabrica un TGT con el PAC que quiera — cualquier usuario, cualquier grupo, con la caducidad que elija. Es suplantación total y persistencia de largo recorrido en una sola técnica.
 

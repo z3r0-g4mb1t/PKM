@@ -9,7 +9,6 @@ Nota previa: "[[02 - Login y fuerza bruta en WordPress]]"
 Nota siguiente: "[[04 - RCE como administrador en WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Los plugins de terceros son el vector de ataque número uno de WordPress</mark>, muy por encima del core. El dato lo confirma el informe de [Patchstack *State of WordPress Security 2025*](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2025/): en 2024 se publicaron **7.966 vulnerabilidades** en el ecosistema (+34% interanual), **abrumadoramente en plugins**, y <mark style="background: #FFB86CA6;">~43% eran explotables sin autenticación</mark>. El core de WordPress rara vez trae un RCE no-auth; los plugins, constantemente. Ese es el modelo mental correcto para un *bug bounty hunter*.
 

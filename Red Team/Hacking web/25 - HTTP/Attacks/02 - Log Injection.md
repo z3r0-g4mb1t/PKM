@@ -9,7 +9,6 @@ Nota previa: "[[01 - Introducción a CRLF Injection]]"
 Nota siguiente: "[[03 - HTTP Response Splitting]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 Las aplicaciones registran detalles de cada petición (IP, ruta, parámetros) para depurar y para análisis de incidentes; un WAF además loguea lo que considera sospechoso. Si ese input llega al log **sin sanear los [[01 - Introducción a CRLF Injection|CRLF]]**, se puede <mark style="background: #FFB86CA6;">falsificar entradas de log</mark> o escalar a XSS/RCE por **log poisoning**.
 

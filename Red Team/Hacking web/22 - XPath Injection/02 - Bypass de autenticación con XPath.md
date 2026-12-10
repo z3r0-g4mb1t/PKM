@@ -9,7 +9,6 @@ Nota previa: "[[01 - Detección de XPath Injection]]"
 Nota siguiente: "[[03 - Exfiltración de datos con XPath]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 El uso más directo de la XPath injection es el **bypass de autenticación**: cuando un login valida credenciales contra un documento XML, alterar el predicado permite <mark style="background: #FFB86CA6;">entrar sin conocer la contraseña —y a menudo sin conocer siquiera un usuario válido—</mark>. Es el análogo exacto del [[02 - Subvertir la lógica de consulta|bypass de login en SQLi]] con `' OR '1'='1`.
 

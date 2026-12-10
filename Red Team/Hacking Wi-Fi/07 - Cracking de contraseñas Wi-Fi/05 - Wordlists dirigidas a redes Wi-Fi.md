@@ -9,7 +9,6 @@ Nota previa: "[[04 - Anatomía de una contraseña Wi-Fi]]"
 Nota siguiente: "[[06 - Credenciales por defecto y keyspaces de fabricante]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Las técnicas generales de generación —perfilado OSINT con `CUPP`, rastreo web con `cewl`, patrones con `crunch`, reglas de mutación— están en [[01 - Wordlists y reglas personalizadas]] y no se repiten aquí. Lo propio del Wi-Fi es que <mark style="background: #ADCCFFA6;">la red **te dicta** parte del diccionario antes de que empieces a investigar</mark>: el ESSID, los nombres que los clientes buscan y la información que los dispositivos publican de sí mismos.
 

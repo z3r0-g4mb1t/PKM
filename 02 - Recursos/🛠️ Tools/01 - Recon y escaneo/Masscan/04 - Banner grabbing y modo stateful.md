@@ -9,7 +9,6 @@ Nota previa: "[[03 - Salidas y pipeline hacia Nmap]]"
 Nota siguiente: "[[05 - Evasión de firewalls e IDS con masscan]]"
 Area: "[[Masscan.base|Masscan]]"
 ---
----
 
 `--banners` es la función menos conocida de masscan y la que más se rompe al primer intento. Convierte el escáner en algo intermedio entre un barrido de puertos y una enumeración de servicios: <mark style="background: #ADCCFFA6;">completa el *three-way handshake* con su pila propia, lee lo primero que dice el servidor y corta</mark>, todo manteniendo la velocidad asíncrona.
 

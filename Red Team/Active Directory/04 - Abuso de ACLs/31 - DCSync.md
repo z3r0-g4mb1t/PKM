@@ -10,7 +10,6 @@ Nota previa: "[[30 - Tácticas de abuso de ACLs]]"
 Nota siguiente: "[[32 - Primer de delegación de Kerberos]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">DCSync abusa del servicio de replicación de AD para pedirle a un DC los secretos del dominio —los hashes de todas las cuentas— haciéndote pasar por otro Domain Controller</mark>. Como usa la replicación legítima (`DRSUAPI`), <mark style="background: #FFB86CA6;">no toca LSASS ni el disco del DC</mark>: no hay volcado de memoria que un EDR detecte en el endpoint.
 

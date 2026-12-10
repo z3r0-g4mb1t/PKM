@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Descubrimiento y enumeración de aplicaciones]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Las aplicaciones comunes —CMS, servlet containers, herramientas de monitorización, ticketing, repositorios de código— son de los *footholds* más rentables en un pentest</mark>, tanto interno como externo. A menudo son "la vía de entrada" a un entorno por lo demás bien mantenido: una versión desactualizada, unas credenciales por defecto o una funcionalidad abusable bastan para pasar de "no tengo nada" a ejecución de comandos.
 

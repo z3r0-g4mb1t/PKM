@@ -9,7 +9,6 @@ Nota previa: "[[00 - Firewalking - mapear ACLs con TTL]]"
 Nota siguiente: "[[02 - Límites, detección y contramedidas]]"
 Area: "[[Firewalk.base|Firewalk]]"
 ---
----
 
 <mark style="background: #FF5582A6;">La herramienta `firewalk` original está muerta</mark> — su última versión es de alrededor de 2002 y sigue apareciendo en tutoriales que nadie ha revisado. Esta nota recoge lo que de verdad se usa hoy para lo mismo.
 

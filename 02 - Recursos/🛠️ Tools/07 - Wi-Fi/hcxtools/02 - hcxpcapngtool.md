@@ -8,7 +8,6 @@ Nota previa: "[[01 - hcxdumptool]]"
 Nota siguiente: "[[03 - hcxhashtool, hcxpsktool y el resto]]"
 Area: "[[hcxtools.base|hcxtools]]"
 ---
----
 
 Convertir es lo de menos. <mark style="background: #ADCCFFA6;">El valor real de `hcxpcapngtool` está en su informe</mark>: dice cuántos pares utilizables hay, de qué mensajes salen y si el AP llegó a confirmar la contraseña — información que `airodump-ng` no da y que decide si merece la pena crackear.
 

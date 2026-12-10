@@ -9,7 +9,6 @@ Nota previa: "[[28 - Origen real tras WAF, CDN y balanceadores]]"
 Nota siguiente: "[[30 - Wordlists a medida]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 En las aplicaciones modernas (`SPA` de React, Vue, Angular) el navegador descarga un *bundle* de JavaScript que **construye** la interfaz y habla con el back-end por API. <mark style="background: #ADCCFFA6;">Ese JavaScript es, en la práctica, el mapa del back-end</mark>: contiene las rutas de la API, los nombres de parámetros, hostnames internos, *feature flags* y —con demasiada frecuencia— secretos *hardcodeados*. <mark style="background: #FFB86CA6;">Es superficie que ningún crawler de HTML ve</mark>, porque no vive en el HTML servido sino en el código que se ejecuta en el cliente.
 

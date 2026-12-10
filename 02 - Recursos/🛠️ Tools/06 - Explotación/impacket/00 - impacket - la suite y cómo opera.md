@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - impacket - scripts clave por tarea]]"
 Area: "[[impacket.base|impacket]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`impacket` (Fortra, antes SecureAuth) es una librería Python que implementa los protocolos de red de Windows —SMB, MSRPC, Kerberos, LDAP, MSSQL— y una colección de *scripts* de ejemplo que son, de facto, el kit de AD desde Linux</mark>. En Kali se instalan con el prefijo `impacket-` (`impacket-secretsdump`, `impacket-psexec`…). Donde Rubeus/Mimikatz operan **dentro** de Windows, impacket ataca **desde fuera**, hablando el protocolo por la red.
 

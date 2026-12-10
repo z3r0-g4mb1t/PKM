@@ -9,7 +9,6 @@ Nota previa: "[[01 - Enumeración de WordPress]]"
 Nota siguiente: "[[03 - Explotación de plugins vulnerables]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Con la instalación inventariada, el siguiente objetivo es **una sesión autenticada**. Se hace en dos pasos encadenados: enumerar usuarios válidos y luego forzar sus contraseñas. Un login como Administrator es prácticamente RCE ([[04 - RCE como administrador en WordPress]]); incluso Editor/Author sirven para alcanzar plugins vulnerables.
 

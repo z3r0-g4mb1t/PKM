@@ -10,7 +10,6 @@ Nota previa: "[[68 - OPSEC de Kerberos]]"
 Nota siguiente: "[[70 - OPSEC de credential access]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
 ---
----
 
 Forjar tickets es el arte de fabricar credenciales Kerberos que el dominio acepta como legítimas. Es persistencia y suplantación de máximo nivel, y donde más ha evolucionado la carrera entre rojo y azul: cada técnica nueva (golden → diamond → sapphire) nace para evadir la detección de la anterior. Entender **qué firma el defensor** en cada una es lo que separa forjar un ticket que dura de forjar uno que dispara una alerta en segundos. La base (TGT, PAC, claves) está en [[03 - Kerberos por dentro]].
 

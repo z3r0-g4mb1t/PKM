@@ -9,7 +9,6 @@ Nota previa: "[[02 - Interceptación de peticiones]]"
 Nota siguiente: "[[04 - Modificación automática (Match and Replace)]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 A veces el control que estorba no está en la petición sino en la **respuesta**: el HTML que el servidor manda trae campos deshabilitados, ocultos o con restricciones (`maxlength`, `type="number"`). <mark style="background: #ADCCFFA6;">Interceptar la respuesta antes de que llegue al navegador permite reescribir ese HTML y cambiar cómo se renderiza la página.</mark>
 

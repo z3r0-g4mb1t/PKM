@@ -10,7 +10,6 @@ Nota previa: "[[09 - Jailbreaks clásicos (DAN, roleplay y ficción)]]"
 Nota siguiente: "[[11 - Jailbreaks multi-turno y de contexto]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 Esta familia ataca el segundo modo de fallo: la [[08 - Fundamentos del jailbreaking#Por qué funcionan los jailbreaks|generalización desajustada]]. La idea es sacar la petición del dominio donde el modelo aprendió a negarse, sin sacarla del dominio donde sabe responder. Ni ficción ni personajes: **transformación**.
 

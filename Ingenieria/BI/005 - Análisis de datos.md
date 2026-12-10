@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[006 - Dashboards]]"
 Area: "[[Inteligencia del negocio.base|Inteligencia del negocio]]"
 ---
----
 
 # 1. Conceptos Básicos
 El **análisis de datos** es la <mark style="background: #ADCCFFA6;">ciencia de examinar conjuntos de datos para obtener conclusiones, identificar tendencias y mejorar la toma de decisiones</mark>.

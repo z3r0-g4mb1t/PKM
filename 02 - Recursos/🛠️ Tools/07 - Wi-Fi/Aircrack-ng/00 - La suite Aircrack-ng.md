@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Airmon-ng]]"
 Area: "[[Aircrack-ng.base|Aircrack-ng]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">[Aircrack-ng](https://github.com/aircrack-ng/aircrack-ng) es la suite de referencia para auditar redes 802.11 desde línea de comandos</mark>: más de veinte binarios que cubren desde poner una tarjeta en modo monitor hasta recuperar una clave WPA2. Lleva veinte años siendo el denominador común del pentesting Wi-Fi, y casi cualquier herramienta más moderna consume o produce sus formatos de fichero.
 

@@ -10,7 +10,6 @@ Nota previa: "[[13 - Filtros de alto valor para el atacante]]"
 Nota siguiente: "[[15 - Bind anónimo y enumeración sin credenciales]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 Las herramientas que un administrador usaría a diario —el módulo `ActiveDirectory`, los Sysinternals, `dsquery`— suelen estar en la *allowlist* del EDR y pasan desapercibidas en entornos maduros. <mark style="background: #ADCCFFA6;">Enumerar con binarios integrados es *living off the land*</mark>: no sube herramientas, no toca disco con nada marcado y se mimetiza con la actividad legítima. Conocer varias vías —«offense in depth»— importa cuando una está bloqueada o monitorizada.
 

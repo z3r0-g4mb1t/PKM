@@ -9,7 +9,6 @@ Nota previa: "[[03 - Bugs numéricos, de moneda y de cantidad]]"
 Nota siguiente: "[[05 - Detección y metodología de la lógica de negocio]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
----
 
 Muchas reglas de negocio son **límites de uso**: un cupón por cliente, un bono por cuenta, tres intentos de descarga, un retiro por debajo del saldo. El desarrollador asume que el límite se respeta porque "la app lo comprueba antes". Esta nota reúne dos ataques que lo rompen: el **abuso de la lógica de descuentos/límites** y su versión más fina, la **condición de carrera de negocio**, donde haces que la comprobación y la acción se solapen.
 

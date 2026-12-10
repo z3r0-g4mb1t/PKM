@@ -8,7 +8,6 @@ Nota previa: "[[09 - Futuro con will]]"
 Nota siguiente: "[[11 - El presente con valor de futuro]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`be going to` expresa planes e intenciones que ya tenías, y predicciones basadas en evidencia que ves ahora</mark>.
 

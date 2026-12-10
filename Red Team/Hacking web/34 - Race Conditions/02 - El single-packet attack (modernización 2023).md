@@ -9,7 +9,6 @@ Nota previa: "[[01 - Explotación clásica de Race Conditions]]"
 Nota siguiente: "[[03 - Detección, prevención y arsenal de Race Conditions]]"
 Area: "[[Race Conditions.base|Race Conditions]]"
 ---
----
 
 Ganar una race condition remota es un problema de **sincronización**: las peticiones tienen que llegar al servidor dentro de una ventana que suele ser de <mark style="background: #ADCCFFA6;">menos de un milisegundo</mark>. Lo que separa un intento fiable de uno a ciegas es cómo envías los paquetes. Esta es la modernización que vuelve obsoleto el enfoque de 2019.
 

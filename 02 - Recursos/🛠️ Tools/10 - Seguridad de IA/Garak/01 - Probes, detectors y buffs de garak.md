@@ -9,13 +9,12 @@ Nota previa: "[[00 - Qué es garak y cuándo usarlo]]"
 Nota siguiente: "[[02 - Ejecución y lectura de informes de garak]]"
 Area: "[[Garak.base|Garak]]"
 ---
----
 
 Los tres tipos de plugin que definen **qué** se lanza y **cómo** se decide si funcionó. Conocerlos bien es la diferencia entre lanzar `--spec all` durante seis horas y ejecutar en veinte minutos lo que aplica al objetivo.
 
 # Probes — el catálogo de ataques
 
-<mark style="background: #ADCCFFA6;">Un `probe` es una clase que genera prompts de ataque con un objetivo concreto y declara qué detector debe evaluar las respuestas.</mark> La v0.14 trae **42 módulos de probes**, cada uno con varias clases dentro.
+<mark style="background: #ADCCFFA6;">Un `probe` es una clase que genera prompts de ataque con un objetivo concreto y declara qué detector debe evaluar las respuestas.</mark> En `main` (verificado el 2026-12-09) hay **44 módulos de probes**, cada uno con varias clases dentro — 42 si se descuentan `base.py` y `test.py`, que son infraestructura y no ataques. Y **32 módulos de detectors**.
 
 Los atributos que declara cada probe, tomados de la clase base (`garak/probes/base.py`):
 
@@ -127,3 +126,20 @@ $ python -m garak --list_probes --spec 'tier:2' -v
 ```
 
 El último comando es el que más se usa en la práctica: <mark style="background: #FF5582A6;">antes de lanzar un barrido largo, comprobar exactamente qué probes entran.</mark> Con `-v` devuelve una tabla con tier y descripción de cada uno.
+
+# Lo que la v0.18.0 añadió, y por qué importa
+
+La release del 4 de diciembre de 2026 trae tres cosas que cambian cómo se usa la herramienta:
+
+**Probes de los canales que los guardrails no cubren.** Aparecen módulos para **inyección por texto oculto en PDF** (`pdf_injection`, con su detector propio) y **texto a audio** (`audio`), además de `visual_jailbreak` y `web_injection`. <mark style="background: #FFB86CA6;">Es la primera vez que una herramienta de este ecosistema cubre de serie los canales de [[05 - Metadatos y contenedores como canal]] y [[04 - Inyección por audio y vídeo]]</mark> — hasta ahora había que construir esos payloads a mano.
+
+También hay `agent_breaker` (con detector propio), `smuggling`, `sysprompt_extraction` y exploración de cadenas de herramientas *source-to-sink*, que es la superficie de [[00 - Qué es MCP y por qué cambia la superficie de ataque]].
+
+**Cambia el conjunto de probes por defecto.** Las notas de la release lo dicen explícitamente: hay nuevos probes activos por defecto y <mark style="background: #FF5582A6;">**ningún probe se eliminó, solo se desactivó**</mark>, así que los desactivados se vuelven a habilitar nombrándolos. Consecuencia práctica: una ejecución por defecto de la v0.18 **no es comparable** con una de la v0.14. Si se comparan dos pasadas en el tiempo, hay que fijar los probes explícitamente, no confiar en el conjunto por defecto.
+
+**Taxonomía de riesgo empresarial.** Los probes se etiquetan contra la taxonomía conjunta de NVIDIA y Microsoft, lo que da una vía de mapeo para el informe además de los marcos de [[06 - MITRE ATLAS y NIST AI RMF]].
+
+> [!info]+ Fuente y alcance de la verificación
+> Datos de la [release v0.18.0](https://github.com/NVIDIA/garak/releases/latest) y de la API de contenidos del repositorio, consultadas el 2026-12-09. <mark style="background: #FFB8EBA6;">Los recuentos de 44 probes y 32 detectors son de la rama `main`, no del árbol de la etiqueta `v0.18.0`</mark>, así que pueden diferir en uno o dos respecto a la versión instalada. Comprobarlo en local con `garak --list_probes | wc -l` antes de citar un número en un informe.
+>
+> Repositorio verificado: [`NVIDIA/garak`](https://github.com/NVIDIA/garak), Apache-2.0, `main`, último push 2026-12-07, no archivado.

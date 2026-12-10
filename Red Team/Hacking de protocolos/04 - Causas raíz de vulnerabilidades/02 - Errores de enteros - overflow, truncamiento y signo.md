@@ -9,7 +9,6 @@ Nota previa: "[[01 - Desbordamientos de búfer - fijos y variables]]"
 Nota siguiente: "[[03 - Indexación fuera de límites y expansión de datos]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 Un error de enteros rara vez es el fallo final. Es <mark style="background: #8000E1A6;">el eslabón que convierte una reserva de memoria «correcta» en una insuficiente</mark>, y a partir de ahí el desbordamiento parece culpa del `memcpy`. Por eso, cuando encuentres una corrupción de heap al parsear un protocolo, la causa raíz casi siempre está unas líneas más arriba, en una multiplicación o una suma.
 

@@ -8,7 +8,6 @@ Nota previa: "[[00 - Inteligencia artificial, machine learning y deep learning]]
 Nota siguiente: "[[02 - Aprendizaje supervisado]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 Nota de referencia: no hay que memorizarla, sí volver a ella cuando aparezca una notación desconocida. El objetivo no es hacer los cálculos a mano —de eso se encarga `NumPy`— sino **leer papers de ataque y entender qué restringe exactamente un ataque adversarial**. La mitad de la notación de esta nota reaparece literalmente en la definición formal de los ataques de evasión.
 
@@ -65,7 +64,7 @@ De ahí el nombre **ataques de primer orden**: usan solo la primera derivada, fr
 - **`FGSM`** — un único `backward pass`: se toma el signo del gradiente y se da un paso de tamaño `ε`. Baratísimo y por eso el punto de partida habitual.
 - **`PGD`** — el mismo paso repetido decenas de veces, reproyectando tras cada iteración para no salirse del presupuesto `ε`. Más caro y bastante más efectivo; es la referencia con la que se mide la robustez de un modelo.
 
-Todos requieren acceso `white-box` al gradiente. Cuando no lo hay, se estima numéricamente consultando el modelo muchas veces —caro y ruidoso, ver [[12 - Detección y evasión en sistemas de IA]]— o se explota la **transferibilidad**: atacar un sustituto propio y lanzar el resultado contra el objetivo.
+Todos requieren acceso `white-box` al gradiente. Cuando no lo hay, se estima numéricamente consultando el modelo muchas veces —caro y ruidoso, ver [[13 - Detección y evasión en sistemas de IA]]— o se explota la **transferibilidad**: atacar un sustituto propio y lanzar el resultado contra el objetivo.
 
 # Probabilidad y estadística
 
@@ -117,7 +116,7 @@ La `perplexity` es la exponencial de la entropía media por token, así que se l
 > [!info]+ La perplejidad también es una señal defensiva
 > Algunos detectores de contenido generado y de sufijos adversariales se apoyan en ella: el texto producido por un modelo tiende a tener perplejidad **más baja** que el humano bajo ese mismo modelo —es, por construcción, texto que el modelo consideraba probable—, mientras que un sufijo adversarial optimizado por gradiente tiene perplejidad **anormalmente alta**, porque es una cadena que ningún hablante escribiría.
 >
-> Es una defensa **estadística y frágil**: parafrasear, subir la temperatura de muestreo, o exigir legibilidad al optimizar el sufijo bastan para romperla. Se desarrolla en [[12 - Detección y evasión en sistemas de IA]].
+> Es una defensa **estadística y frágil**: parafrasear, subir la temperatura de muestreo, o exigir legibilidad al optimizar el sufijo bastan para romperla. Se desarrolla en [[13 - Detección y evasión en sistemas de IA]].
 
 # Notación que aparece en los papers
 

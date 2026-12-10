@@ -10,7 +10,6 @@ Nota previa: "[[04 - Ataques a xmlrpc.php]]"
 Nota siguiente: "[[06 - Arsenal de herramientas para Web Services]]"
 Area: "[[Web Services.base|Web Services]]"
 ---
----
 
 SOAP/WSDL es tecnología *legacy*, pero <mark style="background: #FF5582A6;">legacy no es lo mismo que muerto — es "poco auditado"</mark>. REST/GraphQL/gRPC dominan lo nuevo, pero SOAP sigue moviendo flujos críticos en **banca, seguros, telecomunicaciones, gobierno, salud y ERP (SAP)** ([Levo.ai](https://www.levo.ai/resources/blogs/soap-api-security-testing)). Y ahí está la oportunidad: <mark style="background: #FFB86CA6;">la mayoría de escáneres automáticos no parsean bien SOAP</mark> (WSDL, WS-Security, canonicalización XML), así que estos endpoints quedan sin testear. Si encuentras un `?wsdl`, suele ser terreno virgen y de alto valor.
 

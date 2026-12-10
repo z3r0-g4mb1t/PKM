@@ -9,7 +9,6 @@ Nota previa: "[[02 - Bypass de autenticación básica]]"
 Nota siguiente: "[[04 - Detección, evasión y prevención de Verb Tampering]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Segundo vector, más frecuente y más peligroso: **código inseguro** que aplica un filtro de seguridad a una fuente de parámetros pero ejecuta la acción con otra. El verb tampering nos deja <mark style="background: #FFB86CA6;">colar un payload de inyección por el hueco entre lo que se valida y lo que se ejecuta</mark>.
 

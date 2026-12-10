@@ -9,7 +9,6 @@ Nota previa: "[[02 - Cómo se construye una detección]]"
 Nota siguiente: "[[04 - Function-hooking DLLs]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
 ---
----
 
 No todas las evasiones son iguales ni valen lo mismo. Jonathan Johnson, en *"Evadere Classifications"* (2021), clasifica los bypasses según **en qué punto del pipeline de detección** ocurren —usando el *Funnel of Fidelity* de Jared Atkinson (recogida → procesado → clasificación → alerta → respuesta)—. Saber en qué clase juega tu técnica te dice cuánto durará y contra qué producto sirve. Esta nota cierra los fundamentos con esa taxonomía y con el **modelo mental** que gobierna todo el área: no hay bala de plata, hay presupuesto de riesgo.
 

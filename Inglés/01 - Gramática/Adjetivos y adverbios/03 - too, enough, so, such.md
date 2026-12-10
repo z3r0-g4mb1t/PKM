@@ -8,7 +8,6 @@ Nota previa: "[[02 - Adjetivos y adverbios]]"
 Nota siguiente: "[[04 - Adjetivos -ed vs -ing y orden de adjetivos]]"
 Area: "[[Adjetivos y adverbios.base|Adjetivos y adverbios]]"
 ---
----
 
 # too y enough (exceso y suficiencia)
 

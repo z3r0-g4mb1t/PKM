@@ -10,7 +10,6 @@ Nota previa: "[[49 - Abuso de GPO]]"
 Nota siguiente: "[[51 - MSSQL en Active Directory]]"
 Area: "[[AD Abuso de GPO.base|Abuso de GPO]]"
 ---
----
 
 El abuso de GPO es ruidoso por naturaleza: modifica objetos de directiva (auditados), escribe en SYSVOL (replicado y vigilado) y dispara ejecución en muchos hosts a la vez. Esta nota es su contraparte de detección y cómo reducir una huella que, por diseño, es grande.
 

@@ -8,7 +8,6 @@ Nota previa: "[[03 - WPA2-PSK en un engagement]]"
 Nota siguiente: "[[05 - WPA3 en modo transición y downgrade]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Cuando el diccionario se agota sin resultado, queda un camino que no depende de la entropía de la contraseña: <mark style="background: #ADCCFFA6;">pedírsela al usuario</mark>. El evil twin con portal hostil desplaza el ataque de la criptografía a la persona, y por eso su tasa de éxito no guarda relación con lo fuerte que sea la clave.
 

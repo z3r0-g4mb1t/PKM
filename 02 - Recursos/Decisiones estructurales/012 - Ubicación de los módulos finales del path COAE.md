@@ -4,7 +4,6 @@ tags:
 Fecha de actualización: 2026-07-29
 Estado: Aceptada
 ---
----
 
 ## Contexto
 
@@ -35,6 +34,6 @@ La regla que emerge y que conviene fijar: <mark>una **nota** de defensa (eje 2/3
 
 - **`AI Hacking` cierra con 10 Level-2** (`00`–`09`). `Evasión` queda como tema de tres carpetas (`06`/`07`/`08`) con un único punto de detección y arsenal, sin duplicación.
 - **Blue Team estrena `007`**, y con ello una distinción que hay que mantener clara: `005 - IA aplicada a la defensa` es *IA para defender* (detectores ML); `007 - Defensa de sistemas de IA` es *defender la IA*. Nombres parecidos, temas distintos.
-- **Precedente para el futuro**: cuando un módulo mezcla ataque y defensa del mismo tema, se mantiene junto en Red Team; cuando el módulo **es** la defensa, va a Blue Team con puente ofensivo explícito (la nota `10 - Límites de las defensas y cómo se rompen` cumple ese papel y es net-new).
+- **Precedente para el futuro**: cuando un módulo mezcla ataque y defensa del mismo tema, se mantiene junto en Red Team; cuando el módulo **es** la defensa, va a Blue Team con puente ofensivo explícito (la nota `13 - Límites de las defensas y cómo se rompen` cumple ese papel y es net-new).
 - **Impacto en `CLAUDE.md`**: filas 10-12 de la tabla COAE actualizadas; nota sobre la distinción 005/007; erratas de los tres módulos registradas. Los `.base` Level 0/1 (`AI Hacking.base`, `Blue-Team.base`) recogen las carpetas nuevas solos, por sus filtros de profundidad.
 - **Migración**: ninguna. Las tres carpetas son net-new; solo se **extendieron** `06/04` y `06/05` con el contenido $L_0$ compartido.

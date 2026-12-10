@@ -9,7 +9,6 @@ Nota previa: "[[01 - Wordlists, keywords y modos de ffuf]]"
 Nota siguiente: "[[03 - Fuzzing de dominios con ffuf]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 El caso más común: descubrir **directorios y archivos** que la aplicación no enlaza. La mecánica en `ffuf` es directa; el arte está en las extensiones, la recursión y el filtrado.
 

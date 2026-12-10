@@ -9,18 +9,16 @@ Nota previa: "[[10 - Crawling web]]"
 Nota siguiente: "[[12 - Search Engine Discovery]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
-
 El crawling manual no escala. Para mapear un sitio entero se automatiza con herramientas que recorren y extraen los datos por ti, dejándote la parte de **analizar**.
 
 # Crawlers populares
 
-| Herramienta | Descripción |
-| - | - |
+| **Herramienta**         | **Descripción**                                                                                                                         |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `Burp Suite Spider` | Crawler activo del proxy de pentest más usado; mapea apps y descubre contenido oculto (ver [[00 - Introducción a los proxies web]]) |
-| `OWASP ZAP` | Escáner open-source con componente *spider*, modo manual y automático |
-| `Scrapy` | Framework Python para construir crawlers a medida; extracción estructurada y escalable |
-| `Apache Nutch` | Crawler Java extensible y escalable para *crawls* masivos |
+| `OWASP ZAP`         | Escáner open-source con componente *spider*, modo manual y automático                                                               |
+| `Scrapy`            | Framework Python para construir crawlers a medida; extracción estructurada y escalable                                              |
+| `Apache Nutch`      | Crawler Java extensible y escalable para *crawls* masivos                                                                           |
 
 # `Scrapy`: el framework
 
@@ -46,15 +44,15 @@ Recorre el objetivo y vuelca todo lo encontrado en `results.json`.
 
 El spider clasifica lo extraído por tipo:
 
-| Clave | Contenido |
-| - | - |
-| `emails` | Correos hallados en el dominio |
-| `links` | URLs internas descubiertas |
-| `external_files` | Ficheros externos (PDFs…) |
-| `js_files` | Ficheros JavaScript del sitio |
-| `form_fields` | Campos de formularios |
-| `images` / `videos` / `audio` | Recursos multimedia |
-| `comments` | Comentarios HTML del código fuente |
+| **Clave**                         | **Contenido**                          |
+| ----------------------------- | ---------------------------------- |
+| `emails`                      | Correos hallados en el dominio     |
+| `links`                       | URLs internas descubiertas         |
+| `external_files`              | Ficheros externos (PDFs…)          |
+| `js_files`                    | Ficheros JavaScript del sitio      |
+| `form_fields`                 | Campos de formularios              |
+| `images` / `videos` / `audio` | Recursos multimedia                |
+| `comments`                    | Comentarios HTML del código fuente |
 
 No todas las claves valen lo mismo. Las que de verdad mueven un pentest:
 

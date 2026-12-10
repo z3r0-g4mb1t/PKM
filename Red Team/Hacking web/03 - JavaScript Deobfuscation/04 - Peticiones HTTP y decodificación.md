@@ -9,7 +9,6 @@ Nota previa: "[[03 - Desofuscación y análisis de código]]"
 Nota siguiente:
 Area: "[[JavaScript Deobfuscation.base|JavaScript Deobfuscation]]"
 ---
----
 
 El [[03 - Desofuscación y análisis de código|análisis]] reveló que `secret.js` envía un `POST` vacío a `/serial.php`. Ahora replicamos esa funcionalidad oculta a mano con `curl` para ver qué responde el servidor.
 

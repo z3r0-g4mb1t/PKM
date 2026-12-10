@@ -8,7 +8,6 @@ Nota previa: "[[02 - Reconocimiento de WPS]]"
 Nota siguiente: "[[04 - APs con bloqueo y rate limiting]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La fuerza bruta *online* consiste en abrir un intercambio WPS por cada PIN candidato y leer en qué mensaje llega el `NACK`</mark>. Como el AP valida las dos mitades por separado, el espacio de búsqueda son 11.000 intentos, no 10⁸ — el detalle está en [[01 - El protocolo de registro y la anatomía del PIN]].
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a los File Upload Attacks]]"
 Nota siguiente: "[[02 - Bypass de validación en cliente]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 El caso más simple de file upload es el que <mark style="background: #ADCCFFA6;">no aplica validación alguna</mark>: la app acepta cualquier extensión y contenido por defecto. Con eso, el camino a RCE es directo —subir un script en el lenguaje del servidor y visitarlo— pero esconde dos decisiones que conviene dominar: **en qué lenguaje escribir el payload** y **qué tipo de payload usar** (web shell o reverse shell). Esta nota cubre la explotación de la subida arbitraria de extremo a extremo.
 

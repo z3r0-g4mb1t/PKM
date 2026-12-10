@@ -8,7 +8,6 @@ Nota previa: "[[01 - Present continuous]]"
 Nota siguiente: "[[03 - Past simple]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 La clave: <mark style="background: #8000E1A6;">el *simple* es para lo permanente o habitual; el *continuous* para lo temporal o en curso</mark>.
 

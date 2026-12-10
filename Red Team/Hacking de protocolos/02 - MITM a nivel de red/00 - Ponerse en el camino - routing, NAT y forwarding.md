@@ -11,7 +11,6 @@ Nota previa:
 Nota siguiente: "[[01 - ARP poisoning]]"
 Area: "[[MITM de red.base|MITM de red]]"
 ---
----
 
 Los proxies de [[03 - Proxies de intercepción para protocolos no-HTTP]] suponen que puedes configurar el cliente. Cuando no puedes —un dispositivo empotrado, un *appliance*, una impresora, un PLC, un móvil de empresa gestionado— hay que atacar la capa de red: hacer que el tráfico **pase por ti** sin que el objetivo se entere.
 

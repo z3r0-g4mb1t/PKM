@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a ZMap y el escaneo a escala de Internet]]"
 Nota siguiente: "[[02 - ZGrab2 - handshakes L7 y banners a escala]]"
 Area: "[[ZMap.base|ZMap]]"
 ---
----
 
 ZMap se maneja distinto a masscan: menos flags sueltos y más **módulos enchufables**. La sonda que se envía, el formato de salida y los campos que se emiten son piezas intercambiables, y esa modularidad es lo que lo hace útil para investigación reproducible.
 

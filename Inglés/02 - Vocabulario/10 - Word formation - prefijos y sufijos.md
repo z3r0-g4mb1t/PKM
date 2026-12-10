@@ -8,7 +8,6 @@ Nota previa: "[[09 - Ropa y descripción física y personalidad]]"
 Nota siguiente: "[[11 - Colocaciones y expresiones frecuentes]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La formación de palabras (*word formation*) multiplica tu vocabulario: de una raíz sacas el nombre, el verbo, el adjetivo y el adverbio</mark>. Cae en las partes 5 y 6 del reading.
 

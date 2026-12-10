@@ -9,7 +9,6 @@ Nota previa: "[[04 - Denegación de servicio (DoS) y Batching]]"
 Nota siguiente: "[[06 - Detección, evasión y prevención de GraphQL]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 Hasta ahora solo hemos **leído** datos. Las <mark style="background: #ADCCFFA6;">**mutations** son las queries de GraphQL que **modifican** datos del servidor</mark>: crear, actualizar o borrar objetos. Son el equivalente a los `POST`/`PUT`/`DELETE` de REST, y un terreno directo para escalar privilegios.
 

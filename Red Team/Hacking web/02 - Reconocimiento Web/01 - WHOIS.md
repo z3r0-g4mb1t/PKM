@@ -30,19 +30,26 @@ Los <mark style="background: #ADCCFFA6;">campos de mayor valor ofensivo</mark> n
 `WHOIS` aporta tres lecturas útiles durante una evaluación:
 
 - **Infraestructura de red**: los `name servers` y las IPs asociadas dan pistas sobre <mark style="background: #FFB86CA6;">dónde se aloja el objetivo</mark>. Servidores DNS propios (`a.ns.facebook.com`) indican que la organización gestiona su propia infraestructura; servidores de un proveedor compartido apuntan a *hosting* gestionado.
-- **Antigüedad y legitimidad**: una `Creation Date` lejana y una `Expiry Date` a años vista sugieren un dominio establecido. <mark style="background: #FFB86CA6;">Un dominio registrado hace tres días, con registrante oculto y `name servers` de un *bulletproof hoster*, es una señal inequívoca de infraestructura maliciosa</mark> (phishing, C2) — útil tanto en *threat intel* como para descartar señuelos.
+- **Antigüedad y legitimidad**: una `Creation Date` lejana y una `Expiry Date` a años vista sugieren un dominio establecido. <mark style="background: #FFB86CA6;">Un dominio registrado hace tres días, con registrante oculto y `name servers` de un `bulletproof hoster`, es una señal inequívoca de infraestructura maliciosa</mark> (phishing, C2) — útil tanto en *threat intel* como para descartar señuelos.
 - **Análisis histórico**: servicios como *WhoisFreaks*, *SecurityTrails* o *WhoisXMLAPI* <mark style="background: #FFB86CA6;">guardan registros `WHOIS` antiguos</mark>. Permiten ver cómo cambió la propiedad o los contactos **antes** de que se aplicara la redacción de privacidad.
 
 # Cómo funciona el protocolo
 
-`WHOIS` es un protocolo de texto plano que opera sobre `TCP/43`. El cliente abre una conexión al servidor `WHOIS`, envía el nombre del recurso (un dominio, una IP) terminado en `CRLF` y recibe la respuesta como texto libre. Esa simplicidad explica su mayor defecto: <mark style="background: #FFB8EBA6;">no hay un formato estandarizado de salida</mark>, así que <mark style="background: #ADCCFFA6;">cada registro y cada *registrar* devuelven los campos con etiquetas y orden distintos</mark> —razón por la que parsear `whois` a mano es frágil y `RDAP` (más abajo) lo reemplaza—.
+`WHOIS` es un protocolo de texto plano que opera sobre `TCP/43`. El cliente abre una conexión al servidor `WHOIS`, envía el nombre del recurso (un dominio, una IP) terminado en `CRLF` y recibe la respuesta como texto libre. Esa simplicidad explica su mayor defecto: <mark style="background: #FFB8EBA6;">no hay un formato estandarizado de salida</mark>, así que <mark style="background: #ADCCFFA6;">cada registro y cada registrar devuelven los campos con etiquetas y orden distintos</mark> —razón por la que parsear `whois` a mano es frágil y `RDAP` (más abajo) lo reemplaza—.
 
 La consulta además suele dar **dos saltos**, según el modelo del registro:
 
 - **Thin WHOIS**: el *registry* del TLD (p. ej. Verisign para `.com`) solo guarda qué *registrar* gestiona el dominio y a qué servidor `WHOIS` preguntar. La salida incluye un `Registrar WHOIS Server`, y el cliente `whois` hace un segundo *referral* a ese servidor para obtener los datos completos. Es el caso de `.com` y `.net`.
 - **Thick WHOIS**: el *registry* almacena **todos** los datos de registro y los devuelve en una sola consulta. Es el caso de `.org` y muchos TLD modernos.
 
-<mark style="background: #8000E1A6;">El modelo *thin* implica que un mismo dominio puede dar respuestas distintas según a qué servidor preguntes</mark>: el del *registry* es más escueto que el del *registrar*. <mark style="background: #FF5582A6;">Si una consulta te devuelve poca información, fuerza el servidor</mark> del *registrar* con `whois -h <servidor> <dominio>`.
+El modelo *thin* <mark style="background: #FFB86CA6;">implica que un mismo dominio puede dar respuestas distintas según a qué servidor preguntes</mark>: el del *registry* es más escueto que el del *registrar*. <mark style="background: #FF5582A6;">Si una consulta te devuelve poca información, fuerza el servidor</mark> del *registrar* con `whois -h <servidor> <dominio>`.
+
+> [!faq] **Registry** - **Registrar** - **Registrant**
+> |**Término**|**Significado**|**Ejemplo**|
+|---|---|---|
+|*Registry*|Entidad que administra una extensión de dominio y mantiene su registro central.|Verisign administra `.com`.|
+|*Registrar*|Empresa a través de la cual una persona o empresa registra un dominio.|GoDaddy, Namecheap.|
+|*Registrant*|Persona u organización que ha registrado el dominio; es decir, su titular.|Una empresa propietaria de `example.com`.|
 
 # `whois` en la práctica
 
@@ -71,7 +78,7 @@ $ whois facebook.com
    Registrant Name: Domain Admin
 ```
 
-Cómo leer esta salida:
+**Cómo leer** esta salida:
 
 - **Registro**: `RegistrarSafe, LLC`, alta en 1997, caducidad en 2033 → dominio veterano y legítimo.
 - **Propietario**: `Meta Platforms, Inc.` como organización y `Domain Admin` como contacto. Coherente con un activo corporativo grande.
@@ -88,7 +95,7 @@ HTB presenta `WHOIS` como vía para identificar personal clave (nombres, correos
 > [!warning]+ La redacción de datos rompió el WHOIS clásico
 > Desde el `GDPR` (2018), <mark style="background: #FF5582A6;">ICANN obliga a redactar los datos personales del registrante en la mayoría de dominios</mark>. Hoy verás `REDACTED FOR PRIVACY` o el genérico de un servicio de privacidad (`Domains By Proxy`, `Whois Privacy`) en lugar del contacto real. La <mark style="background: #ADCCFFA6;">información de personas rara vez está disponible directamente</mark>; lo que sigue siendo fiable son `name servers`, fechas, `registrar`, `ASN` y el estado del dominio.
 
-El sucesor técnico de `WHOIS` es <mark style="background: #ADCCFFA6;">`RDAP` (Registration Data Access Protocol): el mismo dato de registro servido en `JSON` estructurado y estandarizado</mark> (las consultas públicas son anónimas igual que en `whois`; la autenticación de `RDAP` es opcional, solo para acceso a datos no públicos). <mark style="background: #FF5582A6;">ICANN fijó el *sunset* de los requisitos de `WHOIS` (puerto 43) para los gTLD el **28 de enero de 2025**, con la excepción de `.com`, `.name` y `.post`, que **siguen obligados a ofrecer WHOIS**</mark>. Así que en 2026 `RDAP` es la fuente primaria —no solo "lo cómodo para scripting"—, pero <mark style="background: #FFB8EBA6;">el apagado del puerto 43 es **gradual**</mark>: en muchos gTLD (y en `.com`, el TLD más grande) `whois` aún responde, y los `ccTLD` van por su cuenta. En la práctica: usa `RDAP` por defecto, pero no descartes `whois` como *fallback`. Donde `whois` devuelve texto libre que varía por registro, `RDAP` devuelve un objeto parseable. Al ser un protocolo [[01-APIs REST (principios y características)|REST]], la forma más directa de consultar recursos es <mark style="background: #FFB8EBA6;">mediante peticiones web</mark>. El servicio `rdap.org` funciona como un _bootstrap_, <mark style="background: #FFB86CA6;">redirigiendo tu petición automáticamente al servidor autoritativo correcto sin que tengas que adivinarlo</mark>.
+El sucesor técnico de `WHOIS` es <mark style="background: #ADCCFFA6;">`RDAP` (Registration Data Access Protocol): el mismo dato de registro servido en `JSON` estructurado y estandarizado</mark> (las consultas públicas son anónimas igual que en `whois`; la autenticación de `RDAP` es opcional, solo para acceso a datos no públicos). <mark style="background: #FF5582A6;">ICANN fijó el sunset de los requisitos de `WHOIS` (puerto 43) para los gTLD el 28 de enero de 2025, con la excepción de `.com`, `.name` y `.post`, que siguen obligados a ofrecer WHOIS</mark>. Así que en 2026 `RDAP` es la fuente primaria —no solo "lo cómodo para scripting"—, pero <mark style="background: #FFB8EBA6;">el apagado del puerto 43 es gradual</mark>: en muchos gTLD (y en `.com`, el TLD más grande) `whois` aún responde, y los `ccTLD` van por su cuenta. En la práctica: usa `RDAP` por defecto, pero no descartes `whois` como *fallback*. Donde `whois` devuelve texto libre que varía por registro, `RDAP` devuelve un objeto parseable. Al ser un protocolo [[01-APIs REST (principios y características)|REST]], la forma más directa de consultar recursos es <mark style="background: #FFB8EBA6;">mediante peticiones web</mark>. El servicio `rdap.org` funciona como un _bootstrap_, <mark style="background: #FFB86CA6;">redirigiendo tu petición automáticamente al servidor autoritativo correcto sin que tengas que adivinarlo</mark>.
 
 Para *scripting* y recon automatizado, prefiere `RDAP`: no tienes que parsear formatos distintos por cada TLD.
 
@@ -108,7 +115,7 @@ curl -s https://rdap.org/autnum/32934 | jq .
 ```
 
 ## Alternativa: Cliente CLI nativo
-Si se prefiere una <mark style="background: #ADCCFFA6;">vista en la terminal sin tener que parsear el JSON</mark> con `jq`, se puede instalar el cliente oficial de línea de comandos, que procesa el *JSON* y lo presenta de forma legible (similar al `whois` clásico).
+Si se prefiere una <mark style="background: #ADCCFFA6;">vista en la terminal sin tener que parsear el JSON</mark> con `jq`, se puede instalar el cliente oficial de línea de comandos, que procesa el *JSON* y <mark style="background: #FFB8EBA6;">lo presenta de forma legible</mark> (similar al `whois` clásico).
 ```bash
 sudo apt update && sudo apt install rdap -y
 ```
@@ -182,7 +189,7 @@ curl -s https://rdap.org/domain/facebook.com | jq -r '.entities[] | .roles[]'
 
 ### Alternativas modernas al Reverse WHOIS
 Si tu objetivo es mapear infraestructura relacionada o descubrir activos pertenecientes a un mismo objetivo, estas <mark style="background: #FFB86CA6;">técnicas suelen superar al WHOIS moderno</mark>:
-1. **Certificate Transparency (CT) Logs:** <mark style="background: #ADCCFFA6;">Buscar certificados *SSL*/*TLS* emitidos para un dominio o organización</mark> (vía _crt.sh_ o _Censys_). <mark style="background: #FFB8EBA6;">Revela subdominios y dominios agrupados en el mismo certificado</mark> **San** (*Subject Alternative Name*).
+1. **Certificate Transparency (CT) Logs:** <mark style="background: #ADCCFFA6;">Buscar certificados SSL/TLS emitidos para un dominio o organización</mark> (vía _crt.sh_ o _Censys_). <mark style="background: #FFB8EBA6;">Revela subdominios y dominios agrupados en el mismo certificado</mark> **San** (*Subject Alternative Name*).
 2. **Passive DNS:** Mapear <mark style="background: #FFB8EBA6;">qué dominios han resuelto históricamente a las mismas direcciones IP</mark>.
 3. **Favicon / JARM Fingerprinting:** Agrupar servidores o aplicaciones web que comparten el <mark style="background: #FFB8EBA6;">mismo hash de icono</mark> (_favicon_) o la <mark style="background: #FFB8EBA6;">misma huella TLS</mark> (_JARM_).
 

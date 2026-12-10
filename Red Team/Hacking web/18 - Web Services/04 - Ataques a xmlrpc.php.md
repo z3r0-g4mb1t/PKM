@@ -9,7 +9,6 @@ Nota previa: "[[03 - Command Injection en Web Services]]"
 Nota siguiente: "[[05 - Detección y evasión en Web Services]]"
 Area: "[[Web Services.base|Web Services]]"
 ---
----
 
 `xmlrpc.php` de WordPress es un **web service XML-RPC**: transmite datos con XML sobre HTTP. Que esté habilitado <mark style="background: #FFB8EBA6;">no es una vulnerabilidad en sí</mark>, pero según los métodos que exponga, facilita enumeración y explotación. Aquí lo tratamos como superficie de web service; la fuerza bruta de login vía xmlrpc está en [[02 - Login y fuerza bruta en WordPress]].
 

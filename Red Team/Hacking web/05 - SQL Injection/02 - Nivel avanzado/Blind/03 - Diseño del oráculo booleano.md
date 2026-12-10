@@ -9,7 +9,6 @@ Nota previa: "[[02 - Identificar SQLi basada en booleanos]]"
 Nota siguiente: "[[04 - Extracción de datos boolean-based]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 Confirmada la inyección [[02 - Identificar SQLi basada en booleanos|boolean-based]], el siguiente paso es construir un **oráculo**: una función a la que le pasamos una condición SQL y nos devuelve `True` o `False` según cómo responda la aplicación. <mark style="background: #ADCCFFA6;">El oráculo es la abstracción central de toda blind SQLi</mark>: una vez que funciona, extraer datos es cuestión de hacerle las preguntas correctas.
 

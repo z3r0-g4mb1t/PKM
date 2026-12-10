@@ -9,7 +9,6 @@ Nota previa: "[[03 - Exfiltración de datos y explotación ciega]]"
 Nota siguiente: "[[05 - Arsenal de herramientas LDAP]]"
 Area: "[[LDAP Injection.base|LDAP Injection]]"
 ---
----
 
 Como en el resto de inyecciones, lo que marca la diferencia es explotar **a pesar de los filtros**. En LDAP hay dos capas: el **filtro de aplicación** (que suele bloquear el comodín o escapar caracteres) y el **WAF**. La metodología es la de siempre: identificar qué se bloquea y sustituirlo.
 

@@ -9,7 +9,6 @@ Nota previa: "[[05 - Validación de tipo - Content-Type y magic bytes]]"
 Nota siguiente: "[[07 - Vectores avanzados - procesamiento, ZIP Slip y race conditions]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 No siempre logramos un upload arbitrario. Cuando el filtro es sólido y <mark style="background: #ADCCFFA6;">solo admite un tipo concreto —típicamente imágenes—, el fichero "permitido" sigue siendo un arma</mark>. Un `SVG` transporta XSS, XXE o SSRF; una imagen real con código incrustado (un *polyglot*) supera la validación de contenido; los metadatos EXIF llevan payloads. <mark style="background: #FFB86CA6;">En aplicaciones modernas que sirven los uploads desde un bucket sin intérprete, estos vectores —no el `.php` directo— son a menudo el único camino real.</mark> Por eso fuzzear qué extensiones se aceptan no es opcional: define el arsenal disponible.
 
@@ -86,7 +85,7 @@ $ exiftool -Comment='<?php system($_GET["cmd"]); __halt_compiler(); ?>' real.jpg
 
 <mark style="background: #8000E1A6;">`__halt_compiler()` corta el parseo de PHP tras el payload, evitando que los bytes binarios de la imagen generen errores.</mark>
 
-- **PHAR/JPEG** (POST-2019): un fichero que es JPEG válido *y* archivo PHAR con una *gadget chain* serializada. Generado con [`phpggc --phar-jpeg`](https://github.com/ambionics/phpggc), dispara **deserialización** cuando cualquier función de fichero recibe la ruta con el wrapper `phar://`. La deserialización **automática** vía funciones de fichero se desactivó en PHP 8.0 (en 8.0+ solo queda la ruta explícita `Phar::getMetadata()`). Enlaza con la futura nota de [[Deserialización PHP|deserialización]].
+- **PHAR/JPEG** (POST-2019): un fichero que es JPEG válido *y* archivo PHAR con una *gadget chain* serializada. Generado con [`phpggc --phar-jpeg`](https://github.com/ambionics/phpggc), dispara **deserialización** cuando cualquier función de fichero recibe la ruta con el wrapper `phar://`. La deserialización **automática** vía funciones de fichero se desactivó en PHP 8.0 (en 8.0+ solo queda la ruta explícita `Phar::getMetadata()`). Enlaza con la futura nota de [[Deserialización.base|deserialización]].
 
 El polyglot pasa la validación porque empieza con una imagen estructuralmente correcta; **ejecuta** si después conseguimos que se sirva como `.php` (vía [[03 - Bypass de blacklist de extensiones|.htaccess]] o doble extensión) o que se invoque por `phar://`.
 

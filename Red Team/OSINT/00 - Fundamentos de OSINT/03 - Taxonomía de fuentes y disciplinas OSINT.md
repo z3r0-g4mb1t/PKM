@@ -8,7 +8,6 @@ Nota previa: "[[02 - Pasivo, semipasivo y activo - el gradiente de huella]]"
 Nota siguiente: "[[04 - Marco legal y ético del OSINT]]"
 Area: "[[Fundamentos OSINT.base|Fundamentos OSINT]]"
 ---
----
 
 OSINT no es una técnica, es un **método aplicado a muchos tipos de fuente**. Para no perderse conviene un mapa en dos ejes: **qué disciplina** (según el tipo de fuente) y **qué nivel de accesibilidad** tiene esa fuente. Y, cruzándolo todo, un sistema para calificar **cuánto te puedes fiar** de lo que encuentres.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a la explotación XSS avanzada]]"
 Nota siguiente: "[[02 - Enumeración de APIs internas]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 Con control total sobre la sesión de la víctima, el XSS puede disparar **cualquier** funcionalidad de la aplicación en su nombre. Los dos abusos directos: tomar su cuenta y encadenar con otra vulnerabilidad accesible solo desde su contexto.
 

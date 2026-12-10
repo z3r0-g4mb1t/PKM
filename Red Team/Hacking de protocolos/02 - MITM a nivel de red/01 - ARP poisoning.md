@@ -9,7 +9,6 @@ Nota previa: "[[00 - Ponerse en el camino - routing, NAT y forwarding]]"
 Nota siguiente: "[[02 - DHCP spoofing y rogue DHCP]]"
 Area: "[[MITM de red.base|MITM de red]]"
 ---
----
 
 En una LAN Ethernet, para enviar un paquete IP a un vecino hace falta su MAC. `ARP` ([RFC 826](https://datatracker.ietf.org/doc/html/rfc826), de **1982**) resuelve esa correspondencia, y lo hace con una propiedad que hoy es indefendible: <mark style="background: #FF5582A6;">no tiene ningún tipo de autenticación</mark>. Cualquier nodo puede afirmar cualquier IP, y los demás lo creen.
 

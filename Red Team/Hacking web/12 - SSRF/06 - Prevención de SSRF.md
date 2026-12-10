@@ -10,7 +10,6 @@ Nota previa: "[[05 - Evasión de defensas SSRF]]"
 Nota siguiente: "[[07 - Arsenal de herramientas SSRF]]"
 Area: "[[SSRF.base|SSRF]]"
 ---
----
 
 Prevenir la SSRF se ataca en **dos capas**: la aplicación (qué se permite pedir) y la red (qué puede salir del servidor). Ninguna basta por sí sola; la defensa robusta las combina —y conoce el *gotcha* que tumba la mayoría de implementaciones ingenuas: el **DNS rebinding**—.
 

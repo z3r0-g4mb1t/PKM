@@ -9,7 +9,6 @@ Nota previa: "[[Propiedades y estado en React]]"
 Nota siguiente: "[[Consumo de APIs REST con axios]]"
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">React Router es la librería de enrutado del cliente: asocia rutas (URLs) a los componentes y páginas que la aplicación renderiza según dónde se encuentre el usuario.</mark>
 

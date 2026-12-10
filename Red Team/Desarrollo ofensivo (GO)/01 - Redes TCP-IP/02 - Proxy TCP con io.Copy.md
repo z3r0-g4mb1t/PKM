@@ -9,7 +9,6 @@ Nota previa: "[[01 - Escáner TCP - de secuencial a concurrente]]"
 Nota siguiente: "[[03 - Reimplementar Netcat - ejecución remota]]"
 Area: "[[Redes TCP-IP.base|Redes TCP-IP]]"
 ---
----
 
 Del lado cliente (`net.Dial`) al lado servidor: un **proxy TCP** que relaya tráfico entre dos conexiones. Es la base del *port forwarding* — saltar controles de egress, pivotar a redes segmentadas — y en Go se reduce a `net.Listen` + `net.Dial` unidos por una función: `io.Copy`. Toda la potencia viene de las interfaces de la nota [[10 - Interfaces]].
 

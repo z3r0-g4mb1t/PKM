@@ -11,7 +11,6 @@ Nota previa: "[[06 - Evasión de filtros y WAF en XPath]]"
 Nota siguiente: "[[08 - Prevención de XPath Injection]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 La explotación manual de XPath —oráculo, `schema walking`, extracción carácter a carácter— es inviable a mano contra un objetivo real. El tooling automatiza la detección y la extracción; el estándar de facto es **XCat**.
 

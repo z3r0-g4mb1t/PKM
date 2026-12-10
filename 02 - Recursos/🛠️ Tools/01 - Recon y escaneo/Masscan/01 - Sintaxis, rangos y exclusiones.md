@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a masscan y el escaneo stateless]]"
 Nota siguiente: "[[02 - Rendimiento - rate, adaptador y transmisión]]"
 Area: "[[Masscan.base|Masscan]]"
 ---
----
 
 La interfaz de masscan imita a la de Nmap lo justo para confundir. Esta nota fija la sintaxis real y, sobre todo, el mecanismo de **exclusión**, que en un pentest con *scope* firmado no es una comodidad sino la barrera que evita escanear a un tercero.
 

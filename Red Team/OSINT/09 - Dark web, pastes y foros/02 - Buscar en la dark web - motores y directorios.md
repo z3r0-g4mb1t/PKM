@@ -8,7 +8,6 @@ Nota previa: "[[01 - Acceso y OPSEC en Tor]]"
 Nota siguiente: "[[03 - Monitorización y el ángulo CTI]]"
 Area: "[[Dark web OSINT.base|Dark web OSINT]]"
 ---
----
 
 No hay un Google de la dark web: los servicios ocultos no se indexan bien, cambian de dirección y muchos duran poco. Descubrir fuentes es un problema en sí mismo, resuelto con una mezcla de motores, directorios y feeds especializados — la mayoría consultables desde clearnet.
 

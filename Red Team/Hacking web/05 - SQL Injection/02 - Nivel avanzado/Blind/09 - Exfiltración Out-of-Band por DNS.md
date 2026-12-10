@@ -9,7 +9,6 @@ Nota previa: "[[08 - Extracción de datos time-based]]"
 Nota siguiente: "[[10 - MSSQL ejecución de comandos con xp_cmdshell]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 La extracción [[05 - Optimización de la extracción|boolean]] y [[08 - Extracción de datos time-based|time-based]] son lentas: miles de peticiones para una sola tabla. La exfiltración **out-of-band (OOB)** invierte el enfoque: <mark style="background: #ADCCFFA6;">en lugar de leer la respuesta, se obliga al servidor a enviar el dato a un canal externo que controlamos —típicamente una petición DNS—</mark>. En el caso ideal, exfiltra un dato entero en **una sola petición**.
 

@@ -9,7 +9,6 @@ Nota previa: "[[16 - Herramientas y prevención de HTTP2 Downgrading]]"
 Nota siguiente: "[[18 - Desync a nivel de conexión - 0.CL, CL.0 y el doble desync]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 El [[06 - Introducción a HTTP Request Smuggling|smuggling clásico]] (CL.TE/TE.CL) tiene un requisito que lo limita: necesita una **conexión keep-alive compartida** entre un front-end y un back-end, y que las peticiones de varias víctimas viajen por ese mismo socket. Sin proxy intermedio —un servidor que habla HTTP directamente con el cliente— no hay socket compartido y el ataque "no aplica". <mark style="background: #ADCCFFA6;">El **client-side desync (CSD)** rompe esa limitación: la desincronización se provoca en la conexión entre el **navegador de la víctima** y el servidor, no entre dos servidores</mark>. Es la contribución de James Kettle en *Browser-Powered Desync Attacks* (2022) y es lo que convierte el smuggling de un bug de infraestructura en un bug entregable desde una página web.
 

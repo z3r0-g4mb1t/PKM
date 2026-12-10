@@ -8,7 +8,6 @@ Nota previa: "[[06 - WPA3-SAE - fuerza bruta online y sus límites]]"
 Nota siguiente: "[[08 - WPA2-Enterprise, evil twin y robo de credenciales]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Cuando el reconocimiento encuentra un cliente buscando una red **que ya no existe** —el caso de `StarLight-INT` en el escenario guía—, no hay AP que atacar: hay un dispositivo dispuesto a conectarse a quien responda con ese nombre. <mark style="background: #ADCCFFA6;">Ese es el hueco que explotan KARMA y MANA</mark>.
 

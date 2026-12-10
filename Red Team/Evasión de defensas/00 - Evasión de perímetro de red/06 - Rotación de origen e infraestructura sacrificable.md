@@ -9,7 +9,6 @@ Nota previa: "[[05 - DPI, inspección TLS y blending de tráfico]]"
 Nota siguiente: "[[07 - Low-and-slow y evasión de umbrales]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 Todas las notas anteriores tratan **cómo** mandas el paquete. Esta trata **desde dónde**. <mark style="background: #ADCCFFA6;">La infraestructura de ataque es parte del ataque</mark>: la IP de origen es tu identidad ante el defensor, y si operas todo desde una sola dirección, le regalas dos regalos —la correlación (todo lo tuyo cae junto) y el punto único de bloqueo (te corta una vez y estás fuera)—. El diseño de la infraestructura es lo que decide cuánto le cuesta al defensor ambas cosas.
 

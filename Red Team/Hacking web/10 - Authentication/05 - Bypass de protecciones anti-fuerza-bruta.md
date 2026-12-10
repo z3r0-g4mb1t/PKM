@@ -9,7 +9,6 @@ Nota previa: "[[04 - Fuerza bruta de códigos 2FA y MFA]]"
 Nota siguiente: "[[06 - Credenciales por defecto]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 Toda la fuerza bruta de las notas anteriores choca con dos defensas: **rate limiting** y **CAPTCHA**. Ambas se implementan mal con frecuencia. El catálogo completo de evasión vive en [[05 - Defensas y evasión|Brute Forcing]]; aquí están los dos fallos clásicos en el contexto de autenticación, con sus instancias reales.
 

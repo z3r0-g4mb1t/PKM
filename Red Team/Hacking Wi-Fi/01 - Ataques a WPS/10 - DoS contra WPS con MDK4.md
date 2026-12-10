@@ -8,7 +8,6 @@ Nota previa: "[[09 - Push Button Configuration y sus abusos]]"
 Nota siguiente: "[[11 - Detección y evasión de ataques WPS]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 Hay dos clases de bloqueo WPS: el **temporal**, que expira solo y se sortea con las pausas de reaver ([[04 - APs con bloqueo y rate limiting]]), y el que **exige reiniciar el AP**. Contra el segundo, la única vía técnica es provocar ese reinicio.
 

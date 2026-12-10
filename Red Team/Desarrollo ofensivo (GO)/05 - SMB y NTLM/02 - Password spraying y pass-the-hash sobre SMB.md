@@ -9,7 +9,6 @@ Nota previa: "[[01 - Codificación binaria a medida - reflection y struct tags]]
 Nota siguiente: "[[03 - NTLM - cálculo y cracking del hash]]"
 Area: "[[SMB y NTLM.base|SMB y NTLM]]"
 ---
----
 
 Autenticarse contra SMB es la base de dos ataques clásicos de Active Directory: el **password spraying** (probar una contraseña contra muchos usuarios) y el **pass-the-hash** (autenticarse con el hash NTLM sin conocer la contraseña). Ambos usan la misma API —el `NTLMInitiator` de `go-smb2` (nota [[00 - SMB en Go - usar go-smb2]])— cambiando solo qué credencial le das. La metodología de pentest a fondo vive en Red Team; aquí, cómo se construyen las herramientas en Go.
 

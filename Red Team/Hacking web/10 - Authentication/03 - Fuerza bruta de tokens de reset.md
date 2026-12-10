@@ -9,7 +9,6 @@ Nota previa: "[[02 - Fuerza bruta de contraseñas en el login]]"
 Nota siguiente: "[[04 - Fuerza bruta de códigos 2FA y MFA]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 El flujo de "olvidé mi contraseña" es a menudo el eslabón más débil de la autenticación: <mark style="background: #ADCCFFA6;">permite cambiar la contraseña **sin conocerla**, apoyándose en un token de un solo uso enviado por email o SMS</mark>. Si ese token es débil, se fuerza o se predice, y el resultado es un account takeover directo. Esta nota ataca el **valor** del token; los fallos de **lógica** del reset (host header, fuga por Referer) van en [[07 - Reset de contraseña vulnerable]].
 

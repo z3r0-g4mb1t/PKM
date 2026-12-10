@@ -9,7 +9,6 @@ Nota previa: "[[003 - SCRUM]]"
 Nota siguiente: "[[005 - Gestión de Riesgos en Proyectos Software]]"
 Area: "[[GPSI.base|GPSI]]"
 ---
----
 
 > [!abstract]+ Tema con ejercicio práctico
 > Este es el único tema con ejercicio práctico en el examen: **calcular los Puntos de Función sin ajustar (PFSA)** de una aplicación a partir de sus requisitos. La teoría de estimación es el contexto; el método de Puntos de Función y su aplicación son lo que se evalúa. **Guía de resolución paso a paso**: [[004.0 - Guía para resolver ejercicios de Puntos de Función]]. Ejercicios resueltos: [[004.1 - Ejercicio PF - Eventos fantásticos]] y [[004.2 - Ejercicio PF - Hospital COVID-19]].

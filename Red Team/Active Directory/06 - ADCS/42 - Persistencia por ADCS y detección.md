@@ -11,7 +11,6 @@ Nota previa: "[[41 - Mapeo débil y ESCs modernos (ESC9-ESC16)]]"
 Nota siguiente: "[[43 - Acceso privilegiado]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
----
 
 AD CS no es solo escalada: es **persistencia de primera**. Un certificado sobrevive al cambio de contraseña, y la clave privada de la CA permite forjar certificados de cualquiera indefinidamente. Esta nota cierra el sub-tema con las técnicas de persistencia (*THEFT* y *DPERSIST* en la nomenclatura de SpecterOps) y la telemetría de todo el tema.
 

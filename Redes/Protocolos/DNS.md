@@ -6,7 +6,6 @@ Descripción: "DNS de 0: la base de datos jerárquica y distribuida que resuelve
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`DNS` (*Domain Name System*) es la base de datos **jerárquica y distribuida** que traduce nombres de dominio a direcciones IP</mark> —y a bastante más: servidores de correo (`MX`), servicios (`SRV`), texto (`TXT`)—. No existe una base central: la información está repartida entre millones de servidores que se delegan autoridad unos a otros. Es la guía telefónica de Internet, y para un atacante, un mapa de la infraestructura del objetivo.
 

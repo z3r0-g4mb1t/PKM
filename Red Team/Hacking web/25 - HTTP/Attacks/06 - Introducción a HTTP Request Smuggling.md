@@ -10,7 +10,6 @@ Nota previa: "[[05 - Prevención y herramientas de CRLF]]"
 Nota siguiente: "[[07 - CL.TE]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 El **HTTP Request Smuggling** (o **Desync Attack**) explota una <mark style="background: #ADCCFFA6;">discrepancia entre un **front-end** (proxy inverso, caché, WAF) y un **back-end** (servidor web) al parsear la **misma** petición HTTP</mark>. Es el ataque más potente del path: permite comprometer a **otros usuarios** y saltar WAFs. Exige entender bien `TCP` y [[HTTP]], porque el bug vive en cómo cada sistema decide **dónde termina** una petición.
 

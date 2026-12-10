@@ -9,7 +9,6 @@ Nota previa: "[[07 - Reset de contraseña vulnerable]]"
 Nota siguiente: "[[09 - Bypass de autenticación - modificación de parámetros]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 Las notas anteriores rompen la autenticación adivinando algo. El bypass la **rodea**: <mark style="background: #ADCCFFA6;">accede al recurso protegido sin pasar por el login</mark>. La forma más directa es pedir el recurso protegido desde un contexto no autenticado y ver si la app lo entrega igualmente.
 

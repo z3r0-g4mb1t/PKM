@@ -9,7 +9,6 @@ Nota previa: "[[09 - Bypass de referencias codificadas]]"
 Nota siguiente: "[[11 - Encadenamiento de IDOR]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Hasta ahora el IDOR nos daba **lectura** de ficheros. Pero también vive en **funciones y APIs**, donde permite <mark style="background: #FFB86CA6;">ejecutar acciones como otro usuario</mark>: cambiar su información, resetear su contraseña, comprar con su tarjeta. Es el salto de *Information Disclosure* a *Insecure Function Calls*.
 

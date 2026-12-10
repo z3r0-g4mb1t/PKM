@@ -8,7 +8,6 @@ Nota previa: "[[04 - Evil twin y portales hostiles]]"
 Nota siguiente: "[[06 - WPA3-SAE - fuerza bruta online y sus límites]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El modo transición existe para no dejar tirados a los clientes que sólo hablan WPA2, y al hacerlo devuelve toda la superficie de ataque que WPA3 eliminaba</mark>. Es el fallo más rentable contra WPA3 y, en la práctica, el estado por defecto de casi todos los despliegues.
 

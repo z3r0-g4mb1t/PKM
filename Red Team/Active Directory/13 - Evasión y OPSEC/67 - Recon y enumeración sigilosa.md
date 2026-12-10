@@ -10,7 +10,6 @@ Nota previa: "[[66 - OPSEC en AD - el modelo de detección y el mindset]]"
 Nota siguiente: "[[68 - OPSEC de Kerberos]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
 ---
----
 
 El reconocimiento es la fase **más barata de arruinar y la más fácil de hacer bien**: casi todo el ruido de un engagement de AD sale de recolecciones masivas lanzadas sin pensar. Y es lo primero que modela MDI, precisamente porque el recon precede a todo. La enumeración LDAP fina (filtros, paginación, `SD_FLAGS`, eventos `1644`/`4662`) ya está en [[17 - Detección y evasión de la enumeración LDAP]]; esta nota es la visión AD-completa: BloodHound, sesiones, ritmo y las alertas concretas que hay que no despertar.
 

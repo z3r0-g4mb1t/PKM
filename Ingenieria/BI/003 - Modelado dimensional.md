@@ -9,7 +9,6 @@ Nota previa: "[[002 - Implantación de sistemas BI]]"
 Nota siguiente:
 Area: "[[Inteligencia del negocio.base|Inteligencia del negocio]]"
 ---
----
 
 # 1. Introducción y conceptos generales
 El modelado dimensional es una <mark style="background: #FFB86CA6;">técnica de diseño lógico</mark> para **Sistemas de BI y DW**, específicamente adecuada para implementaciones **ROLAP** (*Relational OLAP*). A diferencia del **modelo E-R** (normalizado) usado en <mark style="background: #FFB8EBA6;">OLTP para transacciones rápidas</mark>, el <mark style="background: #ADCCFFA6;">dimensional busca **rendimiento en consultas** y facilidad de análisis.</mark>

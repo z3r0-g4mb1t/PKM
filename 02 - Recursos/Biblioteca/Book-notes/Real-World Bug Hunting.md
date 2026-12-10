@@ -14,7 +14,6 @@ Estado: Completado
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 
 # Real-World Bug Hunting
 

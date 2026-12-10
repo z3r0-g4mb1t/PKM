@@ -9,7 +9,6 @@ Nota previa: "[[03 - Cifrado asimétrico - RSA con OAEP y PSS]]"
 Nota siguiente: "[[05 - Brute-forcing RC2 concurrente]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 En el TLS normal solo el cliente verifica al servidor. En la **autenticación mutua** (mTLS) <mark style="background: #ADCCFFA6;">ambos extremos se autentican con certificados</mark>: cada uno tiene su par de claves, intercambian los certificados (públicos) y validan al otro. Es la aplicación directa del [[03 - Cifrado asimétrico - RSA con OAEP y PSS|asimétrico]], y en ofensiva es la base de un canal C2 que resiste interceptación. Los fundamentos de TLS y PKI están en [[00 - Introducción a HTTPS y TLS]] y [[01 - Infraestructura de Clave Pública (PKI)]]; aquí, el mTLS en Go.
 

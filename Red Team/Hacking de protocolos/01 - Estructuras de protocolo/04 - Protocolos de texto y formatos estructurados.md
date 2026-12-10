@@ -9,7 +9,6 @@ Nota previa: "[[03 - Formatos binarios estructurados]]"
 Nota siguiente: "[[05 - Codificación de binario en texto]]"
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
 ---
----
 
 Cuando lo que se transporta es fundamentalmente texto —correo, mensajería, noticias, la web— tiene sentido que el protocolo también lo sea: se depura con `telnet`, se lee sin herramientas y se extiende sin recompilar nada. El precio es que **delimitar deja de ser exacto y pasa a ser interpretativo**, y ahí nacen la mayoría de sus vulnerabilidades.
 

@@ -10,7 +10,6 @@ Nota previa: "[[10 - Ataques a tokens de sesión]]"
 Nota siguiente: "[[12 - Arsenal de herramientas para autenticación]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 Las notas anteriores son técnicas sueltas. Esta es el **método**: cómo recorrer toda la superficie de autenticación de una app de forma sistemática para no dejarte ningún vector, y qué señales delatan estos ataques desde el lado defensor. Es la guía que sigues con cada login que auditas, alineada con [OWASP WSTG — Authentication Testing](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/04-Authentication_Testing/).
 

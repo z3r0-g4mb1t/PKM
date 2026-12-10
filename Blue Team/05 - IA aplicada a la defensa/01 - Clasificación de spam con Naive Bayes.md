@@ -9,7 +9,6 @@ Nota previa: "[[00 - Machine learning aplicado a la defensa]]"
 Nota siguiente: "[[02 - Preprocesamiento de texto y extracción de features]]"
 Area: "[[IA defensiva.base|IA defensiva]]"
 ---
----
 
 El filtrado de spam es el caso de uso más antiguo del ML en seguridad y sigue siendo el mejor punto de entrada: el problema está bien definido, hay datos etiquetados disponibles y el algoritmo —[[06 - Naive Bayes]]— es lo bastante simple como para poder razonar sobre cada decisión que toma.
 

@@ -8,7 +8,6 @@ Nota previa: "[[00 - Recursos externos para practicar]]"
 Nota siguiente: ""
 Area: "[[Recursos y práctica.base|Recursos y práctica]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un simulacro en condiciones reales te dice, mejor que ninguna sensación, si ya estás listo</mark>. Sin cronómetro y sin corregir con criterio, el estudio va a ciegas.
 

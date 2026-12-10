@@ -9,7 +9,6 @@ Nota previa: "[[15 - Defensa en .NET - TypeNameHandling y SerializationBinder]]"
 Nota siguiente: "[[17 - Arsenal de deserialización en lenguajes compilados]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 En un lab, lanzar `CommonsCollections6 'id'` funciona y se acabó. En real hay EDR en el servidor de aplicaciones, un WAF delante y logging de la JVM/CLR. Esta nota es el eje de detección/evasión del sub-tema: qué huellas deja el ataque y qué técnicas siguen siendo silenciosas hoy — <mark style="background: #FFB86CA6;">la misma tesis que en el resto del vault: deformar el payload está muerto; parecerse a lo legítimo sigue vivo</mark>.
 

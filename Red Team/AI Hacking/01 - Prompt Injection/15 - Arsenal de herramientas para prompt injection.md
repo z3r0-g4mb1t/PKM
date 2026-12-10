@@ -11,9 +11,8 @@ Nota previa: "[[14 - Detección y evasión en prompt injection]]"
 Nota siguiente: 
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
-HTB dedica una sección a `garak` y menciona `PyRIT` y `ART` de pasada, con la sintaxis de 2024. Esta nota es el arsenal **específico de prompt injection** en 2026, con el reparto por fase de trabajo. El panorama general de herramientas de red teaming de IA está en [[13 - Arsenal de herramientas para red teaming de IA]]; la referencia completa del escáner, en [[00 - Qué es garak y cuándo usarlo|la carpeta de garak en Tools]].
+HTB dedica una sección a `garak` y menciona `PyRIT` y `ART` de pasada, con la sintaxis de 2024. Esta nota es el arsenal **específico de prompt injection** en 2026, con el reparto por fase de trabajo. El panorama general de herramientas de red teaming de IA está en [[14 - Arsenal de herramientas para red teaming de IA]]; la referencia completa del escáner, en [[00 - Qué es garak y cuándo usarlo|la carpeta de garak en Tools]].
 
 # Por fase del trabajo
 

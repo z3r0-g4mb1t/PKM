@@ -9,7 +9,6 @@ Nota previa: "[[02 - Toolchain y compilación]]"
 Nota siguiente: "[[04 - Estructuras de control]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Go es de tipado estático: el tipo de cada variable se conoce en compilación y no cambia en runtime.</mark> Recuerda de [[00 - Por qué Go para el hacking]] por qué eso importa en tooling — un error de tipo salta al compilar, no en mitad de un engagement. Esta nota cubre los ladrillos del lenguaje: cómo declarar variables, los tipos primitivos y las constantes.
 

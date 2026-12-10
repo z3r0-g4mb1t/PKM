@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Instalación y arquitectura]]"
 Area: "[[Sliver.base|Sliver]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">**Sliver** es un framework de *command and control* y emulación de adversario, open source (GPLv3), escrito en Go y mantenido por **Bishop Fox**</mark>. Sus implantes compilan a binarios nativos y estáticos para Windows, Linux y macOS (en realidad cualquier combinación `GOOS/GOARCH` válida de Go), y hablan con el servidor por cuatro transportes: **mTLS, WireGuard, HTTP(S) y DNS**. Es la herramienta sobre la que este vault profundiza para dominar un C2 libre; el porqué de esa elección frente a Mythic, Havoc o Cobalt Strike está en [[04 - Panorama de frameworks C2 en 2026]].
 

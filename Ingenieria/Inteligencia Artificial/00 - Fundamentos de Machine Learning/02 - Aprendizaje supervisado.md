@@ -8,7 +8,6 @@ Nota previa: "[[01 - Matemáticas para machine learning]]"
 Nota siguiente: "[[03 - Regresión lineal]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En `supervised learning` cada ejemplo de entrenamiento viene con su respuesta correcta.</mark> El algoritmo recibe pares (entrada, etiqueta) y aprende una función que mapea una a otra, ajustando sus parámetros hasta minimizar la diferencia entre lo que predice y lo que debería predecir. Es el paradigma detrás de prácticamente todo el ML que se despliega en seguridad: clasificadores de spam, detectores de malware, motores de scoring de fraude.
 
@@ -87,7 +86,7 @@ Cada elemento del vocabulario de arriba es un punto de entrada:
 
 - <mark style="background: #FFB86CA6;">Las **etiquetas** suelen provenir de usuarios.</mark> Cuando alguien marca un correo como spam o reporta un fichero como malicioso, está escribiendo en el conjunto de entrenamiento del siguiente ciclo de reentrenamiento. Es el vector de `label poisoning` más barato que existe y no requiere ningún acceso privilegiado — demostrado sobre un clasificador real en [[02 - Manipulación del modelo]].
 - Los **datos de entrenamiento** de modelos públicos se recolectan a escala web, sin curación viable. Envenenar una fracción muy pequeña basta para implantar un `backdoor`, con los mecanismos de [[02 - Datasets para seguridad]].
-- El **modelo** entrenado, si es accesible por API, puede reconstruirse consultándolo de forma sistemática (`model extraction`), convirtiendo un objetivo `black-box` en `white-box`. Ver [[07 - Ataques a los componentes del modelo]].
+- El **modelo** entrenado, si es accesible por API, puede reconstruirse consultándolo de forma sistemática (`model extraction`), convirtiendo un objetivo `black-box` en `white-box`. Ver [[08 - Ataques a los componentes del modelo]].
 - La **evaluación** define qué se considera aceptable. Un umbral de decisión mal calibrado es, en la práctica, un control de seguridad mal configurado — el argumento de [[04 - Regresión logística]].
 
 ## Fuentes

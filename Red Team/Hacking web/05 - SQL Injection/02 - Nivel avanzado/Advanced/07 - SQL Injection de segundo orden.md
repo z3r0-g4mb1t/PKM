@@ -9,7 +9,6 @@ Nota previa: "[[06 - SQL Injection basada en errores]]"
 Nota siguiente: "[[08 - PostgreSQL lectura y escritura de archivos]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 La SQLi de **segundo orden** ocurre cuando la entrada del usuario se **almacena** de forma segura y, **más tarde**, se usa sin sanear en otra consulta. <mark style="background: #ADCCFFA6;">El payload no se inyecta y detona en la misma petición, sino en dos pasos separados</mark>: primero se guarda, después se dispara desde otra funcionalidad. Es de los SQLi que más sobreviven en aplicaciones modernas, precisamente porque es difícil de detectar.
 

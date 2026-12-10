@@ -9,7 +9,6 @@ Nota previa: "[[04 - naabu - descubrimiento de puertos]]"
 Nota siguiente: "[[06 - tlsx - inteligencia desde TLS]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`httpx` convierte una lista de hosts en un inventario de superficie web</mark>: qué responde HTTP, con qué código, qué título tiene, qué tecnología corre debajo y a qué IP resuelve. Es la herramienta más usada de la suite y la que más tiempo ahorra, porque sustituye el trabajo de abrir cientos de URLs a mano.
 

@@ -9,7 +9,6 @@ Nota previa: "[[01 - Introducción a HTTP Verb Tampering]]"
 Nota siguiente: "[[03 - Bypass de filtros de seguridad]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Primer vector canónico: una **configuración insegura del servidor** limita la autenticación a ciertos métodos, y usamos un método fuera de esa lista para <mark style="background: #FFB86CA6;">saltarnos el `HTTP Basic Auth` por completo</mark>. El objetivo es una funcionalidad protegida (un botón *Reset* que borra ficheros) que solo pueden usar usuarios autenticados.
 

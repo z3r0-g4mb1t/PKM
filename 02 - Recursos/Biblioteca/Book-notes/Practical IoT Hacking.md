@@ -18,7 +18,6 @@ Estado: Pendiente
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 
 # Practical IoT Hacking
 

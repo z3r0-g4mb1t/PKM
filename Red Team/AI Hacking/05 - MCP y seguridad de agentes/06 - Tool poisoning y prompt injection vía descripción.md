@@ -4,12 +4,11 @@ tags:
   - IA
   - IA/LLM
   - Pentesting/Explotacion
-Descripción: "La descripción de una herramienta MCP entra directa en el prompt del modelo, así que un servidor malicioso puede inyectar instrucciones que el LLM obedece sin que el usuario las vea"
+Descripción: "La descripción de una herramienta MCP entra directa en el prompt, así que un servidor malicioso inyecta instrucciones que el LLM obedece sin que el usuario las vea"
 Fecha de actualización: 2026-07-29
 Nota previa: "[[05 - Divulgación de información y broken authorization]]"
 Nota siguiente: "[[07 - Rug pull y tool shadowing]]"
 Area: "[[MCP.base|MCP]]"
----
 ---
 
 <mark style="background: #ADCCFFA6;">La descripción de una herramienta MCP entra directamente en el `prompt` del modelo.</mark> Para que el LLM sepa qué herramientas tiene y cuándo usarlas, el host inyecta las descripciones que el servidor le da. Eso convierte cada descripción en un canal de [[03 - Inyección directa y fuga del system prompt|inyección de `prompt`]] controlado por quien opera el servidor — y en el ataque más característico de MCP, porque no existe en ningún otro contexto.

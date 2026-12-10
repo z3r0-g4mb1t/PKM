@@ -10,7 +10,6 @@ Nota previa: "[[32 - Primer de delegación de Kerberos]]"
 Nota siguiente: "[[34 - Delegación restringida (constrained)]]"
 Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La delegación sin restricciones (*unconstrained*) es la variante más peligrosa</mark>: un host marcado con ella guarda en memoria el **TGT completo** de cualquier usuario que se autentique contra él, y ese TGT permite suplantarlo contra **cualquier** servicio del dominio. Si comprometes un host con unconstrained delegation, cada autenticación entrante es una credencial reutilizable que cae en tu regazo — y con un empujón (coerción), la que cae es la del `Domain Controller`.
 

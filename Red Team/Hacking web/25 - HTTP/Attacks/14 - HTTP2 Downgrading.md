@@ -9,7 +9,6 @@ Nota previa: "[[13 - Introducción a HTTP2]]"
 Nota siguiente: "[[15 - Más vulnerabilidades HTTP2]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 El **HTTP/2 Downgrading** ocurre cuando el cliente habla [[13 - Introducción a HTTP2|HTTP/2]] con el proxy inverso, pero el proxy habla **HTTP/1.1** con el servidor. El proxy tiene que **reescribir** cada petición HTTP/2 a HTTP/1.1 — y <mark style="background: #ADCCFFA6;">esa reescritura reintroduce la ambigüedad `CL`/`TE`</mark> que HTTP/2 había eliminado. El resultado: smuggling incluso usando el "seguro" HTTP/2.
 

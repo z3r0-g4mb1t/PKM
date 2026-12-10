@@ -9,7 +9,6 @@ Nota previa: "[[02 - ZGrab2 - handshakes L7 y banners a escala]]"
 Nota siguiente: "[[04 - Evasión, detección y ética del escaneo a escala]]"
 Area: "[[ZMap.base|ZMap]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">ZDNS es un resolutor DNS de alto rendimiento escrito en Go que trae **su propio código de resolución recursiva**</mark> y una caché optimizada para consultas muy dispersas. Es la tercera pata del ecosistema ZMap y la que más se usa fuera de él, porque el problema que resuelve —resolver cientos de miles de nombres deprisa y sin mentiras por el camino— aparece en cualquier recon serio.
 

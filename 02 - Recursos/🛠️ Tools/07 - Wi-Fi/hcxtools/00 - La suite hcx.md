@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - hcxdumptool]]"
 Area: "[[hcxtools.base|hcxtools]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`hcxtools` y `hcxdumptool`, de ZeroBeat, son la cadena de referencia entre una tarjeta Wi-Fi y `hashcat`</mark>. El propio hashcat los recomienda como vía canónica para producir hashes de WPA, y desplazaron a `airodump-ng` + `cap2hccapx` + `cowpatty` en la parte de captura y conversión.
 

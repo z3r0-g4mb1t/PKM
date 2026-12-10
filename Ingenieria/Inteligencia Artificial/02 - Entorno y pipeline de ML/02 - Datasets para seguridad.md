@@ -8,7 +8,6 @@ Nota previa: "[[01 - Librerías de Python para IA]]"
 Nota siguiente: "[[03 - Preprocesamiento de datos]]"
 Area: "[[Pipeline de ML.base|Pipeline de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La calidad del dataset marca el techo de lo que un modelo puede llegar a hacer.</mark> Ningún algoritmo compensa datos malos, y en seguridad los datos son especialmente problemáticos: escasos, desbalanceados, mal etiquetados y con una distribución que cambia sola.
 

@@ -10,7 +10,6 @@ Nota previa: "[[04 - DNS spoofing y redirección de nombres]]"
 Nota siguiente: "[[06 - Arsenal de MITM de red]]"
 Area: "[[MITM de red.base|MITM de red]]"
 ---
----
 
 El MITM de capa 2 es de los ataques con **peor relación ruido/beneficio** que existen: funciona siempre en una red sin controles, y salta en una red que los tenga. Saber cuáles hay antes de lanzarlo es la diferencia entre un hallazgo y una llamada del SOC.
 

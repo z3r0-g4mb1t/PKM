@@ -9,7 +9,6 @@ Nota previa: "[[07 - Diseño del oráculo temporal]]"
 Nota siguiente: "[[09 - Exfiltración Out-of-Band por DNS]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 A diferencia del caso boolean (donde adivinamos la tabla `users` y la columna `password`), aquí no sabemos nada de la consulta salvo que usa el `User-Agent`. <mark style="background: #ADCCFFA6;">Hay que enumerar a ciegas la estructura completa —base, tablas, columnas— antes de saber qué volcar</mark>. La clave es construir dos helpers reutilizables sobre el [[07 - Diseño del oráculo temporal|oráculo]].
 

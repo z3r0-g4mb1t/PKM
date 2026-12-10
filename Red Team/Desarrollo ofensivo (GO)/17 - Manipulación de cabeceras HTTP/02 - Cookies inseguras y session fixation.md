@@ -9,7 +9,6 @@ Nota previa: "[[01 - Auditoría de cabeceras de seguridad y clickjacking]]"
 Nota siguiente: "[[03 - Spoofing de User-Agent y sitios alternativos]]"
 Area: "[[Manipulación de cabeceras HTTP.base|Manipulación de cabeceras HTTP]]"
 ---
----
 
 Una cookie de sesión mal marcada es un token robable: sin `HttpOnly` la roba un XSS, sin `Secure` viaja en claro, sin `SameSite` habilita CSRF. Y si la app **no rota** el ID de sesión al hacer login, un atacante puede **fijar** la sesión de la víctima. La teoría vive en Red Team [[10 - Ataques a tokens de sesión]]; aquí el auditor y el test de fixation en Go.
 

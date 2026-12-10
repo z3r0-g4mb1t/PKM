@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a HTTP Parameter Pollution]]"
 Nota siguiente: ""
 Area: "[[HTTP Parameter Pollution.base|HTTP Parameter Pollution]]"
 ---
----
 
 El HPP server-side vive de que las capas del path (WAF, proxy, framework, microservicio) **no se ponen de acuerdo** en qué copia de un parámetro duplicado es la buena. Metodología del WSTG para detectarlo: manda (1) petición limpia, (2) con el valor manipulado, (3) las dos combinadas — si la respuesta (3) no coincide con (1) ni con (2), los parámetros interactúan y hay que perseguirlo.
 

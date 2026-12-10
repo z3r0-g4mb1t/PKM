@@ -9,7 +9,6 @@ Nota previa: "[[02 - Ataques multi-turno con PyRIT]]"
 Nota siguiente: 
 Area: "[[PyRIT.base|PyRIT]]"
 ---
----
 
 Cómo encaja PyRIT en un trabajo real, desde el alcance hasta la entrega.
 

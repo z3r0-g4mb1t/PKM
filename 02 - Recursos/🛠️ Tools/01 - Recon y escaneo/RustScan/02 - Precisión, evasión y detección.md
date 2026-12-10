@@ -10,7 +10,6 @@ Nota previa: "[[01 - Configuración, rendimiento y Scripting Engine]]"
 Nota siguiente:
 Area: "[[RustScan.base|RustScan]]"
 ---
----
 
 Con RustScan la respuesta a "¿cómo lo hago sigiloso?" es corta: **no se puede**. Merece la pena entender por qué, porque el motivo es estructural y explica también sus problemas de precisión.
 

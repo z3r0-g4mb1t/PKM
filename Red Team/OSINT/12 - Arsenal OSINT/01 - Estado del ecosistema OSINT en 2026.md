@@ -8,7 +8,6 @@ Nota previa: "[[00 - Arsenal OSINT por dimensión]]"
 Nota siguiente:
 Area: "[[Arsenal OSINT.base|Arsenal OSINT]]"
 ---
----
 
 El tooling OSINT envejece rápido: herramientas que mueren, repos que se archivan, plataformas que cierran sus APIs, empresas que compran proyectos. <mark style="background: #FF5582A6;">Una guía de hace dos años está medio obsoleta</mark>. Este es el estado a **noviembre de 2026** de lo que esta área usa — y, más importante, el hábito de verificarlo.
 

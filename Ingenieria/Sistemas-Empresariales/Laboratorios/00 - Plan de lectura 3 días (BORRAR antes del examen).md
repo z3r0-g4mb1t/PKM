@@ -6,7 +6,6 @@ Fecha de actualización: 2026-05-31
 Nota previa: ""
 Nota siguiente: ""
 ---
----
 
 > [!danger]+ Nota temporal — BORRAR antes del examen
 > Esto es un plan de estudio privado, **no forma parte del cuerpo de apuntes**. No está en la cadena Zettelkasten ni en la MOC a propósito. Bórrala cuando ya no la necesites.

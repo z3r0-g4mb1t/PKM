@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Prevención de XSLT]]"
 Area: "[[XSLT.base|XSLT]]"
 ---
----
 
 `XSLT` (eXtensible Stylesheet Language Transformations) es un lenguaje para **transformar documentos XML** en otros formatos —HTML, texto, otro XML—. Las apps lo usan para volcar datos de un XML dentro de una respuesta HTML. <mark style="background: #ADCCFFA6;">La `XSLT Injection` ocurre cuando el input del usuario se inserta en los datos XSL **antes** de que el procesador los transforme</mark>: el atacante inyecta elementos XSL que el procesador ejecuta al generar la salida. Es el último de los [[00 - Introducción a los ataques server-side|ataques server-side]] de este tema.
 

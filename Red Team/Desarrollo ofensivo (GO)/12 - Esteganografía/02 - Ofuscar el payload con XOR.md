@@ -9,7 +9,6 @@ Nota previa: "[[01 - Implantar un payload en un chunk PNG]]"
 Nota siguiente: ""
 Area: "[[Esteganografía.base|Esteganografía]]"
 ---
----
 
 El payload implantado en [[01 - Implantar un payload en un chunk PNG]] va en claro: cualquiera que extraiga el chunk lo lee. <mark style="background: #ADCCFFA6;">XOR transforma el payload byte a byte contra una clave</mark> para que no sea legible de un vistazo. El libro lo presenta como "cifrado" — y ahí está la lección más importante de esta nota: **XOR ofusca, no cifra**.
 

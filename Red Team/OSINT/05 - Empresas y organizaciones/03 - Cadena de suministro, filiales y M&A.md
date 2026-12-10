@@ -8,7 +8,6 @@ Nota previa: "[[02 - Tech stack y activos digitales]]"
 Nota siguiente:
 Area: "[[OSINT corporativo.base|OSINT corporativo]]"
 ---
----
 
 El perímetro de una organización no acaba en sus sistemas: incluye las empresas que **compró**, las **filiales** que gestiona con otro criterio y los **proveedores** con acceso a su red. <mark style="background: #ADCCFFA6;">Es la superficie que el cliente más olvida y, a menudo, la más débil</mark>.
 

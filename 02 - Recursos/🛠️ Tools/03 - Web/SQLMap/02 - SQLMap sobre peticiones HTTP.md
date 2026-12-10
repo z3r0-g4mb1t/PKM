@@ -9,7 +9,6 @@ Nota previa: "[[01 - Interpretación de la salida de SQLMap]]"
 Nota siguiente: "[[03 - Tuning del ataque]]"
 Area: "[[SQLMap.base|SQLMap]]"
 ---
----
 
 Una URL `GET` suelta es la excepción. En un objetivo real la petición vulnerable lleva cookies de sesión, cabeceras concretas y a menudo un cuerpo POST o JSON. <mark style="background: #FF5582A6;">Errores tontos —olvidar la cookie, mal formatear el POST— impiden detectar una SQLi que sí existe</mark>. Por eso el flujo profesional es capturar la petición completa y pasársela a SQLMap tal cual.
 

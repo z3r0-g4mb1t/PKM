@@ -9,7 +9,6 @@ Nota previa: "[[00 - Estructura y roles de WordPress]]"
 Nota siguiente: "[[02 - Login y fuerza bruta en WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 El objetivo de esta fase es responder tres preguntas: ¿es WordPress?, ¿qué versión de core?, y ¿qué plugins y temas monta? El **inventario de plugins/temas con sus versiones** es lo que abre el camino a la explotación — recuerda que ahí vive el 54% de las CVEs ([[00 - Estructura y roles de WordPress]]).
 

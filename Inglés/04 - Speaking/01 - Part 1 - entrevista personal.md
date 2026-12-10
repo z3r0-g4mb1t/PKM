@@ -8,7 +8,6 @@ Nota previa: "[[00 - El Speaking de B1 - formato y criterios]]"
 Nota siguiente: "[[02 - Part 2 - describir una foto]]"
 Area: "[[Speaking.base|Speaking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En la Parte 1 el examinador te hace preguntas personales sencillas</mark> para romper el hielo: quién eres, de dónde, qué estudias/haces, tu tiempo libre.
 

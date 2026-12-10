@@ -9,7 +9,6 @@ Nota previa: "[[18 - Desync a nivel de conexión - 0.CL, CL.0 y el doble desync]
 Nota siguiente: ""
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 Un desync no sólo sirve para anteponer un prefijo. Dos técnicas lo convierten en algo más grave y más difícil de detectar: el **response queue poisoning** (desincronizar la correspondencia petición↔respuesta) y el **pause-based desync** (inducir la desincronización con la temporización, no con las cabeceras). Ambas viven en la investigación de PortSwigger posterior al smuggling clásico y cierran el bloque de desyncs modernos.
 

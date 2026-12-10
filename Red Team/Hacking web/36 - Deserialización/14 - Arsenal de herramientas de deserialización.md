@@ -9,7 +9,6 @@ Nota previa: "[[13 - Defensa - formatos seguros y restricción de clases]]"
 Nota siguiente: ""
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 Las herramientas de deserialización se agrupan por función: **detectar** el `sink` y el formato, **generar** la cadena de `gadgets`, e **inspeccionar** el `payload`. Lo que importa del `tooling` de este tema es que una parte está desatendida y hay que saber qué sigue vivo.
 
@@ -44,7 +43,7 @@ $ fickling --check-safety -p payload.pkl         # ¿este pickle es peligroso?
 $ fickling --inject "print('x')" model.pkl > evil.pkl   # inyecta y sigue cargando bien
 ```
 
-<mark style="background: #FFB86CA6;">`fickling` de Trail of Bits es la herramienta de referencia actual para `pickle`</mark>, tanto en ofensiva —inyecta en un modelo legítimo que sigue cargando sin levantar sospechas, mejor que fabricar uno desde cero con `__reduce__`— como en análisis. `python -m pickletools` es el triaje sin dependencias y sin ejecutar (la vía segura para un fichero no confiable). Para el ecosistema ML, `picklescan` y `modelscan` escanean modelos subidos — ver [[11 - Pickle y la deserialización insegura de modelos]] y [[15 - Arsenal de herramientas para ataques a los datos|el arsenal de ataques a datos]].
+<mark style="background: #FFB86CA6;">`fickling` de Trail of Bits es la herramienta de referencia actual para `pickle`</mark>, tanto en ofensiva —inyecta en un modelo legítimo que sigue cargando sin levantar sospechas, mejor que fabricar uno desde cero con `__reduce__`— como en análisis. `python -m pickletools` es el triaje sin dependencias y sin ejecutar (la vía segura para un fichero no confiable). Para el ecosistema ML, `picklescan` y `modelscan` escanean modelos subidos — ver [[11 - Pickle y la deserialización insegura de modelos]] y [[18 - Arsenal de herramientas para ataques a los datos|el arsenal de ataques a datos]].
 
 # Java
 

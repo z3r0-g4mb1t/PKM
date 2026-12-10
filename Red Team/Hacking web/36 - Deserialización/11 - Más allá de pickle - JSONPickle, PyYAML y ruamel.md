@@ -9,7 +9,6 @@ Nota previa: "[[10 - Bypass de filtros en deserialización Python]]"
 Nota siguiente: "[[12 - Detección y evasión de deserialización]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 `pickle` es la librería nativa, pero no la única que deserializa objetos Python arbitrarios. `jsonpickle`, `PyYAML` y `ruamel.yaml` sufren el mismo problema de raíz —construyen objetos a partir de datos— y comparten la técnica de explotación: un `__reduce__` que devuelve un callable y sus argumentos. Lo que cambia es el formato del `payload` y, sobre todo, **qué API es segura y cuál no**, porque aquí los vendors sí han movido los defaults.
 

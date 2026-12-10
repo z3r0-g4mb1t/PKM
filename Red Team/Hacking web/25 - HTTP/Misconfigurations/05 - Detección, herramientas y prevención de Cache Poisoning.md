@@ -10,7 +10,6 @@ Nota previa: "[[04 - Técnicas avanzadas de Cache Poisoning]]"
 Nota siguiente: "[[06 - Introducción a los Host Header Attacks]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Probar a mano miles de cabeceras y parámetros para hallar cuáles son unkeyed es inviable en un objetivo real. Esta nota reúne el **arsenal** que automatiza la [[02 - Identificación de parámetros unkeyed|detección]] con cache busters y la [[04 - Técnicas avanzadas de Cache Poisoning|discrepancia]] caché↔servidor, más cómo **prevenir** el ataque.
 

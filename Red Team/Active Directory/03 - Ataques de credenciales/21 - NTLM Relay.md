@@ -10,7 +10,6 @@ Nota previa: "[[20 - Coerción de autenticación]]"
 Nota siguiente: "[[22 - Password Spraying - visión general]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *NTLM relay* retransmite la autenticación de una víctima a un tercer servicio, autenticándote **como ella** sin llegar a conocer ni crackear su contraseña</mark>. Te colocas en medio del *challenge/response* `NTLM`: la víctima cree que se autentica contra ti, y tú reenvías cada mensaje a un objetivo real, que te deja entrar con los privilegios de la víctima. El porqué criptográfico (por qué el `NetNTLM` no es invertible pero **sí** reenviable mientras no se firme el canal) está en [[02 - NTLM por dentro]].
 

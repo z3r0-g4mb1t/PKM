@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Bypasses de validación y chaining de Open Redirect]]"
 Area: "[[Open Redirect.base|Open Redirect]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un *open redirect* ocurre cuando una aplicación redirige el navegador a una URL controlada por el atacante</mark>, porque confía en un valor de entrada (normalmente un parámetro) sin validar que el destino sea propio. El ataque <mark style="background: #8000E1A6;">explota la confianza en el dominio legítimo</mark>: la víctima ve un enlace que empieza por `https://sitio-de-confianza.com/...`, hace clic, y acaba en el sitio del atacante sin notarlo.
 

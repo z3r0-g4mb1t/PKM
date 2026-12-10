@@ -9,7 +9,6 @@ Nota previa: "[[08 - Arsenal de herramientas para NoSQL]]"
 Nota siguiente: ""
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 A diferencia de SQL, <mark style="background: #FFB8EBA6;">MongoDB no tiene consultas parametrizadas</mark> como defensa universal, así que la prevención es distinta. La raíz del bug es la **confusión de tipos** (un string que se convierte en un objeto/operador), y de ahí salen las dos defensas.
 

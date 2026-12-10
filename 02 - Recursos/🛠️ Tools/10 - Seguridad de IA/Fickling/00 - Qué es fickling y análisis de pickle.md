@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Uso ofensivo y defensivo de fickling]]"
 Area: "[[Fickling.base|Fickling]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`fickling` es un **descompilador, analizador estático y reescritor de bytecode** para serializaciones `pickle` de Python.</mark> Lo mantiene **Trail of Bits**, y es la herramienta correcta cuando hay que saber **qué hace exactamente** un fichero `pickle` sin ejecutarlo.
 

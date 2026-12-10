@@ -8,7 +8,6 @@ Nota previa: "[[06 - Viajes, transporte y vacaciones]]"
 Nota siguiente: "[[08 - Naturaleza, tiempo y medio ambiente]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Tiempo libre, cine, música y medios</mark>: perfecto para las preguntas de gustos del speaking.
 

@@ -10,7 +10,6 @@ Nota previa: "[[10 - Análisis de componentes principales (PCA)]]"
 Nota siguiente: "[[12 - Aprendizaje por refuerzo]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La detección de anomalías identifica puntos que se desvían significativamente del comportamiento normal de un conjunto de datos.</mark> Es el mecanismo detrás de la detección sin firmas: en vez de describir el ataque, se describe la normalidad y se alerta sobre todo lo demás. Fraude, fallos de sistema, intrusiones — cualquier evento raro y relevante.
 

@@ -9,7 +9,6 @@ Nota previa: "[[04 - Fuzzing de parámetros y valores con ffuf]]"
 Nota siguiente: "[[06 - Opciones avanzadas y rendimiento]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 <mark style="background: #FF5582A6;">Lanzar peticiones es trivial; distinguir el acierto del ruido es donde se gana o se pierde el fuzzing</mark>. `ffuf` lo resuelve con dos familias de flags —**matchers** (qué conservar) y **filtros** (qué descartar)— y con la **autocalibración**, que aprende el ruido sola. Es la nota más importante del sub-tema. Su contraparte de metodología —con los equivalentes en `gobuster`/`feroxbuster`— es [[21 - Filtrado de la salida de fuzzing]].
 

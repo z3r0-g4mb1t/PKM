@@ -11,7 +11,6 @@ Nota previa: "[[01 - Guardrails de entrada y salida]]"
 Nota siguiente: "[[03 - Guardrails basados en IA]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 Los guardrails tradicionales no usan IA: expresiones regulares, listas blancas, listas negras y comparaciones de similitud. Su virtud es el coste —**décimas de milisegundo**, frente a casi un segundo de un guardrail basado en LLM— y que son deterministas y auditables. Su defecto es que se evaden con una facilidad que conviene ver de primera mano.
 

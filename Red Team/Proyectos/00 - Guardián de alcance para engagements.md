@@ -13,7 +13,6 @@ Estado: Idea
 Dificultad: 1
 Esfuerzo: 1-2 semanas
 ---
----
 
 **Nombre propuesto**: `scopeguard`
 

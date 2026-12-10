@@ -9,7 +9,6 @@ Nota previa: "[[18 - Fuzzing recursivo]]"
 Nota siguiente: "[[20 - Fuzzing de vhosts y subdominios]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 Tras descubrir rutas, el siguiente objetivo son los **parámetros**: las variables que transportan información entre el navegador y el servidor. <mark style="background: #ADCCFFA6;">El fuzzing de parámetros y valores manipula esos parámetros para ver cómo procesa la aplicación cada entrada</mark>, y es la puerta directa a vulnerabilidades de lógica e inyección.
 

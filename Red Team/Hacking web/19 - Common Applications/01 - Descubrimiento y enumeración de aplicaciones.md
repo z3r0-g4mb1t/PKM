@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción y metodología]]"
 Nota siguiente: "[[00 - Estructura y roles de WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 Antes de atacar aplicaciones hay que **descubrirlas**. En un rango con cientos o miles de hosts, browsear IP a IP es inviable: la clave es escanear puertos web y luego **capturar pantallazos en masa** para triar la superficie de ataque de un vistazo.
 

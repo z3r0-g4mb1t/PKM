@@ -8,7 +8,6 @@ Nota previa: "[[08 - Aprendizaje no supervisado]]"
 Nota siguiente: "[[10 - Análisis de componentes principales (PCA)]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`K-means` reparte un dataset en `K` grupos disjuntos minimizando la varianza dentro de cada grupo.</mark> Es el algoritmo de clustering más usado por ser simple, rápido y escalable. En seguridad aparece agrupando familias de malware, perfilando comportamiento de usuarios y, sobre todo, como motor de detectores de anomalías basados en distancia al centroide.
 

@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a NoSQL y MongoDB]]"
 Nota siguiente: "[[02 - Detección de NoSQL injection]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La NoSQL injection ocurre cuando la entrada del usuario llega a una consulta NoSQL sin sanitizar</mark>, permitiendo al atacante subvertir la lógica y forzar al servidor a devolver datos o ejecutar acciones no previstas. Como NoSQL no tiene un lenguaje estándar como SQL, <mark style="background: #FFB8EBA6;">el ataque adopta formas distintas según la implementación</mark> — aquí, MongoDB.
 

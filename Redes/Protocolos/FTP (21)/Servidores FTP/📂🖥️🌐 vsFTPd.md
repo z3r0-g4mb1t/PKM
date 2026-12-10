@@ -7,7 +7,6 @@ Descripción: "Uno de los servidores FTP más utilizados en distribuciones basad
 Fecha de actualización: 2024-10-06
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 # Configuración de servidores FTP
 Uno de los **servidores FTP más utilizados en distribuciones basadas en Linux es [vsFTPd](https://security.appspot.com/vsftpd.html)**. La configuración predeterminada de vsFTPd se puede encontrar en `/etc/vsftpd.conf`, y algunas configuraciones ya están predefinidas de manera predeterminada. 

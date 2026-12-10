@@ -10,7 +10,6 @@ Nota previa: "[[05 - Vulnerabilidades de agotamiento de recursos]]"
 Nota siguiente: "[[07 - Canonicalización de rutas y errores verbosos]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 Tres fallos de inyección que en el vault ya están cubiertos **desde la perspectiva web**. Aquí va lo que cambia cuando el objetivo es un servicio binario: uno es exclusivo de C (*format strings*), y los otros dos cambian bastante de forma.
 

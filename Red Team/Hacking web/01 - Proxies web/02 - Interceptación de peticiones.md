@@ -9,7 +9,6 @@ Nota previa: "[[01 - Instalación y configuración del proxy]]"
 Nota siguiente: "[[03 - Interceptación de respuestas]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 La función estrella del proxy: <mark style="background: #ADCCFFA6;">pausar una petición HTTP en vuelo, examinarla, modificarla y reenviarla.</mark> Esto es lo que convierte al proxy en la herramienta central del pentesting web — porque te deja saltarte por completo las restricciones del navegador y hablar directamente con el back-end.
 

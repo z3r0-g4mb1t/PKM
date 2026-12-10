@@ -9,7 +9,6 @@ Nota previa: "[[08 - Password Reset Poisoning]]"
 Nota siguiente: "[[10 - Bypass de validación del Host Header]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Aquí convergen los dos bloques del módulo: un [[06 - Introducción a los Host Header Attacks|host header attack]] que, por sí solo, no era explotable (no puedes forzar el `Host` del navegador de la víctima) se **weaponiza** con [[01 - Introducción a Web Cache Poisoning|web cache poisoning]]. La clave es una **override header unkeyed**.
 

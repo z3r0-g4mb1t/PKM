@@ -9,7 +9,6 @@ Nota previa: "[[17 - Divulgación avanzada de archivos]]"
 Nota siguiente: "[[19 - Detección, evasión y prevención de XXE]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 El caso más duro: la app **no refleja** ninguna entidad **ni** muestra errores. Estamos completamente a ciegas. La solución es <mark style="background: #ADCCFFA6;">Out-of-band (OOB) Data Exfiltration</mark>: hacer que el servidor nos **envíe** el contenido del fichero a nuestra máquina por un canal lateral. La misma idea que en [[09 - Exfiltración Out-of-Band por DNS|SQLi ciega OOB]], [[00 - Introducción a Command Injection|command injection ciega]] o [[04 - Descubrimiento de XSS|blind XSS]].
 

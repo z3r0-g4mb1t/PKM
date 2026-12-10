@@ -9,7 +9,6 @@ Nota previa: "[[09 - Object injection y RCE en Python]]"
 Nota siguiente: "[[11 - Más allá de pickle - JSONPickle, PyYAML y ruamel]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 La defensa ingenua contra la deserialización es una **blacklist**: rechazar la entrada si contiene palabras peligrosas antes de deserializarla. `HTBooks` lo hace:
 

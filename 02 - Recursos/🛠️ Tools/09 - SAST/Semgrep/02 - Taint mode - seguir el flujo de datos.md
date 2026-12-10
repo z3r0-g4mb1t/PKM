@@ -9,7 +9,6 @@ Nota previa: "[[01 - Reglas de Semgrep - sintaxis y patrones]]"
 Nota siguiente: "[[03 - Uso de Semgrep en un engagement]]"
 Area: "[[Semgrep.base|Semgrep]]"
 ---
----
 
 Buscar un `sink` con un patrón encuentra el `sink`, pero no dice si le llega dato del atacante. <mark style="background: #ADCCFFA6;">El `taint mode` sigue el flujo de datos desde una `source` hasta un `sink` y solo dispara cuando existe un camino entre ambos sin sanitizar</mark> — que es exactamente la definición operativa de una inyección de [[09 - Inyección de código y funciones peligrosas|el catálogo de sinks]].
 

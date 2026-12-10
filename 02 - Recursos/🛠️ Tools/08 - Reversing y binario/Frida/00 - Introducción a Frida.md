@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Recetas de Frida para pentest]]"
 Area: "[[Frida.base|Frida]]"
 ---
----
 
 `Frida` inyecta un motor de JavaScript (QuickJS) dentro de un proceso en ejecución y permite **enganchar cualquier función**, leer y modificar sus argumentos, cambiar su valor de retorno o reemplazarla entera. Sin recompilar, sin código fuente y sin `ptrace`.
 

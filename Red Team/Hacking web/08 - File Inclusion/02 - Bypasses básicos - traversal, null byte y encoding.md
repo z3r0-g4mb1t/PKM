@@ -9,7 +9,6 @@ Nota previa: "[[01 - Local File Inclusion (LFI)]]"
 Nota siguiente: "[[03 - PHP wrappers I - php filter y disclosure de código]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Cuando la app aplica filtros contra la inclusión, los payloads básicos de [[01 - Local File Inclusion (LFI)|LFI]] dejan de funcionar. Pero <mark style="background: #FFB8EBA6;">la mayoría de esos filtros están mal implementados</mark> y se sortean con pequeñas variaciones. Esta nota cubre los bypasses de filtros de **ruta**; la restricción más dura —la extensión `.php` añadida— se resuelve de verdad con los [[03 - PHP wrappers I - php filter y disclosure de código|PHP filters]].
 

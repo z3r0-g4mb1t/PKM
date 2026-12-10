@@ -9,7 +9,6 @@ Nota previa: "[[10 - IDOR en APIs inseguras]]"
 Nota siguiente: "[[12 - Detección, evasión y prevención de IDOR]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Los ataques directos de la sección anterior fallaron porque nos faltaban datos (el `uuid` de la víctima, un nombre de rol válido). La solución: <mark style="background: #FFB86CA6;">encadenar un IDOR de *Information Disclosure* con uno de *Insecure Function Call*</mark>. Leer para obtener lo que falta, escribir con ello.
 

@@ -9,7 +9,6 @@ Nota previa: "[[04 - Extracción de datos boolean-based]]"
 Nota siguiente: "[[06 - Identificar SQLi basada en tiempo]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 El [[04 - Extracción de datos boolean-based|volcado lineal]] funciona pero es inviable: ~95 peticiones por carácter, miles en total. Dos algoritmos reducen eso a **~7 peticiones por carácter**, y el *multithreading* lo acelera aún más. <mark style="background: #FFB86CA6;">No es solo velocidad: menos peticiones significan menos ruido y más posibilidades de no disparar un WAF o un rate limit</mark>.
 

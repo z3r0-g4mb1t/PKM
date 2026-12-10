@@ -10,7 +10,6 @@ Nota previa: "[[07 - Shellcode - de las syscalls al payload]]"
 Nota siguiente: "[[09 - Arsenal de fuzzing y explotación]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 La explotación de memoria es una carrera de treinta años entre mitigaciones y técnicas para saltarlas. El libro cubre la situación de **2005-2010** —DEP, ASLR y canarios— que es donde se quedó. Esta nota pone al día las capas actuales, porque determinan si un desbordamiento es un incidente crítico o un DoS con mucho trabajo por delante.
 

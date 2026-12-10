@@ -9,7 +9,6 @@ Nota previa: "[[03 - Diseño del oráculo booleano]]"
 Nota siguiente: "[[05 - Optimización de la extracción]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 Con un [[03 - Diseño del oráculo booleano|oráculo]] funcional, extraer un dato (la contraseña de `maria`) es un proceso en dos fases: averiguar su **longitud** y luego sacar **cada carácter** preguntando por su valor. Todo a base de preguntas SÍ/NO.
 

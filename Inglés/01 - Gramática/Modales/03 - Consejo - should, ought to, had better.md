@@ -8,7 +8,6 @@ Nota previa: "[[02 - Obligación y prohibición - must, have to]]"
 Nota siguiente: "[[04 - Posibilidad y deducción - may, might, could]]"
 Area: "[[Modales.base|Modales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`should`, `ought to` y `had better` sirven para dar consejo o recomendar</mark>. Son la base de muchas respuestas de speaking ("What should I do?").
 

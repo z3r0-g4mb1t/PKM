@@ -9,7 +9,6 @@ Nota previa: "[[01 - Ataques a ColdFusion]]"
 Nota siguiente: "[[Attacking LDAP]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Windows genera nombres cortos **8.3** (`NOMBRE~1.EXT`) para compatibilidad</mark>. Ciertas versiones de IIS permiten sondear esos nombres cortos con el carácter tilde `~`, revelando ficheros y directorios **aunque el listado esté desactivado**.
 

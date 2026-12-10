@@ -9,7 +9,6 @@ Nota previa: "[[02 - Handshake TLS 1.2 y 1.3]]"
 Nota siguiente: "[[04 - POODLE y BEAST]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 Un **padding oracle** es un ataque criptográfico que surge cuando <mark style="background: #ADCCFFA6;">el servidor filtra de forma observable si el `padding` de un texto cifrado en modo `CBC` es correcto tras descifrarlo</mark>. No es específico de TLS: aparece en **cualquier** aplicación que maneje mal cifrado/descifrado. Y esto lo hace directamente relevante para bug bounty — cada cookie, token o parámetro "cifrado" que el servidor descifra puede ser un oráculo.
 

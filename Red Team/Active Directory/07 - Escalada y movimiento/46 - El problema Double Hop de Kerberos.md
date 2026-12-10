@@ -9,7 +9,6 @@ Nota previa: "[[45 - LAPS y DPAPI de dominio]]"
 Nota siguiente: "[[47 - Vulnerabilidades bleeding-edge]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El "double hop" es el problema de que tus credenciales no viajan al segundo salto</mark>. Entras por WinRM/PSRemoting a `HOST-A` con usuario y contraseña; desde ahí intentas alcanzar `HOST-B` (un *share*, otro WinRM) y recibes *Access Denied* aunque las credenciales sean válidas. <mark style="background: #FFB86CA6;">No es un problema de permisos: es que tu credencial no está en HOST-A para reenviarla.</mark>
 

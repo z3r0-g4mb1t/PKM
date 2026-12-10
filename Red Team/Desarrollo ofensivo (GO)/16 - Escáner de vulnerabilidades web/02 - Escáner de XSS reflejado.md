@@ -9,7 +9,6 @@ Nota previa: "[[01 - Escáner de path traversal]]"
 Nota siguiente: "[[03 - Escáner de Shellshock]]"
 Area: "[[Escáner de vulnerabilidades web.base|Escáner de vulnerabilidades web]]"
 ---
----
 
 XSS reflejado: tu input vuelve en la respuesta **sin escapar**, en un contexto donde el navegador lo ejecuta. La teoría (contextos, sinks, explotación, evasión) vive en Red Team [[02 - XSS Reflejado]] y [[04 - Descubrimiento de XSS]]; aquí el escáner sobre el [[00 - Motor de fuzzing web|motor de fuzzing]], con las tres superficies del libro (URL, parámetro, cabecera) unificadas.
 

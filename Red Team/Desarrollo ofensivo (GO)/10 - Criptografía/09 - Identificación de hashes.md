@@ -9,7 +9,6 @@ Nota previa: "[[08 - Predicción de un generador congruencial lineal (LCG)]]"
 Nota siguiente: 
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 Antes de crackear un hash tienes que saber **de qué tipo es** — el modo de Hashcat, la wordlist, el coste esperado dependen de ello. El tipo se deduce del formato: longitud, alfabeto y prefijo. Es una utilidad de reconocimiento que ahorra intentos fallidos. El cracking en sí vive en [[00 - Hashing - cracking y almacenamiento seguro]].
 

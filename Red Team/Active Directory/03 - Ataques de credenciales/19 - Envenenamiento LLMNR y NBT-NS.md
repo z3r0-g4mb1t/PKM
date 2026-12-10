@@ -10,7 +10,6 @@ Nota previa: "[[18 - Arsenal de enumeración LDAP]]"
 Nota siguiente: "[[20 - Coerción de autenticación]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El envenenamiento de LLMNR/NBT-NS suele ser el primer ataque que da credenciales sin tener ninguna</mark>. Cuando un host Windows no resuelve un nombre por DNS, cae en protocolos de *broadcast* heredados —`LLMNR` (UDP 5355), `NBT-NS` (UDP 137) y `mDNS`— preguntando a toda la red "¿quién es `FILESRV01`?". Un atacante en el mismo segmento responde <mark style="background: #FFB86CA6;">"yo soy", y la víctima se autentica contra él</mark>, entregando su respuesta `NetNTLM`.
 

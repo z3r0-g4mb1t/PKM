@@ -18,7 +18,7 @@ Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 > [!info]+ Recon web ≠ OSINT como disciplina
 > Esta área cubre el recon **técnico de web**. La disciplina **OSINT** completa —personas, SOCMINT, empresas, brechas, GEOINT, dark web, OPSEC del investigador— vive en su propia área: [[OSINT.base|OSINT]]. Se cruzan (el [[OSINT de infraestructura.base|OSINT de infraestructura]] enlaza aquí), pero el grueso del OSINT humano/social no es web.
 
-![Diagrama del proceso de pentesting con la fase de Information Gathering dentro del ciclo](https://academy.hackthebox.com/storage/modules/144/PT-process.png)
+![[penetration_testing_process.png]]
 
 El recon persigue <mark style="background: #ADCCFFA6;">cuatro objetivos</mark>:
 
@@ -66,28 +66,28 @@ El `port scanning` y el `service enumeration` con `nmap` son la puerta de entrad
 
 # El matiz: la frontera se difumina
 
-En la práctica la separación activo/pasivo no es una pared, sino un gradiente. Consultar `crt.sh` por los certificados de un dominio es **pasivo** (preguntas a un tercero), pero **resolver** después esos subdominios y lanzarles peticiones HTTP ya es **activo**. El flujo real encadena ambos: empiezas pasivo para construir el inventario sin hacer ruido y escalas a activo solo cuando necesitas confirmar o profundizar.
+En la práctica la separación activo/pasivo no es una pared, sino un gradiente. Consultar `crt.sh` por los certificados de un dominio es **pasivo** (preguntas a un tercero), pero **resolver** después esos subdominios y lanzarles peticiones HTTP ya es **activo**. El flujo real encadena ambos: <mark style="background: #ADCCFFA6;">empiezas pasivo para construir el inventario sin hacer ruido y escalas a activo solo cuando necesitas confirmar o profundizar</mark>.
 
 > [!warning]+ Alcance y autorización
 > El recon pasivo no toca el objetivo; el activo sí. En un engagement con alcance cerrado, lanzar un `port scan`, `subdomain bruteforcing` o `vulnerability scanning` contra un host **fuera de alcance** puede violar las reglas del contrato o la política del programa de bug bounty. Antes de pasar a técnicas activas, confirma que el activo está dentro del *scope*. La fase pasiva, en cambio, suele poder ejecutarse incluso sobre infraestructura de terceros sin tocar al cliente.
 
 > [!info]+ Recon continuo en bug bounty
-> En programas grandes la superficie de ataque cambia a diario: nuevos subdominios, despliegues, *staging* expuesto. Los cazadores serios automatizan el recon (`amass`, `subfinder`, `httpx`, `nuclei`) y lo ejecutan en bucle para detectar activos nuevos en cuanto aparecen —a menudo el bug está en el subdominio que se desplegó ayer y nadie revisó—. La automatización se trata en [[14 - Automatización del recon]].
+> En programas grandes la superficie de ataque cambia a diario: nuevos subdominios, despliegues, *staging* expuesto. Los <mark style="background: #FF5582A6;">cazadores serios automatizan el recon</mark> (`amass`, `subfinder`, `httpx`, `nuclei`) y lo <mark style="background: #FFB86CA6;">ejecutan en bucle para detectar activos nuevos en cuanto aparecen</mark> —a menudo el bug está en el subdominio que se desplegó ayer y nadie revisó—. La automatización se trata en [[14 - Automatización del recon]].
 
 # El embudo del recon — el modelo mental
 
-Lo que vuelve esta fase **confusa** no es la dificultad de cada técnica, sino la falta de un **orden mental**: son muchas herramientas y casos de uso, y ante una web real cuesta saber por dónde empezar. El antídoto es ver el recon como un **embudo** que va de lo ancho y barato (preguntar a terceros) a lo estrecho y caro (tocar el objetivo), donde <mark style="background: #8000E1A6;">la salida de cada etapa es la entrada de la siguiente</mark>:
+Lo que vuelve esta fase **confusa** no es la dificultad de cada técnica, sino la falta de un **orden mental**: son muchas herramientas y casos de uso, y ante una web real cuesta saber por dónde empezar. El antídoto es ver el recon como un **embudo** que va de lo ancho y barato (preguntar a terceros) a lo estrecho y caro (tocar el objetivo), donde <mark style="background: #FFB8EBA6;">la salida de cada etapa es la entrada de la siguiente</mark>:
 
-| # | Etapa | Qué produce | Dónde |
-| - | - | - | - |
-| 0 | **Scope y semilla** | el conjunto de dominios/IPs que SÍ puedes tocar | [[33 - Scope, programa y gestión de datos de recon\|scope]] |
-| 1 | **Inteligencia de dominio** | quién, dónde y sobre qué infraestructura vive el objetivo | [[01 - WHOIS\|WHOIS/RDAP]] · [[02 - DNS - fundamentos\|DNS]] ([[03 - Enumeración DNS con dig\|dig]], [[04 - Transferencias de zona DNS\|AXFR]]) |
-| 2 | **Expansión de superficie** | la lista completa de hosts | [[05 - Enumeración de subdominios\|subs]] · [[07 - Certificate Transparency logs\|CT]] · [[08 - Virtual Hosts\|vhosts]] · [[25 - Cloud asset recon\|cloud]] |
-| 3 | **Resolución y sondeo** | de esa lista, qué resuelve y qué sirve HTTP de verdad | `dnsx` → `httpx` (en [[06 - Fuerza bruta de subdominios\|06]]) |
-| 4 | **Caracterización** | qué tecnología corre en cada host vivo | [[09 - Fingerprinting web\|fingerprint]] · [[10 - Crawling web\|crawling]]/[[11 - Spidering con Scrapy\|spidering]] · [[29 - Recon de JavaScript\|JS]] · [[32 - Recon visual a escala\|visual]] |
-| 5 | **Descubrimiento forzado (fuzzing)** | rutas, parámetros, vhosts y endpoints que nadie enlaza | [[15 - Introducción al web fuzzing\|fuzzing]] · [[30 - Wordlists a medida\|wordlists]] · [[31 - Bypass de 403 y 401\|40x]] |
-| 6 | **Escaneo dirigido** | de todo lo anterior, qué tiene vulnerabilidades conocidas | [[26 - Escaneo dirigido con nuclei\|nuclei]] |
-| 7 | **Validación** | separar el hallazgo real del ruido antes de reportar | [[22 - Validación de hallazgos\|validación]] |
+| **#** | **Etapa**                          | **Qué produce**                                           | **Dónde**                                                                                                                                                                                       |
+| ----- | ---------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | *Scope y semilla*                  | el conjunto de dominios/IPs que SÍ puedes tocar           | [[33 - Scope, programa y gestión de datos de recon\|scope]]                                                                                                                                     |
+| 1     | *Inteligencia de dominio*          | quién, dónde y sobre qué infraestructura vive el objetivo | [[01 - WHOIS\|WHOIS/RDAP]] · [[02 - DNS - fundamentos\|DNS]] ([[03 - Enumeración DNS con dig\|dig]], [[04 - Transferencias de zona DNS\|AXFR]])                                                 |
+| 2     | *Expansión de superficie*          | la lista completa de hosts                                | [[05 - Enumeración de subdominios\|subs]] · [[07 - Certificate Transparency logs\|CT]] · [[08 - Virtual Hosts\|vhosts]] · [[25 - Cloud asset recon\|cloud]]                                     |
+| 3     | *Resolución y sondeo*              | de esa lista, qué resuelve y qué sirve HTTP de verdad     | `dnsx` → `httpx` (en [[06 - Fuerza bruta de subdominios\|06]])                                                                                                                                  |
+| 4     | *Caracterización*                  | qué tecnología corre en cada host vivo                    | [[09 - Fingerprinting web\|fingerprint]] · [[10 - Crawling web\|crawling]]/[[11 - Spidering con Scrapy\|spidering]] · [[29 - Recon de JavaScript\|JS]] · [[32 - Recon visual a escala\|visual]] |
+| 5     | *Descubrimiento forzado (fuzzing)* | rutas, parámetros, vhosts y endpoints que nadie enlaza    | [[15 - Introducción al web fuzzing\|fuzzing]] · [[30 - Wordlists a medida\|wordlists]] · [[31 - Bypass de 403 y 401\|40x]]                                                                      |
+| 6     | *Escaneo dirigido*                 | de todo lo anterior, qué tiene vulnerabilidades conocidas | [[26 - Escaneo dirigido con nuclei\|nuclei]]                                                                                                                                                    |
+| 7     | *Validación*                       | separar el hallazgo real del ruido antes de reportar      | [[22 - Validación de hallazgos\|validación]]                                                                                                                                                    |
 
 Dos ejes **cruzan** todo el embudo en vez de ocupar una etapa: la **evasión** cuando hay WAF/CDN/rate-limit ([[27 - Evasión en recon y fuzzing|volumen y huella]] y [[28 - Origen real tras WAF, CDN y balanceadores|origen real]]) y el **recon continuo**, porque la superficie cambia a diario y el bug suele estar en lo que se desplegó ayer ([[14 - Automatización del recon|automatización]] y [[33 - Scope, programa y gestión de datos de recon|diffing]]). Las fuentes externas de apoyo —[[12 - Search Engine Discovery|buscadores/dorking]] y [[13 - Web Archives|archivos históricos]]— alimentan sobre todo las etapas 2, 4 y 5.
 

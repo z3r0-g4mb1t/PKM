@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[Filtrado de paquetes Tcpdump]]"
 Area: "[[Tcpdump.base|Tcpdump]]"
 ---
----
 `Tcpdump` es un rastreador de paquetes de línea de comandos que puede capturar e interpretar directamente  datos desde un archivo o una interfaz de red. Fue creado para usarse en cualquier sistema operativo tipo Unix y tenía un gemelo de Windows llamado `WinDump` (el apoyo a esta herramienta ha cesado). Es una herramienta potente y sencilla que se utiliza en la mayoría de los sistemas basados en Unix. 
 
 No requiere GUI y se puede utilizar a través de cualquier terminal o conexión remota, como [[SSH]]. Sin embargo, esta herramienta puede parecer abrumadora al principio debido a las diferentes funciones y filtros que nos ofrece. Sin embargo, una vez que aprendamos las funciones esenciales, nos resultará mucho más fácil utilizar esta herramienta de manera eficiente. Para la captura y el [[Análisis del tráfico de red]], utiliza las bibliotecas `pcap` y `libpcap`, emparejado con una interfaz en modo promiscuo para escuchar datos. Esto permite que el programa vea y capture paquetes que provienen o están destinados a cualquier dispositivo en la red de área local, no solo los paquetes destinados a nosotros.

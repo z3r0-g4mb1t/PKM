@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - El modelo de gadget chain - de readObject a RCE]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 Java es el caso canónico de la deserialización insegura —el que dio nombre al *Java Deserialization Apocalypse* de 2015— y, curiosamente, el que **HTB no cubre en ningún módulo** (su path salta de PHP/Python a .NET). Esta carpeta lo desarrolla de cero. El punto de partida es entender exactamente qué hace la máquina al deserializar, porque todo el ataque se apoya en un comportamiento que la mayoría de desarrolladores desconoce: <mark style="background: #ADCCFFA6;">reconstruir un objeto serializado ejecuta código de ese objeto, automáticamente, antes de que la aplicación lo use</mark>.
 

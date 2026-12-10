@@ -9,7 +9,6 @@ Nota previa: "[[06 - Operativa compra-venta]]"
 Nota siguiente: "[[08 - Estructura de un módulo y scaffold]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Servicios web XML-RPC
 

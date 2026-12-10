@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Prototype Pollution server-side]]"
 Area: "[[Prototype Pollution.base|Prototype Pollution]]"
 ---
----
 
 En JavaScript casi todos los objetos heredan de `Object.prototype`. <mark style="background: #ADCCFFA6;">La `prototype pollution` es la técnica que abusa de esa herencia: si el atacante consigue escribir una propiedad en `Object.prototype`, **todos** los objetos del programa la heredan</mark> —incluidos los que el código da por vacíos o de confianza—. No es un fin en sí misma, sino un <mark style="background: #FFB86CA6;">primitivo</mark>: su impacto depende de qué haga la aplicación con esa propiedad envenenada.
 

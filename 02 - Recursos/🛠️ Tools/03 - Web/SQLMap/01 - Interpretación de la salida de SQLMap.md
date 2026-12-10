@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a SQLMap]]"
 Nota siguiente: "[[02 - SQLMap sobre peticiones HTTP]]"
 Area: "[[SQLMap.base|SQLMap]]"
 ---
----
 
 SQLMap escupe muchísima información durante un escaneo. Leerla no es opcional: <mark style="background: #ADCCFFA6;">los mensajes de log guían el proceso y revelan exactamente qué tipo de inyección está explotando</mark>, dato imprescindible para el reporte y para reproducir el ataque a mano si hace falta. Conviene reconocer los mensajes por la fase del escaneo en que aparecen.
 

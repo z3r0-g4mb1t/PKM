@@ -10,7 +10,6 @@ Nota previa: "[[07 - Log Poisoning y envenenamiento de sesiones]]"
 Nota siguiente: "[[09 - Evasión de WAF y restricciones del servidor]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 El testing manual es más fiable y encuentra LFI que un escáner pasa por alto, pero en objetivos grandes conviene automatizar la fase de descubrimiento. Esta nota cubre la **metodología de detección**: localizar el parámetro, confirmar la inclusión —incluso **a ciegas**— y fuzzear payloads y ficheros del servidor. El catálogo de herramientas con sus comandos está en el [[11 - Arsenal de herramientas para File Inclusion|arsenal]].
 

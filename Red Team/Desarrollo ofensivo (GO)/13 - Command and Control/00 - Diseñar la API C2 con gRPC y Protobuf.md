@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - El servidor C2 - proxy con channels]]"
 Area: "[[Command and Control.base|Command and Control]]"
 ---
----
 
 El capstone del libro ata muchos hilos en una sola herramienta: un **RAT** (*Remote Access Trojan*) de command-and-control. Es, en el fondo, un ejercicio de **sistemas distribuidos**: tres componentes que se comunican. El valor técnico aquí es cómo se diseña esa comunicación cliente-servidor con **gRPC** — la operativa C2 real (evasión, persistencia, movimiento lateral) es metodología de Red Team ([[00 - Introducción a Metasploit|C2 con Metasploit]]).
 

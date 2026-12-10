@@ -8,7 +8,6 @@ Nota previa: "[[00 - OSINT corporativo - mapear la organización y su superficie
 Nota siguiente: "[[02 - Tech stack y activos digitales]]"
 Area: "[[OSINT corporativo.base|OSINT corporativo]]"
 ---
----
 
 Los registros mercantiles son fuentes **oficiales** (fiabilidad `A` en el [[03 - Taxonomía de fuentes y disciplinas OSINT#Fiabilidad: el sistema Admiralty|código Admiralty]]) que dan la identidad legal, los administradores, la propiedad y las filiales. Es la forma de pasar de "ACME" a su estructura real.
 

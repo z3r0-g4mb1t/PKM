@@ -10,7 +10,6 @@ Nota previa: "[[01 - Vulnerabilidades web en thick clients]]"
 Nota siguiente: "[[01 - Ataques a ColdFusion]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Adobe ColdFusion es una plataforma de desarrollo web basada en Java</mark> (de 1995, hoy de Adobe) que usa el lenguaje **CFML** (`.cfm`, `.cfc`), con sintaxis de tags similar a HTML:
 

@@ -9,7 +9,6 @@ Nota previa: "[[05 - XPath ciega y basada en tiempo]]"
 Nota siguiente: "[[07 - Arsenal de herramientas XPath]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 Lo que separa al profesional es explotar **a pesar de los filtros**. En XPath hay dos capas que evadir: el **filtro de aplicación** (allowlist/blacklist de caracteres de control) y el **WAF**. La metodología es la misma que en la [[05 - Bypass de caracteres comunes|evasión de SQLi]]: identificar qué bloquea el filtro y sustituir cada elemento prohibido por un equivalente.
 

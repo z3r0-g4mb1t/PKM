@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - First conditional]]"
 Area: "[[Condicionales.base|Condicionales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *zero conditional* expresa verdades generales y relaciones causa-efecto que se cumplen **siempre**</mark>: leyes de la naturaleza, automatismos, instrucciones.
 

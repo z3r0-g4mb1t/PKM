@@ -9,7 +9,6 @@ Nota previa: "[[01 - Entorno moderno y módulos]]"
 Nota siguiente: "[[03 - Tipos, variables y constantes]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 El comando `go` **es** todo el toolchain en un solo binario: compilador, gestor de dependencias, formateador, tester y analizador. La nota anterior cubrió los módulos y cómo instalar herramientas; esta cubre lo que de verdad convierte a Go en un lenguaje de tooling ofensivo: <mark style="background: #ADCCFFA6;">un solo `go build` produce un binario estático para cualquier sistema operativo y arquitectura</mark>, y los *flags* de compilación deciden la huella que ese binario deja.
 

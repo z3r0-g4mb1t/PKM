@@ -10,7 +10,6 @@ Nota previa: "[[01 - Ataques a Drupal]]"
 Nota siguiente: "[[01 - Ataques a Tomcat]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Apache Tomcat es un servidor web open-source que aloja aplicaciones Java</mark> (Servlets y JSP), usado por frameworks como Spring. <mark style="background: #FFB8EBA6;">Aparece más en pentest interno que externo</mark>, y suele encabezar los "High Value Targets" de un EyeWitness — casi siempre hay al menos una instancia con credenciales débiles o por defecto, un `foothold` excelente hacia la red interna.
 

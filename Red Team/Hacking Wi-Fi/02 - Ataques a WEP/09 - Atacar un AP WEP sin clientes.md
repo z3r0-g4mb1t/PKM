@@ -8,7 +8,6 @@ Nota previa: "[[08 - Café Latte y ataques al cliente]]"
 Nota siguiente: "[[10 - Cracking - PTW, FMS y KoreK]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 Todos los ataques de inyección necesitan una **MAC asociada** que suplantar: sin ella, el AP descarta las tramas. <mark style="background: #ADCCFFA6;">Cuando no hay ningún cliente, hay que crear esa asociación mediante [*fake authentication*](https://www.aircrack-ng.org/doku.php?id=fake_authentication)</mark> — y WEP lo permite porque su autenticación no verifica nada útil.
 

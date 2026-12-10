@@ -8,7 +8,6 @@ Nota previa: "[[02 - Parsear ficheros PE con debug-pe]]"
 Nota siguiente: ""
 Area: "[[Windows y PE.base|Windows y PE]]"
 ---
----
 
 CGO es el puente entre Go y C. En Windows lo necesitas para tres cosas: usar una librería que solo existe en C, llamar a la Windows API vía C, y —la más relevante para tooling— <mark style="background: #ADCCFFA6;">exportar código Go a una DLL</mark>, algo que exige CGO sí o sí (la directiva `//export` requiere `import "C"`). Es potente pero tiene un coste real que conviene entender antes de usarlo.
 

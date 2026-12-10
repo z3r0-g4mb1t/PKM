@@ -9,7 +9,6 @@ Nota previa: "[[01 - Arquitectura y ABI - lo mínimo para leer desensamblado]]"
 Nota siguiente: "[[03 - Reversing dinámico - debuggers y hooking]]"
 Area: "[[Reversing de protocolos.base|Reversing de protocolos]]"
 ---
----
 
 Un binario comercial puede tener decenas de miles de funciones. Inspeccionarlas en orden no es viable. <mark style="background: #ADCCFFA6;">Hay cuatro vías rápidas hacia el código que importa</mark>, y en la práctica se usan las cuatro a la vez.
 

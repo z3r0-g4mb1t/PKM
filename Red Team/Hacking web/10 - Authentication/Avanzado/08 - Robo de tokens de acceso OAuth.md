@@ -10,7 +10,6 @@ Nota previa: "[[07 - Introducción a OAuth 2.0]]"
 Nota siguiente: "[[09 - Protección CSRF deficiente en OAuth]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 La clase de vulnerabilidad OAuth más grave: <mark style="background: #ADCCFFA6;">la fuga del `authorization code` (o el access token) al atacante por una validación deficiente del `redirect_uri`.</mark> Si el authorization server no verifica bien a dónde redirige, el atacante desvía el código de la víctima a su propio servidor y completa el flujo en su nombre — account takeover total.
 

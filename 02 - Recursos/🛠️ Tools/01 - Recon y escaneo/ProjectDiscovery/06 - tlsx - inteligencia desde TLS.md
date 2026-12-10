@@ -9,7 +9,6 @@ Nota previa: "[[05 - httpx - sondeo y fingerprinting HTTP a escala]]"
 Nota siguiente: "[[07 - uncover - recon pasivo vía motores de búsqueda]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`tlsx` hace el handshake TLS y extrae todo lo que el servidor cuenta por el camino</mark>: certificado, nombres, versión negociada, cifrado, huellas. Acepta ASN, CIDR, IP, dominio o URL como entrada.
 

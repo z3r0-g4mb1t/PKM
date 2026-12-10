@@ -9,7 +9,6 @@ Nota previa: "[[06 - Detección, evasión y prevención de GraphQL]]"
 Nota siguiente: ""
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 Arsenal para atacar GraphQL, por fase. El flujo es: **fingerprint → esquema → auditoría de config → explotación**. Cierra el módulo [[00 - Introducción a GraphQL|Attacking GraphQL]].
 

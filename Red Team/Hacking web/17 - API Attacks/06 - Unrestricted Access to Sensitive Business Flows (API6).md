@@ -9,7 +9,6 @@ Nota previa: "[[05 - Broken Function Level Authorization (API5)]]"
 Nota siguiente: "[[07 - Server-Side Request Forgery (API7)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 Todo negocio existe para generar ingresos. Si una API <mark style="background: #ADCCFFA6;">expone un flujo de negocio sensible sin restringir adecuadamente su acceso o su automatización</mark>, es vulnerable a `Unrestricted Access to Sensitive Business Flows`. No es un bug técnico (no hay un `CWE` de inyección), sino un **abuso de lógica de negocio** — el atacante usa la API "correctamente" pero a una escala o de una forma que perjudica al negocio.
 

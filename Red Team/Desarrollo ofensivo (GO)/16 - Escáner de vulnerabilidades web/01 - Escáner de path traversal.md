@@ -9,7 +9,6 @@ Nota previa: "[[00 - Motor de fuzzing web]]"
 Nota siguiente: "[[02 - Escáner de XSS reflejado]]"
 Area: "[[Escáner de vulnerabilidades web.base|Escáner de vulnerabilidades web]]"
 ---
----
 
 Un parámetro que nombra un fichero (`?page=home.php`, `?file=report.pdf`) puede permitir salir del directorio con `../` y leer ficheros arbitrarios: `/etc/passwd`, config con credenciales, código fuente. La teoría de *path traversal* / LFI (cómo funciona, wrappers, bypasses, RCE) vive en Red Team [[01 - Local File Inclusion (LFI)]] y [[02 - Bypasses básicos - traversal, null byte y encoding]]; aquí el escáner sobre el [[00 - Motor de fuzzing web|motor de fuzzing]].
 

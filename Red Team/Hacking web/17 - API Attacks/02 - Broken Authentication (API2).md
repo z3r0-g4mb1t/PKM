@@ -9,7 +9,6 @@ Nota previa: "[[01 - Broken Object Level Authorization (API1)]]"
 Nota siguiente: "[[03 - Broken Object Property Level Authorization (API3)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 Una API sufre `Broken Authentication` si <mark style="background: #ADCCFFA6;">alguno de sus mecanismos de autenticación puede saltarse o eludirse</mark>. En el lab lo materializamos como `CWE-307: Improper Restriction of Excessive Authentication Attempts` (la falta de rate-limiting). La **política de contraseñas débil** que lo hace explotable es un CWE distinto: `CWE-521 (Weak Password Requirements)`.
 

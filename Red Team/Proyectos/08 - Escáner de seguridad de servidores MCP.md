@@ -14,7 +14,6 @@ Estado: Idea
 Dificultad: 4
 Esfuerzo: 4 semanas
 ---
----
 
 **Nombre propuesto**: `mcphound`
 

@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Deserialización insegura - de dato a ejecución de código]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Serializar es convertir un objeto que vive en memoria en una secuencia de bytes que se puede guardar o transmitir; deserializar es reconstruir ese objeto a partir de los bytes</mark>. La operación existe porque la memoria de un proceso no es portable: un objeto PHP es un conjunto de punteros, tablas hash y referencias a clases que solo tienen sentido dentro de ese intérprete, en esa ejecución. Para que el objeto sobreviva a un `redirect`, viaje en una cookie o se guarde en Redis hay que aplanarlo.
 

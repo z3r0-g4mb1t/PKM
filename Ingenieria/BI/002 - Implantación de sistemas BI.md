@@ -8,7 +8,6 @@ Nota previa: "[[001 - El dato como activo y fundamentos de BI]]"
 Nota siguiente: "[[003 - Modelado dimensional]]"
 Area: "[[Inteligencia del negocio.base|Inteligencia del negocio]]"
 ---
----
 
 # 1. FASE I: CAPTURA DE REQUISITOS (Dirigir y Planificar)
 <mark style="background: #ADCCFFA6;">Definir el conjunto de requisitos que serán usados</mark> para <mark style="background: #FFB8EBA6;">diseñar, construir e implementar la solución BI</mark> dentro del plazo y presupuestos fijados.

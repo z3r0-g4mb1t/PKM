@@ -8,7 +8,6 @@ Nota previa: "[[00 - GEOINT e IMINT - qué dice una imagen]]"
 Nota siguiente: "[[02 - Búsqueda inversa de imágenes y geolocalización por IA]]"
 Area: "[[GEOINT e imágenes.base|GEOINT e imágenes]]"
 ---
----
 
 Los metadatos son la respuesta directa al "¿dónde y cuándo?" — cuando existen. Una foto con GPS incrustado te da las coordenadas exactas sin más trabajo. Y los documentos que publica el objetivo llevan su propia carga de metadatos reveladores.
 

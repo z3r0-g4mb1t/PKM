@@ -9,7 +9,6 @@ Nota previa: "[[00 - Arsenal de librerías Go ofensivas]]"
 Nota siguiente: "[[02 - OPSEC del binario Go]]"
 Area: "[[Arsenal y OPSEC.base|Arsenal y OPSEC]]"
 ---
----
 
 La otra cara del arsenal: no las librerías para construir, sino las **herramientas ya hechas**. Y aquí hay un patrón difícil de ignorar — <mark style="background: #ADCCFFA6;">buena parte del tooling de pentest y bug bounty moderno está escrito en Go</mark>. No es casualidad: encaja con exactamente lo que este libro enseña.
 

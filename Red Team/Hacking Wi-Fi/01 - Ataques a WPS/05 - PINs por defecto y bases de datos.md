@@ -8,7 +8,6 @@ Nota previa: "[[04 - APs con bloqueo y rate limiting]]"
 Nota siguiente: "[[06 - Algoritmos de generación de PIN]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 Contra un AP que bloquea, la fuerza bruta completa está descartada. <mark style="background: #ADCCFFA6;">La alternativa es reducir 11.000 candidatos a unas decenas, aprovechando que muchos fabricantes derivan el PIN de fábrica del propio BSSID o usan un valor estático para toda una gama</mark>. Con suerte, el PIN correcto está entre los diez primeros y el AP nunca llega a bloquearse.
 

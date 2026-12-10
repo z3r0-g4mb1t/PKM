@@ -9,7 +9,6 @@ Nota previa: "[[09 - Structs y métodos]]"
 Nota siguiente: "[[11 - Manejo de errores]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una interfaz define un comportamiento —un conjunto de métodos— sin decir quién lo implementa.</mark> Es la abstracción que hace componible todo el tooling de red: gracias a ella, dos sockets, un fichero y una conexión, o un cliente HTTP y un mock de test, encajan por la misma ranura. Si solo te llevas una idea de Go a fondo, que sea esta.
 

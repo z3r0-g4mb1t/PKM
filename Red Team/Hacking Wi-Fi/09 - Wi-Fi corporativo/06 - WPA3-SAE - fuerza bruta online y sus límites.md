@@ -8,7 +8,6 @@ Nota previa: "[[05 - WPA3 en modo transición y downgrade]]"
 Nota siguiente: "[[07 - Karma y MANA]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Contra un AP en **WPA3-SAE puro** —sin modo transición, con `PMF` obligatorio— desaparecen la deauth, el handshake crackeable y el PMKID. <mark style="background: #ADCCFFA6;">No hay ningún verificador que se pueda atacar offline</mark>, y eso reduce las opciones a tres, todas caras.
 

@@ -9,7 +9,6 @@ Nota previa: "[[11 - Herencia de modelos y de vistas]]"
 Nota siguiente: "[[13 - Acciones y menús]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Vistas XML
 

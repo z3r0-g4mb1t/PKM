@@ -9,7 +9,6 @@ Nota previa: "[[12 - Vistas XML]]"
 Nota siguiente: "[[14 - Seguridad y datos demo]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Acciones y menús
 

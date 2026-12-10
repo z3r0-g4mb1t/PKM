@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a los ataques server-side]]"
 Nota siguiente: "[[02 - Identificación de SSRF]]"
 Area: "[[SSRF.base|SSRF]]"
 ---
----
 
 Una `Server-Side Request Forgery` (SSRF) ocurre cuando <mark style="background: #ADCCFFA6;">una aplicación web obtiene un recurso remoto a partir de datos que controla el usuario —típicamente una URL—</mark>. Si el atacante puede dictar esa URL, **coacciona al servidor para que haga peticiones a destinos arbitrarios** en su nombre. Es parte del [OWASP Top 10 (A10:2021)](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/), y su gravedad real no se intuye a primera vista.
 

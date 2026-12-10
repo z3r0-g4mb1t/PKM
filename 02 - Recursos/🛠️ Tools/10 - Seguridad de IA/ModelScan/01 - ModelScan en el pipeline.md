@@ -9,7 +9,6 @@ Nota previa: "[[00 - Qué es ModelScan]]"
 Nota siguiente: 
 Area: "[[ModelScan.base|ModelScan]]"
 ---
----
 
 Escanear a mano sirve para un engagement. Lo que se recomienda al cliente es **dónde colocar el escaneo** para que ocurra solo — y ahí es donde casi todos los despliegues fallan.
 
@@ -91,4 +90,4 @@ $ fickling --check-safety -p ./artifacts/sospechoso.pth
 $ fickling --trace ./artifacts/sospechoso.pth
 ```
 
-Este flujo es el paso 2 del [[15 - Arsenal de herramientas para ataques a los datos#Flujo sugerido para un engagement|flujo de auditoría del pipeline de datos]].
+Este flujo es el paso 2 del [[18 - Arsenal de herramientas para ataques a los datos#Flujo sugerido para un engagement|flujo de auditoría del pipeline de datos]].

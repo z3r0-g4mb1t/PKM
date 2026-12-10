@@ -10,7 +10,6 @@ Nota previa: "[[00 - Llamar a la Windows API desde Go]]"
 Nota siguiente: "[[02 - Parsear ficheros PE con debug-pe]]"
 Area: "[[Windows y PE.base|Windows y PE]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Process injection es escribir código propio en la memoria de otro proceso y ejecutarlo ahí</mark> — para una shell, código residente en memoria, o *hooking* de funciones. La variante clásica (DLL injection vía `LoadLibraryA`) es una cadena de llamadas a la Windows API desde Go. Es didáctica y **la más conocida por los defensores**: la entiendes aquí como ejercicio de Go+WinAPI, y ves por qué su huella es tan visible. La metodología ofensiva a fondo es Red Team ([[00 - Introducción a la escalada de privilegios en Windows|post-explotación Windows]]).
 

@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Part 1 - entrevista personal]]"
 Area: "[[Speaking.base|Speaking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El Speaking dura 12-17 minutos, se hace **en pareja** con otro candidato y dos examinadores</mark> (uno pregunta, otro solo evalúa). Tiene 4 partes. Cómo cuenta en la nota global: [[02 - Escala de puntuación y cómo aprobar]]. Fuente: [Cambridge · B1 Preliminary Speaking](https://www.cambridgeenglish.org/exams-and-tests/preliminary/exam-format/).
 

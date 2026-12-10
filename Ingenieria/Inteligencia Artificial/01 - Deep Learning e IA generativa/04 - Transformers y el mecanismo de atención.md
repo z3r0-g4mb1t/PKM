@@ -9,7 +9,6 @@ Nota previa: "[[03 - Redes neuronales recurrentes (RNN)]]"
 Nota siguiente: "[[05 - IA generativa]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 > [!info]+ Nota añadida al temario
 > HTB menciona los `transformers` de pasada en su módulo de fundamentos y salta directamente a los LLM. Esa arquitectura es el sustrato de **todo** lo que viene después en el path ofensivo —`prompt injection`, ataques a la salida del modelo, agentes— y, sobre todo, <mark style="background: #FF5582A6;">explica por qué la `prompt injection` no tiene solución arquitectónica</mark>. Sin esta nota, el resto se aprende de memoria en lugar de entenderse.

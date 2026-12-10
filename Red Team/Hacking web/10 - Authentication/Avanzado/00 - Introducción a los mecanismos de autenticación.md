@@ -11,7 +11,6 @@ Nota previa:
 Nota siguiente: "[[01 - Introducción a JWT]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 [[00 - Introducción a la autenticación|Broken Authentication]] cubrió los ataques "básicos" a un login: fuerza bruta, bypass, sesión. Este sub-tema sube de nivel a los **frameworks y estándares** que las organizaciones usan para centralizar la identidad — `JWT`, `OAuth` y `SAML` — y que, mal implementados, abren account takeovers de alto impacto. Son la materia del módulo CWEE *Attacking Authentication Mechanisms*.
 

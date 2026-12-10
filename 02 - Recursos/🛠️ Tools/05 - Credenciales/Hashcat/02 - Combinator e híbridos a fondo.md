@@ -8,7 +8,6 @@ Nota previa: "[[01 - Ataques avanzados y optimización con Hashcat]]"
 Nota siguiente: "[[03 - Máscaras y charsets personalizados]]"
 Area: "[[Hashcat.base|Hashcat]]"
 ---
----
 
 El combinator y los híbridos cubren un hueco concreto entre el diccionario y la máscara: <mark style="background: #ADCCFFA6;">las contraseñas que la gente construye **pegando dos cosas**</mark> — dos palabras, una palabra y un año, un prefijo corporativo y un número. Ni un diccionario las contiene ni una máscara las alcanza en tiempo razonable.
 

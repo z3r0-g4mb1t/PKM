@@ -9,7 +9,6 @@ Nota previa: "[[02 - alterx y dnsx - permutación y resolución masiva]]"
 Nota siguiente: "[[04 - naabu - descubrimiento de puertos]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 Entre la resolución de nombres y el escaneo de puertos hay un paso que casi todo el mundo se salta y que decide si el engagement es limpio: **averiguar de quién es cada IP**. Estas dos herramientas resuelven las dos mitades del problema.
 

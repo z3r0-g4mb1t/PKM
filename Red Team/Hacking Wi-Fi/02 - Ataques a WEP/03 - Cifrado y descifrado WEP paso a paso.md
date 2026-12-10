@@ -8,7 +8,6 @@ Nota previa: "[[02 - El ICV CRC-32 y su linealidad]]"
 Nota siguiente: "[[04 - Identificar el IV en la captura]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 Con el keystream de [[01 - RC4 y la generación del keystream]] y el ICV de [[02 - El ICV CRC-32 y su linealidad]] ya se puede montar el algoritmo entero. <mark style="background: #ADCCFFA6;">Implementarlo es la forma más rápida de ver dónde encaja cada ataque</mark>.
 

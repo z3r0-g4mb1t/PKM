@@ -10,7 +10,6 @@ Nota previa: "[[08 - Herramientas de evasión y ofuscación]]"
 Nota siguiente: "[[10 - Arsenal de herramientas para Command Injection]]"
 Area: "[[Command Injection.base|Command Injection]]"
 ---
----
 
 Entender la prevención no es material defensivo "de relleno" para un pentester: <mark style="background: #ADCCFFA6;">conocer la defensa correcta es saber exactamente dónde busca su grieta</mark>. Y la lección central de este módulo, vista desde el lado azul, es que casi todo lo que la gente despliega —blacklists, escaping, WAFs— ya lo hemos roto. La única defensa de verdad sólida ataca la causa raíz.
 

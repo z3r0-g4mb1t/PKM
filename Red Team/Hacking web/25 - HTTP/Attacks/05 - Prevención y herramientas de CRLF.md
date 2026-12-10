@@ -10,7 +10,6 @@ Nota previa: "[[04 - SMTP Header Injection]]"
 Nota siguiente: "[[06 - Introducción a HTTP Request Smuggling]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 Cierre del bloque CRLF: cómo **automatizar la detección** con herramientas actuales y cómo **prevenir** cada variante a nivel de código.
 

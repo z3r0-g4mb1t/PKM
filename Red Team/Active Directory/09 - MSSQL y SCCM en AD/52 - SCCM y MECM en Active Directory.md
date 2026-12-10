@@ -10,7 +10,6 @@ Nota previa: "[[51 - MSSQL en Active Directory]]"
 Nota siguiente: "[[53 - Detección y OPSEC de MSSQL y SCCM]]"
 Area: "[[AD MSSQL y SCCM.base|MSSQL y SCCM]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Microsoft Configuration Manager` (MECM, antes SCCM) gestiona el despliegue de software y parches a miles de equipos</mark>. Esa posición privilegiada —cuentas con acceso a todo el parque, credenciales almacenadas, un servidor que todos obedecen— lo convierte en una de las superficies de escalada más jugosas de un AD empresarial, y una que CRTO (v2) cubre. Es territorio relativamente nuevo: la investigación madura (el proyecto **Misconfiguration Manager** de SpecterOps) es de 2023-2024.
 

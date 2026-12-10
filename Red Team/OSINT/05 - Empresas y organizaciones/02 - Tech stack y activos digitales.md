@@ -8,7 +8,6 @@ Nota previa: "[[01 - Registros mercantiles y financieros]]"
 Nota siguiente: "[[03 - Cadena de suministro, filiales y M&A]]"
 Area: "[[OSINT corporativo.base|OSINT corporativo]]"
 ---
----
 
 Saber **qué tecnología** usa el objetivo define qué CVEs probar, qué portal atacar y cómo construir un phishing creíble — todo antes de tocar un solo sistema. Tres fuentes pasivas dan casi todo: el perfilado web, los registros de correo y la política antispoofing.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Bases de datos SQL - database-sql]]"
 Nota siguiente: "[[02 - Data mining - buscar datos jugosos]]"
 Area: "[[Bases de datos y filesystem.base|Bases de datos y filesystem]]"
 ---
----
 
 MongoDB es la base NoSQL que más te vas a encontrar. Go no trae soporte NoSQL en la stdlib (a diferencia de `database/sql`, nota [[00 - Bases de datos SQL - database-sql]]), así que necesitas una librería. Y aquí está **la modernización más importante del capítulo**: el libro usa `mgo`, que <mark style="background: #FF5582A6;">lleva sin mantenimiento desde ~2018 y está archivado</mark>. En 2026 se usa el **driver oficial** de MongoDB.
 

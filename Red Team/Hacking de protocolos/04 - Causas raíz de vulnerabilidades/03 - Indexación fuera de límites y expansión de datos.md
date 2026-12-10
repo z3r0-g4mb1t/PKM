@@ -9,7 +9,6 @@ Nota previa: "[[02 - Errores de enteros - overflow, truncamiento y signo]]"
 Nota siguiente: "[[04 - Use-after-free, double-free y confusión de tipos]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 En el desbordamiento clásico el atacante controla **cuánto** se escribe. Aquí controla **dónde**, y eso suele ser más potente: en vez de arrasar todo lo que hay a partir de un punto, escribes un valor exacto en una posición elegida sin tocar nada más — lo que además esquiva las mitigaciones basadas en detectar corrupción contigua, como los canarios de pila.
 

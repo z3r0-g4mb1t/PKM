@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Reglas de Semgrep - sintaxis y patrones]]"
 Area: "[[Semgrep.base|Semgrep]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Semgrep (*Semantic grep*) es un motor de análisis estático que busca patrones en el árbol de sintaxis abstracta (AST) del código en lugar de en su texto.</mark> Es la herramienta que convierte el barrido manual de `sinks` de un [[02 - Code review - alcance, priorización y lectura|whitebox pentest]] en algo repetible, y por eso es la primera del [[18 - Arsenal del whitebox pentesting|arsenal]] de esa fase.
 

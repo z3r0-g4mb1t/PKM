@@ -8,7 +8,6 @@ Nota previa: "[[05 - JNDI injection y la familia Log4Shell]]"
 Nota siguiente: "[[07 - ysoserial y GadgetProbe por dentro]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 No toda la deserialización peligrosa en Java pasa por `ObjectInputStream`. Las librerías que convierten JSON, XML o YAML en objetos pueden ser igual de explotables, y con una consecuencia crítica: <mark style="background: #FF5582A6;">al no usar `ObjectInputStream`, **ningún filtro de JEP 290 las protege**</mark> (ver [[08 - Defensa en Java - ObjectInputFilter, JEP 290 y sus límites]]). Es el hueco que se olvida cuando un equipo cree haber cerrado la deserialización porque instaló un `ObjectInputFilter`.
 

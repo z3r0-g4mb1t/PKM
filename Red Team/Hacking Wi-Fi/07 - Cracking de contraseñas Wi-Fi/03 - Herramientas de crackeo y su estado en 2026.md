@@ -9,7 +9,6 @@ Nota previa: "[[02 - El formato 22000 y los message pairs]]"
 Nota siguiente: "[[04 - Anatomía de una contraseña Wi-Fi]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Los tutoriales de cracking Wi-Fi arrastran herramientas que llevan casi una década sin mantenimiento. <mark style="background: #ADCCFFA6;">El reparto real hoy es sencillo: `hcxpcapngtool` convierte, `hashcat` craquea y `aircrack-ng` sigue valiendo para comprobaciones rápidas</mark>. Todo lo demás son casos particulares o piezas de museo.
 

@@ -10,7 +10,6 @@ Nota previa: "[[26 - Kerberoasting]]"
 Nota siguiente: "[[28 - Primer de abuso de ACLs]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El AS-REP roasting recupera la contraseña de cuentas que tienen **deshabilitada la pre-autenticación Kerberos**</mark>, crackeando offline el material cifrado que el KDC entrega "gratis". Es el gemelo del [[26 - Kerberoasting]]: mismo juego —pide un blob cifrado con la clave del usuario y rómpelo fuera de línea—, pero contra un objetivo distinto y, sobre todo, <mark style="background: #FFB86CA6;">a menudo **sin tener ninguna credencial**</mark>.
 

@@ -9,7 +9,6 @@ Nota previa: "[[02 - RPC con Metasploit (MessagePack)]]"
 Nota siguiente: "[[04 - Crawler web concurrente]]"
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 Cuando el servicio **no** tiene API, extraes los datos del HTML: *scraping*. El libro busca en Bing los documentos de office publicados de un dominio objetivo y les saca los metadatos — la técnica que popularizó **FOCA**: un `.docx` o `.xlsx` filtra nombres de usuario, versión del software y hasta la empresa. Hay dos partes bien distintas: el scraping del buscador (frágil, envejece rápido) y la extracción de metadatos (oro OSINT, duradera).
 

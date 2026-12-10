@@ -9,7 +9,6 @@ Nota previa: "[[00 - PowerView - qué es y su estado hoy]]"
 Nota siguiente: ""
 Area: "[[PowerView.base|PowerView]]"
 ---
----
 
 Referencia operativa. Cárgalo en memoria (`. .\PowerView.ps1` o `powershell-import` del C2). Casi toda función acepta `-Properties`, `-Domain` y `-Server` para apuntar a otro dominio/DC.
 

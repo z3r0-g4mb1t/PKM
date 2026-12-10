@@ -8,7 +8,6 @@ Nota previa: "[[03 - Part 2 - la historia]]"
 Nota siguiente: "[[05 - Errores típicos y checklist final]]"
 Area: "[[Writing.base|Writing]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Tener un repertorio de conectores y frases hechas listo es lo que sube la nota de Organisation y Language</mark> sin pensar demasiado durante el examen. Repasa también [[02 - Conectores y linkers]].
 

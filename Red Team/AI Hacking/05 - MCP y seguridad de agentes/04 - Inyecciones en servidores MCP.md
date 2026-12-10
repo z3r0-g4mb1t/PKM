@@ -10,7 +10,6 @@ Nota previa: "[[03 - Reconocimiento de servidores MCP]]"
 Nota siguiente: "[[05 - Divulgación de información y broken authorization]]"
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un servidor MCP recibe parámetros por red y los usa para consultar bases de datos, ejecutar comandos y llamar a APIs. Si no los sanea, tiene las mismas inyecciones que cualquier servicio.</mark> La diferencia con una API web no está en las vulnerabilidades, sino en que el desarrollador **cree que el cliente es de confianza** porque hay un LLM delante — y en que se explotan **directamente**, mandando JSON-RPC a mano, sin necesidad de convencer a ningún modelo.
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Addons de mitmproxy para protocolos binarios]]"
 Area: "[[mitmproxy.base|mitmproxy]]"
 ---
----
 
 `mitmproxy` es un proxy de interceptación **programable**. Donde [[Burp Suite.base|Burp]] y [[ZAP.base|ZAP]] apuestan por una GUI potente para trabajo web manual, mitmproxy apuesta por <mark style="background: #ADCCFFA6;">scriptabilidad en Python y modos de operación que Burp no cubre</mark> — en particular el proxy TCP y UDP en crudo, que es lo que lo convierte en el sustituto natural de `Canape` para protocolos que no son HTTP.
 

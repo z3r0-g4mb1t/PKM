@@ -10,7 +10,6 @@ Nota previa: "[[02 - Aislar el tráfico de una aplicación con trazado de syscal
 Nota siguiente: "[[04 - Redirigir el tráfico hacia tu proxy]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 La captura activa se interpone entre cliente y servidor. Cuesta más de montar que un *sniffer*, pero desbloquea lo que la pasiva no puede: <mark style="background: #FFB86CA6;">modificar el tráfico en vuelo, desactivar cifrado o compresión opcionales y romper el protocolo a propósito para ver cómo reacciona</mark>. Es un *man-in-the-middle* consentido, montado por ti.
 

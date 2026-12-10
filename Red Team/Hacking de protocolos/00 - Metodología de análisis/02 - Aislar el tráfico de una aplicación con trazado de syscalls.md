@@ -10,7 +10,6 @@ Nota previa: "[[01 - Captura pasiva y sus límites]]"
 Nota siguiente: "[[03 - Proxies de intercepción para protocolos no-HTTP]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 Un *sniffer* ve el cable; no ve **qué proceso** generó cada byte. Si el host ejecuta veinte cosas a la vez, o si no tienes privilegios para capturar, o si el protocolo va cifrado y quieres verlo **antes** de que se cifre, la vía es interceptar la frontera entre la aplicación y el *kernel*: las llamadas al sistema de sockets.
 

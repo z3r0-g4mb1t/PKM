@@ -9,7 +9,6 @@ Nota previa: "[[03 - HTTP Response Splitting]]"
 Nota siguiente: "[[05 - Prevención y herramientas de CRLF]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 La **SMTP Header Injection** (o *Email Injection*) aplica la [[01 - Introducción a CRLF Injection|CRLF injection]] al correo. `SMTP` estructura los emails como HTTP —una sección de cabeceras y un cuerpo, separados por líneas— así que si una app refleja input del usuario en una cabecera SMTP (típicamente el remitente o el asunto) sin sanear, <mark style="background: #ADCCFFA6;">el atacante inyecta cabeceras SMTP arbitrarias</mark>.
 

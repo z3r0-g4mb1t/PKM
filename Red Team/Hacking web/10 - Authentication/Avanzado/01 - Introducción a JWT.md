@@ -11,7 +11,6 @@ Nota previa: "[[00 - Introducción a los mecanismos de autenticación]]"
 Nota siguiente: "[[02 - Ataques a la verificación de firma JWT]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un `JWT` (JSON Web Token) es un formato para transportar datos (`claims`) firmados entre partes.</mark> No es un mecanismo de login en sí, pero la mayoría de apps modernas lo usan como **token de sesión stateless**. Entender su estructura es requisito para atacarlo: casi todos los ataques explotan cómo se verifica (o no) su firma.
 

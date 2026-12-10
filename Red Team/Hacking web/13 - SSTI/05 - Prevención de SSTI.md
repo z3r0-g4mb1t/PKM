@@ -10,7 +10,6 @@ Nota previa: "[[04 - Evasión de filtros y sandbox en SSTI]]"
 Nota siguiente: "[[06 - Arsenal de herramientas SSTI]]"
 Area: "[[SSTI.base|SSTI]]"
 ---
----
 
 La prevención de la SSTI parte de una regla simple, derivada de su causa raíz: <mark style="background: #ADCCFFA6;">la entrada del usuario **nunca** debe llegar al parámetro de **plantilla** de la función de render</mark> —solo a los **valores**—. Todo lo demás son capas de contención para cuando, por necesidad de negocio, esa regla no se puede cumplir del todo.
 

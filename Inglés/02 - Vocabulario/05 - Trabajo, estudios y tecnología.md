@@ -8,7 +8,6 @@ Nota previa: "[[04 - Salud, cuerpo y deporte]]"
 Nota siguiente: "[[06 - Viajes, transporte y vacaciones]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Trabajo, estudios y tecnología</mark>: temas muy actuales y, en tu caso, terreno conocido.
 

@@ -9,7 +9,6 @@ Nota previa: "[[06 - Escritura arbitraria y subversión de lógica]]"
 Nota siguiente: "[[08 - Mitigaciones modernas y cómo se saltan]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">*Shellcode* es código máquina autocontenido: sin cabecera de ejecutable, sin cargador, sin enlazado</mark>. Se copia a memoria ejecutable y se salta a él. En 2026 casi siempre lo genera una herramienta ([[Metasploit.base|Metasploit]], `04 - Shellcode Go-friendly con msfvenom`), pero saber escribirlo importa cuando hay **restricciones que ninguna herramienta va a respetar por ti**: bytes prohibidos, tamaño máximo, o una arquitectura que el generador no cubre.
 

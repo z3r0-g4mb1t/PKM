@@ -8,7 +8,6 @@ Nota previa: "[[02 - OSINT de correo electrónico]]"
 Nota siguiente: "[[04 - Buscadores de personas y registros públicos]]"
 Area: "[[OSINT de personas.base|OSINT de personas]]"
 ---
----
 
 El teléfono es un identificador fuerte —cambia menos que un correo y va atado a verificaciones— pero también el más resistente al OSINT puro: gran parte de la información útil está en bases colaborativas o en fugas, no indexada. El enfoque realista tiene cuatro capas.
 

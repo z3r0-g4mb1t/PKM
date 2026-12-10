@@ -9,7 +9,6 @@ Nota previa: "[[03 - Deception defensiva - honeypots, tiger traps y captura en v
 Nota siguiente: ""
 Area: "[[Doctrina defensiva.base|Doctrina defensiva]]"
 ---
----
 
 Los pergaminos son tajantes: el obstáculo más explotable para un shinobi no era la estrategia militar ni la falta de tropas, sino <mark style="background: #ADCCFFA6;">la negligencia y la falta de disciplina de los guardias</mark>. El *Bansenshūkai* enseña a buscar guardias cansados, perezosos, mal organizados o complacientes, y a susurrar cerca de ellos durante una hora para medir su reacción. La contraparte moderna del cuerpo de guardia es el `SOC` (Security Operations Center), y su problema es exactamente el mismo — con métricas que hoy lo confirman.
 

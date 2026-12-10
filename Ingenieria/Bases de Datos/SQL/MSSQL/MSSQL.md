@@ -8,7 +8,6 @@ Nota previa:
 Nota siguiente:
 Area: "[[Bases de Datos.base|Bases de Datos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Microsoft SQL Server` (`MSSQL`) es el `RDBMS` de Microsoft, profundamente integrado con Windows y **Active Directory**</mark>. Esa integración es lo que lo hace un objetivo clave del pentest interno: comprometer un MSSQL es, muy a menudo, un paso hacia comprometer identidades del dominio.
 

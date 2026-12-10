@@ -10,7 +10,6 @@ Nota previa: "[[46 - El problema Double Hop de Kerberos]]"
 Nota siguiente: "[[48 - Configuraciones erróneas varias]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
----
 
 Cada cierto tiempo aparece una vulnerabilidad específica de AD que <mark style="background: #FFB86CA6;">lleva de un usuario cualquiera a Domain Admin en minutos</mark>. HTB cubre tres clásicas de 2021; la clave en 2026 es saber <mark style="background: #FFB8EBA6;">cuáles siguen vivas y cuál es el patrón que perdura</mark>.
 

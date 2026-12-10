@@ -9,7 +9,6 @@ Nota previa: "[[05 - Arsenal de herramientas LDAP]]"
 Nota siguiente: ""
 Area: "[[LDAP Injection.base|LDAP Injection]]"
 ---
----
 
 La LDAP injection es más rara que la SQLi, así que <mark style="background: #FFB8EBA6;">hay mucha menos concienciación</mark> — potencialmente existe en cualquier aplicación con integración LDAP/AD. La buena noticia: las contramedidas son simples y bien conocidas.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Cuándo hay que abrir el binario]]"
 Nota siguiente: "[[02 - Localizar el código de red en un binario]]"
 Area: "[[Reversing de protocolos.base|Reversing de protocolos]]"
 ---
----
 
 No hace falta dominar el ensamblador para analizar un protocolo. Hace falta lo justo para <mark style="background: #ADCCFFA6;">seguir un búfer desde `recv()` hasta donde se parsea</mark>, y para entender la pila cuando llegue el momento de explotar la corrupción. Esta nota es ese mínimo.
 

@@ -3,9 +3,8 @@ tags:
   - IA/Red-Team
   - IA
   - Pentesting
-  - Introduccion
   - Tipo/Introduccion
-Descripción: Evaluar la seguridad de un sistema basado en ML exige entender sus componentes y sus algoritmos, porque buena parte de los fallos no están en el código sino en las propiedades…
+Descripción: "Qué cambia respecto al red team clásico: los fallos no están en el código sino en las propiedades del modelo, y no hay parche"
 Fecha de actualización: 2026-07-28
 Nota previa:
 Nota siguiente: "[[01 - OWASP Machine Learning Security Top 10]]"
@@ -65,11 +64,14 @@ flowchart LR
     D --> M --> A --> U
 ```
 
-Se lee de izquierda a derecha: quien contamina los datos condiciona el modelo, quien manipula el modelo condiciona lo que la aplicación ejecuta. <mark style="background: #FFB8EBA6;">Es la lente que explica por qué un ataque puede introducirse en un componente y manifestarse en otro, meses después</mark> — la separación entre *introducción* y *exposición* del riesgo que formaliza el Risk Map de [[04 - Google Secure AI Framework (SAIF)]].
+Se lee de izquierda a derecha: quien contamina los datos condiciona el modelo, quien manipula el modelo condiciona lo que la aplicación ejecuta. <mark style="background: #FFB8EBA6;">Es la lente que explica por qué un ataque puede introducirse en un componente y manifestarse en otro, meses después</mark> — la separación entre *introducción* y *exposición* del riesgo que formaliza el Risk Map de [[05 - Google Secure AI Framework (SAIF)]].
 
-**Lente 2 — la contención**: <mark style="background: #FFB86CA6;">qué acceso da comprometer cada capa</mark>. El `Sistema` envuelve a todo lo demás, así que un `MLflow` sin autenticar entrega los datos y el modelo de una vez. Se desarrolla en [[06 - Red teaming de IA generativa]].
+**Lente 2 — la contención**: <mark style="background: #FFB86CA6;">qué acceso da comprometer cada capa</mark>. El `Sistema` envuelve a todo lo demás, así que un `MLflow` sin autenticar entrega los datos y el modelo de una vez. Se desarrolla en [[07 - Red teaming de IA generativa]].
 
-Antes de recorrerlas, tres marcos de referencia ordenan el trabajo y dan vocabulario común con el cliente: el [[01 - OWASP Machine Learning Security Top 10]], el [[03 - OWASP Top 10 para aplicaciones LLM]] y el [[04 - Google Secure AI Framework (SAIF)]], complementados por [[05 - MITRE ATLAS y NIST AI RMF]].
+Antes de recorrerlas, tres marcos de referencia ordenan el trabajo y dan vocabulario común con el cliente: el [[01 - OWASP Machine Learning Security Top 10]], el [[03 - OWASP Top 10 para aplicaciones LLM]] y el [[05 - Google Secure AI Framework (SAIF)]], complementados por [[06 - MITRE ATLAS y NIST AI RMF]].
+
+> [!tip]+ Por dónde empezar un engagement real
+> El recorrido ordenado de decisiones —de qué es el objetivo al impacto demostrado, con un enlace por rama— está en [[00 - Playbook de red teaming de IA]], y las cadenas que ya han funcionado contra productos reales en [[01 - Cadenas canónicas y casos de referencia]]. La metodología del encargo (alcance, medición, reporte) vive en [[00 - Metodología de un engagement de IA]].
 
 ## Fuentes
 

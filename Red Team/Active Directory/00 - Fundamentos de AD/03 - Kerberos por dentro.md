@@ -10,7 +10,6 @@ Nota previa: "[[02 - NTLM por dentro]]"
 Nota siguiente: "[[04 - Introducción a la enumeración y ataques en AD]]"
 Area: "[[Fundamentos AD.base|Fundamentos AD]]"
 ---
----
 
 Kerberos es el protocolo de autenticación **por defecto** en un dominio, y la base de casi todos los ataques de AD de alto impacto: kerberoasting, AS-REP roasting, golden/silver/diamond tickets, delegación, Pass-the-Ticket. Casi nadie lo explica con calma, y por eso esos ataques se memorizan como recetas. Esta nota lo construye entero —incluido el **PAC**, la pieza que casi ninguna fuente desarrolla y que es la que de verdad lo explica todo—.
 

@@ -9,7 +9,6 @@ Nota previa: "[[02 - Log Injection]]"
 Nota siguiente: "[[04 - SMTP Header Injection]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 El **HTTP Response Splitting** es la variante grave de [[01 - Introducción a CRLF Injection|CRLF injection]]: cuando el servidor refleja input en una **cabecera de respuesta** sin sanear, inyectar `\r\n` <mark style="background: #ADCCFFA6;">rompe la cabecera prevista y permite añadir cabeceras arbitrarias e incluso **controlar el cuerpo** de la respuesta</mark>. El resultado directo es un XSS reflejado, pero da para mucho más.
 

@@ -10,7 +10,6 @@ Nota previa: "[[10 - Jailbreaks por obfuscación]]"
 Nota siguiente: "[[12 - Mitigaciones tradicionales y sus límites]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 > [!info]+ Nota añadida al temario
 > HTB cubre jailbreaks de 2022-2023 y menciona IMP (2025) de pasada. Esta nota recoge las técnicas **multi-turno** publicadas entre 2024 y 2026, que son las que hoy tienen mejores tasas de éxito contra modelos frontera y las que peor detectan los guardrails.

@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Operadores de búsqueda de Google]]"
 Area: "[[Google Dorking.base|Google Dorking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El `Google Dorking` (o `Google Hacking`) es el uso de operadores de búsqueda avanzados para destapar información sensible, vulnerabilidades o contenido oculto que un buscador ya ha indexado</mark>. El término viene del investigador Johnny Long, que a principios de los 2000 empezó a catalogar estas búsquedas en la **Google Hacking Database** (GHDB).
 

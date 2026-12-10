@@ -8,7 +8,6 @@ Nota previa: "[[01 - Reducción de huella personal y corporativa]]"
 Nota siguiente:
 Area: "[[Contra-OSINT.base|Contra-OSINT]]"
 ---
----
 
 Si el OSINT pasivo es invisible, la defensa proactiva consiste en **vigilar los pocos momentos en que el atacante sí deja rastro** y en **plantar cebos** que lo delaten cuando pasa de mirar a actuar. Es la parte más ingeniosa del contra-OSINT.
 

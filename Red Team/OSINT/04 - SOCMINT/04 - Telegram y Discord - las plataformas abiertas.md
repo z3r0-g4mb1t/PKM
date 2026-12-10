@@ -8,7 +8,6 @@ Nota previa: "[[03 - Instagram, Facebook y TikTok]]"
 Nota siguiente: "[[05 - Análisis de red, actividad y correlación]]"
 Area: "[[SOCMINT.base|SOCMINT]]"
 ---
----
 
 Mientras las grandes plataformas se cerraban, Telegram y Discord siguen relativamente **abiertas** — y Telegram es hoy la fuente SOCMINT más rica para *threat intel*, filtraciones y actores. También la más llena de contenido ilícito, lo que trae sus propias cautelas.
 

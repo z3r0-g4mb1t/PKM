@@ -9,7 +9,6 @@ Nota previa: "[[10 - Relaciones entre modelos]]"
 Nota siguiente: "[[12 - Vistas XML]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Herencia de modelos y de vistas
 

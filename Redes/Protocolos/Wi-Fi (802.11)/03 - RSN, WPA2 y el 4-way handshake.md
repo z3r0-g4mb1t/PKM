@@ -8,7 +8,6 @@ Descripción: "Cómo negocia una red WPA2 su seguridad en el RSN IE, cómo se de
 Fecha de actualización: 2026-08-04
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 Todo lo que un atacante hace contra WPA2 —capturar un handshake, pedir un PMKID, montar un AP falso— explota una propiedad concreta de esta maquinaria. <mark style="background: #ADCCFFA6;">**RSN** (*Robust Security Network*) es el marco que 802.11i introdujo en 2004 para sustituir a [[00 - WEP, qué fue y por qué murió|WEP]]</mark>, y WPA2 es simplemente el nombre comercial que la Wi-Fi Alliance le puso a su certificación.
 

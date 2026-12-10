@@ -9,7 +9,6 @@ Nota previa: "[[08 - SSL Stripping]]"
 Nota siguiente: "[[10 - Downgrade Attacks]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 Además de los padding oracles y la compresión, otros ataques golpean **los propios algoritmos** cuando son débiles o están mal usados. En la práctica de 2026 casi ninguno se explota end-to-end; su valor real es que <mark style="background: #FF5582A6;">te enseñan **qué primitivas marcar como hallazgo**</mark> durante la auditoría TLS. Esta nota es la referencia de "cripto que no debería estar ahí".
 

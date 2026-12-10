@@ -9,7 +9,6 @@ Nota previa: "[[01 - Perfilar el perímetro antes de escanear]]"
 Nota siguiente: "[[03 - Egress filtering - por dónde se sale]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 Saber **qué** filtra el perímetro es distinto de saber qué puertos están abiertos. La ACL es una política, existe independientemente de los servicios, y conocerla vale para toda la fase posterior: te dice por dónde vas a poder entrar, salir y moverte cuando tengas un punto de apoyo.
 

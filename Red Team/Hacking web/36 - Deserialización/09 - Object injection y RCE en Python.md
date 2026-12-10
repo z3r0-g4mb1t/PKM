@@ -9,7 +9,6 @@ Nota previa: "[[08 - Python - pickle y su máquina virtual]]"
 Nota siguiente: "[[10 - Bypass de filtros en deserialización Python]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 El escenario del módulo —`HTBooks`, una aplicación Flask— lleva el estado de sesión en una cookie que es un objeto `pickle` deserializado en cada petición. Es el molde más común de deserialización en Python web, y recorre los dos grados del ataque sobre el mismo primitivo: primero `object injection` para escalar de rol, después RCE.
 

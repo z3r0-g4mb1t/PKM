@@ -9,7 +9,6 @@ Nota previa: "[[12 - Introducción a Session Puzzling]]"
 Nota siguiente: "[[14 - Variables de sesión compartidas - bypass de autenticación]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Aunque las variables de sesión se manejen bien, si el **propio session ID** es débil el atacante puede <mark style="background: #FFB86CA6;">adivinar o forzar la sesión de otro usuario</mark> y secuestrar su cuenta. Un session ID seguro tiene que ser **largo** e **impredecible**. Esta nota ataca las dos formas de fallar: longitud insuficiente y aleatoriedad insuficiente.
 

@@ -9,7 +9,6 @@ Nota previa: "[[06 - Credenciales por defecto y keyspaces de fabricante]]"
 Nota siguiente: "[[08 - Cracking de identidades WPA-Enterprise]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 La precomputación aparece en todos los cursos como un truco de aceleración espectacular: se genera una tabla de PMK y luego el crackeo va a *cientos de miles* de contraseñas por segundo en vez de miles. <mark style="background: #ADCCFFA6;">La cifra es cierta y la conclusión es falsa</mark>, porque compara la fase barata de un método con la fase cara del otro.
 

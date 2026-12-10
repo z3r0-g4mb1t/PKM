@@ -10,7 +10,6 @@ Nota previa: "[[00 - Qué es MCP y por qué cambia la superficie de ataque]]"
 Nota siguiente: "[[02 - FastMCP - servidor y cliente en la práctica]]"
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">MCP transporta mensajes `JSON-RPC 2.0` por dos vías: `stdio` en local y `Streamable HTTP` en remoto.</mark> Entender la estructura de esos mensajes es lo que permite hablar con un servidor MCP **a mano**, sin cliente oficial, que es como se audita. Esta nota fija el protocolo y marca con claridad qué cambió en la versión final del 28 de julio de 2026 respecto a lo que enseña HTB.
 

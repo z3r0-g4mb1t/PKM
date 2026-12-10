@@ -10,7 +10,6 @@ Nota previa: "[[29 - Enumeración de ACLs]]"
 Nota siguiente: "[[31 - DCSync]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
 ---
----
 
 Cada derecho abusable ([[28 - Primer de abuso de ACLs]]) tiene su técnica. Aquí las principales, desde Windows (`PowerView`) y desde Linux (`bloodyAD`, impacket) — el host de ataque manda.
 

@@ -9,7 +9,6 @@ Nota previa: "[[04 - Explotación de desbordamiento de pila]]"
 Nota siguiente: "[[06 - Escritura arbitraria y subversión de lógica]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 En la pila hay un objetivo evidente y siempre en el mismo sitio: la dirección de retorno. En el heap **no hay nada garantizado al lado de tu búfer**. Explotar una corrupción de heap consiste en **colocar tú mismo algo aprovechable justo detrás**, y eso se consigue manipulando el *allocator* a través del propio protocolo.
 

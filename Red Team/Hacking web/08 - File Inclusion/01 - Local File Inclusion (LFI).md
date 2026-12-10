@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a File Inclusion]]"
 Nota siguiente: "[[02 - Bypasses básicos - traversal, null byte y encoding]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 La explotación más directa de una File Inclusion es leer ficheros locales del servidor. <mark style="background: #ADCCFFA6;">El objetivo es desviar el parámetro de inclusión hacia un fichero distinto del previsto</mark>. Cómo de fácil sea depende de cómo el código construye la ruta: si usa nuestra entrada tal cual, si le antepone un directorio, un prefijo, o le añade una extensión. Cada caso tiene su técnica.
 

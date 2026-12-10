@@ -9,7 +9,6 @@ Nota previa: "[[00 - Programas de bug bounty y scope]]"
 Nota siguiente: "[[02 - Recon y herramientas para bug bounty]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
 ---
----
 
 En bug bounty, la técnica es la mitad; la otra mitad es **operar dentro de las reglas** — legales y de conducta. Salirse de scope o comportarse mal no solo quema un programa: arruina tu *track record*, que es lo que abre las invitaciones a los programas privados jugosos ([[00 - Programas de bug bounty y scope]]).
 

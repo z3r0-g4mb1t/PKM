@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Verbos seguidos de gerundio o infinitivo]]"
 Area: "[[Estructuras verbales.base|Estructuras verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Cuando un verbo va detrás de otra palabra, aparece en **gerundio** (`-ing`) o en **infinitivo** (`to + base`)</mark>. Elegir bien depende de qué lo precede.
 

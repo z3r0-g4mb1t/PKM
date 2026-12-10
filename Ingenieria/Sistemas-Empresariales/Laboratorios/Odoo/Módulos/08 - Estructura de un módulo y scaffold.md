@@ -9,7 +9,6 @@ Nota previa: "[[07 - Servicios web XML-RPC]]"
 Nota siguiente: "[[09 - Modelos y tipos de campo]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Estructura de un módulo y scaffold
 

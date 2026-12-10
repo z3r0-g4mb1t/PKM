@@ -9,7 +9,6 @@ Nota previa: "[[03 - Metodología de caza - mapear y atacar la aplicación]]"
 Nota siguiente: "[[05 - Escribir un buen reporte]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
 ---
----
 
 La técnica es la mitad; la otra mitad es **cómo piensas**. Dos cazadores con el mismo conocimiento encuentran cosas muy distintas en el mismo objetivo, y la diferencia está en el modelo mental con el que miran la aplicación.
 

@@ -9,7 +9,6 @@ Nota previa: "[[01 - Construir el corpus y el harness]]"
 Nota siguiente: "[[03 - Sanitizers y heap de depuración]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 El fuzzer ha dejado 4.000 ficheros en `crashes/`. Eso no es un hallazgo: probablemente son **tres bugs** repetidos mil veces cada uno. El triaje convierte ese montón en algo reportable: identificar los bugs distintos, encontrar la causa raíz de cada uno y estimar si son explotables.
 

@@ -8,7 +8,6 @@ Nota previa: "[[01 - Verbos seguidos de gerundio o infinitivo]]"
 Nota siguiente: "[[03 - Reported speech (estilo indirecto)]]"
 Area: "[[Estructuras verbales.base|Estructuras verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La voz pasiva pone el foco en **quién recibe la acción**, no en quién la hace</mark>. El objeto de la activa pasa a ser sujeto.
 

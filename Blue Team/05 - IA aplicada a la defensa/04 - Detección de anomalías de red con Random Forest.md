@@ -10,7 +10,6 @@ Nota previa: "[[03 - Entrenamiento y evaluación del clasificador de spam]]"
 Nota siguiente: "[[05 - Entrenamiento y evaluación del detector de anomalías]]"
 Area: "[[IA defensiva.base|IA defensiva]]"
 ---
----
 
 Segundo caso: clasificar tráfico de red como normal o malicioso usando un `Random Forest` sobre features tabulares. Cambia el tipo de dato, el algoritmo y —como se verá— la honestidad conceptual del planteamiento.
 

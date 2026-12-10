@@ -8,7 +8,6 @@ Nota previa: "[[📍 Introducción]]"
 Nota siguiente: "[[1️⃣ Etapa de preparación]]"
 Area: "[[Manejo de incidentes.base|Manejo de incidentes]]"
 ---
----
 
 Ahora que estamos familiarizados con la cadena de muerte cibernética y sus etapas, podemos predecir/anticipar mejor los próximos pasos en un ataque y también sugerir medidas apropiadas contra ellos.
 

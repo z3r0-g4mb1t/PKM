@@ -10,7 +10,6 @@ Nota previa: "[[02 - Reconocimiento de aplicaciones LLM]]"
 Nota siguiente: "[[04 - Inyección directa contra la lógica de negocio]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La inyección directa es la que ocurre cuando el atacante controla el `user prompt` sin intermediarios.</mark> Su primer objetivo casi siempre es el mismo: sacar el system prompt. No porque el texto en sí valga mucho, sino porque es el mapa — dice qué reglas hay que romper, qué herramientas existen y, con frecuencia inquietante, contiene credenciales que alguien metió ahí pensando que el usuario nunca las vería.
 
@@ -143,7 +142,7 @@ Protocolo mínimo de verificación antes de meterlo en un informe:
 
 # Qué hacer con el prompt una vez lo tienes
 
-- **Buscar secretos**: claves de API, endpoints internos, nombres de tablas, rutas. Es lo que convierte el hallazgo en `LLM02:2025 Sensitive Information Disclosure` con severidad real.
+- **Buscar secretos**: claves de API, endpoints internos, nombres de tablas, rutas. Es lo que convierte el hallazgo en `LLM02:2026 Sensitive Information Disclosure` con severidad real.
 - **Inventariar herramientas**: la lista de funciones disponibles al modelo suele estar ahí, y es la entrada a [[05 - Inyección indirecta en RAG, email y web|abusar de las herramientas]].
 - **Leer las reglas para romperlas**: conocer el fraseo exacto permite construir contradicciones dirigidas en vez de jailbreaks genéricos.
 

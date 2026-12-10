@@ -9,7 +9,6 @@ Nota previa: "[[04 - PHP wrappers II - RCE y filter chains]]"
 Nota siguiente: "[[06 - LFI + File Upload a RCE]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Cuando la función vulnerable admite **URLs remotas**, la inclusión deja de limitarse a ficheros locales: podemos hacer que el servidor descargue e incluya un fichero que **nosotros alojamos**. Eso es `Remote File Inclusion` (RFI). <mark style="background: #ADCCFFA6;">Casi toda RFI es también una LFI, pero no al revés</mark>: incluir una URL remota es estrictamente más permisivo que incluir una ruta local.
 

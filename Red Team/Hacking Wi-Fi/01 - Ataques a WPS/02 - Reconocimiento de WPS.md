@@ -8,7 +8,6 @@ Nota previa: "[[01 - El protocolo de registro y la anatomía del PIN]]"
 Nota siguiente: "[[03 - Fuerza bruta online del PIN]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Todo AP con WPS lo anuncia en un *information element* propietario dentro de sus beacons</mark>. El reconocimiento es por tanto **totalmente pasivo**: se lee escuchando, sin transmitir nada y sin dejar rastro.
 

@@ -10,7 +10,6 @@ Nota previa: "[[Enrutado con React Router]]"
 Nota siguiente: "[[Reducers y Redux]]"
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">axios es una librería JavaScript que implementa un cliente HTTP ligero, basado en promesas, para consumir servicios de una API REST desde el front-end.</mark> Es similar a `Fetch` y, al basarse en promesas, se integra con `async`/`await`.
 

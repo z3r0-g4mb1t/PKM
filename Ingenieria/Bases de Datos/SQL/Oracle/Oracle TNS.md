@@ -8,7 +8,6 @@ Nota previa:
 Nota siguiente:
 Area: "[[Bases de Datos.base|Bases de Datos]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Oracle TNS` (*Transparent Network Substrate*) es el protocolo de comunicación entre las bases Oracle y sus clientes</mark>, parte de *Oracle Net Services*. Soporta cifrado, IPv6 y `SSL/TLS`, y es el estándar en entornos empresariales grandes (sanidad, finanzas, retail) — lo que lo hace un objetivo de alto valor en pentest interno.
 

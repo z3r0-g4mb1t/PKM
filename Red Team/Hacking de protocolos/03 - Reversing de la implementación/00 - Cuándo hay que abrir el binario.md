@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Arquitectura y ABI - lo mínimo para leer desensamblado]]"
 Area: "[[Reversing de protocolos.base|Reversing de protocolos]]"
 ---
----
 
 Analizar desde el cable es barato y llega lejos. Pero hay un punto donde se agota, y seguir mirando volcados hexadecimales pasa de ser productivo a ser terquedad. Esta nota va de reconocer ese punto y de lo mínimo que hay que saber sobre ejecutables para cruzarlo.
 

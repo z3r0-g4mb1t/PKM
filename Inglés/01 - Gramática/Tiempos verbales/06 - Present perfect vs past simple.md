@@ -8,7 +8,6 @@ Nota previa: "[[05 - Present perfect simple]]"
 Nota siguiente: "[[07 - Present perfect continuous]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 Este contraste aparece en casi todos los exámenes. La regla que resuelve el 90 % de los casos: <mark style="background: #8000E1A6;">si el periodo de tiempo está **terminado**, usa past simple; si sigue **abierto** o conecta con el ahora, usa present perfect</mark>.
 

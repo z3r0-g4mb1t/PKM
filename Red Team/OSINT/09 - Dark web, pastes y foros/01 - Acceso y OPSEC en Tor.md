@@ -8,7 +8,6 @@ Nota previa: "[[00 - Dark web y fuentes cerradas - qué hay y para qué]]"
 Nota siguiente: "[[02 - Buscar en la dark web - motores y directorios]]"
 Area: "[[Dark web OSINT.base|Dark web OSINT]]"
 ---
----
 
 Cuando una fuente solo vive en `.onion` y las [[00 - Dark web y fuentes cerradas - qué hay y para qué|pasarelas clearnet]] no la cubren, toca entrar en Tor. Hazlo con OPSEC estricto: aquí los errores se pagan más caro que en la web normal.
 

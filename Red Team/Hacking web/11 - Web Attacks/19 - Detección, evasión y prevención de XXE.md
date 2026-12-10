@@ -10,7 +10,6 @@ Nota previa: "[[18 - Exfiltración de datos ciega (OOB)]]"
 Nota siguiente: "[[20 - Herramientas para XXE]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Nota dedicada a **encontrar** superficie XXE (que hoy está más escondida), **evadir** los WAF y parsers endurecidos, y **prevenir**. Como XXE ha cambiado mucho desde 2021, la detección de dónde vive el XML y la evasión son la parte que HTB no cubre y donde está el valor real.
 

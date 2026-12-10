@@ -10,7 +10,6 @@ Nota previa: "[[03 - Bypass de filtros de seguridad]]"
 Nota siguiente: "[[05 - Herramientas para HTTP Verb Tampering]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Nota dedicada a **encontrar** verb tampering en un pentest real, **evadir** las defensas modernas que lo dificultan, y **prevenirlo**. HTB cubre la prevención pero apenas la detección sistemática y la evasión — aquí se amplía con lo que se usa hoy.
 

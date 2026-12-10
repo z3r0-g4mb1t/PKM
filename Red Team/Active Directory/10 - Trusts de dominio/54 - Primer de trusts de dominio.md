@@ -9,7 +9,6 @@ Nota previa: "[[53 - Detección y OPSEC de MSSQL y SCCM]]"
 Nota siguiente: "[[55 - Ataque a trust hijo a padre]]"
 Area: "[[AD Trusts de dominio.base|Trusts de dominio]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un *trust* (relación de confianza) enlaza dos dominios para que los usuarios de uno accedan a recursos del otro</mark>. Es lo que convierte "controlo un dominio" en "controlo el bosque" — o, con suerte, el bosque de otra empresa. Entender el tipo y la dirección de cada trust es el paso previo a abusarlo.
 

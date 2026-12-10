@@ -8,7 +8,6 @@ Nota previa: "[[01 - Redes neuronales]]"
 Nota siguiente: "[[03 - Redes neuronales recurrentes (RNN)]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Las `Convolutional Neural Networks` (CNN) están diseñadas para datos con estructura de rejilla, típicamente imágenes.</mark> Su aportación es explotar dos propiedades de ese tipo de dato —que los píxeles cercanos están relacionados y que un patrón significa lo mismo esté donde esté— para reducir drásticamente el número de parámetros frente a un MLP totalmente conectado.
 

@@ -9,7 +9,6 @@ Nota previa: "[[03 - Injection Attacks]]"
 Nota siguiente: "[[05 - Mutations]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 Dos ataques propios del modelo GraphQL: consultas que **amplifican** el trabajo del servidor hasta el `DoS`, y el **batching**, que permite meter muchas operaciones en una petición y así <mark style="background: #FFB86CA6;">saltarse rate-limits y anti-brute-force</mark>.
 

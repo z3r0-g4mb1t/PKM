@@ -9,7 +9,6 @@ Nota previa: "[[00 - Patrón worker pool y rate limiting]]"
 Nota siguiente: "[[02 - Enumeración de usuarios]]"
 Area: "[[Enumeración y fuerza bruta web.base|Enumeración y fuerza bruta web]]"
 ---
----
 
 El crawler solo ve lo **enlazado**. Lo jugoso suele estar **sin enlazar**: paneles de admin, backups (`.bak`, `.zip`, `.old`), `.git/`, ficheros de config, endpoints olvidados. El *content discovery* los encuentra probando una wordlist de rutas contra el objetivo. La metodología (wordlists, recursión, extensiones) vive en Red Team [[17 - Fuzzing de directorios y archivos]] y en el arsenal [[00 - Introducción a ffuf|ffuf]]; aquí lo montamos sobre el [[00 - Patrón worker pool y rate limiting|motor de barrido]].
 

@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - El Listening de B1 - partes y estrategia]]"
 Area: "[[Reading y Listening.base|Reading y Listening]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El Reading dura 45 minutos, tiene 6 partes y 32 preguntas</mark>. Buena noticia: dos de esas partes son gramática y vocabulario puros, justo lo que trabajas en este vault.
 

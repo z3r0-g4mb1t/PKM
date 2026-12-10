@@ -9,7 +9,6 @@ Nota previa: "[[00 - Diseñar la API C2 con gRPC y Protobuf]]"
 Nota siguiente: "[[02 - Implante, admin y endurecer el RAT]]"
 Area: "[[Command and Control.base|Command and Control]]"
 ---
----
 
 El servidor es la pieza más compleja: implementa **ambos** servicios de [[00 - Diseñar la API C2 con gRPC y Protobuf|la API]] (`Implant` y `Admin`) y hace de **intermediario**, enrutando comandos del operador al implante y las respuestas de vuelta. Lo elegante es cómo conecta ambos lados — con dos `channels` compartidos.
 

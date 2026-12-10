@@ -9,7 +9,6 @@ Nota previa: "[[01 - Detección y fingerprinting de generadores de PDF]]"
 Nota siguiente: "[[03 - Arsenal de herramientas para PDF Injection]]"
 Area: "[[PDF Injection.base|PDF Injection]]"
 ---
----
 
 La HTML injection en un generador de PDF escala a tres impactos según lo que permita el motor: **ejecución de JavaScript** (server-side), **SSRF** y **LFI**. Se prueban en ese orden porque cada uno habilita al siguiente.
 

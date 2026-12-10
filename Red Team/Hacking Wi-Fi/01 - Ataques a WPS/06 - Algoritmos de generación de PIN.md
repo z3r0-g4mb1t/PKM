@@ -8,7 +8,6 @@ Nota previa: "[[05 - PINs por defecto y bases de datos]]"
 Nota siguiente: "[[07 - Pixie Dust y el fallo de entropía]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 Un PIN de fábrica tiene que estar impreso en la etiqueta y grabado en el firmware. <mark style="background: #ADCCFFA6;">Para no gestionar una base de datos por unidad, muchos fabricantes lo **derivan de algo que ya está en el dispositivo**: la MAC, el número de serie, o ambos</mark>. Si el algoritmo se conoce, el PIN de cualquier unidad de esa gama se calcula desde la calle, sin tocar el AP.
 

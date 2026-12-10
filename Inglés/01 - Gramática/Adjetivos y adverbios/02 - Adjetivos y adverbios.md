@@ -8,7 +8,6 @@ Nota previa: "[[01 - Superlativos]]"
 Nota siguiente: "[[03 - too, enough, so, such]]"
 Area: "[[Adjetivos y adverbios.base|Adjetivos y adverbios]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El **adjetivo** describe un sustantivo (a **quick** car); el **adverbio** describe un verbo, un adjetivo u otro adverbio (he drives **quickly**)</mark>.
 

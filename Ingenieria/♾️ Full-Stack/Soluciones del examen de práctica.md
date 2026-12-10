@@ -5,7 +5,6 @@ tags:
   - Repaso
 Fecha de actualización: 2026-06-22
 ---
----
 
 > [!warning]+ Spoiler
 > Soluciones de [[Examen de práctica (MERN Full-Stack)]]. Úsalas solo para corregir.

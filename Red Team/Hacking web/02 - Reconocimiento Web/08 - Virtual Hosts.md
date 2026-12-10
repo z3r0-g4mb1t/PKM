@@ -40,15 +40,15 @@ La cabecera `Host` <mark style="background: #ADCCFFA6;">funciona como un conmuta
 
 La distinción es la que más confunde y la más importante para el recon:
 
-| | Subdominio | Virtual Host |
-| - | - | - |
-| **Relación con DNS** | Tiene su propio registro DNS (`A`/`CNAME`) | Puede **no** tener registro DNS |
-| **Cómo se descubre** | Resolviendo nombres (DNS bruteforce, CT, pasivo) | Fuzzeando la cabecera `Host` contra una IP conocida |
-| **Visibilidad** | Público si resuelve | Puede ser interno/oculto |
+|                    | **Subdominio**                                       | **Virtual Host**                                        |
+| ------------------ | ------------------------------------------------ | --------------------------------------------------- |
+| *Relación con DNS* | Tiene su propio registro DNS (`A`/`CNAME`)       | Puede **no** tener registro DNS                     |
+| *Cómo se descubre* | Resolviendo nombres (DNS bruteforce, CT, pasivo) | Fuzzeando la cabecera `Host` contra una IP conocida |
+| *Visibilidad*      | Público si resuelve                              | Puede ser interno/oculto                            |
 
-<mark style="background: #FF5582A6;">Aquí está lo jugoso: muchos sitios tienen vhosts que **no** aparecen en DNS</mark> —entornos internos, paneles, *staging*— <mark style="background: #ADCCFFA6;">accesibles solo si envías el `Host` correcto a la IP</mark>. La enumeración de subdominios por DNS **nunca** los encontrará; <mark style="background: #FFB86CA6;">solo el `VHost fuzzing` los revela</mark>.
+<mark style="background: #FF5582A6;">Aquí está lo jugoso: muchos sitios tienen vhosts que no aparecen en DNS</mark> —entornos internos, paneles, *staging*— <mark style="background: #ADCCFFA6;">accesibles solo si envías el `Host` correcto a la IP</mark>. La enumeración de subdominios por DNS **nunca** los encontrará; <mark style="background: #FFB86CA6;">solo el `VHost fuzzing` los revela</mark>.
 
-Si descubres un vhost sin registro DNS, lo accedes mapeándolo a la IP en tu fichero [[02 - DNS - fundamentos|`/etc/hosts`]]:
+Si descubres un vhost sin registro DNS, lo accedes mapeándolo a la IP en tu fichero [[02 - DNS - fundamentos|/etc/hosts]]:
 
 ```text
 10.129.42.190   forum.inlanefreight.htb

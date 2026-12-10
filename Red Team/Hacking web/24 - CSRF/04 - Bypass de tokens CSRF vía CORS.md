@@ -10,7 +10,6 @@ Nota previa: "[[03 - CORS Misconfigurations]]"
 Nota siguiente: "[[05 - Bypass de SameSite y defensas de cabecera]]"
 Area: "[[CSRF.base|CSRF]]"
 ---
----
 
 Un [[01 - Fundamentos y defensas de CSRF|token CSRF]] bien implementado debería bloquear todo ataque cross-site: el atacante no puede adivinar el valor. Pero si la aplicación tiene además una [[03 - CORS Misconfigurations|CORS misconfiguration]] que permite leer respuestas autenticadas, <mark style="background: #FFB86CA6;">el atacante deja de necesitar adivinar el token: lo **lee** directamente de la sesión de la víctima y lo incrusta en su petición</mark>. La defensa primaria contra CSRF cae por un fallo en una capa distinta.
 

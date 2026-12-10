@@ -10,7 +10,6 @@ Nota previa: "[[10 - Bypass de validación del Host Header]]"
 Nota siguiente: "[[12 - Introducción a Session Puzzling]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Cierre operativo del bloque de Host Header: cómo **detectarlos con método**, con qué **herramientas**, y cómo **prevenirlos** a nivel de código.
 

@@ -9,7 +9,6 @@ Nota previa: "[[07 - Bypass de autenticación por Host Header]]"
 Nota siguiente: "[[09 - Web Cache Poisoning por Host Header]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El **Password Reset Poisoning** es de los host header attacks más rentables: termina en <mark style="background: #FFB86CA6;">**account takeover**</mark>. Nace cuando la aplicación construye el **enlace de reset de contraseña** usando el `Host` de la petición. Complementa al [[07 - Reset de contraseña vulnerable|reset de contraseña vulnerable]] del módulo de autenticación — aquí el vector de manipulación es la cabecera `Host`.
 

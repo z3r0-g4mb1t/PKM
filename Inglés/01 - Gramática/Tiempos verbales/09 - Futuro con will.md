@@ -8,7 +8,6 @@ Nota previa: "[[08 - Past perfect]]"
 Nota siguiente: "[[10 - Futuro con going to]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`will` es el futuro para predicciones, decisiones que tomas en el momento, promesas y ofrecimientos</mark>.
 

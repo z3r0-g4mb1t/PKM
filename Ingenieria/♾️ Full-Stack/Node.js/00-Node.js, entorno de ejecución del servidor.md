@@ -9,7 +9,6 @@ Nota previa: "[[01-CRUD y filtros en MongoDB]]"
 Nota siguiente: "[[01-package.json y el gestor de paquetes npm]]"
 Area: "[[Node.js.base|Node.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Node.js es un entorno de ejecución de JavaScript del lado del servidor</mark> que permite desplegar y configurar aplicaciones de back-end con facilidad. Está pensado para el manejo de comunicaciones asíncronas, la entrada/salida y los protocolos de red, y se ha convertido en todo un ecosistema gracias al gestor de paquetes [[01-package.json y el gestor de paquetes npm|npm]].
 

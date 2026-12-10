@@ -9,7 +9,6 @@ Nota previa: "[[03 - Taxonomía de fuentes y disciplinas OSINT]]"
 Nota siguiente: "[[05 - Verificación, fiabilidad de fuentes y sesgos]]"
 Area: "[[Fundamentos OSINT.base|Fundamentos OSINT]]"
 ---
----
 
 "Es información pública, no es ilegal mirarla" es media verdad y una trampa. <mark style="background: #FF5582A6;">Mirar casi siempre es legal; **recopilar, almacenar y procesar** datos personales está regulado aunque sean públicos, y **acceder** a lo que está tras una barrera puede ser delito</mark>. El red teamer trabaja en el filo, así que conviene conocerlo.
 

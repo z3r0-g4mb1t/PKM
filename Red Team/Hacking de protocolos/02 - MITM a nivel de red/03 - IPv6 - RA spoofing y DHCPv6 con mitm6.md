@@ -10,7 +10,6 @@ Nota previa: "[[02 - DHCP spoofing y rogue DHCP]]"
 Nota siguiente: "[[04 - DNS spoofing y redirección de nombres]]"
 Area: "[[MITM de red.base|MITM de red]]"
 ---
----
 
 Esto no está en *Attacking Network Protocols* — el libro es de 2018 y no menciona IPv6 en absoluto — y es <mark style="background: #FFB86CA6;">probablemente el vector MITM más productivo contra una red corporativa Windows en 2026</mark>. La razón es sencilla y no ha cambiado en una década: **IPv6 viene activado por defecto en Windows, y nadie lo administra**.
 

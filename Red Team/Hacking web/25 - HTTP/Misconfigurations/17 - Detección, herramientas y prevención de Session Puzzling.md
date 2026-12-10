@@ -10,7 +10,6 @@ Nota previa: "[[16 - Variables de sesión compartidas - account takeover]]"
 Nota siguiente: "[[18 - Web Cache Deception]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Cierre del bloque y del módulo. El session puzzling es el único vector de aquí que <mark style="background: #FF5582A6;">**ningún escáner detecta**</mark>: es lógica de estado pura. Por eso la "detección" es una **metodología manual**, y las herramientas solo ayudan a manipular peticiones.
 

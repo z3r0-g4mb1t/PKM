@@ -8,7 +8,6 @@ Nota previa: "[[08 - Fallos de autenticación y autorización en protocolos]]"
 Nota siguiente: 
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 El patrón que unifica toda esta nota: <mark style="background: #8000E1A6;">la validación se hace sobre una representación del dato y la acción sobre otra</mark>. Entre ambas hay una transformación —conversión de codificación, normalización, un segundo parser— y en esa transformación el dato cambia lo justo para volverse peligroso después de haber pasado el filtro.
 

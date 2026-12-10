@@ -10,7 +10,6 @@ Nota previa: "[[17 - Cómo programa el profesor (estilo y buenas prácticas)]]"
 Nota siguiente: "[[19 - Variantes y práctica]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Filmoteca paso a paso
 

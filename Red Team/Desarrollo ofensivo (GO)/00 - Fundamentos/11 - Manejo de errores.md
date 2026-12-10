@@ -9,7 +9,6 @@ Nota previa: "[[10 - Interfaces]]"
 Nota siguiente: "[[12 - JSON, XML y datos estructurados]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 Go no tiene `try/catch`. Un `error` es solo un valor —un tipo con el método `Error() string` (nota [[10 - Interfaces]])— que las funciones devuelven como último resultado y que <mark style="background: #ADCCFFA6;">compruebas donde ocurre, en vez de dejarlo "burbujear" solo</mark>. Aquí es donde el libro (Go 1.11) está más anticuado: no conoce el *wrapping* con `%w` ni `errors.Is/As`, que desde Go 1.13 son el estándar. Esta nota es Go moderno, no el del libro.
 

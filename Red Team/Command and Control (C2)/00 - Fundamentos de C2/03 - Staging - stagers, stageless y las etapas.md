@@ -9,7 +9,6 @@ Nota previa: "[[02 - Canales y protocolos de C2]]"
 Nota siguiente: "[[04 - Panorama de frameworks C2 en 2026]]"
 Area: "[[Fundamentos de C2.base|Fundamentos de C2]]"
 ---
----
 
 Entre el acceso inicial y tener un implante completo latiendo hay un salto, y cómo lo das se llama *staging*. Es una decisión con consecuencias directas en el tamaño del artefacto, su fiabilidad y lo fácil que es cazarlo.
 

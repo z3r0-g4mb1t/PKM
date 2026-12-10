@@ -9,7 +9,6 @@ Nota previa: "[[27 - Evasión en recon y fuzzing]]"
 Nota siguiente: "[[29 - Recon de JavaScript]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 La nota anterior trata cómo pasar **a través** del WAF. Esta trata cómo hacerlo irrelevante. <mark style="background: #ADCCFFA6;">Un CDN o WAF en la nube (Cloudflare, Akamai, AWS WAF) no es un dispositivo delante del servidor: es un cambio de DNS que hace que el tráfico pase por su red antes de llegar al origen</mark>. El servidor real sigue existiendo, sigue teniendo una IP pública y, muy a menudo, sigue aceptando conexiones directas de cualquiera.
 

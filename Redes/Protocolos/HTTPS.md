@@ -9,7 +9,6 @@ Descripción: "El Hypertext Transfer Protocol Secure (HTTPS) no es un protocolo 
 Fecha de actualización: 2026-07-14
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 El **Hypertext Transfer Protocol Secure (HTTPS)** no es un protocolo nuevo: es ==[[HTTP]] transportado dentro de **TLS**==. En la pila de red, `TLS` se sitúa **entre `TCP` y la capa de aplicación**, de forma transparente — la aplicación habla HTTP igual que siempre, pero todo el flujo viaja cifrado. Cambia el esquema (`https://`) y el puerto por defecto (**`TCP 443`** en lugar del 80).
 

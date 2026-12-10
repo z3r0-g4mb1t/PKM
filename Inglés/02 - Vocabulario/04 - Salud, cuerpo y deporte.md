@@ -8,7 +8,6 @@ Nota previa: "[[03 - Comida, compras y dinero]]"
 Nota siguiente: "[[05 - Trabajo, estudios y tecnología]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El cuerpo, la salud y el deporte</mark>: tema con vocabulario muy concreto y colocaciones fijas.
 

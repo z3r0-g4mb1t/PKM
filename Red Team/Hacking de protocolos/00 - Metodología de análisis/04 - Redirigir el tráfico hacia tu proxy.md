@@ -10,7 +10,6 @@ Nota previa: "[[03 - Proxies de intercepción para protocolos no-HTTP]]"
 Nota siguiente: "[[05 - Del hex dump a la estructura del protocolo]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 Tener el proxy montado es la mitad del trabajo. La otra mitad —y casi siempre la más frustrante— es <mark style="background: #FFB8EBA6;">conseguir que la aplicación objetivo pase por él</mark>. Van ordenadas de menos a más invasiva: prueba siempre en ese orden, porque cada escalón introduce más artefactos en el análisis.
 

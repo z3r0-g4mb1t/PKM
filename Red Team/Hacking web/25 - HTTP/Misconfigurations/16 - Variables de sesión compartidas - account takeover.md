@@ -9,7 +9,6 @@ Nota previa: "[[15 - Población prematura de sesión]]"
 Nota siguiente: "[[17 - Detección, herramientas y prevención de Session Puzzling]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El caso más realista de session puzzling: no se puede saltar la autenticación de forma directa, pero <mark style="background: #ADCCFFA6;">dos procesos distintos comparten una variable de sesión y, **intercalando sus pasos** (en una misma sesión), se contaminan mutuamente</mark> hasta lograr un account takeover. En engagements reales estos bugs se esconden tras procesos entrelazados y, sin código fuente, se encuentran por **ensayo y error** cruzando flujos.
 

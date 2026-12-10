@@ -9,7 +9,6 @@ Nota previa: "[[24 - Fuzzing de APIs]]"
 Nota siguiente: "[[26 - Escaneo dirigido con nuclei]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 El recon de DNS, subdominios y `vhosts` mapea lo que la organización publica por nombre, pero <mark style="background: #ADCCFFA6;">deja fuera buena parte de la superficie moderna: los activos alojados en la nube</mark> —buckets de almacenamiento, blobs, funciones serverless, registries—. Estos recursos rara vez cuelgan de un subdominio bonito; viven en el espacio de nombres del proveedor (`s3.amazonaws.com`, `blob.core.windows.net`) y son <mark style="background: #FFB86CA6;">una de las fuentes de fugas de datos más frecuentes en bug bounty</mark>. HTB no cubre este recon; en un programa real es de primera línea.
 

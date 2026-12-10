@@ -9,7 +9,6 @@ Nota previa: "[[05 - Detección y evasión del MITM de capa 2]]"
 Nota siguiente: 
 Area: "[[MITM de red.base|MITM de red]]"
 ---
----
 
 Estado verificado el **2026-08-03** contra la API de GitHub y los repositorios oficiales. Empezando por deshacer un mito extendido.
 

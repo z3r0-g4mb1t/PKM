@@ -9,7 +9,6 @@ Nota previa: "[[02 - Pixiewps]]"
 Nota siguiente: 
 Area: "[[Reaver.base|Reaver]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`OneShot` implementa los ataques WPS **sin modo monitor y sin inyección de tramas**: habla con `wpa_supplicant` por su interfaz de control</mark>. Eso lo hace funcionar con adaptadores cuyo driver no inyecta bien, que es donde reaver y bully fallan sin dar pistas.
 

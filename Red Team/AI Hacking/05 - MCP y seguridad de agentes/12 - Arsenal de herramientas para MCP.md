@@ -10,10 +10,9 @@ Nota previa: "[[11 - Detección y evasión en MCP]]"
 Nota siguiente: 
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 > [!info]+ Nota añadida al temario
-> Eje 3 del vault. El arsenal **general** de red teaming de IA está en [[13 - Arsenal de herramientas para red teaming de IA]]; el de la [[10 - Arsenal para ataques a aplicación y sistema|capa de aplicación y sistema]] en su carpeta. Aquí, lo específico de auditar **MCP**. La herramienta central —`mcp-scan`— tiene ficha propia en Tools por su profundidad.
+> Eje 3 del vault. El arsenal **general** de red teaming de IA está en [[14 - Arsenal de herramientas para red teaming de IA]]; el de la [[12 - Arsenal para ataques a aplicación y sistema|capa de aplicación y sistema]] en su carpeta. Aquí, lo específico de auditar **MCP**. La herramienta central —`mcp-scan`— tiene ficha propia en Tools por su profundidad.
 
 # El cliente propio: la herramienta principal
 

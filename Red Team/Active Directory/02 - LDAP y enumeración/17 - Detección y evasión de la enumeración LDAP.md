@@ -11,7 +11,6 @@ Nota previa: "[[16 - Enumeración LDAP con credenciales]]"
 Nota siguiente: "[[18 - Arsenal de enumeración LDAP]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 La enumeración LDAP es ruidosa si no se cuida, y en 2026 el defensor tiene telemetría dedicada a cazarla. Esta nota cubre las dos caras: qué rastro deja (para evadirlo) y cómo se detecta e impide la evasión (para configurarlo).
 

@@ -9,7 +9,6 @@ Nota previa: "[[17 - JWT avanzado - inyección de jwk, JWE y psychic signatures]
 Nota siguiente: "[[19 - WebAuthn, passkeys y MFA moderno]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 La sesión es donde desemboca toda la autenticación: da igual lo fuerte que sea el login si el token de sesión se puede robar, fijar o reutilizar. Esta nota cubre la **higiene moderna de cookies y sesión** —la parte que los atacantes explotan y los devs configuran mal— y los mecanismos de 2026 que atan el token a su dueño.
 
@@ -19,7 +18,7 @@ La sesión es donde desemboca toda la autenticación: da igual lo fuerte que sea
 | - | - | - |
 | `HttpOnly` | JS no lee la cookie | [[09 - Robo de sesión\|XSS roba la sesión]] directamente |
 | `Secure` | sólo por HTTPS | viaja en claro, interceptable |
-| `SameSite` | limita envío cross-site | [[24 - CSRF\|CSRF]] trivial |
+| `SameSite` | limita envío cross-site | [[CSRF.base\|CSRF]] trivial |
 | `Domain`/`Path` | ámbito de la cookie | fuga a subdominios/paths ajenos |
 
 # Prefijos de cookie: `__Host-` y `__Secure-`

@@ -9,7 +9,6 @@ Nota previa: "[[00-Node.js, entorno de ejecución del servidor]]"
 Nota siguiente: "[[00-Express.js, framework y middleware]]"
 Area: "[[Node.js.base|Node.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`package.json` es el manifiesto de un proyecto Node: el fichero que define sus características principales y sus dependencias.</mark> Sigue el estándar JSON (pares clave-valor, comillas dobles obligatorias).
 

@@ -8,7 +8,6 @@ Nota previa: "[[01 - Formato del examen B1 Preliminary]]"
 Nota siguiente: ""
 Area: "[[Guía y examen.base|Guía y examen]]"
 ---
----
 
 El B1 Preliminary se puntúa en la **Cambridge English Scale**, un rango continuo de **120 a 170**. Cada una de las cuatro pruebas da una puntuación, y la **media** es la nota global. Fuente: [Cambridge English · Scale](https://www.cambridgeenglish.org/exams-and-tests/cambridge-english-scale/).
 

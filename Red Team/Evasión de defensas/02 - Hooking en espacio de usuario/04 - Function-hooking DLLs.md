@@ -10,7 +10,6 @@ Nota previa: "[[03 - Tipos de bypass y la cadena de evasión]]"
 Nota siguiente: "[[05 - Unhooking y remapping de ntdll]]"
 Area: "[[Hooking userland.base|Hooking userland]]"
 ---
----
 
 El sensor **históricamente más desplegado** de un EDR es una <mark style="background: #ADCCFFA6;">**DLL de hooking**: una librería que el producto inyecta en tu proceso y que intercepta (*hook*) las llamadas a APIs sensibles para leer sus **parámetros** y **valores de retorno**</mark> antes de que lleguen al kernel. Es el sensor que más papeletas tiene de estorbarte en un lab o en un AV-grade… y a la vez <mark style="background: #FFB8EBA6;">el más fácil de evadir</mark>, porque vive **en memoria que tú controlas**. Esta nota cubre cómo funciona el hook y cómo detectarlo; la evasión real va en [[05 - Unhooking y remapping de ntdll]] y [[06 - Syscalls directos e indirectos]].
 

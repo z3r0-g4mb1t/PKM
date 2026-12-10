@@ -9,7 +9,6 @@ Nota previa: "[[14 - Seguridad y datos demo]]"
 Nota siguiente: "[[16 - Informes QWeb]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Campos computados y onchange
 

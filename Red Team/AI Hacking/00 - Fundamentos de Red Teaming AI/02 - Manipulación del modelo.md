@@ -10,7 +10,6 @@ Nota previa: "[[01 - OWASP Machine Learning Security Top 10]]"
 Nota siguiente: "[[03 - OWASP Top 10 para aplicaciones LLM]]"
 Area: "[[Red Teaming AI.base|Red Teaming AI]]"
 ---
----
 
 Demostración práctica de `ML01` (manipulación de la entrada) y `ML02` (envenenamiento de datos) sobre el clasificador de spam de [[01 - Clasificación de spam con Naive Bayes]]. El modelo de partida alcanza un `97,2%` de acierto.
 

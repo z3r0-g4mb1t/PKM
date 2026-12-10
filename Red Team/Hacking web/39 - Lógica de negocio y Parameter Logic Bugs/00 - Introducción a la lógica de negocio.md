@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Parameter tampering y mass assignment]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
----
 
 Un **bug de lógica de negocio** es <mark style="background: #ADCCFFA6;">un fallo en las reglas y el flujo que la aplicación implementa, no en un componente técnico</mark>. No hay un carácter que escapar ni un parser que confundir: la petición es sintácticamente perfecta y el servidor hace exactamente lo que el código ordena. El problema es que el código asumió algo que el atacante no respeta. Por eso es la clase de vulnerabilidad que <mark style="background: #FFB86CA6;">ningún escáner automático detecta</mark> y donde un pentester senior marca la diferencia: requiere entender **qué se supone que hace el negocio** y buscar dónde esa suposición no se valida.
 

@@ -10,7 +10,6 @@ Nota previa: "[[16 - Informes QWeb]]"
 Nota siguiente: "[[18 - Filmoteca paso a paso]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Cómo programa el profesor (estilo y buenas prácticas)
 

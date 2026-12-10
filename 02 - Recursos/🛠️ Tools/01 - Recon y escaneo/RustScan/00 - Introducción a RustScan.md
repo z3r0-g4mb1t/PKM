@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Configuración, rendimiento y Scripting Engine]]"
 Area: "[[RustScan.base|RustScan]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">RustScan es un descubridor de puertos asíncrono escrito en Rust cuya única función real es encontrar puertos abiertos deprisa y **pasárselos a Nmap**</mark>. Anuncia recorrer los 65.535 puertos de un host en 3 segundos en el mejor caso.
 

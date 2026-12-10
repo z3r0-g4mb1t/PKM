@@ -8,7 +8,6 @@ Nota previa: "[[01 - RC4 y la generación del keystream]]"
 Nota siguiente: "[[03 - Cifrado y descifrado WEP paso a paso]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 WEP protege la integridad con un **`ICV`** (*Integrity Check Value*): un `CRC-32` calculado sobre el texto en claro, concatenado a él y cifrado junto con él. <mark style="background: #ADCCFFA6;">La elección es el segundo error de diseño de WEP, y el que permite manipular tráfico ajeno sin conocer la clave</mark>.
 

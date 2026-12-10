@@ -9,7 +9,6 @@ Nota previa: "[[03 - Explotación de SSTI - Twig]]"
 Nota siguiente: "[[05 - Prevención de SSTI]]"
 Area: "[[SSTI.base|SSTI]]"
 ---
----
 
 Los payloads "de libro" ([[02 - Explotación de SSTI - Jinja2|`self.__init__.__globals__...`]]) son verbosos y están **llenos de guiones bajos y keywords** que cualquier filtro bloquea. En producción te encuentras dos defensas: **filtros de caracteres/keywords** (vetan `_`, `.`, comillas, `class`, `globals`…) y **sandboxes del motor** (Jinja2 `SandboxedEnvironment`, Twig `SandboxPolicy`). Esta nota las sortea.
 

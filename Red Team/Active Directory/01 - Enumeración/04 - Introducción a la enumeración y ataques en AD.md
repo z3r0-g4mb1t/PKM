@@ -11,7 +11,6 @@ Nota previa: "[[03 - Kerberos por dentro]]"
 Nota siguiente: "[[05 - Operar AD desde un C2]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Active Directory (AD) es el servicio de directorio de Microsoft para redes Windows empresariales: una base de datos jerárquica y distribuida que centraliza la identidad y el control de acceso</mark> de usuarios, equipos, grupos, políticas y recursos de toda la organización. Desde Windows Server 2000 es el estándar de facto para gestionar quién es quién y quién puede hacer qué en el entorno corporativo *on-premise*.
 

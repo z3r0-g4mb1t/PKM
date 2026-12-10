@@ -8,7 +8,6 @@ Nota previa: "[[00 - Metodología del cracking de PSK]]"
 Nota siguiente: "[[02 - El formato 22000 y los message pairs]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Hay <mark style="background: #ADCCFFA6;">tres artefactos distintos que sirven para atacar una PSK offline</mark>, y sólo uno de ellos —el que enseñan todos los tutoriales— depende de desautenticar a alguien. Elegir mal cuesta horas de espera contra una red que nunca iba a soltar nada.
 

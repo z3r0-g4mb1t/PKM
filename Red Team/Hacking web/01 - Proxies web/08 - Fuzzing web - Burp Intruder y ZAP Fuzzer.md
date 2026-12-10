@@ -9,7 +9,6 @@ Nota previa: "[[07 - Proxying de herramientas]]"
 Nota siguiente: "[[09 - Escáner de vulnerabilidades - Burp y ZAP Scanner]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 Más allá del proxy, Burp y ZAP traen **fuzzers** integrados. <mark style="background: #ADCCFFA6;">Un web fuzzer itera una wordlist sobre una posición de la petición</mark> — directorios, parámetros, valores, credenciales. Son el equivalente gráfico de [[15 - Introducción al web fuzzing|`ffuf`/`gobuster`]], con la ventaja de operar sobre la petición exacta que ya tienes capturada (cookies, cabeceras, cuerpo).
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Definir un protocolo propietario en Scapy]]"
 Area: "[[Scapy.base|Scapy]]"
 ---
----
 
 `Scapy` es una librería de Python para **construir, enviar, capturar y disecar paquetes arbitrarios**. A diferencia de `nmap` o `hping`, no implementa ataques concretos: te da control byte a byte sobre cualquier capa y tú decides qué construir. <mark style="background: #ADCCFFA6;">Es la herramienta a la que se recurre cuando ninguna otra hace exactamente lo que hace falta</mark>.
 

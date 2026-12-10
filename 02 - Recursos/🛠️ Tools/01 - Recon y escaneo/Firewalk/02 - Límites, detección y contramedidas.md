@@ -9,7 +9,6 @@ Nota previa: "[[01 - Implementaciones vivas del firewalking]]"
 Nota siguiente:
 Area: "[[Firewalk.base|Firewalk]]"
 ---
----
 
 El firewalking tiene veintiocho años y se sigue enseñando sin decir cuándo funciona. Esta nota fija eso: dónde está muerto, dónde sigue siendo la mejor herramienta que hay, y qué deja en los logs.
 

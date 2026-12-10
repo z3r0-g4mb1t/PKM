@@ -8,7 +8,6 @@ Nota previa: "[[03 - too, enough, so, such]]"
 Nota siguiente: ""
 Area: "[[Adjetivos y adverbios.base|Adjetivos y adverbios]]"
 ---
----
 
 # Adjetivos en -ed y en -ing
 

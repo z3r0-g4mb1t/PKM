@@ -9,7 +9,6 @@ Nota previa: "[[00 - El cliente HTTP de Go]]"
 Nota siguiente: "[[02 - RPC con Metasploit (MessagePack)]]"
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 Un GET suelto sirve para un script de usar y tirar. Para una herramienta que reutilizas, empaquetas el cliente como **librería**: un tipo que guarda la configuración y expone un método por endpoint. El libro lo hace con Shodan (motor de recon pasivo: consulta su base de datos de dispositivos expuestos sin mandar un paquete al objetivo). El patrón que sacas aquí vale para **cualquier** API — Censys, VirusTotal, la API de un WAF.
 

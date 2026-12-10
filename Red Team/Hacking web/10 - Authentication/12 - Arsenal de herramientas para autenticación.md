@@ -10,7 +10,6 @@ Nota previa: "[[11 - Detección y metodología en autenticación]]"
 Nota siguiente:
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 El instrumental específico de autenticación, por fase. Las herramientas de **fuerza bruta** (Hydra, Medusa, ffuf, fireprox, hashcat) viven en su propio sub-tema: [[06 - Arsenal de herramientas para Brute Forcing]]. Aquí, lo que ataca la **lógica** de autenticación, los tokens y la sesión.
 

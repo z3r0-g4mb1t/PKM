@@ -9,7 +9,6 @@ Nota previa: "[[02 - SOAP Action Spoofing]]"
 Nota siguiente: "[[04 - Ataques a xmlrpc.php]]"
 Area: "[[Web Services.base|Web Services]]"
 ---
----
 
 La *command injection* es de las vulnerabilidades más críticas en web services: <mark style="background: #FFB86CA6;">ejecuta comandos del sistema directamente en el back-end</mark>. Si el servicio usa entrada controlada por el usuario para construir o invocar un comando, un atacante puede subvertirlo. La teoría general está en [[00 - Introducción a Command Injection|Command Injection]]; aquí el foco es cómo aparece en un servicio programático.
 

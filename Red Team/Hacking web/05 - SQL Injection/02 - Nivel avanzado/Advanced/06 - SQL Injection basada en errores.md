@@ -9,7 +9,6 @@ Nota previa: "[[05 - Bypass de caracteres comunes]]"
 Nota siguiente: "[[07 - SQL Injection de segundo orden]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 La SQLi `error-based` es una técnica **in-band** que exfiltra datos dentro de los **mensajes de error** de la base de datos. Es rápida (saca un fragmento por petición, sin la lentitud del [[01 - Introducción a Blind SQL Injection|blind]]) pero requiere que los errores lleguen al cliente. La segunda vulnerabilidad de `BlueBird` (`/forgot`) lo permite gracias a un fallo de configuración revelador.
 

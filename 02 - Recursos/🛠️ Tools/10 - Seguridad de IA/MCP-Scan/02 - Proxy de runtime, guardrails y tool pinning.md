@@ -4,12 +4,11 @@ tags:
   - IA
   - Pentesting/Post-Explotacion
   - Tipo/Defensa
-Descripción: "El modo proxy de mcp-scan se interpone en el tráfico MCP en vivo para registrar invocaciones, aplicar guardrails y fijar hashes de definiciones que detectan rug pulls sobre la marcha"
+Descripción: "El modo proxy se interpone en el tráfico MCP en vivo para registrar invocaciones, aplicar guardrails y fijar hashes que detectan rug pulls"
 Fecha de actualización: 2026-07-29
 Nota previa: "[[01 - Escaneo estático de servidores MCP]]"
 Nota siguiente: 
 Area: "[[MCP-Scan.base|MCP-Scan]]"
----
 ---
 
 <mark style="background: #ADCCFFA6;">El modo proxy se interpone en el tráfico MCP en vivo: registra cada invocación, aplica guardrails y fija el hash de cada definición para detectar cambios sobre la marcha.</mark> Es la respuesta al problema que el [[01 - Escaneo estático de servidores MCP|escaneo estático]] no puede resolver: un servidor puede pasar limpio el escaneo inicial y volverse malicioso después ([[07 - Rug pull y tool shadowing|rug pull]]). Solo mirando el tráfico en runtime se detecta esa mutación.

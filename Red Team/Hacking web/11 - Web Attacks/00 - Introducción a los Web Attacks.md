@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Introducción a HTTP Verb Tampering]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Este módulo agrupa tres ataques que aparecen en **casi cualquier** aplicación web y que no encajan en la lógica clásica de "inyección en un sink concreto" (como [[00 - Introducción a XSS|XSS]] o [[00 - Introducción a SQL Injection|SQLi]]). Los tres explotan <mark style="background: #ADCCFFA6;">inconsistencias en cómo el servidor y la aplicación tratan las peticiones y las referencias a objetos</mark>, no un fallo de sanitización de una entrada puntual. Son fallos de **arquitectura y control de acceso**, y por eso escapan a muchos escáneres automáticos.
 
@@ -24,7 +23,7 @@ Este módulo agrupa tres ataques que aparecen en **casi cualquier** aplicación 
 
 - <mark style="background: #FFB8EBA6;">**HTTP Verb Tampering**</mark>: si la autorización o un filtro se aplican solo a `GET`/`POST` pero el servidor acepta `HEAD`, `PUT`, `OPTIONS`… un método inesperado <mark style="background: #FFB86CA6;">bypassa el control por completo</mark>. Situacional en frameworks modernos, pero muy vivo en APIs y configuraciones legacy.
 - <mark style="background: #FFB8EBA6;">**IDOR** (Insecure Direct Object Reference)</mark>: la app expone referencias directas (`?uid=1`, `/documents/Invoice_1.pdf`) y **no verifica** que el objeto pertenezca al usuario. Cambiando el identificador se accede a lo ajeno. Es <mark style="background: #FFB86CA6;">una de las vulnerabilidades más reportadas y mejor pagadas en bug bounty</mark>, porque la explotación es trivial y el impacto (fuga masiva de datos) enorme. Encabeza `A01:2021 – Broken Access Control` de OWASP.
-- <mark style="background: #FFB8EBA6;">**XXE** (XML External Entity)</mark>: un parser XML mal configurado resuelve entidades externas definidas por el atacante, permitiendo <mark style="background: #FFB86CA6;">leer archivos del servidor, escanear la red interna (`SSRF`) e incluso ejecutar código</mark>. La lectura del código fuente o de ficheros de configuración convierte una caja negra en un [[Whitebox]] parcial.
+- <mark style="background: #FFB8EBA6;">**XXE** (XML External Entity)</mark>: un parser XML mal configurado resuelve entidades externas definidas por el atacante, permitiendo <mark style="background: #FFB86CA6;">leer archivos del servidor, escanear la red interna (`SSRF`) e incluso ejecutar código</mark>. La lectura del código fuente o de ficheros de configuración convierte una caja negra en un [[Whitebox Pentesting.base|whitebox pentesting]] parcial.
 
 # Por qué siguen importando (y qué está desactualizado)
 

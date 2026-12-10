@@ -10,7 +10,6 @@ Nota previa: "[[43 - Acceso privilegiado]]"
 Nota siguiente: "[[45 - LAPS y DPAPI de dominio]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Cuando tienes **admin local** sobre un host, el movimiento lateral es ejecutar código en él como ese admin desde otro sitio</mark>. El material con el que te mueves —contraseña, hash NT ([[13 - Pass the Hash (PtH)]]) o ticket ([[14 - Pass the Ticket (PtT)]])— es lo de menos; lo que decide el resultado es **qué método de ejecución eliges**, porque cada uno deja una huella distinta y un `logon type` distinto. Elegir bien es la diferencia entre pasar inadvertido y encender el SOC.
 

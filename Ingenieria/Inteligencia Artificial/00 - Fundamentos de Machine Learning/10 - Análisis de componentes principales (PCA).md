@@ -8,7 +8,6 @@ Nota previa: "[[09 - K-Means y clustering]]"
 Nota siguiente: "[[11 - Detección de anomalías]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El `Principal Component Analysis` reduce el número de dimensiones de un dataset proyectándolo sobre las direcciones que concentran más varianza.</mark> No selecciona features existentes: construye variables nuevas —los componentes principales— que son combinaciones lineales de las originales y están ordenadas por cuánta información capturan.
 

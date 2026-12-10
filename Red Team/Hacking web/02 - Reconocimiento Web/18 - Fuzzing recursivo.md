@@ -9,7 +9,6 @@ Nota previa: "[[17 - Fuzzing de directorios y archivos]]"
 Nota siguiente: "[[19 - Fuzzing de parámetros y valores]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 El [[17 - Fuzzing de directorios y archivos|fuzzing de directorios]] descubre carpetas en un nivel. Pero si el objetivo tiene una estructura anidada profunda, fuzzear cada nivel a mano es tedioso. <mark style="background: #ADCCFFA6;">El fuzzing recursivo automatiza el descenso: cada directorio que encuentra se convierte en un nuevo objetivo de fuzzing</mark>.
 

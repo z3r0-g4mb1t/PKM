@@ -9,7 +9,6 @@ Nota previa: "[[02 - Recon y herramientas para bug bounty]]"
 Nota siguiente: "[[04 - Mindset del cazador y encadenamiento de bugs]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
 ---
----
 
 El recon ([[02 - Recon y herramientas para bug bounty]]) te da la superficie; encontrar bugs es lo que haces **encima** de ella. No hay fórmula mágica —demasiadas tecnologías cambiando a la vez—, pero sí un patrón que siguen los cazadores que cobran: <mark style="background: #ADCCFFA6;">entender la aplicación a fondo, mapear su funcionalidad y proyectar cada pieza contra los tipos de vulnerabilidad que encajan</mark>. Yaworski lo resume en una proporción: ⅓ conocimiento, ⅓ observación, ⅓ perseverancia. Y una regla de Mathias Karlsson: *"trata cada objetivo como si nadie hubiera estado antes; si no encuentras nada, elige otro"* — nunca asumas que "ya lo han mirado todo".
 

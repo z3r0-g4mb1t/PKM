@@ -9,7 +9,6 @@ Nota previa: "[[01 - Diseñar un cliente de API - el caso Shodan]]"
 Nota siguiente: "[[03 - Scraping HTML - metadatos con goquery]]"
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 Metasploit expone una **API RPC** para pilotarlo en remoto: listar sesiones Meterpreter, lanzar módulos, gestionar el workspace. El patrón de cliente es el mismo que el de Shodan ([[01 - Diseñar un cliente de API - el caso Shodan]]), pero con un giro: en vez de JSON habla **MessagePack**, un formato binario compacto. Es un buen ejemplo de que, en Go, cambiar de formato de serialización apenas cambia el código. La herramienta a fondo está en [[Metasploit.base|Metasploit]]; aquí, cómo hablar con ella desde Go.
 

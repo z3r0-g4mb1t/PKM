@@ -9,7 +9,6 @@ Nota previa: "[[20 - Fuzzing de vhosts y subdominios]]"
 Nota siguiente: "[[22 - Validación de hallazgos]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 Los fuzzers generan **muchísima** salida. <mark style="background: #FFB86CA6;">Distinguir el hallazgo que importa del ruido de miles de respuestas inútiles es la habilidad que separa un fuzzing productivo de una lista inservible</mark>. Todas las herramientas ofrecen filtros potentes para ello.
 

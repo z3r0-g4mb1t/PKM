@@ -10,7 +10,6 @@ Nota previa: "[[07 - CNN para clasificación de malware]]"
 Nota siguiente: 
 Area: "[[IA defensiva.base|IA defensiva]]"
 ---
----
 
 > [!info]+ Nota añadida al temario
 > El módulo de HTB construye tres detectores y termina ahí. Falta la otra mitad: **cómo se rompen**. Los tres son evadibles con técnicas publicadas, y entender el mecanismo es requisito tanto para atacarlos en un engagement como para construir uno que aguante. Materializa el eje de detección/evasión del vault y es el puente hacia `Red Team/AI Hacking/`.

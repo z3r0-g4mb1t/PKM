@@ -8,7 +8,6 @@ Nota previa: "[[02 - recon-ng y Maltego]]"
 Nota siguiente:
 Area: "[[Frameworks OSINT.base|Frameworks OSINT]]"
 ---
----
 
 Cierra la automatización lo que la une todo: encadenar herramientas en un pipeline, apoyarse en IA sin que te traicione, y convertir el volcado en inteligencia reportable sin pisar otra operación.
 

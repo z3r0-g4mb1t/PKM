@@ -10,7 +10,6 @@ Nota previa: "[[PRTG Network Monitor]]"
 Nota siguiente: "[[00 - Descubrimiento y enumeración de GitLab]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 osTicket es un sistema de **ticketing de soporte** open-source (PHP + MySQL), comparable a Zendesk o Jira Service Desk. Su interés no está en las CVEs —es una app muy mantenida— sino en <mark style="background: #FFB86CA6;">abusar de su funcionalidad legítima</mark>. Los portales de soporte se pasan por alto y son minas de oro.
 

@@ -8,7 +8,6 @@ Nota previa: "[[06 - Naive Bayes]]"
 Nota siguiente: "[[08 - Aprendizaje no supervisado]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una `Support Vector Machine` busca el hiperplano que separa las clases dejando el mayor margen posible a ambos lados.</mark> No le basta con encontrar *una* frontera que funcione —eso ya lo hace la [[04 - Regresión logística]]— sino la que queda más alejada de los datos de las dos clases. Esa idea, maximizar el margen, es lo que le da su capacidad de generalización y lo que la convirtió en el algoritmo dominante antes de la irrupción del deep learning.
 

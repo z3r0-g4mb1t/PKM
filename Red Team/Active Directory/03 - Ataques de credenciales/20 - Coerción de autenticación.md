@@ -10,7 +10,6 @@ Nota previa: "[[19 - Envenenamiento LLMNR y NBT-NS]]"
 Nota siguiente: "[[21 - NTLM Relay]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La coerción de autenticación obliga a una máquina remota —idealmente un DC o un servidor con delegación— a autenticarse contra un host que tú controlas</mark>. Por sí sola no da nada: la víctima se conecta a ti y te entrega su `NetNTLM`, no al revés. Su valor está en lo que haces después con esa autenticación, y ahí es donde se vuelve demoledora. Es el **disparador universal** de las cadenas más limpias a Domain Admin de 2026, porque fuerza a una **cuenta de máquina privilegiada** (la del propio DC, `SYSTEM`) a hablar contigo sin que medie ningún usuario.
 

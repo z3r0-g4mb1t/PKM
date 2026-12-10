@@ -9,7 +9,6 @@ Nota previa: "[[04 - Detección, evasión y prevención de Verb Tampering]]"
 Nota siguiente: "[[06 - Introducción a IDOR]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Set de herramientas para detectar y explotar Verb Tampering de forma sistemática. El vector es simple, así que el valor está en **automatizar** la prueba de todos los métodos contra muchos endpoints.
 

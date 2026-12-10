@@ -9,7 +9,6 @@ Nota previa: "[[00 - El perímetro moderno - firewall, NGFW, IDS-IPS, NDR y WAF]
 Nota siguiente: "[[02 - Descubrir la política de filtrado]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 El error de secuencia más caro del reconocimiento es **escanear primero y descubrir después que había un IPS**. Para entonces ya te ha bloqueado, ya estás en su log y ya has quemado la IP. <mark style="background: #ADCCFFA6;">Perfilar el perímetro es la fase que va antes del escaneo y que decide cómo se hace el escaneo</mark>.
 

@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Explotación básica - web shells y reverse shells]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una vulnerabilidad de subida de ficheros (`file upload`) existe cuando una aplicación permite al usuario almacenar un fichero en el servidor sin validar correctamente su tipo, contenido o destino.</mark> Subir archivos es una funcionalidad omnipresente —fotos de perfil, adjuntos, importación de CSV/XML, documentos corporativos—, y cada formulario de subida es una puerta por la que el atacante coloca datos arbitrarios en el back-end. Si esa puerta no filtra bien, el resultado va desde un defacement hasta el premio mayor: <mark style="background: #FFB86CA6;">ejecución remota de comandos (RCE) sobre el servidor</mark>.
 

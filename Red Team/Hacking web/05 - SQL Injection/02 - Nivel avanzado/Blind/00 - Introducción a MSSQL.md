@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Introducción a Blind SQL Injection]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 El módulo de SQLi a ciegas usa **Microsoft SQL Server (MSSQL)** como motor de referencia, así que conviene conocer sus particularidades antes de atacarlo. MSSQL es uno de los cinco RDBMS más desplegados (junto a Oracle, MySQL, PostgreSQL e IBM Db2) y, como SQL está estandarizado, <mark style="background: #ADCCFFA6;">las técnicas de [[01 - Introducción a Blind SQL Injection|blind SQLi]] aprendidas aquí se adaptan con cambios mínimos a otros motores</mark>. Esta nota cubre cómo interactuar con MSSQL y sus diferencias de dialecto frente a [[🐬 MySQL|MySQL]].
 

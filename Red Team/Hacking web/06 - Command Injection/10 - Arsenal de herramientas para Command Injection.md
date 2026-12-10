@@ -11,7 +11,6 @@ Nota previa: "[[09 - Prevención de Command Injection]]"
 Nota siguiente: "[[11 - Argument injection]]"
 Area: "[[Command Injection.base|Command Injection]]"
 ---
----
 
 El módulo enseña a entender la command injection a bajo nivel —imprescindible para reconocerla y exprimirla—. Esta nota es el complemento operativo: el set de herramientas que se usa hoy en un engagement real para ir rápido sin perder rigor, organizado por las cuatro fases del trabajo: **detección, evasión, explotación y registro**. No sustituye al criterio manual; lo acelera.
 

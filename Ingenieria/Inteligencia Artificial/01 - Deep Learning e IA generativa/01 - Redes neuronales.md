@@ -8,7 +8,6 @@ Nota previa: "[[00 - Deep learning y el perceptrón]]"
 Nota siguiente: "[[02 - Redes neuronales convolucionales (CNN)]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un `Multi-Layer Perceptron` (MLP) apila varias capas de neuronas con activaciones no lineales, superando así el límite del perceptrón simple.</mark> Con al menos una capa oculta puede aprender fronteras de decisión no lineales, y con ello resolver problemas como `XOR` que un perceptrón nunca podrá.
 
@@ -87,7 +86,7 @@ Y aquí está el vector que casi nadie de seguridad tradicional tiene en el rada
 
 Esto conecta con lo que en el vault ya está cubierto para otros lenguajes: es deserialización insegura clásica, aplicada al ecosistema de ML. El detalle en `Hacking web/Deserialization/` cuando se extraiga ese módulo.
 
-<mark style="background: #8000E1A6;">Y no es un problema exclusivo de PyTorch.</mark> El patrón "el formato de modelo ejecuta código al cargarse" se repite en todo el ecosistema —`joblib`, `H2O`, `MLeap`, TorchScript—, con decenas de CVE publicadas por ello. El inventario de dónde aparece en un despliegue real y cómo buscarlo está en [[10 - Ataques a los componentes de sistema]]; el encuadre por familia de modelo, en [[11 - Superficie de ataque por familia de modelos]].
+<mark style="background: #8000E1A6;">Y no es un problema exclusivo de PyTorch.</mark> El patrón "el formato de modelo ejecuta código al cargarse" se repite en todo el ecosistema —`joblib`, `H2O`, `MLeap`, TorchScript—, con decenas de CVE publicadas por ello. El inventario de dónde aparece en un despliegue real y cómo buscarlo está en [[11 - Ataques a los componentes de sistema]]; el encuadre por familia de modelo, en [[12 - Superficie de ataque por familia de modelos]].
 
 ## Fuentes
 

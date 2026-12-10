@@ -10,7 +10,6 @@ Nota previa: "[[15 - Bind anónimo y enumeración sin credenciales]]"
 Nota siguiente: "[[17 - Detección y evasión de la enumeración LDAP]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 Con una sola cuenta de dominio —por insignificante que sea— LDAP abre casi todo el directorio. <mark style="background: #ADCCFFA6;">Un usuario básico sin privilegios puede enumerar la mayoría de los objetos de AD</mark>: usuarios, grupos y su pertenencia, equipos, trusts, GPOs, la política de contraseñas y las ACLs. Esa es la premisa que hace de AD una base de datos de lectura casi universal, y el motivo por el que conseguir *cualquier* credencial cambia el juego.
 

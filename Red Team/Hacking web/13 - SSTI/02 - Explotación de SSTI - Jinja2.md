@@ -9,7 +9,6 @@ Nota previa: "[[01 - Identificación de SSTI]]"
 Nota siguiente: "[[03 - Explotación de SSTI - Twig]]"
 Area: "[[SSTI.base|SSTI]]"
 ---
----
 
 Confirmado que el motor es **Jinja2** —el de `Flask`, y opcional en `Django` (que además trae su **motor nativo**, mucho más restringido y sin esta cadena de gadgets)—, la explotación escala de fuga de información a RCE. La idea central: <mark style="background: #ADCCFFA6;">desde el contexto de la plantilla, navegamos los **atributos de los objetos Python** hasta alcanzar funciones peligrosas</mark> (`open`, `os.popen`). Los ejemplos asumen `Flask`; en otros frameworks la sintaxis varía un poco.
 

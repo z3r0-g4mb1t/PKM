@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[Tipos de análisis de red]]"
 Area: "[[Análisis de red.base|Análisis de red]]"
 ---
----
 
 `Network Traffic Analysis (NTA)` puede describirse como el acto de examinar el tráfico de la red para caracterizar los puertos y protocolos comunes utilizados, establecer una línea de base para nuestro entorno, monitorear y responder a las amenazas y garantizar la mayor información posible sobre la red de nuestra organización.
 

@@ -9,7 +9,6 @@ Nota previa: "[[01 - Deserialización insegura - de dato a ejecución de código
 Nota siguiente: "[[03 - PHP - del sink al laboratorio local]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 La vulnerabilidad tiene dos extremos: el **dato** serializado que entra y el **`sink`** que lo deserializa. En whitebox se busca el `sink`; en blackbox se reconoce el dato. Esta nota reúne las dos tablas de reconocimiento, que son material de consulta rápida durante un `engagement`.
 

@@ -9,7 +9,6 @@ Nota previa: "[[22 - Validación de hallazgos]]"
 Nota siguiente: "[[24 - Fuzzing de APIs]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una `Web API` es un conjunto de reglas que permite a distintas aplicaciones comunicarse por la web</mark>, intercambiando datos y servicios sin importar su tecnología. Es el puente entre un servidor (que aloja datos y funcionalidad) y un cliente (navegador, app móvil, otro servidor) que los consume. Antes de fuzzear una API hay que saber **dónde** mirar — y eso depende de su tipo.
 

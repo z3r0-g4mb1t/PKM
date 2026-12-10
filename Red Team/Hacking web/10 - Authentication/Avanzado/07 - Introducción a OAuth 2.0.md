@@ -11,7 +11,6 @@ Nota previa: "[[06 - Herramientas JWT y prevención]]"
 Nota siguiente: "[[08 - Robo de tokens de acceso OAuth]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`OAuth 2.0` es un estándar de **autorización delegada**: permite que una app acceda a tus recursos en otro servicio sin que le des tu contraseña.</mark> Es el motor del "Login with Google/GitHub". Entender su flujo —y dónde viaja cada parámetro— es requisito para atacarlo: los fallos están en la validación de esos parámetros.
 

@@ -9,7 +9,6 @@ Nota previa: "[[09 - Web Cache Poisoning por Host Header]]"
 Nota siguiente: "[[11 - Detección, herramientas y prevención de Host Header Attacks]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Cuando la app valida el `Host`, la partida es la de siempre en seguridad web: **romper una validación mal hecha**. Lo valioso de esta nota es que **sus técnicas son las mismas que en [[05 - Evasión de defensas SSRF|SSRF]], CORS y open redirect**: validar un dominio/URL de forma robusta es difícil, y los mismos bypasses se reciclan en todos esos vectores.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Certipy - qué es y el flujo de ataque a ADCS]]"
 Nota siguiente: ""
 Area: "[[Certipy.base|Certipy]]"
 ---
----
 
 Referencia operativa. Pon siempre `-dc-ip` y, si el DNS falla, `-ns`. Para relay y PKINIT suele hacer falta la hora sincronizada con el DC (`ntpdate`/`faketime`).
 

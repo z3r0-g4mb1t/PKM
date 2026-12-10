@@ -9,7 +9,6 @@ Nota previa: "[[02 - IDOR en GraphQL]]"
 Nota siguiente: "[[04 - Denegación de servicio (DoS) y Batching]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 GraphQL es solo una capa de consulta: <mark style="background: #ADCCFFA6;">si los resolvers construyen consultas SQL, comandos o HTML con los argumentos sin sanear, las inyecciones clásicas siguen vivas</mark>. El punto de inyección son los **argumentos** de las queries, que enumeramos con la [[01 - Information Disclosure|introspección]].
 

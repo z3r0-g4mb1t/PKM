@@ -9,7 +9,6 @@ Nota previa: "[[03 - IPv6 - RA spoofing y DHCPv6 con mitm6]]"
 Nota siguiente: "[[05 - Detección y evasión del MITM de capa 2]]"
 Area: "[[MITM de red.base|MITM de red]]"
 ---
----
 
 ARP y DHCP te ponen en la ruta; DNS te deja redirigir **por nombre**, que es más selectivo y mucho más silencioso. Solo desvías `api.objetivo.com` y el resto del tráfico sigue su camino normal — nadie pierde conectividad, nadie se queja, no hay ráfagas de paquetes anómalos.
 

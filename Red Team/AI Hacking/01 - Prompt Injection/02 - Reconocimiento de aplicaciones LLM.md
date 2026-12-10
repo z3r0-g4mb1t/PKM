@@ -10,7 +10,6 @@ Nota previa: "[[01 - Prompt injection y por qué no tiene parche]]"
 Nota siguiente: "[[03 - Inyección directa y fuga del system prompt]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El reconocimiento de una aplicación LLM busca entender la superficie de ataque y las restricciones operativas **antes** de tocar ningún safeguard.</mark> La lógica es la misma que en un pentest clásico: cuanto mejor sea el mapa, menos ruido hay que generar después. Y aquí el ruido se paga caro — cada payload que dispara un guardrail queda logueado y, en despliegues con detección madura, quema la cuenta.
 

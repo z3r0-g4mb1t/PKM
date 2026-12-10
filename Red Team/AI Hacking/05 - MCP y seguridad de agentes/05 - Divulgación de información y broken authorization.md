@@ -4,12 +4,11 @@ tags:
   - IA
   - Pentesting/Explotacion
   - Web/Red-Team
-Descripción: "Los servidores MCP guardan credenciales de los sistemas que integran y las filtran en errores verbosos y logs, y su control de acceso es tan bueno como el del servicio que hay detrás"
+Descripción: "Un servidor MCP guarda credenciales de los sistemas que integra y las filtra en errores y logs; su control de acceso es el del servicio de detrás"
 Fecha de actualización: 2026-07-29
 Nota previa: "[[04 - Inyecciones en servidores MCP]]"
 Nota siguiente: "[[06 - Tool poisoning y prompt injection vía descripción]]"
 Area: "[[MCP.base|MCP]]"
----
 ---
 
 <mark style="background: #ADCCFFA6;">Un servidor MCP es un intermediario con credenciales: guarda las claves de las APIs, tokens y accesos a los sistemas que integra.</mark> Esas credenciales se filtran por dos vías clásicas —errores verbosos y logs accesibles— y su control de acceso hereda las debilidades del servicio que hay detrás. Es la cara menos vistosa de la explotación de MCP y a menudo la más rentable, porque una API key filtrada abre un sistema entero.

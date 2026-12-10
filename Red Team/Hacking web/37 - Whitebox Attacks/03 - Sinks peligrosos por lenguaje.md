@@ -9,7 +9,6 @@ Nota previa: "[[02 - Variant analysis - de un bug a toda su familia]]"
 Nota siguiente: "[[04 - Internals de framework I - Spring (Java)]]"
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
----
 
 El [[01 - Taint tracking manual - de la source al sink|taint tracking]] y el [[02 - Variant analysis - de un bug a toda su familia|variant analysis]] empiezan localizando el **sink**. Pero el sink habla un idioma distinto en cada lenguaje: el `eval` de PHP es el `pickle.loads` de Python es el `Runtime.exec` de Java. Esta nota es el **catálogo de referencia** que convierte "busco RCE" en un `grep` concreto. Tenerlo interiorizado es lo que permite auditar un repo nuevo en minutos en vez de horas.
 

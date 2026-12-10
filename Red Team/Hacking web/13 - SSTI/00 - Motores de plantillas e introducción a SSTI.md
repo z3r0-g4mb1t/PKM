@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Identificación de SSTI]]"
 Area: "[[SSTI.base|SSTI]]"
 ---
----
 
 Un **motor de plantillas** (*template engine*) es software que combina plantillas predefinidas con datos generados dinámicamente para producir una respuesta —típicamente HTML—. Es lo que permite a una web compartir cabecera y pie en todas sus páginas mientras cambia el contenido central, evitando duplicar código. Ejemplos populares: [Jinja](https://jinja.palletsprojects.com/) (Python) y [Twig](https://twig.symfony.com/) (PHP). <mark style="background: #ADCCFFA6;">Cuando un atacante consigue inyectar código de plantilla que el servidor renderiza, ocurre una `Server-Side Template Injection` (SSTI)</mark> — y eso suele acabar en RCE.
 

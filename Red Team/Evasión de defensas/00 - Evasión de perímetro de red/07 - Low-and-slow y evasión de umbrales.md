@@ -9,7 +9,6 @@ Nota previa: "[[06 - Rotación de origen e infraestructura sacrificable]]"
 Nota siguiente: "[[08 - Cómo te ve el defensor]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 De toda la evasión de la era clásica, <mark style="background: #ADCCFFA6;">el *low-and-slow* es lo único que sigue funcionando</mark>, y funciona por una razón estructural: la detección por umbral es, en el fondo, un problema de **tasa**, y a un detector de tasa se le gana bajando la tasa. Deformar el paquete no engaña a un contador; mandar menos, sí.
 

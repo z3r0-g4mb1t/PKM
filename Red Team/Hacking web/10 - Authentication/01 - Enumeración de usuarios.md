@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a la autenticación]]"
 Nota siguiente: "[[02 - Fuerza bruta de contraseñas en el login]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Hay enumeración de usuarios cuando la app responde de forma distinta ante un usuario válido y uno inválido.</mark> Conocer un usuario válido es la mitad del trabajo: convierte un brute force a ciegas en uno dirigido, habilita el [[02 - Fuerza bruta de contraseñas en el login|password spraying]] y permite ataques de OSINT contra esa persona. Por eso es el **primer** paso del flujo de ataque a autenticación.
 

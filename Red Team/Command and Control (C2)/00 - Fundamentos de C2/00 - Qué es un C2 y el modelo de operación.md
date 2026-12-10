@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Beacon vs sesión interactiva]]"
 Area: "[[Fundamentos de C2.base|Fundamentos de C2]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un **C2** (*Command and Control*) es la infraestructura y el protocolo con los que un operador controla de forma remota los hosts que ha comprometido durante un engagement</mark>. En MITRE ATT&CK es una táctica entera —**TA0011**—, pero cuando un red teamer dice "C2" normalmente se refiere al **framework**: la pieza de software que genera los *payloads*, levanta los *listeners*, recibe las conexiones de vuelta, y te da una consola desde la que operar sobre decenas de máquinas a la vez. Es la **columna vertebral** de la operación: persistencia, movimiento lateral, recolección y exfiltración pasan todos por aquí.
 
@@ -50,7 +49,7 @@ El encuadre operativo de cómo se traslada esto a un pentest de Active Directory
 El C2 entra **después del acceso inicial y la ejecución**. El *stage 0* (un phishing, un exploit, un payload en un USB) solo tiene que conseguir que corra tu primer *stager* o implante; a partir de ahí todo el engagement se opera desde el C2. Ese salto desde el acceso inicial hasta el implante completo es el problema del [[03 - Staging - stagers, stageless y las etapas|staging]].
 
 > [!warning]+ Dual-use y deconfliction
-> Los mismos frameworks que usa un red team los usan ransomware y APTs — Sliver, Cobalt Strike y Brute Ratel están todos documentados en campañas reales. <mark style="background: #FF5582A6;">Esto tiene dos consecuencias prácticas</mark>: las detecciones de C2 son maduras (tu tráfico por defecto *será* cazado), y tu actividad puede confundirse con un incidente real. En un engagement serio se acuerda un canal de **deconfliction** con el cliente y se documentan IPs/dominios de tu infra. Ver [[Doctrina pentesting.base|Doctrina pentesting]] y el marco legal en [[00 - Fases del Pentesting.base|Fases del Pentesting]].
+> Los mismos frameworks que usa un red team los usan ransomware y APTs — Sliver, Cobalt Strike y Brute Ratel están todos documentados en campañas reales. <mark style="background: #FF5582A6;">Esto tiene dos consecuencias prácticas</mark>: las detecciones de C2 son maduras (tu tráfico por defecto *será* cazado), y tu actividad puede confundirse con un incidente real. En un engagement serio se acuerda un canal de **deconfliction** con el cliente y se documentan IPs/dominios de tu infra. Ver [[Doctrina pentesting.base|Doctrina pentesting]] y el marco legal en [[Fases del Pentesting.base|Fases del Pentesting]].
 
 La herramienta open source sobre la que profundiza este vault es [[00 - Qué es Sliver y por qué|Sliver]]; el panorama completo de frameworks y cuándo usar cada uno, en [[04 - Panorama de frameworks C2 en 2026]].
 

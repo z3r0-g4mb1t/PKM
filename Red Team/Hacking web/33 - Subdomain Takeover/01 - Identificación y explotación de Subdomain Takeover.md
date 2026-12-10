@@ -9,7 +9,6 @@ Nota previa: "[[00 - Fundamentos de Subdomain Takeover]]"
 Nota siguiente: "[[02 - Detección, prevención y arsenal de Subdomain Takeover]]"
 Area: "[[Subdomain Takeover.base|Subdomain Takeover]]"
 ---
----
 
 Encontrar un takeover es reconocer el <mark style="background: #ADCCFFA6;">*fingerprint*: el mensaje de error que devuelve un servicio de terceros cuando el recurso apuntado no existe o no está reclamado</mark>. La fuente de verdad es el proyecto [`can-i-take-over-xyz`](https://github.com/EdOverflow/can-i-take-over-xyz) de EdOverflow.
 

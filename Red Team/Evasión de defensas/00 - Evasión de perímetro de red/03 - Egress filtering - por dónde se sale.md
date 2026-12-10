@@ -9,7 +9,6 @@ Nota previa: "[[02 - Descubrir la política de filtrado]]"
 Nota siguiente: "[[04 - Fragmentación y evasión a nivel IP y TCP]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
----
 
 Todo el bloque anterior mira hacia **dentro**: qué deja entrar el perímetro. Esta nota mira hacia **fuera**. <mark style="background: #ADCCFFA6;">El *egress filtering* es el control del tráfico que **sale** de la red</mark>, y es el que decide si tu *reverse shell* conecta, si tu *beacon* de C2 llama a casa y si tu túnel de exfiltración funciona. Es el lado que casi nadie prueba en recon —porque desde fuera no se ve— y el que más te condiciona en cuanto pones un pie dentro.
 

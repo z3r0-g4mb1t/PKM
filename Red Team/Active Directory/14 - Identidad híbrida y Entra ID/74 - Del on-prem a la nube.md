@@ -9,7 +9,6 @@ Nota previa: "[[73 - Entra Connect y la sincronización de identidades]]"
 Nota siguiente: "[[75 - El Primary Refresh Token]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---
----
 
 Eres Domain Admin y el objetivo es el tenant de Entra ID. El dominio ya te da, sin tocar la nube, varias llaves de la nube — porque la autenticación híbrida ancla parte de su confianza en objetos del AD que ahora controlas.
 

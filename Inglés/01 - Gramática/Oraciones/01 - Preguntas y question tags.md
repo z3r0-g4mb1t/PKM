@@ -8,7 +8,6 @@ Nota previa: "[[00 - Oraciones de relativo]]"
 Nota siguiente: "[[02 - Conectores y linkers]]"
 Area: "[[Oraciones.base|Oraciones]]"
 ---
----
 
 # Formar preguntas
 

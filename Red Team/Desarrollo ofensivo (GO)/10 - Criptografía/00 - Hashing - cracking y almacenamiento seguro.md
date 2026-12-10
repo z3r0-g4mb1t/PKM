@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - HMAC y comparación en tiempo constante]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 Go trae casi toda la criptografía en la stdlib (`crypto/...`), sin OpenSSL ni dependencias externas — una ventaja enorme para tooling ofensivo portable. <mark style="background: #ADCCFFA6;">Un hash es una función unidireccional que produce una salida de longitud fija</mark> a partir de una entrada variable, irreversible. Se usa para almacenar contraseñas e integridad. Desde el lado ofensivo, dos operaciones: crackear los hashes débiles que encuentres y saber cuál es el almacenamiento correcto que un objetivo *debería* usar.
 

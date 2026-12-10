@@ -9,7 +9,6 @@ Nota previa: "[[05-Seguridad de APIs REST (tokens y JWT)]]"
 Nota siguiente: "[[01-JSX]]"
 Area: "[[React.js.base|React.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">React.js es la tecnología de cliente (front-end) en MERN: una librería JavaScript creada por Facebook para desarrollar aplicaciones de una sola página (SPA).</mark> Aunque por costumbre se le llama framework, técnicamente es una **librería**.
 

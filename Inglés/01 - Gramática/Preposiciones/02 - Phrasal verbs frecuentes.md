@@ -8,7 +8,6 @@ Nota previa: "[[01 - Preposiciones de lugar y movimiento]]"
 Nota siguiente: ""
 Area: "[[Preposiciones.base|Preposiciones]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un *phrasal verb* es un verbo + partícula (preposición o adverbio) cuyo significado no siempre se deduce de las palabras</mark>: *give up* = rendirse, *look after* = cuidar. Aparecen mucho en las partes 5 y 6 del reading.
 

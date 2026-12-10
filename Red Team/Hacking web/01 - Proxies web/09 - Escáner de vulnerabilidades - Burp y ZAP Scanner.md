@@ -9,7 +9,6 @@ Nota previa: "[[08 - Fuzzing web - Burp Intruder y ZAP Fuzzer]]"
 Nota siguiente: "[[10 - Extensiones y BApp Store]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 Ambos proxies traen un **escáner de vulnerabilidades** (DAST) que mapea la app y prueba clases comunes de fallos automáticamente. <mark style="background: #FFB8EBA6;">El de Burp es **solo Pro**; el de ZAP es gratis</mark> — y es uno de los principales motivos para tener ZAP en el arsenal aunque trabajes con Burp.
 

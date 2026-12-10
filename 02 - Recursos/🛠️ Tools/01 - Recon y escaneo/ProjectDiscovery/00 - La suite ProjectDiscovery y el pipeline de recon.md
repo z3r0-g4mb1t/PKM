@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - subfinder - enumeración pasiva de subdominios]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">ProjectDiscovery no es una herramienta sino una **familia de binarios pequeños que se encadenan por tuberías**</mark>, cada uno resolviendo una etapa del reconocimiento. Escritos en Go, distribuidos como binario único, todos leen de `stdin`, escriben a `stdout` y hablan JSONL. Es la razón de que se hayan comido el ecosistema: no compiten con Nmap, compiten con los *scripts* de pegamento que antes escribía cada uno.
 

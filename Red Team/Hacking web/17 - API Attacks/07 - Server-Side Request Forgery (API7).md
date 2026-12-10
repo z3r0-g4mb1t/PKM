@@ -10,7 +10,6 @@ Nota previa: "[[06 - Unrestricted Access to Sensitive Business Flows (API6)]]"
 Nota siguiente: "[[08 - Security Misconfiguration (API8)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 Una API es vulnerable a [[00 - Introducción a los ataques server-side|`SSRF`]] (Server-Side Request Forgery, también *XSPA*) si <mark style="background: #ADCCFFA6;">usa entrada controlada por el usuario para pedir recursos remotos o locales sin validarla</mark>. El atacante fuerza al servidor a lanzar peticiones a destinos inesperados —típicamente internos— saltándose firewalls y VPNs. En el lab: `CWE-918`, y con un giro interesante: el SSRF se habilita **encadenando un mass assignment**.
 

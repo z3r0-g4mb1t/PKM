@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción y código fuente]]"
 Nota siguiente: "[[02 - Ofuscación avanzada]]"
 Area: "[[JavaScript Deobfuscation.base|JavaScript Deobfuscation]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La **ofuscación** transforma un script para hacerlo difícil de leer por humanos, manteniéndolo funcionalmente idéntico</mark> (aunque algo más lento). Se hace con herramientas automáticas: toman el código y lo reescriben de forma ilegible. Un patrón típico es convertir el código en un **diccionario** de todas sus palabras y símbolos, y reconstruir el original en tiempo de ejecución referenciando cada entrada del diccionario.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Clases de vulnerabilidad en un servicio de red]]"
 Nota siguiente: "[[02 - Errores de enteros - overflow, truncamiento y signo]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Escribir más datos de los que caben en la región reservada</mark>. Es el fallo más antiguo del oficio y sigue siendo **[CWE-787](https://cwe.mitre.org/data/definitions/787.html), el número 1 del CWE Top 25**. En protocolos de red es la vulnerabilidad por excelencia porque <mark style="background: #FFB86CA6;">el atacante controla exactamente lo que hace falta controlar: la longitud y el contenido</mark>.
 

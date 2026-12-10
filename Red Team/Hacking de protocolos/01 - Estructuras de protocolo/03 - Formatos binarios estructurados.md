@@ -9,7 +9,6 @@ Nota previa: "[[02 - El patrón TLV, multiplexación y fragmentación]]"
 Nota siguiente: "[[04 - Protocolos de texto y formatos estructurados]]"
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
 ---
----
 
 No todo protocolo se inventa su formato. Muchos reutilizan uno estándar y solo definen la semántica encima. <mark style="background: #8000E1A6;">Reconocer el formato subyacente convierte un análisis de días en uno de minutos</mark>: en vez de deducir la estructura byte a byte, sueltas el volcado en un decodificador genérico y te devuelve el árbol completo.
 

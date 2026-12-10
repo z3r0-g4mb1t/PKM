@@ -10,7 +10,6 @@ Nota previa: "[[52 - SCCM y MECM en Active Directory]]"
 Nota siguiente: "[[54 - Primer de trusts de dominio]]"
 Area: "[[AD MSSQL y SCCM.base|MSSQL y SCCM]]"
 ---
----
 
 MSSQL y SCCM dejan telemetría muy específica, y varias de sus técnicas son de las de "no hay evasión limpia, solo elección de momento". Esta nota cierra el sub-tema con lo que ve el defensor y cómo acotar el ruido.
 

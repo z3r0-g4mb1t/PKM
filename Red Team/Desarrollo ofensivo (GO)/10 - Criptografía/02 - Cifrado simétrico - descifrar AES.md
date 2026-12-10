@@ -8,7 +8,6 @@ Nota previa: "[[01 - HMAC y comparación en tiempo constante]]"
 Nota siguiente: "[[03 - Cifrado asimétrico - RSA con OAEP y PSS]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El cifrado simétrico usa la **misma clave** para cifrar y descifrar</mark>. AES es el algoritmo estándar. El escenario ofensivo típico: has comprometido una app, encuentras la clave *hardcoded* en el código o la config, y en la BBDD hay tarjetas cifradas con AES. Con la clave, las descifras. Go pone AES en `crypto/aes` + `crypto/cipher`.
 

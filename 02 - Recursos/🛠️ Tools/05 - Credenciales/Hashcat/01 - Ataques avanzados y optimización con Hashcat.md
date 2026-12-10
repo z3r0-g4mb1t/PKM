@@ -8,7 +8,6 @@ Nota previa: "[[00 - Introducción a Hashcat]]"
 Nota siguiente: "[[02 - Combinator e híbridos a fondo]]"
 Area: "[[Hashcat.base|Hashcat]]"
 ---
----
 
 Donde Hashcat despliega su potencia es en los ataques dirigidos: máscaras que explotan la estructura de las contraseñas y reglas que mutan wordlists a velocidad de GPU.
 

@@ -9,7 +9,6 @@ Nota previa: "[[06 - LFI + File Upload a RCE]]"
 Nota siguiente: "[[08 - Detección y fuzzing automatizado]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Cuando no podemos [[06 - LFI + File Upload a RCE|subir un fichero]] ni [[05 - Remote File Inclusion (RFI)|incluir uno remoto]], queda una tercera vía a RCE: que sea **el propio servidor** quien escriba nuestro código en un fichero. <mark style="background: #ADCCFFA6;">El log poisoning consiste en inyectar código PHP en un campo que acaba registrado en un fichero (un log, una sesión) y después incluir ese fichero con la LFI para ejecutarlo</mark>. Funciona con cualquier [[00 - Introducción a File Inclusion|sink con capacidad de ejecución]] y solo exige una condición: que la app tenga **permiso de lectura** sobre el fichero envenenado.
 

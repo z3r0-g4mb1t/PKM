@@ -10,7 +10,6 @@ Nota previa: "[[06 - EchoLeak y la exfiltración zero-click]]"
 Nota siguiente: "[[08 - Fundamentos del jailbreaking]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 > [!info]+ Nota añadida al temario
 > HTB no cubre este vector, y es de los que más rendimiento dan hoy: convierte cualquier canal de texto en un canal de inyección indirecta sin que ningún revisor humano pueda ver el payload — ni siquiera copiando y pegando el texto.

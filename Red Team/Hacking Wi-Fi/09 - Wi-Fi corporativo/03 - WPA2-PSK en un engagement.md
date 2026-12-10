@@ -8,7 +8,6 @@ Nota previa: "[[02 - Redes guest y portales cautivos]]"
 Nota siguiente: "[[04 - Evil twin y portales hostiles]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Contra una red WPA2-PSK hay cuatro vías, y <mark style="background: #ADCCFFA6;">el orden correcto no es el de dificultad sino el de coste y ruido</mark>: lo que puede resolverse sin molestar a ningún usuario va primero.
 

@@ -8,7 +8,6 @@ Nota previa: "[[02 - ASN, BGP y mapeo de rangos IP]]"
 Nota siguiente:
 Area: "[[OSINT de infraestructura.base|OSINT de infraestructura]]"
 ---
----
 
 Dos fuentes pasivas cierran el mapa de infraestructura: los **certificados** (que delatan nombres de host) y el **DNS pasivo** (el histórico de qué resolvía a dónde). Ambas ven cosas que una consulta DNS en vivo no muestra — subdominios olvidados, el origen real tras un CDN, infraestructura relacionada.
 

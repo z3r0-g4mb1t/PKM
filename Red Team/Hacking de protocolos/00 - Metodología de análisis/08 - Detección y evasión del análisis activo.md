@@ -10,7 +10,6 @@ Nota previa: "[[07 - Modificar el protocolo en vuelo]]"
 Nota siguiente: "[[09 - Arsenal de análisis de protocolos]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 El laboratorio del libro no se defiende. Un producto real de 2026 sí: comprueba certificados, mide latencias, se niega a arrancar bajo *debugger* y manda telemetría cuando algo huele mal. Esta nota va de qué rastro dejas al interponerte y qué se puede hacer al respecto.
 

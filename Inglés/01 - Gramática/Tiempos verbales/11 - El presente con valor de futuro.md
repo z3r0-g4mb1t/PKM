@@ -8,7 +8,6 @@ Nota previa: "[[10 - Futuro con going to]]"
 Nota siguiente: "[[12 - used to]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 El inglés usa dos presentes para hablar del futuro, y elegir bien es muy típico de examen.
 

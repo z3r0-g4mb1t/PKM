@@ -11,7 +11,6 @@ Nota previa: "[[00 - Defensa en profundidad para sistemas de IA]]"
 Nota siguiente: "[[02 - Validación tradicional por caracteres y contenido]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un guardrail es un validador que se interpone entre el usuario y el modelo, en una dirección o en las dos.</mark> No forma parte del modelo: es código de la aplicación, y eso tiene una consecuencia de diseño que decide la mayoría de los engagements — se puede saltar.
 

@@ -9,7 +9,6 @@ Nota previa: "[[14 - ysoserial.net por dentro]]"
 Nota siguiente: "[[16 - Detección y evasión en deserialización de lenguajes compilados]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 .NET no tiene un filtro universal de deserialización como el JEP 290 de Java: <mark style="background: #FF5582A6;">la defensa es **por formatter**</mark>, y eso significa que una app con varios serializadores puede estar bien protegida en uno y abierta en otro. Para el atacante, esto es una pista: no basta con ver un `SerializationBinder` en un sitio para descartar la deserialización en toda la app.
 

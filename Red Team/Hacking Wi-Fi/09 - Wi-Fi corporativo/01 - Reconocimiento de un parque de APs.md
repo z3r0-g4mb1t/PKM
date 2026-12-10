@@ -8,7 +8,6 @@ Nota previa: "[[00 - El engagement Wi-Fi corporativo]]"
 Nota siguiente: "[[02 - Redes guest y portales cautivos]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 El reconocimiento de un parque corporativo tiene un objetivo muy concreto: <mark style="background: #ADCCFFA6;">responder, para cada SSID en alcance, qué AKM usa y si tiene `PMF`</mark>. Con esas dos respuestas el árbol de ataque queda decidido y se evitan horas de intentos contra vías cerradas.
 

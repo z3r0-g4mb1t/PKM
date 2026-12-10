@@ -8,7 +8,6 @@ Nota previa: "[[02 - Casa, ciudad y lugares]]"
 Nota siguiente: "[[04 - Salud, cuerpo y deporte]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Comida, restaurantes, compras y dinero</mark>: temas muy socorridos en reading y speaking.
 

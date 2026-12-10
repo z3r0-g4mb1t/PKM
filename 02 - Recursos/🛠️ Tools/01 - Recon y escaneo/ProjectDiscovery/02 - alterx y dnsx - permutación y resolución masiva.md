@@ -9,7 +9,6 @@ Nota previa: "[[01 - subfinder - enumeración pasiva de subdominios]]"
 Nota siguiente: "[[03 - asnmap y cdncheck - superficie por ASN y detección de CDN]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 [[01 - subfinder - enumeración pasiva de subdominios|`subfinder`]] solo encuentra lo que alguien ya había visto. Los subdominios que nunca tuvieron certificado ni se publicaron en ningún sitio hay que **adivinarlos**, y luego comprobar cuáles existen. Ese es el trabajo de `alterx` y `dnsx`.
 

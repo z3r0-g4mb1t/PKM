@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Auditoría de cabeceras de seguridad y clickjacking]]"
 Area: "[[Manipulación de cabeceras HTTP.base|Manipulación de cabeceras HTTP]]"
 ---
----
 
 La capa de transporte HTTP tiene su propia superficie de ataque: qué **métodos** acepta el servidor, cómo reacciona a verbos raros, qué delata en sus **cabeceras**. Un `PUT` habilitado puede subir un webshell; un verbo arbitrario que el servidor trata como `GET` puede saltarse la autorización (verb tampering). La teoría vive en Red Team [[01 - Introducción a HTTP Verb Tampering]]; aquí el tester en Go.
 

@@ -9,7 +9,6 @@ Nota previa: "[[00 - Qué es un C2 y el modelo de operación]]"
 Nota siguiente: "[[02 - Canales y protocolos de C2]]"
 Area: "[[Fundamentos de C2.base|Fundamentos de C2]]"
 ---
----
 
 Todo C2 moderno ofrece dos modos de operar un implante, y la elección entre ellos es la primera decisión de OPSEC de cualquier engagement. El vocabulario lo fijó **Cobalt Strike** con su `Beacon`, y el resto del ecosistema lo heredó.
 

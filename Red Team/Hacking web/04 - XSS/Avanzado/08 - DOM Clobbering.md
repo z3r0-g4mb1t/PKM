@@ -9,7 +9,6 @@ Nota previa: "[[07 - Herramientas para XSS]]"
 Nota siguiente: "[[09 - Prototype Pollution hacia XSS]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 La evasión clásica asume que puedes meter JavaScript. Pero el caso más común hoy es un sanitizador (como [[06 - Evasión de filtros XSS y ofuscación|DOMPurify]]) que permite **HTML** y elimina scripts y event handlers. <mark style="background: #ADCCFFA6;">El `DOM Clobbering` es una técnica que manipula la lógica JavaScript de la página usando solo HTML —sin un solo `<script>` ni `onerror`—</mark>, explotando una peculiaridad heredada de los navegadores: los elementos con atributo `id` o `name` crean automáticamente referencias accesibles como propiedades globales. Es el puente que convierte una inyección de HTML "inofensivo" en manipulación del flujo del programa, y a menudo en XSS.
 

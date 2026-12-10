@@ -8,7 +8,6 @@ Nota previa: "[[04 - Conectores y frases útiles para el writing]]"
 Nota siguiente: ""
 Area: "[[Writing.base|Writing]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La mayoría de puntos perdidos en el Writing no vienen de no saber inglés, sino de fallos evitables</mark>. Repasarlos y aplicar una checklist de revisión sube la nota directamente.
 

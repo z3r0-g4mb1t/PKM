@@ -11,7 +11,6 @@ Nota previa: "[[10 - Vulnerabilidades adicionales y prevención OAuth]]"
 Nota siguiente: "[[12 - Ataque de exclusión de firma SAML]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`SAML` (Security Assertion Markup Language) es un estándar XML para intercambiar autenticación y autorización entre partes, base del SSO empresarial.</mark> La identidad viaja en documentos XML **firmados digitalmente**. Toda su seguridad descansa en esa firma — y sus ataques explotan la complejidad de verificar firmas sobre XML.
 

@@ -9,7 +9,6 @@ Nota previa: "[[01 - MongoDB con el driver oficial]]"
 Nota siguiente: "[[03 - Pillaging del sistema de ficheros]]"
 Area: "[[Bases de datos y filesystem.base|Bases de datos y filesystem]]"
 ---
----
 
 Ya sabes conectarte a SQL ([[00 - Bases de datos SQL - database-sql]]) y MongoDB ([[01 - MongoDB con el driver oficial]]). El tool que de verdad importa en post-explotación busca **automáticamente** los datos jugosos —tarjetas, contraseñas, hashes, PII— en cualquier base a la que llegues. La clave no es la consulta, sino el **diseño**: una interfaz común que hace que una sola función de búsqueda sirva para MongoDB, MySQL o lo que venga.
 

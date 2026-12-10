@@ -9,7 +9,6 @@ Nota previa: "[[09 - Exfiltración Out-of-Band por DNS]]"
 Nota siguiente: "[[11 - MSSQL robo de hashes NetNTLM]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 Si la inyección se ejecuta como el usuario `sa` (o cualquier cuenta con rol `sysadmin`), MSSQL permite ejecutar **comandos arbitrarios** del sistema operativo vía `xp_cmdshell`. Esto convierte la SQLi en un compromiso total del servidor —el equivalente MSSQL de la [[08 - Escritura de archivos|web shell]] en MySQL, pero más directo—. Es posible porque <mark style="background: #FFB8EBA6;">MSSQL soporta consultas apiladas (`;`)</mark>, así que tras la query vulnerable encadenamos las nuestras.
 

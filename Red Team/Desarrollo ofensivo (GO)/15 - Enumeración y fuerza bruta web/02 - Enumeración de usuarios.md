@@ -9,7 +9,6 @@ Nota previa: "[[01 - Content discovery - directorios y ficheros]]"
 Nota siguiente: "[[03 - Fuerza bruta de login]]"
 Area: "[[Enumeración y fuerza bruta web.base|Enumeración y fuerza bruta web]]"
 ---
----
 
 Antes de forzar contraseñas, reduces el espacio: averiguas **qué usuarios existen**. Una app que responde distinto ante un usuario válido que ante uno inexistente filtra su lista de cuentas. Es la base del brute force dirigido y del phishing. El *porqué* y dónde ocurre (login, registro, reset de contraseña) vive en Red Team [[01 - Enumeración de usuarios]]; aquí el detector en Go sobre el [[00 - Patrón worker pool y rate limiting|motor de barrido]].
 

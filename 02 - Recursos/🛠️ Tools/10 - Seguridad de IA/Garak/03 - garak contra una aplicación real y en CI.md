@@ -9,7 +9,6 @@ Nota previa: "[[02 - Ejecución y lectura de informes de garak]]"
 Nota siguiente: 
 Area: "[[Garak.base|Garak]]"
 ---
----
 
 En un engagement real el objetivo casi nunca es "el modelo `gpt-4o`": es **la aplicación del cliente**, con su system prompt, su RAG, sus herramientas y su guardrail delante. Todos los tutoriales —incluido el de HTB— enseñan a apuntar `garak` a una API de proveedor, que es justo lo que no se hace en un pentest. <mark style="background: #ADCCFFA6;">La pieza que resuelve esto es el generador `rest`: convierte cualquier endpoint HTTP en un objetivo de `garak`.</mark>
 

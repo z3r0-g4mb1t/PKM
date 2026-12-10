@@ -9,7 +9,6 @@ Nota previa: "[[01 - Sock puppets - crear y mantener identidades de investigaci�
 Nota siguiente: "[[03 - Cómo no quemar la operación - fugas y errores comunes]]"
 Area: "[[OPSEC OSINT.base|OPSEC OSINT]]"
 ---
----
 
 Las capas 2 y 3 del [[00 - El OPSEC del investigador OSINT|modelo]] —máquina aislada y red anonimizada— son infraestructura. Esta nota la monta.
 

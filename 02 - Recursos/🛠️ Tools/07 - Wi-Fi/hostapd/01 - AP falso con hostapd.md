@@ -8,7 +8,6 @@ Nota previa: "[[00 - hostapd y su configuración]]"
 Nota siguiente: "[[02 - hostapd-mana]]"
 Area: "[[hostapd.base|hostapd]]"
 ---
----
 
 Un AP falso construido a mano con `hostapd` es más trabajo que usar `airgeddon` o `EAPHammer`, y a cambio da <mark style="background: #ADCCFFA6;">control exacto sobre lo que se anuncia</mark> — que es justo lo que hace falta en ataques como el downgrade de WPA3, donde la gracia está en ofrecer **menos** de lo que ofrece el AP real.
 

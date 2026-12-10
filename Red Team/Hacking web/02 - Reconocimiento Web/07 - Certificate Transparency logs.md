@@ -9,7 +9,7 @@ Nota previa: "[[06 - Fuerza bruta de subdominios]]"
 Nota siguiente: "[[08 - Virtual Hosts]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
-Cada vez que un sitio sirve HTTPS, presenta un certificado SSL/TLS que verifica su identidad. <mark style="background: #ADCCFFA6;">Para evitar que una CA (Certificate Authority) emita certificados fraudulentos sin que nadie se entere, existe Certificate Transparency</mark>: los `CT logs` son registros públicos, *append-only*, que <mark style="background: #FFB8EBA6;">anotan la emisión de cada certificado</mark> `SSL/TLS`. Cuando una CA emite un certificado, debe enviarlo a varios CT logs independientes, abiertos a inspección por cualquiera.
+Cada vez que un sitio sirve [[HTTPS]], presenta un certificado SSL/TLS que verifica su identidad. <mark style="background: #ADCCFFA6;">Para evitar que una CA (Certificate Authority) emita certificados fraudulentos sin que nadie se entere, existe Certificate Transparency</mark>: los `CT logs` son registros públicos, *append-only*, que <mark style="background: #FFB8EBA6;">anotan la emisión de cada certificado</mark> `SSL/TLS`. Cuando una CA emite un certificado, debe enviarlo a varios CT logs independientes, abiertos a inspección por cualquiera.
 
 > [!info]+ Cómo se garantiza el *append-only*
 > Cada `CT log` es un **árbol de Merkle** criptográfico: añadir un certificado produce una prueba que no permite borrar ni alterar entradas anteriores sin romper el hash raíz. Al emitir un certificado, la CA recibe un `SCT` (*Signed Certificate Timestamp*) que prueba su inclusión en el log; los navegadores pueden **exigir** ese `SCT` para aceptar el certificado. No cambia tu uso ofensivo (sigues consultando `crt.sh`), pero es lo que distingue un CT log de "una base de datos de certificados".
@@ -24,7 +24,7 @@ El propósito de diseño es defensivo, pero entenderlo explica por qué son una 
 
 # Por qué son oro para el recon
 
-A diferencia de la fuerza bruta o las `wordlists`, que **adivinan**, <mark style="background: #FFB86CA6;">los CT logs son un registro **definitivo** de los certificados emitidos para un dominio y sus subdominios</mark>. No dependes de tu diccionario ni de tu algoritmo: obtienes la lista real de nombres para los que el objetivo pidió certificado.
+A diferencia de la fuerza bruta o las `wordlists`, que **adivinan**, <mark style="background: #FFB86CA6;">los CT logs son un registro definitivo de los certificados emitidos para un dominio y sus subdominios</mark>. No dependes de tu diccionario ni de tu algoritmo: obtienes la lista real de nombres para los que el objetivo pidió certificado.
 
 Dos ventajas adicionales:
 
@@ -35,7 +35,7 @@ Los subdominios viven en el campo `SAN` (`Subject Alternative Name`) del certifi
 
 # Dónde buscar
 
-| Herramienta                         | Características                                                                                       | Pros                            | Contras                           |
+| **Herramienta**                         | **Características**                                                                                       | **Pros**                            | **Contras**                           |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------- | --------------------------------- |
 | [crt.sh](https://crt.sh/)           | Interfaz web sencilla, búsqueda por dominio, muestra detalles y `SAN`                                 | Gratis, sin registro, API JSON  | Filtrado y análisis limitados     |
 | [Censys](https://search.censys.io/) | Motor de búsqueda de dispositivos e infra, filtrado avanzado por dominio/IP/atributos del certificado | Datos extensos, API, *pivoting* | Requiere registro (capa gratuita) |

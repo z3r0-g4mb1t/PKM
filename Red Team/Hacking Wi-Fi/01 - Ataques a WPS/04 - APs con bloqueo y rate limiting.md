@@ -8,7 +8,6 @@ Nota previa: "[[03 - Fuerza bruta online del PIN]]"
 Nota siguiente: "[[05 - PINs por defecto y bases de datos]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 Los fabricantes respondieron al ataque de 2011 con **bloqueo por intentos fallidos**. <mark style="background: #ADCCFFA6;">Es la única mitigación real que se desplegó, y no arregla el protocolo: sólo hace la fuerza bruta impracticable</mark>. Deja intactos Pixie Dust, el PIN nulo y los PINs por defecto, porque todos ellos necesitan pocos intentos o uno solo.
 

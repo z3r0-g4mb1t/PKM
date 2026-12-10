@@ -11,7 +11,6 @@ Nota previa: "[[05 - Prevención de SSTI]]"
 Nota siguiente: ""
 Area: "[[SSTI.base|SSTI]]"
 ---
----
 
 Herramientas para automatizar la detección y explotación de SSTI. <mark style="background: #FFB8EBA6;">La identificación del motor y la explotación con filtros/sandbox siguen siendo trabajo manual</mark> (las herramientas fallan en contextos raros), pero para confirmar y explotar casos triviales aceleran mucho.
 

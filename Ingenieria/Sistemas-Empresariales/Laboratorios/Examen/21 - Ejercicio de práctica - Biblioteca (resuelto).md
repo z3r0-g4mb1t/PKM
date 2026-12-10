@@ -10,7 +10,6 @@ Nota previa: "[[20 - Estrategia de examen y autoevaluación]]"
 Nota siguiente: "[[22 - Cheatsheet de examen (chuleta operativa)]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Ejercicio de práctica — Biblioteca (resuelto)
 

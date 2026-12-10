@@ -8,9 +8,8 @@ tags:
 Descripción: "Las tres métricas del safety tuning (rechazo, defensa de priming y utilidad), los números antes y después, y por qué la detección por palabras clave infla los resultados"
 Fecha de actualización: 2026-07-29
 Nota previa: "[[08 - Adversarial tuning con LoRA para seguridad]]"
-Nota siguiente: "[[10 - Límites de las defensas y cómo se rompen]]"
+Nota siguiente: "[[10 - Defender un RAG, procedencia y permisos]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
----
 ---
 
 Un *safety tuning* se evalúa con **tres** métricas, no una. Medir solo la primera es la forma habitual de entregar un modelo inservible.
@@ -82,4 +81,4 @@ Con los resultados del laboratorio, lo defendible en un informe:
 - Se interrumpe a sí mismo cuando aparece contenido dañino en su contexto de respuesta, en **el 69 %** de los casos.
 - Conserva la utilidad completa sobre consultas legítimas.
 
-Y lo que **no** se puede afirmar: que el modelo sea seguro. Queda un 31 % de ataques de *priming* que funcionan, la evaluación usa detección por palabras clave, y un atacante que estudie los datos de entrenamiento puede construir ataques diseñados para evadir los patrones aprendidos. Eso —y qué prueba exactamente un red teamer contra cada capa— es [[10 - Límites de las defensas y cómo se rompen|la nota de cierre]].
+Y lo que **no** se puede afirmar: que el modelo sea seguro. Queda un 31 % de ataques de *priming* que funcionan, la evaluación usa detección por palabras clave, y un atacante que estudie los datos de entrenamiento puede construir ataques diseñados para evadir los patrones aprendidos. Eso —y qué prueba exactamente un red teamer contra cada capa— es [[13 - Límites de las defensas y cómo se rompen|la nota de cierre]].

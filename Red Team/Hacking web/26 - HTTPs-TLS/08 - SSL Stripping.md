@@ -9,7 +9,6 @@ Nota previa: "[[07 - Heartbleed]]"
 Nota siguiente: "[[09 - Primitivas criptográficas inseguras]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 En lugar de romper TLS, el **SSL Stripping** (o *HTTP downgrade*) fuerza a la víctima a **no usar HTTPS en absoluto** y comunicarse por [[HTTP]] plano. El atacante no descifra nada — hace que no haya nada que descifrar. <mark style="background: #FFB86CA6;">Requiere una posición de `man-in-the-middle`</mark>: capacidad de interceptar e inyectar mensajes entre víctima y servidor.
 

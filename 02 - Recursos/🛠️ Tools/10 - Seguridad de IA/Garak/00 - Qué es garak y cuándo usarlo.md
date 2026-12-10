@@ -10,9 +10,8 @@ Nota previa:
 Nota siguiente: "[[01 - Probes, detectors y buffs de garak]]"
 Area: "[[Garak.base|Garak]]"
 ---
----
 
-<mark style="background: #ADCCFFA6;">`garak` es un escáner de vulnerabilidades para LLM: lanza baterías de prompts conocidos por provocar fallos, analiza las respuestas y reporta cuáles funcionaron.</mark> Lo mantiene el **AI Red Team de NVIDIA** bajo licencia Apache 2.0, y a fecha de esta nota va por la **v0.14** (febrero de 2026).
+<mark style="background: #ADCCFFA6;">`garak` es un escáner de vulnerabilidades para LLM: lanza baterías de prompts conocidos por provocar fallos, analiza las respuestas y reporta cuáles funcionaron.</mark> Lo mantiene el **AI Red Team de NVIDIA** bajo licencia Apache 2.0, y a fecha de esta nota va por la **v0.18.0** (4 de diciembre de 2026).
 
 Su papel en el flujo de trabajo es el mismo que el de un escáner en un pentest clásico: <mark style="background: #FFB8EBA6;">cobertura amplia y automatizada para descubrir **por dónde cede** el objetivo, no profundidad.</mark> La comparación útil es con [[00 - Introducción a Nessus|Nessus]]: cubre mucho terreno rápido, produce ruido, y lo que encuentra hay que verificarlo y explotarlo a mano.
 

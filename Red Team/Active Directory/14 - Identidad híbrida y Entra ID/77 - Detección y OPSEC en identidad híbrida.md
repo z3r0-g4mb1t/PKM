@@ -9,7 +9,6 @@ Nota previa: "[[76 - De la nube al on-prem]]"
 Nota siguiente: "[[78 - Playbook de un compromiso de AD]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---
----
 
 El puente híbrido está instrumentado a **ambos lados**, y la telemetría cloud correla con la on-prem. Esta es la contraparte de detección del sub-tema — la que CRTO y cualquier Red Team serio exigen entender para elegir el momento y asumir el ruido.
 

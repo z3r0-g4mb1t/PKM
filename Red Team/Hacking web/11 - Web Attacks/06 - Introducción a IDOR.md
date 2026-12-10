@@ -10,7 +10,6 @@ Nota previa: "[[05 - Herramientas para HTTP Verb Tampering]]"
 Nota siguiente: "[[07 - Identificación de IDORs]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una vulnerabilidad `IDOR` (Insecure Direct Object Reference) ocurre cuando la aplicación expone una referencia directa a un objeto —un fichero, un registro de base de datos— que el usuario puede manipular para acceder a **otros** objetos similares</mark>. El fallo de fondo no es exponer la referencia, sino la **ausencia de control de acceso** en el back-end que verifique que ese objeto te pertenece.
 

@@ -3,14 +3,12 @@ tags:
   - IA/Red-Team
   - IA
   - IA/LLM
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Un LLM tiene un único canal de entrada: una secuencia de tokens"
 Fecha de actualización: 2026-07-28
 Nota previa: 
 Nota siguiente: "[[01 - Prompt injection y por qué no tiene parche]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
----
 ---
 
 <mark style="background: #ADCCFFA6;">Un LLM tiene un único canal de entrada: una secuencia de tokens.</mark> Todo lo que un desarrollador considera "configuración" (las reglas del asistente, la personalidad, las restricciones de seguridad) y todo lo que considera "datos" (la pregunta del usuario, un email recuperado, el contenido de una página web) acaban en esa misma secuencia. Entender exactamente **cómo** se ensambla esa secuencia es lo que separa probar payloads al azar de saber dónde y por qué se rompe la aplicación.
@@ -114,10 +112,10 @@ En el [[03 - OWASP Top 10 para aplicaciones LLM|OWASP Top 10 for LLM Application
 
 | Entrada | Qué cubre |
 | - | - |
-| `LLM01:2025 Prompt Injection` | Manipular la entrada para que el modelo se desvíe de su comportamiento previsto |
-| `LLM02:2025 Sensitive Information Disclosure` | Fuga de información sensible, incluida la del propio system prompt |
+| `LLM01:2026 Prompt Injection` | Manipular la entrada para que el modelo se desvíe de su comportamiento previsto |
+| `LLM02:2026 Sensitive Information Disclosure` | Fuga de información sensible, incluida la del propio system prompt |
 
-En el [[04 - Google Secure AI Framework (SAIF)|Secure AI Framework]] de Google, los riesgos equivalentes son `Prompt Injection` y `Sensitive Data Disclosure`.
+En el [[05 - Google Secure AI Framework (SAIF)|Secure AI Framework]] de Google, los riesgos equivalentes son `Prompt Injection` y `Sensitive Data Disclosure`.
 
 > [!important]+ Intento de solución en el propio modelo
 > OpenAI propuso en 2024 la **jerarquía de instrucciones** ([arXiv:2404.13208](https://arxiv.org/abs/2404.13208)): entrenar al modelo para asignar rangos de confianza explícitos — `system` > `user` > salida de herramientas y contenido recuperado — y descartar instrucciones que vengan de un nivel inferior al que las contradice. Reduce la tasa de éxito de los ataques, pero **no la elimina**; sigue siendo un sesgo entrenado, no una frontera. Se trata a fondo en [[13 - Defensas modernas contra prompt injection]].

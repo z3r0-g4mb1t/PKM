@@ -9,7 +9,6 @@ Nota previa: "[[13 - ViewState de ASP.NET de punta a punta]]"
 Nota siguiente: "[[15 - Defensa en .NET - TypeNameHandling y SerializationBinder]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 `ysoserial.net` es el `ysoserial` del mundo .NET, pero su modelo es más rico: no eliges solo una cadena, eliges una combinación de **gadget**, **formatter** y, a veces, **plugin**. Entender esos tres ejes es lo que convierte "probar payloads al azar" en elegir el correcto para el sink que encontraste. El catálogo de la herramienta en el arsenal está en [[14 - Arsenal de herramientas de deserialización|el arsenal de deserialización]]; aquí interesa cómo encajan las piezas.
 

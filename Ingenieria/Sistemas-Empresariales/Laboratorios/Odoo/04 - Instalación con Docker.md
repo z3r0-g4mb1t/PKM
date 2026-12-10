@@ -10,7 +10,6 @@ Nota previa: "[[03 - Docker para Odoo]]"
 Nota siguiente: "[[05 - Administración funcional]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Instalación de Odoo con Docker
 

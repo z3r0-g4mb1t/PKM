@@ -10,7 +10,6 @@ Nota previa: "[[08 - Detección y metodología en entornos reales]]"
 Nota siguiente: "[[10 - Arsenal de herramientas para File Upload]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
----
 
 Un pentest no termina con la PoC: el valor para el cliente está en los *action points*. Esta nota es la **contramedida de cada técnica** vista en el sub-tema, ordenada como checklist para el informe. La idea rectora: <mark style="background: #ADCCFFA6;">la subida segura apila defensas (defensa en profundidad), porque cualquier capa aislada se puede saltar</mark>.
 

@@ -8,7 +8,6 @@ Nota previa: "[[04 - Telegram y Discord - las plataformas abiertas]]"
 Nota siguiente:
 Area: "[[SOCMINT.base|SOCMINT]]"
 ---
----
 
 Recolectar perfiles es la mitad del SOCMINT; la otra mitad es **analizarlos**. El valor para el engagement no está en el perfil suelto, sino en la red, el patrón temporal y la correlación entre plataformas. Esta es la capa que convierte datos sociales en un plan de ataque.
 

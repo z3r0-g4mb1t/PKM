@@ -8,7 +8,6 @@ Nota previa: "[[00 - Hashing - cracking y almacenamiento seguro]]"
 Nota siguiente: "[[02 - Cifrado simétrico - descifrar AES]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 Un hash prueba integridad, pero no **quién** generó el mensaje. Para autenticar el origen se usa un **MAC** (*Message Authentication Code*). <mark style="background: #ADCCFFA6;">HMAC es un MAC con clave: consume el mensaje y un secreto compartido, y produce una etiqueta que solo quien tenga la clave puede generar</mark>. Sin el secreto, un atacante no puede falsificar un HMAC válido. Es el mecanismo detrás de firmas de webhooks, tokens de API y cookies firmadas.
 

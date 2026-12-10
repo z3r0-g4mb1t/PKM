@@ -9,7 +9,6 @@ Nota previa: "[[01-package.json y el gestor de paquetes npm]]"
 Nota siguiente: "[[01-APIs REST (principios y características)]]"
 Area: "[[Express.js.base|Express.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Express.js es un framework ligero para Node.js</mark>, una de las piezas del back-end en MERN. Destaca por su facilidad y optimización en el manejo de solicitudes HTTP, y es la herramienta esencial para implementar una **API REST**. Se instala como un paquete más del proyecto:
 

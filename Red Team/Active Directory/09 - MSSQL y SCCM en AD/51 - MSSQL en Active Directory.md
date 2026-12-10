@@ -10,7 +10,6 @@ Nota previa: "[[50 - Detección y OPSEC de GPO]]"
 Nota siguiente: "[[52 - SCCM y MECM en Active Directory]]"
 Area: "[[AD MSSQL y SCCM.base|MSSQL y SCCM]]"
 ---
----
 
 Los servidores **MSSQL** son omnipresentes en AD y, por cómo se integran con el dominio, una vía recurrente de ejecución y movimiento lateral. Esta nota mira MSSQL con la lente de AD —autenticación integrada, suplantación, enlaces entre servidores y coerción—; los fundamentos del motor y la inyección SQL web viven en [[Bases de Datos.base|Ingeniería/Bases de Datos]] y en el área de SQLi.
 

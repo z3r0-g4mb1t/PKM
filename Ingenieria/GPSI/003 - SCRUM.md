@@ -9,7 +9,6 @@ Nota previa: "[[002 - Planificación de Proyectos Software]]"
 Nota siguiente: "[[004 - Estimación del Software]]"
 Area: "[[GPSI.base|GPSI]]"
 ---
----
 
 > [!note]+ Foco de examen
 > El profesor prioriza: **introducción/filosofía** (diap. 6-7), **roles** (9-14), **artefactos** (15-18, 24), **reuniones** (26-29, 33, 34) y **características + responsabilidades** (36-41). El manifiesto ágil y el **Planning Poker** quedan como contexto (no están en su lista de prioritarias).

@@ -9,7 +9,6 @@ Nota previa: "[[Tipos de análisis de red]]"
 Nota siguiente: 
 Area: "[[Análisis de red.base|Análisis de red]]"
 ---
----
 
 El [[Proceso de análisis]] es un proceso dinámico que puede cambiar dependiendo de las herramientas que tengamos a mano, los permisos que nos otorgue la organización y la visibilidad de nuestra red. Nuestro objetivo es proporcionar un proceso repetible que podamos comenzar a utilizar al realizar análisis de tráfico.
 

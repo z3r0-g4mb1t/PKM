@@ -9,7 +9,6 @@ Nota previa: "[[07 - PHPGGC y cadenas de gadgets]]"
 Nota siguiente: "[[09 - Object injection y RCE en Python]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 En PHP la inseguridad de `unserialize` es un efecto secundario de instanciar clases. En Python con `pickle` es el **diseño central**: <mark style="background: #FF5582A6;">un `pickle` no es un dato, es un programa</mark>. Deserializarlo no es reconstruir una estructura, es ejecutar `bytecode` en una pequeña máquina virtual. Por eso `pickle.loads` sobre datos no confiables es RCE directa, sin necesidad de `gadgets`, `magic methods` vulnerables ni frameworks.
 

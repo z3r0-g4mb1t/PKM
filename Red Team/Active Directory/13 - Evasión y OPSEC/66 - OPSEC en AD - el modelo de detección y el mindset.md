@@ -10,7 +10,6 @@ Nota previa: "[[65 - Arsenal de herramientas AD]]"
 Nota siguiente: "[[67 - Recon y enumeración sigilosa]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
 ---
----
 
 La nota [[64 - Detección y evasión en AD]] resume **qué telemetría deja cada ataque**; este sub-tema es la otra mitad, la que de verdad pesa en un Red Team y en CRTO: **cómo operar para dejar lo menos posible y parecer legítimo**. No es una lista de *bypasses*; es un modelo mental. Esta nota lo fija, y las siguientes lo aplican a recon, Kerberos, forjado de tickets, credential access y movimiento lateral.
 

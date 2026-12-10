@@ -9,7 +9,6 @@ Nota previa: "[[00 - El paquete net y el modelo de conexión]]"
 Nota siguiente: "[[02 - Proxy TCP con io.Copy]]"
 Area: "[[Redes TCP-IP.base|Redes TCP-IP]]"
 ---
----
 
 El primer tool real: un escáner de puertos. Lo importante no es el escáner en sí —para eso está [[00 - Introducción a Nmap|Nmap]]— sino cómo se lleva un programa de **correcto pero lento** a **concurrente y acotado**, el patrón que reutilizarás en todo el tooling de red. El libro llega hasta un *worker pool* montado a mano; aquí lo modernizamos a la versión de 2026.
 

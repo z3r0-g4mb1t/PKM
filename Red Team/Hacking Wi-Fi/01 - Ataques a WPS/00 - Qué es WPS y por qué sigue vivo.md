@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - El protocolo de registro y la anatomía del PIN]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`WPS` (*Wi-Fi Protected Setup*) es un mecanismo de aprovisionamiento pensado para que un usuario sin conocimientos técnicos conecte un dispositivo a su red sin teclear la contraseña</mark>. Lo desarrolló Cisco y la Wi-Fi Alliance lo certificó en 2007. Resuelve un problema real —las claves WPA robustas son incómodas de introducir en una impresora o una cámara— y lo resuelve introduciendo un fallo de diseño que sigue siendo, veinte años después, la vía más rápida de entrar en una red WPA2 doméstica.
 

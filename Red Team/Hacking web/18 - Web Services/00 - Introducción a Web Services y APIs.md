@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - WSDL - enumeración y descubrimiento]]"
 Area: "[[Web Services.base|Web Services]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un *web service* es una pieza de software que expone funcionalidad a otras aplicaciones a través de la red</mark>, típicamente con XML o JSON sobre HTTP. Permite que sistemas heterogéneos — un Java sobre Linux con Oracle y un C++ sobre Windows con SQL Server — se comuniquen. Este sub-tema cubre el ataque a *web services* clásicos (SOAP/WSDL/XML-RPC), un terreno que las notas de [[00 - Introducción a las API Attacks|API Attacks]] (OWASP API Top 10, orientadas a REST/JSON) no tocan.
 

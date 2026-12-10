@@ -8,7 +8,6 @@ Nota previa: "[[01 - Recolección con SharpHound]]"
 Nota siguiente: ""
 Area: "[[BloodHound.base|BloodHound]]"
 ---
----
 
 Con el `.zip` ingerido, el análisis es rápido: <mark style="background: #ADCCFFA6;">marca como *Owned* el principal que controlas y como *High Value* los objetivos, y pide la ruta</mark>. Las *queries* pre-hechas **"Shortest Path from Owned Principals"** y **"...to Domain Admins"** suelen dar la cadena entera. Lo que BloodHound no sabe hacer, lo cubres con Cypher.
 

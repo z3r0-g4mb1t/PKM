@@ -10,7 +10,6 @@ Nota previa: "[[13 - Herramientas para IDOR]]"
 Nota siguiente: "[[15 - Divulgación de archivos locales]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una vulnerabilidad `XXE` (XML External Entity) ocurre cuando una app procesa datos `XML` controlados por el usuario sin sanearlos ni parsearlos de forma segura</mark>, permitiéndonos abusar de características del propio XML. El impacto va desde <mark style="background: #FFB86CA6;">leer ficheros sensibles del servidor hasta `SSRF`, robo de credenciales y `RCE`</mark>, o tumbar el servidor por `DoS`. Está en el OWASP Top 10.
 

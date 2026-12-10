@@ -9,7 +9,6 @@ Nota previa: "[[03 - Scraping HTML - metadatos con goquery]]"
 Nota siguiente: "[[05 - Screenshots con headless Chrome (chromedp)]]"
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 Para mapear un objetivo necesitas descubrir sus URLs, formularios y parámetros — la superficie de entrada. Eso es *crawling* / *spidering*: pides una página, extraes sus enlaces, sigues los que están en scope y repites. <mark style="background: #ADCCFFA6;">Un crawler es un problema de concurrencia de manual</mark>, y es donde Go aplasta al Python secuencial del recetario. La metodología (qué crawlear, cómo delimitar el scope, por qué) vive en Red Team [[10 - Crawling web]] y [[11 - Spidering con Scrapy]]; aquí construimos el motor en Go.
 

@@ -3,14 +3,12 @@ tags:
   - IA/Red-Team
   - IA
   - IA/LLM
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "MCP estandariza cómo un LLM habla con herramientas y datos externos, y al hacerlo crea un servicio de red con superficie propia que se puede atacar sin tocar el modelo"
 Fecha de actualización: 2026-07-29
 Nota previa: 
 Nota siguiente: "[[01 - El protocolo MCP - mensajes, transportes y ciclo de vida]]"
 Area: "[[MCP.base|MCP]]"
----
 ---
 
 <mark style="background: #ADCCFFA6;">El `Model Context Protocol (MCP)` estandariza cómo una aplicación LLM habla con herramientas y datos externos.</mark> Lo introdujo Anthropic a finales de 2024, y en año y medio se convirtió en la forma dominante de conectar modelos con el mundo. Para un atacante, lo relevante es una consecuencia de diseño: <mark style="background: #8000E1A6;">MCP crea un servicio de red con superficie propia, independiente del modelo, que se puede atacar sin escribir un solo `prompt`.</mark>

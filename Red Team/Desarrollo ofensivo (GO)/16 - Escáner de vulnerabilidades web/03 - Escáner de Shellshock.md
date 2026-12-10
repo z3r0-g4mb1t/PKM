@@ -9,7 +9,6 @@ Nota previa: "[[02 - Escáner de XSS reflejado]]"
 Nota siguiente: 
 Area: "[[Escáner de vulnerabilidades web.base|Escáner de vulnerabilidades web]]"
 ---
----
 
 Shellshock (`CVE-2014-6271`): los scripts CGI vuelcan las cabeceras HTTP como variables de entorno para bash, y una cabecera con una **definición de función maliciosa** `() { :;}; <comando>` hace que bash ejecute el comando al arrancar. La teoría vive en Red Team [[01 - Shellshock]] y [[00 - Introducción a Command Injection]]; aquí el escáner sobre el [[00 - Motor de fuzzing web|motor de fuzzing]].
 

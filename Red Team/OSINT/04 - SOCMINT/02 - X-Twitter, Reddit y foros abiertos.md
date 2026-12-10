@@ -8,7 +8,6 @@ Nota previa: "[[01 - LinkedIn - la mina del red teamer]]"
 Nota siguiente: "[[03 - Instagram, Facebook y TikTok]]"
 Area: "[[SOCMINT.base|SOCMINT]]"
 ---
----
 
 X, Reddit y los foros son donde la gente habla de más — sobre su trabajo, sus rutinas, sus frustraciones. Tras el cierre de las APIs ([[00 - SOCMINT en 2026 - el panorama tras el cierre de las APIs|panorama]]), la recolección es dirigida y manual, pero sigue siendo muy productiva.
 

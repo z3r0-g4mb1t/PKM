@@ -9,7 +9,6 @@ Nota previa: "[[08 - Punteros]]"
 Nota siguiente: "[[10 - Interfaces]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 Un **struct** es un tipo compuesto que agrupa campos. Al definir **métodos** sobre él, obtienes lo más parecido a un "objeto" que tiene Go — pero <mark style="background: #ADCCFFA6;">sin clases, sin herencia y sin constructores como palabra clave</mark>. Go modela el comportamiento con composición, no con jerarquías. Este es el tipo con el que representarás objetivos, resultados de escaneo y estructuras de protocolo.
 

@@ -8,7 +8,6 @@ Nota previa: "[[08 - Ejecución del ataque Pixie Dust]]"
 Nota siguiente: "[[10 - DoS contra WPS con MDK4]]"
 Area: "[[WPS.base|WPS]]"
 ---
----
 
 `PBC` (*Push Button Configuration*) evita el PIN por completo: se pulsa un botón en el AP y otro en el cliente, y durante **unos dos minutos** el AP acepta a cualquiera que lo pida. <mark style="background: #ADCCFFA6;">No hay secreto que adivinar; la seguridad depende enteramente de que nadie más esté en alcance durante esa ventana</mark>.
 

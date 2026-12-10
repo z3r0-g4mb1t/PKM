@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a GraphQL]]"
 Nota siguiente: "[[02 - IDOR en GraphQL]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
----
 
 El primer paso contra cualquier GraphQL es el **reconocimiento**: identificar el endpoint, el motor, y —sobre todo— <mark style="background: #FFB86CA6;">obtener el esquema completo mediante introspección</mark>, que nos regala el mapa de todo lo atacable.
 

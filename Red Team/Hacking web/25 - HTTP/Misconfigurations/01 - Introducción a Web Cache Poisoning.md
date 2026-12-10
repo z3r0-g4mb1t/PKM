@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a las HTTP Misconfigurations]]"
 Nota siguiente: "[[02 - Identificación de parámetros unkeyed]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 El **Web Cache Poisoning** fuerza a una caché a <mark style="background: #FFB86CA6;">almacenar y servir contenido malicioso a todos los usuarios</mark> que pidan un recurso. Como la caché está para aliviar al backend sirviendo copias a mucha gente, envenenar una sola copia <mark style="background: #8000E1A6;">convierte un bug de un solo usuario en un ataque de alcance masivo</mark> y, a menudo, sin interacción de la víctima (basta con que visite la página). Un [[02 - XSS Reflejado|XSS reflejado]] normalmente exige engañar a cada víctima con un enlace; cacheado, se sirve solo a cuantos abran la URL. Su gemelo inverso —engañar a la caché para que guarde y te sirva el contenido **privado** de otros— es la [[18 - Web Cache Deception|Web Cache Deception]].
 

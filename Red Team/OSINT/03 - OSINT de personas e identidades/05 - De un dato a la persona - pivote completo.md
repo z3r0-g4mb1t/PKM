@@ -8,7 +8,6 @@ Nota previa: "[[04 - Buscadores de personas y registros públicos]]"
 Nota siguiente:
 Area: "[[OSINT de personas.base|OSINT de personas]]"
 ---
----
 
 Las notas anteriores dan las piezas; el valor está en **encadenarlas**. Este es un pivote completo, ficticio pero realista, de un alias suelto a un perfil cerrado y a munición de acceso. Cada salto **se verifica** antes de seguir.
 

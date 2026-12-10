@@ -10,7 +10,6 @@ Nota previa: "[[11 - Encadenamiento de IDOR]]"
 Nota siguiente: "[[13 - Herramientas para IDOR]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Nota dedicada a **cazar** IDOR de forma sistemática, **evadir** las defensas que hoy los dificultan, y **prevenirlos**. La detección de IDOR es notoriamente difícil de automatizar (requiere entender la semántica de acceso), así que el método importa más que la herramienta.
 

@@ -10,7 +10,6 @@ Nota previa: "[[70 - OPSEC de credential access]]"
 Nota siguiente: "[[72 - Identidad híbrida - el puente on-prem y la nube]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
 ---
----
 
 Mover de un host a otro siempre deja rastro: una autenticación, una ejecución, a veces un servicio o una tarea nuevos. La OPSEC del movimiento lateral es elegir el **método con el perfil de ruido más bajo para el objetivo** y saber qué correla el defensor. Y, transversal a todo, reconocer las **trampas** (honeytokens, cuentas señuelo) que están puestas precisamente para que un atacante que "va a lo fácil" muerda. Los métodos de acceso en sí están en [[43 - Acceso privilegiado]]; esto es su cara de detección.
 

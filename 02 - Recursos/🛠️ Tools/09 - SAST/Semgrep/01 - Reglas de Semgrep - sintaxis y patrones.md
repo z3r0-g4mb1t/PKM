@@ -8,7 +8,6 @@ Nota previa: "[[00 - Qué es Semgrep y para qué sirve]]"
 Nota siguiente: "[[02 - Taint mode - seguir el flujo de datos]]"
 Area: "[[Semgrep.base|Semgrep]]"
 ---
----
 
 El valor de Semgrep en un whitebox no está en las reglas del registro, sino en las que se escriben **para el código base concreto** que se audita. Como se vio en [[02 - Búsqueda de strings en el código|la búsqueda de patrones sobre BlueBird]], adaptar el barrido al estilo del desarrollador es lo que enfoca la caza; Semgrep hace eso mismo con precisión de AST en lugar de con expresiones regulares.
 

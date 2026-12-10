@@ -8,7 +8,6 @@ Nota previa: "[[02 - Redes neuronales convolucionales (CNN)]]"
 Nota siguiente: "[[04 - Transformers y el mecanismo de atención]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Las `Recurrent Neural Networks` (RNN) procesan datos secuenciales manteniendo un estado oculto que actúa como memoria de lo ya visto.</mark> A diferencia de una red `feedforward`, que procesa cada entrada de forma independiente, una RNN tiene conexiones que devuelven información al propio bucle: en cada paso combina la entrada actual con el resumen de todo lo anterior.
 

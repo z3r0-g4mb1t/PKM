@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Codificación binaria a medida - reflection y struct tags]]"
 Area: "[[SMB y NTLM.base|SMB y NTLM]]"
 ---
----
 
 SMB es el protocolo más útil en post-explotación Windows: comparte archivos e impresoras, pero sobre todo permite **comunicación entre procesos por named pipes**, que es como PsExec ejecuta comandos en remoto. También es el protocolo más **complejo** del libro. Y aquí está **la modernización más grande de todo el curso**: el libro construye SMB **desde cero** (13 páginas de reflection y encoding a medida) porque, en 2020, "no existía ni un paquete estándar ni de terceros que implementara SMB en Go". <mark style="background: #FF5582A6;">En 2026 eso ya es falso</mark> — hay librería madura. Esta nota reencuadra el capítulo entero.
 

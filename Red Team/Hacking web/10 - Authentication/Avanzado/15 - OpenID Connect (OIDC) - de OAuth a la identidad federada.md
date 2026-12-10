@@ -11,7 +11,6 @@ Nota previa: "[[14 - Vulnerabilidades adicionales y herramientas SAML]]"
 Nota siguiente: "[[16 - Ataques a OpenID Connect y OAuth moderno]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 [[07 - Introducción a OAuth 2.0|OAuth 2.0]] resuelve **autorización** (dar a una app acceso a un recurso), no **autenticación** (saber quién es el usuario). Durante años las apps abusaron de OAuth para "login con…" interpretando mal el `access_token`, lo que generó una familia de bugs. <mark style="background: #ADCCFFA6;">**OpenID Connect (OIDC)** es la capa de identidad estandarizada encima de OAuth 2.0</mark>: define cómo un *Identity Provider* (IdP) prueba la identidad del usuario a un *Relying Party* (RP, la app) de forma verificable. Entenderlo es requisito para atacar el SSO moderno, que es casi todo OIDC (Google, Microsoft Entra, Okta, Auth0).
 

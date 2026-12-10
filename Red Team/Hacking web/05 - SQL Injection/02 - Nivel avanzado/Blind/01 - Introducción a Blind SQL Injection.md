@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a MSSQL]]"
 Nota siguiente: "[[02 - Identificar SQLi basada en booleanos]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 La SQLi clásica que hemos visto es *non-blind*: la salida de la consulta aparece en la respuesta, y se explota con [[05 - Inyección UNION|UNION]] o leyendo errores. <mark style="background: #ADCCFFA6;">La `blind SQL injection` es aquella en la que el atacante **no recibe el resultado** de la consulta y debe inferirlo a partir de diferencias en el comportamiento de la página</mark>. Es más lenta y laboriosa, pero —y esto es clave— es **la forma más común de SQLi que queda en aplicaciones modernas**.
 

@@ -8,7 +8,6 @@ Nota previa: "[[00 - OSINT de infraestructura - el puente al recon técnico]]"
 Nota siguiente: "[[02 - ASN, BGP y mapeo de rangos IP]]"
 Area: "[[OSINT de infraestructura.base|OSINT de infraestructura]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Shodan, Censys y FOFA escanean Internet entero de forma continua e indexan los **servicios y banners** que encuentran</mark>. Consultarlos es OSINT puro: preguntas a su índice, no al objetivo. Encuentras los puertos, servicios, versiones y certificados expuestos del objetivo **sin enviarle un solo paquete**. Cada motor tiene su lenguaje; aprenderlos es la diferencia entre "buscar una IP" y mapear la superficie.
 

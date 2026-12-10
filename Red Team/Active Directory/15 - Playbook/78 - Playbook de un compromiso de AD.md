@@ -9,7 +9,6 @@ Nota previa: "[[77 - Detección y OPSEC en identidad híbrida]]"
 Nota siguiente: ""
 Area: "[[AD Playbook.base|Playbook]]"
 ---
----
 
 Esta nota es el tejido conectivo del área: encadena las técnicas atómicas en el recorrido de un engagement real. <mark style="background: #ADCCFFA6;">No reexplica nada —enlaza—; lo que aporta son las **transiciones, los puntos de decisión y los callejones sin salida**</mark>, que es justo lo que no cabe en una nota de técnica. Todo, asumiendo el modelo de operación desde un C2 ([[05 - Operar AD desde un C2]]).
 

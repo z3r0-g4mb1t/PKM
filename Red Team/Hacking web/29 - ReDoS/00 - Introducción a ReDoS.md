@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Explotación, detección y mitigación de ReDoS]]"
 Area: "[[ReDoS.base|ReDoS]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">ReDoS (Regular Expression Denial of Service) explota expresiones regulares mal diseñadas para agotar la CPU del servidor</mark> con una entrada corta y maliciosa. Una app valida un input contra una regex y responde en tiempo constante; pero con un payload que ataca las ineficiencias del motor, <mark style="background: #FFB86CA6;">la evaluación crece exponencialmente y cuanto más largo el payload, más tarda</mark> — hasta bloquear el proceso. Es un vector barato (una petición) y devastador (caída de servicio).
 

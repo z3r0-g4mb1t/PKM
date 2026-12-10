@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Certipy - find y explotación de los ESC]]"
 Area: "[[Certipy.base|Certipy]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Certipy` (Oliver Lyak, `ly4k/Certipy`) es la herramienta de referencia para atacar AD CS desde Linux</mark>: enumera las configuraciones vulnerables, pide certificados, los abusa y los convierte en TGT y NT hash — todo el ciclo de los `ESC` en un solo binario. Es a ADCS lo que impacket es a SMB/Kerberos. Se instala con `pip install certipy-ad` y su equivalente Windows en C# es `Certify`/`Certify 2.0` (GhostPack).
 

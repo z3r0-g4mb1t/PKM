@@ -8,7 +8,6 @@ Nota previa: "[[01 - Artículos - a, an, the y el artículo cero]]"
 Nota siguiente: "[[03 - Cuantificadores de cantidad]]"
 Area: "[[Sustantivos, artículos y cuantificadores.base|Sustantivos, artículos y cuantificadores]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`some` y `any` expresan una cantidad indefinida</mark> con incontables y contables en plural.
 

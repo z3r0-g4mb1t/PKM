@@ -10,7 +10,6 @@ Nota previa: "[[01 - Mapa de telemetría de Windows]]"
 Nota siguiente: "[[03 - Tipos de bypass y la cadena de evasión]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
 ---
----
 
 Para evadir con criterio hay que pensar como el ingeniero de detección que hay al otro lado. Su trabajo no es "conocer las últimas TTPs": es <mark style="background: #ADCCFFA6;">coger *datapoints* sueltos y potencialmente no relacionados de los sensores e identificar **clusters** de actividad que huelan a malicioso</mark> — sabiendo que la abrumadora mayoría de acciones en un host son benignas. Eso es mucho más difícil de lo que parece, y sus decisiones (qué marcar, cuánto tolerar en falsos positivos) definen exactamente las grietas por las que te cuelas.
 

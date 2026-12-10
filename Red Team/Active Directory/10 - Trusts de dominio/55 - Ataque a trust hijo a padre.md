@@ -10,7 +10,6 @@ Nota previa: "[[54 - Primer de trusts de dominio]]"
 Nota siguiente: "[[56 - Abuso de trust cross-forest]]"
 Area: "[[AD Trusts de dominio.base|Trusts de dominio]]"
 ---
----
 
 Dentro de un bosque, <mark style="background: #FFB86CA6;">comprometer un dominio hijo te entrega el dominio raíz</mark> —y con él `Enterprise Admins`, el control de todo el bosque—. La técnica es el **abuso de SID History** (ataque *ExtraSids*), y funciona porque <mark style="background: #ADCCFFA6;">el filtrado de SIDs no se aplica entre dominios del mismo bosque</mark>: confían por completo unos en otros.
 

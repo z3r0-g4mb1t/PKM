@@ -9,7 +9,6 @@ Nota previa: "[[03 - asnmap y cdncheck - superficie por ASN y detección de CDN]
 Nota siguiente: "[[05 - httpx - sondeo y fingerprinting HTTP a escala]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 `naabu` no es el escáner de puertos más rápido ni el más preciso — no compite con [[00 - Introducción a masscan y el escaneo stateless|masscan]] en volumen ni con [[00 - Introducción a Nmap|Nmap]] en profundidad. <mark style="background: #ADCCFFA6;">Su valor es encajar en el pipeline</mark>: acepta lo que escupe `dnsx`, entiende ASN y CIDR, sabe qué IPs son de CDN, y entrega a `httpx` o a Nmap sin pegamento por el medio.
 

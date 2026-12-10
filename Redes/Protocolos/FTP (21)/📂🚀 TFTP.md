@@ -6,7 +6,6 @@ Descripción: "Trivial File Transfer Protocol (TFTP) es más sencillo que el FTP
 Fecha de actualización: 2024-10-04
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 **Trivial File Transfer Protocol** (`TFTP`) es ==más sencillo que el FTP== y realiza transferencias de archivos entre procesos de cliente y servidor. Sin embargo, **no proporciona autenticación de usuario ni otras funciones valiosas** admitidas por FTP. Además, mientras que FTP utiliza TCP, ==TFTP utiliza UDP==, lo que lo convierte en un protocolo poco fiable y hace que utilice la recuperación de capa de aplicación asistida por UDP.
 

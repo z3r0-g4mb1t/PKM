@@ -6,9 +6,8 @@ tags:
 Descripción: "Tres reportes reales anonimizados que aplican la plantilla de 05 - Escribir un buen reporte"
 Fecha de actualización: 2026-07-17
 Nota previa: "[[05 - Escribir un buen reporte]]"
-Nota siguiente: ""
+Nota siguiente: "[[07 - Ruta priorizada de estudio]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
----
 ---
 
 Tres reportes reales anonimizados que aplican la plantilla de [[05 - Escribir un buen reporte]]. Lo instructivo no es el bug — es **cómo se justifica cada métrica CVSS** y cómo se redacta el impacto en términos de negocio.
@@ -48,4 +47,4 @@ El servidor WebSphere (HTTPS puerto 8880) acepta objetos Java serializados en ba
 <mark style="background: #FFB86CA6;">Justificación clave</mark>: todo `None`/`High` en los peores valores — no-auth (`PR:N`), sin interacción (`UI:N`), y `C:H/I:H/A:H` porque RCE = control total. Resultado: el `9.8` casi máximo.
 
 > [!info]+ Modernización: dónde queda esto hoy
-> Los tres ejemplos usan **CVSS v3.1**; desde **noviembre de 2023** existe [CVSS v4.0](https://www.first.org/cvss/) (detalle en [[05 - Escribir un buen reporte]]), aunque muchas plataformas siguen en 3.1. El ejemplo de RCE es un **gadget de deserialización Java** (`rO0` + Apache Commons Collections) — la puerta de entrada al mundo de [[Deserialización Java|deserialización insegura]], uno de los temas centrales del path CWEE. El `rO0` en cualquier parámetro es un *tell* que todo cazador debe reconocer al instante.
+> Los tres ejemplos usan **CVSS v3.1**; desde **noviembre de 2023** existe [CVSS v4.0](https://www.first.org/cvss/) (detalle en [[05 - Escribir un buen reporte]]), aunque muchas plataformas siguen en 3.1. El ejemplo de RCE es un **gadget de deserialización Java** (`rO0` + Apache Commons Collections) — la puerta de entrada al mundo de [[Deserialización avanzada.base|deserialización insegura]], uno de los temas centrales del path CWEE. El `rO0` en cualquier parámetro es un *tell* que todo cazador debe reconocer al instante.

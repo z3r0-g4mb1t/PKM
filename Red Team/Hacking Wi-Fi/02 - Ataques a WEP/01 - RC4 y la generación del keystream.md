@@ -8,7 +8,6 @@ Nota previa: "[[00 - WEP, qué fue y por qué murió]]"
 Nota siguiente: "[[02 - El ICV CRC-32 y su linealidad]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`RC4` es un cifrado de flujo: genera una secuencia pseudoaleatoria —el `keystream`— que se combina con el texto en claro mediante XOR</mark>. Lo diseñó Ron Rivest en 1987 y su virtud fue la simplicidad: cabía en unas decenas de líneas y corría en el hardware de la época. Esa simplicidad es también su límite.
 

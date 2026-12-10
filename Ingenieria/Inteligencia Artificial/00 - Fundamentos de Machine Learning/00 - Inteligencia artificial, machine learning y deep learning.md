@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Matemáticas para machine learning]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Inteligencia Artificial` (IA), `Machine Learning` (ML) y `Deep Learning` (DL) no son sinónimos: son tres círculos concéntricos</mark>, cada uno subconjunto del anterior. La confusión es constante en la industria y tiene coste práctico, porque **la superficie de ataque cambia radicalmente según en qué capa estés**. Atacar un árbol de decisión que puntúa transacciones no se parece en nada a atacar un asistente conversacional con acceso a herramientas.
 

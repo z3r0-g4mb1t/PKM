@@ -10,7 +10,6 @@ Nota previa: "[[01 - Ataques a Jenkins]]"
 Nota siguiente: "[[01 - Ataques a Splunk]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Splunk es una herramienta de analítica de logs usada como SIEM</mark>. Custodia datos sensibles (logs, credenciales, telemetría) y <mark style="background: #FFB86CA6;">suele correr como `root` (Linux) o `SYSTEM` (Windows)</mark>, así que un RCE en Splunk es un `foothold` privilegiado. Es habitual en interno, raro en externo. El foco no son sus CVEs —históricamente pocas— sino la **autenticación débil o nula** y el abuso de funcionalidad.
 

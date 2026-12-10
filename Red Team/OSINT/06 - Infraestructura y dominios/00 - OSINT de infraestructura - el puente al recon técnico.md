@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Motores de búsqueda de dispositivos - Shodan, Censys y FOFA]]"
 Area: "[[OSINT de infraestructura.base|OSINT de infraestructura]]"
 ---
----
 
 La infraestructura (dominios, IPs, servicios) es donde el OSINT se solapa con el recon técnico que el vault ya cubre. Esta nota marca **la frontera**: qué está ya hecho y hay que enlazar, y qué es específicamente OSINT y se desarrolla aquí.
 

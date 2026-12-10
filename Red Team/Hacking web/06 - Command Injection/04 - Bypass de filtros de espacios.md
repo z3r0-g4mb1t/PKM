@@ -9,7 +9,6 @@ Nota previa: "[[03 - Identificación de filtros y defensas]]"
 Nota siguiente: "[[05 - Bypass de caracteres en blacklist]]"
 Area: "[[Command Injection.base|Command Injection]]"
 ---
----
 
 El espacio es uno de los caracteres más filtrados, y con lógica: un campo que espera una IP, un nombre de host o un número **no debería** contener espacios, así que bloquearlo no rompe la funcionalidad legítima y corta de raíz el `127.0.0.1; whoami` ingenuo. La buena noticia para el atacante es que <mark style="background: #ADCCFFA6;">la shell ofrece media docena de formas de separar argumentos sin teclear un espacio literal</mark>. Esta nota recorre las fiables en Linux y su equivalente en Windows.
 

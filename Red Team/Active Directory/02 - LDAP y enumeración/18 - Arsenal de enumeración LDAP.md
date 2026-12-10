@@ -11,7 +11,6 @@ Nota previa: "[[17 - Detección y evasión de la enumeración LDAP]]"
 Nota siguiente: "[[19 - Envenenamiento LLMNR y NBT-NS]]"
 Area: "[[AD LDAP.base|LDAP]]"
 ---
----
 
 El material clásico de HTB enseña `windapsearch` y `ldapsearch-ad` como el arsenal de enumeración LDAP. En 2026 ese consejo está desfasado: la primera está abandonada y la segunda, estancada. Esta nota fija el set real, con el estado de cada herramienta verificado contra la API de GitHub (noviembre de 2026).
 

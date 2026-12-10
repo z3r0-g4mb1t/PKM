@@ -10,7 +10,6 @@ Nota previa: "[[04-Mongoose y el patrón ODM en Express]]"
 Nota siguiente: "[[00-React.js, SPA y Virtual DOM]]"
 Area: "[[Express.js.base|Express.js]]"
 ---
----
 
 # Variables de entorno
 

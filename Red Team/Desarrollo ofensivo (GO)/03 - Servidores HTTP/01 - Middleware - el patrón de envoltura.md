@@ -9,7 +9,6 @@ Nota previa: "[[00 - Servidor HTTP con net-http]]"
 Nota siguiente: "[[02 - Plantillas HTML y credential harvesting]]"
 Area: "[[Servidores HTTP.base|Servidores HTTP]]"
 ---
----
 
 Un **middleware** es una función que envuelve un handler para ejecutar lógica en **cada** petición: logging, autenticación, cabeceras de seguridad y —en ofensiva— filtrar quién recibe tu payload. El libro lo monta a mano y luego mete la librería Negroni; la buena noticia es que <mark style="background: #ADCCFFA6;">el patrón hand-rolled del libro **es** el idiom moderno</mark>, y Negroni sobra.
 

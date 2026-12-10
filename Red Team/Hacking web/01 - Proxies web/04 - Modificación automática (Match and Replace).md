@@ -9,7 +9,6 @@ Nota previa: "[[03 - Interceptación de respuestas]]"
 Nota siguiente: "[[05 - Repeater - repetir y modificar peticiones]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 Interceptar y editar a mano cada petición no escala. <mark style="background: #ADCCFFA6;">Las reglas de `Match and Replace` aplican una modificación a **todas** las peticiones o respuestas automáticamente</mark>, según un patrón. Es la diferencia entre cambiar algo una vez y que se cambie siempre, solo.
 

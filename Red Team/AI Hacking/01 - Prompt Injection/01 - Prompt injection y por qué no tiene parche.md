@@ -10,7 +10,6 @@ Nota previa: "[[00 - Anatomía del prompt y chat templates]]"
 Nota siguiente: "[[02 - Reconocimiento de aplicaciones LLM]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Prompt injection` es la explotación de que un LLM no puede distinguir entre las instrucciones que le da el operador y los datos que procesa, porque ambos llegan por el mismo canal.</mark> El término lo acuñó Simon Willison en septiembre de 2022, a raíz de una demostración de Riley Goodside contra GPT-3, y la formulación sigue siendo exacta cuatro años después.
 

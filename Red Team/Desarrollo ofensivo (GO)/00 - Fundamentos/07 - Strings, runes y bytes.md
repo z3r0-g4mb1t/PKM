@@ -9,7 +9,6 @@ Nota previa: "[[06 - Slices, arrays y maps]]"
 Nota siguiente: "[[08 - Punteros]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 En tooling de red y criptografía vives entre tres tipos: `string`, `[]byte` y `rune`. Entender cómo se relacionan evita los bugs más comunes al parsear banners, construir payloads o codificar en hex/base64. La confusión clásica —tratar bytes como caracteres— corrompe datos binarios en silencio.
 

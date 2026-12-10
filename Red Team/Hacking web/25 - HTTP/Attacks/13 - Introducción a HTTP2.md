@@ -10,7 +10,6 @@ Nota previa: "[[12 - Herramientas y prevención de Request Smuggling]]"
 Nota siguiente: "[[14 - HTTP2 Downgrading]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 [[HTTP]]/2 (2015) reduce latencia y mejora rendimiento, y —clave para este bloque— <mark style="background: #FFB86CA6;">**cierra de raíz el [[06 - Introducción a HTTP Request Smuggling|request smuggling]]**</mark> cuando se usa bien. El problema, que veremos en la siguiente nota, es cuando se **degrada** a HTTP/1.1 por detrás. Primero hay que entender por qué HTTP/2 es inmune al smuggling.
 

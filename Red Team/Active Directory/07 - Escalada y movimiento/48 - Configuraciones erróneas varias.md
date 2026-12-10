@@ -10,7 +10,6 @@ Nota previa: "[[47 - Vulnerabilidades bleeding-edge]]"
 Nota siguiente: "[[49 - Abuso de GPO]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
----
 
 No todo son exploits; muchos compromisos salen de <mark style="background: #ADCCFFA6;">configuraciones erróneas que se repiten en casi todos los dominios</mark>. Un repaso de las más rentables.
 

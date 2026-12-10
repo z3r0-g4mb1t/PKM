@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Detección de XPath Injection]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">XPath (XML Path Language) es un lenguaje de consulta para navegar y extraer datos de documentos XML</mark> — el equivalente de SQL para las bases de datos relacionales. Cuando una aplicación construye una consulta XPath concatenando entrada del usuario sin sanitizar, aparece la **XPath injection**: <mark style="background: #FFB86CA6;">el atacante reescribe el predicado de la consulta para saltarse la autenticación o volcar el documento XML entero</mark>. La mecánica es la misma que en [[00 - Introducción a SQL Injection|SQL injection]] —romper el contexto de una cadena y alterar la lógica—, solo que el backend es un árbol XML en lugar de un DBMS.
 

@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Prevención de SSI]]"
 Area: "[[SSI.base|SSI]]"
 ---
----
 
 Los `Server-Side Includes` (SSI) son una tecnología que generan contenido dinámico en páginas HTML mediante **directivas** que el servidor interpreta antes de servir la página. La soportan servidores como [Apache](https://httpd.apache.org/docs/current/howto/ssi.html) e [IIS](https://learn.microsoft.com/en-us/iis/configuration/system.webserver/serversideinclude). <mark style="background: #ADCCFFA6;">La `SSI Injection` ocurre cuando un atacante inyecta directivas SSI en un fichero que el servidor procesa</mark> — y, como una de esas directivas ejecuta comandos, suele acabar en RCE. Es un sub-tema dentro de los [[00 - Introducción a los ataques server-side|ataques server-side]].
 

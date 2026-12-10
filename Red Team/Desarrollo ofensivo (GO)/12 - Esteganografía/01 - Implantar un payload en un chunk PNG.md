@@ -9,7 +9,6 @@ Nota previa: "[[00 - El formato PNG - leer chunks]]"
 Nota siguiente: "[[02 - Ofuscar el payload con XOR]]"
 Area: "[[Esteganografía.base|Esteganografía]]"
 ---
----
 
 Sabiendo leer los chunks ([[00 - El formato PNG - leer chunks]]), el siguiente paso es escribir el tuyo. <mark style="background: #ADCCFFA6;">La clave está en los chunks *auxiliares* (los de nombre en minúscula): son opcionales, el decodificador de imagen los ignora</mark>. Insertas un chunk auxiliar con tu payload dentro y el PNG se sigue viendo idéntico, pero lleva tu carga escondida. El payload suele ser shellcode ([[04 - Shellcode Go-friendly con msfvenom]]).
 

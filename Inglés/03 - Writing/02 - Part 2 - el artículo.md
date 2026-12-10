@@ -8,7 +8,6 @@ Nota previa: "[[01 - Part 1 - el email]]"
 Nota siguiente: "[[03 - Part 2 - la historia]]"
 Area: "[[Writing.base|Writing]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El artículo responde a una pregunta (p. ej. "What is your favourite place?") para una revista o web, y su objetivo es **enganchar al lector**</mark>. Es una de las dos opciones de la Parte 2.
 

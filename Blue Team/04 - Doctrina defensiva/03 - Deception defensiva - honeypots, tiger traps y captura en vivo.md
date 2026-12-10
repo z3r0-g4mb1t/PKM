@@ -9,7 +9,6 @@ Nota previa: "[[02 - Zero-trust - bloquear lo sospechoso, no solo lo malicioso]]
 Nota siguiente: "[[04 - Cultura del SOC, complacencia y vigilancia]]"
 Area: "[[Doctrina defensiva.base|Doctrina defensiva]]"
 ---
----
 
 El *Bansenshūkai* recomienda capturar al shinobi enemigo **vivo** en lugar de matarlo: interrogarlo revela qué ha hecho, para quién trabaja y qué tradecraft usa — inteligencia que ningún cadáver da. La lección defensiva es incómoda porque la práctica habitual es la contraria: <mark style="background: #ADCCFFA6;">muchas organizaciones, al detectar una amenaza, desconectan, borran y reinstalan</mark> ("wipe and forget"), erradicando el problema y toda la inteligencia sobre él a la vez.
 

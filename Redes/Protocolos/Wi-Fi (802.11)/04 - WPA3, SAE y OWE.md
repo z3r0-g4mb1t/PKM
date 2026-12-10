@@ -8,7 +8,6 @@ Descripción: "Cómo SAE elimina el oráculo offline de WPA2, qué es hunting-an
 Fecha de actualización: 2026-08-04
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 WPA3 no cambia el cifrado —sigue siendo `CCMP`/`GCMP`— sino **cómo se acuerda la clave**. <mark style="background: #ADCCFFA6;">Sustituye la derivación directa `passphrase → PMK` de [[03 - RSN, WPA2 y el 4-way handshake|WPA2]] por `SAE`, un intercambio de clave autenticado por contraseña (PAKE) que no deja ningún verificador crackeable en el aire</mark>. Ese es todo el cambio, y es suficiente para invalidar la técnica central del pentest Wi-Fi.
 

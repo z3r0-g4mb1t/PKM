@@ -9,7 +9,6 @@ Nota previa: "[[09 - Primitivas criptográficas inseguras]]"
 Nota siguiente: "[[11 - Detección, testeo y hardening de TLS]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 Un **downgrade attack** no rompe TLS: <mark style="background: #ADCCFFA6;">fuerza a la víctima a usar una configuración **insegura** —una versión antigua o un cipher suite débil— para romperla en un segundo paso</mark>. Es el eslabón que arma casi todos los demás ataques del módulo: [[04 - POODLE y BEAST|POODLE]], [[09 - Primitivas criptográficas inseguras|FREAK y Logjam]] y [[05 - Bleichenbacher y DROWN|DROWN]] empiezan todos con un downgrade.
 

@@ -9,7 +9,6 @@ Nota previa: "[[07 - ysoserial y GadgetProbe por dentro]]"
 Nota siguiente: "[[09 - Serialización en .NET - formatters y decompilación]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 Entender la defensa no es solo para el informe: es lo que le dice al atacante **dónde falla**. Las mitigaciones de deserialización en Java tienen dos agujeros estructurales —el default abierto y la cobertura parcial— que un AppSec senior sabe mirar antes de descartar un objetivo como "ya parcheado".
 

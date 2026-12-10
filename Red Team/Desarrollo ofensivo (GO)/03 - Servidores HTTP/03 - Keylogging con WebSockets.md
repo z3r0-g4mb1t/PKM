@@ -9,7 +9,6 @@ Nota previa: "[[02 - Plantillas HTML y credential harvesting]]"
 Nota siguiente: "[[04 - Multiplexar Command-and-Control]]"
 Area: "[[Servidores HTTP.base|Servidores HTTP]]"
 ---
----
 
 La variante en tiempo real del credential harvester: en vez de esperar al `submit` del formulario, capturas **cada tecla** según se pulsa. Un pequeño JavaScript abre un WebSocket contra tu servidor Go y le manda las pulsaciones. El vector de entrada del JS es un XSS en la aplicación víctima o un servidor web ya comprometido — la explotación del XSS vive en Red Team ([[XSS.base|XSS]]); aquí, la infraestructura en Go que recibe las teclas.
 

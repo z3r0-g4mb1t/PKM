@@ -8,7 +8,6 @@ Nota previa: "[[01 - Operadores de búsqueda de Google]]"
 Nota siguiente: "[[03 - La Google Hacking Database y la automatización]]"
 Area: "[[Google Dorking.base|Google Dorking]]"
 ---
----
 
 El catálogo operativo. Cada bloque es un **objetivo de recon** con dorks listos y la explicación de **qué destapa** y **por qué importa**. Sustituye `acme.com` por tu objetivo (en alcance). La mayoría combina `site:` para acotar — sin él, buscas en toda la web.
 

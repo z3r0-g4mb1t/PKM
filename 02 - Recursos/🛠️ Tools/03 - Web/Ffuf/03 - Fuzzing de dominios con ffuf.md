@@ -9,7 +9,6 @@ Nota previa: "[[02 - Fuzzing de directorios y archivos con ffuf]]"
 Nota siguiente: "[[04 - Fuzzing de parámetros y valores con ffuf]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 `ffuf` fuzzea dominios de dos formas que **la gente confunde constantemente** y que encuentran cosas distintas: *subdomain fuzzing* (contra el DNS público) y *vhost fuzzing* (contra la cabecera `Host` de una IP conocida).
 

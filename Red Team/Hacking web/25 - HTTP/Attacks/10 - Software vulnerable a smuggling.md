@@ -9,7 +9,6 @@ Nota previa: "[[09 - TE.CL]]"
 Nota siguiente: "[[11 - Explotación de Request Smuggling]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 Las variantes [[07 - CL.TE|CL.TE]]/[[09 - TE.CL|TE.CL]]/[[08 - TE.TE|TE.TE]] nacen del conflicto `CL`/`TE`. Pero <mark style="background: #8000E1A6;">cualquier **bug de parseo** que haga a dos sistemas discrepar en la longitud de una petición produce smuggling</mark>, aunque no toque `CL` ni `TE`. Esta nota muestra un bug de implementación concreto y generaliza el enfoque.
 

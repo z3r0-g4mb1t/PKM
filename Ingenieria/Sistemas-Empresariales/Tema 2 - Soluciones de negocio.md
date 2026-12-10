@@ -11,7 +11,6 @@ Nota previa: "[[Tema 1 - Introducción a los SI Empresariales]]"
 Nota siguiente: "[[Tema 3 - Implantación de ERPs]]"
 Area: "[[Sistemas-Empresariales.base|Sistemas-Empresariales]]"
 ---
----
 
 # Tema 2 — Soluciones de negocio basadas en SI (ERP, SCM, CRM)
 

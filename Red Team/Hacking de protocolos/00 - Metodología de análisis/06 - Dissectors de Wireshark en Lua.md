@@ -9,7 +9,6 @@ Nota previa: "[[05 - Del hex dump a la estructura del protocolo]]"
 Nota siguiente: "[[07 - Modificar el protocolo en vuelo]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 Un *script* de Python que parsea un fichero exportado sirve para descubrir la estructura. Un **disector** la incorpora a Wireshark: el protocolo aparece con nombre en la columna, los campos se despliegan en árbol y —lo que de verdad cambia el trabajo— <mark style="background: #FFB86CA6;">se vuelven filtrables</mark>. Poder escribir `chat.command == 3` y quedarte con los 12 paquetes que importan de una captura de 4.000 es la diferencia entre analizar y ahogarse.
 

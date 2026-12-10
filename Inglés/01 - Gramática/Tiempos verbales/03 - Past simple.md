@@ -8,7 +8,6 @@ Nota previa: "[[02 - Present simple vs present continuous]]"
 Nota siguiente: "[[04 - Past continuous]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *past simple* narra acciones terminadas en un momento concreto del pasado</mark>. El momento puede estar dicho (*yesterday*) o sobreentendido.
 

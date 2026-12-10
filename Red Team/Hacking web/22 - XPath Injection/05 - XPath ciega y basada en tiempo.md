@@ -9,7 +9,6 @@ Nota previa: "[[04 - Exfiltración avanzada (schema walking)]]"
 Nota siguiente: "[[06 - Evasión de filtros y WAF en XPath]]"
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 Cuando la aplicación **no refleja** el resultado de la consulta —solo responde distinto según devuelva algo o nada— estamos en **blind XPath injection**. Se extrae el documento bit a bit usando un oráculo booleano, exactamente como en la [[01 - Introducción a Blind SQL Injection|blind SQLi]]. Y si ni siquiera hay diferencia visible en la respuesta, queda el tiempo.
 

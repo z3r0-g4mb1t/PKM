@@ -15,7 +15,6 @@ Dificultad: 4
 Esfuerzo: 3 semanas
 Lenguaje: Python
 ---
----
 
 **Nombre propuesto**: `memberaudit`
 
@@ -129,7 +128,7 @@ Presentable cuando: sobre un modelo de laboratorio sobreajustado, LiRA/RMIA repo
 
 # Conexiones en el vault
 
-Es la industrialización de todo el sub-tema de privacidad: [[00 - Amenazas de privacidad en modelos de ML]], [[01 - Por qué los modelos filtran pertenencia]], [[02 - El ataque de shadow models]], [[03 - Entrenar los shadow models y el clasificador de ataque]] y [[04 - Ejecución y evaluación del MIA]] (donde vive la errata de la "ventaja" que este proyecto corrige). La auditoría de defensas conecta con [[05 - Privacidad diferencial, épsilon y el mecanismo gaussiano]], [[06 - DP-SGD, clipping, ruido y contabilidad con Opacus]] y [[08 - PATE, ensemble de profesores y agregación con ruido]]; el arsenal, con [[11 - Arsenal para auditoría de privacidad]]. El presupuesto de consultas comparte modelo con el [[12 - Fuzzer adversarial de clasificadores]] del catálogo de Go.
+Es la industrialización de todo el sub-tema de privacidad: [[00 - Amenazas de privacidad en modelos de ML]], [[01 - Por qué los modelos filtran pertenencia]], [[02 - El ataque de shadow models]], [[03 - Entrenar los shadow models y el clasificador de ataque]] y [[04 - Ejecución y evaluación del MIA]] (donde vive la errata de la "ventaja" que este proyecto corrige). La auditoría de defensas conecta con [[05 - Privacidad diferencial, épsilon y el mecanismo gaussiano]], [[06 - DP-SGD, clipping, ruido y contabilidad con Opacus]] y [[08 - PATE, ensemble de profesores y agregación con ruido]]; el arsenal, con [[13 - Arsenal para auditoría de privacidad]]. El presupuesto de consultas comparte modelo con el [[12 - Fuzzer adversarial de clasificadores]] del catálogo de Go.
 
 > [!info]+ Fuentes
 > - Carlini et al., [*Membership Inference Attacks From First Principles*](https://arxiv.org/abs/2112.03570) (LiRA, IEEE S&P 2022) — TPR@low-FPR como métrica correcta (consultado 2026-09-21).

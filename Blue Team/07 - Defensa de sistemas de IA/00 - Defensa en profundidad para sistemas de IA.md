@@ -3,14 +3,12 @@ tags:
   - Blue-Team
   - IA
   - IA/Defensa
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Las tres capas de defensa de un sistema de IA (guardrails en inferencia, entrenamiento adversarial y adversarial tuning), qué ataque cubre cada una y por qué ninguna basta sola"
 Fecha de actualización: 2026-07-29
 Nota previa: 
 Nota siguiente: "[[01 - Guardrails de entrada y salida]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
----
 ---
 
 Defender un sistema de IA no es una medida, son **capas** que actúan en momentos distintos del ciclo de vida y cubren clases de ataque distintas. <mark style="background: #ADCCFFA6;">Ninguna es suficiente sola, y montarlas mal es tan caro como no montarlas.</mark>
@@ -56,7 +54,7 @@ Cada capa cuesta, y en dimensiones distintas:
 Las tres capas se mapean a controles concretos de los marcos que se usan para reportar:
 
 - [[03 - OWASP Top 10 para aplicaciones LLM|OWASP LLM Top 10 (2025)]] — los guardrails de entrada cubren `LLM01: Prompt Injection`; los de salida, `LLM02: Sensitive Information Disclosure` y `LLM05: Improper Output Handling`.
-- [[04 - Google Secure AI Framework (SAIF)|Google SAIF]] — separa explícitamente la responsabilidad del creador del modelo (entrenamiento robusto, alineamiento) de la del consumidor (filtrado de entrada/salida, monitorización). Las tres capas de aquí caen a ambos lados de esa línea, y es útil para asignar responsabilidades en un informe.
+- [[05 - Google Secure AI Framework (SAIF)|Google SAIF]] — separa explícitamente la responsabilidad del creador del modelo (entrenamiento robusto, alineamiento) de la del consumidor (filtrado de entrada/salida, monitorización). Las tres capas de aquí caen a ambos lados de esa línea, y es útil para asignar responsabilidades en un informe.
 - [[01 - OWASP Machine Learning Security Top 10|OWASP ML Top 10]] — `ML01: Input Manipulation Attack` es lo que ataca el entrenamiento adversarial.
 
 # El mapa de esta carpeta
@@ -66,7 +64,7 @@ Las tres capas se mapean a controles concretos de los marcos que se usan para re
 | **Guardrails** | [[01 - Guardrails de entrada y salida\|01]] · [[02 - Validación tradicional por caracteres y contenido\|02]] · [[03 - Guardrails basados en IA\|03]] · [[04 - Librerías de guardrails\|04]] · [[05 - Servicios gestionados de guardrails\|05]] | Prompt injection, jailbreaking, fuga en la salida |
 | **Entrenamiento adversarial** | [[06 - Entrenamiento adversarial y el problema min-max\|06]] · [[07 - Epsilon spread y evaluación de robustez\|07]] | Perturbaciones adversariales |
 | **Adversarial tuning** | [[08 - Adversarial tuning con LoRA para seguridad\|08]] · [[09 - Evaluar el safety tuning y el over-refusal\|09]] | Jailbreaks y ataques de *priming* |
-| **Contraparte ofensiva** | [[10 - Límites de las defensas y cómo se rompen\|10]] | Qué prueba un red teamer contra cada capa |
+| **Contraparte ofensiva** | [[13 - Límites de las defensas y cómo se rompen\|10]] | Qué prueba un red teamer contra cada capa |
 
 > [!info]+ Dónde vive lo ofensivo
-> Esta carpeta es la **construcción** de las defensas. Cómo se atacan vive en Red Team: [[01 - Prompt injection y por qué no tiene parche|prompt injection]], [[08 - Fundamentos del jailbreaking|jailbreaking]], [[11 - Evasión de detectores de contenido|evasión de detectores]], [[00 - Fundamentos de la evasión de modelos|evasión de modelos]] y [[00 - Fundamentos de los ataques dispersos y la norma L0|ataques dispersos]]. Las notas de aquí enlazan a esas para el punto de vista del atacante, y [[10 - Límites de las defensas y cómo se rompen|la nota 10]] resume el cruce.
+> Esta carpeta es la **construcción** de las defensas. Cómo se atacan vive en Red Team: [[01 - Prompt injection y por qué no tiene parche|prompt injection]], [[08 - Fundamentos del jailbreaking|jailbreaking]], [[11 - Evasión de detectores de contenido|evasión de detectores]], [[00 - Fundamentos de la evasión de modelos|evasión de modelos]] y [[00 - Fundamentos de los ataques dispersos y la norma L0|ataques dispersos]]. Las notas de aquí enlazan a esas para el punto de vista del atacante, y [[13 - Límites de las defensas y cómo se rompen|la nota 10]] resume el cruce.

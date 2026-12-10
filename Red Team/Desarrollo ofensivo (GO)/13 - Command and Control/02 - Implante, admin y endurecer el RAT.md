@@ -10,7 +10,6 @@ Nota previa: "[[01 - El servidor C2 - proxy con channels]]"
 Nota siguiente: ""
 Area: "[[Command and Control.base|Command and Control]]"
 ---
----
 
 Faltan los dos clientes gRPC del [[01 - El servidor C2 - proxy con channels|servidor]]: el **implante** (en la víctima, ejecuta) y el **admin** (el operador, ordena). Ambos son cortos —el código pesado lo generó `protoc`— y comparten el patrón de cliente. Lo interesante es qué le falta al RAT del libro para ser algo más que un juguete didáctico.
 

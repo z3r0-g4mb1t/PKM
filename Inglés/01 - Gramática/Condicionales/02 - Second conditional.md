@@ -8,7 +8,6 @@ Nota previa: "[[01 - First conditional]]"
 Nota siguiente: "[[03 - Conjunciones temporales de futuro]]"
 Area: "[[Condicionales.base|Condicionales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *second conditional* habla de situaciones **hipotéticas, imaginarias o improbables** en el presente o el futuro</mark>.
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: 
 Area: "[[Picklescan.base|Picklescan]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`picklescan` detecta ficheros `pickle` de Python que realizan acciones sospechosas.</mark> Es deliberadamente pequeño y específico —solo `pickle`, sin más formatos— y esa simplicidad es su virtud: es rápido, tiene códigos de salida limpios y **es el escáner que usa Hugging Face** para revisar automáticamente los modelos de su hub.
 

@@ -9,7 +9,6 @@ Nota previa: "[[01 - Detección de LDAP Injection]]"
 Nota siguiente: "[[03 - Exfiltración de datos y explotación ciega]]"
 Area: "[[LDAP Injection.base|LDAP Injection]]"
 ---
----
 
 El uso más directo de la LDAP injection es el **bypass de autenticación** contra un login que valida credenciales con una operación `Bind`/`Search` sobre el directorio. Es el análogo del [[02 - Bypass de autenticación con XPath|bypass en XPath]], pero explotando la sintaxis de filtros **prefija** y el comodín `*`.
 

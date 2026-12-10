@@ -8,7 +8,6 @@ Nota previa: "[[11 - El presente con valor de futuro]]"
 Nota siguiente: ""
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`used to + verbo base` describe hábitos y estados del pasado que **ya no ocurren**</mark>: cómo eran las cosas antes.
 

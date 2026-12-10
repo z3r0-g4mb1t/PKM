@@ -10,7 +10,6 @@ Nota previa: "[[11 - Detección, herramientas y prevención de Host Header Attac
 Nota siguiente: "[[13 - Session IDs débiles]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 Las sesiones dan **contexto** a un protocolo que no lo tiene. Robar o corromper una sesión equivale a <mark style="background: #8000E1A6;">tomar la cuenta de la víctima</mark>, por eso los bugs de sesión son de alto impacto. El **Session Puzzling** es uno especialmente sutil: no roba la sesión, la **confunde**, aprovechando que la app maneja mal sus **variables de sesión**.
 

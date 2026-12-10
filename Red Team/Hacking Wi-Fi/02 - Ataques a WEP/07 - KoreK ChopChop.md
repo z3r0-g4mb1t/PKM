@@ -8,7 +8,6 @@ Nota previa: "[[06 - Ataque de fragmentación]]"
 Nota siguiente: "[[08 - Café Latte y ataques al cliente]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El [ataque KoreK ChopChop](https://www.aircrack-ng.org/doku.php?id=korek_chopchop) descifra un paquete WEP **byte a byte, sin conocer la clave**, convirtiendo al propio AP en un oráculo de descifrado</mark>. Técnicamente es un *Inverse Arbaugh attack*, y es el ejemplo más limpio de por qué [[02 - El ICV CRC-32 y su linealidad|un checksum lineal no sirve como control de integridad]].
 

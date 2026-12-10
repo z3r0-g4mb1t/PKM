@@ -9,7 +9,6 @@ Nota previa: "[[09 - Serialización en .NET - formatters y decompilación]]"
 Nota siguiente: "[[11 - El gadget ObjectDataProvider]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 Con los ensamblados decompilados sobre la mesa, el trabajo es el mismo que en cualquier whitebox: encontrar el sink y probar que un dato del atacante llega a él. La diferencia es que en .NET se puede **depurar el proceso en vivo** para cerrar la duda de alcanzabilidad sin montar un exploit completo, que es justo lo que las guías de "identificar funciones vulnerables" de HTB enseñan por encima y aquí se baja al detalle.
 

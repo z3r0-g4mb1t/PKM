@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[02 - Ejercicios Python resueltos]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Python para Odoo
 

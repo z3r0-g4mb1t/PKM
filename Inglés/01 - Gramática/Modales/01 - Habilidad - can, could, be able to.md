@@ -8,7 +8,6 @@ Nota previa: "[[00 - Los verbos modales - reglas generales]]"
 Nota siguiente: "[[02 - Obligación y prohibición - must, have to]]"
 Area: "[[Modales.base|Modales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`can` / `could` / `be able to` expresan habilidad o capacidad de hacer algo</mark>.
 

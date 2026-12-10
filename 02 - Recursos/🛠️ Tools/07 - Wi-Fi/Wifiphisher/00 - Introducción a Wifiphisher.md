@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Escenarios y opciones de Wifiphisher]]"
 Area: "[[Wifiphisher.base|Wifiphisher]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Wifiphisher` automatiza el ataque de AP falso con portal de phishing</mark>: levanta la red, desautentica a los clientes del AP legítimo, les sirve una página creíble y recoge lo que introduzcan. Su valor frente a montar `hostapd` + `dnsmasq` + un servidor web está en las plantillas y en la validación del resultado.
 

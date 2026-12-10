@@ -6,7 +6,6 @@ Descripción: "IPMI de 0: gestión out-of-band del hardware vía el BMC (un orde
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`IPMI` (*Intelligent Platform Management Interface*) es un estándar de gestión de hardware **out-of-band**</mark>: permite administrar un servidor —encenderlo, reinstalarlo, ver su pantalla— **por debajo** del sistema operativo, a través de una conexión de red directa al hardware. Funciona aunque el host esté apagado, colgado o sin SO instalado.
 

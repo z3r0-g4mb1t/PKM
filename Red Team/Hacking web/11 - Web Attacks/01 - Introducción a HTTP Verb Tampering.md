@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a los Web Attacks]]"
 Nota siguiente: "[[02 - Bypass de autenticación básica]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un ataque de `HTTP Verb Tampering` explota aplicaciones o servidores que no tratan de forma coherente **todos** los métodos (verbos) HTTP</mark>. El protocolo `HTTP` acepta varios verbos al inicio de cada petición, pero los desarrolladores suelen pensar solo en `GET` y `POST`. Si envías un método distinto y el back-end lo procesa de una forma no prevista, puedes <mark style="background: #FFB86CA6;">saltarte la autorización o un filtro de seguridad</mark>.
 

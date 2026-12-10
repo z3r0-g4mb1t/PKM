@@ -9,7 +9,6 @@ Nota previa: "[[05 - Bleichenbacher y DROWN]]"
 Nota siguiente: "[[07 - Heartbleed]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 **CRIME** y **BREACH** explotan una verdad incómoda: <mark style="background: #ADCCFFA6;">comprimir **antes** de cifrar filtra información por el **tamaño** del texto cifrado</mark>. El cifrado oculta el contenido pero no la longitud, y la longitud tras comprimir depende de cuánta redundancia haya con datos que el atacante controla. Con eso se recuperan secretos —cookies de sesión, tokens `CSRF`— byte a byte.
 

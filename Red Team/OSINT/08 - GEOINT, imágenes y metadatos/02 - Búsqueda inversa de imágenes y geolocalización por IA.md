@@ -8,7 +8,6 @@ Nota previa: "[[01 - Metadatos y EXIF]]"
 Nota siguiente: "[[03 - Geolocalización - el método Bellingcat]]"
 Area: "[[GEOINT e imágenes.base|GEOINT e imágenes]]"
 ---
----
 
 Sin metadatos, el primer paso rápido es preguntar a las máquinas: ¿ha visto alguien esta imagen antes, o puede la IA decirme dónde se tomó? Es la **hipótesis**; la confirmación manual viene después ([[03 - Geolocalización - el método Bellingcat|método Bellingcat]]).
 

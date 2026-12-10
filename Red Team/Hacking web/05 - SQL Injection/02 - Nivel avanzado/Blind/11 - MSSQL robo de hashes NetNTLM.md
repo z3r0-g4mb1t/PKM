@@ -9,7 +9,6 @@ Nota previa: "[[10 - MSSQL ejecución de comandos con xp_cmdshell]]"
 Nota siguiente: "[[12 - MSSQL lectura de archivos]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 Aunque no podamos ejecutar comandos, una SQLi en MSSQL permite **robar las credenciales de red** de la cuenta de servicio del SQL Server. <mark style="background: #ADCCFFA6;">La técnica es de coerción de autenticación: se obliga al servidor a conectarse a un recurso SMB que controlamos, y al autenticarse nos entrega su hash NetNTLMv2</mark>. Es un puente directo entre una vulnerabilidad web y el dominio de Active Directory.
 

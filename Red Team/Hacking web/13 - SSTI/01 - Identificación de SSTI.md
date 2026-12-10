@@ -9,7 +9,6 @@ Nota previa: "[[00 - Motores de plantillas e introducción a SSTI]]"
 Nota siguiente: "[[02 - Explotación de SSTI - Jinja2]]"
 Area: "[[SSTI.base|SSTI]]"
 ---
----
 
 Antes de explotar hay que hacer dos cosas: **confirmar** que hay SSTI y **averiguar qué motor** se usa. Lo segundo es decisivo —cada motor tiene su sintaxis y sus funciones de explotación—, así que el payload correcto depende de identificarlo bien.
 

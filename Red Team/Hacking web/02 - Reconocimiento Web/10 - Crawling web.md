@@ -9,8 +9,6 @@ Nota previa: "[[09 - Fingerprinting web]]"
 Nota siguiente: "[[11 - Spidering con Scrapy]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
-
 <mark style="background: #ADCCFFA6;">El `crawling` (o `spidering`) es el proceso automatizado de navegar un sitio siguiendo enlaces de página en página para recopilar información</mark>. Un *crawler* parte de una `seed URL`, descarga la página, extrae sus enlaces, los encola y repite el proceso. Según su alcance, recorre un sitio entero o una porción enorme de la web.
 
 ![Árbol de crawling: desde la seed URL el crawler descubre páginas enlazadas en cascada](https://academy.hackthebox.com/storage/modules/144/ig_crawling_1.png)

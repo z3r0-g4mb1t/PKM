@@ -9,7 +9,6 @@ Nota previa: "[[00 - impacket - la suite y cómo opera]]"
 Nota siguiente: ""
 Area: "[[impacket.base|impacket]]"
 ---
----
 
 Referencia operativa. El *porqué* vive en la nota del área AD enlazada; aquí, los comandos.
 

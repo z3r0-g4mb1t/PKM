@@ -9,7 +9,6 @@ Nota previa: "[[71 - Movimiento lateral, ejecución y deception]]"
 Nota siguiente: "[[73 - Entra Connect y la sincronización de identidades]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---
----
 
 Casi ningún Active Directory vive ya solo. <mark style="background: #ADCCFFA6;">La **identidad híbrida** es el modelo en el que un AD on-prem y un tenant de **Entra ID** (antes Azure AD) coexisten y se enlazan mediante sincronización</mark>, de forma que los usuarios usan las mismas credenciales en los recursos locales (Kerberos/NTLM) y en los de Microsoft 365/Azure (OAuth/SAML). Para el atacante de AD esto no es un tema "cloud" aparte: es **superficie nueva pegada al dominio que ya estás atacando**, y el puente cruza en los dos sentidos.
 

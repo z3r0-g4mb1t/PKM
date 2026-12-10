@@ -11,7 +11,6 @@ Nota previa: "[[04 - Librerías de guardrails]]"
 Nota siguiente: "[[06 - Entrenamiento adversarial y el problema min-max]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 La tercera vía, después de implementar a mano y de usar librería, es delegar la validación en un **servicio externo**. Se paga por uso y por latencia de red, y a cambio no hay que mantener modelos, actualizar taxonomías ni provisionar cómputo. `Model Armor` de Google Cloud es el ejemplo del módulo; AWS Bedrock Guardrails y Azure AI Content Safety ocupan el mismo espacio en sus respectivas nubes.
 

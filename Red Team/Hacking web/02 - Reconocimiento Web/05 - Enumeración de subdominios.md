@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "Bajo el dominio principal (example.com) suele esconderse una red de subdominios: extensiones que la organización crea para separar funciones o secciones —blog.example.com…"
-Fecha de actualización: 2026-06-02
+Fecha de actualización: 2026-12-08
 Nota previa: "[[04 - Transferencias de zona DNS]]"
 Nota siguiente: "[[06 - Fuerza bruta de subdominios]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -28,7 +28,7 @@ Desde el punto de vista DNS, los subdominios son registros `A`/`AAAA` (o `CNAME`
 
 ## Enumeración activa
 
-Interactúa directamente con los servidores DNS del objetivo:
+Interactúa directamente con los servidores [[DNS]] del objetivo:
 
 - **Transferencia de zona** (`AXFR`): un servidor mal configurado vuelca la lista completa de subdominios de una vez. Rara vez funciona hoy, pero cuando lo hace es definitivo — ver [[04 - Transferencias de zona DNS]].
 - **Fuerza bruta**: probar sistemáticamente una `wordlist` de nombres candidatos contra el dominio. Es la técnica activa más usada; la detallamos en [[06 - Fuerza bruta de subdominios]].
@@ -39,13 +39,13 @@ Descubre subdominios sin tocar los servidores del objetivo, consultando fuentes 
 
 - **Certificate Transparency logs**: registros públicos de certificados `SSL/TLS` que listan subdominios en el campo `SAN`. La fuente pasiva más rentable, tratada en [[07 - Certificate Transparency logs]].
 - **Motores de búsqueda**: con operadores como `site:` filtras subdominios indexados (ver [[12 - Search Engine Discovery]]).
-- **Bases de datos agregadas**: servicios que recopilan datos DNS de múltiples fuentes (`VirusTotal`, `crt.sh`, SecurityTrails) y permiten buscar subdominios sin interactuar con el objetivo.
+- **Bases de datos agregadas**: servicios que recopilan datos DNS de múltiples fuentes (`VirusTotal`, `crt.sh`, *SecurityTrails*) y permiten buscar subdominios sin interactuar con el objetivo.
 
 <mark style="background: #FFB8EBA6;">La activa es más completa pero detectable; la pasiva es sigilosa pero incompleta</mark>. La estrategia correcta combina ambas: arrancas pasivo para construir el inventario sin ruido y rematas con fuerza bruta activa sobre lo que falte.
 
 > [!info]+ El stack moderno de subdominios
 > En bug bounty el flujo de facto encadena herramientas especializadas, no `dnsenum` suelto:
-> 1. **Recolección pasiva**: `subfinder`, `amass enum -passive`, `assetfinder`, `findomain` — agregan decenas de fuentes (CT, APIs, buscadores).
+> 1. **Recolección pasiva**: `subfinder`, `amass enum -d <dominio>`, `assetfinder`, `findomain` — agregan decenas de fuentes (CT, APIs, buscadores). En Amass v5 el modo pasivo es **el de por defecto** y `-passive` está deprecado; lo activo hay que pedirlo (`-active` para AXFR y certificados, `-brute` y `-alts` para fuerza bruta y permutaciones) ([`cli.go` de v5.1.3](https://github.com/owasp-amass/amass/blob/v5.1.3/internal/enum/cli.go)).
 > 2. **Resolución**: `dnsx` o `puredns` filtran cuáles resuelven de verdad.
 > 3. **Sondeo HTTP**: `httpx` identifica cuáles sirven web, con título, tecnología y código de estado.
 > 4. **Escaneo dirigido**: `nuclei` lanza plantillas sobre los hosts vivos.

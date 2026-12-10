@@ -10,7 +10,6 @@ Nota previa: "[[04 - Banner grabbing y modo stateful]]"
 Nota siguiente:
 Area: "[[Masscan.base|Masscan]]"
 ---
----
 
 Conviene empezar por la conclusión: <mark style="background: #FF5582A6;">masscan no es una herramienta sigilosa y ninguna combinación de flags la convierte en una</mark>. Su diseño entero —pila propia mínima, sin estado, volumen— va en dirección contraria al sigilo. Pero tiene palancas reales, tiene una propiedad emergente que casi nadie explota, y su paquete tiene una firma tan característica que merece entenderla aunque solo sea para saber cuándo **no** usarlo.
 

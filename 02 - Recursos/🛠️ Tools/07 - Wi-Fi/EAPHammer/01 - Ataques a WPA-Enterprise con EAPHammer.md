@@ -8,7 +8,6 @@ Nota previa: "[[00 - Introducción a EAPHammer]]"
 Nota siguiente: "[[02 - Portales, Karma y ataques a PSK con EAPHammer]]"
 Area: "[[EAPHammer.base|EAPHammer]]"
 ---
----
 
 El ataque a WPA-Enterprise se reduce a una idea: <mark style="background: #ADCCFFA6;">si el cliente no valida el certificado del servidor RADIUS, el AP falso negocia el método EAP **más débil** que acepte y se queda con la credencial</mark>. `EAPHammer` automatiza esa negociación.
 

@@ -11,7 +11,6 @@ Nota previa: "[[15 - OpenID Connect (OIDC) - de OAuth a la identidad federada]]"
 Nota siguiente: "[[17 - JWT avanzado - inyección de jwk, JWE y psychic signatures]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 Casi todos los ataques a OIDC son **validaciones que el relying party no hace** sobre el `id_token`, o **confianzas excesivas** en valores que el atacante controla (el `redirect_uri`, el IdP de destino). Esta nota recorre los vectores que separan a un pentester que "sabe que hay login con Google" de uno que lo rompe, y cierra con OAuth 2.1 como la línea base que los anula.
 
@@ -42,7 +41,7 @@ El `redirect_uri` es a dónde el IdP manda el `code`. Si el IdP hace *matching* 
 | Prefijo | `https://app.htb.attacker.com`, `https://app.htb@attacker.com` |
 | Subcadena / path abierto | `https://app.htb/callback/../redirect?url=//attacker.com` |
 | Comodín de subdominio | `https://evil.app.htb` si confía en `*.app.htb` |
-| Open redirect encadenado | un `redirect_uri` válido que a su vez redirige a ti (→ [[31 - Open Redirect\|open redirect]]) |
+| Open redirect encadenado | un `redirect_uri` válido que a su vez redirige a ti (→ [[Open Redirect.base\|open redirect]]) |
 
 El robo del `code`/token vía `redirect_uri` + open redirect es una de las cadenas de **account takeover** más pagadas. Enlaza con la [[09 - Protección CSRF deficiente en OAuth|protección CSRF de OAuth]] (parámetro `state`).
 

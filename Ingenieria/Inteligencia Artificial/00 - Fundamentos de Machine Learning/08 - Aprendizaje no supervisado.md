@@ -8,7 +8,6 @@ Nota previa: "[[07 - Máquinas de vectores de soporte (SVM)]]"
 Nota siguiente: "[[09 - K-Means y clustering]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En `unsupervised learning` no hay etiquetas: el algoritmo solo ve los datos y tiene que encontrar estructura por su cuenta.</mark> No predice un resultado conocido — descubre agrupaciones, reduce variables o señala lo que se sale de la norma.
 

@@ -9,7 +9,6 @@ Nota previa: "[[15 - Divulgación de archivos locales]]"
 Nota siguiente: "[[17 - Divulgación avanzada de archivos]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Más allá de leer ficheros, un XXE puede escalar a `RCE`, pivotar a la red interna con `SSRF` o tumbar el servidor con `DoS`. La viabilidad de cada uno varía mucho según el stack — aquí, qué funciona hoy y qué es reliquia.
 

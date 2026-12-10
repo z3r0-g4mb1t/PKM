@@ -9,7 +9,6 @@ Nota previa: "[[00 - Threat modeling, STRIDE y el concepto de guarding]]"
 Nota siguiente: "[[02 - Zero-trust - bloquear lo sospechoso, no solo lo malicioso]]"
 Area: "[[Doctrina defensiva.base|Doctrina defensiva]]"
 ---
----
 
 El *Bansenshūkai* recomienda defender un castillo colocando exploradores (`scouts`) escalonados por los caminos de aproximación, no solo guardias en la puerta. Los había de tres tipos: de **olfato** (`kagi`), de **oído** (`monogiki`) y de **pie exterior** (`togiki`), estos últimos operando fuera del perímetro enemigo. La lección para la defensa moderna es la colocación: <mark style="background: #ADCCFFA6;">un sensor solo sirve donde el adversario tiene que pasar</mark>, y el error habitual es ponerlos todos en el mismo sitio.
 

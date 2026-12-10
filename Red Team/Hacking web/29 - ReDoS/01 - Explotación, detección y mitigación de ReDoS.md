@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a ReDoS]]"
 Nota siguiente: ""
 Area: "[[ReDoS.base|ReDoS]]"
 ---
----
 
 # Dónde vive una regex explotable
 

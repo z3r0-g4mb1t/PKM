@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Ataques a WPA-Enterprise con EAPHammer]]"
 Area: "[[EAPHammer.base|EAPHammer]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`EAPHammer` empaqueta el AP falso, el servidor RADIUS, la infraestructura de certificados y la captura de credenciales en una sola herramienta</mark>. Es la vía práctica para atacar redes WPA-Enterprise sin ensamblar a mano `hostapd`, `FreeRADIUS` y `openssl` — el montaje manual, con sus errores típicos, está en [[07 - Karma y MANA]].
 

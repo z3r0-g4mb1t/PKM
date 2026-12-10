@@ -8,7 +8,6 @@ Nota previa: "[[07 - Ocio, entretenimiento y medios]]"
 Nota siguiente: "[[09 - Ropa y descripción física y personalidad]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El tiempo atmosférico, la naturaleza y el medio ambiente</mark>: tema en auge en los exámenes.
 

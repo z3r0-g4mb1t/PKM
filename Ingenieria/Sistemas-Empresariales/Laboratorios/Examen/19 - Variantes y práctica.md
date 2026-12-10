@@ -10,7 +10,6 @@ Nota previa: "[[18 - Filmoteca paso a paso]]"
 Nota siguiente: "[[20 - Estrategia de examen y autoevaluación]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Variantes y práctica
 

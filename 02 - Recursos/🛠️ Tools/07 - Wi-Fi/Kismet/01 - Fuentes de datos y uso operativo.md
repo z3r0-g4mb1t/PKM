@@ -8,7 +8,6 @@ Nota previa: "[[00 - Introducción a Kismet]]"
 Nota siguiente: "[[02 - Alertas y uso como WIDS]]"
 Area: "[[Kismet.base|Kismet]]"
 ---
----
 
 # Fuentes de datos
 

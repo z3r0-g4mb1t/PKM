@@ -10,7 +10,6 @@ Nota previa: "[[02 - El single-packet attack (modernización 2023)]]"
 Nota siguiente: ""
 Area: "[[Race Conditions.base|Race Conditions]]"
 ---
----
 
 Entendida la carrera y cómo ganarla, faltan las herramientas para lanzarla, cómo la ve un defensor y cómo se cierra.
 

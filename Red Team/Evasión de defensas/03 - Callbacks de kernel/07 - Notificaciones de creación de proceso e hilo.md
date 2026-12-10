@@ -10,7 +10,6 @@ Nota previa: "[[06 - Syscalls directos e indirectos]]"
 Nota siguiente: "[[08 - Command-line y PPID spoofing]]"
 Area: "[[Callbacks de kernel.base|Callbacks de kernel]]"
 ---
----
 
 Aquí empieza la parte que **no** puedes tocar desde tu proceso. [[04 - Function-hooking DLLs|PatchGuard]] cerró el parcheo de la SSDT, pero Microsoft dejó abierta una puerta legítima y documentada para que los productos de seguridad vean el kernel: <mark style="background: #ADCCFFA6;">las **notification callback routines** — rutinas que el driver registra para que el kernel le avise cuando ocurre un evento del sistema</mark> (crear un proceso, crear un hilo, cargar una imagen, tocar el registro, abrir un handle). Son el sensor sobre el que se apoya la mayoría de EDR modernos, y esta nota cubre las dos más rentables para el defensor: proceso e hilo.
 

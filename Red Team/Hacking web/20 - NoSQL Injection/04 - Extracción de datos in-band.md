@@ -9,7 +9,6 @@ Nota previa: "[[03 - Bypass de autenticación]]"
 Nota siguiente: "[[05 - Extracción de datos ciega y automatización]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 Cuando la aplicación **refleja** los resultados de la consulta, la extracción in-band vuelca los documentos. Hay una diferencia importante con la [[05 - Inyección UNION|SQLi UNION-based]]: <mark style="background: #FFB8EBA6;">en MongoDB la extracción in-band se limita a la **colección consultada**</mark> —no hay un `UNION` sencillo que cruce colecciones—, así que para llegar a otras colecciones o campos hará falta la [[05 - Extracción de datos ciega y automatización|extracción ciega]] o [[06 - Server-Side JavaScript Injection|SSJI]].
 

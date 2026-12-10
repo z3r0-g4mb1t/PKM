@@ -9,7 +9,6 @@ Nota previa: "[[10 - Arsenal de herramientas para Command Injection]]"
 Nota siguiente:
 Area: "[[Command Injection.base|Command Injection]]"
 ---
----
 
 Todo el módulo asume que controlas el comando o puedes encadenar el tuyo con [[02 - Operadores de inyección de comandos|operadores]] (`;`, `|`, `&&`). La `argument injection` es el caso en que **no** controlas el comando ni puedes inyectar operadores —porque la app ejecuta el binario sin shell, o filtra los metacaracteres—, pero sí controlas **uno de los argumentos**. <mark style="background: #ADCCFFA6;">Inyectando opciones (`-flags`) cambias el comportamiento del binario hasta convertirlo en lectura de ficheros, escritura o RCE</mark>. Es la "command injection de segunda generación", y HTB no la cubre: en bug bounty 2026 es de las más rentables porque sobrevive justo donde los desarrolladores creen estar a salvo.
 

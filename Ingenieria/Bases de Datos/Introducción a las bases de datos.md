@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[🐬 MySQL]]"
 Area: "[[Bases de Datos.base|Bases de Datos]]"
 ---
----
 
 Toda aplicación web con estado —autenticación, catálogos, mensajería, paneles de administración— delega el almacenamiento en una base de datos. Entender cómo se organiza y cómo se consulta ese almacén es el prerrequisito para atacarlo: <mark style="background: #ADCCFFA6;">una base de datos es una colección estructurada de información organizada para facilitar su almacenamiento, recuperación y modificación</mark>. Antes de enviar una sola comilla a un parámetro, conviene tener un modelo mental claro del motor que hay detrás, porque la sintaxis del ataque depende por completo de él.
 

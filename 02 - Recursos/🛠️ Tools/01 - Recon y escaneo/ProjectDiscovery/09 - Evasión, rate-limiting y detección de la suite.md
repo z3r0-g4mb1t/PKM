@@ -10,7 +10,6 @@ Nota previa: "[[08 - notify y automatización del pipeline]]"
 Nota siguiente:
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
----
 
 La suite de ProjectDiscovery opera sobre HTTP y TLS, así que la defensa que tiene enfrente no es un IDS de red sino un **WAF, un CDN y un sistema antibot**. Las reglas del juego son distintas a las de [[05 - Evasión de firewalls e IDS con masscan|masscan]] o [[04 - Evasión, detección y ética del escaneo a escala|ZMap]], y las palancas también.
 

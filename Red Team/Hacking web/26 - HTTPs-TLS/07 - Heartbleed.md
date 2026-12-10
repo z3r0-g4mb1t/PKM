@@ -9,7 +9,6 @@ Nota previa: "[[06 - Ataques de compresión (CRIME y BREACH)]]"
 Nota siguiente: "[[08 - SSL Stripping]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
 ---
----
 
 **Heartbleed** (`CVE-2014-0160`) no es un fallo del protocolo TLS sino de su **implementación** en OpenSSL. Es el arquetipo de cómo <mark style="background: #FFB86CA6;">un bug de memoria en una librería criptográfica compromete a un número gigantesco de servidores a la vez</mark>: al descubrirse en abril de 2014, ~17% de los servidores HTTPS del mundo eran vulnerables. Fue, además, la primera vulnerabilidad "de marca" (con logo y nombre propio).
 

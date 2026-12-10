@@ -10,7 +10,6 @@ Nota previa: "[[01 - Ataques a Tomcat]]"
 Nota siguiente: "[[01 - Ataques a Jenkins]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Jenkins es un servidor de automatización CI/CD escrito en Java</mark> que corre dentro de servlet containers como [[00 - Descubrimiento y enumeración de Tomcat|Tomcat]]. Lo usan Netflix, Facebook o LinkedIn. <mark style="background: #FFB86CA6;">Su valor para el atacante es enorme</mark>: a menudo se ejecuta en Windows como la cuenta `SYSTEM`, así que un RCE en Jenkins es un `foothold` directo —y potente— hacia Active Directory. Comprometer el CI/CD es, además, pivotar a toda la cadena de suministro.
 

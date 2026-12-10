@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Enumeración de usernames cross-platform]]"
 Area: "[[OSINT de personas.base|OSINT de personas]]"
 ---
----
 
 El OSINT de personas es <mark style="background: #8000E1A6;">el pegamento que conecta todas las demás dimensiones</mark>. Casi cualquier investigación entra o sale por una persona: de un username llegas a una cuenta de GitHub (código), de ahí a un correo (personas), ese correo lo buscas en brechas (credenciales) y el teléfono asociado te lleva a WhatsApp (SOCMINT). <mark style="background: #ADCCFFA6;">Dominar el pivote entre identificadores de una persona es la habilidad OSINT más transferible que existe</mark>.
 

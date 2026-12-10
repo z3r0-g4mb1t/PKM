@@ -11,7 +11,6 @@ Nota previa: "[[64 - Detección y evasión en AD]]"
 Nota siguiente: "[[66 - OPSEC en AD - el modelo de detección y el mindset]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
 ---
----
 
 El set profesional 2026 para atacar AD, por fase. <mark style="background: #ADCCFFA6;">La regla del 90%: `NetExec` + `BloodHound` + `impacket` + `Rubeus` cubren casi cualquier engagement AD</mark>; el resto son especialistas. Con ⭐ los imprescindibles.
 

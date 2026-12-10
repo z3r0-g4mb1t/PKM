@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Broken Object Level Authorization (API1)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 Las <mark style="background: #ADCCFFA6;">`API` (Application Programming Interfaces) son las reglas y protocolos que dictan cómo se comunican dos sistemas</mark>. Las web API son el pegamento de casi toda arquitectura moderna (móvil, SPA, microservicios, integraciones B2B) y, por su ubicuidad y su exposición directa de datos y funciones, una <mark style="background: #FFB86CA6;">superficie de ataque enorme</mark>. Este módulo recorre el `OWASP API Security Top 10 (2023)` sobre una API `REST` real.
 

@@ -9,7 +9,6 @@ Nota previa: "[[07 - Ataque a reuso de one-time pad]]"
 Nota siguiente: "[[09 - Identificación de hashes]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 Un generador congruencial lineal (LCG) produce "aleatoriedad" con `X_{n+1} = (a·X_n + c) mod m`. Es rápido y **predecible**: es el motor de `rand()` de C, `glibc`, `java.util.Random` y mil PRNGs no criptográficos. <mark style="background: #FFB86CA6;">Si un token de sesión, reset o CSRF se genera con un LCG, un atacante los predice todos</mark>. La relevancia para pentest es directa (Red Team [[03 - Fuerza bruta de tokens de reset]]).
 

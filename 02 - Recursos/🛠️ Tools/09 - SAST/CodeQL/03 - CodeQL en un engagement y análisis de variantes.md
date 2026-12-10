@@ -9,7 +9,6 @@ Nota previa: "[[02 - Taint tracking y consultas de flujo de datos]]"
 Nota siguiente: 
 Area: "[[CodeQL.base|CodeQL]]"
 ---
----
 
 CodeQL entra en un [[02 - Code review - alcance, priorización y lectura|whitebox]] cuando el código base es grande o el flujo cruza muchas capas — el escenario que [[00 - Qué es el whitebox pentesting|HTB evita]] con su lab de juguete. Esta nota es el flujo operativo de principio a fin y su técnica estrella: el análisis de variantes.
 

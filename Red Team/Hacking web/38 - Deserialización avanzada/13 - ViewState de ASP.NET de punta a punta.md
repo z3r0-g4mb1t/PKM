@@ -9,7 +9,6 @@ Nota previa: "[[12 - El gadget TypeConfuseDelegate y BinaryFormatter]]"
 Nota siguiente: "[[14 - ysoserial.net por dentro]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 El ViewState de ASP.NET es la deserialización .NET que de verdad cae en engagements reales, no en labs: ASP.NET Web Forms sigue corriendo bajo una enorme cantidad de aplicaciones corporativas, y <mark style="background: #FFB86CA6;">el `__VIEWSTATE` es un objeto serializado que viaja al cliente y vuelve en cada *postback*</mark> — reachable por diseño, sin segundo orden ni condiciones raras. Lo único que lo protege es una firma; si la clave cae, es RCE.
 

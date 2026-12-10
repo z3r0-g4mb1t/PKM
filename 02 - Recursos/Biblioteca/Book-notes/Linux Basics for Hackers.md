@@ -14,7 +14,6 @@ Estado: Pendiente
 Rating:
 Area: "[[Librería.base|Librería]]"
 ---
----
 
 # Linux Basics for Hackers
 

@@ -8,7 +8,6 @@ Descripción: "El Hypertext Transfer Protocol (HTTP) es el protocolo de la capa 
 Fecha de actualización: 2026-07-14
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 El **Hypertext Transfer Protocol (HTTP)** es el protocolo de la **capa de aplicación** sobre el que se construye la web. Sigue un modelo ==cliente-servidor de petición-respuesta==: el cliente (navegador, `curl`, Burp) abre una conexión `TCP` al **puerto 80** por defecto, envía una petición, y el servidor responde. HTTP es ==**stateless**== (sin estado): cada petición es independiente y el servidor no recuerda nada de las anteriores por sí mismo — el estado se simula con **cookies** y sesiones.
 

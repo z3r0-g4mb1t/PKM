@@ -10,7 +10,6 @@ Nota previa: "[[06 - Opciones avanzadas y rendimiento]]"
 Nota siguiente: 
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 HTB enseña `ffuf` como si el objetivo no tuviera defensas. En producción hay WAF, *rate-limiting* y logging que detectan un fuzz a la primera. Esta nota cubre cómo te ven, cómo seguir operando, y qué herramientas complementan a `ffuf` en 2026.
 

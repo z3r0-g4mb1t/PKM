@@ -10,7 +10,6 @@ Nota previa: "[[09 - CVEs y ataques reales de MCP]]"
 Nota siguiente: "[[11 - Detección y evasión en MCP]]"
 Area: "[[MCP.base|MCP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">La defensa de MCP se reparte en dos roles con problemas distintos: quien **implementa** un servidor y quien **conecta** un cliente a servidores de terceros.</mark> HTB da recomendaciones genéricas correctas; esta nota las organiza por rol y las ancla en los requisitos concretos de la spec oficial, que es lo que se cita en un informe.
 

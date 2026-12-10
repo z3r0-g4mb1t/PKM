@@ -10,7 +10,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Local File Inclusion (LFI)]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Los lenguajes de back-end modernos —`PHP`, `JavaScript`, `Java`, `.NET`— usan parámetros HTTP para decidir qué se muestra en la página: construyen páginas dinámicas cargando recursos según un parámetro. <mark style="background: #ADCCFFA6;">Una vulnerabilidad de File Inclusion existe cuando ese parámetro, controlado por el usuario, se usa para cargar un fichero sin sanear</mark>, permitiendo al atacante incluir ficheros arbitrarios del servidor (`Local File Inclusion`, LFI) o incluso remotos (`Remote File Inclusion`, RFI).
 

@@ -9,7 +9,6 @@ Nota previa: "[[02 - Proxy TCP con io.Copy]]"
 Nota siguiente: 
 Area: "[[Redes TCP-IP.base|Redes TCP-IP]]"
 ---
----
 
 El clímax del capítulo: en vez de reenviar tráfico a otro host, redirigir la entrada y salida de **un programa** sobre la conexión. Eso es la *gaping security hole* de Netcat (`nc -e /bin/bash`), que convierte una ejecución de comando en una shell interactiva. En Go sale de combinar `os/exec` con una `net.Conn` — que, como ya sabes, es a la vez `Reader` y `Writer`. La técnica de shells a fondo vive en Red Team ([[00 - Introducción a shells y payloads]]); aquí, cómo se construye en Go.
 

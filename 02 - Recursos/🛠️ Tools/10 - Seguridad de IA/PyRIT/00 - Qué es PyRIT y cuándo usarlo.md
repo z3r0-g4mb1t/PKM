@@ -4,12 +4,11 @@ tags:
   - IA/LLM
   - Pentesting/Explotacion
   - Tipo/Introduccion
-Descripción: "PyRIT (*Python Risk Identification Tool for generative AI*) es el orquestador de red teaming de IA de Microsoft: no lanza payloads sueltos, mantiene conversaciones, transforma…"
+Descripción: "El orquestador de red teaming de IA de Microsoft: no lanza payloads sueltos, mantiene conversaciones con estado y las puntúa"
 Fecha de actualización: 2026-07-28
 Nota previa: 
 Nota siguiente: "[[01 - Targets, converters y scorers de PyRIT]]"
 Area: "[[PyRIT.base|PyRIT]]"
----
 ---
 
 <mark style="background: #ADCCFFA6;">`PyRIT` (*Python Risk Identification Tool for generative AI*) es el **orquestador** de red teaming de IA de Microsoft: no lanza payloads sueltos, mantiene conversaciones, transforma entradas y puntúa respuestas de forma automatizada.</mark> Lo mantiene el **AI Red Team de Microsoft**, bajo licencia MIT.

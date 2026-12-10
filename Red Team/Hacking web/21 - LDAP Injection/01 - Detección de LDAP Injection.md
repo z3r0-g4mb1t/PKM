@@ -10,7 +10,6 @@ Nota previa: "[[00 - Introducción a LDAP Injection]]"
 Nota siguiente: "[[02 - Bypass de autenticación con LDAP]]"
 Area: "[[LDAP Injection.base|LDAP Injection]]"
 ---
----
 
 Como en XPath, HTB salta directo a explotar. En un test real primero hay que <mark style="background: #ADCCFFA6;">reconocer que detrás hay un directorio LDAP</mark> y confirmar la inyección. Sistematizamos la fase igual que en la [[01 - Detección de XPath Injection|detección de XPath]].
 

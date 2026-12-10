@@ -8,7 +8,6 @@ Nota previa: "[[03 - Past simple]]"
 Nota siguiente: "[[05 - Present perfect simple]]"
 Area: "[[Tiempos verbales.base|Tiempos verbales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *past continuous* describe una acción que estaba en curso en un momento del pasado</mark>, a menudo interrumpida por otra o como telón de fondo de una historia.
 

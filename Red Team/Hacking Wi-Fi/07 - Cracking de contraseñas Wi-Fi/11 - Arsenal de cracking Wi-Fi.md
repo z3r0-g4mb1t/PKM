@@ -9,7 +9,6 @@ Nota previa: "[[10 - Detección y evasión del cracking Wi-Fi]]"
 Nota siguiente: 
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
----
 
 Estado verificado contra la API de GitHub y las páginas oficiales el **2026-08-04**. La conclusión corta: <mark style="background: #ADCCFFA6;">el ecosistema se ha concentrado en dos proyectos vivos —`hashcat` y la familia `hcx`— mientras que casi todo lo que enseñan los cursos lleva entre cinco y ocho años parado</mark>.
 

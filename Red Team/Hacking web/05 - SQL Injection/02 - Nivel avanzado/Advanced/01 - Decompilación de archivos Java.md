@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción a PostgreSQL]]"
 Nota siguiente: "[[02 - Búsqueda de strings en el código]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 En un assessment [[00 - Introducción a PostgreSQL|white-box]] de una aplicación Java compilada, el primer paso es recuperar el código fuente a partir del binario. La app objetivo, `BlueBird`, es una web Java Spring Boot empaquetada en un `JAR` —esencialmente un ejecutable Java—. <mark style="background: #ADCCFFA6;">Decompilar el `JAR` nos devuelve un código fuente legible donde buscar las consultas SQL vulnerables directamente</mark>, sin adivinar a ciegas.
 

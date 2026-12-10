@@ -9,7 +9,6 @@ Nota previa: "[[14 - Variables de sesión compartidas - bypass de autenticación
 Nota siguiente: "[[16 - Variables de sesión compartidas - account takeover]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
----
 
 La segunda variante de session puzzling: la **población prematura**. <mark style="background: #ADCCFFA6;">El servidor escribe datos en la sesión **antes** de que un proceso termine o de conocer su resultado</mark> — en concreto, marca la sesión como autenticada **antes** de comprobar la contraseña. Si la limpieza posterior se puede evitar, hay bypass de autenticación.
 

@@ -10,7 +10,6 @@ Nota previa: "[[04 - RCE como administrador en WordPress]]"
 Nota siguiente: "[[06 - Arsenal de herramientas para WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 El WordPress de 2026 no es el del lab. Entre tu petición y el PHP suele haber un WAF de borde, un plugin de seguridad y una capa de *hardening*. Esta nota cubre las dos caras: **detectar** qué defensas hay y **evadirlas** o convivir con ellas. Es la diferencia entre un escaneo que rebota con `403` y uno que rinde en un objetivo real.
 

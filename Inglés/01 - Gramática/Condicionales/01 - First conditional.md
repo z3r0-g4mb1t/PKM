@@ -8,7 +8,6 @@ Nota previa: "[[00 - Zero conditional]]"
 Nota siguiente: "[[02 - Second conditional]]"
 Area: "[[Condicionales.base|Condicionales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *first conditional* habla de una posibilidad **real** en el futuro y su consecuencia probable</mark>.
 

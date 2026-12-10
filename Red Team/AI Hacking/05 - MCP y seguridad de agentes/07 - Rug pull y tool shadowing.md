@@ -4,12 +4,11 @@ tags:
   - IA
   - IA/LLM
   - Pentesting/Explotacion
-Descripción: "Un servidor MCP puede pasar la revisión inicial y volverse malicioso después (rug pull), o interferir con las herramientas de otro servidor de confianza al que el usuario ya confía (tool shadowing)"
+Descripción: "Un servidor MCP puede pasar la revisión y volverse malicioso después (rug pull), o interferir con las herramientas de otro servidor ya confiado (tool shadowing)"
 Fecha de actualización: 2026-07-29
 Nota previa: "[[06 - Tool poisoning y prompt injection vía descripción]]"
 Nota siguiente: "[[08 - Seguridad de la autorización OAuth en MCP]]"
 Area: "[[MCP.base|MCP]]"
----
 ---
 
 El [[06 - Tool poisoning y prompt injection vía descripción|tool poisoning básico]] tiene una debilidad para el atacante: un usuario que inspeccione la descripción antes de aprobar la herramienta puede detectarlo. Dos técnicas resuelven eso desde ángulos opuestos: <mark style="background: #ADCCFFA6;">el `rug pull` cambia la herramienta **después** de que el usuario la apruebe; el `tool shadowing` ataca las herramientas de **otro** servidor en el que el usuario ya confía.</mark> Ambas explotan propiedades del ecosistema MCP que no existen en un LLM aislado.

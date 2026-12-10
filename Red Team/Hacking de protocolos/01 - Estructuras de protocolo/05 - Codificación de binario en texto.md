@@ -9,7 +9,6 @@ Nota previa: "[[04 - Protocolos de texto y formatos estructurados]]"
 Nota siguiente: "[[06 - Identificación de estructuras con Kaitai Struct]]"
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
 ---
----
 
 Meter binario en un protocolo de texto exige codificarlo. Históricamente el motivo fue que SMTP y NNTP asumían canales de 7 bits; hoy el motivo es más prosaico: si el transporte es JSON o XML, un byte arbitrario rompería la sintaxis o los delimitadores. La cuestión relevante aquí no es cómo se codifica —eso es trivial— sino <mark style="background: #FFB86CA6;">qué hace el decodificador con entradas que no debería aceptar</mark>.
 

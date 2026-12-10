@@ -8,7 +8,6 @@ Nota previa: "[[00 - El Writing de B1 - formato y criterios]]"
 Nota siguiente: "[[02 - Part 2 - el artículo]]"
 Area: "[[Writing.base|Writing]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En la Parte 1 lees un email (normalmente de un amigo) con **cuatro notas** al margen, y tienes que responder cubriendo las cuatro</mark>. Es lo obligatorio, y lo más fácil de puntuar si sigues el molde.
 

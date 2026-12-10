@@ -9,7 +9,6 @@ Nota previa: "[[04 - Unrestricted Resource Consumption (API4)]]"
 Nota siguiente: "[[06 - Unrestricted Access to Sensitive Business Flows (API6)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 Una API es vulnerable a `BFLA` (Broken Function Level Authorization) si <mark style="background: #ADCCFFA6;">permite a usuarios sin privilegios invocar endpoints privilegiados</mark>. La diferencia con [[01 - Broken Object Level Authorization (API1)|BOLA]] es sutil pero importante:
 

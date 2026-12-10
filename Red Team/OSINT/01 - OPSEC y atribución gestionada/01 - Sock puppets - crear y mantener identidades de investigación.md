@@ -8,7 +8,6 @@ Nota previa: "[[00 - El OPSEC del investigador OSINT]]"
 Nota siguiente: "[[02 - Infraestructura de investigación - VM, red y navegador]]"
 Area: "[[OPSEC OSINT.base|OPSEC OSINT]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Un *sock puppet* es una identidad de investigación falsa, construida y mantenida para que tu actividad OSINT no apunte a ti</mark>. No es una cuenta vacía creada en cinco minutos: una cuenta sin historia la detecta cualquiera (y las plataformas la banean sola). Un sock puppet útil es **creíble y envejecido**. Aquí va el proceso completo.
 

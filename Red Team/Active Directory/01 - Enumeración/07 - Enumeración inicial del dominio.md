@@ -9,7 +9,6 @@ Nota previa: "[[06 - Reconocimiento y enumeración externa]]"
 Nota siguiente: "[[08 - Enumeración de controles de seguridad]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
----
 
 Punto de partida del *assumed breach*: una IP en la red interna, **sin credenciales todavía**. Esta fase dibuja el terreno —qué hosts hay, cuál es el `Domain Controller`, qué usuarios existen y qué se ve vulnerable— haciendo <mark style="background: #FFB8EBA6;">el menor ruido posible</mark>, porque aún no tienes nada que perder y sí una posición que quemar.
 

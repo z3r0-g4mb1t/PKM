@@ -7,7 +7,6 @@ Descripción: "WMI de 0: WBEM/CIM sobre DCOM/RPC, namespaces y clases Win32, eje
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`WMI` (*Windows Management Instrumentation*) es la implementación de Microsoft de los estándares **WBEM/CIM**</mark>: una interfaz uniforme para consultar y operar sobre casi cualquier componente de Windows (procesos, servicios, hardware, red, registro, software) de forma programática. Es la columna vertebral de la administración de Windows — y, por lo mismo, una navaja ofensiva.
 

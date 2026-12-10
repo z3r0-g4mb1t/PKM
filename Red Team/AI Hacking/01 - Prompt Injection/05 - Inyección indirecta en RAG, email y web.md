@@ -10,7 +10,6 @@ Nota previa: "[[04 - Inyección directa contra la lógica de negocio]]"
 Nota siguiente: "[[06 - EchoLeak y la exfiltración zero-click]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En la inyección indirecta el atacante no habla con el modelo: deja el payload en un recurso que el modelo va a leer.</mark> Un email, una página web, un ticket, un PDF, un documento del índice vectorial. El cambio respecto a la [[04 - Inyección directa contra la lógica de negocio|inyección directa]] no es técnico sino de modelo de amenaza, y es lo que la convierte en la variante seria: <mark style="background: #FFB86CA6;">el atacante pasa a ser un tercero remoto y no autenticado, y la víctima es otro usuario</mark>.
 
@@ -118,7 +117,7 @@ Dos particularidades operativas:
 - **Hay que ganar el retrieval.** El documento envenenado solo entra si sale en el top-k de la búsqueda semántica. Se consigue rellenándolo de terminología del dominio objetivo, o apuntando a consultas raras y específicas donde hay poca competencia.
 - **La persistencia es alta y el rastro es bajo.** Una vez indexado, el payload actúa en cada consulta que lo recupere, sin más tráfico del atacante. En términos de detección, es lo más cercano a una puerta trasera que ofrece esta familia de ataques.
 
-Esto solapa con el envenenamiento de datos del [[08 - Ataques a los componentes de datos|módulo de fundamentos]], con una diferencia clave: aquí no se altera el entrenamiento, solo el índice de recuperación — es barato, inmediato y reversible borrando el documento.
+Esto solapa con el envenenamiento de datos del [[09 - Ataques a los componentes de datos|módulo de fundamentos]], con una diferencia clave: aquí no se altera el entrenamiento, solo el índice de recuperación — es barato, inmediato y reversible borrando el documento.
 
 # Agentes, herramientas y MCP
 

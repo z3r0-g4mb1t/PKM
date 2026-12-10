@@ -9,7 +9,6 @@ Nota previa: "[[03 - Tuning del ataque]]"
 Nota siguiente: "[[05 - Bypass de protecciones web con SQLMap]]"
 Area: "[[SQLMap.base|SQLMap]]"
 ---
----
 
 La enumeración es el corazón del ataque: una vez confirmada la inyección, SQLMap automatiza lo que a mano sería [[06 - Enumeración de la base de datos|tedioso]] —recorrer `INFORMATION_SCHEMA`, volcar tablas, romper hashes—. SQLMap mantiene un mapa de consultas por DBMS (`queries.xml`) y elige automáticamente la variante adecuada: <mark style="background: #ADCCFFA6;">la consulta *inband* (resultado en la respuesta) para UNION/error-based, y la *blind* (bit a bit) para inyecciones a ciegas</mark>. Esto explica por qué la enumeración a ciegas es lenta y la UNION instantánea.
 

@@ -9,7 +9,6 @@ Nota previa: "[[06 - Identificar SQLi basada en tiempo]]"
 Nota siguiente: "[[08 - Extracción de datos time-based]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
----
 
 El oráculo temporal es conceptualmente idéntico al [[03 - Diseño del oráculo booleano|booleano]] —una función que responde `True`/`False` a una condición SQL—, pero cambia el indicador: en lugar de "¿cambió el contenido?", la pregunta es "¿tardó más de lo normal?". Cuando la inyección en el `User-Agent` no devuelve resultados ni errores, este es el único canal.
 

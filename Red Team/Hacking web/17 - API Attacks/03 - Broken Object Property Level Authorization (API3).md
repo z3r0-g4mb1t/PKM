@@ -9,7 +9,6 @@ Nota previa: "[[02 - Broken Authentication (API2)]]"
 Nota siguiente: "[[04 - Unrestricted Resource Consumption (API4)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 `BOPLA` (Broken Object Property Level Authorization) agrupa dos subclases que atacan las **propiedades** de un objeto, no el objeto entero:
 

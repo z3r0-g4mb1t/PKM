@@ -10,7 +10,6 @@ Nota previa: "[[69 - Forjado de tickets y su detección]]"
 Nota siguiente: "[[71 - Movimiento lateral, ejecución y deception]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
 ---
----
 
 Robar credenciales de la memoria es el movimiento más rentable del movimiento lateral —una sesión de DA en un servidor cualquiera expone al DA entero ([[01 - Dónde viven las credenciales en Windows]])— y, a la vez, donde el EDR vigila con más intensidad. Esta nota es la OPSEC de ese frente: cómo se detecta el acceso a LSASS y qué cambian las protecciones modernas sobre lo que de verdad puedes extraer.
 

@@ -10,7 +10,6 @@ Nota previa: "[[02-Rutas, manejadores y Express Router]]"
 Nota siguiente: "[[04-Mongoose y el patrón ODM en Express]]"
 Area: "[[Express.js.base|Express.js]]"
 ---
----
 
 Cómo se traducen las operaciones [[Operaciones CRUD, HTTP y SQL|CRUD]] a métodos HTTP en una API REST con Express, y qué **código de estado** devolver en cada respuesta.
 

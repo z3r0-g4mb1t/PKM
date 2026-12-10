@@ -9,7 +9,6 @@ Nota previa: "[[01 - Enumeración de usuarios]]"
 Nota siguiente: "[[03 - Fuerza bruta de tokens de reset]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 Con un [[01 - Enumeración de usuarios|usuario válido]] confirmado, el login depende solo de la contraseña. La mecánica de la fuerza bruta (Hydra, ffuf, wordlists) vive en [[00 - Introducción al brute forcing|Brute Forcing]]; aquí está lo específico de atacar un login real: ajustar la lista a la política y, sobre todo, **el spraying**, que es lo que de verdad compromete organizaciones.
 

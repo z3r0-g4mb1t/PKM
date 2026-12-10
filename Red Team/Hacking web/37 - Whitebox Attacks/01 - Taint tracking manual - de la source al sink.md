@@ -9,7 +9,6 @@ Nota previa: "[[00 - De whitebox pentesting a whitebox attacks]]"
 Nota siguiente: "[[02 - Variant analysis - de un bug a toda su familia]]"
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
----
 
 El **taint tracking** (análisis de contaminación) es el corazón del whitebox attack: <mark style="background: #ADCCFFA6;">seguir un dato "contaminado" (controlado por el usuario) desde donde entra hasta donde se usa peligrosamente, y determinar si en el camino se neutralizó **de forma adecuada para ese uso**</mark>. Todo bug de inyección —SQLi, XSS, RCE, LFI, SSRF, SSTI, deserialización— es, en el fondo, el mismo patrón: *source → (¿sanitizer?) → sink*. Dominar este modelo te permite encontrarlos todos con una sola disciplina mental.
 

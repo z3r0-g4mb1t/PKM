@@ -9,7 +9,6 @@ Nota previa: "[[04 - Use-after-free, double-free y confusión de tipos]]"
 Nota siguiente: "[[06 - Format strings e inyección en servicios de red]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 No hace falta corromper memoria para tumbar un servicio. Basta con que **una petición barata para el atacante sea cara para el servidor**. Es la vulnerabilidad más subestimada del catálogo: se reporta poco porque «solo» es DoS, y sin embargo es la que más veces provoca una caída no planificada durante un pentest.
 

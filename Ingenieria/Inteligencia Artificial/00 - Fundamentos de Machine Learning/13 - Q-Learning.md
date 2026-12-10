@@ -8,7 +8,6 @@ Nota previa: "[[12 - Aprendizaje por refuerzo]]"
 Nota siguiente: "[[14 - SARSA y el aprendizaje on-policy]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Q-learning` aprende, para cada par estado-acción, cuánta recompensa acumulada cabe esperar si se toma esa acción y después se sigue la política óptima.</mark> Ese número es el `Q-value`. Con la tabla completa de Q-values, la política óptima es trivial: en cada estado, elegir la acción con mayor Q.
 

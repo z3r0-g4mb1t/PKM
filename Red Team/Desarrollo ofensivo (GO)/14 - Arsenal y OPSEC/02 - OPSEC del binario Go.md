@@ -10,7 +10,6 @@ Nota previa: "[[01 - Herramientas del ecosistema Go ofensivo]]"
 Nota siguiente: ""
 Area: "[[Arsenal y OPSEC.base|Arsenal y OPSEC]]"
 ---
----
 
 El binario estático que hace a Go cómodo para tooling tiene una contrapartida: <mark style="background: #ADCCFFA6;">es grande y deja una huella muy reconocible</mark>. Un ejecutable Go se identifica como tal casi de un vistazo, y arrastra metadata que puede llevar de vuelta a quien lo compiló. Reducir esa huella —sin pretender hacerlo invisible— es la parte de OPSEC transversal a todo el proyecto.
 

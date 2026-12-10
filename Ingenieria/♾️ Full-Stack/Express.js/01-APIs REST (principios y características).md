@@ -10,7 +10,6 @@ Nota previa: "[[00-Express.js, framework y middleware]]"
 Nota siguiente: "[[02-Rutas, manejadores y Express Router]]"
 Area: "[[Express.js.base|Express.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">REST (REpresentational State Transfer) es un estilo para el intercambio y la manipulación de datos en servicios de Internet, basado en HTTP.</mark> Los datos se devuelven en formatos estandarizados, normalmente **JSON** (o XML). Su simplicidad lo ha convertido en uno de los estilos más usados de Internet.
 

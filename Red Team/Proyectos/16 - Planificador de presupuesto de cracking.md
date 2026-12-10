@@ -14,7 +14,6 @@ Dificultad: 1
 Esfuerzo: 1-2 semanas
 Lenguaje: Python
 ---
----
 
 **Nombre propuesto**: `crackbudget`
 

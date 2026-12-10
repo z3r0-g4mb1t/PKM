@@ -9,7 +9,6 @@ Nota previa: "[[05 - Bypass de protecciones web con SQLMap]]"
 Nota siguiente:
 Area: "[[SQLMap.base|SQLMap]]"
 ---
----
 
 Con privilegios suficientes, SQLMap lleva la SQLi más allá de los datos: lee y escribe ficheros del servidor y, en el mejor caso, da una shell del sistema operativo. Automatiza lo que a mano se hace en las notas de [[07 - Lectura de archivos|lectura]] y [[08 - Escritura de archivos|escritura de ficheros]], pero las mismas restricciones (privilegio `FILE`, `secure_file_priv`, ser DBA) deciden si funciona.
 

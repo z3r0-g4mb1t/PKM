@@ -9,7 +9,6 @@ Nota previa: "[[01 - Prototype Pollution server-side]]"
 Nota siguiente: "[[03 - Detección, herramientas y prevención]]"
 Area: "[[Prototype Pollution.base|Prototype Pollution]]"
 ---
----
 
 Contaminar `Object.prototype` es medio camino. El otro medio es el **gadget**: en server-side, un fragmento de Node o de una librería popular que lee una propiedad no inicializada y la lleva a un *sink* de **ejecución de código** —no a `innerHTML` como en el navegador, sino a `child_process` o al compilador de un motor de plantillas—.
 

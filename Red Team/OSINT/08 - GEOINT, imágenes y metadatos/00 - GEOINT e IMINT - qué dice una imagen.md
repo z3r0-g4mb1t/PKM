@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Metadatos y EXIF]]"
 Area: "[[GEOINT e imágenes.base|GEOINT e imágenes]]"
 ---
----
 
 Una imagen suele decir más que mil posts. <mark style="background: #ADCCFFA6;">El `GEOINT` (inteligencia geoespacial) y el `IMINT` (inteligencia de imágenes) extraen de fotos y vídeos **dónde**, **cuándo** y **qué** — a menudo sin que el autor lo pretendiera</mark>. En redes sociales, cada foto de un empleado es un candidato a geolocalización y a fuga de metadatos.
 

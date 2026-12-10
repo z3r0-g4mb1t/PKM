@@ -9,7 +9,6 @@ Nota previa: "[[04 - Enumeración de bases de datos con SQLMap]]"
 Nota siguiente: "[[06 - Explotación del sistema operativo con SQLMap]]"
 Area: "[[SQLMap.base|SQLMap]]"
 ---
----
 
 En 2026 lo raro es un objetivo **sin** protección. Un WAF, *rate limiting* o tokens anti-automatización detendrán a SQLMap si lo lanzas sin más. Esta es la fase donde más se separa el script-kiddie del profesional: SQLMap trae un arsenal de evasión, pero hay que saber elegirlo, encadenarlo y, sobre todo, observar qué bloquea el WAF para adaptarse. Es la cara automatizada de la [[05 - Bypass de caracteres comunes|evasión manual de filtros]].
 

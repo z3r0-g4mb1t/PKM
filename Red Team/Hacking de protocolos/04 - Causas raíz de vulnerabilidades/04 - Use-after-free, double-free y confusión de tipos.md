@@ -9,7 +9,6 @@ Nota previa: "[[03 - Indexación fuera de límites y expansión de datos]]"
 Nota siguiente: "[[05 - Vulnerabilidades de agotamiento de recursos]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 Los desbordamientos corrompen memoria escribiendo donde no toca. Esta familia corrompe **el estado del programa**: la memoria está intacta, lo que está mal es *cuándo* y *cómo* se usa. Es más difícil de encontrar, más difícil de diagnosticar y hoy **más frecuente que el desbordamiento clásico** — los desbordamientos llevan décadas de mitigaciones encima, y el ciclo de vida de los objetos no se puede mitigar tan fácilmente.
 

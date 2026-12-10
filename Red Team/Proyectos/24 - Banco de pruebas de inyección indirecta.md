@@ -15,7 +15,6 @@ Dificultad: 4
 Esfuerzo: 3 semanas
 Lenguaje: Python
 ---
----
 
 **Nombre propuesto**: `injectbench`
 

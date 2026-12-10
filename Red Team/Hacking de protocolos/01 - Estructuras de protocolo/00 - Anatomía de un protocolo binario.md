@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Datos de longitud variable]]"
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
 ---
----
 
 «No hay nada nuevo bajo el sol»: los protocolos binarios se construyen con un puñado muy corto de piezas, y una vez las reconoces, un protocolo desconocido deja de ser ruido. Esta nota es el catálogo — y para cada pieza, <mark style="background: #FFB86CA6;">el fallo típico que esconde</mark>, porque identificar la estructura y detectar la vulnerabilidad son el mismo ejercicio.
 

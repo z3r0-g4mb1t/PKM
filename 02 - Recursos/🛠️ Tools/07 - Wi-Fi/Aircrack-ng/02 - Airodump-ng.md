@@ -8,7 +8,6 @@ Nota previa: "[[01 - Airmon-ng]]"
 Nota siguiente: "[[03 - Airgraph-ng]]"
 Area: "[[Aircrack-ng.base|Aircrack-ng]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`airodump-ng` es el motor de reconocimiento de la suite: captura tramas 802.11 crudas, mantiene en pantalla un inventario vivo de APs y clientes, y escribe a disco tanto la captura como varios formatos estructurados</mark>. Casi todo lo demás consume lo que produce.
 

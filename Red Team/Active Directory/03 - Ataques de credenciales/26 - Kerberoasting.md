@@ -10,7 +10,6 @@ Nota previa: "[[25 - Password Spraying interno]]"
 Nota siguiente: "[[27 - AS-REP Roasting]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El Kerberoasting es, probablemente, el ataque AD con mejor relación esfuerzo/impacto</mark>: cualquier usuario de dominio autenticado —sin privilegios especiales— puede pedir un ticket de servicio (`TGS`) para cualquier cuenta con un `SPN` (Service Principal Name). Ese ticket va cifrado con el hash de la contraseña de la cuenta de servicio, así que <mark style="background: #FFB86CA6;">lo pides, te lo llevas offline y lo crackeas para recuperar la contraseña en claro</mark>. Y las cuentas de servicio suelen tener contraseñas viejas, débiles y sin caducidad — a menudo con privilegios altos.
 

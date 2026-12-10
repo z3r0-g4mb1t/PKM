@@ -9,7 +9,6 @@ Nota previa: "[[03 - PHP wrappers I - php filter y disclosure de código]]"
 Nota siguiente: "[[05 - Remote File Inclusion (RFI)]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
----
 
 Leer código es útil, pero el objetivo final es **ejecutar comandos**. Esta nota cubre las vías de RCE a través de la propia función vulnerable, sin depender de credenciales filtradas. Tres dependen de la config `allow_url_include`; la cuarta —la moderna— no necesita nada y es la que <mark style="background: #FFB86CA6;">convierte una LFI de solo lectura en RCE</mark>.
 

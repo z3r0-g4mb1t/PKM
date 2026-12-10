@@ -9,7 +9,6 @@ Nota previa: "[[07 - SQL Injection de segundo orden]]"
 Nota siguiente: "[[09 - PostgreSQL ejecución de comandos]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 Con privilegios suficientes, una SQLi en PostgreSQL permite leer y escribir ficheros del servidor —el equivalente al [[07 - Lectura de archivos|`LOAD_FILE`/`INTO OUTFILE` de MySQL]] y al [[12 - MSSQL lectura de archivos|`OPENROWSET` de MSSQL]]—. Hay dos métodos: `COPY` (simple) y *large objects* (más potente, clave para [[09 - PostgreSQL ejecución de comandos|subir un binario y lograr RCE]]). <mark style="background: #FFB8EBA6;">Las operaciones corren como el usuario del SO `postgres`</mark>, así que los permisos de ese usuario limitan el alcance.
 

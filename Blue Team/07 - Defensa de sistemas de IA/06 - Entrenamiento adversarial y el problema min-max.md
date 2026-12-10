@@ -11,7 +11,6 @@ Nota previa: "[[05 - Servicios gestionados de guardrails]]"
 Nota siguiente: "[[07 - Epsilon spread y evaluación de robustez]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 Los guardrails filtran **alrededor** del modelo. Contra [[00 - Fundamentos de la evasión de modelos|perturbaciones adversariales]] eso no sirve: la entrada maliciosa es indistinguible de una legítima. La defensa tiene que venir de dentro — **entrenar el modelo para que sea robusto**.
 
@@ -61,7 +60,7 @@ Geométricamente explica por qué produce fronteras robustas: minimizar la pérd
 
 - **Catastrophic overfitting.** El entrenamiento adversarial solo con FGSM es conocido por colapsar de golpe a mitad del entrenamiento: el modelo aprende a **enmascarar el gradiente** en lugar de a ser robusto. El resultado parece excelente frente a FGSM y cae frente a PGD o [[03 - GoodWords en caja negra con bandits|ataques de estimación de gradiente]]. Es un modo de fallo silencioso — no hay error, solo una métrica que miente.
 - **La mitigación conocida** es o bien PGD-AT directamente (más caro), o bien FGSM con **inicialización aleatoria uniforme** dentro de la bola $\epsilon$ antes del paso de gradiente, que es lo que hace viable el "FGSM rápido" sin colapso.
-- **El gradient masking es un antipatrón reconocido** por la comunidad de robustez: da falsa sensación de seguridad y se evade con transferencia o estimación del gradiente ([[04 - Detección y defensa contra la evasión|detección y defensa contra la evasión]]).
+- **El gradient masking es un antipatrón reconocido** por la comunidad de robustez: da falsa sensación de seguridad y se evade con transferencia o estimación del gradiente ([[05 - Detección y defensa contra la evasión|detección y defensa contra la evasión]]).
 
 Que el modelo del módulo aguante también I-FGSM (97,6 %) sugiere que en este caso no colapsó — MNIST es benévolo. **No hay que generalizar ese resultado**: en CIFAR-10 y arquitecturas mayores, FGSM-AT sin inicialización aleatoria falla con frecuencia.
 

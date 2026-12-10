@@ -7,7 +7,6 @@ Descripción: "NFS de 0: sistema de ficheros en red de Unix sobre ONC RPC, el mo
 Fecha de actualización: 2026-11-28
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`NFS` (*Network File System*, Sun Microsystems, 1984) permite a un cliente montar un sistema de ficheros remoto y usarlo **como si fuera local**</mark>: el directorio exportado aparece dentro del árbol del cliente y las operaciones de fichero viajan por la red de forma transparente. Cumple la misma función que [[📂🔗 SMB]] pero es el estándar del mundo **Unix/Linux**, con un protocolo totalmente distinto — un cliente NFS no habla con un servidor SMB ni al revés.
 

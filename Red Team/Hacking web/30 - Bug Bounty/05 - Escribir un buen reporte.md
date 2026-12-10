@@ -9,7 +9,6 @@ Nota previa: "[[04 - Mindset del cazador y encadenamiento de bugs]]"
 Nota siguiente: "[[06 - Ejemplos de reportes (XSS, CSRF, RCE)]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
 ---
----
 
 El reporte es el producto que cobras. Un hallazgo brillante mal documentado se paga tarde, poco o nada. <mark style="background: #ADCCFFA6;">Un reporte legible y bien formateado minimiza el tiempo de reproducción y de *triage*</mark> — y eso se traduce en cobrar antes. Ante empresas poco maduras, además, hay que **traducir el problema técnico a términos de negocio** para que entiendan el impacto real.
 

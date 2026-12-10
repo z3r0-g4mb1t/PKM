@@ -9,7 +9,6 @@ Nota previa: "[[27 - AS-REP Roasting]]"
 Nota siguiente: "[[29 - Enumeración de ACLs]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Las ACLs son el modelo de permisos de Active Directory</mark>: cada objeto del directorio —usuario, grupo, equipo, unidad organizativa, incluso el propio dominio— lleva una lista que define quién puede leerlo y, sobre todo, **quién puede modificarlo**. Cuando esos permisos están mal puestos, un usuario sin privilegios puede tener —sin saberlo— derecho a resetear la contraseña de otro, meterse en un grupo o volcar todos los hashes del dominio. <mark style="background: #FFB86CA6;">Son las autopistas de escalada que BloodHound dibuja.</mark>
 

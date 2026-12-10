@@ -9,7 +9,6 @@ Nota previa: "[[Attacking LDAP]]"
 Nota siguiente: "[[Ataque a aplicaciones conectadas a servicios]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *mass assignment* ocurre cuando un framework enlaza automáticamente los parámetros de la petición a los atributos de un objeto</mark>, sin una lista blanca. El atacante envía **campos extra** que no debería controlar y modifica atributos internos del modelo (o de la base de datos).
 

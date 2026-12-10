@@ -9,7 +9,6 @@ Nota previa: "[[02 - Taint mode - seguir el flujo de datos]]"
 Nota siguiente: 
 Area: "[[Semgrep.base|Semgrep]]"
 ---
----
 
 Semgrep produce candidatos; el engagement los convierte en hallazgos. Esta nota es el flujo operativo: <mark style="background: #ADCCFFA6;">qué se corre, en qué orden, cómo se tria la salida y dónde están los límites</mark> que obligan a volver a la lectura humana de [[02 - Code review - alcance, priorización y lectura|revisión de código]].
 

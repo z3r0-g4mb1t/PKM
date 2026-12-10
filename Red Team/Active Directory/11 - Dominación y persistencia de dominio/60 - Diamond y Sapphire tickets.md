@@ -10,7 +10,6 @@ Nota previa: "[[59 - Silver ticket]]"
 Nota siguiente: "[[61 - Persistencia de directorio]]"
 Area: "[[AD Dominación de dominio.base|Dominación de dominio]]"
 ---
----
 
 El golden ticket tiene un problema de OPSEC: se forja **de cero**, así que no hay un `AS-REQ` previo que lo justifique, y la heurística "un TGT en uso que el DC nunca emitió" lo caza. Los **diamond** y **sapphire** tickets nacen precisamente para cerrar ese hueco: parten de un TGT **legítimo** y solo manipulan su contenido. Mismo poder que el golden, mucho menos rastro.
 

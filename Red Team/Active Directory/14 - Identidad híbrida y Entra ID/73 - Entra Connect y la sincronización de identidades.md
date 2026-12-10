@@ -10,7 +10,6 @@ Nota previa: "[[72 - Identidad híbrida - el puente on-prem y la nube]]"
 Nota siguiente: "[[74 - Del on-prem a la nube]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---
----
 
 El servidor de **Entra Connect** es el corazón del puente híbrido, y entender *cómo* sincroniza la autenticación decide qué ataque usar. Son cuatro modelos, no excluyentes.
 

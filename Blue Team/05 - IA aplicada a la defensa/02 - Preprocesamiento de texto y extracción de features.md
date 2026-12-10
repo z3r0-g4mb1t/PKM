@@ -9,7 +9,6 @@ Nota previa: "[[01 - Clasificación de spam con Naive Bayes]]"
 Nota siguiente: "[[03 - Entrenamiento y evaluación del clasificador de spam]]"
 Area: "[[IA defensiva.base|IA defensiva]]"
 ---
----
 
 Un modelo no procesa texto: procesa vectores de números. <mark style="background: #ADCCFFA6;">El preprocesado normaliza el texto y la extracción de features lo convierte en una matriz numérica.</mark> Cada paso reduce ruido — y, como se verá al final, cada paso también borra información que podría delatar a un atacante.
 

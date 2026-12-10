@@ -8,7 +8,6 @@ Nota previa: "[[11 - Detección de anomalías]]"
 Nota siguiente: "[[13 - Q-Learning]]"
 Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En `reinforcement learning` (RL) un agente aprende interactuando con un entorno: ejecuta acciones, observa las consecuencias y recibe recompensas o penalizaciones.</mark> No hay dataset etiquetado ni exploración de datos estáticos — hay prueba, error y realimentación. Es el paradigma adecuado para decisiones **secuenciales**, donde cada acción condiciona las siguientes.
 

@@ -8,7 +8,6 @@ Nota previa: "[[03 - Geolocalización - el método Bellingcat]]"
 Nota siguiente:
 Area: "[[GEOINT e imágenes.base|GEOINT e imágenes]]"
 ---
----
 
 Geolocalizar responde al "dónde"; la **cronolocalización** responde al "cuándo", y el vídeo y la imagen satélite amplían ambos. Es lo que convierte "una foto en esta oficina" en "una foto en esta oficina, un martes de marzo por la tarde".
 

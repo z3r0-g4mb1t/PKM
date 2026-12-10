@@ -9,7 +9,6 @@ Nota previa: "[[01 - Decompilación de archivos Java]]"
 Nota siguiente: "[[03 - Live-debugging de aplicaciones Java]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 Con el [[01 - Decompilación de archivos Java|código decompilado]], buscar las consultas vulnerables a mano entre miles de líneas es inviable. <mark style="background: #ADCCFFA6;">Las consultas SQL son cadenas, así que se localizan con expresiones regulares</mark>. La clave es distinguir las consultas **parametrizadas** (seguras) de las que **concatenan** entrada del usuario (vulnerables).
 

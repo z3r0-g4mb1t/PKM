@@ -8,7 +8,6 @@ Nota previa: "[[04 - Identificar el IV en la captura]]"
 Nota siguiente: "[[06 - Ataque de fragmentación]]"
 Area: "[[WEP.base|WEP]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El [ARP Request Replay](https://www.aircrack-ng.org/doku.php?id=arp-request_reinjection) captura una petición ARP cifrada y la reenvía una y otra vez al AP</mark>. El AP la retransmite cada vez **con un IV nuevo**, y esa es toda la magia: se pasa de acumular unas decenas de IVs por minuto a varios cientos por segundo, sin conocer la clave.
 

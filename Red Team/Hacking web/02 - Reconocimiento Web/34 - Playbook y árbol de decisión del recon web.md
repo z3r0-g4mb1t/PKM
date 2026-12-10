@@ -6,16 +6,22 @@ tags:
   - Fuzzing
   - Tipo/Introduccion
 Descripción: "Mapa operativo de toda la fase de recon web: qué hacer siempre y, según lo que obtengas, por dónde seguir — un árbol de decisión enlazado para usar ante un objetivo real"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-08
 Nota previa: "[[33 - Scope, programa y gestión de datos de recon]]"
 Nota siguiente:
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
----
 ---
 
 Las notas de este sub-tema explican cada técnica a fondo. Esta es la **capa que faltaba**: el mapa que dice, ante una web real, <mark style="background: #ADCCFFA6;">qué hacer **siempre** y por dónde seguir **según lo que vas obteniendo**</mark>. Tenla abierta durante un bounty o un pentest — se lee en 5 minutos. El árbol visual y **clicable** vive en el lienzo [[Mapa de decisión del recon web.canvas|Mapa de decisión del recon web]]; debajo va el mismo flujo como diagrama + checklist enlazada.
 
 ![[Mapa de decisión del recon web.canvas]]
+
+> [!tip]+ Cómo usar el lienzo
+> - **Entra por la zona 0 y elige tu tipo de scope**: cada uno entra al flujo por una zona distinta — *wildcard* → zona 1 (amplitud máxima), apex/lista de hosts o rango IP/ASN → zona 3, una sola app → zona 4.
+> - La **columna izquierda (cian)** de cada zona es lo que se hace siempre, de arriba abajo; a la derecha cuelgan los **desvíos**, y la flecha dice la condición que los dispara.
+> - **Colores**: amarillo = decisión · naranja = acción condicional · verde = salida o puente a otra área del vault · rojo = trampa, fuera de scope o no-hacer · morado = transversal (scope, datos, defensas, recon continuo) · sin color = **hueco** (nota pendiente).
+> - Cada nodo da **técnica + herramienta + flag clave + enlace**. El comando completo y el porqué viven en la nota enlazada: el lienzo te orienta, no te sustituye la lectura.
+> - A la izquierda corren los transversales: leyenda, recon continuo, **defensas (síntoma → contramedida)** y los errores que hay que descartar antes de reportar.
 
 > [!info]+ Cómo leer este mapa
 > No es una receta lineal que se ejecuta de arriba abajo una sola vez. <mark style="background: #8000E1A6;">El recon es un **embudo** —de lo ancho y barato a lo estrecho y caro— y, a la vez, un **bucle**</mark>: cada host, subdominio o parámetro nuevo reinicia las etapas sobre un objetivo más pequeño. Dos tensiones lo gobiernan todo:
@@ -26,42 +32,60 @@ Las notas de este sub-tema explican cada técnica a fondo. Esta es la **capa que
 
 ```mermaid
 flowchart TD
-  S["0 · Scope y semilla"] --> DOM["1 · Inteligencia de dominio<br/>WHOIS/RDAP · DNS · ASN"]
-  DOM --> AXFR{"¿AXFR abierto?"}
-  AXFR -->|sí| WIN["Jackpot: la zona entera"]
-  AXFR -->|no| EXP["2 · Expansión de superficie<br/>subs · vhosts · cloud"]
-  WIN --> EXP
-  EXP --> RES["3 · Resolución + sondeo<br/>dnsx y luego httpx"]
-  RES --> MANY{"¿cientos de hosts?"}
-  MANY -->|sí| SHOT["Screenshot a escala"]
-  MANY -->|no| CHAR["4 · Caracterización<br/>fingerprint · WAF · JS"]
-  SHOT --> CHAR
+  S["0 · Scope y reglas"] --> T{"¿Tipo de scope?"}
+  T -->|wildcard| DOM["1 · Inteligencia de dominio<br/>RDAP · ASN · DNS · AXFR / DNSSEC"]
+  T -->|"apex / lista · IP / ASN"| RES
+  T -->|app única| CHAR
+  DOM --> EXP["2 · Expansión<br/>pasivo → brute → permutación → TLS → vhosts"]
+  EXP --> TK{"¿CNAME colgante?"}
+  TK -->|sí| TKO["Subdomain takeover"]
+  TK -->|no| RES["3 · Resolución y propiedad<br/>dnsx → cdncheck / asnmap"]
+  RES --> OWN{"¿De quién es la IP?"}
+  OWN -->|tercero| NO["No tocar"]
+  OWN -->|"propia / CDN"| PROBE["naabu → httpx"]
+  PROBE --> MANY{"¿cientos de hosts?"}
+  MANY -->|sí| SHOT["Tría visual"]
+  MANY -->|no| CHAR
+  SHOT --> CHAR["4 · Caracterización<br/>fingerprint · WAF · crawling · JS · histórico"]
   CHAR --> WAF{"¿CDN / WAF delante?"}
-  WAF -->|sí| ORIG["Origen real + evasión"]
-  WAF -->|no| DISC["5 · Descubrimiento forzado<br/>dirs · params · vhosts · API"]
-  ORIG --> DISC
-  DISC --> C40{"¿403/401 en ruta útil?"}
-  C40 -->|sí| BYP["Bypass 40x"]
-  C40 -->|no| SCAN["6 · Escaneo dirigido<br/>nuclei"]
-  BYP --> SCAN
-  SCAN --> VAL["7 · Validación<br/>PoC de impacto mínimo"]
-  VAL --> EXPL["→ Explotación"]
+  WAF -->|sí| ORIG["Origen real"]
+  WAF -->|no| DISC
+  ORIG --> DISC["5 · Descubrimiento forzado<br/>dirs · params · API · vhosts"]
+  DISC --> CODE{"¿Qué devuelve la ruta?"}
+  CODE -->|"403 / 401"| BYP["Bypass 40x"]
+  CODE -->|"429 / bloqueo"| DEF["Defensas: ritmo o huella"]
+  CODE -->|"200 · 301 · 405 · 500"| SCAN
+  BYP --> SCAN["6 · nuclei dirigido"]
+  SCAN --> VAL["7 · Validación + PoC mínimo"]
+  VAL --> EXPL["→ Reporte o explotación"]
 ```
 
 # 0 · El scope manda (antes de nada)
 
 Nada activo hasta tener claro **qué puedes tocar**. Un `port scan`, un brute-force de subdominios o un `nuclei` contra un activo fuera de alcance viola el contrato o las reglas del programa — y te puede costar el pago o el acceso. Lee el scope, distingue `*.wildcard` de un apex concreto, anota las exclusiones, y comprueba la titularidad de IPs/buckets antes de creerlos del objetivo. Detalle y organización de datos en [[33 - Scope, programa y gestión de datos de recon]].
 
+El **tipo de scope decide por dónde entras** al flujo:
+
+| Scope | Qué cambia | Entras por |
+| - | - | - |
+| *Wildcard* (`*.target.com`) | El recon es el juego: amplitud máxima | 1 · Inteligencia de dominio |
+| Apex o lista de hosts | Solo lo listado; un subdominio nuevo **no** está en scope salvo que el programa lo diga | 3 · Resolución, sobre la lista |
+| Rango IP / ASN (pentest externo) | De IPs a nombres: `dnsx -ptr`, `tlsx -san` | 3 · Puertos |
+| Una app o URL | Profundidad, no amplitud; recon autenticado | 4 · Caracterización |
+
 # Siempre, en todo objetivo (las invariantes)
 
 Esto se hace en **todos** los objetivos, pase lo que pase:
 
 - [ ] **Scope fijado y releído** — wildcard vs apex vs exclusiones claras → [[33 - Scope, programa y gestión de datos de recon|scope]]
+- [ ] **Tráfico identificado y ritmo bajo** — `X-Bug-Bounty` si el programa lo pide, User-Agent propio, `httpx -rl`/`ffuf -rate` desde el principio → [[27 - Evasión en recon y fuzzing]]
 - [ ] **WHOIS/RDAP + DNS** (`A`/`AAAA`/`MX`/`NS`/`TXT`/`CNAME`) + **ASN** del objetivo → [[01 - WHOIS]] · [[02 - DNS - fundamentos]] · [[03 - Enumeración DNS con dig]]
 - [ ] **AXFR** probado en cada `NS` — barato, y a veces vuelca la zona entera → [[04 - Transferencias de zona DNS]]
-- [ ] Subdominios **pasivo antes que activo**: CT logs + `subfinder`/`amass` → [[07 - Certificate Transparency logs]] · [[05 - Enumeración de subdominios]]
+- [ ] Subdominios **pasivo antes que activo**: CT logs + `subfinder -all` / `amass enum -d` (pasivo por defecto en v5) → [[07 - Certificate Transparency logs]] · [[05 - Enumeración de subdominios]]
 - [ ] **Resolver** (`dnsx`) y **sondear HTTP** (`httpx`) la lista — no se fuzzean hosts muertos → [[06 - Fuerza bruta de subdominios]]
+- [ ] **Partir por titularidad antes de escanear puertos** (`cdncheck`/`asnmap`): rango propio → escaneo completo; CDN → solo 80/443; tercero → no se toca → [[03 - asnmap y cdncheck - superficie por ASN y detección de CDN]]
 - [ ] **Fingerprint + detectar WAF** (`wafw00f`) desde el minuto uno → [[09 - Fingerprinting web]]
+- [ ] **Lo que el sitio regala** antes de fuzzear: `robots.txt`, `sitemap.xml`, `/.well-known/`, URLs históricas (`gau`/`waymore`) → [[10 - Crawling web]] · [[13 - Web Archives]]
 - [ ] **Guardarlo y versionarlo todo** (`anew`, diffing) para recon continuo → [[14 - Automatización del recon]] · [[33 - Scope, programa y gestión de datos de recon|datos]]
 - [ ] **Autocalibrar el fuzzing** (`ffuf -ac`) para no ahogarte en *soft-404* → [[21 - Filtrado de la salida de fuzzing]]
 
@@ -72,6 +96,9 @@ La parte que de verdad te orienta ante la web real. Si ves la señal de la izqui
 ## Inteligencia de dominio y expansión
 
 - **`AXFR` responde** → vuelca la zona entera; tienes todo el inventario sin adivinar nada → [[04 - Transferencias de zona DNS]].
+- **`AXFR` cerrado pero zona firmada con DNSSEC** → con `NSEC` la recorres entera (`ldns-walk`); con `NSEC3` recoges los hashes y los crackeas offline (`nsec3map` + `hashcat -m 8300`) → [[04 - Transferencias de zona DNS]].
+- **Scope de organización** (varios dominios raíz) → recon horizontal: filiales, adquisiciones y certificados por organización; cada raíz nueva, contra el scope → [[03 - Cadena de suministro, filiales y M&A]].
+- **Un nombre aleatorio resuelve** (*wildcard* DNS) → filtra con `dnsx -wd`/`puredns` antes de fiarte de nada, o te ahogas en falsos positivos → [[02 - alterx y dnsx - permutación y resolución masiva]].
 - **Registros `TXT`/`SPF`/`DMARC`** → delatan qué SaaS y proveedores de correo usa (phishing dirigido); además <mark style="background: #FFB8EBA6;">el correo rara vez pasa por el CDN</mark>, así que el `MX` suele apuntar al rango real → [[02 - DNS - fundamentos]] · [[28 - Origen real tras WAF, CDN y balanceadores|origen vía MX]].
 - **`CNAME` colgante** hacia un servicio externo dado de baja → posible **subdomain takeover**; <mark style="background: #FF5582A6;">verifica el fingerprint del proveedor (`can-i-take-over-xyz`) antes de reportar</mark> — no todo CNAME colgante es reclamable → [[05 - Enumeración de subdominios]].
 - **Empresa con rango IP/ASN propio** (banca, telco, on-prem) → escanea el CIDR entero. **En cloud el ASN es del proveedor** (AWS/GCP/Azure), no del objetivo: no sirve, pivota por certificado/favicon → [[01 - WHOIS]] · [[25 - Cloud asset recon]].
@@ -83,6 +110,9 @@ La parte que de verdad te orienta ante la web real. Si ves la señal de la izqui
 - **SPA o mucho JavaScript** → extrae rutas de API y secretos del JS (`jsluice`, *source maps*); es superficie que <mark style="background: #FFB86CA6;">ningún crawler de HTML ve</mark> → [[29 - Recon de JavaScript]].
 - **`software + versión` identificados** → `searchsploit` / base de `CVE` / `nuclei -as`; prioriza lo viejo y olvidado → [[09 - Fingerprinting web]] · [[26 - Escaneo dirigido con nuclei]].
 - **WAF detectado** → ajusta ritmo y huella de la petición desde ya; no concluyas "no es vulnerable" cuando en realidad el WAF bloquea → [[27 - Evasión en recon y fuzzing]].
+- **Puertos no-HTTP abiertos** (SSH, SMB, BBDD…) → sal del recon web y enumera el servicio → [[03 - Enumeración de servicios y versiones]] · [[Footprinting.base|Footprinting]].
+- **`/.well-known/openid-configuration`** → te sirven endpoints, `jwks_uri` y algoritmos de OAuth/OIDC en un JSON → [[15 - OpenID Connect (OIDC) - de OAuth a la identidad federada]].
+- **Login o cuentas de prueba** → media superficie vive tras la autenticación: crawlea con sesión y compara roles (nota pendiente: [[35 - Recon autenticado y mapeo de la aplicación]]).
 
 ## Descubrimiento forzado (fuzzing)
 
@@ -91,13 +121,21 @@ La parte que de verdad te orienta ante la web real. Si ves la señal de la izqui
 - **Directorio nuevo** → fuzzéalo por dentro (recursión **acotada**) y busca backups del fichero que ya conoces (`.bak`/`.old`/`~`/`.swp`) → [[18 - Fuzzing recursivo]] · [[17 - Fuzzing de directorios y archivos]].
 - **Parámetro que cambia la respuesta** (tamaño/palabras/tiempo) → punto de inyección o de lógica; pásalo a explotación → [[19 - Fuzzing de parámetros y valores]].
 - **`/swagger.json` · `/graphql` con introspección · `.git/` · `.js.map`** → código y endpoints servidos en bandeja, sin adivinar → [[23 - APIs web e identificación de endpoints]] · [[17 - Fuzzing de directorios y archivos]].
+- **Cabecera o parámetro *unkeyed* que cambia la respuesta** (`param-miner`) → candidato a envenenamiento de caché → [[01 - Introducción a Web Cache Poisoning]].
+- **GraphQL con la introspección desactivada** → identifica el motor (`graphw00f`) y reconstruye el esquema con `clairvoyance` → [[00 - Introducción a GraphQL]].
 - **Objetivo ya muy fuzzeado por otros** → construye una **wordlist a medida** del propio target (Wayback + JS + `cewl`) para encontrar lo que las listas genéricas no cubren → [[30 - Wordlists a medida]].
 
 ## Cuando hay defensas (WAF / CDN / rate-limit)
 
-- **`429 Too Many Requests`** → baja ritmo y añade *jitter*, o rota IP (`fireprox`/`OmniProx`) / cabeceras `X-Forwarded-For` → [[27 - Evasión en recon y fuzzing]].
+- **Antes de evadir, mira las reglas**: si el programa no permite ritmo alto ni evasión, baja el ritmo y acepta que tarde — un baneo te deja sin objetivo y saltarte las reglas, sin pago.
+- **`429 Too Many Requests`** → baja ritmo y añade *jitter*, o rota IP (`OmniProx`, `axiom`; `fireprox` está abandonado y choca con la política de uso aceptable de AWS) → [[27 - Evasión en recon y fuzzing]].
 - **`403`/`406` del WAF a tus payloads** → cambia la **huella** de la petición (User-Agent realista, codificación), no el volumen → [[27 - Evasión en recon y fuzzing]].
 - **Todo pasa por Cloudflare/Akamai** → busca el **origen real** (histórico DNS, certificado, favicon, `MX`, `SSRF`) y hazlo irrelevante — no hay payload que evadir si llegas directo → [[28 - Origen real tras WAF, CDN y balanceadores]].
+
+> [!info]+ Huecos del mapa (notas pendientes)
+> Dos pasos reales del recon que el vault todavía no desarrolla; en el lienzo salen **sin color**:
+> - [[35 - Recon autenticado y mapeo de la aplicación]] — crawling con sesión, matriz de roles y mapeo de funcionalidad tras el login.
+> - [[36 - Recon de aplicaciones móviles]] — APK/IPA como fuente de endpoints, hosts y secretos que la web no expone (de momento, [[12 - Proxying de apps móviles]]).
 
 # Errores que queman
 

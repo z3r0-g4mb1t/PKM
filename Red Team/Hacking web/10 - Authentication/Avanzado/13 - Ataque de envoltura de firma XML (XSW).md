@@ -10,7 +10,6 @@ Nota previa: "[[12 - Ataque de exclusión de firma SAML]]"
 Nota siguiente: "[[14 - Vulnerabilidades adicionales y herramientas SAML]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 El ataque SAML más sofisticado, y el que funciona aunque el SP **sí** exija una firma válida. <mark style="background: #ADCCFFA6;">El `XML Signature Wrapping` (XSW) crea una discrepancia entre la lógica que **verifica** la firma y la lógica que **lee** los datos de autenticación.</mark> El verificador valida la assertion firmada y legítima; la aplicación lee una assertion distinta, inyectada y sin firmar, que tú controlas.
 

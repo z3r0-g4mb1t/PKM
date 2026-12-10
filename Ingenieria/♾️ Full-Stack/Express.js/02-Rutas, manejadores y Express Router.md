@@ -10,7 +10,6 @@ Nota previa: "[[01-APIs REST (principios y características)]]"
 Nota siguiente: "[[03-CRUD, métodos HTTP y códigos de estado]]"
 Area: "[[Express.js.base|Express.js]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El *routing* (direccionamiento) es la definición de los puntos finales o *endpoints* de la aplicación y de cómo responden a las solicitudes HTTP del cliente</mark>, mediante una función **manejadora** que procesa la petición y construye la respuesta.
 

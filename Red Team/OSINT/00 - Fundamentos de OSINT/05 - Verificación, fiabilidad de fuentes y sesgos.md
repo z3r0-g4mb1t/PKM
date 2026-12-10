@@ -8,7 +8,6 @@ Nota previa: "[[04 - Marco legal y ético del OSINT]]"
 Nota siguiente:
 Area: "[[Fundamentos OSINT.base|Fundamentos OSINT]]"
 ---
----
 
 El OSINT falla no por falta de datos, sino por **datos falsos tratados como ciertos**. Un dossier impecable construido sobre un dato envenenado lleva a un ataque fallido —o peor, a un *honeypot*—. Esta nota es la higiene que separa la inteligencia de la especulación.
 

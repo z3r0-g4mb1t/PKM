@@ -9,7 +9,6 @@ Nota previa: "[[01 - Datos de longitud variable]]"
 Nota siguiente: "[[03 - Formatos binarios estructurados]]"
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
 ---
----
 
 Un protocolo que solo transporta un tipo de mensaje es un juguete. En cuanto necesita mandar cosas distintas —credenciales, un mensaje, un fichero, un *keep-alive*— hace falta una forma de decir **qué** viene, **cuánto** ocupa y **dónde** están los datos. Esa forma es el patrón **TLV**.
 

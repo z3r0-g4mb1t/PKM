@@ -10,7 +10,6 @@ Nota previa: "[[04 - Content Security Policy (CSP)]]"
 Nota siguiente: "[[06 - Evasión de filtros XSS y ofuscación]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 Que una aplicación tenga [[04 - Content Security Policy (CSP)|CSP]] no significa que esté protegida. <mark style="background: #FFB86CA6;">Una CSP débil se sortea, y evaluar la política en busca de huecos es parte del trabajo ante cualquier XSS bloqueado</mark>. El bypass depende de la política concreta; estas son las familias que cubren la mayoría de casos reales.
 

@@ -9,7 +9,6 @@ Nota previa: "[[05 - Matching y filtrado de resultados]]"
 Nota siguiente: "[[07 - WAF, evasión y arsenal complementario]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
----
 
 Los flags que convierten `ffuf` de "rápido y ruidoso" en "controlado y encajable en un flujo real": velocidad regulada, peticiones complejas desde Burp, proxy y salida reutilizable.
 

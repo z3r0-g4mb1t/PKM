@@ -9,7 +9,6 @@ Nota previa: "[[00 - Clientes DNS con miekg-dns]]"
 Nota siguiente: "[[02 - Escribir un servidor DNS]]"
 Area: "[[DNS.base|DNS]]"
 ---
----
 
 La utilidad estrella del capítulo: adivinar los subdominios de un objetivo a partir de un diccionario. <mark style="background: #FFB86CA6;">Cuantos más subdominios conozcas, más superficie de ataque tienes</mark> — un `vpn.`, `dev.`, `jenkins.` o `mail.` puede ser la puerta de entrada. El libro hace fuerza bruta pura; aquí la modernizamos con `errgroup`, tapamos dos agujeros que el libro deja (wildcard y metodología) y la situamos en el enfoque de recon de 2026.
 

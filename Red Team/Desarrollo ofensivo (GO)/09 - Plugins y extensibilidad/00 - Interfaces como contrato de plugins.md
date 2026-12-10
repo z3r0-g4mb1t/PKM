@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - El sistema de plugins nativo de Go]]"
 Area: "[[Plugins y extensibilidad.base|Plugins y extensibilidad]]"
 ---
----
 
 Muchas herramientas de seguridad se construyen como **frameworks**: un núcleo estable y una capa de plugins que crece sin reescribir el core. Es lo que ha mantenido vivo a Metasploit ([[00 - Introducción a Metasploit]]) y lo que hace Nessus con sus *signature checks* ([[00 - Introducción a Nessus]]). En Go, el mecanismo que hace esto posible no es el paquete `plugin` — es la **interfaz**. Entender el contrato antes que el mecanismo de carga es lo que separa un framework limpio de un amasijo de `if`.
 

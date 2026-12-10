@@ -14,7 +14,6 @@ Estado: Idea
 Dificultad: 5
 Esfuerzo: 5-6 semanas
 ---
----
 
 **Nombre propuesto**: `perturbo`
 
@@ -58,7 +57,7 @@ Una herramienta que evalúa la robustez de un clasificador tratándolo como lo q
 - **Cada consulta deja rastro.** El clasificador del cliente registra las peticiones, y un barrido adversarial es perfectamente visible en sus logs. La cadencia tiene que ser un parámetro de primera clase y el informe debe reconocer la huella que ha generado —el mismo criterio de sigilo que el resto del catálogo—.
 - **El dominio manda sobre el ataque.** Un clasificador de imágenes admite perturbaciones L∞ imperceptibles; uno de texto o de ficheros tiene restricciones de validez —el ejemplo tiene que seguir siendo un correo que parsea, un documento que abre— que un ataque pensado para imágenes ignora. El motor debe operar en el espacio de entrada real del dominio, no en un tensor abstracto.
 - **La transferibilidad es una trampa.** Un ejemplo que evade un *substitute* entrenado por ti puede no evadir el objetivo real. Por eso el ataque es *query-based* contra el oráculo verdadero, no *transfer-based* contra una copia que quizá no se le parece.
-- **Doble uso limpio y vendible.** El mismo informe le dice al equipo que entrena el clasificador dónde está su margen de robustez y cuánto sube con entrenamiento adversarial. Es el cierre natural con la cara defensiva de [[04 - Detección y defensa contra la evasión]].
+- **Doble uso limpio y vendible.** El mismo informe le dice al equipo que entrena el clasificador dónde está su margen de robustez y cuánto sube con entrenamiento adversarial. Es el cierre natural con la cara defensiva de [[05 - Detección y defensa contra la evasión]].
 
 # Fuera de alcance
 
@@ -70,7 +69,7 @@ Cuando, contra un clasificador propio expuesto por API con límite de tasa, evad
 
 # Conexiones en el vault
 
-El marco conceptual es [[00 - Fundamentos de la evasión de modelos]], y el principio operativo —caja negra igual a exploración con presupuesto de consultas— es exactamente el de [[03 - GoodWords en caja negra con bandits]]. El ε que reporta se define en [[01 - Normas Lp y el presupuesto de perturbación]]; el gradiente que `perturbo` **no** tiene, en [[00 - Ataques de primer orden y el papel del gradiente]]; y el modo disperso, en [[00 - Fundamentos de los ataques dispersos y la norma L0]]. La cara defensiva cierra en [[04 - Detección y defensa contra la evasión]] y el resto de utillaje en [[05 - Arsenal para la evasión de modelos]].
+El marco conceptual es [[00 - Fundamentos de la evasión de modelos]], y el principio operativo —caja negra igual a exploración con presupuesto de consultas— es exactamente el de [[03 - GoodWords en caja negra con bandits]]. El ε que reporta se define en [[01 - Normas Lp y el presupuesto de perturbación]]; el gradiente que `perturbo` **no** tiene, en [[00 - Ataques de primer orden y el papel del gradiente]]; y el modo disperso, en [[00 - Fundamentos de los ataques dispersos y la norma L0]]. La cara defensiva cierra en [[05 - Detección y defensa contra la evasión]] y el resto de utillaje en [[06 - Arsenal para la evasión de modelos]].
 
 > [!info]+ Fuentes
 > - Andriushchenko et al., [*Square Attack — a query-efficient black-box adversarial attack via random search*](https://arxiv.org/abs/1912.00049), ECCV 2020 — ataque *score-based* sin gradientes, hoy parte de AutoAttack (consultado 2026-08-04).

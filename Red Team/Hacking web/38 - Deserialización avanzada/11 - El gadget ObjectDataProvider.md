@@ -8,7 +8,6 @@ Nota previa: "[[10 - Identificar y depurar deserialización en .NET]]"
 Nota siguiente: "[[12 - El gadget TypeConfuseDelegate y BinaryFormatter]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 `ObjectDataProvider` es el gadget que conviene aprender primero en .NET porque es el más versátil: <mark style="background: #FFB86CA6;">permite invocar **cualquier método** de cualquier tipo con los argumentos que quieras</mark>, y encaja con casi todos los formatters que aceptan tipo en el dato. Si en Java el gadget estrella es `TemplatesImpl`, en .NET es éste.
 

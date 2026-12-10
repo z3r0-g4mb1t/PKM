@@ -4,11 +4,10 @@ tags:
   - Bug-Bounty
   - Pentesting/Enumeracion
 Descripción: "El módulo original no cubre la parte que más determina el éxito en bug bounty: el recon"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-08
 Nota previa: "[[01 - Reglas, legalidad y conducta]]"
 Nota siguiente: "[[03 - Metodología de caza - mapear y atacar la aplicación]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
----
 ---
 
 El módulo original no cubre la parte que más determina el éxito en bug bounty: el **recon**. En un scope amplio (`*.dominio.com`), <mark style="background: #FFB86CA6;">el que encuentra más superficie de ataque encuentra más bugs</mark>. La metodología de referencia es *The Bug Hunter's Methodology* (TBHM) de Jason Haddix: **descubrir activos → descubrir contenido → identificar vulnerabilidades**.
@@ -24,9 +23,9 @@ El módulo original no cubre la parte que más determina el éxito en bug bounty
 | Descubrimiento de contenido | `ffuf`, `feroxbuster`, `katana`, `gau`, `waybackurls`, `waymore` | Directorios, endpoints y URLs históricas |
 | Análisis de JS | `LinkFinder`, `getJS`, `nuclei` | Endpoints y secretos ocultos en JavaScript |
 | Identificación de vulns | `nuclei`, Burp/Caido | Plantillas de CVE + testing manual |
-| Triaje visual | `gowitness`, `aquatone` | Screenshots masivos para priorizar |
+| Triaje visual | `gowitness`, `EyeWitness`, `httpx -ss` | Screenshots masivos para priorizar (ver [[32 - Recon visual a escala]]) |
 
-La mayoría del ecosistema moderno es de [**ProjectDiscovery**](https://github.com/projectdiscovery) (`subfinder`, `httpx`, `dnsx`, `naabu`, `katana`, `nuclei`) y de [**tomnomnom**](https://github.com/tomnomnom) (`waybackurls`, `assetfinder`, `gf`). Ojo con las guías antiguas: <mark style="background: #FFB8EBA6;">`aquatone` y `EyeWitness` están prácticamente **sin mantener**</mark> — para screenshots masivos usa `gowitness` (o los templates *headless* de `nuclei`).
+La mayoría del ecosistema moderno es de [**ProjectDiscovery**](https://github.com/projectdiscovery) (`subfinder`, `httpx`, `dnsx`, `naabu`, `katana`, `nuclei`) y de [**tomnomnom**](https://github.com/tomnomnom) (`waybackurls`, `assetfinder`, `gf`). Ojo con las guías antiguas: <mark style="background: #FFB8EBA6;">`aquatone` está **archivado y sin mantener**</mark> — para screenshots masivos usa `gowitness` (o `httpx -ss` y los templates *headless* de `nuclei`). `EyeWitness` sigue vivo ([repo con commits recientes](https://github.com/RedSiege/EyeWitness), aunque la última versión etiquetada es de 2023) y es buena alternativa cuando quieres su informe HTML agrupado por categoría.
 
 # El one-liner que lo encadena
 

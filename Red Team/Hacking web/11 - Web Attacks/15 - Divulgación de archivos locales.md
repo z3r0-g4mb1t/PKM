@@ -9,7 +9,6 @@ Nota previa: "[[14 - Introducción a XXE]]"
 Nota siguiente: "[[16 - XXE a RCE, SSRF y DoS]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 El ataque XXE base: definir una entidad externa que apunte a un fichero local y lograr que su contenido se **refleje** en la respuesta. Es la explotación más directa y la que más rendimiento da en un pentest (leer configs, claves, código fuente).
 
@@ -57,7 +56,7 @@ Esto permite leer configs con contraseñas, claves `id_rsa` de SSH, etc. Las mis
 
 # Leer el código fuente (`php://filter`)
 
-Leer código fuente convierte una caja negra en un [[Whitebox]] parcial (secretos, claves de API, más vulnerabilidades). Pero un intento directo sobre `index.php` **falla**: si el fichero contiene caracteres especiales de XML (`<`, `>`, `&`) o datos binarios, <mark style="background: #FFB8EBA6;">rompe el formato y la entidad no se resuelve</mark>.
+Leer código fuente convierte una caja negra en un [[Whitebox Pentesting.base|whitebox pentesting]] parcial (secretos, claves de API, más vulnerabilidades). Pero un intento directo sobre `index.php` **falla**: si el fichero contiene caracteres especiales de XML (`<`, `>`, `&`) o datos binarios, <mark style="background: #FFB8EBA6;">rompe el formato y la entidad no se resuelve</mark>.
 
 La solución en PHP: el wrapper `php://filter` con el encoder `convert.base64-encode`. El `base64` resultante no contiene caracteres que rompan el XML:
 

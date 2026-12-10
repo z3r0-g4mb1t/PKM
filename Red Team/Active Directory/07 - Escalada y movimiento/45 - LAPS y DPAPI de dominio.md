@@ -10,7 +10,6 @@ Nota previa: "[[44 - Movimiento lateral]]"
 Nota siguiente: "[[46 - El problema Double Hop de Kerberos]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
----
 
 Dos técnicas de *credential access* que viven **dentro de AD** y alimentan el movimiento lateral: leer la contraseña de admin local que LAPS guarda en el directorio, y recuperar la clave con la que el dominio puede descifrar los secretos DPAPI de cualquier usuario. Las dos convierten un privilegio de lectura o de Domain Admin en un botín de credenciales enorme.
 

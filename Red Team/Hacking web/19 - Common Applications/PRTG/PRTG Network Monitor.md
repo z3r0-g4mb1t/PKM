@@ -9,7 +9,6 @@ Nota previa: "[[01 - Ataques a Splunk]]"
 Nota siguiente: "[[00 - Enumeración y ataques a osTicket]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">PRTG Network Monitor (Paessler) es un sistema de monitorización de red *agentless*</mark>, en Delphi, con interfaz web en el **puerto 8080**. Corre como `SYSTEM` en Windows → un RCE aquí es un foothold privilegiado. Aparece sobre todo en interno (la box **Netmon** de HTB lo ilustra).
 

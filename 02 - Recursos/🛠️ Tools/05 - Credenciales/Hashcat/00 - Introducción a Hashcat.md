@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Ataques avanzados y optimización con Hashcat]]"
 Area: "[[Hashcat.base|Hashcat]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`Hashcat` es el *password cracker* más rápido, acelerado por `GPU` (OpenCL/CUDA)</mark>. Donde [[00 - Introducción a John the Ripper|John]] brilla por versatilidad, Hashcat lo hace por velocidad bruta: con una GPU decente prueba miles de millones de candidatos por segundo contra hashes rápidos. Es el estándar para volúmenes grandes y ataques de máscara.
 

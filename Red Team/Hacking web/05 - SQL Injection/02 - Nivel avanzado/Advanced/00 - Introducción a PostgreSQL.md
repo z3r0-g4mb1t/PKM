@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Decompilación de archivos Java]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
----
 
 El módulo de SQLi avanzado explora técnicas modernas (error-based, second-order, bypass de filtros) y ataques específicos de **PostgreSQL**, todo desde un enfoque **white-box**: tenemos acceso al código (o al binario) de la aplicación. PostgreSQL es el tercer motor del path, tras [[🐬 MySQL|MySQL]] y [[00 - Introducción a MSSQL|MSSQL]]; conocer su dialecto cierra el trío de motores que cubren casi toda la web.
 

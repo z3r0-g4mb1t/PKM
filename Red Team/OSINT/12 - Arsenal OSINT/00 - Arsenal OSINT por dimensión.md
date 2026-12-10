@@ -8,7 +8,6 @@ Nota previa:
 Nota siguiente: "[[01 - Estado del ecosistema OSINT en 2026]]"
 Area: "[[Arsenal OSINT.base|Arsenal OSINT]]"
 ---
----
 
 Referencia rápida del arsenal OSINT, organizado por dimensión. Cada herramienta se **enseña** en su nota (columna "Dónde"); esto es el índice para "¿qué cojo para esto?". El [[01 - Estado del ecosistema OSINT en 2026|estado de cada tool]] (viva/muerta/cambiada) va en la nota siguiente.
 

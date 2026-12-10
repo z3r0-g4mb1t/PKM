@@ -8,7 +8,6 @@ Nota previa: "[[03 - Commons-Collections paso a paso]]"
 Nota siguiente: "[[05 - JNDI injection y la familia Log4Shell]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
----
 
 `Runtime.exec` es el sink ruidoso: lo vigila cualquier blacklist y no da un shell real (sin pipes ni redirecciones). El sink que usa un atacante serio es **`TemplatesImpl`**, porque <mark style="background: #FFB86CA6;">no ejecuta un comando: carga e instancia bytecode Java arbitrario dentro del proceso</mark>. Es Java puro ejecutándose en la JVM, con control total y sin la firma `exec`.
 

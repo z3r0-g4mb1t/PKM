@@ -108,7 +108,7 @@ Modificar pesos al azar solo degrada el rendimiento; conseguir una desviación *
 
 - Como **checklist de cobertura** al definir el alcance: para cada riesgo, ¿aplica a este sistema?, ¿qué habría que probar?, ¿está dentro del alcance?
 - Como **vocabulario compartido** en el informe, indicando su estado de borrador.
-- **No** como taxonomía de clasificación fina de hallazgos: los solapamientos entre `ML02`/`ML08`/`ML10` y entre `ML06`/`ML07` producen clasificaciones discutibles. Para eso, `NIST AI 100-2e2025` y [[05 - MITRE ATLAS y NIST AI RMF]] son mejores.
+- **No** como taxonomía de clasificación fina de hallazgos: los solapamientos entre `ML02`/`ML08`/`ML10` y entre `ML06`/`ML07` producen clasificaciones discutibles. Para eso, `NIST AI 100-2e2025` y [[06 - MITRE ATLAS y NIST AI RMF]] son mejores.
 
 ## Fuentes
 

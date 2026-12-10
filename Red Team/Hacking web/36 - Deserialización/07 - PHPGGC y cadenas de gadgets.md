@@ -9,7 +9,6 @@ Nota previa: "[[06 - Deserialización PHAR - sinks que no parecen sinks]]"
 Nota siguiente: "[[08 - Python - pickle y su máquina virtual]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
----
 
 En el laboratorio, la clase que se deserializa trae un `__wakeup` con un `shell_exec`: RCE de regalo. En código real eso casi nunca pasa. <mark style="background: #ADCCFFA6;">Una **cadena de `gadgets`** es la respuesta a «el `sink` deserializa, pero ninguna clase accesible tiene un hook directamente explotable»</mark>: se encadenan los `magic methods` de varias clases ajenas —del framework y de `vendor/`— de modo que la reconstrucción del objeto dispare una secuencia de llamadas que acabe en una función peligrosa.
 

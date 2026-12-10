@@ -9,7 +9,6 @@ Nota previa: "[[23 - APIs web e identificación de endpoints]]"
 Nota siguiente: "[[25 - Cloud asset recon]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El `API fuzzing` es fuzzing adaptado a la estructura y los protocolos de las web APIs</mark>. El principio es el mismo —enviar entradas inesperadas o inválidas— pero el objetivo no son directorios, sino endpoints, parámetros y formatos de datos. Cada test envía una petición ligeramente modificada: alterar valores de parámetros, cambiar cabeceras, reordenar parámetros o introducir tipos/formatos inesperados, buscando errores, *crashes* o comportamientos que delaten una vulnerabilidad.
 

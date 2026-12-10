@@ -9,7 +9,6 @@ Nota previa: "[[06 - Cifras clásicas - ROT13, Atbash y sustitución]]"
 Nota siguiente: "[[08 - Predicción de un generador congruencial lineal (LCG)]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 El one-time pad es <mark style="background: #ADCCFFA6;">el único cifrado matemáticamente irrompible</mark> — con clave aleatoria, tan larga como el mensaje y usada **una sola vez**. Rompe cualquiera de esas tres condiciones y se cae. La más común en la práctica: **reusar la clave**. Dos mensajes cifrados con el mismo keystream se descifran mutuamente sin conocer la clave.
 

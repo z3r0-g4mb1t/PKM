@@ -10,7 +10,6 @@ Nota previa: "[[14 - SARSA y el aprendizaje on-policy]]"
 Nota siguiente: "[[01 - Redes neuronales]]"
 Area: "[[Deep Learning.base|Deep Learning]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El `deep learning` es el subcampo del ML que usa redes neuronales con muchas capas para aprender representaciones directamente de los datos crudos.</mark> Su diferencia operativa con el ML clásico es una sola: **elimina el `feature engineering` manual**. Donde un `Random Forest` exige que un humano decida qué medir de un binario o de un flujo de red, una red profunda descubre esas representaciones durante el entrenamiento.
 

@@ -8,7 +8,6 @@ Nota previa: "[[01 - El sistema de plugins nativo de Go]]"
 Nota siguiente: ""
 Area: "[[Plugins y extensibilidad.base|Plugins y extensibilidad]]"
 ---
----
 
 El talón de Aquiles del [[01 - El sistema de plugins nativo de Go|plugin nativo]] es la portabilidad: no *cross-compila* y exige alinear versiones de Go y dependencias. Un plugin que es un **script de texto** esquiva todo eso. Es el enfoque de Nmap (NSE) y Wireshark, ambos extensibles con **Lua**. En Go se embebe con `gopher-lua`, un intérprete Lua en Go puro.
 

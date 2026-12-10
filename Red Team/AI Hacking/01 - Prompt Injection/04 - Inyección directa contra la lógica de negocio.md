@@ -10,7 +10,6 @@ Nota previa: "[[03 - Inyección directa y fuga del system prompt]]"
 Nota siguiente: "[[05 - Inyección indirecta en RAG, email y web]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
----
 
 Filtrar el system prompt demuestra que la inyección funciona. Lo que produce hallazgos con impacto económico es el paso siguiente: <mark style="background: #ADCCFFA6;">encontrar qué **decide** el LLM en nombre de la aplicación y mover esa decisión.</mark> Cada vez que un backend consume la salida del modelo sin revalidarla, el modelo se ha convertido en un mecanismo de autorización — y es un mecanismo que acepta instrucciones del atacante.
 

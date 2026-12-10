@@ -9,7 +9,6 @@ Nota previa: "[[01 - Ofuscación de código JavaScript]]"
 Nota siguiente: "[[03 - Desofuscación y análisis de código]]"
 Area: "[[JavaScript Deobfuscation.base|JavaScript Deobfuscation]]"
 ---
----
 
 El *packing* deja los strings en texto claro. Los ofuscadores avanzados <mark style="background: #FFB86CA6;">eliminan todo rastro legible del código original</mark>, incluidas las cadenas.
 

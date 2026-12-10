@@ -9,7 +9,6 @@ Nota previa: "[[09 - Escáner de vulnerabilidades - Burp y ZAP Scanner]]"
 Nota siguiente: "[[11 - OPSEC y evasión de detección]]"
 Area: "[[Proxies web.base|Proxies web]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Lo que de verdad hace a Burp imbatible es su ecosistema de extensiones.</mark> El **BApp Store** (Burp) y el **Marketplace** (ZAP) añaden capacidades que el core no trae: descubrir parámetros ocultos, atacar tokens, automatizar IDOR, encontrar clases enteras de vulnerabilidades. Conocer las imprescindibles separa al que "usa Burp" del que lo exprime.
 

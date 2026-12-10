@@ -10,7 +10,6 @@ Nota previa: "[[01 - Shellshock]]"
 Nota siguiente: "[[01 - Vulnerabilidades web en thick clients]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Las *thick client applications* se instalan localmente</mark> (Java, C++, .NET, Silverlight), típicas de entornos corporativos (ERPs, CRMs, gestión de inventario). Se consideran **menos seguras** que las web: procesan y almacenan datos en el cliente, que está en manos del atacante.
 

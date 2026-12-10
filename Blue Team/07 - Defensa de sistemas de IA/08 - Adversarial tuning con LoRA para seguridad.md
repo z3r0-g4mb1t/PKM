@@ -11,7 +11,6 @@ Nota previa: "[[07 - Epsilon spread y evaluación de robustez]]"
 Nota siguiente: "[[09 - Evaluar el safety tuning y el over-refusal]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 Los modelos comerciales llegan con alineamiento de seguridad —`SFT` sobre datasets curados, `RLHF`, IA constitucional— y rechazan peticiones dañinas en circunstancias normales. Aun así, los atacantes encuentran la vuelta constantemente. <mark style="background: #ADCCFFA6;">El hueco está entre la seguridad de tiempo de entrenamiento y la presión adversarial de tiempo de inferencia:</mark> el alineamiento cubre lo que un diseñador razonable anticipó, y el atacante opera fuera de esa distribución, probando casos límite, combinando técnicas e iterando sobre las respuestas.
 

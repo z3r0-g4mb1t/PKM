@@ -7,7 +7,6 @@ Descripción: "Existen muchas configuraciones diferentes relacionadas con la seg
 Fecha de actualización: 2024-10-06
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
----
 
 Existen muchas ==configuraciones diferentes relacionadas con la seguridad== que podemos realizar en cada servidor FTP. Estas pueden tener varios propósitos, como probar conexiones a través de los firewalls, probar rutas y mecanismos de autenticación. Uno de estos mecanismos de autenticación es el **usuario anónimo**. Esto se usa a menudo para permitir que todos en la red interna compartan archivos y datos sin acceder a las computadoras de los demás. 
 

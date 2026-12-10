@@ -9,7 +9,6 @@ Nota previa:
 Nota siguiente: "[[01 - Bully]]"
 Area: "[[Reaver.base|Reaver]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">`reaver` es la implementación de referencia del ataque al PIN de WPS</mark>: se hace pasar por un *Registrar externo*, prueba PINs contra el AP y, al acertar, canjea el PIN por la `WPA-PSK`. Incorpora además `pixiewps` para el ataque offline y `wash` como escáner pasivo.
 

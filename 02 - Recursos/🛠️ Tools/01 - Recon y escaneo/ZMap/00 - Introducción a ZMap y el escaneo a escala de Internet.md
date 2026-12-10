@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Uso de ZMap - probe modules, blocklist y sharding]]"
 Area: "[[ZMap.base|ZMap]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">ZMap es un escáner *stateless* de un solo paquete diseñado para censos de Internet completos</mark>, nacido en la Universidad de Michigan y hoy mantenido por el ZMap Project. Anuncia recorrer todo el espacio IPv4 público en un puerto **en menos de 45 minutos** con una tarjeta gigabit corriente, y en **menos de 5** con 10 GbE usando `netmap` o PF_RING.
 

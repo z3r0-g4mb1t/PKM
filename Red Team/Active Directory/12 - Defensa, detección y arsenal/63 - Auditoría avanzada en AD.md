@@ -9,7 +9,6 @@ Nota previa: "[[62 - Hardening de Active Directory]]"
 Nota siguiente: "[[64 - Detección y evasión en AD]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
 ---
----
 
 Auditar la postura de AD sirve a los dos bandos: al defensor para medir su exposición, y al pentester para <mark style="background: #ADCCFFA6;">obtener en minutos un mapa de misconfiguraciones del dominio</mark>. Estas herramientas complementan a BloodHound.
 

@@ -9,7 +9,6 @@ Nota previa: "[[06 - Evasión de filtros XSS y ofuscación]]"
 Nota siguiente: "[[08 - DOM Clobbering]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 El instrumental de **descubrimiento** de XSS (recolección de parámetros, escáneres, blind) está en [[06 - Herramientas para XSS]] del nivel básico. Esta nota cubre el otro lado: las herramientas para **explotar** un XSS confirmado de forma encadenada — exfiltración, post-explotación del navegador y bypass de defensas.
 

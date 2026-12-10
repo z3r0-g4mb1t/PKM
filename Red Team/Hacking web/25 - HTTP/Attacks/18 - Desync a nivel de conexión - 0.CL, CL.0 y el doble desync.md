@@ -9,7 +9,6 @@ Nota previa: "[[17 - Client-side desync y browser-powered desync]]"
 Nota siguiente: "[[19 - Response queue poisoning y pause-based desync]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
----
 
 La taxonomía clásica ([[07 - CL.TE|CL.TE]], [[09 - TE.CL|TE.CL]], [[08 - TE.TE|TE.TE]]) asume que **ambos** extremos intentan leer un cuerpo, y el bug está en *cómo* calculan su longitud. La familia **0.CL / CL.0** rompe esa premisa: <mark style="background: #ADCCFFA6;">uno de los extremos decide que la petición **no tiene cuerpo** (longitud 0) mientras el otro sí lo lee</mark>. Es el núcleo de *HTTP/1.1 Must Die: The Desync Endgame* (Kettle, Black Hat USA y DEF CON 2025), y resucita como explotables vectores que se daban por muertos.
 

@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Captura pasiva y sus límites]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
 ---
----
 
 Cuando el objetivo habla `HTTP`, `SMB` o `DNS`, el trabajo ya está hecho: hay RFC, hay disectores en Wireshark y hay herramientas dedicadas. El problema real aparece con el <mark style="background: #ADCCFFA6;">protocolo propietario</mark> — el binario que se inventó el fabricante del ERP, del dispositivo industrial, del cliente *thick* o del *backend* de una app móvil. No hay documentación, no hay disector, y muchas veces ni siquiera hay un nombre.
 

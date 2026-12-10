@@ -8,7 +8,6 @@ Nota previa: "[[04 - Part 4 - conversación y opiniones]]"
 Nota siguiente: "[[06 - Practicar speaking solo con IA]]"
 Area: "[[Speaking.base|Speaking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Tener frases hechas automatizadas te deja la cabeza libre para pensar el contenido</mark>. Este es el kit mínimo para las cuatro partes.
 

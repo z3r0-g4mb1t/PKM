@@ -9,7 +9,6 @@ Nota previa: "[[03 - Fuerza bruta de tokens de reset]]"
 Nota siguiente: "[[05 - Bypass de protecciones anti-fuerza-bruta]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 El MFA debería hacer inútil una contraseña robada. En la práctica, <mark style="background: #ADCCFFA6;">la implementación del segundo factor falla tanto que es uno de los hallazgos más frecuentes en bug bounty</mark>. Asumiendo credenciales ya obtenidas (`admin:admin` por phishing), el objetivo es saltarse el OTP. Hay muchas más vías que la fuerza bruta.
 

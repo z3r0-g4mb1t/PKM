@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Preguntas y question tags]]"
 Area: "[[Oraciones.base|Oraciones]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Una oración de relativo añade información sobre un sustantivo usando un pronombre relativo</mark> (who, which, that, whose, where, when).
 

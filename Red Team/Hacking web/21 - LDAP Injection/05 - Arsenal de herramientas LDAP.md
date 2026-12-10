@@ -11,7 +11,6 @@ Nota previa: "[[04 - Evasión de filtros en LDAP Injection]]"
 Nota siguiente: "[[06 - Prevención de LDAP Injection]]"
 Area: "[[LDAP Injection.base|LDAP Injection]]"
 ---
----
 
 <mark style="background: #FFB8EBA6;">A diferencia de la SQLi (`sqlmap`) o la XPath (`XCat`), la LDAP injection no tiene un explotador estándar de facto</mark>. La explotación —sobre todo la ciega— se apoya en Burp y en scripts a medida. Por eso el conocimiento manual de las notas anteriores pesa aquí aún más.
 

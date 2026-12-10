@@ -8,7 +8,6 @@ Nota previa: "[[02 - Part 2 - describir una foto]]"
 Nota siguiente: "[[04 - Part 4 - conversación y opiniones]]"
 Area: "[[Speaking.base|Speaking]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">En la Parte 3, tú y tu pareja veis unas imágenes con opciones y tenéis que discutirlas y llegar a una decisión juntos</mark> (p. ej. "elegid el mejor regalo para un profesor"). Aquí se puntúa sobre todo la **interacción**.
 

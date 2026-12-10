@@ -9,7 +9,6 @@ Nota previa: "[[01 - Uso de ZMap - probe modules, blocklist y sharding]]"
 Nota siguiente: "[[03 - ZDNS - resolución DNS masiva]]"
 Area: "[[ZMap.base|ZMap]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">ZGrab2 es un escáner modular de capa de aplicación</mark>: recibe hosts vivos y, por cada uno, completa el diálogo del protocolo que le pidas. La división del trabajo que documenta el propio proyecto es literal — *«ZMap identifica hosts que responden en L4, ZGrab hace los handshakes L7 de seguimiento»*.
 

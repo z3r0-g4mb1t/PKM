@@ -9,7 +9,6 @@ Nota previa: "[[04 - Introducción a la enumeración y ataques en AD]]"
 Nota siguiente: "[[06 - Reconocimiento y enumeración externa]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
 ---
----
 
 Las notas de esta área muestran los comandos "en crudo" —`impacket-GetUserSPNs`, `nxc`, `certipy` desde Linux contra el DC—. Eso encaja en un lab o en un pentest interno con tu equipo enchufado a la red. <mark style="background: #ADCCFFA6;">Un red team realista opera desde un **implante** sobre un host ya comprometido, no conectando tu Kali directamente al Domain Controller</mark>. Esta nota es el encuadre: cómo se traslada lo que lees en el área al modelo de un C2. El ejemplo es **Cobalt Strike** (la herramienta de CRTO), pero el modelo —contexto de identidad, ejecución en memoria, pivoting— se repite en Sliver, Mythic o Havoc. La herramienta en sí y la evasión de EDR a fondo son una fase aparte del vault; aquí va el *modelo de ejecución*, no el tradecraft de evasión.
 

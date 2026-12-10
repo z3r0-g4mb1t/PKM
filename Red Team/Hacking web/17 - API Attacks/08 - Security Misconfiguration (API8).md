@@ -9,7 +9,6 @@ Nota previa: "[[07 - Server-Side Request Forgery (API7)]]"
 Nota siguiente: "[[09 - Improper Inventory Management (API9)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
----
 
 Las APIs sufren las **mismas** malas configuraciones que las apps web clásicas. `Security Misconfiguration` es la categoría paraguas: <mark style="background: #ADCCFFA6;">desde inyecciones por falta de validación hasta cabeceras de seguridad ausentes</mark>. En el lab se materializa como una `SQL Injection` (`CWE-89`).
 

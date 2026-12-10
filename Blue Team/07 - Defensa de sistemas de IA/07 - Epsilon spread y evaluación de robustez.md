@@ -11,7 +11,6 @@ Nota previa: "[[06 - Entrenamiento adversarial y el problema min-max]]"
 Nota siguiente: "[[08 - Adversarial tuning con LoRA para seguridad]]"
 Area: "[[Defensa de IA.base|Defensa de IA]]"
 ---
----
 
 Entrenar siempre con el mismo $\epsilon$ tiene un fallo específico: <mark style="background: #ADCCFFA6;">el modelo se vuelve robusto **en ese valor concreto** y se desmorona en otros. Es el `epsilon overfitting`.</mark> La corrección es muestrear el presupuesto durante el entrenamiento.
 
@@ -69,7 +68,7 @@ El análisis de fallos concretos completa el cuadro: los pares confundidos bajo 
 > Con píxeles en `[0,1]` y $\epsilon = 1{,}0$, FGSM lleva **cada píxel** a 0 o a 1 según el signo del gradiente. La imagen original queda destruida: lo que se clasifica es el patrón binario del signo del gradiente, no un dígito perturbado. <mark style="background: #FFB86CA6;">Que un modelo acierte el 76,6 % ahí no es robustez, es que el patrón de signos sigue correlacionando con la clase</mark> — el propio ataque filtra información de la entrada. El rango con significado en MNIST llega hasta $\epsilon \approx 0{,}3$-$0{,}4$; por encima, la comparación entre modelos deja de ser interpretable. Un informe que presuma de robustez a $\epsilon=1{,}0$ está midiendo un artefacto.
 
 > [!warning]+ FGSM e I-FGSM no son un protocolo de evaluación suficiente
-> Son los dos ataques que se acaban de enseñar, y evaluar una defensa con los ataques contra los que se entrenó es circular. El estándar de la comunidad es **`AutoAttack`** —ensemble de APGD-CE, APGD-DLR, FAB y Square, sin hiperparámetros que ajustar— precisamente porque muchas defensas publicadas se rompieron al reevaluarse con ataques adaptativos. La regla, desarrollada en [[04 - Detección y defensa contra la evasión|detección y defensa]] y en [[05 - Arsenal para la evasión de modelos|el arsenal de evasión]]: <mark style="background: #FFB8EBA6;">una defensa vale lo que vale el protocolo que la evalúa.</mark>
+> Son los dos ataques que se acaban de enseñar, y evaluar una defensa con los ataques contra los que se entrenó es circular. El estándar de la comunidad es **`AutoAttack`** —ensemble de APGD-CE, APGD-DLR, FAB y Square, sin hiperparámetros que ajustar— precisamente porque muchas defensas publicadas se rompieron al reevaluarse con ataques adaptativos. La regla, desarrollada en [[05 - Detección y defensa contra la evasión|detección y defensa]] y en [[06 - Arsenal para la evasión de modelos|el arsenal de evasión]]: <mark style="background: #FFB8EBA6;">una defensa vale lo que vale el protocolo que la evalúa.</mark>
 >
 > Y hay que añadir una pasada de **norma distinta**: `AutoAttack` cubre $L_\infty$ y $L_2$, no $L_0$. Un modelo entrenado y evaluado solo en $L_\infty$ puede caer con [[08 - JSMA por pares, saliencia conjunta y poda|40 píxeles saturados]].
 

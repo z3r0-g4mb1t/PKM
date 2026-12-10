@@ -10,7 +10,6 @@ Nota previa: "[[03 - ZDNS - resolución DNS masiva]]"
 Nota siguiente:
 Area: "[[ZMap.base|ZMap]]"
 ---
----
 
 ZMap tiene una capacidad de evasión que masscan no tiene y que casi ninguna documentación menciona: **puede fabricar un `SYN` indistinguible del de un sistema operativo real**. Y aun así sigue siendo detectable, porque lo que lo delata no es el paquete sino el patrón. Esta nota separa las dos cosas.
 

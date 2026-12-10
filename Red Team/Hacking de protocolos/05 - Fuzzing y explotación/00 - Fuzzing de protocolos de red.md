@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Construir el corpus y el harness]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
----
 
 El *fuzzing* automatiza lo que ya sabes hacer a mano: mandar entradas malformadas y ver qué se rompe. Su valor está en que <mark style="background: #FFB86CA6;">encuentra la corrupción de memoria mejor que cualquier otra técnica y a un coste marginal</mark> — una vez montado, corre solo mientras tú haces otra cosa.
 

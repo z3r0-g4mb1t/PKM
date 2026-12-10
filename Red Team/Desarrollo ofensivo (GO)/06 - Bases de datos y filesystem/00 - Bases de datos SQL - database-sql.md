@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - MongoDB con el driver oficial]]"
 Area: "[[Bases de datos y filesystem.base|Bases de datos y filesystem]]"
 ---
----
 
 Dejamos los protocolos de red para el **saqueo de datos** (*pillaging*): una fase menos vistosa que la explotación, pero crítica — las credenciales que encuentras en una BBDD abren el movimiento lateral, y los datos (PII, tarjetas) son el botín. Empezamos por las bases SQL. Go trae `database/sql` en la stdlib: <mark style="background: #ADCCFFA6;">una **interfaz común** para MySQL, PostgreSQL, MSSQL y demás</mark> — el mismo código sirve para todas, solo cambia el driver.
 

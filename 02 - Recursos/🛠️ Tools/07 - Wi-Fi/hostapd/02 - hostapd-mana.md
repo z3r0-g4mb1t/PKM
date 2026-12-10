@@ -9,7 +9,6 @@ Nota previa: "[[01 - AP falso con hostapd]]"
 Nota siguiente: 
 Area: "[[hostapd.base|hostapd]]"
 ---
----
 
 `hostapd-mana` es el fork de **SensePost** que añade a `hostapd` tres cosas que el original no tiene: <mark style="background: #ADCCFFA6;">responder a las redes que buscan los clientes (KARMA/MANA), capturar credenciales EAP (WPE) y aceptar autenticaciones incorrectas</mark>.
 

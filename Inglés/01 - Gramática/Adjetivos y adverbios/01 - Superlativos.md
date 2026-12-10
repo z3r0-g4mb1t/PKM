@@ -8,7 +8,6 @@ Nota previa: "[[00 - Comparativos]]"
 Nota siguiente: "[[02 - Adjetivos y adverbios]]"
 Area: "[[Adjetivos y adverbios.base|Adjetivos y adverbios]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El superlativo señala el extremo dentro de un grupo: el más / el menos de todos</mark>.
 

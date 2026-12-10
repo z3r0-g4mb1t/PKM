@@ -9,7 +9,6 @@ Nota previa: "[[12 - Detección y evasión en entorno corporativo]]"
 Nota siguiente: 
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
----
 
 Estado verificado contra la API de GitHub el **2026-08-04**. Un engagement corporativo encadena cuatro conjuntos de herramientas —radio, suplantación, red y dominio— y la mayoría de fallos operativos vienen de la transición entre ellos, no de la herramienta en sí.
 

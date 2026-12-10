@@ -9,7 +9,6 @@ Nota previa: "[[02 - Detección de NoSQL injection]]"
 Nota siguiente: "[[04 - Extracción de datos in-band]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
----
 
 El uso más directo de la NoSQLi es el **bypass de autenticación**: inyectar operadores para que la consulta de credenciales devuelva un usuario **sin conocer email ni contraseña**. Es el análogo del [[02 - Bypass de autenticación con LDAP|bypass en LDAP]], adaptado a la inyección de operadores MongoDB.
 

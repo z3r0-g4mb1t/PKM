@@ -8,7 +8,6 @@ Nota previa: "[[01 - Enumeración de usernames cross-platform]]"
 Nota siguiente: "[[03 - OSINT de teléfono]]"
 Area: "[[OSINT de personas.base|OSINT de personas]]"
 ---
----
 
 El correo es el identificador más valioso de una persona: es a la vez su **login** en media Internet y la llave para pivotar a cuentas, brechas y a su cuenta de Google. Tres frentes: dónde está registrado, qué cuenta de Google/Microsoft tiene, y —para un objetivo corporativo— cómo construir y verificar su correo de empresa.
 

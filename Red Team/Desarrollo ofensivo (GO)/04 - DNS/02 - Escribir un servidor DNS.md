@@ -9,7 +9,6 @@ Nota previa: "[[01 - Enumeración concurrente de subdominios]]"
 Nota siguiente: "[[03 - DNS tunneling y multiplexado de C2]]"
 Area: "[[DNS.base|DNS]]"
 ---
----
 
 Del cliente al servidor: escribir tu propio servidor DNS. Es la base de varias técnicas ofensivas — **spoofing** (responder mentiras a las consultas), **rogue access points** con portal cautivo, y el **proxy de tunneling C2** de la nota siguiente. `miekg/dns` lo hace casi tan sencillo como montar un servidor HTTP (nota [[00 - Servidor HTTP con net-http]]): registras un handler y escuchas.
 

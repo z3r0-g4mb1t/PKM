@@ -8,7 +8,6 @@ Nota previa: "[[00 - Automatización y frameworks - cuándo y por qué]]"
 Nota siguiente: "[[02 - recon-ng y Maltego]]"
 Area: "[[Frameworks OSINT.base|Frameworks OSINT]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">SpiderFoot es el agregador OSINT autónomo de referencia: le das una **semilla** (dominio, IP, correo, nombre, teléfono) y, con más de 200 módulos, recolecta de cientos de fuentes y **correlaciona los resultados solo** en un grafo de entidades</mark>. Es la forma más rápida de pasar de "tengo un dominio" a "tengo el mapa completo de su superficie".
 

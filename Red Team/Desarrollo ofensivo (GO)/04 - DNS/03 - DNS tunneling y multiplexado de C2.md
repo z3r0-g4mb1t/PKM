@@ -9,7 +9,6 @@ Nota previa: "[[02 - Escribir un servidor DNS]]"
 Nota siguiente: 
 Area: "[[DNS.base|DNS]]"
 ---
----
 
 El clímax del bloque de red: usar DNS como **canal de C2 y exfiltración** para salir de una red restringida. La idea es la misma que el multiplexado HTTP del Cap. 4 ([[04 - Multiplexar Command-and-Control]]), pero sobre DNS — y con una ventaja: casi ninguna red bloquea el DNS saliente. Eso sí, hay una actualización importante frente al libro (2020): en 2026 el DNS tunneling está **muy vigilado**.
 

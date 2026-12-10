@@ -4,7 +4,6 @@ tags:
 Fecha de actualización: 2026-08-04
 Estado: Aceptada
 ---
----
 
 ## Contexto
 

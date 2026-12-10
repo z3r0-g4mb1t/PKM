@@ -8,7 +8,6 @@ Nota previa: "[[00 - Sustantivos contables e incontables]]"
 Nota siguiente: "[[02 - some, any y sus compuestos]]"
 Area: "[[Sustantivos, artículos y cuantificadores.base|Sustantivos, artículos y cuantificadores]]"
 ---
----
 
 Tres opciones: **`a/an`** (indefinido), **`the`** (definido) y **artículo cero** (nada).
 

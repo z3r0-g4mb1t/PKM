@@ -9,7 +9,6 @@ Nota previa: "[[12 - Detección, evasión y prevención de IDOR]]"
 Nota siguiente: "[[14 - Introducción a XXE]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 El IDOR es difícil de automatizar del todo (la máquina no sabe qué objeto "debería" verse), así que las herramientas **asisten** el juicio humano: reproducen tráfico con otra identidad y marcan dónde falla el control de acceso. Estas son las que se usan hoy en pentest de autorización y bug bounty.
 

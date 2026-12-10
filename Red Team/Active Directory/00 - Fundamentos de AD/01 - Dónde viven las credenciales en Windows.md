@@ -10,7 +10,6 @@ Nota previa: "[[00 - El modelo de identidad de Windows y AD]]"
 Nota siguiente: "[[02 - NTLM por dentro]]"
 Area: "[[Fundamentos AD.base|Fundamentos AD]]"
 ---
----
 
 Todo el *credential access* parte de una pregunta: **qué secreto hay, dónde se guarda y en qué forma**. De ahí se deduce lo demás — si hace falta `SYSTEM` para leerlo, si se crackea o se reutiliza tal cual, si sirve para Pass-the-Hash o solo para crackear. Esta nota es el mapa; las notas de extracción concreta (SAM, LSASS, NTDS.dit, DPAPI) viven en `Pentesting/05` y se enlazan desde aquí, pero el *qué y por qué* se explica a fondo aquí para no repetirlo en cada una.
 

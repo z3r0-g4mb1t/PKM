@@ -9,7 +9,6 @@ Nota previa: "[[01 - Beacon vs sesión interactiva]]"
 Nota siguiente: "[[03 - Staging - stagers, stageless y las etapas]]"
 Area: "[[Fundamentos de C2.base|Fundamentos de C2]]"
 ---
----
 
 El *canal C2* es el medio por el que el implante y el servidor intercambian tareas y resultados. Elegirlo bien es la diferencia entre un implante que llama a casa sin que nadie lo note y uno que un proxy corporativo bloquea en el primer check-in. Se dividen en dos familias según adónde van.
 
@@ -30,7 +29,7 @@ No todo host comprometido puede (ni debe) hablar directamente con Internet. Los 
 - **SMB / named pipes** (solo Windows): un implante *hijo* en un host sin salida se comunica con un implante *padre* a través de un *named pipe* sobre SMB (puerto 445, que ya fluye en cualquier red Windows). Es el canal clásico del movimiento lateral. Su IOC es el **nombre del pipe** — los nombres por defecto de cada framework están firmados.
 - **TCP**: un enlace directo implante-a-implante por un puerto arbitrario, para topologías internas donde SMB no encaja.
 
-Estos canales son la base del [[18 - Pivoting P2P - TCP y named pipe|pivoting]] y se cruzan con [[07 - Pivoting y túneles.base|Pivoting y túneles]] del área de Pentesting.
+Estos canales son la base del [[18 - Pivoting P2P - TCP y named pipe|pivoting]] y se cruzan con [[Pivoting y túneles.base|Pivoting y túneles]] del área de Pentesting.
 
 # Cómo se elige
 

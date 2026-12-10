@@ -10,7 +10,6 @@ Nota previa: "[[00 - Anatomía de un protocolo binario]]"
 Nota siguiente: "[[02 - El patrón TLV, multiplexación y fragmentación]]"
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
 ---
----
 
 Casi nada en un protocolo tiene tamaño fijo: nombres de usuario, rutas, mensajes, *blobs* de datos. <mark style="background: #ADCCFFA6;">Cómo se delimita lo que no lo tiene es la decisión de diseño con más consecuencias de seguridad de todo el protocolo</mark>, porque cada estrategia tiene su modo de fallo característico. Hay cuatro.
 

@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Personal, familia y relaciones]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El vocabulario no se aprende leyéndolo una vez, sino repasándolo de forma espaciada y en contexto</mark>. Estas notas agrupan el léxico del B1 por temas; aquí va el método para fijarlo.
 

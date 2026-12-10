@@ -9,7 +9,6 @@ Nota previa: "[[19 - Variantes y práctica]]"
 Nota siguiente: "[[21 - Ejercicio de práctica - Biblioteca (resuelto)]]"
 Area: "[[Laboratorios.base|Laboratorios]]"
 ---
----
 
 # Estrategia de examen y autoevaluación
 

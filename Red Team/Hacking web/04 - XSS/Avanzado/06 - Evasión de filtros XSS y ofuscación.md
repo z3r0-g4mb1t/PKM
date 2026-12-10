@@ -9,7 +9,6 @@ Nota previa: "[[05 - Bypass de CSP]]"
 Nota siguiente: "[[07 - Herramientas para XSS]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
----
 
 Los fundamentos de evasión —contextos de inyección, bypass de blacklists, encodings, strings sin comillas, *execution sinks* y polyglots— están en [[05 - Evasión y ofuscación de XSS]] del nivel básico. Esta nota asume eso y profundiza en lo que de verdad encuentras en producción: <mark style="background: #FFB86CA6;">WAFs comerciales, sanitizadores de DOM y mutation XSS</mark>, donde el payload de manual no basta.
 

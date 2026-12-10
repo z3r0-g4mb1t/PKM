@@ -8,7 +8,6 @@ Nota previa: "[[00 - BloodHound CE - qué es y arquitectura]]"
 Nota siguiente: "[[02 - Análisis, aristas y Cypher]]"
 Area: "[[BloodHound.base|BloodHound]]"
 ---
----
 
 La colección es la mitad ruidosa de BloodHound: consulta LDAP a lo ancho y, según el método, **toca los hosts** para mapear sesiones. <mark style="background: #FFB86CA6;">Qué recoges decide cuánto rastro dejas</mark>, así que elige el método por objetivo, no `All` por defecto.
 

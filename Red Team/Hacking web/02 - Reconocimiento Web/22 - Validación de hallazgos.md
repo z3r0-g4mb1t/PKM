@@ -9,7 +9,6 @@ Nota previa: "[[21 - Filtrado de la salida de fuzzing]]"
 Nota siguiente: "[[23 - APIs web e identificación de endpoints]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 El fuzzing lanza una red amplia y genera pistas, pero <mark style="background: #FFB8EBA6;">no todo hallazgo es una vulnerabilidad real</mark>: el proceso produce falsos positivos —anomalías inofensivas que disparan el detector del fuzzer sin suponer riesgo—. Por eso la validación es un paso obligatorio del flujo, no un extra.
 

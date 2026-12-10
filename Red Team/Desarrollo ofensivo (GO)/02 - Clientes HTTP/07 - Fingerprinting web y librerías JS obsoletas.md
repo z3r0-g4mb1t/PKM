@@ -9,7 +9,6 @@ Nota previa: "[[06 - Harvesting de correos y comentarios del código fuente]]"
 Nota siguiente: 
 Area: "[[Clientes HTTP.base|Clientes HTTP]]"
 ---
----
 
 Antes de atacar, identificas **qué corre** el objetivo: servidor, framework y —clave para bug bounty— las **librerías JavaScript** que arrastra. Una versión vieja de jQuery, Angular o Bootstrap es a menudo un CVE servido en bandeja (OWASP A06:2021, *Vulnerable and Outdated Components*). La metodología de fingerprinting vive en Red Team [[09 - Fingerprinting web]]; aquí el detector en Go.
 

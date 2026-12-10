@@ -9,7 +9,6 @@ Nota previa: "[[07 - Arsenal de herramientas XPath]]"
 Nota siguiente: ""
 Area: "[[XPath Injection.base|XPath Injection]]"
 ---
----
 
 La XPath injection se previene, pero con un matiz que la diferencia de la SQLi: <mark style="background: #FFB8EBA6;">no existe un mecanismo de consultas parametrizadas universal para XPath</mark> en todos los lenguajes y librerías.
 

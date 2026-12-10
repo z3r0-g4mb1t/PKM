@@ -9,7 +9,6 @@ Nota previa: "[[07 - Canonicalización de rutas y errores verbosos]]"
 Nota siguiente: "[[09 - Conversión de codificaciones y parser differentials]]"
 Area: "[[Causas raíz de vulnerabilidades.base|Causas raíz de vulnerabilidades]]"
 ---
----
 
 Los fallos de esta nota no corrompen nada: el programa hace exactamente lo que se le pidió. <mark style="background: #ADCCFFA6;">El problema es **a quién se lo permite**</mark>. Son los que el *fuzzing* no encuentra nunca y que hay que buscar entendiendo el protocolo.
 

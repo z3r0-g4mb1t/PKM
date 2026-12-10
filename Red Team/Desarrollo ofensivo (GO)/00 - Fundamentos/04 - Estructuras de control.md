@@ -9,7 +9,6 @@ Nota previa: "[[03 - Tipos, variables y constantes]]"
 Nota siguiente: "[[05 - Funciones]]"
 Area: "[[Fundamentos de Go.base|Fundamentos de Go]]"
 ---
----
 
 Go tiene menos estructuras de control que casi cualquier otro lenguaje moderno: `if`, `switch`, `for` y `defer`. No hay `while`, no hay `do-while`, no hay operador ternario. <mark style="background: #ADCCFFA6;">Menos formas de escribir lo mismo se traduce en código más uniforme</mark> — cualquier herramienta ofensiva en Go, la tuya o la de ProjectDiscovery, se lee igual.
 

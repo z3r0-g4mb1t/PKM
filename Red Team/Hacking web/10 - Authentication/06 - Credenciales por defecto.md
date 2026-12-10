@@ -9,7 +9,6 @@ Nota previa: "[[05 - Bypass de protecciones anti-fuerza-bruta]]"
 Nota siguiente: "[[07 - Reset de contraseña vulnerable]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
----
 
 Antes de forzar nada, prueba lo obvio. <mark style="background: #ADCCFFA6;">Muchísimas aplicaciones y dispositivos se instalan con credenciales por defecto que nunca se cambian</mark>, dando acceso autenticado sin esfuerzo. OWASP lo lista como paso obligado del [Testing for Default Credentials](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/02-Testing_for_Default_Credentials). Es *low-hanging fruit*, pero sigue siendo de los hallazgos más rentables, sobre todo en superficies internas y paneles olvidados.
 

@@ -8,7 +8,6 @@ Nota previa: "[[02 - Second conditional]]"
 Nota siguiente: ""
 Area: "[[Condicionales.base|Condicionales]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">Las conjunciones temporales (`when, as soon as, until, before, after, while`) que hablan del futuro llevan **presente**, no `will`</mark>. Funcionan como el *if* del first conditional.
 

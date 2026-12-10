@@ -8,7 +8,6 @@ Nota previa: "[[02 - Cifrado simétrico - descifrar AES]]"
 Nota siguiente: "[[04 - Autenticación mutua con TLS]]"
 Area: "[[Criptografía.base|Criptografía]]"
 ---
----
 
 El cifrado asimétrico resuelve el talón de Aquiles del simétrico —distribuir la clave— usando **dos** claves matemáticamente relacionadas: una **pública** y una **privada**. <mark style="background: #ADCCFFA6;">Lo cifrado con la pública solo lo descifra la privada, y lo firmado con la privada lo verifica la pública</mark>. La pública se reparte sin riesgo; solo la privada se guarda. Go implementa RSA en `crypto/rsa`.
 

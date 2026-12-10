@@ -10,7 +10,6 @@ Nota previa: "[[02 - Ataques a la verificación de firma JWT]]"
 Nota siguiente: "[[04 - Confusión de algoritmos JWT]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
----
 
 Si la app **sí** verifica la firma, hay otra vía: <mark style="background: #ADCCFFA6;">conocer el secreto de firma permite calcular firmas válidas para tokens forjados.</mark> Funciona contra los algoritmos simétricos (`HS256/384/512`), donde la misma clave firma y verifica — y donde los desarrolladores meten secretos débiles con demasiada frecuencia.
 

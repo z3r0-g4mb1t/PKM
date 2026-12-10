@@ -9,7 +9,6 @@ Nota previa: "[[32 - Recon visual a escala]]"
 Nota siguiente: "[[34 - Playbook y árbol de decisión del recon web]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 Las técnicas anteriores generan **datos**: miles de subdominios, URLs, hosts vivos, capturas. A nivel senior, la diferencia entre encontrar bugs y ahogarse no está en la técnica, sino en el **proceso** que las envuelve: leer y respetar el *scope*, elegir bien el objetivo, y gestionar los datos para que el **diffing** destape lo nuevo antes que el resto de cazadores.
 

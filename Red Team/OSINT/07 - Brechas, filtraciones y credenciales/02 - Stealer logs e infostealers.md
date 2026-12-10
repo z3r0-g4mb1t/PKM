@@ -8,7 +8,6 @@ Nota previa: "[[01 - Buscadores de brechas - HIBP, Dehashed e IntelX]]"
 Nota siguiente: "[[03 - Credential reuse, combolists y password spraying]]"
 Area: "[[Brechas y filtraciones.base|Brechas y filtraciones]]"
 ---
----
 
 Los *stealer logs* son la evolución que ha cambiado el juego del acceso por credenciales. Entender **qué contienen** y **por qué rompen el MFA** es lo que separa el OSINT de brechas moderno del de hace cinco años.
 

@@ -9,7 +9,6 @@ Nota previa: "[[11 - Spidering con Scrapy]]"
 Nota siguiente: "[[13 - Web Archives]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
----
 
 <mark style="background: #ADCCFFA6;">El `search engine discovery` (o `OSINT` con buscadores) usa los motores de búsqueda como herramientas para descubrir información sobre un objetivo</mark>: documentos sensibles, páginas de login ocultas, credenciales expuestas, datos de empleados. Aprovecha que los buscadores ya han indexado una porción enorme de la web por ti.
 

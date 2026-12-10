@@ -14,7 +14,6 @@ Estado: Idea
 Dificultad: 3
 Esfuerzo: 3 semanas
 ---
----
 
 **Nombre propuesto**: `sprayplan`
 

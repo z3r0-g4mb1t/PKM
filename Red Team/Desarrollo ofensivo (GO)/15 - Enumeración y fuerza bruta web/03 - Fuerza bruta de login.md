@@ -9,7 +9,6 @@ Nota previa: "[[02 - Enumeración de usuarios]]"
 Nota siguiente: 
 Area: "[[Enumeración y fuerza bruta web.base|Enumeración y fuerza bruta web]]"
 ---
----
 
 Con usuarios válidos en mano, atacas la contraseña. Dos vectores clásicos: el **formulario** de login (POST) y la **autenticación HTTP Basic** (cabecera `Authorization`). La teoría (tipos de ataque, wordlists, defensas) vive en Red Team [[02 - Fuerza bruta de contraseñas en el login]] y [[00 - Introducción al brute forcing]]; aquí el motor en Go, con la variante **"parar al primer acierto"** que preparamos en [[00 - Patrón worker pool y rate limiting]].
 

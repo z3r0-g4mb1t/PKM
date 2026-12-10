@@ -9,7 +9,6 @@ Nota previa: "[[04 - Backends, dispositivos y tuning]]"
 Nota siguiente: 
 Area: "[[Hashcat.base|Hashcat]]"
 ---
----
 
 Alquilar GPU por horas resuelve el problema de no tener rig, pero la mayoría de guías que circulan describen hardware que **ya no se puede alquilar** y omiten el único punto que puede acabar con el engagement en un despacho de abogados.
 

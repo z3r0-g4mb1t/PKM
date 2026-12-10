@@ -9,7 +9,6 @@ Nota previa: "[[16 - XXE a RCE, SSRF y DoS]]"
 Nota siguiente: "[[18 - Exfiltración de datos ciega (OOB)]]"
 Area: "[[Web Attacks.base|Web Attacks]]"
 ---
----
 
 Cuando el [[15 - Divulgación de archivos locales|método básico]] falla —el fichero tiene caracteres que rompen el XML, o la app **no refleja** ninguna entidad— recurrimos a dos técnicas: exfiltración con `CDATA` (para cualquier framework, no solo PHP) y XXE **error-based**.
 
