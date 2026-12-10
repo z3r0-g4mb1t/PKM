@@ -88,7 +88,7 @@ Búsqueda de keywords clave en el cuerpo de notas para detectar contenido que es
 
 ### 9. Jerarquía `.base` Level 0 / Level 1 / Level 2
 
-Convención del vault en `CLAUDE.md` § "Vista `.base`" y **ADR 009**. Checks:
+Convención del vault en la skill `pkm-bases` y **ADR 009**. Checks:
 
 - **Sub-carpetas con notas pero sin `.base` Level 2** → falta el índice. Listar.
 - **Notas con `Area` apuntando a un Level 0/1 o a una nota** (`Area: "[[Wireshark]]"`, `Area: "[[Web Pentesting.base]]"`) → legacy roto. El `Area` solo apunta a un Level 2, con alias.

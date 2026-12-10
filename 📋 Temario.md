@@ -185,7 +185,7 @@ Estados: `[ ]` pendiente · `[/]` en progreso · `[x]` hecha · `[-]` cancelada.
 
 - [/] Semana 1 · CPTS · Recon: Footprinting, Vulnerability Assessment e Information Gathering web [[Footprinting.base|Footprinting]] 🛫 2026-12-07 📅 2026-12-13 🔼 [esfuerzo:: 26h]
 - [ ] Semana 2 · CPTS · Foothold: File Transfers, Shells & Payloads y servicios comunes [[Shells y Payloads.base|Shells y Payloads]] 🛫 2026-12-14 📅 2026-12-20 🔼 [esfuerzo:: 27h]
-- [ ] Semana 3 · CPTS · Credenciales: Password Attacks y Login Brute Forcing (Navidad) [[Ataques a contraseñas.base|Ataques a contraseñas]] 🛫 2026-12-21 📅 2026-12-27 🔼 [esfuerzo:: 30h]
+- [/] Semana 3 · CPTS · Credenciales: Password Attacks y Login Brute Forcing (Navidad) [[Ataques a contraseñas.base|Ataques a contraseñas]] 🛫 2026-12-21 📅 2026-12-27 🔼 [esfuerzo:: 30h]
 - [/] Semana 4 · CPTS · Web I: Proxies, Ffuf, SQLi y SQLMap (Año Nuevo) [[SQL Injection.base|SQL Injection]] 🛫 2026-12-28 📅 2027-01-03 🔼 [esfuerzo:: 25h]
 - [ ] Semana 5 · CPTS · Web II: XSS, File Inclusion, File Upload y Command Injection [[File Inclusion.base|File Inclusion]] 🛫 2027-01-04 📅 2027-01-10 🔼 [esfuerzo:: 28h]
 - [ ] Semana 6 · CPTS · Web III: Web Attacks y Common Applications (1/2) [[Web Attacks.base|Web Attacks]] 🛫 2027-01-11 📅 2027-01-17 🔼 [esfuerzo:: 28h]

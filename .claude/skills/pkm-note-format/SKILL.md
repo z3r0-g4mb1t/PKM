@@ -5,7 +5,7 @@ description: Use when creating, editing or reviewing any note inside this PKM (O
 
 # Formato de nota del PKM
 
-Aplicar **siempre** que se cree o modifique una nota `.md` dentro del vault `C:\Users\Samuel\Documents\PKM\`.
+Aplicar **siempre** que se cree o modifique una nota `.md` dentro del vault `C:\Users\z3r0\Documents\PKM\`.
 
 ## Esqueleto obligatorio
 
@@ -38,10 +38,10 @@ Area: "[[<MOC>.base|<MOC alias>]]"
 - **`Fecha de actualización`**: formato estricto `YYYY-MM-DD`. Hoy = obtener fecha del sistema.
 - **`Nota previa`**: nombre EXACTO de la nota anterior en la cadena Zettelkasten, entre `"[[ ]]"`. Vacío sin comillas si es la primera del tema.
 - **`Nota siguiente`**: ídem para la siguiente. Vacío si es la última.
-- **`Area`**: enlace al `.base` **Level 2** del sub-tema. La jerarquía tiene **3 niveles** (Level 0 panel de área → Level 1 índice de tema → Level 2 índice de sub-tema, ver `CLAUDE.md` § "Vista `.base`" y ADR 009) y **solo el Level 2 recibe `Area`**: los Level 0/1 (`Red-Team.base`, `Web Pentesting.base`, `Tools.base`…) agregan otros `.base`, no notas.
+- **`Area`**: enlace al `.base` **Level 2** del sub-tema. La jerarquía tiene **3 niveles** (Level 0 panel de área → Level 1 índice de tema → Level 2 índice de sub-tema, ver skill `pkm-bases` y ADR 009) y **solo el Level 2 recibe `Area`**: los Level 0/1 (`Red-Team.base`, `Web Pentesting.base`, `Tools.base`…) agregan otros `.base`, no notas.
   - **Siempre con alias**: `"[[XSS.base|XSS]]"`, `"[[SQLi Blind.base|SQLi Blind]]"`, `"[[Nmap.base|Nmap]]"`. Sin alias (`"[[X.base]]"`) el filtro del `.base` no casa y la nota desaparece del índice.
   - **Siempre a un `.base`**, nunca a una nota: `Area: "[[Wireshark]]"` es legacy roto; lo correcto es `"[[Wireshark.base|Wireshark]]"`.
-  - Si el `.base` Level 2 del sub-tema **no existe** todavía, crearlo **antes** que la nota, con la plantilla canónica de `CLAUDE.md` (3 columnas: `file.name`, `file.tags`, `Fecha de actualización`).
+  - Si el `.base` Level 2 del sub-tema **no existe** todavía, crearlo **antes** que la nota, con la plantilla canónica de la skill `pkm-bases` (3 columnas: `file.name`, `file.tags`, `Fecha de actualización`).
   - Cuando un sub-tema crece demasiado, se parte en **Level 2 hermanos** (`XSS` + `XSS Avanzado`), no en un Level 1 intermedio; y las notas afectadas migran su `Area` en lote.
 
 ## Glosario de colores (marks)
@@ -55,7 +55,7 @@ Sintaxis: `<mark style="background: #HEXVALUE;">texto</mark>`
 | Azul claro | `#ADCCFFA6` | Definir un concepto / "qué es X" | `<mark style="background: #ADCCFFA6;">FFUF es un fuzzer web escrito en Go</mark>` |
 | Rosa claro | `#FFB8EBA6` | Matices, condiciones, detalles importantes pero secundarios | `<mark style="background: #FFB8EBA6;">se encuentran muy comúnmente</mark>` |
 | Naranja | `#FFB86CA6` | Impacto, criticidad, lo que el atacante consigue | `<mark style="background: #FFB86CA6;">ejecuta el código JavaScript malicioso</mark>` |
-| Violeta claro | `#B163FF` | Reformulación o consecuencia destacable, "esto significa que…" | `<mark style="background: #8000E1A6;">puede afectar a cualquier usuario</mark>` |
+| Morado | `#8000E1A6` | Reformulación o consecuencia destacable, "esto significa que…" | `<mark style="background: #8000E1A6;">puede afectar a cualquier usuario</mark>` |
 | Coral-rojo | `#FF5582A6` | Hallazgo accionable / "esto importa para los próximos pasos" o un resultado o error o cosa crítica | `<mark style="background: #FF5582A6;">posible punto de entrada</mark>` |
 
 **Reglas de densidad**:
