@@ -80,7 +80,7 @@ La `SandboxPolicy` de Twig limita tags/filtros/funciones permitidos. Vías de ev
 
 # Evasión de WAF
 
-Ofuscar el payload SSTI: espacios/saltos, **comentarios de plantilla** (`{# #}` en Jinja), concatenación de strings (`~`), y encoding según el contexto. La lógica es la de cualquier [[09 - Evasión de WAF y restricciones del servidor|evasión de WAF]].
+Ofuscar el payload SSTI: espacios/saltos, **comentarios de plantilla** (`{# #}` en Jinja), concatenación de strings (`~`), y encoding según el contexto. La lógica es la de cualquier [[12 - Evasión de WAF y restricciones del servidor|evasión de WAF]].
 
 > [!info]+ Fuentes
 > - [PayloadsAllTheThings — SSTI (bypass)](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Server%20Side%20Template%20Injection/README.md) · [HackTricks — Jinja2 bypass](https://book.hacktricks.xyz/pentesting-web/ssti-server-side-template-injection/jinja2-ssti)

@@ -4,7 +4,7 @@ tags:
   - Tipo/Arsenal
   - Pentesting/Explotacion
 Descripción: "Qué herramientas del ecosistema WPS siguen mantenidas, cuáles están abandonadas y el flujo de trabajo recomendado en un engagement"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[11 - Detección y evasión de ataques WPS]]"
 Nota siguiente: 
 Area: "[[WPS.base|WPS]]"
@@ -14,17 +14,17 @@ Area: "[[WPS.base|WPS]]"
 
 # Estado real de las herramientas
 
-Comprobado contra sus repositorios el **2026-08-01**:
+Comprobado contra la API de GitHub el **2026-12-16**:
 
 | Herramienta | Última actividad | Estado |
 | ----------- | ---------------- | ------ |
-| [`hcxdumptool`](https://github.com/ZerBea/hcxdumptool) | 2026-07 · release 7.1.2 | **El más activo del ecosistema Wi-Fi** |
+| [`hcxdumptool`](https://github.com/ZerBea/hcxdumptool) | 2026-12 · release 8.1.0 | **El más activo del ecosistema Wi-Fi** |
 | [`airgeddon`](https://github.com/v1s1t0r1sh3r3/airgeddon) | 2026-07 | **Activo.** Envoltorio integrado de todo lo demás |
-| [`pixiewps`](https://github.com/wiire-a/pixiewps) | 2026-04 · release 1.4.2 (2018) | Activo en `master` |
-| [`OneShot` (fulvius31)](https://github.com/fulvius31/OneShot) | 2026-06 | Activo. Sustituye al repo original desaparecido |
-| [`reaver` (t6x)](https://github.com/t6x/reaver-wps-fork-t6x) | 2025-10 · release v1.6.6 (2020) | Mantenido en `master`, release antigua |
-| [`WPS-PIN`](https://github.com/linkp2p/WPS-PIN) | 2023-12 | Funcional, poco movimiento |
-| [`bully`](https://github.com/aanarchyy/bully) | 2023-10 | **Estancado.** Sigue funcionando |
+| [`pixiewps`](https://github.com/wiire-a/pixiewps) | **2026-10-28** · release 1.4.2 (2018) · 1 771 ★ | Activo en `master` |
+| [`OneShot` (fulvius31)](https://github.com/fulvius31/OneShot) | 2026-06-19 · 105 ★ | Activo. Sustituye al repo original desaparecido |
+| [`reaver` (t6x)](https://github.com/t6x/reaver-wps-fork-t6x) | **2026-12-16** · release v1.6.6 (2020) · 2 008 ★ | **Activo**: `master` recibe commits; la release es antigua |
+| [`WPS-PIN`](https://github.com/linkp2p/WPS-PIN) | 2023-12-14 · 72 ★ | Funcional, poco movimiento |
+| [`bully`](https://github.com/aanarchyy/bully) | 2023-10-10 · 578 ★ | **Estancado.** Sigue funcionando |
 | [`nmk`](https://github.com/kcdtv/nmk) | 2021-10 | Muy específico (Arcadyan/Livebox) |
 | [`Default-wps-pin`](https://github.com/eye9poob/Default-wps-pin) | **2014-09** | **Abandonado.** Python 2 |
 | `drygdryg/OneShot` · `drygdryg/wpspin` | — | **Desaparecidos de GitHub** |
@@ -112,3 +112,19 @@ Dos hechos que conviene tener claros al escribir el informe:
 > WPS es el atajo, no la única puerta. Cuando está desactivado o bloqueado, el ataque a la misma red continúa por el handshake o el PMKID — el árbol de decisión completo está en [[00 - Metodología del cracking de PSK]] y su arsenal en [[11 - Arsenal de cracking Wi-Fi]].
 >
 > Y al revés: **`hcxpsktool --wpskeys`** genera claves WPS sin depender de los repositorios de generación de PIN, dos de los cuales han desaparecido de GitHub — ver [[06 - Credenciales por defecto y keyspaces de fabricante]].
+
+# Dónde WPS ya no existe
+
+El techo de todo este sub-tema es de banda, no de herramienta:
+
+| Banda | WPS |
+| ----- | --- |
+| 2,4 GHz | **Sí**, y es donde se concentra el parque vulnerable |
+| 5 GHz | Sí, menos frecuente |
+| **6 GHz** | <mark style="background: #FF5582A6;">**No existe**</mark> |
+
+6 GHz sólo admite WPA3-Personal, WPA3-Enterprise y Enhanced Open, y ninguno usa WPS: el mecanismo de aprovisionamiento equivalente es **DPP** (*Device Provisioning Protocol*, Wi-Fi Easy Connect), que se basa en criptografía de clave pública y en un *bootstrapping* fuera de banda —un código QR, normalmente— en lugar de un PIN de ocho dígitos con checksum.
+
+<mark style="background: #8000E1A6;">Eso significa que el repertorio de este sub-tema caduca con el parque</mark>: cada AP que se sustituye por uno de banda tri-banda con WPA3 retira una superficie que no vuelve. Lo que no caduca es el hallazgo de inventario: un AP con WPS activo en 2026 es un AP que no se ha tocado en años → [[00 - Lo que cambia para el atacante en 6 GHz]].
+
+El flanco que sí persiste es el **modo transición**: el mismo SSID en 2,4 GHz con WPS activo y en 6 GHz con SAE comparte la PSK, así que romper el PIN entrega la contraseña de las tres bandas → [[05 - WPA3 en modo transición y downgrade]].

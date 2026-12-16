@@ -19,7 +19,7 @@ Los algoritmos operan sobre números, y `TCP` no es un número.
 
 Convierte una feature categórica en una columna binaria por categoría. Con `color` ∈ {`red`, `green`, `blue`} se obtienen tres columnas `color_red`, `color_green`, `color_blue`, y cada fila tiene un `1` en la que corresponde y `0` en las demás.
 
-![Tabla mostrando la codificación one-hot de la variable color en tres columnas binarias](https://academy.hackthebox.com/storage/modules/292/data_encoding.png)
+![Tabla mostrando la codificación one-hot de la variable color en tres columnas binarias](03 - Archivos/Images/Machine-Learning/Pipeline/data_encoding.png)
 
 ```python
 from sklearn.preprocessing import OneHotEncoder
@@ -52,7 +52,7 @@ import numpy as np
 df["bytes_transferred"] = np.log1p(df["bytes_transferred"])
 ```
 
-![Histogramas comparando la distribución original de bytes transferidos y su versión log-transformada](https://academy.hackthebox.com/storage/modules/292/log_histogram.png)
+![Histogramas comparando la distribución original de bytes transferidos y su versión log-transformada](03 - Archivos/Images/Machine-Learning/Pipeline/log_histogram.png)
 
 `log1p` calcula `log(1 + x)`, definido también en cero. La transformación comprime los valores grandes más que los pequeños, equilibrando la distribución. <mark style="background: #8000E1A6;">No se pierde información —la transformación es monótona y reversible— pero el modelo deja de estar dominado por unos pocos extremos.</mark>
 

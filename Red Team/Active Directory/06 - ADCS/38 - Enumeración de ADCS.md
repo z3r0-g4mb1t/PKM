@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Enumeracion
 Descripción: "Enumerar AD CS con Certipy y Certify: localizar la CA, las plantillas inscribibles y cuáles son vulnerables a cada ESC antes de explotar"
-Fecha de actualización: 2026-11-22
+Fecha de actualización: 2026-12-10
 Nota previa: "[[37 - Primer de ADCS]]"
 Nota siguiente: "[[39 - Escalada por plantillas (ESC1-ESC4)]]"
 Area: "[[AD ADCS.base|ADCS]]"
@@ -68,7 +68,7 @@ Para los ESC que atacan la CA en vez de las plantillas ([[40 - Escalada por la C
 > 1. `certipy find -vulnerable -enabled` → lista de plantillas atacables con su ESC.
 > 2. Si hay ESC1/2/3/4 → vía plantilla, la más directa ([[39 - Escalada por plantillas (ESC1-ESC4)]]).
 > 3. Si no, mira la CA: SAN arbitrario (ESC6), ACL de la CA (ESC7), endpoints relayables (ESC8/11) → [[40 - Escalada por la CA y sus endpoints (ESC6, ESC7, ESC8, ESC11)]].
-> 4. Revisa a mano ESC5/9/10/13/14/16 (mapeo y ACLs) → [[41 - Mapeo débil y ESCs modernos (ESC9-ESC16)]].
+> 4. Revisa **a mano** los que Certipy no detecta solo —ESC5, ESC10, ESC12, ESC14 (y confirma 9/13/16 si tu versión es anterior a v5)— mapeo y ACLs → [[41 - Mapeo débil y ESCs modernos (ESC9-ESC16)]].
 
 > [!info]+ Fuentes
 > [Certipy wiki — enumeración](https://github.com/ly4k/Certipy/wiki), [GhostPack Certify](https://github.com/GhostPack/Certify), [SpecterOps — Certified Pre-Owned](https://posts.specterops.io/certified-pre-owned-d95910965cd2).

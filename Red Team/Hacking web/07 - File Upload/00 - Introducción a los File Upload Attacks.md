@@ -5,7 +5,7 @@ tags:
   - File-Upload
   - Tipo/Introduccion
 Descripción: "Una vulnerabilidad de subida de ficheros (file upload) existe cuando una aplicación permite al usuario almacenar un fichero en el servidor sin validar correctamente su tipo…"
-Fecha de actualización: 2026-06-21
+Fecha de actualización: 2026-12-15
 Nota previa: ""
 Nota siguiente: "[[01 - Explotación básica - web shells y reverse shells]]"
 Area: "[[File Upload.base|File Upload]]"
@@ -51,17 +51,18 @@ Las cinco capas, de la más débil a la más robusta:
 4. **Magic bytes / firma** ([[05 - Validación de tipo - Content-Type y magic bytes|05]]): los primeros bytes del fichero (`GIF89a`, `\xFF\xD8` para JPEG…). Se imitan anteponiéndolos al payload.
 5. **Contenido real** (`getimagesize`, `finfo`, re-procesado de imagen): la capa más dura. Se sortea con **polyglots** —ficheros que son imagen válida *y* código a la vez.
 
-<mark style="background: #FFB8EBA6;">Las capas se combinan</mark>: un objetivo serio valida extensión *y* magic bytes *y* re-codifica la imagen. La metodología de [[08 - Detección y metodología en entornos reales|detección]] consiste justamente en averiguar qué capas hay antes de elegir el payload.
+<mark style="background: #FFB8EBA6;">Las capas se combinan</mark>: un objetivo serio valida extensión *y* magic bytes *y* re-codifica la imagen. La metodología de [[12 - Detección y metodología en entornos reales|detección]] consiste justamente en averiguar qué capas hay antes de elegir el payload.
 
 # Qué cambia en 2026
 
 HTB escribió este módulo sobre un stack clásico (PHP + Apache, fichero servido directamente desde `/uploads/`). El principio sigue intacto, pero el contexto de producción ha cambiado y conviene tenerlo presente desde el inicio:
 
-- **El `.php` directo es cada vez menos viable.** Muchas apps modernas sirven los uploads desde un **bucket S3 o un CDN** que no ejecuta código, o desde un dominio *sandbox* sin intérprete. <mark style="background: #FF5582A6;">Ahí el RCE clásico no aplica, pero los vectores client-side (XSS por SVG/HTML) y server-side (XXE, SSRF, path traversal) ganan protagonismo.</mark>
-- **El procesamiento es el nuevo `sink`.** Si la imagen se redimensiona, se convierte o se le extraen metadatos, el objetivo real es la **librería** que lo hace, no el web server. ImageMagick (`ImageTragick`), ffmpeg y Ghostscript han sido vectores repetidos.
-- **Almacenamiento y ejecución se separan.** El patrón seguro moderno (subir a almacenamiento sin ejecución, servir con `Content-Disposition: attachment` y `X-Content-Type-Options: nosniff`) es justo lo que rompe las técnicas viejas. Saber qué patrón usa el objetivo decide la viabilidad del ataque.
+- **El `.php` directo es cada vez menos viable.** Muchas apps modernas sirven los uploads desde un **bucket S3 o un CDN** que no ejecuta código, o desde un dominio *sandbox* sin intérprete. <mark style="background: #FF5582A6;">Ahí el RCE clásico no aplica, pero los vectores client-side (XSS por SVG/HTML) y server-side (XXE, SSRF, path traversal) ganan protagonismo.</mark> Lo decide la respuesta que sirve el fichero: [[10 - El fichero servido - sniffing, Content-Disposition y Service Workers|origen, Content-Type y Content-Disposition]].
+- **El procesamiento es el nuevo `sink`.** Si la imagen se redimensiona, se convierte o se le extraen metadatos, el objetivo real es la **librería** que lo hace, no el web server. ImageMagick (`ImageTragick`), ffmpeg y Ghostscript han sido vectores repetidos, y el caso de 2026 es [[07 - Procesamiento server-side - ImageMagick, Ghostscript y Upload2Shell|Upload2Shell]].
+- **El contenedor cuenta tanto como el fichero.** Un ZIP, un DOCX o un XLSX son formatos compuestos: el riesgo está en la extracción y en el parser XML, no en la extensión ([[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML|ZIP Slip, symlinks y XXE en OOXML]]). Y el propio **nombre** del fichero es entrada no confiable que acaba en siete sitios distintos ([[09 - Nombre de fichero y race conditions|nombre de fichero y race conditions]]).
+- **Almacenamiento y ejecución se separan.** El patrón seguro moderno (subir a almacenamiento sin ejecución, servir con `Content-Disposition: attachment` y `X-Content-Type-Options: nosniff`) es justo lo que rompe las técnicas viejas. Saber qué patrón usa el objetivo decide la viabilidad del ataque. Y cuando el cliente sube **directo al almacenamiento**, la validación se muda al momento de firmar: [[11 - Subida directa a almacenamiento - presigned, POST policy, SAS y tus|presigned URLs, POST policy y SAS]].
 
-Con este marco —el espectro arbitrary/limited y las cinco capas de validación— el resto del sub-tema es metódico: identificar la superficie, detectar las capas, romperlas una a una y elegir el payload acorde al contexto.
+Con este marco —el espectro arbitrary/limited y las cinco capas de validación— el resto del sub-tema es metódico: identificar la superficie, detectar las capas, romperlas una a una y elegir el payload acorde al contexto. El cierre lo ponen la [[13 - Telemetría y evasión - antivirus, EDR y disable_functions|telemetría que deja el ataque]], la [[14 - Prevención de File Upload Attacks|prevención]] y el [[15 - Arsenal de herramientas para File Upload|arsenal]].
 
 > [!info]+ Fuentes
 > - [CWE-434 — Unrestricted Upload of File with Dangerous Type](https://cwe.mitre.org/data/definitions/434.html) (MITRE)

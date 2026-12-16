@@ -47,7 +47,7 @@ Spring Boot Actuator expone endpoints de gestión bajo `/actuator`. Mal configur
 - `/actuator/heapdump` — descarga el heap entero: tokens, sesiones, claves en memoria.
 - `/actuator/jolokia`, `/actuator/mappings`, `/actuator/gateway` — vías conocidas a RCE (p. ej. Jolokia + `reloadByURL` de Logback, o Spring Cloud Gateway **CVE-2022-22947**).
 
-En revisión: `management.endpoints.web.exposure.include=*` en `application.properties` es bandera roja inmediata.
+En revisión: `management.endpoints.web.exposure.include=*` en `application.properties` es bandera roja inmediata — y es, de hecho, la **causa** de que estos endpoints estén accesibles: ninguno de ellos se expone sobre HTTP por defecto en Spring Boot 2.x ni 3.x. El detalle de qué expone cada rama y cómo se explota el `heapdump`, en [[00 - Spring Boot Actuator y endpoints de gestión]].
 
 # Deserialización y parseo
 

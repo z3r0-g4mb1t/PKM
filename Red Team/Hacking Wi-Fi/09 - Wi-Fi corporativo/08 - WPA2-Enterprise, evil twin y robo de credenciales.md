@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/Enterprise
   - Pentesting/Explotacion
 Descripción: "El ataque que convierte una red inalámbrica en un compromiso de dominio: EAPHammer, downgrade de método EAP y las dos líneas de configuración que lo impiden"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[07 - Karma y MANA]]"
 Nota siguiente: "[[09 - Explotación del gateway inalámbrico]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
@@ -23,6 +23,8 @@ BSSID              CH  ENC   CIPHER  AUTH  ESSID
 # El fallo, en una línea
 
 802.1X monta un túnel TLS entre el cliente y el servidor RADIUS. La seguridad de todo el esquema descansa en que **el cliente compruebe que habla con el RADIUS correcto**. Si no lo comprueba, un AP falso con un certificado cualquiera recibe la credencial dentro de un túnel perfectamente cifrado… hacia el atacante.
+
+La arquitectura completa —de dónde sale el PMK, qué revela la identidad externa y dónde se configura la confianza— está en [[06 - WPA2-Enterprise - la arquitectura que hay que atacar]]. Si el suplicante resiste el downgrade, la vía es el relay en vez del crackeo: [[10 - PEAP relay - autenticarse sin saber la contraseña]]. Y si la red usa EAP-TLS, el objetivo deja de ser la radio: [[11 - EAP-TLS - robar y abusar certificados de cliente]].
 
 ```mermaid
 graph LR
@@ -90,6 +92,8 @@ MANA EAP Identity Phase 0: STARLIGHT\jdorian
 > PEAP y TTLS permiten enviar una **identidad externa** (`anonymous@empresa.com`) y reservar la real para dentro del túnel. Cuando la captura pasiva muestra `DOMINIO\usuario`, lo que se ha detectado es que los suplicantes **no tienen configurada identidad anónima**.
 >
 > <mark style="background: #FF5582A6;">El impacto va mucho más allá del Wi-Fi</mark>: permite enumerar usuarios del dominio desde el aparcamiento, sin autenticarse y sin tocar nada, y alimenta phishing dirigido y *password spraying*. Se extrae en masa con `hcxpcapngtool -I` / `-U`.
+
+El camino alternativo —NTLM sin que el usuario toque nada, desde un portal hostil— está en [[07 - Portales hostiles y entrega de carga]].
 
 # Del Wi-Fi a la red interna
 

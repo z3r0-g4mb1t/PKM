@@ -11,7 +11,7 @@ Area: "[[Deep Learning.base|Deep Learning]]"
 
 <mark style="background: #ADCCFFA6;">Un `Multi-Layer Perceptron` (MLP) apila varias capas de neuronas con activaciones no lineales, superando así el límite del perceptrón simple.</mark> Con al menos una capa oculta puede aprender fronteras de decisión no lineales, y con ello resolver problemas como `XOR` que un perceptrón nunca podrá.
 
-![Arquitectura de red neuronal totalmente conectada con capa de entrada, dos capas ocultas y capa de salida](https://academy.hackthebox.com/storage/modules/290/neural_network.png)
+![Arquitectura de red neuronal totalmente conectada con capa de entrada, dos capas ocultas y capa de salida](03 - Archivos/Images/Machine-Learning/Deep-Learning/neural_network.png)
 
 # Anatomía
 

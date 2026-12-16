@@ -11,7 +11,7 @@ Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 
 <mark style="background: #ADCCFFA6;">El `Principal Component Analysis` reduce el número de dimensiones de un dataset proyectándolo sobre las direcciones que concentran más varianza.</mark> No selecciona features existentes: construye variables nuevas —los componentes principales— que son combinaciones lineales de las originales y están ordenadas por cuánta información capturan.
 
-![Datos en 3D proyectados a 2D mediante PCA conservando la estructura](https://academy.hackthebox.com/storage/modules/290/pca.png)
+![Datos en 3D proyectados a 2D mediante PCA conservando la estructura](03 - Archivos/Images/Machine-Learning/Fundamentos/pca.png)
 
 Se usa para tres cosas: visualizar datos de muchas dimensiones, reducir ruido, y comprimir la entrada de otros modelos para esquivar la maldición de la dimensionalidad.
 

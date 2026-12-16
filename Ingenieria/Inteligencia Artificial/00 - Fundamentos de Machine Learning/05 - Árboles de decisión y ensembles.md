@@ -17,7 +17,7 @@ Su estructura tiene tres piezas:
 - **Nodos internos** — cada uno evalúa una feature y ramifica según el resultado.
 - **Hojas** — el resultado final: una clase o un valor.
 
-![Árbol de decisión con nodos de Outlook, Temperature, Humidity y Wind clasificando en Yes/No](https://academy.hackthebox.com/storage/modules/290/decision_tree_tennis.png)
+![Árbol de decisión con nodos de Outlook, Temperature, Humidity y Wind clasificando en Yes/No](03 - Archivos/Images/Machine-Learning/Fundamentos/decision_tree_tennis.png)
 
 # Cómo elige el árbol por dónde partir
 

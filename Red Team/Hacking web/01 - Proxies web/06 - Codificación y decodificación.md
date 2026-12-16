@@ -34,7 +34,7 @@ eyJ1c2VybmFtZSI6Imd1ZXN0IiwgImlzX2FkbWluIjpmYWxzZX0=
 
 `Decode as > Base64` revela:
 
-![Burp Decoder mostrando la cadena base64 y su salida JSON decodificada con username guest e is_admin false.](https://academy.hackthebox.com/storage/modules/110/burp_b64_decode.png)
+![Burp Decoder mostrando la cadena base64 y su salida JSON decodificada con username guest e is_admin false.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_b64_decode.png)
 
 # Codificar de vuelta: el ataque
 

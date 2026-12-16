@@ -5,7 +5,7 @@ tags:
   - Wi-Fi/802.11
   - Wi-Fi/WPA
 Descripción: "Cómo negocia una red WPA2 su seguridad en el RSN IE, cómo se derivan PMK y PTK, y qué expone realmente cada mensaje del 4-way handshake"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
 
@@ -40,7 +40,7 @@ Cada *suite* son 4 bytes: 3 de OUI (`00-0F-AC` para las del estándar) y 1 de ti
 | --- | ------ | ---------------- |
 | `00-0F-AC:1` | 802.1X (EAP) | WPA2-Enterprise. No hay PSK que crackear; el objetivo son las credenciales |
 | `00-0F-AC:2` | PSK | WPA2-Personal. El handshake es crackeable offline |
-| `00-0F-AC:4` | FT-PSK | Roaming rápido 802.11r. Expone el ataque al `PMK-R0` |
+| `00-0F-AC:4` | FT-PSK | Roaming rápido 802.11r. Expone la jerarquía `PMK-R0`/`PMK-R1`, crackeable desde hashcat 8 → [[04 - 802.11r Fast Transition como vector]] |
 | `00-0F-AC:6` | PSK-SHA256 | Igual que PSK pero con MIC SHA-256. Cambia la derivación del PMKID |
 | `00-0F-AC:8` | SAE | WPA3-Personal |
 | `00-0F-AC:18` | OWE | *Enhanced Open*: cifrado sin contraseña |
@@ -110,6 +110,10 @@ PMKID = Truncate-128(HMAC-SHA-1(PMK, "PMK Name" || AA || SPA))
 
 `KRACK` (Vanhoef y Piessens, CCS 2017) demostró que reenviar M3 hace que el cliente reinstale el PTK y reinicie los contadores de nonce, permitiendo descifrar tráfico sin conocer la contraseña. Está parcheado en todo lo mantenido, pero sigue vivo en dispositivos IoT sin actualizaciones.
 
-`TKIP` está **deautorizado** desde 802.11-2012 y fuera de la certificación Wi-Fi desde 2014. Encontrarlo hoy es un hallazgo por sí solo: obliga al AP a tasas heredadas y arrastra los ataques Beck-Tews y Ohigashi-Morii.
+`TKIP` está **deautorizado** desde 802.11-2012 y fuera de la certificación Wi-Fi desde 2014. Encontrarlo hoy es un hallazgo por sí solo: obliga al AP a tasas heredadas y arrastra los ataques Beck-Tews y Ohigashi-Morii, desarrollados en [[05 - TKIP y los ataques que sobrevivieron a WEP]].
 
 Lo que no ha cambiado es lo esencial: **el 4-way handshake sigue siendo un oráculo offline**, y la única defensa real contra el crackeo es una passphrase con entropía suficiente —o pasar a SAE, que elimina el oráculo por diseño.
+
+La óptica ofensiva de todo esto —qué se ataca según el AKM leído, cómo se provoca un handshake sin tirar la red y qué cambia con 802.1X— está en [[00 - Superficie de ataque de WPA y WPA2]] y el resto de su sub-tema.
+
+Y una propiedad del 4-way que conviene fijar: el estándar permite retransmitir M3, y muchas implementaciones **reinstalan** la PTK cada vez que lo reciben, reiniciando el nonce y el contador de repetición. Ése es KRACK, y afecta igual a WPA3 porque <mark style="background: #FF5582A6;">tras SAE se ejecuta este mismo 4-way handshake</mark> → [[01 - KRACK y la reinstalación de clave]].

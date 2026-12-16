@@ -4,7 +4,7 @@ tags:
   - Tipo/Arsenal
   - Pentesting/Explotacion
 Descripción: "El set completo de un engagement inalámbrico corporativo, con el estado real de cada herramienta y la configuración mínima de la caja de ataque"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[12 - Detección y evasión en entorno corporativo]]"
 Nota siguiente: 
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
@@ -20,7 +20,7 @@ Estado verificado contra la API de GitHub el **2026-08-04**. Un engagement corpo
 | **`Kismet`** | **2025-09-R1** (sep-2025) | Entornos con muchos AP; correlación cliente↔AP persistente |
 | **`Wireshark`** | Activo | **Imprescindible**: leer el `RSN IE` para AKM y `PMF` |
 | `airgraph-ng` | Con la suite | Grafo de *probe requests* (CPG) |
-| `hcxdumptool` | 7.1.2 (feb-2026) | Captura con filtro BPF y salida `pcapng` |
+| `hcxdumptool` | **8.1.0** (2026-11-30) | Captura con filtro BPF y salida `pcapng` |
 
 <mark style="background: #FFB86CA6;">Wireshark no es opcional en este flujo</mark>: `airodump-ng` resume la seguridad en dos columnas y eso no basta para decidir entre downgrade, PMKID o evil twin. Los filtros concretos están en [[01 - Reconocimiento de un parque de APs]].
 
@@ -45,7 +45,7 @@ Estado verificado contra la API de GitHub el **2026-08-04**. Un engagement corpo
 | ----------- | ----- |
 | `reaver` + `bully` | WPS por PIN. Release v1.6.6 (mar-2020), `master` activo |
 | `hcxpcapngtool` / `hcxhashtool` / `hcxpsktool` | Conversión, filtrado por alcance y candidatas |
-| **`hashcat`** 7.1.2 | `-m 22000` para PSK, `-m 5500` para MSCHAPv2 |
+| **`hashcat`** 8.1.0 | `-m 22000` para PSK, `-m 5500` para MSCHAPv2 |
 | `wacker` | Fuerza bruta online contra WPA3-SAE. Último push jul-2023 |
 | `crack.sh` | Barrido DES completo para MSCHAPv2 |
 

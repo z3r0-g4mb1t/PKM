@@ -18,9 +18,9 @@ Localiza la petición en el historial, clic derecho → `Send to Intruder` (`CTR
 
 **Positions** — marcas dónde va el payload con `§`. Para fuzzear directorios, envuelves la parte a iterar: `GET /§DIRECTORY§/`.
 
-![Burp Intruder, pestaña Positions: petición GET con la posición de payload marcada con § y el selector de attack type.](https://academy.hackthebox.com/storage/modules/110/burp_intruder_position.png)
+![Burp Intruder, pestaña Positions: petición GET con la posición de payload marcada con § y el selector de attack type.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_intruder_position.png)
 
-El **attack type** define cómo se combinan posiciones y payloads — el mismo concepto que en [[03 - Medusa y alternativas modernas|ffuf]]:
+El **attack type** define cómo se combinan posiciones y payloads — el mismo concepto que en [[04 - Medusa|ffuf]]:
 
 | Tipo | Qué hace |
 | - | - |
@@ -35,10 +35,10 @@ El **attack type** define cómo se combinan posiciones y payloads — el mismo c
 
 En **Settings**, `Grep - Match` marca las respuestas que contienen una cadena (p. ej. `200 OK`) para localizar el acierto entre el ruido. `Start Attack`, ordenas por estado/longitud, y el hit aparece:
 
-![Resultados de Intruder: el payload "admin" devuelve 200 OK (longitud 244), el resto 404 — directorio /admin/ descubierto.](https://academy.hackthebox.com/storage/modules/110/burp_intruder_attack.png)
+![Resultados de Intruder: el payload "admin" devuelve 200 OK (longitud 244), el resto 404 — directorio /admin/ descubierto.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_intruder_attack.png)
 
 > [!warning]+ El throttling de la Community lo cambia todo
-> <mark style="background: #FF5582A6;">Burp Intruder **gratis está limitado a ~1 petición/segundo**</mark>; un `ffuf` hace 10.000/s. Para wordlists grandes, el Intruder Community es inusable — usa la CLI ([[16 - Herramientas de fuzzing|ffuf]]) o Burp Pro (sin límite). El Intruder gratis se reserva para ataques **cortos y precisos** donde el control sobre la petición compensa la lentitud: forzar un login con pocas contraseñas, [[02 - Fuerza bruta de contraseñas en el login|password spraying]] contra OWA/Citrix/VPN, fuzzear un parámetro concreto. En Pro, la extensión **Turbo Intruder** supera de largo al Intruder nativo y trae el *single-packet attack* HTTP/2 (clave para [[05 - Defensas y evasión|race conditions]]) — ver [[10 - Extensiones y BApp Store|extensiones]].
+> <mark style="background: #FF5582A6;">Burp Intruder **gratis está limitado a ~1 petición/segundo**</mark>; un `ffuf` hace 10.000/s. Para wordlists grandes, el Intruder Community es inusable — usa la CLI ([[16 - Herramientas de fuzzing|ffuf]]) o Burp Pro (sin límite). El Intruder gratis se reserva para ataques **cortos y precisos** donde el control sobre la petición compensa la lentitud: forzar un login con pocas contraseñas, [[02 - Fuerza bruta de contraseñas en el login|password spraying]] contra OWA/Citrix/VPN, fuzzear un parámetro concreto. En Pro, la extensión **Turbo Intruder** supera de largo al Intruder nativo y trae el *single-packet attack* HTTP/2 (clave para [[07 - Defensas anti-fuerza-bruta|race conditions]]) — ver [[10 - Extensiones y BApp Store|extensiones]].
 
 # ZAP Fuzzer
 

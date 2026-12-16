@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Recon
-Descripción: "El search engine discovery (o OSINT con buscadores) usa los motores de búsqueda como herramientas para descubrir información sobre un objetivo: documentos sensibles, páginas de…"
+Descripción: "Usar los operadores de los buscadores como herramienta de recon: documentos sensibles, paneles indexados y credenciales que el objetivo publicó sin querer"
 Fecha de actualización: 2026-11-08
 Nota previa: "[[11 - Spidering con Scrapy]]"
 Nota siguiente: "[[13 - Web Archives]]"

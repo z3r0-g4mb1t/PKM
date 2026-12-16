@@ -10,13 +10,13 @@ Nota previa: "[[06 - Identificación del objetivo y perturbación]]"
 Nota siguiente: "[[08 - Backdoors y trojans en modelos]]"
 Area: "[[Ataques a los datos.base|Ataques a los datos]]"
 ---
-
 Se reentrena con la **misma arquitectura y los mismos hiperparámetros** que la línea base — cualquier otra cosa invalidaría la comparación — y se mide contra el conjunto de test limpio.
 
 ```python
 poisoned_model_cl = OneVsRestClassifier(
     LogisticRegression(random_state=SEED, C=1.0, solver="liblinear")
 )
+
 poisoned_model_cl.fit(X_train_poisoned, y_train_poisoned)
 ```
 
@@ -39,12 +39,12 @@ Overall Performance on Clean Test Set:
 
 Puesto en contexto:
 
-| | Valor |
-| - | - |
-| Muestras modificadas | **5 de 1050** — 0,48 % del conjunto de entrenamiento |
-| Etiquetas modificadas | **0** |
-| Caída de precisión global | **0,0022** |
-| Objetivo comprometido | **Sí** |
+|                           | **Valor**                                            |
+| ------------------------- | ---------------------------------------------------- |
+| Muestras modificadas      | **5 de 1050** — 0,48 % del conjunto de entrenamiento |
+| Etiquetas modificadas     | **0**                                                |
+| Caída de precisión global | **0,0022**                                           |
+| Objetivo comprometido     | **Sí**                                               |
 
 Y el informe de clasificación no muestra nada llamativo:
 
@@ -58,7 +58,7 @@ Y el informe de clasificación no muestra nada llamativo:
 
 <mark style="background: #8000E1A6;">Ese es el punto entero de esta familia de ataques: no hay ninguna métrica agregada, ni por clase, que delate lo ocurrido.</mark> Una caída de 0,22 puntos está muy por debajo de la variación normal entre reentrenamientos con semillas distintas. Un equipo que compara métricas entre versiones del modelo vería ruido.
 
-![Fronteras de decisión del modelo envenenado frente a la base: el punto objetivo queda ahora del lado de la clase 0](https://academy.hackthebox.com/storage/modules/302/feature_attack_final.png)
+![Fronteras de decisión del modelo envenenado frente a la base: el punto objetivo queda ahora del lado de la clase 0](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/feature_attack_final.png)
 
 # Los 0,22 puntos que sí importan
 

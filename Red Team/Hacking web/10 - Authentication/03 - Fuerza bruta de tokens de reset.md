@@ -12,7 +12,7 @@ Area: "[[Authentication.base|Authentication]]"
 
 El flujo de "olvidé mi contraseña" es a menudo el eslabón más débil de la autenticación: <mark style="background: #ADCCFFA6;">permite cambiar la contraseña **sin conocerla**, apoyándose en un token de un solo uso enviado por email o SMS</mark>. Si ese token es débil, se fuerza o se predice, y el resultado es un account takeover directo. Esta nota ataca el **valor** del token; los fallos de **lógica** del reset (host header, fuga por Referer) van en [[07 - Reset de contraseña vulnerable]].
 
-![Flujo de reset: el usuario solicita el reset, la app genera y envía un token, el usuario lo presenta, la app lo verifica y fuerza una contraseña nueva.](https://academy.hackthebox.com/storage/modules/269/bf/reset_bf_1.png)
+![Flujo de reset: el usuario solicita el reset, la app genera y envía un token, el usuario lo presenta, la app lo verifica y fuerza una contraseña nueva.](03 - Archivos/Images/Web-Pentesting/Authentication/reset_bf_1.png)
 
 # Identificar un token débil
 

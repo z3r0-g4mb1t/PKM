@@ -16,14 +16,14 @@ Area: "[[Proxies web.base|Proxies web]]"
 
 `Extensions > BApp Store`, ordenable por `Popularity`. Instalas con un clic (algunas requieren `Jython`/`Jruby` o son Pro-only):
 
-![BApp Store de Burp con extensiones ordenables por popularidad; Active Scan++ destacado.](https://academy.hackthebox.com/storage/modules/110/burp_bapp_store.png)
+![BApp Store de Burp con extensiones ordenables por popularidad; Active Scan++ destacado.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_bapp_store.png)
 
 # Las extensiones que importan (bug bounty 2026)
 
 | Extensión | Para qué | Tema del PKM |
 | - | - | - |
 | <mark style="background: #FFB86CA6;">**Param Miner**</mark> | Descubre parámetros y cabeceras ocultos (cache poisoning, mass assignment) | [[09 - Bypass de autenticación - modificación de parámetros\|param tampering]] |
-| <mark style="background: #FFB86CA6;">**Turbo Intruder**</mark> | Fuzzing rapidísimo y scriptable; *single-packet attack* HTTP/2 | [[05 - Defensas y evasión\|race conditions]] |
+| <mark style="background: #FFB86CA6;">**Turbo Intruder**</mark> | Fuzzing rapidísimo y scriptable; *single-packet attack* HTTP/2 | [[07 - Defensas anti-fuerza-bruta\|race conditions]] |
 | **Autorize** | Reenvía cada petición con sesión de menor privilegio → detecta IDOR/bypass automáticamente | [[13 - Herramientas para IDOR\|authz testing]] |
 | **JWT Editor** | Editar, firmar y atacar JWT en Repeater/Intruder | [[06 - Herramientas JWT y prevención\|JWT]] |
 | **Active Scan++** | Extiende el scanner con checks adicionales | [[09 - Escáner de vulnerabilidades - Burp y ZAP Scanner\|scanner]] |

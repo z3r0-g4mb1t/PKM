@@ -19,7 +19,7 @@ Antes de forzar nada, prueba lo obvio. <mark style="background: #ADCCFFA6;">Much
 - **Paneles de administración** de CMS y frameworks (Tomcat `tomcat:tomcat`, Jenkins, Grafana `admin:admin`, BookStack `admin@admin.com:password`).
 - **Dispositivos de red e IoT** — routers, cámaras, DVR, impresoras, ICS/SCADA.
 - **Bases de datos y servicios** — `root` sin contraseña en MySQL/Mongo expuestos, `postgres:postgres`, Redis sin auth.
-- **Infra y CI/CD** — consolas de Kubernetes, paneles de despliegue, entornos de staging clonados de producción.
+- **Infra y CI/CD** — consolas de Kubernetes, paneles de despliegue, entornos de staging clonados de producción. Los valores concretos por producto, con su contexto, en el catálogo de aplicaciones: [[01 - Observabilidad - Grafana, Kibana, Zabbix y Nagios|observabilidad]] (`Admin:zabbix`, `nagiosadmin:PASSW0RD`), [[04 - Cadena de suministro - Argo CD, Harbor y registros de artefactos|cadena de suministro]] (`admin:Harbor12345`, `admin:admin123`) y [[02 - Paneles de base de datos y almacenamiento de objetos|paneles de datos]] (`minioadmin:minioadmin`).
 
 # Cómo obtenerlas
 

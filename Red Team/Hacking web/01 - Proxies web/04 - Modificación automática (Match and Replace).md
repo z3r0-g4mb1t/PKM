@@ -16,7 +16,7 @@ Interceptar y editar a mano cada petición no escala. <mark style="background: #
 
 En `Proxy > Proxy settings > HTTP match and replace rules > Add`. El caso típico: falsear el `User-Agent` para evadir un filtro que bloquea ciertos agentes.
 
-![Diálogo de regla Match/Replace en Burp: tipo Request header, match `^User-Agent.*$`, replace `User-Agent: HackTheBox Agent 1.0`, regex activado.](https://academy.hackthebox.com/storage/modules/110/burp_match_replace_user_agent_1.png)
+![Diálogo de regla Match/Replace en Burp: tipo Request header, match `^User-Agent.*$`, replace `User-Agent: HackTheBox Agent 1.0`, regex activado.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_match_replace_user_agent_1.png)
 
 | Campo | Valor |
 | - | - |
@@ -45,7 +45,7 @@ El mismo mecanismo sobre respuestas. Recuperando el caso de [[03 - Interceptaci�
 <mark style="background: #FFB86CA6;">Ahora el campo acepta cualquier entrada en cada recarga, sin interceptar nada.</mark> Una segunda regla (`maxlength="3"` → `maxlength="100"`) elimina el límite de longitud.
 
 > [!important]+ Usos reales en un engagement
-> Match & Replace brilla para automatizar lo repetitivo: <mark style="background: #8000E1A6;">inyectar una cabecera en todo el tráfico</mark> (un token de auth, un `X-Forwarded-For` para [[05 - Defensas y evasión|evadir rate limiting]], una cabecera de bypass de WAF), forzar `type=text` en formularios restringidos de toda la app, o neutralizar protecciones de cliente de forma global. Es el sustituto automatizado de interceptar a mano una y otra vez.
+> Match & Replace brilla para automatizar lo repetitivo: <mark style="background: #8000E1A6;">inyectar una cabecera en todo el tráfico</mark> (un token de auth, un `X-Forwarded-For` para [[07 - Defensas anti-fuerza-bruta|evadir rate limiting]], una cabecera de bypass de WAF), forzar `type=text` en formularios restringidos de toda la app, o neutralizar protecciones de cliente de forma global. Es el sustituto automatizado de interceptar a mano una y otra vez.
 
 > [!info]+ Fuentes
 > - [PortSwigger — Match and replace rules](https://portswigger.net/burp/documentation/desktop/tools/proxy/match-and-replace)

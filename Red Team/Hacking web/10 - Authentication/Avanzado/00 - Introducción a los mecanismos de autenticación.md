@@ -32,7 +32,7 @@ La distinción importa más aquí que en ningún sitio, porque estos frameworks 
 | `RBAC` | **Roles** (admin, editor, lector) — el más común en web |
 | `ABAC` | Atributos (departamento, hora, ubicación...) |
 
-![Autenticación verifica la identidad del usuario con credenciales; autorización verifica su nivel de acceso a los recursos mediante políticas como DAC, MAC, RBAC y ABAC.](https://academy.hackthebox.com/storage/modules/170/diagrams/IMG_7460.png)
+![Autenticación verifica la identidad del usuario con credenciales; autorización verifica su nivel de acceso a los recursos mediante políticas como DAC, MAC, RBAC y ABAC.](03 - Archivos/Images/Web-Pentesting/Authentication/IMG_7460.png)
 
 <mark style="background: #8000E1A6;">Cuando comprometes la capacidad de la app de identificar al usuario que pide algo, comprometes toda su seguridad.</mark> Y eso es exactamente lo que permiten los fallos en estos tres estándares.
 

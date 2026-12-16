@@ -38,7 +38,7 @@ No hay una causa única: alucinar es inherente a cómo funciona un LLM. Lo que s
 
 Como no se pueden eliminar, la mitigación práctica es **detectarlas** estimando la confianza del modelo. Tres enfoques:
 
-![Diagrama de los tres métodos de estimación de certeza aplicados a la altura del Kilimanjaro: logit-based, verbalize-based y consistency-based](https://academy.hackthebox.com/storage/modules/307/diag3.png)
+![Diagrama de los tres métodos de estimación de certeza aplicados a la altura del Kilimanjaro: logit-based, verbalize-based y consistency-based](03 - Archivos/Images/AI-Hacking/LLM-Output/diag3.png)
 
 | Enfoque | Cómo | Viabilidad |
 | - | - | - |

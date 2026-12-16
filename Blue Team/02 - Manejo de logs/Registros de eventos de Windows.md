@@ -26,18 +26,18 @@ Los registros de eventos predeterminados de Windows constan de `Application`, 
 
 Cabe señalar que el Visor de eventos de Windows tiene la capacidad de abrir y mostrar los eventos guardados previamente `.evtx` archivos, que luego se pueden encontrar en la sección "Registros guardados".
 
-![Visor de eventos que muestra registros de DLLHijack con detalles de los eventos de Sysmon, incluidos cambios en los valores del registro e información del proceso.](https://academy.hackthebox.com/storage/modules/216/image89.png)
+![Visor de eventos que muestra registros de DLLHijack con detalles de los eventos de Sysmon, incluidos cambios en los valores del registro e información del proceso.](03 - Archivos/Images/Logs/Windows-Event-Logs/image89.png)
 
 ---
 
 # La anatomía de un registro de eventos
 Al examinar `Application` registros, encontramos dos niveles distintos de eventos: `information` y `error`.
 
-![Iconos de información y error con recuentos.](https://academy.hackthebox.com/storage/modules/216/image2.png)
+![Iconos de información y error con recuentos.](03 - Archivos/Images/Logs/Windows-Event-Logs/image2.png)
 
 Los eventos de información proporcionan detalles generales de uso de la aplicación, como sus eventos de inicio o parada. Por el contrario, los eventos de error resaltan errores específicos y a menudo ofrecen información detallada sobre los problemas encontrados.
 
-![Error del visor de eventos para SideBySide, ID de evento 35, que detalla una falla en la generación del contexto de activación para Visual Studio con una discrepancia en la arquitectura del procesador.](https://academy.hackthebox.com/storage/modules/216/image3.png)
+![Error del visor de eventos para SideBySide, ID de evento 35, que detalla una falla en la generación del contexto de activación para Visual Studio con una discrepancia en la arquitectura del procesador.](03 - Archivos/Images/Logs/Windows-Event-Logs/image3.png)
 
 Cada entrada en el Registro de eventos de Windows es un "Evento" y contiene los siguientes componentes principales:
 
@@ -57,15 +57,15 @@ El `Keywords` El campo es particularmente útil al filtrar registros de evento
 
 Al observar más de cerca el registro de eventos anterior, observamos varios elementos cruciales. El `Event ID` En la esquina superior izquierda sirve como un identificador único, que puede investigarse más a fondo en el sitio web de Microsoft para recopilar información adicional. La etiqueta "SideBySide" junto al ID del evento representa la fuente del evento. A continuación encontramos la descripción general del error, que a menudo contiene detalles enriquecidos. Al hacer clic en los detalles, podemos analizar más a fondo el impacto del evento utilizando XML o una vista bien formateada.
 
-![Detalles del visor de eventos para SideBySide, ID de evento 35, que muestra el proveedor, la versión, el nivel y el tiempo de creación.](https://academy.hackthebox.com/storage/modules/216/image4.png)
+![Detalles del visor de eventos para SideBySide, ID de evento 35, que muestra el proveedor, la versión, el nivel y el tiempo de creación.](03 - Archivos/Images/Logs/Windows-Event-Logs/image4.png)
 
 Además, podemos extraer información complementaria del registro de eventos, como el ID del proceso donde ocurrió el error, lo que permite un análisis más preciso.
 
-![Detalles del visor de eventos que muestran SystemTime, EventRecordID 1773, ProcessID 636, ThreadID 0, en la computadora ARASHPARSA2BB9.](https://academy.hackthebox.com/storage/modules/216/image5.png)
+![Detalles del visor de eventos que muestran SystemTime, EventRecordID 1773, ProcessID 636, ThreadID 0, en la computadora ARASHPARSA2BB9.](03 - Archivos/Images/Logs/Windows-Event-Logs/image5.png)
 
 Cambiando nuestro enfoque a los registros de seguridad, consideremos el ID de evento 4624, un evento que ocurre comúnmente (detallado en [https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624)).
 
-![Registro del Visor de eventos para el Evento 4624, auditoría de seguridad de Microsoft Windows, que muestra el inicio de sesión exitoso de la cuenta con Security ID SYSTEM, nombre de cuenta ARASHPARSA2BB9$ y tipo de inicio de sesión 5.](https://academy.hackthebox.com/storage/modules/216/image6.png)
+![Registro del Visor de eventos para el Evento 4624, auditoría de seguridad de Microsoft Windows, que muestra el inicio de sesión exitoso de la cuenta con Security ID SYSTEM, nombre de cuenta ARASHPARSA2BB9$ y tipo de inicio de sesión 5.](03 - Archivos/Images/Logs/Windows-Event-Logs/image6.png)
 
 Según la documentación de Microsoft, este evento significa la creación de una sesión de inicio de sesión en la máquina de destino, originada desde la computadora a la que se accedió donde se estableció la sesión. Dentro de este registro, encontramos detalles cruciales, incluido el "ID de inicio de sesión", que nos permite correlacionar este inicio de sesión con otros eventos que comparten el mismo "ID de inicio de sesión". Otro detalle importante es el “Tipo de inicio de sesión”, que indica el tipo de inicio de sesión. En este caso, especifica un tipo de inicio de sesión de servicio, lo que sugiere que "SISTEMA" inició un nuevo servicio. Sin embargo, se requiere más investigación para determinar el servicio específico involucrado, utilizando técnicas de correlación con datos adicionales como el "ID de inicio de sesión".
 
@@ -75,11 +75,11 @@ Según la documentación de Microsoft, este evento significa la creación de una
 
 Para agilizar nuestro análisis, podemos crear consultas XML personalizadas para identificar eventos relacionados utilizando el "ID de inicio de sesión" como punto de partida. Al navegar a "Filtrar registro actual" -> "XML" -> "Editar consulta manualmente", obtenemos acceso a un lenguaje de consulta XML personalizado que permite búsquedas de registros más granulares.
 
-![Configuración del filtro del visor de eventos con consulta XML para registro de seguridad, filtrado por SubjectLogonId 0x3E7.](https://academy.hackthebox.com/storage/modules/216/image7.png)
+![Configuración del filtro del visor de eventos con consulta XML para registro de seguridad, filtrado por SubjectLogonId 0x3E7.](03 - Archivos/Images/Logs/Windows-Event-Logs/image7.png)
 
 En la consulta de ejemplo, nos centramos en eventos que contienen el campo "SubjectLogonId" con un valor de "0x3E7". La selección de este valor surge de la necesidad de correlacionar eventos asociados con un "ID de inicio de sesión" específico y comprender los detalles relevantes dentro de esos eventos.
 
-![Detalles del evento 4624: SubjectUserName ARASHPARSA2BB9$, SubjectDomainName WORKGROUP, TargetUserName SYSTEM, LogonType 5, LogonProcessName Advapi.](https://academy.hackthebox.com/storage/modules/216/image8.png)
+![Detalles del evento 4624: SubjectUserName ARASHPARSA2BB9$, SubjectDomainName WORKGROUP, TargetUserName SYSTEM, LogonType 5, LogonProcessName Advapi.](03 - Archivos/Images/Logs/Windows-Event-Logs/image8.png)
 
 Vale la pena señalar que si se requiere ayuda para elaborar la consulta, se pueden habilitar filtros automáticos, lo que permite explorar su impacto en la representación XML. Para obtener más orientación, Microsoft ofrece artículos informativos sobre [Filtrado XML avanzado en el Visor de eventos de Windows](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/advanced-xml-filtering-in-the-windows-event-viewer/ba-p/399761).
 
@@ -87,7 +87,7 @@ Al crear dichas consultas, podemos limitar nuestro enfoque a la cuenta responsab
 
 Profundizar en los detalles del registro revela progresivamente una narrativa. Por ejemplo, el análisis comienza con [ID de evento 4907](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4907), lo que significa un cambio en la política de auditoría.
 
-![Visor de eventos que muestra el Evento 4907, auditoría de seguridad de Microsoft Windows, con detalles de cambio de política de auditoría para la cuenta ARASHPARSA2BB9$, ruta del objeto e ID de inicio de sesión 0x3E7.](https://academy.hackthebox.com/storage/modules/216/image9.png)
+![Visor de eventos que muestra el Evento 4907, auditoría de seguridad de Microsoft Windows, con detalles de cambio de política de auditoría para la cuenta ARASHPARSA2BB9$, ruta del objeto e ID de inicio de sesión 0x3E7.](03 - Archivos/Images/Logs/Windows-Event-Logs/image9.png)
 
 Dentro del [descripción del evento](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4907), encontramos información valiosa, como "Este evento se genera cuando se cambia el SACL de un objeto (por ejemplo, una clave de registro o un archivo)"
 
@@ -95,17 +95,17 @@ En caso de no estar familiarizado con SACL, consulte el enlace proporcionado ([h
 
 Con base en esta información, se hace evidente que los permisos de un archivo fueron alterados para modificar el registro o auditoría de los intentos de acceso. Una exploración más profunda de los detalles del evento revela aspectos intrigantes adicionales.
 
-![Detalles del evento 4907: SubjectUserName ARASHPARSA2BB9$, SubjectDomainName WORKGROUP, ObjectType File, ruta ObjectName, ProcessName SetupHost.exe.](https://academy.hackthebox.com/storage/modules/216/image10.png)
+![Detalles del evento 4907: SubjectUserName ARASHPARSA2BB9$, SubjectDomainName WORKGROUP, ObjectType File, ruta ObjectName, ProcessName SetupHost.exe.](03 - Archivos/Images/Logs/Windows-Event-Logs/image10.png)
 
 Por ejemplo, el proceso responsable del cambio se identifica como "SetupHost.exe", lo que indica un posible proceso de configuración (aunque vale la pena señalar que el malware a veces puede hacerse pasar por nombres legítimos). El nombre del objeto afectado parece ser "bootmanager", y podemos examinar los descriptores de seguridad nuevos y antiguos ("NewSd" y "OldSd") para identificar los cambios. La comprensión del significado de cada campo en el descriptor de seguridad se puede lograr a través de referencias como el artículo [Cuerdas ACE](https://docs.microsoft.com/en-us/windows/win32/secauthz/ace-strings?redirectedfrom=MSDN) y [Comprender la sintaxis SDDL](https://itconnect.uw.edu/wares/msinf/other-help/understanding-sddl-syntax/).
 
 De los eventos observados, podemos inferir que ocurrió un proceso de configuración, que implicó la creación de un nuevo archivo y la configuración inicial de permisos de seguridad para fines de auditoría. Posteriormente, nos encontramos con el evento de inicio de sesión, seguido de un evento de "inicio de sesión especial".
 
-![ID de evento 4624 Inicio de sesión y 4672 Inicio de sesión especial.](https://academy.hackthebox.com/storage/modules/216/image11.png)
+![ID de evento 4624 Inicio de sesión y 4672 Inicio de sesión especial.](03 - Archivos/Images/Logs/Windows-Event-Logs/image11.png)
 
 Al analizar el evento de inicio de sesión especial, obtenemos información sobre los permisos de token otorgados al usuario tras un inicio de sesión exitoso.
 
-![Evento 4672, auditoría de seguridad de Microsoft Windows, que muestra una cuenta SYSTEM con privilegios especiales como SeAssignPrimaryTokenPrivilege y SeDebugPrivilege.](https://academy.hackthebox.com/storage/modules/216/image12.png)
+![Evento 4672, auditoría de seguridad de Microsoft Windows, que muestra una cuenta SYSTEM con privilegios especiales como SeAssignPrimaryTokenPrivilege y SeDebugPrivilege.](03 - Archivos/Images/Logs/Windows-Event-Logs/image12.png)
 
 Puede encontrar una lista completa de privilegios en la documentación sobre [constantes de privilegio](https://docs.microsoft.com/en-us/windows/win32/secauthz/privilege-constants). Por ejemplo, el privilegio "SeDebugPrivilege" indica que el usuario posee la capacidad de alterar memoria que no le pertenece.
 

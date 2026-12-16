@@ -19,8 +19,8 @@ AD CS no es solo escalada: es **persistencia de primera**. Un certificado sobrev
 Antes de forjar, muchas veces basta **robar** un certificado ya emitido:
 
 - **Exportar del almacén**: con acceso a un host, exporta los `.pfx` con su clave privada del almacén de usuario/máquina. `certipy find -u ... -stdout` ayuda a localizarlos; en Windows, `mimikatz crypto::certificates /export` o `Certify request`. <mark style="background: #FFB86CA6;">Un certificado robado = la cuenta, hasta que caduque</mark>.
-- **UnPAC-the-hash**: al autenticar por certificado (PKINIT), el TGT trae el NT hash de la cuenta en el PAC — `certipy auth` lo extrae. Un certificado se convierte así en hash NT y habilita [[13 - Pass the Hash (PtH)]].
-- **DPAPI**: las claves privadas de certificados de usuario están protegidas por DPAPI; con la masterkey del usuario (ver [[08 - Ataque a Credential Manager y DPAPI]]) se descifran.
+- **UnPAC-the-hash**: al autenticar por certificado (PKINIT), el TGT trae el NT hash de la cuenta en el PAC — `certipy auth` lo extrae. Un certificado se convierte así en hash NT y habilita [[15 - Pass the Hash (PtH)]].
+- **DPAPI**: las claves privadas de certificados de usuario están protegidas por DPAPI; con la masterkey del usuario (ver [[10 - Ataque a Credential Manager y DPAPI]]) se descifran.
 
 # DPERSIST1 — Golden Certificate (forjar con la clave de la CA)
 
@@ -59,4 +59,4 @@ $ certipy auth -pfx administrator_forged.pfx -dc-ip 172.16.5.5
 > Para el pentest, los hallazgos de ADCS son de severidad **crítica** aunque no los explotes: una plantilla ESC1, un ESC8 sin EPA o una CA con SAN arbitrario son rutas directas a DA. Recomienda: strong mapping en Full Enforcement (ya por defecto), quitar `EDITF_ATTRIBUTESUBJECTALTNAME2`, EPA+HTTPS en la web de la CA, revisar `Enrollee Supplies Subject` y las ACL de plantillas/CA, y proteger la clave de la CA (HSM). Herramientas defensivas: `Certipy find` en modo auditoría, `PSPKIAudit`, `Locksmith`.
 
 > [!info]+ Fuentes
-> [SpecterOps — Certified Pre-Owned (THEFT/DPERSIST)](https://posts.specterops.io/certified-pre-owned-d95910965cd2), [Certipy wiki — golden certificate](https://github.com/ly4k/Certipy/wiki), [Locksmith](https://github.com/jakehildreth/Locksmith), [MDI — AD CS alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-overview). OPSEC general en [[66 - OPSEC en AD - el modelo de detección y el mindset]]; uso del certificado en [[15 - Pass the Certificate]].
+> [SpecterOps — Certified Pre-Owned (THEFT/DPERSIST)](https://posts.specterops.io/certified-pre-owned-d95910965cd2), [Certipy wiki — golden certificate](https://github.com/ly4k/Certipy/wiki), [Locksmith](https://github.com/jakehildreth/Locksmith), [MDI — AD CS alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-overview). OPSEC general en [[66 - OPSEC en AD - el modelo de detección y el mindset]]; uso del certificado en [[17 - Pass the Certificate]].

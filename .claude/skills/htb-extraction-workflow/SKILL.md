@@ -88,7 +88,7 @@ fetch(`/api/v2/modules/<módulo>/sections/<id>?language=en`).then(r => r.json())
 // → .data.content = markdown completo (encabezados, código, tablas y URLs de imágenes intactos)
 ```
 
-- **Imágenes**: las URLs (`https://academy.hackthebox.com/storage/modules/<id>/<file>`) vienen ya en el markdown. Analizarlas y quedarse **solo con las que aportan** (diagramas, matrices, UI relevante); verificar que renderizan (ver `pkm-note-format` § Imágenes).
+- **Imágenes**: el markdown trae URLs con la ruta **vieja** `https://academy.hackthebox.com/storage/modules/<id>/<file>`, que está **muerta** desde diciembre de 2026. Hay que reescribirlas al CDN actual (`https://cdn.services-k8s.prod.aws.htb.systems/content/modules/<id>/<file>`, mismo nombre de fichero) y **descargarlas al vault** — nunca dejar el enlace remoto → skill `pkm-note-format` § Imágenes. Analizarlas y quedarse **solo con las que aportan** (diagramas, matrices, UI relevante); verificar que renderizan (ver `pkm-note-format` § Imágenes).
 - *Gotcha*: el filtro de la herramienta puede **bloquear** trozos con material tipo credencial/clave. Si pasa, saca solo los encabezados (`content.split('\n').filter(l=>/^#/.test(l))`) y redacta desde el conocimiento experto + el outline.
 - Alternativa sin API: `browser_snapshot` del capítulo + `list_network_requests` para URLs de imágenes.
 

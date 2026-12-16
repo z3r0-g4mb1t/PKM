@@ -68,6 +68,6 @@ func emailPermutations(first, last, domain string) []string {
 - <mark style="background: #FFB86CA6;">Veta moderna que el libro no cubre: los *source maps* de JavaScript</mark>. Las SPAs actuales meten poco en comentarios HTML, pero los bundles minificados suelen referenciar un `//# sourceMappingURL=app.js.map`. Ese `.map` reconstruye el **código fuente original** — rutas internas, nombres de variables, endpoints de API, a veces claves. Busca `sourceMappingURL` en cada `.js` servido y descárgalo.
 
 > [!success]+ Qué hacer con el botín
-> Correos → [[08 - Phishing|phishing]] y semillas de spraying. Comentarios → endpoints y parámetros ocultos que alimentan el [[00 - Motor de fuzzing web|fuzzer]]. Source maps → mapa del backend para caza de vulnerabilidades.
+> Correos → [[10 - Phishing|phishing]] y semillas de spraying. Comentarios → endpoints y parámetros ocultos que alimentan el [[00 - Motor de fuzzing web|fuzzer]]. Source maps → mapa del backend para caza de vulnerabilidades.
 
 Para cerrar el recon, identificamos **qué tecnología** corre el objetivo y si arrastra librerías con CVEs conocidos → [[07 - Fingerprinting web y librerías JS obsoletas]].

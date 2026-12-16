@@ -5,7 +5,7 @@ tags:
   - Pentesting/Reporting
   - Tipo/Defensa
 Descripción: "La otra cara del módulo: cómo se defiende AD. Para el pentester no es relleno — saber qué controles esperar te dice qué ataques van a fallar, y recomendar la remediación es…"
-Fecha de actualización: 2026-07-21
+Fecha de actualización: 2026-12-10
 Nota previa: "[[61 - Persistencia de directorio]]"
 Nota siguiente: "[[63 - Auditoría avanzada en AD]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
@@ -23,10 +23,12 @@ No se protege lo que no se conoce. La base es un inventario vivo: cuentas privil
 | --- | --- |
 | `Protected Users` + Authentication Silos | PtH, delegación, robo de credenciales (bloqueo total); PtT (parcial — TGT máx. 4h no renovable, no lo impide) |
 | `gMSA` (cuentas de servicio gestionadas) | [[26 - Kerberoasting]] (contraseñas de 120+ chars, rotadas solas) |
+| Kerberos armoring (FAST) + exigir AES y retirar RC4 | Esnifado/manipulación de la pre-auth; endurece (no elimina) el roasting → [[68 - OPSEC de Kerberos]] |
 | `LAPS` / LAPS v2 | Reutilización de admin local ([[25 - Password Spraying interno]]) |
 | Deshabilitar `LLMNR`/`NBT-NS` | [[19 - Envenenamiento LLMNR y NBT-NS]] |
 | `SMB signing` + LDAP signing/channel binding | NTLM relay |
 | Administración por niveles (tier 0/1/2) | Movimiento lateral, sesiones de DA en estaciones |
+| Remote Credential Guard para RDP + **no** habilitar Restricted Admin salvo desde PAW | Robo de credenciales por RDP y Pass-the-Hash sobre RDP ([[44 - Movimiento lateral]]) |
 | Rotar `krbtgt` (2×) | [[58 - Golden ticket]] y SID History cross-domain |
 | Selective Authentication en trusts salientes | Kerberoasting cross-forest y foreign membership ([[56 - Abuso de trust cross-forest]]) |
 | SID filtering/quarantine + auditar `sIDHistory` + `EnableSidHistory` off tras migraciones | ExtraSids / SID History ([[55 - Ataque a trust hijo a padre]]) |

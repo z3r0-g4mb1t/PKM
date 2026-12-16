@@ -6,7 +6,7 @@ tags:
   - SAML
   - Tipo/Introduccion
 Descripción: "SAML (Security Assertion Markup Language) es un estándar XML para intercambiar autenticación y autorización entre partes, base del SSO empresarial"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-11
 Nota previa: "[[10 - Vulnerabilidades adicionales y prevención OAuth]]"
 Nota siguiente: "[[12 - Ataque de exclusión de firma SAML]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -26,7 +26,7 @@ Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 
 John quiere acceder al SP `academy.htb` con sus credenciales de `sso.htb`:
 
-![Flujo SAML: el usuario accede al SP, que lo redirige al IdP; el usuario se autentica, el IdP firma una assertion y la envía vía el navegador al SP, que la verifica y concede el recurso.](https://academy.hackthebox.com/storage/modules/259/Diagram7.png)
+![Flujo SAML: el usuario accede al SP, que lo redirige al IdP; el usuario se autentica, el IdP firma una assertion y la envía vía el navegador al SP, que la verifica y concede el recurso.](03 - Archivos/Images/Web-Pentesting/Authentication/Diagram7.png)
 
 1. John accede a `academy.htb` (SP).
 2. Al no estar autenticado, el SP lo redirige al IdP con un `AuthnRequest`.
@@ -68,6 +68,8 @@ SAMLResponse=PHNhbW...%3d&RelayState=%2Facs.php
 
 > [!important]+ El patrón de todos los ataques SAML
 > Manipular el `AttributeStatement` (poner `admin`) es trivial: decodificas, editas, recodificas. <mark style="background: #8000E1A6;">Lo único que lo impide es la firma `ds:Signature`.</mark> Por eso los dos ataques canónicos —[[12 - Ataque de exclusión de firma SAML|exclusión]] y [[13 - Ataque de envoltura de firma XML (XSW)|wrapping]]— no rompen la firma: la **eluden**, haciendo que el SP lea datos no firmados creyendo que están protegidos. Es el mismo principio que en [[02 - Ataques a la verificación de firma JWT|JWT]]: el fallo está en *cómo* se verifica, no en la cripto.
+>
+> Y hay un tercer ataque que no toca la firma en absoluto: como el SP tiene que **parsear** el XML antes de poder validarla, el parser procesa contenido no autenticado. Eso es [[18c - XXE en SAML y SSO federado\|XXE en SAML]], y suele vivir en la biblioteca de SSO y no en el parser de la aplicación.
 
 > [!info]+ Fuentes
 > - [SAML 2.0 (OASIS)](https://wiki.oasis-open.org/security/FrontPage) · [PortSwigger — SAML](https://portswigger.net/web-security/saml)

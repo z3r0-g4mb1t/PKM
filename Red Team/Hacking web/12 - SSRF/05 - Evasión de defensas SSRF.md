@@ -73,7 +73,7 @@ $ curl "http://169.254.169.254/latest/meta-data/iam/security-credentials/" -H "X
 
 # Bypass de WAF y esquema
 
-Cuando un WAF filtra `http://` o palabras clave: cambiar a `https://`, alterar el *case*, URL-encoding, o caer a otros esquemas (`file://`, `gopher://`, `dict://`) si el cliente los soporta. La misma lógica de [[09 - Evasión de WAF y restricciones del servidor|evasión de WAF de File Inclusion]] aplica.
+Cuando un WAF filtra `http://` o palabras clave: cambiar a `https://`, alterar el *case*, URL-encoding, o caer a otros esquemas (`file://`, `gopher://`, `dict://`) si el cliente los soporta. La misma lógica de [[12 - Evasión de WAF y restricciones del servidor|evasión de WAF de File Inclusion]] aplica.
 
 > [!warning]+ La evasión no crea la vulnerabilidad
 > Estas técnicas sortean **filtros**; si el servidor no hace la petición o no hay destino interno alcanzable, no hay nada que evadir. Y el rate-limiting aplica: mide el ritmo.

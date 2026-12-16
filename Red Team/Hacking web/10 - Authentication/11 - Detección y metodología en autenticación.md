@@ -60,7 +60,7 @@ Saber qué deja huella es saber qué ruido evitar (y, como Blue Team, qué monit
 | Brute force de token/OTP | Ráfaga de valores secuenciales contra `/reset` o `/2fa` |
 | Secuestro de sesión | Misma sesión desde dos geolocalizaciones/User-Agents |
 
-<mark style="background: #8000E1A6;">La evasión de estas firmas</mark> —rotación de IP, jitter, spraying lento— está en [[05 - Defensas y evasión|Brute Forcing]]. En un engagement con Blue Team activo, el sigilo es parte del alcance; en bug bounty, importa no tumbar el servicio ni inundar su SOC.
+<mark style="background: #8000E1A6;">La evasión de estas firmas</mark> —rotación de IP, jitter, spraying lento— está en [[07 - Defensas anti-fuerza-bruta|Brute Forcing]]. En un engagement con Blue Team activo, el sigilo es parte del alcance; en bug bounty, importa no tumbar el servicio ni inundar su SOC.
 
 > [!info]+ Fuentes
 > - [OWASP WSTG — Authentication Testing](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/04-Authentication_Testing/) · [Session Management Testing](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/06-Session_Management_Testing/)

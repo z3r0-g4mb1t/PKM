@@ -34,7 +34,7 @@ El sink no es "ejecutar SQL", es ejecutar SQL **construido por concatenación**:
 
 # Lectura/escritura de ficheros — LFI, path traversal
 
-`include`/`require` (PHP → [[01 - Local File Inclusion (LFI)|LFI]]), `file_get_contents`, `fopen`, `readfile`; `open`, `pathlib`; `fs.readFile`, `fs.createReadStream`; `new File`, `FileInputStream`, `Files.read*`; `File.read`, `IO.read`. Sospechoso siempre que la ruta concatene entrada.
+`include`/`require` (PHP → [[01 - Local File Inclusion (LFI)|LFI]]), `file_get_contents`, `fopen`, `readfile`; `open`, `pathlib`; `fs.readFile`, `fs.createReadStream`; `new File`, `FileInputStream`, `Files.read*`; `File.read`, `IO.read`. Sospechoso siempre que la ruta concatene entrada. Y antes de darlo por "solo lectura": fuera de PHP la semántica cambia por completo ([[03 - File Inclusion fuera de PHP - Java, Node, Python y .NET|inclusión fuera de PHP]]), empezando por el descarte de componentes previos ante una ruta absoluta en `os.path.join`, `Path.Combine` y `path.resolve`.
 
 # SSRF — clientes de red
 
@@ -53,7 +53,7 @@ Servidor: `echo`/`print` de entrada en HTML, `|safe`/`{% autoescape false %}` (J
 <mark style="background: #8000E1A6;">Elige la clase que persigues, grepea el sink de la columna del lenguaje objetivo, y a cada hit aplícale el [[01 - Taint tracking manual - de la source al sink|checklist de taint]]</mark>. Convertido en reglas Semgrep, este catálogo **es** tu [[08 - Arsenal del whitebox attacks|motor de variant analysis]].
 
 > [!warning]+ El sink no basta: desactiva funciones y configuración
-> Un sink presente no implica alcanzable: `disable_functions` de PHP puede capar `system`; un *sandbox* de plantilla puede bloquear el SSTI; `allow_url_include=Off` mata el [[05 - Remote File Inclusion (RFI)|RFI]]. Lee también la **configuración** (`php.ini`, flags de arranque), no sólo el código.
+> Un sink presente no implica alcanzable: `disable_functions` de PHP puede capar `system`; un *sandbox* de plantilla puede bloquear el SSTI; `allow_url_include=Off` mata el [[07 - Remote File Inclusion (RFI)|RFI]]. Lee también la **configuración** (`php.ini`, flags de arranque), no sólo el código.
 
 > [!info]+ Fuentes
 > - [PayloadsAllTheThings — por clase de vulnerabilidad](https://github.com/swisskyrepo/PayloadsAllTheThings)

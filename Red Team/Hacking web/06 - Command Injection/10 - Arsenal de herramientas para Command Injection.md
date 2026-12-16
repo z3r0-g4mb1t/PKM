@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Pentesting/Explotacion
-  - Command-Injection
-  - Tipo/Arsenal
+Descripción: "El set profesional por fases —mapeo, explotación con commix, evasión, shell y evidencia— con los flags que de verdad se usan"
+Fecha de actualización: 2026-12-11
 Descripción: "El módulo enseña a entender la command injection a bajo nivel —imprescindible para reconocerla y exprimirla—"
 Fecha de actualización: 2026-06-13
 Nota previa: "[[09 - Prevención de Command Injection]]"
@@ -16,7 +16,7 @@ El módulo enseña a entender la command injection a bajo nivel —imprescindibl
 
 # 1. Mapeo y detección
 
-Antes de inyectar nada, mapear la superficie y localizar parámetros candidatos (los que alimentan `ping`, conversores, lookups…).
+Antes de inyectar nada, mapear la superficie y <mark style="background: #ADCCFFA6;">localizar parámetros candidatos</mark> (los que alimentan `ping`, conversores, lookups…).
 
 | Herramienta | Rol |
 | - | - |
@@ -26,13 +26,13 @@ Antes de inyectar nada, mapear la superficie y localizar parámetros candidatos 
 | **interactsh** / **Burp Collaborator** | Canal OOB para confirmar [[01 - Detección de Command Injection\|inyección ciega]] |
 | **SecLists** / **PayloadsAllTheThings** | Wordlists y payloads por SO y por filtro |
 
-Para **blind**, el patrón más eficaz es fuzzear con un payload de retardo y ordenar por tiempo de respuesta:
+Para **blind**, <mark style="background: #FF5582A6;">el patrón más eficaz es fuzzear con un payload de retardo y ordenar por tiempo de respuesta</mark>:
 
 ```shell-session
 $ ffuf -u "https://target.htb/ping?ip=127.0.0.1FUZZ" -w /usr/share/seclists/Fuzzing/command-injection-commix.txt -mt ">5000"
 ```
 
-Y para barridos en bug bounty, `nuclei` con sus plantillas de inyección detecta candidatos a escala (no explota — confirma a mano después):
+Y para barridos en bug bounty, `nuclei` con sus plantillas de inyección detecta candidatos a escala <mark style="background: #FFB8EBA6;">(no explota — confirma a mano después)</mark>:
 
 ```shell-session
 $ nuclei -u https://target.htb -tags cmdi,injection
@@ -69,7 +69,7 @@ Cuando hay filtro o WAF, las técnicas manuales de las notas [[04 - Bypass de fi
 - **wafw00f**: identifica el WAF para elegir el repertorio de bypass correcto.
 
 > [!info]+ Estado de mantenimiento (2026)
-> Al contrario que el arsenal de [[11 - Arsenal de herramientas para File Inclusion|File Inclusion]] (lleno de herramientas muertas), aquí el set está mayormente vivo: <mark style="background: #ADCCFFA6;">`commix` sigue activo</mark> (commits en 2026) y todo el stack de ProjectDiscovery (`ffuf`, `nuclei`, `interactsh`) es de lo más mantenido del ecosistema. Los dos rezagados son de ofuscación: `Bashfuscator` e `Invoke-Obfuscation`/`Invoke-DOSfuscation` (Daniel Bohannon) llevan años sin commits, pero la técnica sigue siendo válida y no hay reemplazo directo — úsalos sabiendo que son estáticos.
+> Al contrario que el arsenal de [[15 - Arsenal de herramientas para File Inclusion|File Inclusion]] (lleno de herramientas muertas), aquí el set está mayormente vivo: <mark style="background: #ADCCFFA6;">`commix` sigue activo</mark> (commits en 2026) y todo el stack de ProjectDiscovery (`ffuf`, `nuclei`, `interactsh`) es de lo más mantenido del ecosistema. Los dos rezagados son de ofuscación: `Bashfuscator` e `Invoke-Obfuscation`/`Invoke-DOSfuscation` (Daniel Bohannon) llevan años sin commits, pero la técnica sigue siendo válida y no hay reemplazo directo — úsalos sabiendo que son estáticos.
 
 ```shell-session
 $ commix --url="https://target.htb/ping.php" --data="ip=127.0.0.1" --tamper=space2ifs,uninitializedvariable
@@ -77,7 +77,7 @@ $ commix --url="https://target.htb/ping.php" --data="ip=127.0.0.1" --tamper=spac
 
 # 4. Reverse shells y post-explotación
 
-Confirmada la RCE, el objetivo suele ser una shell estable:
+Confirmada la RCE, el objetivo suele ser una shell estable — y conviene recordar que <mark style="background: #FF5582A6;">en bug bounty una reverse shell casi nunca está autorizada</mark>: la mayoría de programas prohíben explícitamente ir más allá de demostrar la ejecución.
 
 - **revshells.com**: generador interactivo de reverse shells (bash, nc, Python, PowerShell, `msfvenom`) con el formato listo para pegar.
 - **`commix`**: trae opción de pseudo-shell y de reverse shell directa.
@@ -89,7 +89,7 @@ Confirmada la RCE, el objetivo suele ser una shell estable:
 El paso que más se descuida y el que cobra el bounty: <mark style="background: #8000E1A6;">una PoC reproducible vale más que el hallazgo</mark>.
 
 - **Historial de Burp / Caido**: guarda la petición y respuesta exactas. El proyecto `.burp` es la fuente de verdad del engagement; se puede explorar luego con un parser de proyectos Burp.
-- **interactsh**: sus logs DNS/HTTP son la **evidencia limpia** de una inyección ciega para adjuntar al informe.
+- **interactsh**: sus logs DNS/HTTP son la <mark style="background: #FFB86CA6;">evidencia limpia de una inyección ciega</mark> para adjuntar al informe — es la única prueba objetiva cuando no hay salida en la respuesta.
 - **PwnDoc** / **Faraday** / **Dradis**: plataformas de reporting que centralizan hallazgos en un pentest formal.
 - Para bug bounty: documenta el **payload exacto**, la **URL/parámetro**, el **timestamp** y la respuesta. Un vídeo o secuencia de capturas reproduciendo el RCE acelera el triaje.
 

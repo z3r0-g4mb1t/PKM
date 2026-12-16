@@ -35,7 +35,7 @@ d(x, y) = √( Σ (xᵢ − yᵢ)² )
 
 ## Método del codo
 
-![Gráfica del método del codo mostrando la caída del WCSS con un cambio de pendiente marcado](https://academy.hackthebox.com/storage/modules/290/k_means_elbow.png)
+![Gráfica del método del codo mostrando la caída del WCSS con un cambio de pendiente marcado](03 - Archivos/Images/Machine-Learning/Fundamentos/k_means_elbow.png)
 
 Se ejecuta k-means para un rango de valores de `K` y se representa el `WCSS` (suma de cuadrados intra-cluster) frente a `K`. El WCSS siempre baja al aumentar `K` —con `K` igual al número de puntos vale cero—, así que no se busca el mínimo sino el **punto de inflexión**: donde la mejora empieza a ser marginal.
 

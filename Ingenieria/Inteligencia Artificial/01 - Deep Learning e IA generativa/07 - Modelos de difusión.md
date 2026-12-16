@@ -11,7 +11,7 @@ Area: "[[Deep Learning.base|Deep Learning]]"
 
 <mark style="background: #ADCCFFA6;">Un modelo de difusión aprende a generar destruyendo: añade ruido a los datos hasta convertirlos en ruido puro y entrena una red para revertir ese proceso paso a paso.</mark> Generar consiste entonces en partir de ruido aleatorio y aplicar la reversión hasta obtener una muestra coherente. Es la arquitectura dominante en imagen, audio y vídeo.
 
-![Rejilla de 100 pasos mostrando la transformación progresiva de ruido aleatorio en una imagen reconocible](https://academy.hackthebox.com/storage/modules/290/diffusion_full.png)
+![Rejilla de 100 pasos mostrando la transformación progresiva de ruido aleatorio en una imagen reconocible](03 - Archivos/Images/Machine-Learning/Deep-Learning/diffusion_full.png)
 
 # Proceso directo: añadir ruido
 

@@ -15,7 +15,7 @@ Area: "[[AD ADCS.base|ADCS]]"
 
 # Por qué un certificado es una credencial peligrosa
 
-Un certificado de autenticación de cliente permite pedir un **TGT** vía `PKINIT` (ver [[15 - Pass the Certificate]]), es decir, autenticarse en Kerberos **sin contraseña ni hash**. Dos propiedades lo hacen oro para el atacante:
+Un certificado de autenticación de cliente permite pedir un **TGT** vía `PKINIT` (ver [[17 - Pass the Certificate]]), es decir, autenticarse en Kerberos **sin contraseña ni hash**. Dos propiedades lo hacen oro para el atacante:
 
 - <mark style="background: #FFB86CA6;">No caduca con el cambio de contraseña</mark>: un certificado emitido para un usuario sigue siendo válido aunque le roten la clave, hasta su fecha de expiración (años). Es persistencia de primera.
 - <mark style="background: #FF5582A6;">Si puedes influir en **a nombre de quién** se emite, te emites un certificado de `Administrator`</mark> y te autenticas como él. Ese es el corazón de casi todos los ESC.
@@ -30,7 +30,7 @@ Un certificado de autenticación de cliente permite pedir un **TGT** vía `PKINI
 | **Inscripción** (enrollment) | El acto de pedir un certificado a la CA | Los permisos de inscripción deciden quién puede abusar una plantilla |
 | **SAN** (Subject Alternative Name) | A nombre de quién va el certificado | Si el solicitante puede fijarlo libremente, pide uno como `administrator` (ESC1) |
 
-<mark style="background: #8000E1A6;">La idea unificadora</mark>: casi todos los ESC son variaciones de "la CA emite un certificado de autenticación **a nombre de quien yo quiera**, porque una plantilla o la CA están mal configuradas". Una vez tienes ese certificado, [[15 - Pass the Certificate]] lo convierte en TGT y en NT hash.
+<mark style="background: #8000E1A6;">La idea unificadora</mark>: casi todos los ESC son variaciones de "la CA emite un certificado de autenticación **a nombre de quien yo quiera**, porque una plantilla o la CA están mal configuradas". Una vez tienes ese certificado, [[17 - Pass the Certificate]] lo convierte en TGT y en NT hash.
 
 # Los cuatro grandes grupos de abuso
 
@@ -62,6 +62,6 @@ flowchart TD
 > Microsoft endureció cómo los DC asocian un certificado a una cuenta (`KB5014754`): desde **febrero de 2025 en Full Enforcement** por defecto, un certificado necesita la **extensión de seguridad con el SID** (`szOID_NTDS_CA_SECURITY_EXT`) para un mapeo fuerte; el mapeo débil por UPN/SAN ya no basta. <mark style="background: #FF5582A6;">Esto no mató los ESC: los reorientó</mark>. Varios abusos modernos (`ESC9`, `ESC16`) consisten precisamente en **impedir** que el certificado lleve ese SID, forzando al DC a caer en el mapeo débil otra vez. Lo veremos en [[41 - Mapeo débil y ESCs modernos (ESC9-ESC16)]].
 
 > [!info]+ La herramienta: Certipy
-> Casi todo el trabajo ofensivo de AD CS se hace con <mark style="background: #ADCCFFA6;">`Certipy`</mark> (Oliver Lyak, `ly4k/Certipy`) desde Linux, y `Certify`/`Certify 2.0` desde Windows. Certipy enumera las vulnerabilidades, pide certificados, los abusa y los convierte en TGT/hash — el navaja suiza del tema. Lo usaremos en cada nota; su estado y flags, en [[38 - Enumeración de ADCS]]. El uso del certificado ya obtenido está en [[15 - Pass the Certificate]].
+> Casi todo el trabajo ofensivo de AD CS se hace con <mark style="background: #ADCCFFA6;">`Certipy`</mark> (Oliver Lyak, `ly4k/Certipy`) desde Linux, y `Certify`/`Certify 2.0` desde Windows. Certipy enumera las vulnerabilidades, pide certificados, los abusa y los convierte en TGT/hash — el navaja suiza del tema. Lo usaremos en cada nota; su estado y flags, en [[38 - Enumeración de ADCS]]. El uso del certificado ya obtenido está en [[17 - Pass the Certificate]].
 >
 > Fuente base: [SpecterOps — *Certified Pre-Owned*](https://posts.specterops.io/certified-pre-owned-d95910965cd2), [Certipy wiki](https://github.com/ly4k/Certipy/wiki).

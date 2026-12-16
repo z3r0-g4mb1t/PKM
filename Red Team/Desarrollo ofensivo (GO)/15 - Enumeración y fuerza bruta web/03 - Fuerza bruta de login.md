@@ -133,7 +133,7 @@ client := &http.Client{
 > Un brute force de login es de lo más detectable y dañino: dispara lockouts, alertas y logs. En real: ritmo bajo, spraying antes que brute, y credenciales por defecto / filtradas **primero** (Red Team [[06 - Credenciales por defecto]]). El bypass de Basic auth por otras vías (verb tampering) está en [[02 - Bypass de autenticación básica]].
 
 > [!info]+ Arsenal
-> `Hydra`, `ffuf` (con `-mode clusterbomb`), `medusa`, `patator` — con reintentos, proxies y motores por protocolo. Tu herramienta Go entra para lógicas de login raras (CSRF token dinámico por petición, multi-step, anti-CSRF + captcha). Comparativa en Red Team [[03 - Medusa y alternativas modernas]].
+> `Hydra`, `ffuf` (con `-mode clusterbomb`), `medusa`, `patator` — con reintentos, proxies y motores por protocolo. Tu herramienta Go entra para lógicas de login raras (CSRF token dinámico por petición, multi-step, anti-CSRF + captcha). Comparativa en Red Team [[04 - Medusa]].
 
 ---
 

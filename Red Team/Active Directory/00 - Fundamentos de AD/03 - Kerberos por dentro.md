@@ -5,7 +5,7 @@ tags:
   - Introduccion
   - Tipo/Introduccion
 Descripción: "Kerberos de punta a punta: AS-REQ/TGT, TGS/SPN, claves de sesión, y el PAC — la pieza que explica kerberoasting, golden/silver/diamond tickets y la delegación"
-Fecha de actualización: 2026-11-20
+Fecha de actualización: 2026-12-10
 Nota previa: "[[02 - NTLM por dentro]]"
 Nota siguiente: "[[04 - Introducción a la enumeración y ataques en AD]]"
 Area: "[[Fundamentos AD.base|Fundamentos AD]]"
@@ -42,6 +42,9 @@ sequenceDiagram
 Paso a paso, con el porqué de cada pieza:
 
 1. **AS-REQ (pre-autenticación).** El cliente manda un `timestamp` cifrado con **su propio hash**. El KDC lo descifra con el hash que él guarda de esa cuenta: si el timestamp sale coherente, el cliente demostró conocer su clave. <mark style="background: #FFB8EBA6;">Si una cuenta tiene la pre-autenticación **desactivada**, el KDC responde sin exigir ese timestamp cifrado</mark> — y ahí nace el **AS-REP roasting**: pides un AS-REP de esa cuenta y obtienes material cifrado con su hash para crackear offline, sin credenciales ([[19 - Envenenamiento LLMNR y NBT-NS]] y las notas de credenciales).
+
+> [!info]+ Modernización: FAST / Kerberos armoring (RFC 6113)
+> El endurecimiento moderno de esta pre-autenticación es **FAST** (*Flexible Authentication Secure Tunneling*), también llamado *Kerberos armoring*: el AS-REQ/AS-REP viaja dentro de un túnel cifrado con la clave de la **cuenta de máquina** del cliente, lo que impide esnifar o manipular el intercambio de pre-auth. Matiz senior que casi todas las fuentes se saltan: <mark style="background: #FFB8EBA6;">FAST protege el *intercambio*, no el ticket emitido</mark> — **no** para el kerberoasting (el TGS sigue cifrado con la clave del servicio) ni el AS-REP roasting (esas cuentas no hacen pre-auth, así que no hay túnel que las blinde; la cura sigue siendo quitarles el flag `DONT_REQ_PREAUTH`). Está **desactivado por defecto**, tiene cuatro niveles de soporte y solo el más alto lo *exige*. Despliegue, abuso (`BreakFAST`) y detección (`4768` con marca FAST, `PA-ENCRYPTED-CHALLENGE` tipo 138) en [[68 - OPSEC de Kerberos]].
 
 2. **AS-REP → TGT.** El KDC devuelve el **TGT**, cifrado con el **hash de la cuenta `krbtgt`** (la cuenta RID 502, ver [[00 - El modelo de identidad de Windows y AD]]). El cliente **no puede leer** el TGT (no tiene el hash de krbtgt); solo lo guarda y lo reutiliza. <mark style="background: #8000E1A6;">Que el TGT lo cifre krbtgt es la razón del Golden Ticket</mark>: quien roba el hash de krbtgt (vía [[31 - DCSync|DCSync]]) puede **forjar TGT arbitrarios** —para cualquier usuario, con cualquier grupo— y el KDC los aceptará como legítimos.
 
@@ -81,4 +84,4 @@ El mecanismo fino (S4U2Self/S4U2Proxy) y la explotación están en las notas de 
 Con el modelo de identidad, los almacenes de credenciales, NTLM y Kerberos claros, las notas de ataque del área dejan de ser recetas: cada una manipula una pieza concreta de este andamiaje. El recorrido ofensivo arranca en [[04 - Introducción a la enumeración y ataques en AD]].
 
 > [!info]+ Fuentes
-> [RFC 4120 — The Kerberos Network Authentication Service (V5)](https://www.rfc-editor.org/info/rfc4120), [MS-KILE (Kerberos de Microsoft)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-kile/2a32282e-dd48-4ad9-a542-609804b02cc9) y [MS-PAC (estructura del PAC)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/166d8064-c863-41e1-9c23-edaaa5f36962). Nota de fundamentos net-new; la base criptográfica que kerberoasting, golden/diamond y delegación dan por sabida.
+> [RFC 4120 — The Kerberos Network Authentication Service (V5)](https://www.rfc-editor.org/info/rfc4120), [MS-KILE (Kerberos de Microsoft)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-kile/2a32282e-dd48-4ad9-a542-609804b02cc9), [MS-PAC (estructura del PAC)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-pac/166d8064-c863-41e1-9c23-edaaa5f36962) y [RFC 6113 — pre-autenticación generalizada de Kerberos (FAST)](https://www.rfc-editor.org/info/rfc6113). Nota de fundamentos net-new; la base criptográfica que kerberoasting, golden/diamond y delegación dan por sabida.

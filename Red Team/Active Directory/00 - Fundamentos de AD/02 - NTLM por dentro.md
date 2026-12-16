@@ -5,7 +5,7 @@ tags:
   - Introduccion
   - Tipo/Introduccion
 Descripción: "El protocolo NTLM paso a paso: challenge-response, por qué el NT hash no viaja, por qué el NetNTLMv2 capturado no es PtH-able y cómo funciona el relay a bajo nivel"
-Fecha de actualización: 2026-11-20
+Fecha de actualización: 2026-12-10
 Nota previa: "[[01 - Dónde viven las credenciales en Windows]]"
 Nota siguiente: "[[03 - Kerberos por dentro]]"
 Area: "[[Fundamentos AD.base|Fundamentos AD]]"
@@ -35,7 +35,7 @@ La clave está en el paso 3. El cliente coge el `nonce` que le mandó el servido
 
 Hay dos versiones de la respuesta, y la diferencia es puramente la calidad criptográfica:
 
-- **NetNTLMv1**: usa DES sobre el `nonce` del servidor. Débil: si capturas una respuesta v1, se puede "crackear" casi instantáneamente contra *rainbow tables* (crack.sh) para recuperar el NT hash — <mark style="background: #FF5582A6;">y ahí sí recuperas un hash PtH-able</mark>. Forzar a un objetivo a hablar v1 (*downgrade*, p. ej. con el truco de `mic`/LLMNR) es un ataque en sí.
+- **NetNTLMv1**: usa DES sobre el `nonce` del servidor. Débil: si capturas una respuesta v1, se puede "crackear" casi instantáneamente contra *rainbow tables* (crack.sh) para recuperar el NT hash — <mark style="background: #FF5582A6;">y ahí sí recuperas un hash PtH-able</mark>. Forzar a un objetivo a hablar v1 (*downgrade*, p. ej. con el truco de `mic`/LLMNR) es un ataque en sí. <mark style="background: #FFB8EBA6;">Windows 11 24H2 y Server 2025 eliminaron `NetNTLMv1`</mark> (nov-2024), así que ese *downgrade* ya solo sobrevive en hosts legacy — donde sigue valiendo oro.
 - **NetNTLMv2**: usa HMAC-MD5 e incluye un `nonce` también del cliente y una marca de tiempo. Mucho más robusto: no hay *rainbow tables* útiles; solo se puede atacar por **diccionario/fuerza bruta** offline (Hashcat `-m 5600`), que solo funciona si la contraseña es débil.
 
 # Por qué el NetNTLMv2 capturado NO es Pass-the-Hash
@@ -76,7 +76,7 @@ Lo único que lo para es la **firma** (`signing`): si el objetivo exige que la s
 
 # Dónde encaja NTLM hoy
 
-Kerberos ([[03 - Kerberos por dentro]]) es el protocolo por defecto en un dominio, pero NTLM sigue vivo y es imposible de apagar del todo sin romper cosas: se usa en autenticación por IP, con hosts no unidos al dominio, y en protocolos heredados. Microsoft trabaja en su retirada (auditoría de uso de NTLM, "NTLM deprecation" anunciada), pero en 2026 sigue presente en prácticamente todos los dominios — por eso LLMNR+relay sigue siendo el combo de acceso inicial más fiable.
+Kerberos ([[03 - Kerberos por dentro]]) es el protocolo por defecto en un dominio, pero NTLM sigue vivo y es imposible de apagar del todo sin romper cosas: se usa en autenticación por IP, con hosts no unidos al dominio, y en protocolos heredados. Microsoft **deprecó NTLM entero en junio de 2024** (todas las versiones) y lo retira por fases: `NetNTLMv1` fuera en 24H2/Server 2025, auditoría de uso de NTLM integrada, y el bloqueo por defecto del SSO con NTLMv1 y el forzado de firma NTLM escalonándose a lo largo de 2026 (confirma fechas y alcance contra Microsoft Learn antes de darlas por hechas en un informe). Aun así, en 2026 NTLM sigue presente en prácticamente todos los dominios reales —y <mark style="background: #FFB8EBA6;">`Credential Guard` desactiva algunos de esos nuevos controles (`BlockNTLMv1SSO`)</mark>— por eso LLMNR+relay sigue siendo el combo de acceso inicial más fiable.
 
 > [!info]+ Fuentes
-> [Microsoft — NTLM](https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview) y [MS-NLMP (protocolo NTLM)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/b38c36ed-2804-4868-a9ff-8dd3182128e4). Ataque a NetNTLMv1: [crack.sh](https://crack.sh/). Nota de fundamentos net-new; el porqué criptográfico que las notas de LLMNR/relay dan por sabido.
+> [Microsoft — NTLM](https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview) y [MS-NLMP (protocolo NTLM)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/b38c36ed-2804-4868-a9ff-8dd3182128e4). Ataque a NetNTLMv1: [crack.sh](https://crack.sh/). Deprecación y retirada 2024-2026: [Microsoft — Deprecated features](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features). Nota de fundamentos net-new; el porqué criptográfico que las notas de LLMNR/relay dan por sabido.

@@ -131,7 +131,7 @@ Presentable en el portfolio cuando: dado un `-m`, un recuento de hashes y un pre
 
 # Conexiones en el vault
 
-El modelo de ataques sale directamente de [[00 - Introducción a los ataques a contraseñas]] y de [[01 - Wordlists y reglas personalizadas]]; el detalle de modos, máscaras y benchmark vive en el arsenal de [[00 - Introducción a Hashcat]], [[03 - Máscaras y charsets personalizados]] y [[04 - Backends, dispositivos y tuning]]. Alimenta la fase de [[09 - Ataque a Active Directory y NTDS.dit]] (qué hacer con el volcado) y complementa al planificador [[04 - Planificador de spraying con modelo de bloqueo]] del catálogo de Go: aquel modela el riesgo de bloqueo *online*, este el presupuesto de cracking *offline*.
+El modelo de ataques sale directamente de [[00 - Introducción a los ataques a contraseñas]] y de [[03 - Wordlists y reglas personalizadas]]; el detalle de modos, máscaras y benchmark vive en el arsenal de [[00 - Introducción a Hashcat]], [[03 - Máscaras y charsets personalizados]] y [[04 - Backends, dispositivos y tuning]]. Alimenta la fase de [[11 - Ataque a Active Directory y NTDS.dit]] (qué hacer con el volcado) y complementa al planificador [[04 - Planificador de spraying con modelo de bloqueo]] del catálogo de Go: aquel modela el riesgo de bloqueo *online*, este el presupuesto de cracking *offline*.
 
 > [!info]+ Fuentes
 > - hashcat wiki, [mask_attack](https://hashcat.net/wiki/doku.php?id=mask_attack) — cálculo de keyspace de máscaras (consultado 2026-09-21).

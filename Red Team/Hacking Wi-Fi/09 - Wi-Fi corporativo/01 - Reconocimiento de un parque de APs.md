@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/Enterprise
   - Pentesting/Enumeracion
 Descripción: "Leer el RSN IE para decidir el ataque antes de lanzarlo, distinguir un ESS de una red ad-hoc y por qué conviene cruzar airodump-ng con Kismet"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[00 - El engagement Wi-Fi corporativo]]"
 Nota siguiente: "[[02 - Redes guest y portales cautivos]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
@@ -52,6 +52,9 @@ wlan.fc.type_subtype == 8 && wlan.ssid == "StarLight-PRT"
 | Cifrado de grupo | `wlan.rsn.gcs.type` | TKIP (2) es un hallazgo por sí solo |
 
 <mark style="background: #FFB86CA6;">Ver `PSK` y `SAE` juntos en la misma lista de AKM es el hallazgo más rentable del reconocimiento</mark>: significa modo transición WPA3, y por tanto una vía de downgrade a WPA2 — ver [[05 - WPA3 en modo transición y downgrade]]. Ver sólo `SAE` cierra esa puerta.
+
+> [!warning]+ Desde 2026 el RSNE puede estar mintiendo
+> Un BSSID cuyo RSNE anuncia sólo `PSK` puede ser una red WPA3 en **modo compatibilidad** (`hostapd` 2.12, agosto de 2026), que publica la configuración real en elementos *vendor-specific* `50-6F-9A` con OUI type `0x29`/`0x2b`. Hay que comprobarlo explícitamente antes de clasificar la red, y el `AUTH` de `airodump-ng` no lo hace. Procedimiento y filtros en [[04 - RSN Overriding y el modo compatibilidad]]; el resto del reconocimiento de WPA3 —RSNXE, H2E, SAE-PK, el gemelo abierto de OWE— en [[01 - Reconocimiento de una red WPA3]].
 
 Todos los nombres de campo están verificados contra el disector `packet-ieee80211.c` de Wireshark. La interpretación de cada valor de AKM está en [[03 - RSN, WPA2 y el 4-way handshake]].
 

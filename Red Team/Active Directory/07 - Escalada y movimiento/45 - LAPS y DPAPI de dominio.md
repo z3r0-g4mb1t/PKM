@@ -46,7 +46,7 @@ Una sola contraseña LAPS legible = admin local en ese host = [[44 - Movimiento 
 
 # DPAPI — y la clave de respaldo del dominio
 
-`DPAPI` (Data Protection API) es lo que Windows usa para cifrar secretos de usuario: credenciales guardadas del navegador, RDP, Wi-Fi, *vaults*, contraseñas de tareas programadas. Cada secreto se cifra con una **masterkey** derivada de la contraseña del usuario. Localmente la descifras si tienes su contraseña/hash o eres `SYSTEM` en su equipo ([[08 - Ataque a Credential Manager y DPAPI]]).
+`DPAPI` (Data Protection API) es lo que Windows usa para cifrar secretos de usuario: credenciales guardadas del navegador, RDP, Wi-Fi, *vaults*, contraseñas de tareas programadas. Cada secreto se cifra con una **masterkey** derivada de la contraseña del usuario. Localmente la descifras si tienes su contraseña/hash o eres `SYSTEM` en su equipo ([[10 - Ataque a Credential Manager y DPAPI]]).
 
 El ángulo de dominio es lo potente. <mark style="background: #ADCCFFA6;">Microsoft diseñó DPAPI para que el dominio **siempre** pueda recuperar las masterkeys: existe una clave de respaldo (DPAPI *domain backup key*) guardada en los DCs</mark>. Con Domain Admin la extraes **una sola vez**:
 
@@ -71,4 +71,4 @@ $ SharpDPAPI.exe credentials /pvk:key.pvk    # descifra todas las credenciales g
 > La **lectura de LAPS** es un acceso LDAP al atributo confidencial; si el DC audita el objeto (SACL sobre `ms-Mcs-AdmPwd`/`msLAPS-*`) genera `4662`, y MDI tiene detección específica de lectura masiva de LAPS. La **extracción de la backup key** toca el DC por `LSARPC`/`DRSUAPI` con privilegio alto — ruidosa, hazla una vez y trabaja offline. No barras todos los equipos pidiendo LAPS: lee solo el del host que vas a tomar. Telemetría en [[64 - Detección y evasión en AD]].
 
 > [!info]+ Fuentes
-> [xpnsec — Windows LAPS v2 internals](https://blog.xpnsec.com/LAPSv2-Internals/), [Microsoft — Windows LAPS technical reference](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference), [harmj0y — SharpDPAPI](https://github.com/GhostPack/SharpDPAPI), [harmj0y — Operational guidance for offensive DPAPI](https://posts.specterops.io/operational-guidance-for-offensive-user-dpapi-abuse-1fb7fac8b107). El DPAPI local, en [[08 - Ataque a Credential Manager y DPAPI]]; la persistencia por KDS root key, en [[61 - Persistencia de directorio]].
+> [xpnsec — Windows LAPS v2 internals](https://blog.xpnsec.com/LAPSv2-Internals/), [Microsoft — Windows LAPS technical reference](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference), [harmj0y — SharpDPAPI](https://github.com/GhostPack/SharpDPAPI), [harmj0y — Operational guidance for offensive DPAPI](https://posts.specterops.io/operational-guidance-for-offensive-user-dpapi-abuse-1fb7fac8b107). El DPAPI local, en [[10 - Ataque a Credential Manager y DPAPI]]; la persistencia por KDS root key, en [[61 - Persistencia de directorio]].

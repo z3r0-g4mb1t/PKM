@@ -4,9 +4,9 @@ tags:
   - Drupal
   - Pentesting/Explotacion
 Descripción: "Conseguir shell en Drupal no es tan directo como editar un tema PHP (como en WordPress)"
-Fecha de actualización: 2026-07-16
+Fecha de actualización: 2026-12-14
 Nota previa: "[[00 - Descubrimiento y enumeración de Drupal]]"
-Nota siguiente: "[[00 - Descubrimiento y enumeración de Tomcat]]"
+Nota siguiente: "[[02 - Detección y arsenal de Drupal]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
 

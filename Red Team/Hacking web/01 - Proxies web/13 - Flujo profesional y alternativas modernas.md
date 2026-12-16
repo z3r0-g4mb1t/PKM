@@ -30,7 +30,7 @@ El módulo enseña las features; esta nota es cómo se **usan de verdad** en un 
 
 | Feature | Qué aporta |
 | - | - |
-| <mark style="background: #FFB86CA6;">**DOM Invader**</mark> | Integrado en el navegador de Burp: detecta [[04 - Descubrimiento de XSS\|DOM XSS]], [[09 - Prototype Pollution hacia XSS\|prototype pollution client-side]] y sinks del lado cliente automáticamente. La [[01 - Prototype Pollution server-side\|PP server-side]] no la ve DOM Invader: necesita la [[03 - Detección, herramientas y prevención\|SSPP Scanner]] |
+| <mark style="background: #FFB86CA6;">**DOM Invader**</mark> | Integrado en el navegador de Burp: detecta [[05 - Descubrimiento de XSS\|DOM XSS]], [[09 - Prototype Pollution hacia XSS\|prototype pollution client-side]] y sinks del lado cliente automáticamente. La [[01 - Prototype Pollution server-side\|PP server-side]] no la ve DOM Invader: necesita la [[03 - Detección, herramientas y prevención\|SSPP Scanner]] |
 | **Bambdas** | Scripts Java cortos para filtrar/resaltar/transformar tráfico sin extensión completa |
 | **Burp AI** (Pro) | Explica vulnerabilidades, sugiere payloads y automatiza tareas repetitivas; *Shadow Repeater* muta tus pruebas de Repeater en segundo plano |
 | <mark style="background: #FFB86CA6;">**Servidor MCP**</mark> | Expone Burp a un cliente MCP (Claude, agentes) para pilotar Proxy/Repeater/scanner desde un LLM — extensión oficial `PortSwigger/mcp-server`. Tratar como superficie de ataque |
@@ -49,7 +49,7 @@ Burp es el estándar, pero el ecosistema 2026 tiene piezas que ganan terreno:
 | **mitmproxy** | CLI/TUI scriptable en Python. Insustituible para **tráfico móvil**, automatización y protocolos no-navegador |
 | **OWASP ZAP** | Cuando quieres scanner y fuzzer **gratis** sin throttling, o automatización en CI/CD |
 
-Tu PKM ya cita `Caido` junto a Burp en los arsenales de [[10 - Arsenal de herramientas para Command Injection|Command Injection]] y [[10 - Arsenal de herramientas para File Upload|File Upload]] — es la apuesta moderna como proxy principal de muchos cazadores. mitmproxy es la elección cuando necesitas **programar** el MITM (reescrituras complejas, fuzzing dirigido, interceptar una app móvil).
+Tu PKM ya cita `Caido` junto a Burp en los arsenales de [[10 - Arsenal de herramientas para Command Injection|Command Injection]] y [[15 - Arsenal de herramientas para File Upload|File Upload]] — es la apuesta moderna como proxy principal de muchos cazadores. mitmproxy es la elección cuando necesitas **programar** el MITM (reescrituras complejas, fuzzing dirigido, interceptar una app móvil).
 
 # Otras herramientas de Burp
 

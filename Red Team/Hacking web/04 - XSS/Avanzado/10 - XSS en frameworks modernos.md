@@ -3,68 +3,113 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - XSS
-Descripción: "La web moderna corre sobre React, Angular y Vue, y los tres escapan la salida por defecto: interpolar {{ dato }} o {dato} produce texto, no HTML, lo que mata el XSS clásico por…"
-Fecha de actualización: 2026-06-13
+Descripción: "Los frameworks escapan por defecto, así que el XSS vive en sus escotillas, en los esquemas de URL, en el estado serializado del SSR y en la inyección de plantillas"
+Fecha de actualización: 2026-12-11
 Nota previa: "[[09 - Prototype Pollution hacia XSS]]"
 Nota siguiente: "[[11 - HTML Injection, Content Spoofing y Dangling Markup]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
+La web moderna corre sobre React, Angular, Vue y Svelte, y los cuatro <mark style="background: #ADCCFFA6;">escapan la salida por defecto</mark>: interpolar `{{ dato }}` o `{dato}` produce texto, no HTML. Eso mata el XSS clásico por reflejo, y explica por qué en un objetivo serio el bug no está donde lo buscarías.
 
-La web moderna corre sobre React, Angular y Vue, y los tres <mark style="background: #ADCCFFA6;">escapan la salida por defecto</mark>: interpolar `{{ dato }}` o `{dato}` produce texto, no HTML, lo que mata el XSS clásico por reflexión. Por eso el XSS en un *target* serio hoy rara vez es el `<script>` de manual —vive en los **escape hatches** del framework, en las **URLs**, y en la inyección de **plantillas** (CSTI)—. Saber dónde mira cada framework es lo que diferencia probar `alert(1)` de encontrar el bug real.
+<mark style="background: #FFB86CA6;">El XSS en una aplicación con framework vive exactamente en cuatro sitios: las escotillas, los esquemas de URL, el estado serializado del render en servidor, y la inyección de plantillas</mark>. Esta nota es el mapa de esos cuatro.
 
-# React
+# 1. Las escotillas
 
-React escapa el contenido de `{}` automáticamente. Los sinks son las salidas explícitas de ese escape:
+Cada framework tiene una API para insertar HTML crudo, y cada una está nombrada para que dé miedo usarla. Buscarlas es el primer paso de cualquier auditoría:
 
-- <mark style="background: #FF5582A6;">`dangerouslySetInnerHTML={{__html: userInput}}`</mark> — el nombre lo avisa: inyecta HTML crudo. Si `userInput` no se sanea, XSS directo.
-- **URLs en `href`/`src`**: `<a href={userInput}>` permite `javascript:alert(1)` —React **no** filtra el esquema `javascript:` en versiones previas a la 16.9, y aun después solo avisa—.
-- **Inyección en SSR** y *spread* de props (`{...userProps}`) que cuele un `dangerouslySetInnerHTML`.
+| Framework | Escotilla de HTML | Escotilla de URL/recurso |
+| - | - | - |
+| **React** | `dangerouslySetInnerHTML={{__html: x}}` | — |
+| **Angular** | `[innerHTML]` (pasa por `DomSanitizer`), `bypassSecurityTrustHtml` | `bypassSecurityTrustResourceUrl`, `bypassSecurityTrustUrl` |
+| **Vue** | `v-html="x"` | `:href`, `:src` |
+| **Svelte** | `{@html x}` | — |
 
-# Angular: Client-Side Template Injection (CSTI)
+```shell-session
+$ grep -rnE "dangerouslySetInnerHTML|v-html|\{@html|bypassSecurityTrust|\[innerHTML\]" src/
+```
 
-Angular es el caso más jugoso. Usa `[innerHTML]` (sanitizado por su `DomSanitizer`) y `bypassSecurityTrustHtml`/`bypassSecurityTrustResourceUrl` como escape hatches. Pero la joya es la **CSTI**: <mark style="background: #FFB86CA6;">si el usuario controla parte de la **plantilla** (no solo los datos), Angular evalúa su expresión</mark>.
+<mark style="background: #FFB8EBA6;">`[innerHTML]` de Angular es el único de la lista que **sanea** por defecto</mark> (su `DomSanitizer` es sensible al contexto), así que no es un sink directo; los `bypassSecurityTrust*` sí, porque su función literal es desactivar ese saneado. Confundirlos lleva a reportar falsos positivos en Angular y a pasar por alto los `bypass`.
+
+> [!important]+ Donde se concentran de verdad las escotillas
+> No están repartidas al azar. Cuatro superficies acumulan la mayoría:
+> - **Editores de texto rico** y vistas que renderizan su salida.
+> - **Renderizadores de Markdown**, que permiten HTML inline por diseño.
+> - <mark style="background: #FF5582A6;">**Cadenas de internacionalización**</mark>. Los ficheros de traducción contienen HTML (negritas, enlaces), así que los equipos renderizan las traducciones con `v-html`/`dangerouslySetInnerHTML` *"porque son datos nuestros, no del usuario"*. Si existe cualquier vía para que un dato de usuario llegue a una cadena interpolada en una traducción, hay XSS — y nadie audita los ficheros de i18n.
+> - **Contenido de un CMS** headless, que el equipo trata como confiable aunque lo editen decenas de personas.
+
+# 2. Esquemas de URL
+
+Un `href` controlado por el usuario acepta `javascript:alert(1)` salvo que el framework lo impida. El estado real, que ha cambiado:
+
+> [!warning]+ React 19 ya **bloquea** `javascript:`, no solo avisa
+> El material anterior a 2025 dice que React se limita a emitir un aviso en desarrollo. Eso dejó de ser cierto: la guía de actualización de React 19 lo lista entre los cambios incompatibles como <mark style="background: #FFB86CA6;">*"react-dom: Error for javascript URLs in `src` and `href`"*</mark>. En React 16.9–18 era un aviso solo en desarrollo, que **no** bloqueaba nada (es lo que motivó la regla `react/jsx-no-script-url` de ESLint).
+>
+> Y el límite que sigue abierto en **todas** las versiones: la protección cubre atributos que **React renderiza**. <mark style="background: #FF5582A6;">Un valor que la aplicación pasa a una API del navegador —`window.location = url`, `window.open(url)`, `router.push(url)`— es un sink de DOM XSS corriente y React no interviene</mark>. Fuente: [React 19 upgrade guide, changelog](https://react.dev/blog/2024/04/25/react-19-upgrade-guide) · [react/jsx-no-script-url](https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-no-script-url.md).
+
+La prueba, en cualquier framework, sobre toda URL que provenga de datos:
+
+```text
+javascript:alert(document.domain)
+javascript&colon;alert(1)
+data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==
+```
+
+# 3. El estado serializado del SSR
+
+Los frameworks con render en servidor (Next.js, Nuxt, SvelteKit, Remix) incrustan el estado inicial como JSON dentro de la página para "hidratar" el cliente. <mark style="background: #FFB86CA6;">Ese JSON vive dentro de un `<script>`, y ahí el parser está en *script data state*</mark>:
 
 ```html
-<!-- Si la entrada del usuario se renderiza como template Angular -->
+<script id="__NEXT_DATA__" type="application/json">{"props":{"nombre":"</script><img src=x onerror=alert(1)>"}}</script>
+```
+
+Como se vio en [[04 - Contextos de inyección y el parser HTML|contextos]], dentro de *script data* no hay decodificación de entidades y la secuencia `</script` cierra el bloque **incluso dentro de un string de JSON**. `JSON.stringify` no escapa `<` ni `/`, así que un framework que serialice sin un escape adicional es vulnerable a cualquier dato de usuario que acabe en el estado.
+
+El escape correcto, que es lo que los frameworks hacen bien y las serializaciones caseras olvidan:
+
+```javascript
+JSON.stringify(estado)
+  .replace(/</g, '\\u003c')      // mata </script
+  .replace(/>/g, '\\u003e')
+  .replace(/ /g, '\\u2028') // separadores de línea válidos en JSON, ilegales en JS
+  .replace(/ /g, '\\u2029');
+```
+
+<mark style="background: #8000E1A6;">La sonda es directa: busca tu canario dentro del `__NEXT_DATA__` / `window.__NUXT__` del HTML y comprueba si un `</script>` llega literal</mark>. Es un sitio que casi nadie mira y que recibe datos de medio backend.
+
+# 4. Client-Side Template Injection
+
+El caso más jugoso: si el usuario controla parte de la **plantilla** y no solo los datos, el framework evalúa su expresión. La sonda universal es `{{7*7}}` — si la página muestra `49`, hay evaluación.
+
+```html
 {{constructor.constructor('alert(document.domain)')()}}
 ```
 
-`AngularJS` (1.x) tenía un *sandbox* de expresiones que se fue rompiendo hasta que lo **eliminaron en la 1.6** por inseguro: hoy una expresión en una plantilla controlada es ejecución directa. En Angular moderno (2+), la CSTI requiere que la app compile plantillas con entrada del usuario (anti-patrón, pero aparece en CMS y *page builders*).
+En `AngularJS` (1.x) había un *sandbox* de expresiones que se fue rompiendo versión a versión hasta que <mark style="background: #FF5582A6;">lo eliminaron en la 1.6 por considerarlo una falsa sensación de seguridad</mark>: hoy una expresión en una plantilla controlada es ejecución directa, sin bypass. En Angular moderno (2+), Vue y Svelte la CSTI requiere que la aplicación **compile** plantillas con entrada del usuario — un anti-patrón que aparece sistemáticamente en CMS, *page builders* y motores de email marketing.
 
-> [!warning]+ La combinación letal: CSTI + CSP
-> La CSTI de AngularJS fue históricamente la forma estrella de [[05 - Bypass de CSP|saltarse una CSP]]: el JS se ejecuta a través del propio Angular (ya permitido por la política), sin inyectar un `<script>` propio. Si ves AngularJS y CSP, busca CSTI.
+> [!warning]+ CSTI + CSP: la combinación que sigue funcionando
+> La CSTI de AngularJS fue históricamente la forma estrella de [[05 - Bypass de CSP|saltarse una CSP]], y lo sigue siendo: <mark style="background: #FFB86CA6;">el JavaScript se ejecuta a través del propio Angular, que la política ya autoriza, sin inyectar ningún `<script>` propio</mark>. Es un *script gadget* de libro. Si ves AngularJS **y** una CSP, la CSTI es lo primero que hay que probar: el hallazgo vale doble porque derrota el control compensatorio.
 
-# Vue
+# El framework no te salva de lo anterior
 
-Vue se comporta como una mezcla de los dos:
+Un detalle que conviene tener claro al auditar: <mark style="background: #ADCCFFA6;">React, Vue y Svelte escapan la **interpolación**, pero no protegen de [[08 - DOM Clobbering|DOM clobbering]] ni de [[09 - Prototype Pollution hacia XSS|prototype pollution]]</mark>. Al contrario: una SPA tiene mucho más estado de configuración en objetos JavaScript, lo que multiplica los gadgets disponibles. El escape automático cierra un vector y los otros siguen abiertos.
 
-- <mark style="background: #FF5582A6;">`v-html="userInput"`</mark> — el equivalente a `innerHTML`/`dangerouslySetInnerHTML`: inserta HTML sin escapar.
-- **`:href="userInput"`** con `javascript:`.
-- **CSTI**: Vue compila plantillas, así que una plantilla controlada por el usuario ejecuta expresiones igual que Angular (`{{_c.constructor('alert(1)')()}}` y variantes según versión).
-
-# El patrón común
-
-Los tres frameworks comparten el mismo mapa de riesgo, útil como checklist en un assessment:
-
-| Vector | React | Angular | Vue |
-| - | - | - | - |
-| HTML crudo | `dangerouslySetInnerHTML` | `[innerHTML]`, `bypassSecurityTrustHtml` | `v-html` |
-| URL `javascript:` | `href={...}` | `[href]`, `bypassSecurityTrustUrl` | `:href` |
-| Template injection (CSTI) | raro (JSX compilado) | `{{...}}` en template controlado | `{{...}}` en template controlado |
-
-# Server-Side Rendering e hidratación
-
-Los frameworks modernos renderizan en el servidor (Next.js, Nuxt, SvelteKit) y "hidratan" en el cliente, lo que añade sinks propios. <mark style="background: #FFB86CA6;">El más peligroso es la inyección en el estado serializado</mark>: el servidor incrusta un JSON con el estado inicial (`__NEXT_DATA__`, `window.__NUXT__`) en la página, y si un dato del usuario entra ahí sin escapar la secuencia `</script>`, rompe el bloque y permite inyectar HTML/JS. A vigilar también: `dangerouslySetInnerHTML` en componentes que se renderizan en servidor, y las URLs en props que se hidratan sin validar el esquema.
-
-En CSTI, la versión manda: `AngularJS` 1.0–1.5 tenía un *sandbox* de expresiones (con bypasses públicos por versión), y la **1.6 lo eliminó** —cualquier expresión en una plantilla controlada ejecuta sin más—. Entre `Vue 2` y `Vue 3` cambia la sintaxis del gadget, pero el principio se mantiene: <mark style="background: #8000E1A6;">plantilla controlada por el usuario = ejecución</mark>. Por eso el `{{7*7}}`→`49` es la sonda universal de CSTI en cualquiera de ellos.
+Y la defensa que sí es estructural aquí: **Trusted Types**. Con `require-trusted-types-for 'script'`, incluso `dangerouslySetInnerHTML` tiene que pasar por una política, lo que convierte las cuatro escotillas de la tabla en un único punto auditable ([[04 - Content Security Policy (CSP)]]).
 
 # Detección y defensa
 
-- **Detección**: identifica el framework y su versión ([[06 - Herramientas para XSS|fingerprinting]], Wappalyzer) —las versiones viejas tienen bypasses públicos—. Busca los sinks por nombre en el bundle JS (recupéralo con [[17 - Fuzzing de directorios y archivos|sourcemaps]] si los hay). Prueba `javascript:` en cada URL reflejada y `{{7*7}}` donde sospeches CSTI (si devuelve `49`, hay evaluación).
-- **Defensa**: no pasar datos del usuario a los escape hatches; sanitizar con [[10 - Prevención de XSS|DOMPurify]] si hay que renderizar HTML; validar el esquema de las URLs (solo `http`/`https`); **nunca** compilar plantillas con entrada del usuario.
+**Detección**, en orden:
 
-> [!info]+ Fuentes
-> - [PortSwigger — Client-side template injection](https://portswigger.net/research/xss-without-html-client-side-template-injection-with-angularjs)
-> - [React XSS pitfalls](https://portswigger.net/web-security/cross-site-scripting) · documentación de seguridad de Angular (`DomSanitizer`) y Vue (`v-html`).
+1. **Identificar framework y versión** —Wappalyzer, la huella del bundle, `window.__VUE__`, `React.version` en consola—. Las versiones viejas tienen bypasses públicos y menos protecciones de serie.
+2. **Recuperar los sourcemaps** si están publicados y buscar las escotillas con el `grep` de arriba. Sobre un bundle minificado, las escotillas conservan su nombre en el JSX compilado (`dangerouslySetInnerHTML` aparece literal), así que el `grep` funciona igual.
+3. **Probar `javascript:`** en cada URL que venga de datos, y **`{{7*7}}`** donde sospeches compilación de plantillas.
+4. **Buscar el canario en el estado serializado** del HTML.
 
-Con los frameworks se cierra el sub-tema de XSS avanzado, ya cubriendo lo que el material clásico no alcanza: la explotación a través de las abstracciones —[[08 - DOM Clobbering|DOM]], [[09 - Prototype Pollution hacia XSS|prototipo]] y plantillas— sobre las que se construye la web actual.
+**Defensa**: no pasar datos de usuario a las escotillas; si hay que renderizar HTML, sanearlo con [[16 - Sanitizadores de HTML y la Sanitizer API|un sanitizador]] y activar Trusted Types; validar el esquema de las URLs con una allowlist (`http`, `https`, `mailto`); **nunca** compilar plantillas con entrada del usuario; y auditar los ficheros de i18n como si fueran entrada de usuario, porque lo acaban siendo.
+
+> [!info]+ Fuentes de referencia
+> - [React 19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide) — *"Error for javascript URLs in `src` and `href`"*.
+> - [Angular — Security](https://angular.dev/best-practices/security) — `DomSanitizer` y los `bypassSecurityTrust*`.
+> - [Vue — Security](https://vuejs.org/guide/best-practices/security) · [Svelte — `{@html}`](https://svelte.dev/docs/svelte/basic-markup)
+> - [PortSwigger Research — XSS without HTML: CSTI with AngularJS](https://portswigger.net/research/xss-without-html-client-side-template-injection-with-angularjs) (Gareth Heyes)
+
+El último vector del sub-tema es el que funciona cuando no puedes ejecutar JavaScript en absoluto: [[11 - HTML Injection, Content Spoofing y Dangling Markup]].

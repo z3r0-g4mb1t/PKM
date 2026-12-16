@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Deteccion
 Descripción: "SOAP/WSDL es tecnología *legacy*, pero legacy no es lo mismo que muerto — es 'poco auditado'"
-Fecha de actualización: 2026-07-17
+Fecha de actualización: 2026-12-11
 Nota previa: "[[04 - Ataques a xmlrpc.php]]"
 Nota siguiente: "[[06 - Arsenal de herramientas para Web Services]]"
 Area: "[[Web Services.base|Web Services]]"
@@ -29,7 +29,7 @@ Dónde buscar SOAP/WSDL en un objetivo:
 
 Lo que hace a SOAP jugoso es que su superficie es **XML-céntrica** y distinta de REST:
 
-- <mark style="background: #ADCCFFA6;">**XXE**: el cuerpo SOAP es XML → cualquier parámetro es punto de inyección de entidades externas</mark> ([[14 - Introducción a XXE|XXE en Web Attacks]]). El vector #1.
+- <mark style="background: #ADCCFFA6;">**XXE**: el cuerpo SOAP es XML → cualquier parámetro es punto de inyección de entidades externas</mark> ([[14 - Introducción a XXE|XXE en Web Attacks]]). El vector #1. Y cuando el XML lo construye el servicio y tú solo controlas el valor de un parámetro, no puedes declarar un `DOCTYPE`: ahí la vía es [[18b - XInclude y XXE sin control del DOCTYPE\|XInclude]].
 - **SOAPAction Spoofing**: bypass de autorización cuando el perímetro enruta por la cabecera y el backend ejecuta la operación del `Body` ([[02 - SOAP Action Spoofing]]).
 - **XML Signature Wrapping (XSW)**: en WS-Security, la firma referencia *qué* se firma pero no *dónde* está en el árbol; se reubica el elemento firmado y se inyecta uno malicioso con el ID que la app procesa, manteniendo la firma válida → bypass de autenticación. Es el **mismo bug** que en [[13 - Ataque de envoltura de firma XML (XSW)|SAML]] (allí con diagrama, CVE-2025-23369 y SAML Raider), solo que aquí sobre WS-Security/SOAP en vez de SAML ([IBM: XSW](https://www.ibm.com/think/topics/xml-signature-wrapping)). Sigue vivo: [CoreWCF GHSA-gqv6-pwcg-87r8](https://github.com/CoreWCF/CoreWCF/security/advisories/GHSA-gqv6-pwcg-87r8).
 - **UsernameToken sin nonce/timestamp** → **replay attacks**.

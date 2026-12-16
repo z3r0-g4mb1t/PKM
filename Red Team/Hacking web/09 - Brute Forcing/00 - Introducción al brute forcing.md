@@ -4,9 +4,9 @@ tags:
   - Pentesting/Explotacion
   - Brute-Forcing
   - Tipo/Introduccion
-Descripción: El brute forcing es probar credenciales o claves de forma sistemática hasta dar con la correcta
-Fecha de actualización: 2026-06-23
-Nota previa:
+Descripción: "Probar credenciales de forma sistemática: online contra un servicio vivo u offline contra un hash, y cuándo vale la pena"
+Fecha de actualización: 2026-12-10
+Nota previa: 
 Nota siguiente: "[[01 - Tipos de ataque - diccionario, híbrido y máscara]]"
 Area: "[[Brute Forcing.base|Brute Forcing]]"
 ---
@@ -62,11 +62,11 @@ Frente a un login `online`, sin embargo, nada de esto aplica: no atacas el keysp
 La guía vigente **NIST SP 800-63B Rev. 4** rompió con el dogma clásico de "complejidad obligatoria". Hoy recomienda:
 
 - Mínimo **15 caracteres** cuando la contraseña es el único factor (8 como suelo absoluto), soportando al menos 64.
-- **Prohibido** exigir composición (mayúsculas + dígitos + símbolos): genera patrones predecibles (`P@ssw0rd1`) que las reglas de [[03 - Medusa y alternativas modernas|los crackers]] ya conocen.
+- **Prohibido** exigir composición (mayúsculas + dígitos + símbolos): genera patrones predecibles (`P@ssw0rd1`) que las reglas de [[04 - Medusa|los crackers]] ya conocen.
 - **Sin expiración periódica** salvo evidencia de compromiso.
 - Cribado contra listas de contraseñas filtradas (`Have I Been Pwned`) y MFA recomendado.
 
-<mark style="background: #8000E1A6;">Esto reconfigura el objetivo del atacante</mark>: si la organización aplica NIST, las contraseñas serán largas pero **memorizables** (passphrases) y, sobre todo, los controles de cribado y MFA pesan más que la longitud. La superficie real pasa de "adivinar la contraseña" a "esquivar el rate limiting" ([[05 - Defensas y evasión]]), encontrar cuentas sin MFA, o explotar lógica rota en el reset de contraseña. Donde NIST **no** se aplica —paneles internos, IoT, apps legacy— la fuerza bruta clásica sigue muy viva.
+<mark style="background: #8000E1A6;">Esto reconfigura el objetivo del atacante</mark>: si la organización aplica NIST, las contraseñas serán largas pero **memorizables** (passphrases) y, sobre todo, los controles de cribado y MFA pesan más que la longitud. La superficie real pasa de "adivinar la contraseña" a "esquivar el rate limiting" ([[07 - Defensas anti-fuerza-bruta]]) sin [[08 - Detección y evasión del brute forcing|disparar la detección]], encontrar cuentas sin MFA, o explotar lógica rota en el reset de contraseña. Donde NIST **no** se aplica —paneles internos, IoT, apps legacy— la fuerza bruta clásica sigue muy viva.
 
 # Cuándo recurrir a la fuerza bruta en un engagement
 

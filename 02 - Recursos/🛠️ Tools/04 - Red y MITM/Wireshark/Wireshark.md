@@ -113,7 +113,7 @@ Capturing on 'eth0'
 
 # GUI de Wireshark
 Analicemos esta vista de la GUI de Wireshark.
-![Captura de Wireshark que muestra el tráfico HTTP y TCP entre las IP 10.1.1.101 y 10.1.1.1, con detalles sobre solicitudes GET y datos de paquetes en hexadecimal y ASCII.](https://academy.hackthebox.com/storage/modules/81/wireshark-interface.png)
+![Captura de Wireshark que muestra el tráfico HTTP y TCP entre las IP 10.1.1.101 y 10.1.1.1, con detalles sobre solicitudes GET y datos de paquetes en hexadecimal y ASCII.](03 - Archivos/Images/Wireshark/wireshark-interface.png)
 
 Tres paneles principales: 
 1. **Lista de paquetes**: <mark style="background: #FFB86CA6;">Naranja</mark>
@@ -136,7 +136,7 @@ Tres paneles principales: 
 El siguiente gif mostrará los pasos.
 
 ### Pasos para iniciar una captura
-![GIF que muestra las opciones de captura](https://academy.hackthebox.com/storage/modules/81/first-capture-ws.gif)
+![GIF que muestra las opciones de captura](03 - Archivos/Images/Wireshark/first-capture-ws.gif)
 
 > [!danger]+
 > Cada vez que cambiemos las opciones de captura, Wireshark reiniciará el seguimiento. Wireshark tiene opciones de filtro de captura y visualización que se pueden utilizar.
@@ -168,10 +168,10 @@ Aquí hay una tabla de filtros de captura comunes y útiles con una descripción
 
 #### Aplicación de un filtro de captura
 Para ello: Hacer clic en el radial de captura en la parte superior de la ventana Wireshark `→` y luego seleccionar filtros de captura en el menú desplegable. Desde aquí podemos modificar los filtros existentes o añadir los nuestros.
-![Opciones de captura de Wireshark que muestran interfaces, modo promiscuo habilitado y filtro TCP aplicado.](https://academy.hackthebox.com/storage/modules/81/how-to-add-cap.png)
+![Opciones de captura de Wireshark que muestran interfaces, modo promiscuo habilitado y filtro TCP aplicado.](03 - Archivos/Images/Wireshark/how-to-add-cap.png)
 
 ##### Lista de filtros predefinidos
-![Lista de filtros de captura de Wireshark con expresiones para filtrar por Ethernet, IP, TCP, UDP y puertos específicos.](https://academy.hackthebox.com/storage/modules/81/capture-filter-list.png)
+![Lista de filtros de captura de Wireshark con expresiones para filtrar por Ethernet, IP, TCP, UDP y puertos específicos.](03 - Archivos/Images/Wireshark/capture-filter-list.png)
 
 ### Filtros de visualización
 Se utilizan mientras se ejecuta la captura y después de que la captura se haya detenido. Los filtros de pantalla son propiedad de Wireshark, que ofrece muchas opciones diferentes para casi cualquier protocolo.
@@ -190,4 +190,4 @@ A continuación se muestra una tabla de filtros de visualización comunes y úti
 
 #### Aplicación de un filtro de visualización
 Desde la ventana principal de captura de Wireshark, todo lo que necesitamos hacer es: seleccionar el marcador en la barra de herramientas, luego seleccionar una opción del menú desplegable. Alternativamente, se puede colocar el cursor en el texto radial y escribir el filtro que deseamos utilizar. Si el campo se vuelve verde, el filtro es correcto.
-![Interfaz Wireshark que muestra el tráfico TCP filtrado entre las IP 162.159.134.234 y 192.168.86.211, con los protocolos TLSv1.2 y TCP.](https://academy.hackthebox.com/storage/modules/81/display-filter.png)
+![Interfaz Wireshark que muestra el tráfico TCP filtrado entre las IP 162.159.134.234 y 192.168.86.211, con los protocolos TLSv1.2 y TCP.](03 - Archivos/Images/Wireshark/display-filter.png)

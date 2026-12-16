@@ -10,7 +10,7 @@ Nota siguiente: "[[02 - Escáner de XSS reflejado]]"
 Area: "[[Escáner de vulnerabilidades web.base|Escáner de vulnerabilidades web]]"
 ---
 
-Un parámetro que nombra un fichero (`?page=home.php`, `?file=report.pdf`) puede permitir salir del directorio con `../` y leer ficheros arbitrarios: `/etc/passwd`, config con credenciales, código fuente. La teoría de *path traversal* / LFI (cómo funciona, wrappers, bypasses, RCE) vive en Red Team [[01 - Local File Inclusion (LFI)]] y [[02 - Bypasses básicos - traversal, null byte y encoding]]; aquí el escáner sobre el [[00 - Motor de fuzzing web|motor de fuzzing]].
+Un parámetro que nombra un fichero (`?page=home.php`, `?file=report.pdf`) puede permitir salir del directorio con `../` y leer ficheros arbitrarios: `/etc/passwd`, config con credenciales, código fuente. La teoría de *path traversal* / LFI (cómo funciona, wrappers, bypasses, RCE) vive en Red Team [[01 - Local File Inclusion (LFI)]] y [[02 - Bypasses de filtros - traversal, encoding y normalización]]; aquí el escáner sobre el [[00 - Motor de fuzzing web|motor de fuzzing]].
 
 > [!info]+ Fuente
 > Receta "Automated URL-based Directory Traversal" de *Python Web Penetration Testing Cookbook* (2015), con variantes de encoding y detección por firma.
@@ -73,9 +73,9 @@ findings := Fuzz(ctx, t, traversalPayloads("etc/passwd"), traversalMatcher, clie
 - **Regex de `passwd` robusta** (`(?m)` multilínea, formato real de la línea) en vez de buscar el string `"root"`, que aparece en mil sitios legítimos.
 
 > [!warning]+ Traversal vs LFI vs RFI
-> Este escáner detecta **lectura de ficheros** (traversal). Que puedas leer no significa RCE: para ejecutar necesitas wrappers PHP (`php://filter`, `data://`), log poisoning o filter chains — todo eso, con su explotación, está en Red Team [[04 - PHP wrappers II - RCE y filter chains]]. El escáner marca el punto de entrada; la explotación es el siguiente paso manual.
+> Este escáner detecta **lectura de ficheros** (traversal). Que puedas leer no significa RCE: para ejecutar necesitas wrappers PHP (`php://filter`, `data://`), log poisoning o filter chains — todo eso, con su explotación, está en Red Team [[06 - PHP wrappers II - RCE y filter chains]]. El escáner marca el punto de entrada; la explotación es el siguiente paso manual.
 
 > [!info]+ Arsenal y validación
-> `ffuf` con wordlist de traversal + filtro por regex, o `nuclei` con plantillas de LFI. La automatización dedicada del tema, en Red Team [[08 - Detección y fuzzing automatizado]]. Valida siempre a mano antes de reportar (Red Team [[22 - Validación de hallazgos]]).
+> `ffuf` con wordlist de traversal + filtro por regex, o `nuclei` con plantillas de LFI. La automatización dedicada del tema, en Red Team [[11 - Detección y fuzzing automatizado]]. Valida siempre a mano antes de reportar (Red Team [[22 - Validación de hallazgos]]).
 
 El siguiente escáner busca lo contrario —que tu input vuelva **al navegador de la víctima**— con XSS reflejado → [[02 - Escáner de XSS reflejado]].

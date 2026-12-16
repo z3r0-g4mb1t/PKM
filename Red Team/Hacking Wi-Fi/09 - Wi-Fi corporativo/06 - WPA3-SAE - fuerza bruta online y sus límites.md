@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/WPA3
   - Pentesting/Explotacion
 Descripción: "Qué queda contra WPA3-SAE puro: la aritmética real de la fuerza bruta online, por qué el laboratorio de HTB la hace parecer viable y las vías de Dragonblood"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[05 - WPA3 en modo transición y downgrade]]"
 Nota siguiente: "[[07 - Karma y MANA]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
@@ -16,9 +16,10 @@ Contra un AP en **WPA3-SAE puro** —sin modo transición, con `PMF` obligatorio
 | Vía | Coste | Viabilidad |
 | --- | ----- | ---------- |
 | Fuerza bruta **online** | Decenas de intentos/s | Sólo con lista muy dirigida |
-| Canal lateral de Dragonblood | Requiere implementación vulnerable | Alta si `sae_pwe=0` |
-| Evil twin por colisión de BSSID | Ruidoso, degrada servicio | Último recurso |
-| DoS | — | Fuera de alcance en casi todo engagement |
+| Canal lateral de Dragonblood | Requiere implementación vulnerable | Alta si `sae_pwe=0` → [[03 - Dragonblood - canales laterales y downgrade de grupo]] |
+| Evil twin por colisión de BSSID | Ruidoso, degrada servicio | Último recurso → [[05 - Evil twin contra SAE y el collider]] |
+| DoS | — | Fuera de alcance en casi todo engagement → [[07 - Denegación de servicio contra SAE]] |
+| **El AP está en modo compatibilidad** | Ninguno: es leer un elemento | Hay que comprobarlo → [[04 - RSN Overriding y el modo compatibilidad]] |
 
 # Fuerza bruta online con `wacker`
 

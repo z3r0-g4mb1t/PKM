@@ -26,13 +26,13 @@ Ambos proxies traen un **escáner de vulnerabilidades** (DAST) que mapea la app 
 
 Define primero el **scope** (`Target > Scope`): qué entra y, crucialmente, qué se **excluye** (un `/logout` o un endpoint peligroso puede romper tu sesión o causar daño). Desde el historial, clic derecho → `Scan`, o `New Scan` en el Dashboard. Eliges `Crawl` o `Crawl and Audit` (crawl + escaneo). Puedes grabar un **login** para escanear autenticado (cubre más superficie). El active scan tarda mucho; filtras los hallazgos por `High` severidad + `Certain/Firm` confianza:
 
-![Hallazgo de Burp Scanner: OS command injection en el parámetro ip, severidad High, confianza Firm.](https://academy.hackthebox.com/storage/modules/110/burp_high_vulnerabilities.jpg)
+![Hallazgo de Burp Scanner: OS command injection en el parámetro ip, severidad High, confianza Firm.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_high_vulnerabilities.jpg)
 
 # ZAP Scanner (gratis)
 
 Mismo flujo sin coste: **Spider** (clic derecho → `Attack > Spider`) y **Ajax Spider** (sigue enlaces generados por JavaScript/AJAX — importante en SPAs). El passive scan corre solo según el Spider avanza, poblando los **Alerts**. El **Active Scan** prueba payloads y marca los `High`:
 
-![Alerta de ZAP: Remote OS Command Injection, riesgo High, con la evidencia (root:x:0:0... de /etc/passwd).](https://academy.hackthebox.com/storage/modules/110/zap_alert_details.jpg)
+![Alerta de ZAP: Remote OS Command Injection, riesgo High, con la evidencia (root:x:0:0... de /etc/passwd).](03 - Archivos/Images/Web-Pentesting/Proxies-web/zap_alert_details.jpg)
 
 Ambos generan **informes** (HTML/XML/Markdown) con severidad, PoC y remediación.
 

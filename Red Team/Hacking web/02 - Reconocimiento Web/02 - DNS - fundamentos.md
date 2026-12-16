@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Recon
-Descripción: "El DNS (Domain Name System) traduce nombres de dominio legibles (www.example.com) a las direcciones IP numéricas (192.0.2.1) que las máquinas usan para comunicarse"
-Fecha de actualización: 2026-06-02
+Descripción: "El DNS como mapa de infraestructura del objetivo: cómo resuelve, qué publica cada tipo de registro y las dos reglas del CNAME que deciden dónde buscar"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[01 - WHOIS]]"
 Nota siguiente: "[[03 - Enumeración DNS con dig]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -89,6 +89,39 @@ Este fichero declara los servidores de nombres (`NS`), el de correo (`MX`) y las
 
 > [!info]+ La clase `IN`
 > El `IN` que <mark style="background: #FFB86CA6;">precede al tipo significa "Internet"</mark> — el campo de clase del registro. Existen otras clases (`CH` Chaosnet, `HS` Hesiod), pero en el DNS moderno verás `IN` casi siempre.
+
+# Dos reglas del `CNAME` que deciden dónde buscar
+
+El `CNAME` es el registro que más hallazgos produce en bug bounty, y tiene dos propiedades que conviene conocer antes de salir a cazar:
+
+1. **No puede coexistir con otros registros en el mismo nombre.** Si `blog.example.com` es un `CNAME`, no puede tener además un `MX` o un `TXT`. Es lo que impide ponerlo en el **ápice de la zona** (`example.com` a secas), porque el ápice obliga a tener `SOA` y `NS`. <mark style="background: #FFB8EBA6;">Por eso los proveedores inventaron `ALIAS`, `ANAME` y el *CNAME flattening*</mark>: resuelven el destino por su cuenta y publican el `A` resultante.
+2. **Encadena.** Un `CNAME` puede apuntar a otro `CNAME`, y el resolutor sigue la cadena. <mark style="background: #FF5582A6;">Eso significa que el eslabón vulnerable puede no ser el primero</mark>: `www → cdn.proveedor.net → bucket-abandonado.s3.amazonaws.com`. Si solo miras el primer salto, no lo ves.
+
+```shell-session
+$ dig +noall +answer www.example.com
+www.example.com.      300  IN  CNAME  cdn.proveedor.net.
+cdn.proveedor.net.    300  IN  CNAME  assets-legacy.s3.amazonaws.com.
+#                                     ↑ el bucket que ya no existe
+```
+
+<mark style="background: #8000E1A6;">La consecuencia práctica: resuelve siempre la cadena completa y revisa **cada** eslabón contra la lista de huellas de *takeover*</mark>, no solo el destino final ni solo el primer salto. Es un fallo habitual de los scripts caseros, y la razón de que `dnsx -cname` o `subzy` encuentren cosas que un `dig +short` no destapa.
+
+# Registros modernos que casi nadie consulta
+
+| Tipo | Nº | Qué revela |
+| - | :-: | - |
+| `HTTPS` | 65 | Parámetros de conexión del servicio HTTP: ALPN (`h2`, `h3`), puerto alternativo y **`ipv4hint`/`ipv6hint`** |
+| `SVCB` | 64 | Lo mismo, genérico para cualquier servicio |
+| `CAA` | 257 | Qué CA puede emitir para el dominio |
+
+<mark style="background: #FFB86CA6;">El `ipv4hint` de un registro `HTTPS` puede apuntar a una IP distinta de la del registro `A`</mark>, lo que lo convierte en una fuente más —gratuita y pasiva— para el [[28 - Origen real tras WAF, CDN y balanceadores|descubrimiento de origen]]. Y el `CAA` acota la búsqueda en CT: si solo autoriza a una CA, los certificados de otra son un dato por sí mismos.
+
+```shell-session
+$ dig +short example.com HTTPS
+1 . alpn="h3,h2" ipv4hint=192.0.2.80
+$ dig +short example.com CAA
+0 issue "letsencrypt.org"
+```
 
 # Por qué el DNS importa en recon
 

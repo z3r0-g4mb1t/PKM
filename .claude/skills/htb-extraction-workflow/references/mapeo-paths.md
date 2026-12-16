@@ -14,17 +14,17 @@ Tablas módulo → carpeta destino → estado, por path. Al completar un módulo
 | 6   | JavaScript Deobfuscation            | `Hacking web/03 - JavaScript Deobfuscation/` *(crear)*                                                                    | Completado                |
 | 7   | Cross-Site Scripting (XSS)          | `Hacking web/04 - XSS/`                                                                                                   | Completado                |
 | 8   | SQL Injection Fundamentals          | `Hacking web/05 - SQL Injection/01 - Introducción/` (fundamentos DB/SQL en `Ingenieria/Bases de Datos/`)   | Completado                |
-| 9   | SQLMap Essentials                   | `02 - Recursos/🛠️ Tools/SQLMap/` (herramienta → Tools, NO bajo SQL Injection)                                       | Completado                |
+| 9   | SQLMap Essentials                   | `02 - Recursos/🛠️ Tools/03 - Web/SQLMap/` (herramienta → Tools, NO bajo SQL Injection)                                       | Completado                |
 | 10  | Command Injections                  | `Hacking web/06 - Command Injection/`                                                                                     | Completado                |
 | 11  | File Upload Attacks                 | `Hacking web/07 - File Upload/`                                                                                           | Completado                |
 | 12  | Server-side Attacks                 | `Hacking web/{12 - SSRF,13 - SSTI,14 - SSI,15 - XSLT}/` (4 carpetas hermanas · tag `Server-Side`)                                        | Completado                |
 | 13  | Login Brute Forcing                 | `Hacking web/09 - Brute Forcing/`                                                                                         | Completado                |
 | 14  | Broken Authentication               | `Hacking web/10 - Authentication/`                                                                                        | Completado                |
-| 15  | Web Attacks                         | `Hacking web/11 - Web Attacks/` (verb tampering, IDOR, XXE · notas 00-20)                                                 | Completado                |
+| 15  | Web Attacks                         | `Hacking web/11 - Web Attacks/` con 3 sub-carpetas y `.base` propio: `Verb Tampering/` (01-05), `IDOR/` (06-13, 11b), `XXE/` (14-20, 18b, 18c) · 24 notas · ADR 041                                                 | Completado                |
 | 16  | File Inclusion                      | `Hacking web/08 - File Inclusion/`                                                                                        | Completado                |
 | 17  | Attacking GraphQL                   | `Hacking web/16 - GraphQL/` (notas 00-07)                                                                                 | Completado                |
 | 18  | API Attacks                         | `Hacking web/17 - API Attacks/` (OWASP API Top 10 2023 · notas 00-12)                                                     | Completado                |
-| 19  | Attacking Common Applications       | `Hacking web/19 - Common Applications/` — **subcarpeta por app** (~36 notas; **WordPress ampliado a 8 con el módulo 17**) | Completado ✅ (2026-07-16) |
+| 19  | Attacking Common Applications       | `Hacking web/19 - Common Applications/` — **subcarpeta por app** (~36 notas; **WordPress ampliado a 8 con el módulo 17**) | Completado ✅ (2026-07-16) · **Overhaul senior 2026-12-14**: 4 notas/app en Tomcat, Jenkins, Splunk y GitLab · **Atlassian** (Confluence/Jira) nueva · `02 - Detección y arsenal` en Drupal y Joomla · **`Catálogo/` nueva con 7 familias 2026** · tier 2 (PRTG, osTicket, ColdFusion, Shellshock, IIS tilde, thick clients) expandidas a ~1200 palabras. 36 → 56 notas (+20) |
 | 20  | Bug Bounty Hunting Process          | `Hacking web/30 - Bug Bounty/` (notas 00-06 · 7 notas; +metodología de caza y mindset/chaining del libro *Real-World Bug Hunting* → ADR 007)                                                                    | Completado ✅ (2026-07-17) |
 
 ### Path CWEE (Senior Web Penetration Tester)
@@ -77,7 +77,7 @@ Buena parte del path — **los módulos web (5, 14–24)** — ya está cubierta
 | 15 | Attacking Web Applications with Ffuf | `Hacking web/02 - Reconocimiento Web/` (Fuzzing, metodología) + `02 - Recursos/🛠️ Tools/Ffuf/` (8 notas 00-07 + `Ffuf.base`, referencia de la herramienta) | ✅ Contenido web + tool (2026-07-19) |
 | 16 | Login Brute Forcing | `Hacking web/09 - Brute Forcing/` | ✅ Contenido web |
 | 17 | SQL Injection Fundamentals | `Hacking web/05 - SQL Injection/` | ✅ Contenido web |
-| 18 | SQLMap Essentials | `02 - Recursos/🛠️ Tools/SQLMap/` | ✅ Contenido web |
+| 18 | SQLMap Essentials | `02 - Recursos/🛠️ Tools/03 - Web/SQLMap/` | ✅ Contenido web |
 | 19 | Cross-Site Scripting (XSS) | `Hacking web/04 - XSS/` | ✅ Contenido web |
 | 20 | File Inclusion | `Hacking web/08 - File Inclusion/` | ✅ Contenido web |
 | 21 | File Upload Attacks | `Hacking web/07 - File Upload/` | ✅ Contenido web |
@@ -134,13 +134,21 @@ Path "Wi-Fi Penetration Tester" de HTB Academy (id **421**) — **10 módulos**,
 | 1  | 222 | Wi-Fi Penetration Testing Basics | `Hacking Wi-Fi/00 - Fundamentos del pentesting Wi-Fi/` (11 notas 00-10 + `Fundamentos Wi-Fi.base`) + `Tools/Aircrack-ng/` (7 notas + `.base`) + `Redes/Protocolos/Wi-Fi (802.11)/` (3 notas net-new: estándar/generaciones, bandas y regulación, arquitectura y trama MAC) | ✅ Completado (2026-08-01) |
 | 2  | 186 | Attacking Wi-Fi Protected Setup (WPS) | `Hacking Wi-Fi/01 - Ataques a WPS/` (13 notas 00-12 + `WPS.base`) + `Tools/Reaver/` (4 notas: reaver+wash, bully, pixiewps, OneShot) + `Tools/MDK4/` (1 nota) | ✅ Completado (2026-08-01) |
 | 3  | 185 | Wired Equivalent Privacy (WEP) Attacks | `Hacking Wi-Fi/02 - Ataques a WEP/` (13 notas 00-12 + `WEP.base`) | ✅ Completado (2026-08-01) |
-| 4  | 282 | Attacking WPA/WPA2 Wi-Fi Networks | `Hacking Wi-Fi/03 - Ataques a WPA-WPA2/` *(crear)* | Pendiente |
-| 5  | 291 | Wi-Fi Evil Twin Attacks | `Hacking Wi-Fi/04 - Evil Twin/` *(crear)* | Pendiente |
-| 6  | 304 | Attacking WPA3 Wi-Fi Networks | `Hacking Wi-Fi/05 - Ataques a WPA3/` *(crear)* | Pendiente |
-| 7  | 299 | Bypassing Wi-Fi Captive Portals | `Hacking Wi-Fi/06 - Portales cautivos/` *(crear)* | Pendiente |
+| 4  | 282 | Attacking WPA/WPA2 Wi-Fi Networks | `Hacking Wi-Fi/03 - Ataques a WPA-WPA2/` (15 notas 00-14 + `WPA2.base`). **Escrito sin acceso al módulo** (Tier III bloqueado): sólo se extrajo el índice real de secciones por la API v3 y el contenido se redactó desde fuentes primarias. Net-new respecto a HTB: `02` (alternativas a la deauth con PMF), `04` (802.11r/FT-PSK como vector crackeable), `05` (TKIP/Beck-Tews/Michael DoS), `13` (detección y evasión), `14` (arsenal). Verificado contra código de hashcat/hostap/hcxdumptool | ✅ Completado (2026-12-16) |
+| 5  | 291 | Wi-Fi Evil Twin Attacks | `Hacking Wi-Fi/04 - Evil Twin/` (12 notas 00-11 + `Evil Twin.base`). **Escrito sin acceso al módulo**. Net-new respecto a HTB: `01` (la PNL y lo que los SO cerraron 2015-2026), `05` (la pila a mano: hostapd+dnsmasq+nftables, detección de portal cautivo, la fuga de IPv6), `07` (portal hostil sin interacción y el trípode de BSS), `09` (hardware de campo), `10` (3 capas de detección), `11` (arsenal). DNS spoofing y SSL stripping NO se duplican: cross-link a `Hacking de protocolos/02` | ✅ Completado (2026-12-16) |
+| 6  | 304 | Attacking WPA3 Wi-Fi Networks | `Hacking Wi-Fi/05 - Ataques a WPA3/` (14 notas 00-13 + `WPA3.base`). **Escrito sin acceso al módulo**. Net-new respecto a HTB: `04` (RSN overriding / modo compatibilidad, hostapd 2.12), `06` (SAE-PK con el presupuesto de bits calculado), `07` (DoS con los CVE por fabricante), `11` (192 bits), `12` (detección), `13` (arsenal). El downgrade de transición y la fuerza bruta online siguen en `09/05` y `09/06`, cross-linkeados | ✅ Completado (2026-12-16) |
+| 7  | 299 | Bypassing Wi-Fi Captive Portals | `Hacking Wi-Fi/06 - Portales cautivos/` (9 notas 00-08 + `Portales cautivos.base`). **Escrito sin acceso al módulo**. Organizado por las 6 familias de bypass, no por el índice de HTB. Net-new: `01` (guion de reconocimiento del jardín vallado), `04` (túnel DNS con las cifras de rendimiento reales de iodine y el efecto del número de saltos), el bypass por **IPv6** (el más grave y el que HTB no menciona), y la tesis del informe: primero el aislamiento de la VLAN, después el portal. ARP poisoning, DNS spoofing, SQLi y LFI se cross-linkean a sus áreas, no se duplican | ✅ Completado (2026-12-16) |
 | 8  | 312 | Wi-Fi Password Cracking Techniques | `Hacking Wi-Fi/07 - Cracking de contraseñas Wi-Fi/` (12 notas 00-11 + `Cracking Wi-Fi.base`) + `Tools/hcxtools/` (4) + **`Tools/Hashcat/` ampliado** (2→6) + `Redes/Protocolos/Wi-Fi (802.11)/` (2 net-new: RSN/4-way handshake, WPA3/SAE/OWE) | ✅ Completado (2026-08-04) |
-| 9  | 298 | Wi-Fi Penetration Testing Tools and Techniques | `Hacking Wi-Fi/08 - Herramientas y técnicas/` *(crear)* | Pendiente |
+| 9  | 298 | Wi-Fi Penetration Testing Tools and Techniques | Partido en dos, por decisión del usuario: la **técnica** a `Hacking Wi-Fi/08 - Operativa de campo/` (7 notas 00-06 + base: metodología, wardriving/GPS, base de datos del engagement, robo de PSK desde hosts, DHCP starvation, firmware de router, checklist de informe) y las **herramientas** a `Tools/07 - Wi-Fi/` (8 carpetas nuevas: `wifi_db`, `airgeddon`, `Fluxion`, `Wifite`, `sparrow-wifi`, `iodine`, `evilginx`, `berate_ap`). Las muertas o marginales (cowpatty, pyrit, pmkidcracker, wirespy, wifipumpkin3, Fern, LinSSID) **no** reciben carpeta: su estado verificado va en la tabla de `00/10 - Arsenal de herramientas Wi-Fi` | ✅ Completado (2026-12-16) |
 | 10 | 305 | Attacking Corporate Wi-Fi Networks | `Hacking Wi-Fi/09 - Wi-Fi corporativo/` (14 notas 00-13 + `Wi-Fi corporativo.base`; **capstone en modo playbook**: no reexplica AD, lo enlaza) + `Tools/{EAPHammer,Kismet,hostapd,Wifiphisher}/` (3+3+3+2) | ✅ Completado (2026-08-04) |
+
+**Ampliación senior fuera del path** (2026-12-16), a petición del usuario: tres Level-2 que HTB no cubre, con rama propia en las fórmulas de `Wi-Fi Pentesting.base` ("6 · Más allá del path" / "· Ampliación senior (fuera del path)"). Ver ADR 047.
+
+| Carpeta | Contenido |
+| - | - |
+| `Hacking Wi-Fi/10 - Ataques a nivel de trama/` | 7 notas (`00`-`06`) + `Trama.base`. KRACK y sus 4 variantes, Kr00k, los 11 CVE de FragAttacks separados en diseño (3) e implementación (8), los límites reales de PMF (incluidas las tramas de **control**, sin protección en ninguna versión, y la vía legítima de 802.11v), MacStealer (`CVE-2022-47522`), y el arsenal con el requisito de drivers parcheados |
+| `Hacking Wi-Fi/11 - Wi-Fi 6E, 7 y MLO/` | 4 notas (`00`-`03`) + `Wi-Fi moderno.base`. Las 3 reglas duras de 6 GHz, los 15 canales PSC, el **RNR** que delata la banda alta desde 2,4 GHz, MLO (PTK única desde la MLD MAC, GTK/IGTK/BIGTK por enlace) y por qué eso rompe la cadena `hcxpcapngtool` → `hashcat` |
+| `Hacking Wi-Fi/12 - Rastreo e inteligencia inalámbrica/` | 4 notas (`00`-`03`) + `Rastreo inalámbrico.base`. Huella de IE y números de secuencia contra la aleatorización de MAC, el trabajo de Rye y Levin (IEEE S&P 2024) sobre el servicio de posicionamiento de Apple, y el marco legal (arts. 197.1 y 197 bis CP, RGPD) con el problema de los terceros |
 
 ### Path CAPE (Active Directory Penetration Tester)
 
@@ -157,21 +165,23 @@ Path "Active Directory Penetration Tester" de HTB Academy (id **417**) — **15 
 | -- | --- | ---------- | --------------- | ------ |
 | 1  | 143 | Active Directory Enumeration & Attacks | `Red Team/Active Directory/` (**reutilizado de CPTS #13** · 6 Level-2 · 27 notas) | ✅ Reutilizado |
 | 2  | 22  | Active Directory LDAP | `Red Team/Active Directory/02 - LDAP y enumeración/` (8 notas 10-17 + `AD LDAP.base`; fundamentos LDAP/BIND/rootDSE, filtros RFC 4515 + 4 matching-rule OIDs, filtros de alto valor [UAC/kerberoast/deleg/RBCD/shadow-creds/LAPS/gMSA], herramientas integradas, bind anónimo + cLDAP, enum con credenciales; net-new `Detección y evasión` + `Arsenal`. Modernizado: LDAP signing 2026 + `CVE-2026-70229`, ADWS/SOAPy, `windapsearch`/PowerView muertos→ldeep/NetExec/BloodHound CE, `Get-WmiObject`→`Get-CimInstance`; erratas de HTB [bind anónimo "común", RSAT gist, 3 OIDs→4, MaxValRange 1000→1500]. Las 4 secciones solapadas [AD Overview, Why Enumerate, Rights & Privileges, NT AUTHORITY\SYSTEM] **enriquecidas + cross-linkeadas**, no duplicadas. ADR 027) | ✅ Completado (2026-11-20) |
-| 3  | 68  | Active Directory PowerView | `Red Team/Active Directory/` *(tentativo · tool → `Tools/PowerView` o `.py`)* | Pendiente |
-| 4  | 69  | Active Directory BloodHound | `Red Team/Active Directory/` + `Tools/BloodHound` *(tentativo)* | Pendiente |
-| 5  | 263 | Windows Lateral Movement | `Red Team/Active Directory/` *(tentativo)* | Pendiente |
-| 6  | 84  | Using CrackMapExec | `02 - Recursos/🛠️ Tools/NetExec/` *(CME→NetExec · tentativo)* | Pendiente |
-| 7  | 25  | Kerberos Attacks | `Red Team/Active Directory/` *(tentativo · complementa Kerberoasting #11)* | Pendiente |
-| 8  | 219 | DACL Attacks I | `Red Team/Active Directory/03 - Abuso de ACLs/` *(amplía)* | Pendiente |
-| 9  | 255 | DACL Attacks II | `Red Team/Active Directory/03 - Abuso de ACLs/` *(amplía)* | Pendiente |
-| 10 | 232 | NTLM Relay Attacks | `Red Team/Active Directory/` *(tentativo)* | Pendiente |
-| 11 | 236 | ADCS Attacks | `Red Team/Active Directory/` + `Tools/Certipy` *(tentativo)* | Pendiente |
-| 12 | 253 | Active Directory Trust Attacks | `Red Team/Active Directory/05 - Trusts de dominio/` *(amplía)* | Pendiente |
-| 13 | 241 | Intro to C2 Operations with Sliver | `Red Team/` + `Tools/Sliver` *(tentativo)* | Pendiente |
-| 14 | 254 | Introduction to Windows Evasion Techniques | `Red Team/Evasión de defensas/` *(tentativo)* | Pendiente |
-| 15 | 267 | MSSQL, Exchange, and SCCM Attacks | `Red Team/Active Directory/` *(tentativo)* | Pendiente |
+| 3  | 68  | Active Directory PowerView | `Tools/01 - Recon y escaneo/PowerView` + uso transversal en el área | ✅ Cubierto (net-new, ADR 031) |
+| 4  | 69  | Active Directory BloodHound | `Tools/01 - Recon y escaneo/BloodHound` (CE) + `01/09`, `04/29` | ✅ Cubierto (net-new, ADR 030) |
+| 5  | 263 | Windows Lateral Movement | `07 - Escalada y movimiento/44 - Movimiento lateral` (+ `43`, `46`) | ✅ Cubierto (net-new, ADR 030) |
+| 6  | 84  | Using CrackMapExec | `Tools/` NetExec (CME→NetExec) + uso transversal | ✅ Cubierto (net-new) |
+| 7  | 25  | Kerberos Attacks | `03/26-27` (roasting), `05/32-36` (delegación), `11/58-60` (tickets) | ✅ Cubierto (net-new, ADR 029) |
+| 8  | 219 | DACL Attacks I | `04 - Abuso de ACLs/28-31` | ✅ Cubierto (CPTS #13) |
+| 9  | 255 | DACL Attacks II | `04 - Abuso de ACLs/30` (shadow credentials, WriteDACL/WriteOwner) | ✅ Cubierto (net-new) |
+| 10 | 232 | NTLM Relay Attacks | `03 - Ataques de credenciales/21 - NTLM Relay` (+ `20` coerción) | ✅ Cubierto (net-new, ADR 030) |
+| 11 | 236 | ADCS Attacks | `06 - ADCS/37-42` + `Tools/06 - Explotación/Certipy` | ✅ Cubierto (net-new, ADR 029) |
+| 12 | 253 | Active Directory Trust Attacks | `10 - Trusts de dominio/54-56` | ✅ Cubierto (CPTS #13 + net-new) |
+| 13 | 241 | Intro to C2 Operations with Sliver | `01 - Enumeración/05 - Operar AD desde un C2` + `Tools/11/Sliver` | ✅ Cubierto (modelo C2, net-new ADR 030) |
+| 14 | 254 | Introduction to Windows Evasion Techniques | `13 - Evasión y OPSEC/66-71` + área `Evasión de defensas` | ✅ Cubierto (net-new, ADR 028) |
+| 15 | 267 | MSSQL, Exchange, and SCCM Attacks | `09 - MSSQL y SCCM en AD/51-53` | ✅ Cubierto (net-new, ADR 029) |
 
 > ⚠️ **Acrónimo CAPE verificado** contra la API de HTB (`certification_acronym` del path 417). Foco: ampliación auto-dirigida (no es el foco de estudio activo, que es CPTS→CWEE→COAE).
+>
+> 📌 **"Cubierto" ≠ extracción 1:1 del módulo HTB.** Los temas de los módulos CAPE 3-15 se desarrollaron **net-new y modernizados** (ADR 028-031) organizados por tema, no sección a sección del módulo original — a menudo más profundos y actuales que la fuente HTB (2020-2022). El área quedó con **15 Level-2 y 79 notas (00-78)**; ver "Estructura del área Active Directory" en `areas.md`. Pasada de auditoría senior RTO 2026-12-10 (ADR 040): FAST/Kerberos armoring, Restricted Admin/RCG, Bronze Bit, LSASS PPL/CredGuard, Locksmith/ADeleg, trust key/inter-realm; sin módulos HTB sin cubrir.
 
 ### Módulos extra (fuera de los paths CWES/CWEE)
 

@@ -108,7 +108,7 @@ Los tres números que cuentan la historia:
 
 La matriz de confusión lo confirma: **57 falsos negativos** (positivos reales clasificados como negativos) de 147, y **cero falsos positivos**.
 
-![Comparación de la frontera de decisión base frente a la del modelo envenenado dirigido, mostrando el desplazamiento hacia el territorio de la clase 1](https://academy.hackthebox.com/storage/modules/302/targeted_flip_baseline_vs_poisoned_boundary.png)
+![Comparación de la frontera de decisión base frente a la del modelo envenenado dirigido, mostrando el desplazamiento hacia el territorio de la clase 1](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/targeted_flip_baseline_vs_poisoned_boundary.png)
 
 Y sobre datos **nuevos** generados con la misma distribución, el efecto persiste: los puntos de la clase 1 que caen en el lado desplazado de la frontera se clasifican mal. <mark style="background: #8000E1A6;">El sesgo no está en el conjunto de entrenamiento: está en el modelo, y lo aplica a todo lo que ve a partir de ahora.</mark>
 

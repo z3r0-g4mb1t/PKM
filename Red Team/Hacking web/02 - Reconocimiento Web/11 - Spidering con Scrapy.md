@@ -33,7 +33,7 @@ $ pip3 install scrapy
 HTB proporciona un *spider* de Scrapy preconstruido, `ReconSpider`, orientado a recon:
 
 ```shell-session
-$ wget -O ReconSpider.zip https://academy.hackthebox.com/storage/modules/144/ReconSpider.v1.2.zip
+$ wget -O ReconSpider.zip https://cdn.services-k8s.prod.aws.htb.systems/content/modules/144/ReconSpider.v1.2.zip
 $ unzip ReconSpider.zip
 $ python3 ReconSpider.py http://inlanefreight.com
 ```

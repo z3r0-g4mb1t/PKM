@@ -4,7 +4,7 @@ tags:
   - Seguridad/Contraseñas
   - Tipo/Arsenal
 Descripción: "Filtrar el fichero de hashes por alcance y calidad, generar candidatas desde el propio hash y verificar una PSK sin conectarse a la red"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[02 - hcxpcapngtool]]"
 Nota siguiente: 
 Area: "[[hcxtools.base|hcxtools]]"
@@ -140,7 +140,7 @@ Acepta también `-e <ESSID>` y `-p -` para leer de entrada estándar, aunque su 
 
 | Binario | Uso |
 | ------- | --- |
-| `whoismac` | Fabricante de una MAC, incluidos los registros MA-M y MA-S |
+| ~~`whoismac`~~ | **Retirada en 8.1.0**: su función pasó a `hcxhashtool --show-vendor=<MAC>`, que acepta `001122`, `00:11:22` y `00-11-22` |
 | `hcxhash2cap` | Reconstruye un `pcapng` desde un hash — útil para compartir evidencia mínima |
 | `hcxwltool` | Manipulación y limpieza de wordlists |
 | `hcxpottool` | Procesa ficheros *potfile* de hashcat |

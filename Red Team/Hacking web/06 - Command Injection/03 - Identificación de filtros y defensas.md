@@ -4,8 +4,8 @@ tags:
   - Pentesting/Enumeracion
   - Command-Injection
   - Tipo/Defensa
-Descripción: "Cuando la aplicación sí valida en el back-end, el payload 127.0.0.1; whoami deja de funcionar y devuelve un invalid input"
-Fecha de actualización: 2026-11-08
+Descripción: "Reconocimiento previo a la evasión: distinguir blacklist de app, allowlist y WAF, y aislar qué carácter dispara el bloqueo con el mínimo de peticiones"
+Fecha de actualización: 2026-12-11
 Nota previa: "[[02 - Operadores de inyección de comandos]]"
 Nota siguiente: "[[04 - Bypass de filtros de espacios]]"
 Area: "[[Command Injection.base|Command Injection]]"
@@ -76,6 +76,30 @@ Si esto ya devuelve `invalid input`, el `;` está en la lista. Se repite con cad
 
 > [!important]+ Hazlo en Repeater, una variable cada vez
 > Igual que en la [[01 - Detección de SQL Injection|detección de SQLi]], el aislamiento se hace en [[05 - Repeater - repetir y modificar peticiones|Repeater]] cambiando **un** elemento por petición. Cambiar varios a la vez te deja sin saber cuál disparó el bloqueo. Anota qué pasa y qué no — ese inventario es el que conviertes en payload de evasión.
+
+# El caso en que hay que parar: allowlist
+
+Hay una cuarta posibilidad que las tres capas de la tabla no cubren, y conviene reconocerla pronto porque <mark style="background: #FF5582A6;">es la única frente a la que no hay repertorio de evasión</mark>: que la aplicación valide con una **allowlist** en lugar de una blacklist.
+
+| Señal | Interpretación |
+| - | - |
+| Pasa `127.0.0.1` y **nada más** —ni letras, ni puntos extra, ni un guion | Validación por formato (`filter_var`, una regex anclada) |
+| El rechazo es idéntico para `;`, `whoami`, `abc` y `1.2.3.4.5` | No está buscando lo malo: está comprobando lo bueno |
+| Un nombre de host legítimo (`example.com`) también se rechaza | Regex de IP estricta |
+
+<mark style="background: #ADCCFFA6;">Ante una allowlist bien hecha, el camino no es la evasión de caracteres sino cambiar de superficie</mark>: otro parámetro, otra cabecera, otro endpoint, o [[11 - Argument injection|argument injection]] si el valor validado se pasa como argumento a un binario. Insistir con `${IFS}` contra una regex `^\d{1,3}(\.\d{1,3}){3}$` es tiempo perdido, y cada intento es una petición registrada.
+
+# WAF moderno: no es una firma, es una puntuación
+
+Un detalle que cambia la estrategia contra un WAF y que casi nadie tiene en cuenta. El `OWASP Core Rule Set` —y por extensión los productos que se inspiran en él— no funciona con un veredicto binario por regla: usa <mark style="background: #FFB86CA6;">**puntuación de anomalía acumulativa**</mark>. Cada regla que casa suma puntos, y la petición se bloquea solo cuando el total supera un umbral. El nivel de paranoia configurado decide cuántas reglas están activas.
+
+La consecuencia práctica es importante:
+
+- <mark style="background: #8000E1A6;">Un payload puede contener algo sospechoso y pasar igualmente</mark>, si no acumula suficiente puntuación. Eso explica resultados aparentemente contradictorios: `${IFS}` solo pasa, `${IFS}` más `cat` más `/etc/passwd` no.
+- Por tanto, el objetivo del bypass no siempre es "evitar la firma", sino **reducir la puntuación total**: un payload más corto, con menos metacaracteres, que no mencione rutas conocidas ni nombres de comandos clásicos.
+- Y aísla la causa de una en una (la metodología de la sección anterior) precisamente porque con puntuación acumulativa no hay un único carácter culpable.
+
+Como el CRS es open source, sus reglas de RCE (`REQUEST-932-APPLICATION-ATTACK-RCE.conf`) y sus puntuaciones se pueden leer: <mark style="background: #FF5582A6;">sabes cuánto suma cada cosa antes de enviarla</mark>.
 
 # Por qué las blacklists están condenadas
 

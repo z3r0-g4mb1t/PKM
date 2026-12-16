@@ -4,7 +4,7 @@ tags:
   - MITM
   - Pentesting/Explotacion
 Descripción: "Qué probar en una red de invitados abierta: aislamiento de clientes, el portal cautivo y por qué el MITM clásico con sslstrip ya no funciona contra HTTPS"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[01 - Reconocimiento de un parque de APs]]"
 Nota siguiente: "[[03 - WPA2-PSK en un engagement]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
@@ -36,6 +36,8 @@ Lo que se busca, por orden de valor:
 | Servicios en la puerta de enlace | El propio AP o controlador es objetivo — ver [[09 - Explotación del gateway inalámbrico]] |
 
 <mark style="background: #FFB86CA6;">El aislamiento de clientes es la comprobación de un minuto que más veces produce un hallazgo real</mark>. Si un `nmap -sn` sobre el /24 devuelve otros invitados, cualquiera en la sala de espera puede atacar los portátiles de los demás.
+
+El repertorio completo de bypass —las seis familias, el mapeo del jardín vallado, los túneles con cifras reales y los ataques a la aplicación del portal— está en el sub-tema [[00 - Anatomía de un portal cautivo|Portales cautivos]].
 
 # El portal cautivo
 

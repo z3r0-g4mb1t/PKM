@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Recon
-Descripción: "WHOIS es un protocolo de consulta/respuesta para acceder a las bases de datos que almacenan información sobre recursos de internet registrados —principalmente nombres de…"
-Fecha de actualización: 2026-06-02
+Descripción: "Quién registró un activo y con qué infraestructura, y por qué desde el sunset de ICANN en 2025 la fuente primaria ya es RDAP y no el puerto 43"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[00 - Reconocimiento web]]"
 Nota siguiente: "[[02 - DNS - fundamentos]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -44,12 +44,12 @@ La consulta además suele dar **dos saltos**, según el modelo del registro:
 
 El modelo *thin* <mark style="background: #FFB86CA6;">implica que un mismo dominio puede dar respuestas distintas según a qué servidor preguntes</mark>: el del *registry* es más escueto que el del *registrar*. <mark style="background: #FF5582A6;">Si una consulta te devuelve poca información, fuerza el servidor</mark> del *registrar* con `whois -h <servidor> <dominio>`.
 
-> [!faq] **Registry** - **Registrar** - **Registrant**
-> |**Término**|**Significado**|**Ejemplo**|
-|---|---|---|
-|*Registry*|Entidad que administra una extensión de dominio y mantiene su registro central.|Verisign administra `.com`.|
-|*Registrar*|Empresa a través de la cual una persona o empresa registra un dominio.|GoDaddy, Namecheap.|
-|*Registrant*|Persona u organización que ha registrado el dominio; es decir, su titular.|Una empresa propietaria de `example.com`.|
+> [!info]+ Registry · Registrar · Registrant
+> | Término | Significado | Ejemplo |
+> | - | - | - |
+> | *Registry* | Entidad que administra una extensión de dominio y mantiene su registro central | Verisign administra `.com` |
+> | *Registrar* | Empresa a través de la cual se registra un dominio | GoDaddy, Namecheap |
+> | *Registrant* | Persona u organización titular del dominio | La empresa propietaria de `example.com` |
 
 # `whois` en la práctica
 
@@ -120,7 +120,7 @@ Si se prefiere una <mark style="background: #ADCCFFA6;">vista en la terminal sin
 sudo apt update && sudo apt install rdap -y
 ```
 
-```
+```bash
 rdap facebook.com
 ```
 

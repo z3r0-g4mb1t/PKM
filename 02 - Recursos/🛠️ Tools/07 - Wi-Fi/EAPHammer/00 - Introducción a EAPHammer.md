@@ -4,7 +4,7 @@ tags:
   - Tipo/Introduccion
   - Pentesting/Explotacion
 Descripción: "Qué automatiza EAPHammer frente a montar hostapd a mano, cómo se prepara la infraestructura de certificados y el detalle del OpenSSL débil que compila"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: 
 Nota siguiente: "[[01 - Ataques a WPA-Enterprise con EAPHammer]]"
 Area: "[[EAPHammer.base|EAPHammer]]"
@@ -64,7 +64,13 @@ Para control fino, la herramienta acepta los parámetros directamente:
 | **WPA-PSK / abierta** | `--auth wpa-psk`, `--auth open` | Portal cautivo, hostil, PMKID |
 | **Karma / MANA** | `--karma`, `--mana`, `--loud` | Suplantar redes de la PNL |
 | **Portal cautivo** | `--captive-portal`, `--hostile-portal` | Phishing y entrega de carga |
-| **WPA3 transición** | `--transition-ssid`, `--transition-bssid` | Downgrade — ver [[05 - WPA3 en modo transición y downgrade]] |
+| **OWE** | `--auth owe`, `--auth owe-psk` | Evil twin de Enhanced Open — ver [[09 - Reconocimiento y suplantación de OWE]] |
+| **OWE en transición** | `--auth owe-transition` + `--transition-ssid`, `--transition-bssid` | Clonar el par abierto/OWE — ver [[10 - OWE en modo transición - el BSSID oculto]] |
+
+> [!warning]+ Errata frecuente: `--transition-*` es de **OWE**, no de WPA3-SAE
+> Las opciones `--transition-ssid` y `--transition-bssid` se citan a menudo como la automatización del downgrade de *Dragonblood*. No lo son. En el propio código de EAPHammer están definidas dentro del grupo `owe_transition_group`, con la ayuda *"Only applicable if --auth owe-transition is used"*, y se traducen a `owe_transition_bssid` / `owe_transition_ssid` de `hostapd`.
+>
+> <mark style="background: #FF5582A6;">EAPHammer **no soporta SAE en absoluto**</mark>: `--auth` acepta exactamente `open`, `wpa-psk`, `wpa-eap`, `owe`, `owe-transition` y `owe-psk`. Para un evil twin WPA3-Personal o para el downgrade de modo transición WPA3 hay que usar `hostapd` directamente — ver [[05 - WPA3 en modo transición y downgrade]] y [[13 - Arsenal de ataque a WPA3]].
 
 # Configuración básica de un AP
 

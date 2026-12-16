@@ -19,7 +19,7 @@ Al abrir Burp se pide crear proyecto. En la versión **Community** solo hay proy
 
 <mark style="background: #FF5582A6;">La forma más rápida y la que usa hoy casi todo el mundo</mark>: el navegador Chromium que Burp trae integrado, ya configurado con el proxy y el certificado. En `Proxy > Intercept`, botón `Open Browser`:
 
-![Pestaña Proxy de Burp con Intercept desactivado y el botón "Open Browser" que lanza el navegador integrado, ya enrutado por Burp.](https://academy.hackthebox.com/storage/modules/110/burp_preconfigured_browser.png)
+![Pestaña Proxy de Burp con Intercept desactivado y el botón "Open Browser" que lanza el navegador integrado, ya enrutado por Burp.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_preconfigured_browser.png)
 
 En ZAP, el icono de Firefox al final de la barra superior abre su navegador preconfigurado. <mark style="background: #FFB8EBA6;">Para este módulo, el navegador preconfigurado es suficiente</mark> y evita todo el paso de FoxyProxy y certificados.
 
@@ -27,7 +27,7 @@ En ZAP, el icono de Firefox al final de la barra superior abre su navegador prec
 
 Cuando quieras usar tu Firefox real (extensiones, perfiles, sesiones), hay que enrutarlo manualmente. Burp y ZAP escuchan en `127.0.0.1:8080` por defecto (configurable en `Proxy > Proxy settings > Proxy listeners`). En vez de cambiar el proxy a mano en las preferencias de Firefox, la extensión **FoxyProxy** lo conmuta de un clic — añade un perfil con IP `127.0.0.1`, puerto `8080`:
 
-![Configuración de un proxy en FoxyProxy: IP 127.0.0.1, puerto 8080, nombre Burp/ZAP.](https://academy.hackthebox.com/storage/modules/110/foxyproxy_add.png)
+![Configuración de un proxy en FoxyProxy: IP 127.0.0.1, puerto 8080, nombre Burp/ZAP.](03 - Archivos/Images/Web-Pentesting/Proxies-web/foxyproxy_add.png)
 
 Luego seleccionas `Burp`/`ZAP` desde el icono de FoxyProxy para activar el enrutado.
 
@@ -38,11 +38,11 @@ Luego seleccionas `Burp`/`ZAP` desde el icono de FoxyProxy para activar el enrut
 
 Con Burp seleccionado en FoxyProxy, navega a `http://burp` y descarga el certificado (`CA Certificate`):
 
-![Cabecera de Burp Suite con el botón "CA Certificate" para descargar el certificado de la autoridad.](https://academy.hackthebox.com/storage/modules/110/burp_cert.jpg)
+![Cabecera de Burp Suite con el botón "CA Certificate" para descargar el certificado de la autoridad.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_cert.jpg)
 
 En ZAP el certificado se exporta desde `Tools > Options > Network > Server Certificates > Save`. Después, en Firefox (`about:preferences#privacy > View Certificates > Authorities > Import`), importa el certificado descargado y marca **confiar para identificar sitios web**:
 
-![Administrador de certificados de Firefox, pestaña Authorities, con la opción Import para añadir el CA del proxy.](https://academy.hackthebox.com/storage/modules/110/firefox_import_cert.png)
+![Administrador de certificados de Firefox, pestaña Authorities, con la opción Import para añadir el CA del proxy.](03 - Archivos/Images/Web-Pentesting/Proxies-web/firefox_import_cert.png)
 
 Hecho esto, todo el tráfico HTTPS de Firefox pasa limpio por el proxy. <mark style="background: #8000E1A6;">Atajo profesional: usa el navegador integrado de Burp y te ahorras FoxyProxy + certificado por completo.</mark>
 

@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Post-Explotacion
 Descripción: Cada derecho abusable de AD (GenericAll, WriteDacl, ForceChangePassword, AddMember…) tiene su técnica concreta de explotación
-Fecha de actualización: 2026-07-21
+Fecha de actualización: 2026-12-10
 Nota previa: "[[29 - Enumeración de ACLs]]"
 Nota siguiente: "[[31 - DCSync]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
@@ -48,7 +48,7 @@ El mismo derecho sobre **otros** tipos de objeto abre ataques propios: `GenericW
 
 # Shadow Credentials — la vía moderna
 
-<mark style="background: #ADCCFFA6;">Con `GenericWrite`/`GenericAll` sobre un usuario o equipo, añades una credencial de clave (`msDS-KeyCredentialLink`) y te autenticas por `PKINIT` para obtener su hash NT</mark>. La técnica preferida en 2026 porque <mark style="background: #FF5582A6;">no cambia nada visible para la víctima</mark> (a diferencia de un reset):
+<mark style="background: #ADCCFFA6;">Con `GenericWrite`/`GenericAll` sobre un usuario o equipo, añades una credencial de clave (`msDS-KeyCredentialLink`) y te autenticas por `PKINIT` para obtener su hash NT</mark>. El `msDS-KeyCredentialLink` es el atributo donde AD guarda las **claves públicas** que una cuenta puede usar para autenticarse por certificado (el mecanismo de Windows Hello / *Key Trust*); como no hay ACL que proteger sobre una clave que aún no existe, escribir una **tuya** te deja pedir un TGT por `PKINIT` **como esa cuenta**. Y de ahí sale su hash NT: <mark style="background: #8000E1A6;">el TGT que devuelve el KDC trae el hash NT de la cuenta dentro del PAC</mark> (cifrado), así que `certipy auth` lo extrae de vuelta — la técnica *UnPAC-the-hash* ([[42 - Persistencia por ADCS y detección]]). Es la vía preferida en 2026 porque <mark style="background: #FF5582A6;">no cambia nada visible para la víctima</mark> (a diferencia de un reset):
 
 ```shell-session
 $ pywhisker -d inlanefreight.local -u me -p pass --target mmorgan --action add --filename mmorgan

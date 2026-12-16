@@ -3,93 +3,130 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Fuzzing
-Descripción: "Los fuzzers generan muchísima salida. Distinguir el hallazgo que importa del ruido de miles de respuestas inútiles es la habilidad que separa un fuzzing productivo de una lista…"
-Fecha de actualización: 2026-06-02
+Descripción: "Match, filter y autocalibración: las seis dimensiones de una respuesta HTTP sobre las que se decide, y qué hace cada flag de verdad"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[20 - Fuzzing de vhosts y subdominios]]"
 Nota siguiente: "[[22 - Validación de hallazgos]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
 
-Los fuzzers generan **muchísima** salida. <mark style="background: #FFB86CA6;">Distinguir el hallazgo que importa del ruido de miles de respuestas inútiles es la habilidad que separa un fuzzing productivo de una lista inservible</mark>. Todas las herramientas ofrecen filtros potentes para ello.
+Filtrar no es cosmética: es la operación que convierte 440.000 respuestas en una lista de diez. <mark style="background: #ADCCFFA6;">Todo el filtrado se reduce a dos operaciones opuestas sobre seis dimensiones de la respuesta</mark>, y una vez lo ves así deja de haber flags que memorizar.
 
-# Match vs filter: el modelo mental
+# El modelo
 
-Todo el filtrado se reduce a dos operaciones opuestas:
+- **Match** (`-m*`) es una lista blanca: muestra **solo** lo que cumple el criterio.
+- **Filter** (`-f*`) es una lista negra: oculta lo que lo cumple.
 
-- <mark style="background: #ADCCFFA6;">**Match** (`-m*`, *whitelist*): muestra **solo** lo que cumple el criterio</mark>.
-- <mark style="background: #ADCCFFA6;">**Filter** (`-f*`, *blacklist*): oculta lo que cumple el criterio</mark>.
+Las dimensiones son las mismas para las dos, y en `ffuf` los dos conjuntos son simétricos:
 
-Y se aplican sobre las mismas dimensiones de la respuesta: **código** de estado, **tamaño** (bytes), **palabras**, **líneas**, **tiempo** de respuesta y, en algunas tools, **regex** del cuerpo.
+| Dimensión | Match | Filter | Cuándo es la buena |
+| - | - | - | - |
+| Código de estado | `-mc` | `-fc` | Primera pasada, siempre |
+| Tamaño en bytes | `-ms` | `-fs` | Soft-404 **de tamaño fijo** |
+| Nº de palabras | `-mw` | `-fw` | El tamaño varía pero el texto no (p. ej. cambia un ID numérico) |
+| Nº de líneas | `-ml` | `-fl` | Igual que palabras, grano más grueso |
+| Regex del cuerpo | `-mr` | `-fr` | Soft-404 **de tamaño variable** — la única que funciona ahí |
+| Tiempo al primer byte | `-mt` | `-ft` | Endpoints que procesan de más: inyección ciega, timeouts |
 
-# `ffuf`: el sistema de filtros
-
-| Flag | Acción |
-| - | - |
-| `-mc` / `-fc` | Match / filter por **código** (`-mc 200`, `-fc 404`). Rangos: `400-499` |
-| `-ms` / `-fs` | Match / filter por **tamaño** en bytes (`-fs 0`, `-ms 3456`, rangos `100-200`) |
-| `-mw` / `-fw` | Match / filter por número de **palabras** |
-| `-ml` / `-fl` | Match / filter por número de **líneas** |
-| `-mt` | Match por **tiempo** hasta el primer byte (`-mt >500` → respuestas lentas) |
-| `-mr` / `-fr` | Match / filter por **regex** sobre el cuerpo de la respuesta |
+Se combinan con `-mmode` y `-fmode`, que aceptan `and` u `or` (**`or` por defecto**). Eso importa: con dos filtros y el modo por defecto, basta que se cumpla **uno** para descartar la respuesta.
 
 ```shell-session
-# Solo 200, con un word-count distinto al ruido y tamaño > 500 bytes
-$ ffuf -u http://example.com/FUZZ -w wordlist.txt -mc 200 -fw 427 -ms 500-999999
+# Solo 200, descartando el soft-404 de 427 palabras, y nada por debajo de 500 bytes
+$ ffuf -u https://target/FUZZ -w lista.txt -mc 200 -fw 427 -ms 500-999999
 
-# Ocultar errores comunes
-$ ffuf -u http://example.com/FUZZ -w wordlist.txt -fc 404,401,302
+# Soft-404 de tamaño variable: filtra por una cadena fija del cuerpo de error
+$ ffuf -u https://target/FUZZ -w lista.txt -fr 'No se ha encontrado la página'
 
-# Endpoints lentos (posible procesamiento pesado / inyección)
-$ ffuf -u http://example.com/FUZZ -w wordlist.txt -mt >500
+# Dos condiciones que deben cumplirse AMBAS para descartar
+$ ffuf -u https://target/FUZZ -w lista.txt -fc 404 -fs 1234 -fmode and
 ```
 
-# Equivalentes en otras herramientas
+<mark style="background: #FF5582A6;">La fila de regex es la que más se infravalora</mark>: cuando la página de error lleva un *timestamp*, un token CSRF o un identificador de petición, el tamaño baila en cada respuesta y **ningún filtro numérico sirve**. Una cadena fija del cuerpo (`-fr`) es la única salida, y la alternativa es el filtro por similitud de `feroxbuster`.
 
-| Dimensión | `gobuster` | `wenum` | `feroxbuster` |
-| - | - | - | - |
-| Mostrar códigos | `-s 200,301` *(solo dir)* | `--sc 200` | `-s 200,301` |
-| Ocultar códigos | `-b 404` *(solo dir)* | `--hc 404` | `-C 404,500` |
-| Filtrar por tamaño | `--exclude-length 0,404` | `--hs` / `--ss` | `-S 1024` |
-| Filtrar por palabras | — | `--hw` / `--sw` | `-W 0-10` |
-| Filtrar por líneas | — | `--hl` / `--sl` | `-N 50-` |
-| Filtrar por regex | — | `--hr` / `--sr` | `-X "Access Denied"` |
+# El `-mc` por defecto, con el valor correcto
 
-`feroxbuster` trabaja sobre todo por **exclusión** (`-C`/`-S`/`-W`/`-N`/`-X`); su `-s` lista los códigos a considerar, pero no es un *match* estricto que oculte el resto como el `-mc` de `ffuf`. Añade además `--filter-similar-to error.html` (descarta páginas casi idénticas a una de referencia) y `--dont-scan` (excluye rutas de la recursión).
-
-# El matcher por defecto
-
-`ffuf` **ya filtra por ti** aunque no lo pidas. Su línea de configuración lo revela:
+`ffuf` filtra aunque no se lo pidas. El valor por defecto, según el README del proyecto:
 
 ```text
-:: Matcher : Response status: 200-299,301,302,307,401,403,405,500
+-mc    Match HTTP status codes, or "all" for everything.
+       (default: 200-299,301,302,307,401,403,405,500)
 ```
 
-<mark style="background: #FFB8EBA6;">Por defecto muestra esos códigos y descarta el resto (sobre todo `404`)</mark> para minimizar ruido. Si lo desactivas con `-mc all`, la salida se inunda:
+> [!warning]+ Dos fuentes del mismo proyecto dan valores distintos
+> La wiki de `ffuf` sigue publicando la lista antigua (`200,204,301,302,307,401,403,405,500`), que es la que se repite en guías y apuntes. <mark style="background: #FF5582A6;">Gana el README, que es la ayuda del binario</mark>, y la diferencia es real: `200-299` es un **rango** e incluye `206`, `207`, `226`… mientras que la lista vieja solo tenía `200` y `204`.
+>
+> Además, la ayuda incrustada en el README se identifica como **v2.1.0** cuando la última versión publicada es la **v2.3.0**. Regla práctica: el valor por defecto se consulta con `ffuf -h` del binario instalado, no en una guía.
+
+Con `-mc all` la salida se inunda de `404`, y solo tiene sentido para una cosa: **medir el ruido** antes de decidir el filtro.
+
+# Autocalibración: qué hace cada flag de verdad
+
+Es la función que resuelve el soft-404 sin calcular nada a mano, y la que peor se documenta de segunda mano.
+
+| Flag | Qué hace, según el README | Nota |
+| - | - | - |
+| `-ac` | *"Automatically calibrate filtering options"* | Por defecto `false` |
+| `-acc` | *"Custom auto-calibration string. Can be used multiple times. Implies `-ac`"* | Tú pones las sondas |
+| `-acs` | *"Custom auto-calibration strategies. Can be used multiple times. Implies `-ac`"* | `basic` o `advanced` |
+| `-ach` | *"Per host autocalibration"* | Por defecto `false` |
+| `-ack` | *"Autocalibration keyword"* | Por defecto `FUZZ` |
+
+> [!important]+ Corrección: `-ach` no tiene nada que ver con las cabeceras
+> Circula —y estaba en una versión anterior de esta nota— que `-ach` calibra "usando también las cabeceras de la respuesta falsa". <mark style="background: #FF5582A6;">Es falso</mark>. La ayuda del binario dice *"Per host autocalibration"*: calibra **cada host por separado**, y sirve cuando escaneas varios hosts en una misma ejecución (con `FUZZ` en el dominio o con una lista de URLs), porque cada uno tiene su propia página de error.
+>
+> El flag que falta en casi todas las guías es `-acs`, el de **estrategias**. `ffuf` trae dos, guardadas como JSON en `$XDG_CONFIG_HOME/ffuf/autocalibration/`:
+> - **`basic`** (la que se usa si no dices nada): cadenas aleatorias, un `admin` inventado y un `.htaccess` falso.
+> - **`advanced`**: todo lo anterior **más rutas de directorio** falsas.
+>
+> La diferencia no es menor: Apache e IIS tratan distinto un fichero inexistente y un directorio inexistente, así que con `basic` la calibración puede quedarse con el filtro de una sola de las dos clases. <mark style="background: #8000E1A6;">En un objetivo real, `-acs advanced` es el valor sensato por defecto</mark>, y se pueden encadenar varias estrategias repitiendo el flag.
+
+## Cómo decide, por dentro
+
+1. Lanza sondas a rutas que casi con seguridad no existen.
+2. Compara las respuestas en este orden: **tamaño → palabras → líneas**.
+3. *"The first attribute that is identical across the probes becomes an automatic filter"*.
+4. Si nada coincide entre las sondas, informa de que **no pudo calibrar** y sigue **sin filtro**.
+
+Y el límite que cuesta hallazgos: la calibración *"only applies to responses your matchers would have accepted anyway"*. <mark style="background: #FFB8EBA6;">Si el servidor contesta a lo inexistente con un código que tu `-mc` no incluye, esas respuestas ni entran en el cálculo</mark>.
 
 ```shell-session
-$ ffuf -u http://IP:PORT/post.php -X POST -d "y=FUZZ" -w common.txt -mc all
-[Status: 404, Size: 36] FUZZ: .cache
-[Status: 404, Size: 43] FUZZ: .bash_history
-[Status: 404, Size: 34] FUZZ: .cvs
-[...]   # cientos de 404 enterrando lo útil
+$ ffuf -u https://target/FUZZ -w lista.txt -ac -acs advanced
+$ ffuf -u https://target/ -H "Host: FUZZ.target.htb" -w subs.txt -ac   # vhosts
 ```
 
-# La pieza clave: auto-calibración
+# Equivalentes en las otras herramientas
 
-> [!important]+ `-ac` / `-acc`: el filtro automático del baseline
-> El problema recurrente de las notas anteriores —el servidor que responde `200` a **todo** (soft-404, *wildcard*, vhost por defecto)— se resuelve con la **auto-calibración** de `ffuf`, que HTB apenas menciona:
-> - `-ac`: antes de empezar, `ffuf` lanza unas peticiones a rutas aleatorias inexistentes, aprende cómo es la respuesta "falsa" (tamaño, palabras, líneas) y <mark style="background: #FF5582A6;">filtra automáticamente todo lo que se le parezca</mark>.
-> - `-acc "<valor>"`: calibración personalizada con cadenas concretas.
-> - `-ach`: aplica la auto-calibración usando también las **cabeceras** de la respuesta falsa, no solo el cuerpo (útil cuando el soft-404 varía en cabeceras pero no en tamaño).
-> ```shell-session
-> $ ffuf -u http://IP/FUZZ -w wordlist.txt -ac
-> $ ffuf -u http://IP/ -H "Host: FUZZ.target.htb" -w subs.txt -ac
-> ```
-> Es lo que convierte un vhost o un soft-404 imposibles de filtrar a mano en un escaneo limpio sin calcular el `-fs` manualmente.
-> El detalle de `-ac`/`-acc`/`-ach` y el flujo anti-ruido completo, en la [[05 - Matching y filtrado de resultados|referencia de ffuf en Tools]].
+| Dimensión | `gobuster` | `feroxbuster` |
+| - | - | - |
+| Mostrar códigos | `-s 200,301` (solo `dir`) | `-s 200,301` |
+| Ocultar códigos | `-b 404` (solo `dir`) | `-C 404,500` |
+| Tamaño | `--exclude-length 0,404` | `-S 1024` |
+| Palabras | — | `-W 0-10` |
+| Líneas | — | `-N 50-` |
+| Regex / texto | — | `-X "Access Denied"` |
+| Similitud difusa | — | `--filter-similar-to <url>` |
+| Wildcard automático | — | Activo por defecto (`-D` lo desactiva) |
 
-# El flujo de trabajo
+Las dos últimas filas son la razón de tener `feroxbuster` a mano. <mark style="background: #FFB86CA6;">`--filter-similar-to` hashea el cuerpo con **Simhash** y descarta lo que quede a *"a hamming distance <= 3"*</mark> de la página de referencia — que es precisamente el soft-404 variable que derrota a toda la columna numérica de `ffuf`. El cambio de algoritmo está fechado: *"Version 2.8.0 updated the underlying algorithm from SSDeep to Simhash"*.
 
-En la práctica el filtrado es iterativo: <mark style="background: #8000E1A6;">primero corres amplio para ver la distribución del ruido, identificas el patrón de la respuesta "vacía" (todas miden 36 bytes, o tienen 4 palabras) y añades el filtro para eliminarla</mark>. Con `-ac` te ahorras ese primer paso en la mayoría de casos.
+Y el `-D, --dont-filter` ("Don't auto-filter wildcard responses") revela por implicación que el filtrado de respuestas comodín está **activo por defecto** en `feroxbuster`. El mecanismo concreto no está documentado en sus páginas, así que conviene verificarlo contra la línea base propia y no confiarse.
 
-Filtrar reduce el ruido, pero no garantiza que lo que queda sea real. Un resultado que pasa los filtros puede seguir siendo un falso positivo. Separar hallazgos reales del ruido residual es [[22 - Validación de hallazgos]].
+# El flujo, en orden
+
+```text
+1. -mc all sobre 200 palabras  → mide el ruido, no busques nada todavía
+2. Mira la distribución        → ¿todos 4242 bytes? ¿todos 427 palabras? ¿varía?
+3. Fijo      → -fs / -fw
+   Variable  → -fr '<cadena del error>'  o  feroxbuster --filter-similar-to
+   Ni idea   → -ac -acs advanced
+4. Repite con la lista completa
+5. Lo que sobreviva, a validar a mano (nota 22)
+```
+
+> [!info]+ Fuentes
+> - [ffuf — README](https://github.com/ffuf/ffuf) (matchers, filtros, `-mc` por defecto, `-ach` = per host) y [Autocalibration](https://github.com/ffuf/ffuf/wiki/Autocalibration) (orden de comparación, estrategias, límite de los matchers)
+> - [feroxbuster — Command line](https://epi052.github.io/feroxbuster-docs/configuration/command-line/) y [Filter similar](https://epi052.github.io/feroxbuster-docs/examples/filter-similar/) (Simhash, distancia de Hamming ≤ 3)
+> - [gobuster](https://github.com/OJ/gobuster)
+> - Referencia profunda en Tools: [[05 - Matching y filtrado de resultados]]
+
+Filtrar reduce el ruido; no convierte lo que queda en un hallazgo. Lo que sobrevive hay que probarlo: [[22 - Validación de hallazgos]].

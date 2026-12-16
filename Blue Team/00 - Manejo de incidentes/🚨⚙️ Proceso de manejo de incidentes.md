@@ -13,7 +13,22 @@ Ahora que estamos familiarizados con la cadena de muerte cibernética y sus etap
 
 Al igual que la cadena de muerte cibernética, hay diferentes etapas, al responder a un incidente, definidas como `incident handling process`. El `incident handling process` define una capacidad para que las organizaciones preparen, detecten y respondan a eventos maliciosos. Tenga en cuenta que este proceso es adecuado para responder a eventos de seguridad de TI, pero sus etapas no corresponden a las etapas de la cadena de muerte cibernética de una manera uno a uno.
 
-Según lo definido por el NIST, el proceso de manejo de incidentes consta de las siguientes cuatro (4) etapas distintas: ![Diagrama de flujo del proceso de respuesta a incidentes: Preparación, Detección y Análisis, Erradicación y Recuperación de Contención, Actividad Post-Incidente.](https://academy.hackthebox.com/storage/modules/148/handling_process.png)
+Según lo definido por el NIST, el proceso de manejo de incidentes consta de las siguientes cuatro (4) etapas distintas:
+
+```mermaid
+flowchart LR
+    A["1 · Preparación"] --> B["2 · Detección y análisis"]
+    B --> C["3 · Contención, erradicación<br/>y recuperación"]
+    C --> D["4 · Actividad post-incidente"]
+    C -.->|"nueva evidencia"| B
+    D -->|"lecciones aprendidas"| A
+    style A fill:#ADCCFF,stroke:#333,color:#000
+    style B fill:#FFB86C,stroke:#333,color:#000
+    style C fill:#FF5582,stroke:#333,color:#000
+    style D fill:#8000E1,stroke:#333,color:#fff
+```
+
+La flecha discontinua es la que más se olvida: <mark style="background: #8000E1A6;">descubrir evidencia nueva durante la contención devuelve el proceso al análisis</mark>, no lo empuja hacia delante.
 
 Los manejadores de incidentes pasan la mayor parte de su tiempo en las dos primeras etapas `preparation` y `detection & analysis`. Aquí es donde pasamos mucho tiempo mejorándonos y buscando el próximo evento malicioso. Cuando se detecta un evento malicioso, pasamos a la siguiente etapa y respondemos al evento.
 

@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Command-Injection
-Descripción: "El espacio es uno de los caracteres más filtrados, y con lógica: un campo que espera una IP, un nombre de host o un número no debería contener espacios, así que bloquearlo no…"
-Fecha de actualización: 2026-06-13
+Descripción: "Separar argumentos sin teclear un espacio: tabulador, $IFS, brace expansion y redirección en Linux, y la sub-cadena de variable en Windows"
+Fecha de actualización: 2026-12-11
 Nota previa: "[[03 - Identificación de filtros y defensas]]"
 Nota siguiente: "[[05 - Bypass de caracteres en blacklist]]"
 Area: "[[Command Injection.base|Command Injection]]"
@@ -87,7 +87,29 @@ Entender el mecanismo evita probar a ciegas. `bash` procesa la línea en fases, 
 
 # En Windows
 
-El espacio también se evade en `cmd.exe` y `PowerShell`. El sustituto clásico es la sub-cadena de una variable de entorno cuyo contenido tenga un espacio, o `%IFS%` no aplica (es de bash). En `PowerShell`, `${env:...}` y el tabulador funcionan; en `cmd`, técnicas como `ping%CommonProgramFiles:~10,-18%127.0.0.1` extraen un espacio del valor de una variable. En la práctica, en Windows es más cómodo recurrir a la [[07 - Ofuscación avanzada de comandos|ofuscación de PowerShell]].
+En Windows no hay `$IFS` —es una variable de `bash`—, pero la sub-cadena de variable de entorno hace el mismo trabajo. La variable cómoda es `%ProgramFiles%`, cuyo valor `C:\Program Files` tiene <mark style="background: #ADCCFFA6;">un espacio exactamente en la posición 10</mark>:
+
+```cmd-session
+C:\htb> echo ping%ProgramFiles:~10,1%127.0.0.1
+ping 127.0.0.1
+```
+
+La sintaxis de `cmd.exe` es `%VAR:~inicio,longitud%`. `%CommonProgramFiles%` (`C:\Program Files\Common Files`) sirve igual con el mismo desplazamiento. Para localizar otras, `set` lista todas las variables con sus valores.
+
+En `PowerShell` es más directo, porque una cadena se indexa como un array y además se puede construir el carácter por su código:
+
+```powershell-session
+PS C:\htb> $env:ProgramFiles[10]        # el espacio de "C:\Program Files"
+PS C:\htb> [char]32                      # el espacio por su valor ASCII
+PS C:\htb> whoami$([char]32)/priv        # intercalado en el comando
+```
+
+<mark style="background: #FFB8EBA6;">El tabulador (`%09`) funciona en los dos</mark>, igual que en Linux, y es el primer intento por lo barato que es.
+
+> [!info]+ Los separadores alternativos de la línea de comandos de Windows
+> `cmd.exe` y el runtime de C de Windows tratan también la coma, el punto y coma y el signo igual como separadores de argumentos para muchos programas, así que `dir,C:\` funciona sin espacios. <mark style="background: #FFB8EBA6;">Depende del programa concreto</mark> —cada binario parsea su propia línea de comandos, un detalle que está en el corazón de [[12 - Command injection en Windows|los problemas de parseo de Windows]]—, así que es un intento que vale la pena pero no una regla.
+
+Para payloads largos en Windows, la vía práctica no es evadir el espacio carácter a carácter sino la [[07 - Ofuscación avanzada de comandos|ofuscación de PowerShell]], que resuelve el espacio y la firma a la vez.
 
 > [!warning]+ Lo que funciona en el lab puede no funcionar tras un WAF
 > `${IFS}`, `{ls,-la}` y `$IFS$9` son técnicas **muy conocidas**: el `OWASP CRS` y los WAFs comerciales las detectan con reglas específicas. <mark style="background: #FFB86CA6;">Contra un filtro casero de aplicación (una blacklist en PHP) siguen siendo oro</mark>; contra un WAF moderno actualizado, espera que algunas estén ya cubiertas. La estrategia real es combinarlas con la [[07 - Ofuscación avanzada de comandos|ofuscación avanzada]] de la nota 07, que rompe la firma estática del payload.

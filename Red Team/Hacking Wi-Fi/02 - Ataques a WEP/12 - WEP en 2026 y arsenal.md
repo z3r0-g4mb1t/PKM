@@ -4,7 +4,7 @@ tags:
   - Tipo/Arsenal
   - Pentesting/Explotacion
 Descripción: "El árbol de decisión completo de los ataques a WEP, las herramientas que siguen sirviendo y dónde encontrar WEP veinte años después de su retirada"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[11 - Detección y evasión de ataques WEP]]"
 Nota siguiente: 
 Area: "[[WEP.base|WEP]]"
@@ -131,3 +131,11 @@ Los tres errores de WEP siguen apareciendo en auditorías de 2026, fuera de Wi-F
 > Enseñar la clave recuperada rara vez mueve a nadie. Lo que mueve es el **tráfico descifrado**: ejecutar `airdecap-ng` y abrir el `.cap` resultante en Wireshark mostrando credenciales, nombres de host, protocolos internos y qué sistemas hablan con qué. <mark style="background: #FFB86CA6;">Ver su propia red en claro es lo que convierte un hallazgo técnico en presupuesto para sustituir equipamiento</mark>. Ver [[05 - Airdecap-ng]].
 
 Migrar de WEP lleva casi siempre a WPA2-PSK, que **no** se rompe por estadística sino por diccionario contra el handshake: es un modelo de ataque distinto, y el punto de partida es [[00 - Metodología del cracking de PSK]]. Que la clave nueva sea larga y generada es lo único que separa una red migrada de otra igual de accesible — la aritmética que lo sostiene está en [[04 - Anatomía de una contraseña Wi-Fi]].
+
+# El epílogo que WEP tiene en 2021
+
+Hay una nota al pie que casi nadie conoce: los ataques de **FragAttacks** —fragmentación y agregación, publicados en 2021— también aplican a WEP, y sus autores lo señalan expresamente *"To illustrate that Wi-Fi has been vulnerable since its creation"*.
+
+<mark style="background: #8000E1A6;">No tiene valor ofensivo —quien encuentra WEP lo rompe en minutos por las vías de este sub-tema— pero sí conceptual</mark>: los fallos de fragmentación no eran de WEP, ni de WPA2, ni de WPA3. Son de **802.11**, estaban ahí desde 1997, y nadie los miró durante veinticuatro años → [[00 - Por qué WPA3 no arregla la capa de trama]].
+
+Es el argumento que conviene tener a mano cuando un cliente pregunta si migrar de WPA2 a WPA3 cierra su exposición: cambia el handshake, no el tratamiento de la trama.

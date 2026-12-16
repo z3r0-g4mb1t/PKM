@@ -23,7 +23,7 @@ Cierro el recorrido de internals con los tres stacks restantes. Cada uno tiene u
 
 # Laravel (PHP)
 
-- **`APP_KEY` = RCE** — la clave que cifra las cookies y firma la sesión. Si se filtra (repo público, `.env` expuesto, [[03 - PHP wrappers I - php filter y disclosure de código|disclosure]]), puedes **forjar** la cookie `laravel_session`/`X-XSRF-TOKEN`; y como Laravel **deserializa** el valor descifrado, una cookie forjada es <mark style="background: #FFB86CA6;">deserialización PHP → RCE</mark> (la base de **CVE-2018-15133**). Buscar `APP_KEY` es prioridad uno en una app Laravel.
+- **`APP_KEY` = RCE** — la clave que cifra las cookies y firma la sesión. Si se filtra (repo público, `.env` expuesto, [[05 - PHP wrappers I - php filter y disclosure de código|disclosure]]), puedes **forjar** la cookie `laravel_session`/`X-XSRF-TOKEN`; y como Laravel **deserializa** el valor descifrado, una cookie forjada es <mark style="background: #FFB86CA6;">deserialización PHP → RCE</mark> (la base de **CVE-2018-15133**). Buscar `APP_KEY` es prioridad uno en una app Laravel.
 - **Mass assignment**: `$fillable`/`$guarded`; `$guarded = []` o `::create($request->all())` → [[01 - Parameter tampering y mass assignment|overposting]].
 - **Blade**: `{{ }}` escapa; `{!! $x !!}` **no** → XSS.
 - **SQLi**: `DB::raw`, `whereRaw`, `orderByRaw` con interpolación.

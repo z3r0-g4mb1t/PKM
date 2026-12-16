@@ -8,7 +8,7 @@ tags:
 Descripción: "Mapa operativo de toda la fase de recon web: qué hacer siempre y, según lo que obtengas, por dónde seguir — un árbol de decisión enlazado para usar ante un objetivo real"
 Fecha de actualización: 2026-12-08
 Nota previa: "[[33 - Scope, programa y gestión de datos de recon]]"
-Nota siguiente:
+Nota siguiente: "[[35 - Telemetría del recon - qué ve el defensor]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
 
@@ -112,7 +112,7 @@ La parte que de verdad te orienta ante la web real. Si ves la señal de la izqui
 - **WAF detectado** → ajusta ritmo y huella de la petición desde ya; no concluyas "no es vulnerable" cuando en realidad el WAF bloquea → [[27 - Evasión en recon y fuzzing]].
 - **Puertos no-HTTP abiertos** (SSH, SMB, BBDD…) → sal del recon web y enumera el servicio → [[03 - Enumeración de servicios y versiones]] · [[Footprinting.base|Footprinting]].
 - **`/.well-known/openid-configuration`** → te sirven endpoints, `jwks_uri` y algoritmos de OAuth/OIDC en un JSON → [[15 - OpenID Connect (OIDC) - de OAuth a la identidad federada]].
-- **Login o cuentas de prueba** → media superficie vive tras la autenticación: crawlea con sesión y compara roles (nota pendiente: [[35 - Recon autenticado y mapeo de la aplicación]]).
+- **Login o cuentas de prueba** → media superficie vive tras la autenticación: crawlea con sesión y compara roles (nota pendiente: [[36 - Recon autenticado y mapeo de la aplicación]]).
 
 ## Descubrimiento forzado (fuzzing)
 
@@ -134,8 +134,8 @@ La parte que de verdad te orienta ante la web real. Si ves la señal de la izqui
 
 > [!info]+ Huecos del mapa (notas pendientes)
 > Dos pasos reales del recon que el vault todavía no desarrolla; en el lienzo salen **sin color**:
-> - [[35 - Recon autenticado y mapeo de la aplicación]] — crawling con sesión, matriz de roles y mapeo de funcionalidad tras el login.
-> - [[36 - Recon de aplicaciones móviles]] — APK/IPA como fuente de endpoints, hosts y secretos que la web no expone (de momento, [[12 - Proxying de apps móviles]]).
+> - [[36 - Recon autenticado y mapeo de la aplicación]] — crawling con sesión, matriz de roles y mapeo de funcionalidad tras el login.
+> - [[37 - Recon de aplicaciones móviles]] — APK/IPA como fuente de endpoints, hosts y secretos que la web no expone (de momento, [[12 - Proxying de apps móviles]]).
 
 # Errores que queman
 
@@ -165,4 +165,4 @@ El recon no es un fin: convierte un objetivo opaco en un **mapa de endpoints y p
 | `/graphql` con introspección | [[00 - Introducción a GraphQL\|GraphQL]] |
 | Flujo de compra / estado / cantidad | [[00 - Introducción a la lógica de negocio\|Lógica de negocio]] |
 
-Y cuando una pieza suelta no basta, <mark style="background: #FFB86CA6;">el valor está en **encadenar** varias</mark> (p. ej. `SSRF` → metadata cloud, `open redirect` → robo de token OAuth, parámetro oculto → *mass assignment*). Para el porqué de cada etapa, vuelve al [[00 - Reconocimiento web|inicio del tema]].
+Y cuando una pieza suelta no basta, <mark style="background: #FFB86CA6;">el valor está en **encadenar** varias</mark> (p. ej. `SSRF` → metadata cloud, `open redirect` → robo de token OAuth, parámetro oculto → *mass assignment*). Para el porqué de cada etapa, vuelve al [[00 - Reconocimiento web|inicio del tema]]; para saber qué de todo esto queda registrado del otro lado, [[35 - Telemetría del recon - qué ve el defensor|la telemetría que deja el recon]].

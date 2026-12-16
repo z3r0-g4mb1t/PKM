@@ -42,7 +42,7 @@ Para datos tabulares como estos es una elección acertada: no requiere escalado,
 import requests, zipfile, io
 import pandas as pd
 
-url = "https://academy.hackthebox.com/storage/modules/292/KDD_dataset.zip"
+url = "https://cdn.services-k8s.prod.aws.htb.systems/content/modules/292/KDD_dataset.zip"
 z = zipfile.ZipFile(io.BytesIO(requests.get(url).content))
 z.extractall('.')
 

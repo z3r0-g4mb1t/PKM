@@ -29,13 +29,19 @@ Foco activo. Seguridad ofensiva de redes inalámbricas 802.11.
 - [x] 01 · Wi-Fi Penetration Testing Basics — `Hacking Wi-Fi/00 - Fundamentos del pentesting Wi-Fi/` ✅ 2026-08-01
 - [x] 02 · Attacking Wi-Fi Protected Setup (WPS) — `Hacking Wi-Fi/01 - Ataques a WPS/` ✅ 2026-08-01
 - [x] 03 · Wired Equivalent Privacy (WEP) Attacks — `Hacking Wi-Fi/02 - Ataques a WEP/` ✅ 2026-08-01
-- [ ] 04 · Attacking WPA/WPA2 Wi-Fi Networks — `Hacking Wi-Fi/03 - Ataques a WPA-WPA2/` (crear)
-- [ ] 05 · Wi-Fi Evil Twin Attacks — `Hacking Wi-Fi/04 - Evil Twin/` (crear)
-- [ ] 06 · Attacking WPA3 Wi-Fi Networks — `Hacking Wi-Fi/05 - Ataques a WPA3/` (crear)
-- [ ] 07 · Bypassing Wi-Fi Captive Portals — `Hacking Wi-Fi/06 - Portales cautivos/` (crear)
+- [x] 04 · Attacking WPA/WPA2 Wi-Fi Networks — `Hacking Wi-Fi/03 - Ataques a WPA-WPA2/` ✅ 2026-12-16
+- [x] 05 · Wi-Fi Evil Twin Attacks — `Hacking Wi-Fi/04 - Evil Twin/` ✅ 2026-12-16
+- [x] 06 · Attacking WPA3 Wi-Fi Networks — `Hacking Wi-Fi/05 - Ataques a WPA3/` ✅ 2026-12-16
+- [x] 07 · Bypassing Wi-Fi Captive Portals — `Hacking Wi-Fi/06 - Portales cautivos/` ✅ 2026-12-16
 - [x] 08 · Wi-Fi Password Cracking Techniques — `Hacking Wi-Fi/07 - Cracking de contraseñas Wi-Fi/` ✅ 2026-08-04
-- [ ] 09 · Wi-Fi Penetration Testing Tools and Techniques — `Hacking Wi-Fi/08 - Herramientas y técnicas/` (crear)
+- [x] 09 · Wi-Fi Penetration Testing Tools and Techniques — `Hacking Wi-Fi/08 - Operativa de campo/` + `Tools/07 - Wi-Fi/` ✅ 2026-12-16
 - [x] 10 · Attacking Corporate Wi-Fi Networks — `Hacking Wi-Fi/09 - Wi-Fi corporativo/` ✅ 2026-08-04
+
+Ampliación senior, fuera del path de HTB:
+
+- [x] 11 · Ataques a nivel de trama (KRACK, Kr00k, FragAttacks, MacStealer, límites de PMF) — `Hacking Wi-Fi/10 - Ataques a nivel de trama/` ✅ 2026-12-16
+- [x] 12 · Wi-Fi 6E, 7 y MLO — `Hacking Wi-Fi/11 - Wi-Fi 6E, 7 y MLO/` ✅ 2026-12-16
+- [x] 13 · Rastreo e inteligencia inalámbrica — `Hacking Wi-Fi/12 - Rastreo e inteligencia inalámbrica/` ✅ 2026-12-16
 
 ## CPTS · Penetration Tester
 
@@ -58,7 +64,7 @@ Foco activo. Certificación generalista.
 - [x] 15 · Attacking Web Applications with Ffuf — `02 - Recursos/🛠️ Tools/Ffuf/`
 - [x] 16 · Login Brute Forcing — `Hacking web/09 - Brute Forcing/`
 - [x] 17 · SQL Injection Fundamentals — `Hacking web/05 - SQL Injection/`
-- [x] 18 · SQLMap Essentials — `02 - Recursos/🛠️ Tools/SQLMap/`
+- [x] 18 · SQLMap Essentials — `02 - Recursos/🛠️ Tools/03 - Web/SQLMap/`
 - [x] 19 · Cross-Site Scripting (XSS) — `Hacking web/04 - XSS/`
 - [x] 20 · File Inclusion — `Hacking web/08 - File Inclusion/`
 - [x] 21 · File Upload Attacks — `Hacking web/07 - File Upload/`
@@ -100,7 +106,7 @@ Foco activo. Base web pentesting.
 - [x] 06 · JavaScript Deobfuscation — `Hacking web/03 - JavaScript Deobfuscation/`
 - [x] 07 · Cross-Site Scripting (XSS) — `Hacking web/04 - XSS/`
 - [x] 08 · SQL Injection Fundamentals — `Hacking web/05 - SQL Injection/`
-- [x] 09 · SQLMap Essentials — `02 - Recursos/🛠️ Tools/SQLMap/`
+- [x] 09 · SQLMap Essentials — `02 - Recursos/🛠️ Tools/03 - Web/SQLMap/`
 - [x] 10 · Command Injections — `Hacking web/06 - Command Injection/`
 - [x] 11 · File Upload Attacks — `Hacking web/07 - File Upload/`
 - [x] 12 · Server-side Attacks — `Hacking web/{12 SSRF, 13 SSTI, 14 SSI, 15 XSLT}/`
@@ -187,7 +193,7 @@ Estados: `[ ]` pendiente · `[/]` en progreso · `[x]` hecha · `[-]` cancelada.
 - [ ] Semana 2 · CPTS · Foothold: File Transfers, Shells & Payloads y servicios comunes [[Shells y Payloads.base|Shells y Payloads]] 🛫 2026-12-14 📅 2026-12-20 🔼 [esfuerzo:: 27h]
 - [/] Semana 3 · CPTS · Credenciales: Password Attacks y Login Brute Forcing (Navidad) [[Ataques a contraseñas.base|Ataques a contraseñas]] 🛫 2026-12-21 📅 2026-12-27 🔼 [esfuerzo:: 30h]
 - [/] Semana 4 · CPTS · Web I: Proxies, Ffuf, SQLi y SQLMap (Año Nuevo) [[SQL Injection.base|SQL Injection]] 🛫 2026-12-28 📅 2027-01-03 🔼 [esfuerzo:: 25h]
-- [ ] Semana 5 · CPTS · Web II: XSS, File Inclusion, File Upload y Command Injection [[File Inclusion.base|File Inclusion]] 🛫 2027-01-04 📅 2027-01-10 🔼 [esfuerzo:: 28h]
+- [/] Semana 5 · CPTS · Web II: XSS, File Inclusion, File Upload y Command Injection [[File Inclusion.base|File Inclusion]] 🛫 2027-01-04 📅 2027-01-10 🔼 [esfuerzo:: 28h]
 - [ ] Semana 6 · CPTS · Web III: Web Attacks y Common Applications (1/2) [[Web Attacks.base|Web Attacks]] 🛫 2027-01-11 📅 2027-01-17 🔼 [esfuerzo:: 28h]
 - [ ] Semana 7 · CPTS · Common Applications (2/2) y escalada Linux [[Common Applications.base|Common Applications]] 🛫 2027-01-18 📅 2027-01-24 🔼 [esfuerzo:: 28h]
 - [ ] Semana 8 · CPTS · Pivoting y túneles + Active Directory (1/3): enumeración inicial y foothold [[Pivoting y túneles.base|Pivoting y túneles]] 🛫 2027-01-25 📅 2027-01-31 ⏫ [esfuerzo:: 27h]

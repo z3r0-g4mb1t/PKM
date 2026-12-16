@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - File-Upload
-Descripción: "No siempre logramos un upload arbitrario"
-Fecha de actualización: 2026-06-21
+Descripción: "Cuando el filtro solo admite imágenes, el fichero permitido sigue siendo el arma: SVG como XML ejecutable, polyglots que sobreviven al resize y EXIF reflejado"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[05 - Validación de tipo - Content-Type y magic bytes]]"
-Nota siguiente: "[[07 - Vectores avanzados - procesamiento, ZIP Slip y race conditions]]"
+Nota siguiente: "[[07 - Procesamiento server-side - ImageMagick, Ghostscript y Upload2Shell]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
 
@@ -116,4 +116,4 @@ $ exiftool -Artist='"><script>alert(document.domain)</script>' photo.jpg
 > - [allanlw — SVG cheatsheet](https://github.com/allanlw/svg-cheatsheet) (XSS, XXE, SSRF, billion laughs)
 > - [Synacktiv — Persistent PHP payloads in PNGs (IDAT)](https://www.synacktiv.com/en/publications/persistent-php-payloads-in-pngs-how-to-inject-php-code-in-an-image-and-keep-it-there) · [HackerOne #3008878 — SVG stored XSS (2024)](https://hackerone.com/reports/3008878)
 
-Hasta aquí, vectores que metemos *dentro* de un fichero permitido. El otro frente moderno ataca lo que el servidor *hace* con el fichero —procesarlo, descomprimirlo, nombrarlo—: [[07 - Vectores avanzados - procesamiento, ZIP Slip y race conditions]].
+Hasta aquí, vectores que metemos *dentro* de un fichero permitido. El otro frente moderno ataca lo que el servidor *hace* con el fichero —procesarlo, descomprimirlo, nombrarlo—: [[07 - Procesamiento server-side - ImageMagick, Ghostscript y Upload2Shell]].

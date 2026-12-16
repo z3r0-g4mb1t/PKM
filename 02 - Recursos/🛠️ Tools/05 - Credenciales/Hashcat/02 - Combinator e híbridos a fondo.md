@@ -44,7 +44,7 @@ $ hashcat -m 22000 -a 1 hash.hc22000 nombres.txt anios.txt -j 'c' -k '$!'
 
 Ese comando genera `Marta2024!`, `Carlos2025!`… a partir de dos listas planas. Sin `-j`/`-k` habría que pregenerar las variantes en disco.
 
-La sintaxis es la misma que la de `-r` ([[01 - Wordlists y reglas personalizadas]]), y el límite exacto que documenta la wiki es: *"you can only specify a single sequence of rules to each, not a file/list of many rules"*. O sea que **`-j 'c$1'` es válido** —varias funciones encadenadas en una sola regla—; lo que no se puede es pasar un fichero con muchas reglas.
+La sintaxis es la misma que la de `-r` ([[03 - Wordlists y reglas personalizadas]]), y el límite exacto que documenta la wiki es: *"you can only specify a single sequence of rules to each, not a file/list of many rules"*. O sea que **`-j 'c$1'` es válido** —varias funciones encadenadas en una sola regla—; lo que no se puede es pasar un fichero con muchas reglas.
 
 Un uso muy común es el separador, que ninguna lista trae:
 

@@ -59,7 +59,7 @@ $ curl -s "http://wordpress.htb/?author=1"                              # rediri
 
 La REST API (`/wp-json/wp/v2/users`) lista logins y slugs sin autenticación salvo que se haya endurecido; `?author=N` redirige revelando el `nicename`. Se automatiza con `wpscan --enumerate u`.
 
-<mark style="background: #8000E1A6;">Salida de esta fase: una lista de usuarios confirmados.</mark> Con ella, el ataque deja de ser fuerza bruta a ciegas y pasa a ser dirigido. Generación de variantes de usuario y esquema corporativo, en [[04 - Generación de wordlists|Brute Forcing]].
+<mark style="background: #8000E1A6;">Salida de esta fase: una lista de usuarios confirmados.</mark> Con ella, el ataque deja de ser fuerza bruta a ciegas y pasa a ser dirigido. Generación de variantes de usuario y esquema corporativo, en [[02 - Generación de wordlists|Brute Forcing]].
 
 > [!info]+ Fuentes
 > - [PortSwigger — Username enumeration](https://portswigger.net/web-security/authentication/securing#preventing-username-enumeration) · [via response timing](https://portswigger.net/web-security/authentication/password-based)

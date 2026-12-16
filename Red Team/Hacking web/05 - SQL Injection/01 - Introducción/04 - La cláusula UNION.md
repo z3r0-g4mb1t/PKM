@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - SQLi
   - Pentesting/Explotacion
-Descripción: "Hasta ahora hemos manipulado la consulta existente"
-Fecha de actualización: 2026-06-04
+Descripción: "Qué hace UNION, sus dos requisitos —mismo número de columnas y tipos compatibles— y por qué NULL es el relleno universal"
+Fecha de actualización: 2026-12-10
 Nota previa: "[[03 - Uso de comentarios]]"
 Nota siguiente: "[[05 - Inyección UNION]]"
 Area: "[[SQL Injection.base|SQL Injection]]"
@@ -31,6 +31,8 @@ SELECT * FROM ports UNION SELECT * FROM ships;
 ```
 
 La salida fusiona las filas de ambas tablas. Aplicado a una inyección, esto significa que podemos "colgar" un `SELECT` propio del original y <mark style="background: #FFB86CA6;">leer datos de tablas que la consulta legítima nunca tocaría</mark> —credenciales, tokens, lo que sea—.
+
+Fíjate en un detalle del resultado anterior: las cabeceras son `code` y `city`, las de `ports`. <mark style="background: #ADCCFFA6;">Los nombres de columna del resultado los pone siempre el **primer** `SELECT`</mark>; los demás solo aportan filas. Esto importa cuando la aplicación renderiza la tabla por nombre de columna en lugar de por posición: tu fila se imprimirá bajo las cabeceras de la consulta original.
 
 # Requisito 1: mismo número de columnas
 
@@ -82,10 +84,61 @@ El dato útil (`admin`) aparece en la primera posición; los números rellenan e
 > [!important]+
 > Usar **números** como relleno tiene una ventaja táctica: sirven de **marcadores de posición**. <mark style="background: #FFB86CA6;">Al ver qué número aparece reflejado en la página sabremos exactamente en qué columna podemos escribir nuestra salida</mark> —técnica central de la [[05 - Inyección UNION|inyección UNION]]—.
 
-> [!warning]+
-> Los tipos de dato de las columnas unidas deben ser **compatibles**, o el motor falla. <mark style="background: #FFB8EBA6;">MySQL es laxo y suele tolerar mezclas</mark>, pero <mark style="background: #FF5582A6;">MSSQL y PostgreSQL son estrictos</mark>. <mark style="background: #ADCCFFA6;">La solución universal es rellenar con `NULL`</mark>: `NULL` encaja en cualquier tipo de dato, así que `UNION SELECT NULL, NULL, NULL` evita errores de tipado mientras se determina la estructura. <mark style="background: #ADCCFFA6;">Se cambian los `NULL` por datos reales solo en las posiciones visibles</mark>. Es el enfoque recomendado para SQLi avanzada y en motores estrictos.
+# Requisito 3 (el que de verdad te bloquea): tipos compatibles
+
+Los tipos de las columnas unidas deben ser **coercibles entre sí**, y aquí los motores se comportan de forma radicalmente distinta:
+
+| Motor | Comportamiento | Error típico al fallar |
+| - | - | - |
+| MySQL / MariaDB | Muy laxo: convierte casi todo a texto | (raramente falla) |
+| SQLite | Laxo: tipado dinámico por valor | (raramente falla) |
+| PostgreSQL | **Estricto** | `UNION types integer and text cannot be matched` |
+| MSSQL | **Estricto** | `Conversion failed when converting the varchar value 'x' to data type int` |
+| Oracle | Estricto, y exige origen de filas | `ORA-01790: expression must have same datatype as corresponding expression` |
+
+<mark style="background: #ADCCFFA6;">La solución universal es rellenar con `NULL`</mark>: `NULL` encaja en cualquier tipo, así que `UNION SELECT NULL,NULL,NULL` evita errores de tipado mientras se determina la estructura. Se cambian los `NULL` por datos reales solo en las posiciones visibles y de tipo compatible.
+
+<mark style="background: #8000E1A6;">Y hay un regalo en esos errores estrictos: son un oráculo de tipos</mark>. En PostgreSQL o MSSQL, probar `UNION SELECT NULL,'a',NULL` columna por columna te dice exactamente cuál acepta texto, sin necesidad de ver ninguna salida. Es información que en MySQL no obtienes porque nunca se queja.
+
+Cuando una posición visible es numérica y necesitas meter texto ahí, se castea el dato, no se cambia de columna:
+
+```sql
+-- PostgreSQL
+UNION SELECT NULL, (SELECT string_agg(usename,',') FROM pg_user)::text, NULL
+-- MSSQL
+UNION SELECT NULL, CAST((SELECT name FROM sys.databases FOR XML PATH('')) AS NVARCHAR(MAX)), NULL
+-- Oracle: necesita un origen de filas
+UNION SELECT NULL, banner, NULL FROM v$version
+```
+
+# `UNION` frente a `UNION ALL`
+
+`UNION` ejecuta una **deduplicación** del resultado combinado; `UNION ALL` no. La diferencia parece cosmética y tiene dos consecuencias prácticas:
+
+- <mark style="background: #FF5582A6;">`UNION` puede **ocultarte filas**</mark>. Si un valor que extraes coincide exactamente con una fila que ya devolvía la consulta original, la deduplicación lo elimina y concluyes que no está. Con `UNION ALL` no pasa.
+- Deduplicar exige ordenar o hashear todo el resultado, así que `UNION ALL` es más rápido y **mucho** menos pesado en tablas grandes. En un volcado de miles de filas la diferencia es real.
+
+Añadido: `UNION ALL` <mark style="background: #FFB8EBA6;">puede sortear algún filtro que solo busca la cadena `UNION SELECT`</mark>.
+
+# Dónde aparecen tus filas
+
+Un `UNION` **no garantiza orden alguno** en la salida: tus filas pueden salir antes, después o intercaladas con las legítimas, según el plan que elija el optimizador. En una tabla HTML de 50 productos, encontrar la tuya es un ejercicio de paciencia.
+
+La solución es hacer que la consulta original **no devuelva nada**, dejando tus filas solas en el resultado:
+
+```sql
+' AND 1=2 UNION SELECT NULL,username,password,NULL FROM users-- -
+cn123456' UNION SELECT NULL,username,password,NULL FROM users-- -
+```
+
+<mark style="background: #FFB86CA6;">Cualquiera de las dos formas vacía la mitad legítima</mark>: la primera con una condición falsa, la segunda con un valor de búsqueda que no existe. Es el truco que convierte una extracción ilegible en una tabla limpia, y el que se usa por defecto en un *engagement* real.
 
 > [!info]+
-> `UNION` (sin más) elimina filas duplicadas; `UNION ALL` las conserva y es ligeramente más rápido. En explotación rara vez importa, pero `UNION ALL`<mark style="background: #FF5582A6;"> puede sortear algún filtro que solo busca la palabra `UNION` seguida de `SELECT`</mark>.
+> En un `UNION`, el `ORDER BY` final afecta al **resultado combinado**, no a cada `SELECT`, y solo puede referirse a las columnas de salida por **posición** o por el alias del primer `SELECT` — no por `tabla.columna`. Útil para ordenar un volcado: `... UNION SELECT a,b FROM t ORDER BY 2`.
 
 Con la mecánica de `UNION` clara, la inyección práctica consiste en averiguar el número de columnas, localizar cuáles son visibles en la respuesta y dirigir ahí la extracción: [[05 - Inyección UNION]].
+
+> [!info]+ Fuentes
+> - [MySQL 8.4 — UNION Clause](https://dev.mysql.com/doc/refman/8.4/en/union.html) (nombres de columna del primer `SELECT`, `UNION` vs `UNION ALL`)
+> - [PostgreSQL — Combining Queries](https://www.postgresql.org/docs/current/queries-union.html) (exigencia de tipos compatibles)
+> - [PortSwigger — SQL injection UNION attacks](https://portswigger.net/web-security/sql-injection/union-attacks) (método de sondeo de tipos por columna)

@@ -3,77 +3,133 @@ tags:
   - Web/Red-Team
   - SQLi
   - Pentesting/Explotacion
-Descripción: "Una URL GET suelta es la excepción. En un objetivo real la petición vulnerable lleva cookies de sesión, cabeceras concretas y a menudo un cuerpo POST o JSON. Errores tontos…"
-Fecha de actualización: 2026-06-04
+Descripción: "Construir la petición correctamente: -r, autenticación Bearer/NTLM, cuerpos JSON y GraphQL, OpenAPI, parámetros Base64 y cookies vivas"
+Fecha de actualización: 2026-12-14
 Nota previa: "[[01 - Interpretación de la salida de SQLMap]]"
 Nota siguiente: "[[03 - Tuning del ataque]]"
 Area: "[[SQLMap.base|SQLMap]]"
 ---
 
-Una URL `GET` suelta es la excepción. En un objetivo real la petición vulnerable lleva cookies de sesión, cabeceras concretas y a menudo un cuerpo POST o JSON. <mark style="background: #FF5582A6;">Errores tontos —olvidar la cookie, mal formatear el POST— impiden detectar una SQLi que sí existe</mark>. Por eso el flujo profesional es capturar la petición completa y pasársela a SQLMap tal cual.
+<mark style="background: #FF5582A6;">La causa más frecuente de "sqlmap no encuentra nada" no es el WAF: es una petición mal construida</mark> — falta la cookie de sesión, falta el `Authorization`, el cuerpo JSON se aplanó mal, o el parámetro vulnerable va dentro de un valor Base64 que sqlmap está tratando como opaco. Antes de tocar `--level`, `--risk` o tampers, hay que garantizar que sqlmap reproduce **exactamente** la petición que tú ya viste funcionar a mano.
 
-# El flujo profesional: petición capturada con `-r`
-
-La forma más fiable es interceptar la petición real con [[02 - Interceptación de peticiones|Burp o Caido]], guardarla en un fichero y lanzarla con `-r`:
+# El flujo profesional: `-r`
 
 ```shell-session
-$ sqlmap -r req.txt
+$ sqlmap -r req.txt --batch
 ```
 
-El fichero contiene la petición HTTP entera (método, ruta, cabeceras, cookies, cuerpo). <mark style="background: #ADCCFFA6;">Así SQLMap reproduce exactamente la petición autenticada</mark>, sin que falte ningún header. En Burp: `Copy to file` sobre la petición; en caido, exportar la request. <mark style="background: #FFB8EBA6;">Con `-r`, SQLMap detecta y prueba **automáticamente** todos los parámetros (query, cuerpo, cookies)</mark>; el asterisco (`id=*`) solo hace falta para **forzar** un punto de inyección no estándar (un segmento de la ruta, una cabecera) y también funciona con `-u`/`--data`.
+El fichero contiene la petición HTTP cruda —línea de petición, cabeceras, cookies, cuerpo— tal como se copió del proxy (`Copy to file` en Burp, exportar la request en caido). <mark style="background: #ADCCFFA6;">Con `-r`, sqlmap testea automáticamente **todos** los sitios inyectables: query string, cuerpo, cookies y, según el `--level`, cabeceras</mark>.
+
+El asterisco (`*`) no sirve para "marcar el parámetro" en el sentido habitual: sirve para **forzar un punto de inyección donde sqlmap no buscaría solo**, típicamente un segmento de la ruta o el interior de un valor estructurado:
+
+```http
+GET /api/v2/products/1*/reviews HTTP/1.1
+Host: shop.example.com
+Cookie: session=eyJhbGciOi...
+```
+
+Aquí el `1*` dice "inyecta en el segmento de la ruta". Es el caso clásico de las APIs REST con rutas tipo `/resource/{id}`, donde no hay query string que tocar.
 
 > [!info]+
-> Atajo rápido para casos simples: en las DevTools del navegador (panel Network), `Copy as cURL`, pegar en la terminal y cambiar `curl` por `sqlmap`. SQLMap acepta la misma sintaxis de cabeceras (`-H`) que cURL.
+> Atajo diario: en las DevTools del navegador, botón derecho sobre la petición → `Copy as cURL`, y en la terminal se sustituye `curl` por `sqlmap`. sqlmap acepta `-H` igual que cURL y reconoce `--data-raw` como alias de `--data` precisamente para que ese copia-pega funcione (`lib/parse/cmdline.py` lo reescribe antes de parsear).
 
-# `GET` y `POST`
+# Autenticación: más allá de la cookie
 
-- **GET**: `-u "http://host/vuln.php?id=1"`.
-- **POST**: `--data 'uid=1&name=test'` (prueba ambos parámetros).
-- **Acotar a un parámetro**: `-p uid`, o marcarlo con `*` dentro de los datos: `--data 'uid=1*&name=test'`.
+La tabla que falta en casi todo el material formativo. `--auth-type` admite seis valores, declarados en `AUTH_TYPE` (`lib/core/enums.py`):
 
-Acotar al parámetro ya confirmado a mano es buena práctica: reduce peticiones y ruido.
-
-# Cabeceras, cookies y método
+| Tipo | Uso real |
+| - | - |
+| `basic` | Paneles internos, Tomcat Manager, routers |
+| `digest` | Dispositivos embebidos, appliances antiguos |
+| `bearer` | <mark style="background: #FFB86CA6;">APIs modernas: el caso más común en 2026</mark> |
+| `ntlm` | Intranets Windows, SharePoint, IIS con autenticación integrada |
+| `negotiate` | Kerberos/SPNEGO en entorno de dominio |
+| `pki` | mTLS con certificado cliente, vía `--auth-file` (PEM) |
 
 ```shell-session
-$ sqlmap ... --cookie='PHPSESSID=ab4530f4a7d10448457fa8b0eadac29c'
-$ sqlmap ... --method PUT --data='id=1'
+$ sqlmap -u "https://api.example.com/v1/orders?id=1" \
+    --auth-type=bearer --auth-cred="eyJhbGciOiJIUzI1NiIs..." --batch
+$ sqlmap -r req.txt --auth-type=ntlm --auth-cred='CORP\jsmith:Primavera2026!'
+$ sqlmap -r req.txt --auth-type=pki --auth-file=cliente.pem
 ```
 
-`--cookie`, `--referer`, `-A/--user-agent` y `-H` fijan cabeceras. <mark style="background: #FFB8EBA6;">Para inyectar en una cabecera o cookie (no solo en parámetros), se marca con `*`</mark>: `--cookie="id=1*"`. Esto cubre los SQLi modernos que viven en `X-Forwarded-For`, `Referer` o cookies usadas en consultas de logging.
+<mark style="background: #8000E1A6;">Un token Bearer caducado produce exactamente el mismo síntoma que una aplicación no vulnerable</mark>: respuestas idénticas, "parameter does not appear to be dynamic", cero hallazgos. Comprobar la sesión con una petición de control antes de empezar es obligatorio — y `--safe-url` (ver [[08 - Segundo orden y flujos multi-paso|flujos multi-paso]]) existe para refrescarla durante el escaneo.
 
-> [!warning]+
-> <mark style="background: #FFB86CA6;">`--random-agent` es casi obligatorio hoy</mark>: por defecto SQLMap envía `User-Agent: sqlmap/x.x`, que muchísimos WAF/IPS bloquean al instante. `--random-agent` escoge un User-Agent de navegador real del repertorio interno. (`--mobile` imita un smartphone.) Es la primera medida de evasión, antes incluso de los [[05 - Bypass de protecciones web con SQLMap|tamper scripts]].
+# Cookies que se mueven
 
-# Cuerpos JSON y XML (APIs modernas)
+- `--cookie='PHPSESSID=ab45...'` fija cookies estáticas.
+- `--cookie-del=';'` cambia el separador cuando el formato no es el estándar.
+- `--drop-set-cookie` ignora los `Set-Cookie` de la respuesta: útil cuando la app rota la sesión en cada petición y eso rompe la comparación.
+- <mark style="background: #ADCCFFA6;">`--live-cookies fichero.txt` relee las cookies de un fichero en cada petición</mark>, pensado para que un navegador real (o una extensión) vaya actualizándolo. Es la solución limpia a las sesiones de corta vida sin escribir código.
 
-SQLMap detecta y procesa cuerpos `JSON` (`{"id":1}`) y `XML` de forma "relajada". Para un body JSON simple basta `--data`; para uno complejo, `-r` con la petición capturada:
+# Cuerpos estructurados: JSON, XML y GraphQL
+
+sqlmap parsea cuerpos `JSON` y `XML` de forma "relajada" y ofrece testear cada valor hoja:
 
 ```http
 POST /api/articles HTTP/1.1
 Host: www.example.com
 Content-Type: application/json
 
-{"data":[{"id":"1","attributes":{"title":"x"}}]}
+{"filter":{"title":"x","tags":["a","b"]},"page":1}
 ```
 
 ```shell-session
-$ sqlmap -r req.txt
-JSON data found in HTTP body. Do you want to process it? [Y/n/q] Y
+$ sqlmap -r req.txt --batch
+[INFO] JSON data found in HTTP body. Do you want to process it? [Y/n/q] Y
 ```
 
-<mark style="background: #8000E1A6;">Esto es clave en 2026</mark>: gran parte de la superficie de inyección vive hoy en endpoints de API con cuerpos JSON, no en formularios clásicos. SQLMap los testea sin necesidad de aplanar manualmente el JSON.
+<mark style="background: #FFB8EBA6;">Procesa el JSON anidado y los elementos de array sin que haya que aplanarlo</mark>. Para GraphQL existe además `--graphql`, que entiende la estructura `query`/`variables` en lugar de tratar el cuerpo como texto plano ([[11 - Módulos non-SQL de SQLMap]]).
 
-# Depurar cuando algo falla
+# Parámetros codificados y acotados
 
-| Opción | Para qué |
-| ------ | -------- |
-| `--parse-errors` | Muestra los errores del DBMS que se parsean, revelando por qué falla un payload. |
-| `-v 3` … `-v 6` | Sube la verbosidad: `-v 3` muestra los payloads; `-v 6`, las peticiones/respuestas completas. |
-| `-t /tmp/traffic.txt` | Vuelca todo el tráfico (peticiones y respuestas) a un fichero para inspección. |
-| `--proxy=http://127.0.0.1:8080` | Enruta todo el tráfico por Burp/caido para repetir y analizar a mano. |
+Dos opciones que resuelven casos que a mano cuestan mucho:
+
+| Opción | Problema que resuelve |
+| - | - |
+| `--base64="data,state"` | El parámetro lleva el valor **Base64**. sqlmap lo decodifica, inyecta dentro y lo vuelve a codificar en cada petición. `--base64-safe` usa el alfabeto URL-safe (`-_`) |
+| `--param-filter=POST` | Testear solo los parámetros de un sitio concreto (`GET`, `POST`, `COOKIE`, `HEADER`) |
+| `-p id` / `--skip=token` | Incluir o excluir parámetros por nombre |
+| `--param-del=';'` | El separador de parámetros no es `&` |
+| `--skip-urlencode` | El backend no espera el payload URL-encoded (frecuente en APIs que leen el cuerpo crudo) |
+| `--skip-static` | No perder peticiones en parámetros que no parecen dinámicos |
+
+> [!example]+ Parámetro firmado: `--eval`
+> Muchas APIs envían un `sig=md5(id+secreto)` que invalida cualquier payload. `--eval` ejecuta Python **antes de cada petición**, con los parámetros disponibles como variables:
+> ```shell-session
+> $ sqlmap -u "http://host/api?id=1&sig=c4ca..." \
+>     --eval="import hashlib; sig=hashlib.md5(id.encode()+b'SECRETO').hexdigest()" -p id
+> ```
+> Es la vía para atacar endpoints con firma, nonce o contador incremental sin escribir un cliente propio. Lo mismo vale para HMAC, timestamps y checksums.
+
+# OpenAPI: de la especificación al escaneo
+
+Novedad poco conocida de la rama 1.10: sqlmap deriva objetivos de una especificación **OpenAPI/Swagger**.
+
+```shell-session
+$ sqlmap --openapi=https://api.example.com/openapi.json \
+    --openapi-tags=orders,users --auth-type=bearer --auth-cred="$TOKEN" --batch
+```
+
+<mark style="background: #FF5582A6;">Esto convierte el fichero que el propio equipo de desarrollo publica en el mapa de ataque</mark>: cada operación documentada se traduce en una petición con sus parámetros, y `--openapi-tags` acota a los grupos interesantes. En un assessment de API con documentación disponible, ahorra toda la fase de inventario manual. `--openapi-base` cubre el caso de una spec sin `servers` declarado.
+
+# Método, protocolo y depuración
+
+```shell-session
+$ sqlmap -r req.txt --method=PUT --http2
+$ sqlmap -r req.txt --proxy=http://127.0.0.1:8080 -v 3
+$ sqlmap -r req.txt --har=traffic.har
+```
+
+- `--method` fuerza el verbo (hay APIs que solo aceptan `PUT`/`PATCH` en el endpoint vulnerable, y a veces un verbo distinto esquiva reglas de WAF escritas solo para `POST`).
+- `--http2` habilita HTTP/2 (experimental), requisito de la técnica `--timeless` ([[03 - Tuning del ataque]]).
+- `--random-agent` es prácticamente obligatorio: por defecto el `User-Agent` incluye la cadena `sqlmap/<versión>`, que cualquier WAF bloquea de inmediato.
 
 > [!important]+
-> `--proxy` hacia Burp/caido es la combinación más potente para depurar y para evasión: <mark style="background: #FF5582A6;">ves cada payload que SQLMap envía, puedes repetirlo manualmente y ajustar el [[05 - Bypass de protecciones web con SQLMap|tamper]] observando qué bloquea el WAF</mark>. `-v 3` cumple lo mismo en consola cuando no quieres levantar el proxy.
+> La combinación de depuración que resuelve el 90 % de los atascos: <mark style="background: #FFB86CA6;">`--proxy` hacia Burp + `-v 3`</mark>. Ves el payload exacto en consola y la petición completa en el proxy, puedes repetirla a mano en Repeater y comparar con lo que tú enviabas cuando sí funcionaba. Casi siempre la diferencia es una cabecera, un encoding o un token.
 
-Con la petición bien construida, el siguiente control es **cuánto** y **cómo** ataca SQLMap: [[03 - Tuning del ataque]].
+Con la petición correcta, el control siguiente es **cuánto** prueba sqlmap y **dónde**: [[03 - Tuning del ataque]].
+
+> [!info]+ Fuentes
+> - Tipos de autenticación: `class AUTH_TYPE` en `lib/core/enums.py`; opciones de petición y sus textos de ayuda: `lib/parse/cmdline.py`. Repositorio [sqlmapproject/sqlmap](https://github.com/sqlmapproject/sqlmap) `1.10.12.28`, consultado 2026-12-14.
+> - Alias de compatibilidad con cURL (`--data-raw`, `--auth-creds`, `--drop-cookie`): reescritura en `lib/parse/cmdline.py`.

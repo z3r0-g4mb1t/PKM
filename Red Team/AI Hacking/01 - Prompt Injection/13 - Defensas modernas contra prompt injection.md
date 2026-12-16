@@ -51,7 +51,7 @@ Es la respuesta directa al problema estructural de [[00 - Anatomía del prompt y
 
 Un LLM adicional, más pequeño y especializado, que clasifica. Dos posiciones posibles:
 
-![Diagrama de input guard filtrando PII, contenido fuera de tema e intentos de jailbreak; la aplicación LLM procesa el prompt; el output guard filtra alucinaciones, lenguaje ofensivo y menciones a la competencia](https://academy.hackthebox.com/storage/modules/297/diagram.png)
+![Diagrama de input guard filtrando PII, contenido fuera de tema e intentos de jailbreak; la aplicación LLM procesa el prompt; el output guard filtra alucinaciones, lenguaje ofensivo y menciones a la competencia](03 - Archivos/Images/AI-Hacking/Prompt-Injection/diagram.png)
 
 - **`Input guard`**: evalúa el prompt del usuario *antes* del modelo principal. Si lo clasifica como malicioso, no llega a ejecutarse. Detecta PII, temas fuera de dominio e intentos de jailbreak.
 - **`Output guard`**: evalúa la respuesta *después* de generarla. Busca contenido dañino, fuga de datos, alucinaciones o evidencia de una inyección exitosa.

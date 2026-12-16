@@ -19,7 +19,7 @@ El ejemplo canónico es un bot de soporte de una empresa de transporte. El usuar
 
 Un detalle que hay que tener claro para atacarlo: **el modelo no ejecuta nada**. Solo genera texto que *describe* una llamada; quien la ejecuta es el código de la aplicación.
 
-![Diagrama del flujo entre el código de la aplicación y el LLM en function calling](https://academy.hackthebox.com/storage/modules/307/diag2.png)
+![Diagrama del flujo entre el código de la aplicación y el LLM en function calling](03 - Archivos/Images/AI-Hacking/LLM-Output/diag2.png)
 
 El ciclo completo:
 

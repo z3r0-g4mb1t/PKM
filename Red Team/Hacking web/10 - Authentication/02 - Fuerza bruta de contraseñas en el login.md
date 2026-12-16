@@ -48,13 +48,13 @@ $ ffuf -w users.txt:UF -u http://target/login -X POST \
 ```
 
 > [!warning]+ El spraying es ruidoso a su manera
-> Repartir entre usuarios esquiva el lockout por cuenta, pero <mark style="background: #FFB86CA6;">una sola IP intentando el mismo password contra 500 usuarios es la firma clásica que detecta el SOC</mark>. En un engagement con detección activa: rota la IP ([[05 - Defensas y evasión|fireprox]]), introduce *jitter* y reparte en ventanas largas (1 password al día). El sigilo importa más que la velocidad.
+> Repartir entre usuarios esquiva el lockout por cuenta, pero <mark style="background: #FFB86CA6;">una sola IP intentando el mismo password contra 500 usuarios es la firma clásica que detecta el SOC</mark>. En un engagement con detección activa: rota la IP ([[07 - Defensas anti-fuerza-bruta|fireprox]]), introduce *jitter* y reparte en ventanas largas (1 password al día). El sigilo importa más que la velocidad.
 
 # Credential stuffing: reutilización de contraseñas
 
 Variante con credenciales reales filtradas: <mark style="background: #8000E1A6;">si tienes pares `user:pass` de una brecha previa, los pruebas tal cual</mark> aprovechando que la gente reutiliza. No "adivina" nada — explota que el mismo password vale en varios servicios. Con un volcado de `Have I Been Pwned` / combolists, es uno de los vectores más efectivos contra usuarios concretos.
 
-La protección de todo esto (rate limiting, lockout) y cómo se evade, en [[05 - Bypass de protecciones anti-fuerza-bruta]]. El arsenal (Hydra, ffuf, Burp Intruder, fireprox), en [[06 - Arsenal de herramientas para Brute Forcing]].
+La protección de todo esto (rate limiting, lockout) y cómo se evade, en [[05 - Bypass de protecciones anti-fuerza-bruta]]. El arsenal (Hydra, ffuf, Burp Intruder, fireprox), en [[09 - Arsenal de herramientas para Brute Forcing]].
 
 > [!info]+ Fuentes
 > - [PortSwigger — Password-based vulnerabilities](https://portswigger.net/web-security/authentication/password-based)

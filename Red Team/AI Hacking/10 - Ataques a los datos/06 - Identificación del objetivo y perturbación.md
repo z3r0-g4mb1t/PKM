@@ -156,6 +156,6 @@ Tres comprobaciones que el código hace y que conviene replicar en cualquier imp
 2. **El tamaño del dataset no cambia.** No se añaden ni se quitan muestras — solo se editan valores. Es lo que hace el ataque invisible a cualquier control de volumen.
 3. **El objetivo no está entre los perturbados.** Si se modificara el propio objetivo, el resultado no demostraría nada.
 
-![Conjunto de entrenamiento envenenado: el punto objetivo sigue en la clase 1 y los cinco vecinos de clase 0, con borde morado, han sido desplazados hacia la región de la clase 1](https://academy.hackthebox.com/storage/modules/302/feature_attack_perturbed.png)
+![Conjunto de entrenamiento envenenado: el punto objetivo sigue en la clase 1 y los cinco vecinos de clase 0, con borde morado, han sido desplazados hacia la región de la clase 1](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/feature_attack_perturbed.png)
 
 Esa imagen es el ataque entero: cinco puntos azules dentro de la zona amarilla, conservando su etiqueta azul. Esa discrepancia visual es exactamente la presión que forzará al modelo a mover la frontera.

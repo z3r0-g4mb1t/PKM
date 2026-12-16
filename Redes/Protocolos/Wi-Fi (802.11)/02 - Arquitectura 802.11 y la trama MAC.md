@@ -4,7 +4,7 @@ tags:
   - Protocolos
   - Wi-Fi/802.11
 Descripción: "BSS, ESS y sistema de distribución, la estructura real de la trama MAC 802.11 y la tabla completa de tipos, subtipos y reason codes"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
 
@@ -148,3 +148,5 @@ Ese hueco es donde vive la ofensiva moderna. Schepers y Vanhoef demostraron que 
 La explotación concreta de cada una de estas tramas se desarrolla en [[01 - Tramas de gestión y su valor ofensivo]] y [[02 - El ciclo de conexión y sus puntos de ruptura]].
 
 Lo que va **dentro** del cuerpo de esas tramas —el elemento RSN que declara cifrados y método de autenticación, la jerarquía de claves y el 4-way handshake— continúa en [[03 - RSN, WPA2 y el 4-way handshake]], y lo que WPA3 cambia de ese modelo, en [[04 - WPA3, SAE y OWE]].
+
+Los campos de esta trama no son sólo descriptivos: la familia de ataques que abusa de la **fragmentación**, de la **agregación** (el flag A-MSDU, que no está cubierto por el MIC) y del número de paquete está desarrollada en [[00 - Por qué WPA3 no arregla la capa de trama]]. Y las tramas de **control** —RTS, CTS, ACK, Block Ack— no llevan protección de integridad en ninguna versión del estándar, lo que deja un DoS sin contramedida posible → [[04 - Los límites reales de PMF]].

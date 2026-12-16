@@ -21,7 +21,7 @@ La fuerza bruta adivina subdominios uno a uno. La **transferencia de zona** es l
 4. **Fin de la transferencia**: el primario reenvía el registro `SOA` de cierre (idéntico al inicial), que marca el final.
 5. **Cierre**: la fiabilidad la garantiza `TCP` —el "ACK" del diagrama es el de transporte—; **no** existe un mensaje de confirmación a nivel `DNS` (`RFC 5936`).
 
-![Diagrama de secuencia del handshake AXFR entre servidor secundario y primario](https://academy.hackthebox.com/storage/modules/144/ig_dns_zone_transfers_1.png)
+![Diagrama de secuencia del handshake AXFR entre servidor secundario y primario](03 - Archivos/Images/Web-Pentesting/Reconocimiento/ig_dns_zone_transfers_1.png)
 
 > [!info]+ Detalle de transporte: TCP/53
 > Las consultas DNS normales usan `UDP/53`, pero las transferencias de zona viajan por `TCP/53` porque el <mark style="background: #FFB86CA6;">volumen de datos supera el tamaño de un datagrama UDP</mark>. Por eso un firewall puede permitir DNS UDP y bloquear `AXFR` simplemente filtrando TCP/53.

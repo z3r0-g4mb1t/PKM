@@ -5,7 +5,7 @@ tags:
   - Wi-Fi/802.11
   - Wi-Fi/WPA3
 Descripción: "Cómo SAE elimina el oráculo offline de WPA2, qué es hunting-and-pecking frente a hash-to-element, y por qué el modo transición devuelve toda la superficie de WPA2"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
 
@@ -19,6 +19,8 @@ WPA3 no cambia el cifrado —sigue siendo `CCMP`/`GCMP`— sino **cómo se acuer
 | `PMF` (802.11w) | Opcional | **Obligatorio** (`MFPC=1`, `MFPR=1`) |
 | Cifrado mínimo | CCMP-128 | CCMP-128 |
 | Handshake tras autenticar | 4-way | 4-way (idéntico) |
+
+Desde `hostapd` 2.11 existe además **SAE-EXT-KEY**, AKM `00-0F-AC:24` (y `:25` en su variante con Fast Transition), que produce un PMK de longitud variable ligada al hash del grupo en vez de los 32 bytes fijos de SAE. `hostapd` **exige H2E** para usarlo y lo rechaza si no se usa, con el mensaje `SAE: Tried to use EXT-KEY AKM without H2E`. Un reconocimiento que sólo busque el AKM `8` clasificará como "no WPA3" una red que use el `24`.
 
 El 4-way handshake **sigue ahí**: lo que cambia es de dónde sale el PMK que lo alimenta. En WPA2 el PMK es una función determinista de la contraseña y el SSID; en WPA3 es el resultado de una negociación viva entre las dos partes.
 
@@ -79,6 +81,10 @@ La contramedida del estándar es el **Transition Disable KDE**, que el AP entreg
 
 Por defecto vale `0` —**no se envía el KDE**—, así que en la práctica casi ningún despliegue lo usa. Comprobar `transition_disable` es una pregunta de auditoría concreta y accionable, y su desarrollo ofensivo está en [[05 - WPA3 en modo transición y downgrade]].
 
+## El modo compatibilidad, que es otra cosa
+
+`hostapd` **2.12** (7 de agosto de 2026) añadió el **RSN overriding**, que la Wi-Fi Alliance llama *WPA3-Personal Compatibility Mode*. No es el modo transición: aquí el AP publica un RSNE deliberadamente antiguo —WPA2-Personal, PMF opcional— y la configuración real en elementos *vendor-specific* paralelos (`50-6F-9A` con OUI types `0x29`, `0x2a`, `0x2b` y `0x2c`). <mark style="background: #FF5582A6;">La consecuencia es que el RSNE de un beacon ya no describe necesariamente la seguridad de la red</mark>. El tratamiento ofensivo está en [[04 - RSN Overriding y el modo compatibilidad]].
+
 # SAE-PK: contra el gemelo malvado
 
 En una red pública con contraseña conocida (una cafetería), cualquiera que sepa la clave puede montar un AP idéntico. **SAE-PK** ata la contraseña a una clave pública del AP: la propia passphrase es una huella de esa clave, y el AP debe firmar el intercambio.
@@ -97,4 +103,8 @@ Presentar OWE como algo "emergente" en 2026 está desfasado: lleva ocho años ce
 
 WPA3-Enterprise no cambia EAP: sigue siendo 802.1X sobre RADIUS. Lo que aporta es **PMF obligatorio** y un modo opcional de **192 bits** (AKM `00-0F-AC:12`) que impone `GCMP-256`, `HMAC-SHA-384` y certificados de curva P-384. Está pensado para entornos regulados y sigue siendo raro.
 
-<mark style="background: #FFB8EBA6;">Lo que WPA3-Enterprise **no** arregla es el problema real del Wi-Fi corporativo</mark>: si el cliente no valida el certificado del servidor RADIUS, un AP falso sigue capturando credenciales. Eso se resuelve en el suplicante (`ca_cert` y `domain_suffix_match`), no en el estándar — desarrollado en [[08 - WPA2-Enterprise, evil twin y robo de credenciales]].
+<mark style="background: #FFB8EBA6;">Lo que WPA3-Enterprise **no** arregla es el problema real del Wi-Fi corporativo</mark>: si el cliente no valida el certificado del servidor RADIUS, un AP falso sigue capturando credenciales. Eso se resuelve en el suplicante (`ca_cert` y `domain_suffix_match`), no en el estándar — desarrollado en [[08 - WPA2-Enterprise, evil twin y robo de credenciales]] y, en su contraste con WPA2, en [[11 - WPA3-Enterprise y el modo de 192 bits]].
+
+# Dónde sigue la parte ofensiva
+
+Esta nota cubre el *cómo funciona*. El tratamiento de ataque —reconocimiento del RSNXE, el intercambio SAE campo a campo, Dragonblood con su reparto real de CVE, SAE-PK, el DoS y todo lo de OWE— vive en el sub-tema [[00 - Superficie de ataque de WPA3|Ataques a WPA3]].

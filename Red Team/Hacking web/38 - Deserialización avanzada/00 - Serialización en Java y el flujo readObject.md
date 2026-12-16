@@ -64,7 +64,7 @@ Antes de instanciar, `ObjectInputStream` llama a `resolveClass(ObjectStreamClass
 - **RMI, JMX, IIOP** — protocolos Java que mueven objetos serializados por diseño (puertos 1099, 1098, etc.).
 - **Sesiones HTTP y cachés** que serializan el estado a disco o a un almacén distribuido.
 - **Colas de mensajes (JMS)**, cabeceras y cookies que llevan estado serializado.
-- **Protocolos propietarios de servidores de aplicaciones**: T3 de WebLogic, el puerto de administración de JBoss/WildFly, etc. — históricamente una mina de RCE preautenticada.
+- **Protocolos propietarios de servidores de aplicaciones**: T3 de WebLogic, el puerto de administración de JBoss/WildFly, etc. — históricamente una mina de RCE preautenticada. El detalle operativo de cada uno —puertos, rutas de invocador y las CVE encadenables— en [[03 - Servidores de aplicaciones Java legacy]].
 
 > [!important]+ El marcador que hay que memorizar
 > `AC ED 00 05` en hex, `rO0` en Base64 (y a menudo envuelto en gzip, `H4sI`). Si eso viaja entre cliente y servidor y lo modificas y el comportamiento cambia, hay caso. La confirmación sin gadgets la da [[02 - URLDNS - la sonda ciega de deserialización Java|URLDNS]].

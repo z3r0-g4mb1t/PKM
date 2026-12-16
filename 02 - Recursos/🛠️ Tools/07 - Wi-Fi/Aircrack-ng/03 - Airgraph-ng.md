@@ -20,7 +20,7 @@ $ sudo airgraph-ng -i HTB-01.csv -g CAPR -o HTB_CAPR.png
 Creating your Graph using, HTB-01.csv and writing to, HTB_CAPR.png
 ```
 
-![Grafo CAPR mostrando un punto de acceso con su cliente asociado y los metadatos de cifrado](https://academy.hackthebox.com/storage/modules/222/graph/HTB_CAPR.png)
+![Grafo CAPR mostrando un punto de acceso con su cliente asociado y los metadatos de cifrado](03 - Archivos/Images/Aircrack-ng/HTB_CAPR.png)
 
 El grafo colorea cada AP por su cifrado:
 
@@ -45,7 +45,7 @@ Lo que se lee bien aquí y mal en la tabla:
 $ sudo airgraph-ng -i HTB-01.csv -g CPG -o HTB_CPG.png
 ```
 
-![Grafo CPG mostrando las redes que un cliente está sondeando activamente](https://academy.hackthebox.com/storage/modules/222/graph/HTB_CPG.png)
+![Grafo CPG mostrando las redes que un cliente está sondeando activamente](03 - Archivos/Images/Aircrack-ng/HTB_CPG.png)
 
 Relaciona cada cliente con los SSID que está buscando en sus *probe requests* —su `PNL`—, incluso si no está asociado a nada. Es el material de un evil twin dirigido: si veinte portátiles buscan `Corp-WiFi`, levantar ese SSID captura veinte clientes. Y si un dispositivo busca `Aeropuerto_Free_WiFi`, es un candidato para KARMA.
 

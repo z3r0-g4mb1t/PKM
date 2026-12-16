@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/WPS
   - Pentesting/Explotacion
 Descripción: "El ataque clásico con reaver: recorrer las 11.000 combinaciones, reanudar desde media mitad conocida y probar el PIN nulo"
-Fecha de actualización: 2026-08-01
+Fecha de actualización: 2026-12-16
 Nota previa: "[[02 - Reconocimiento de WPS]]"
 Nota siguiente: "[[04 - APs con bloqueo y rate limiting]]"
 Area: "[[WPS.base|WPS]]"
@@ -11,7 +11,56 @@ Area: "[[WPS.base|WPS]]"
 
 <mark style="background: #ADCCFFA6;">La fuerza bruta *online* consiste en abrir un intercambio WPS por cada PIN candidato y leer en qué mensaje llega el `NACK`</mark>. Como el AP valida las dos mitades por separado, el espacio de búsqueda son 11.000 intentos, no 10⁸ — el detalle está en [[01 - El protocolo de registro y la anatomía del PIN]].
 
-![Diagrama del ataque de fuerza bruta online: el atacante prueba PINs consecutivos contra el AP hasta acertar](https://academy.hackthebox.com/storage/modules/186/BruteForcing/Online/WPS_BRUTE.png)
+```mermaid
+flowchart TD
+    S["Empezar por la 1ª mitad"] --> T1["Probar PIN 0000xxxx"]
+    T1 --> M4{"¿NACK en M4?"}
+    M4 -->|"Sí"| N1["1ª mitad incorrecta<br/>siguiente candidato"]
+    N1 --> T1
+    M4 -->|"No, llega M5"| OK1["1ª mitad CORRECTA<br/>(≤ 10 000 intentos)"]
+    OK1 --> T2["Probar la 2ª mitad"]
+    T2 --> M6{"¿NACK en M6?"}
+    M6 -->|"Sí"| N2["2ª mitad incorrecta<br/>siguiente candidato"]
+    N2 --> T2
+    M6 -->|"No, llega M7-M8"| WIN["PIN completo<br/>→ M8 entrega la PSK"]
+```
+
+El bucle de arriba es exactamente lo que implementa `reaver`, y el dato que hay que leer en su salida es en qué mitad está trabajando:
+
+```shell-session
+$ sudo reaver -i wlan0mon -b AA:BB:CC:DD:EE:FF -c 6 -vv
+[+] Sending authentication request
+[+] Sending association request
+[+] Trying pin "12345670"
+[+] Received M1 message
+[+] Received M3 message
+[+] Received WSC NACK (reason: 0x0012)
+[+] 0.52% complete @ 2026-12-16 11:04:12 (3 seconds/pin)
+```
+
+| Línea de la salida | Qué significa |
+| ------------------ | ------------- |
+| Llega `M1`, `M3` y luego **`WSC NACK` en lugar de `M5`** | <mark style="background: #FF5582A6;">Falló la **primera** mitad</mark> |
+| Llega `M5` y luego `WSC NACK` en lugar de `M7` | **Primera mitad acertada**; falla la segunda |
+| `seconds/pin` | El dato que decide si el ataque es viable |
+| `[!] WARNING: Detected AP has WPS setup locked!` | El AP se ha bloqueado → [[04 - APs con bloqueo y rate limiting]] |
+| `[!] WARNING: Potential FAKE NACK!` | <mark style="background: #FFB8EBA6;">El AP miente para sabotear el ataque</mark> |
+
+> [!important]+ `reaver` sólo anuncia los mensajes que **recibe**
+> En `src/exchange.c` las trazas verbosas son `Received M1`, `M3`, `M5`, `M7` y `Received WSC NACK (reason: 0x%04X)`: los impares, que son los que llegan del AP. No imprime los que envía, así que <mark style="background: #8000E1A6;">la señal de en qué mitad se ha fallado es **qué mensaje falta**, no uno que diga "fallo"</mark>. El propio código lo documenta: *"Got NACK instead of an M5 message (first half of pin wrong) / Got NACK instead of an M7 message (second half of pin wrong)"*.
+
+Cuando acierta, la salida es inequívoca:
+
+```shell-session
+[+] Pin cracked in 8231 seconds
+[+] WPS PIN: '12345670'
+[+] WPA PSK: 'Verano2024Oficina'
+[+] AP SSID: 'CorpWiFi'
+```
+
+<mark style="background: #FFB86CA6;">`WPA PSK` es el objetivo real</mark>: el PIN sólo es el medio. Lo entrega el mensaje M8 del registro, que lleva las credenciales de red completas → [[01 - El protocolo de registro y la anatomía del PIN]].
+
+`seconds/pin` es la métrica que hay que mirar antes de dejar el ataque corriendo: a 3 s/PIN, 11 000 intentos son unas 9 horas; si el AP aplica *rate limiting* y sube a 60 s/PIN, son 7 meses y el ataque deja de tener sentido → [[04 - APs con bloqueo y rate limiting]].
 
 # Preparar la interfaz
 
@@ -125,3 +174,6 @@ A 1–3 PIN por segundo en el mejor caso, y bastante menos en la práctica por r
 `bully` es la alternativa histórica, pero su repositorio ([aanarchyy/bully](https://github.com/aanarchyy/bully)) no recibe cambios desde octubre de 2023. Sigue funcionando y a veces tiene éxito donde reaver falla, sobre todo con temporizaciones agresivas — ver [[01 - Bully]].
 
 Qué hacer cuando el AP se defiende es [[04 - APs con bloqueo y rate limiting]].
+
+> [!info]+ Fuente de las trazas de `reaver`
+> Todas las cadenas citadas se verificaron en el código de [`t6x/reaver-wps-fork-t6x`](https://github.com/t6x/reaver-wps-fork-t6x) el 2026-12-16: `src/exchange.c` (`[+] Received M1/M3/M5/M7 message`, `[+] Received WSC NACK (reason: 0x%04X)`, los avisos `Potential FAKE NACK!` y `Detected AP has WPS setup locked!`, y el comentario que documenta la semántica de en qué mitad falla), `src/cracker.c` (`[+] Trying pin "%s"` y `[+] %.2f%% complete @ %s (%d seconds/pin)`), `src/80211.c` (`Sending authentication request`, `Sending association request`) y `src/wpscrack.c` (`Pin cracked in %d seconds`, `WPS PIN`, `WPA PSK`, `AP SSID`).

@@ -34,7 +34,7 @@ $ hashcat -m 1000 -a 3 -1 '?l?d' hashes.txt '?1?1?1?1?1?1'
 $ hashcat -m 1000 -a 3 --increment hashes.txt '?a?a?a?a?a?a?a?a'
 ```
 
-<mark style="background: #FFB86CA6;">La máscara brilla cuando conoces la política de contraseñas del objetivo</mark> ([[16 - Políticas y gestores de contraseñas|password policy]]): si exige "mayúscula + minúsculas + 2 dígitos", una máscara dirigida rompe en minutos lo que la fuerza bruta ciega no rompería en días.
+<mark style="background: #FFB86CA6;">La máscara brilla cuando conoces la política de contraseñas del objetivo</mark> ([[19 - Políticas y defensa de contraseñas|password policy]]): si exige "mayúscula + minúsculas + 2 dígitos", una máscara dirigida rompe en minutos lo que la fuerza bruta ciega no rompería en días.
 
 # Reglas: multiplicar la wordlist
 
@@ -50,7 +50,7 @@ $ hashcat -m 1000 -a 0 hashes.txt rockyou.txt -r /usr/share/hashcat/rules/best64
 | `rockyou-30000.rule` | Amplio |
 | `OneRuleToRuleThemStill` | El más agresivo (comunidad). Sucesor de `OneRuleToRuleThemAll` |
 
-<mark style="background: #8000E1A6;">`rockyou.txt` + una buena regla rompe la enorme mayoría de contraseñas humanas reales</mark> — más eficiente que fuerza bruta pura. La creación de reglas propias, en [[01 - Wordlists y reglas personalizadas]].
+<mark style="background: #8000E1A6;">`rockyou.txt` + una buena regla rompe la enorme mayoría de contraseñas humanas reales</mark> — más eficiente que fuerza bruta pura. La creación de reglas propias, en [[03 - Wordlists y reglas personalizadas]].
 
 # Optimización
 
@@ -72,8 +72,8 @@ $ hashcat --session=eng1 --restore      # reanudar tras un corte
 > [!success]+ Estrategia de cracking (orden de eficiencia)
 > 1. **Wordlist + reglas** (`rockyou` + `best64`) — rompe la mayoría en minutos.
 > 2. **Máscara dirigida** según la política conocida.
-> 3. **Wordlists específicas** del objetivo ([[01 - Wordlists y reglas personalizadas|cewl, mutaciones]]).
+> 3. **Wordlists específicas** del objetivo ([[03 - Wordlists y reglas personalizadas|cewl, mutaciones]]).
 > 4. **Fuerza bruta / incremental** solo como último recurso.
 > Empezar por fuerza bruta pura es de novato: casi siempre pierdes contra una wordlist con reglas.
 
-El arsenal completo y la comparativa con [[00 - Introducción a John the Ripper|John]] cierran el toolkit de cracking, integrado en [[18 - Arsenal de herramientas|ataques a contraseñas]].
+El arsenal completo y la comparativa con [[00 - Introducción a John the Ripper|John]] cierran el toolkit de cracking, integrado en [[21 - Arsenal de herramientas|ataques a contraseñas]].

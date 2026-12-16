@@ -35,7 +35,7 @@ $$\text{Valor} = (-1)^s \times (1.m) \times 2^{(E_{stored} - \text{bias})}$$
 
 Tomando `0.15625` como ejemplo: en binario es $0.00101_2$, normalizado $1.01_2 \times 2^{-3}$. De ahí salen los tres campos — signo `0`, exponente $-3 + 127 = 124 =$ `01111100`, mantisa `01000000000000000000000`:
 
-![Estructura de bits IEEE 754 float32 para 0.15625, con los campos de signo, exponente y mantisa](https://academy.hackthebox.com/storage/modules/302/ieee_754.png)
+![Estructura de bits IEEE 754 float32 para 0.15625, con los campos de signo, exponente y mantisa](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/ieee_754.png)
 
 # Por qué los bits menos significativos
 
@@ -43,13 +43,13 @@ La mantisa ocupa los 23 bits de menor peso. Los de la izquierda (bit 22) aportan
 
 **Invertir el bit 0** (el LSB) de `0.15625`:
 
-![Cambio al invertir el bit 0: 0.15625 pasa a 0.156250014901161](https://academy.hackthebox.com/storage/modules/302/lsb_flip.png)
+![Cambio al invertir el bit 0: 0.15625 pasa a 0.156250014901161](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/lsb_flip.png)
 
 El valor pasa a `0.156250014901161` — un cambio de **$1.49 \times 10^{-8}$**.
 
 **Invertir el bit 22** (el MSB de la mantisa):
 
-![Cambio al invertir el bit 22: 0.15625 pasa a 0.21875](https://academy.hackthebox.com/storage/modules/302/msb_flip.png)
+![Cambio al invertir el bit 22: 0.15625 pasa a 0.21875](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/msb_flip.png)
 
 El valor pasa a `0.21875` — un cambio de **0,0625**, más de **seis órdenes de magnitud** mayor que el del LSB ($0{,}0625 / 1{,}49	imes10^{-8} pprox 4{,}2	imes10^{6}$).
 

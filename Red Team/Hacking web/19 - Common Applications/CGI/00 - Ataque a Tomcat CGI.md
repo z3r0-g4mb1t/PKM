@@ -6,7 +6,7 @@ tags:
   - Tipo/Introduccion
 Descripción: "El CGI Servlet de Tomcat permite ejecutar scripts externos (Perl, Python, Bash, .bat)"
 Fecha de actualización: 2026-07-16
-Nota previa: "[[01 - Ataques a GitLab]]"
+Nota previa: "[[02 - Detección y arsenal de Confluence y Jira]]"
 Nota siguiente: "[[01 - Shellshock]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---

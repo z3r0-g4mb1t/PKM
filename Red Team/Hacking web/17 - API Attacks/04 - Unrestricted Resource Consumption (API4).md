@@ -44,7 +44,7 @@ La API es ASP.NET Core, donde **los ficheros estáticos de `wwwroot` son públic
 $ curl -O http://TARGET/SupplierCompaniesCertificatesOfIncorporations/reverse-shell.exe
 ```
 
-Implicaciones: si enumeramos los nombres de fichero del directorio (y otros de `wwwroot`), accedemos a certificados/datos de otros suppliers. Y podemos usar la API como <mark style="background: #FFB86CA6;">almacenamiento en la nube para malware</mark> distribuido a víctimas — o social-engineerear a un admin para que ejecute el `.exe` (un reverse shell real de `msfvenom`) → [[06 - LFI + File Upload a RCE|RCE por upload]].
+Implicaciones: si enumeramos los nombres de fichero del directorio (y otros de `wwwroot`), accedemos a certificados/datos de otros suppliers. Y podemos usar la API como <mark style="background: #FFB86CA6;">almacenamiento en la nube para malware</mark> distribuido a víctimas — o social-engineerear a un admin para que ejecute el `.exe` (un reverse shell real de `msfvenom`) → [[08 - LFI + File Upload a RCE|RCE por upload]].
 
 > [!warning]+ El vector "aburrido" que más cuesta dinero
 > En bug bounty de APIs, la falta de rate-limiting en operaciones caras (subidas, generación de PDFs/reports, envío de emails/SMS, endpoints que llaman a IA/pago) es un hallazgo **muy rentable** hoy: en infra cloud con auto-scaling, un atacante puede disparar la factura (*denial-of-wallet*) sin tumbar nada. También aplica a la [[04 - Denegación de servicio (DoS) y Batching|amplificación por batching en GraphQL]].

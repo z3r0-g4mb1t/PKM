@@ -32,7 +32,7 @@ $ proxychains -q curl http://target:port
 
 La petición de `curl` aparece en el proxy como cualquier otra:
 
-![Petición GET de curl interceptada en la pestaña Proxy de Burp tras enrutarla con proxychains.](https://academy.hackthebox.com/storage/modules/110/proxying_proxychains_curl.png)
+![Petición GET de curl interceptada en la pestaña Proxy de Burp tras enrutarla con proxychains.](03 - Archivos/Images/Web-Pentesting/Proxies-web/proxying_proxychains_curl.png)
 
 # Proxy nativo de cada herramienta
 

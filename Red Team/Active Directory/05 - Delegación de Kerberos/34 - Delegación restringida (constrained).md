@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Post-Explotacion
 Descripción: "Constrained delegation: S4U2Self + S4U2Proxy, protocol transition y el truco del alternate service name que convierte un SPN permitido en DCSync"
-Fecha de actualización: 2026-11-22
+Fecha de actualización: 2026-12-10
 Nota previa: "[[33 - Delegación sin restricciones (unconstrained)]]"
 Nota siguiente: "[[35 - Delegación basada en recursos (RBCD)]]"
 Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
@@ -78,7 +78,10 @@ Si la cuenta solo tiene `msDS-AllowedToDelegateTo` (sin el bit de protocol trans
 > [!important]+ El objetivo: a quién suplantar
 > S4U2Self acepta **casi** cualquier usuario, pero un principal marcado como *sensitive / cannot be delegated* o miembro de `Protected Users` **no** es suplantable por delegación (el KDC lo rechaza). Elige un admin que no esté protegido así; por eso esos controles ([[62 - Hardening de Active Directory]]) importan tanto del lado defensivo.
 
+> [!info]+ Bronze Bit (CVE-2020-17049): cuando el "no forwardable" y el "no delegable" no te paran
+> El **Bronze Bit** (Jake Karnes, NetSPI, 2020) explota que el flag `forwardable` del ticket de S4U2Self viaja en una parte cifrada **con la clave de la cuenta delegadora** —que el atacante ya tiene—, así que **lo puede poner a mano**. Dos consecuencias que anulan los límites de arriba: <mark style="background: #FF5582A6;">(1) la variante "sin protocol transition" pasa a ser explotable sola</mark> (te fabricas tú el ticket forwardable que S4U2Proxy exige, sin coaccionar a nadie); **(2)** permite suplantar incluso a cuentas *sensitive / cannot be delegated* o en `Protected Users` — el límite del callout anterior **desaparece** donde el DC no esté parcheado. Herramientas: `impacket-getST -force-forwardable`, Rubeus. Parcheado en nov-2020 (aplicación reforzada feb-2021): en un DC al día ya no funciona, así que <mark style="background: #FFB8EBA6;">comprueba el nivel de parche</mark> antes — es su único hábitat, igual que noPac ([[47 - Vulnerabilidades bleeding-edge]]).
+
 > [!warning]+ Detección y OPSEC
 > El ataque genera `4769` (TGS) con el patrón S4U característico: una cuenta de servicio pidiendo tickets a nombre de un usuario privilegiado hacia el que normalmente no delega. El *alternate service name* y el uso de RC4 añaden señales. `Microsoft Defender for Identity` tiene detección de uso anómalo de delegación. Opsec a fondo en [[36 - Detección y OPSEC de delegación]].
 >
-> Fuentes: [Microsoft — S4U2Self / S4U2Proxy (MS-SFU)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sfu/), [harmj0y — "S4U2Pwnage"](https://posts.specterops.io/s4u2pwnage-36efe1a2777c), [Rubeus s4u](https://github.com/GhostPack/Rubeus). Base en [[03 - Kerberos por dentro]].
+> Fuentes: [Microsoft — S4U2Self / S4U2Proxy (MS-SFU)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sfu/), [harmj0y — "S4U2Pwnage"](https://posts.specterops.io/s4u2pwnage-36efe1a2777c), [Rubeus s4u](https://github.com/GhostPack/Rubeus), [NetSPI — CVE-2020-17049 Bronze Bit](https://www.netspi.com/blog/technical-blog/network-pentesting/cve-2020-17049-kerberos-bronze-bit-overview/). Base en [[03 - Kerberos por dentro]].

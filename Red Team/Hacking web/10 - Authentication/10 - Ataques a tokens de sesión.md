@@ -53,7 +53,7 @@ La defensa es una sola regla: **generar un token nuevo y aleatorio tras cada aut
 
 # Robo de sesión y timeout
 
-- **Robo vía XSS**: si el token va en una cookie sin `HttpOnly`, un [[09 - Robo de sesión|XSS exfiltra `document.cookie`]] y secuestra la sesión. Es la vía de robo más común en la práctica.
+- **Robo vía XSS**: si el token va en una cookie sin `HttpOnly`, un [[11 - Robo de sesión|XSS exfiltra `document.cookie`]] y secuestra la sesión. Es la vía de robo más común en la práctica.
 - **Timeout impropio**: un token que no caduca nunca convierte un secuestro puntual en acceso permanente. El timeout adecuado depende del negocio (minutos para banca, horas para una red social), pero "infinito" siempre es un fallo.
 
 > [!important]+ Defensas de cookie de sesión

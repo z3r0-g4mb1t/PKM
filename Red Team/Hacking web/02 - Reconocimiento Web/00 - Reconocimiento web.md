@@ -5,7 +5,7 @@ tags:
   - Recon
   - Tipo/Introduccion
 Descripción: El reconocimiento web (web reconnaissance) es la recopilación sistemática y metódica de información sobre un sitio o aplicación web objetivo
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-15
 Nota previa:
 Nota siguiente: "[[01 - WHOIS]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -91,4 +91,4 @@ Lo que vuelve esta fase **confusa** no es la dificultad de cada técnica, sino l
 
 Dos ejes **cruzan** todo el embudo en vez de ocupar una etapa: la **evasión** cuando hay WAF/CDN/rate-limit ([[27 - Evasión en recon y fuzzing|volumen y huella]] y [[28 - Origen real tras WAF, CDN y balanceadores|origen real]]) y el **recon continuo**, porque la superficie cambia a diario y el bug suele estar en lo que se desplegó ayer ([[14 - Automatización del recon|automatización]] y [[33 - Scope, programa y gestión de datos de recon|diffing]]). Las fuentes externas de apoyo —[[12 - Search Engine Discovery|buscadores/dorking]] y [[13 - Web Archives|archivos históricos]]— alimentan sobre todo las etapas 2, 4 y 5.
 
-Las notas de este sub-tema siguen ese orden, de lo más pasivo a lo más activo, y rematan con el [[34 - Playbook y árbol de decisión del recon web|playbook]] que lo encadena todo en un árbol de decisión. La primera parada es el protocolo `WHOIS`: la vía más rápida para saber quién está detrás de un dominio y qué infraestructura lo sostiene.
+Las notas de este sub-tema siguen ese orden, de lo más pasivo a lo más activo, y rematan con el [[34 - Playbook y árbol de decisión del recon web|playbook]], que lo encadena todo en un árbol de decisión, y con la [[35 - Telemetría del recon - qué ve el defensor|telemetría que deja el recon]], que es el mismo recorrido visto desde el log del defensor. La primera parada es el protocolo `WHOIS`: la vía más rápida para saber quién está detrás de un dominio y qué infraestructura lo sostiene.

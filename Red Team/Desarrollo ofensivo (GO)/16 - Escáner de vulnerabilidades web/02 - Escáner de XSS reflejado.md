@@ -10,7 +10,7 @@ Nota siguiente: "[[03 - Escáner de Shellshock]]"
 Area: "[[Escáner de vulnerabilidades web.base|Escáner de vulnerabilidades web]]"
 ---
 
-XSS reflejado: tu input vuelve en la respuesta **sin escapar**, en un contexto donde el navegador lo ejecuta. La teoría (contextos, sinks, explotación, evasión) vive en Red Team [[02 - XSS Reflejado]] y [[04 - Descubrimiento de XSS]]; aquí el escáner sobre el [[00 - Motor de fuzzing web|motor de fuzzing]], con las tres superficies del libro (URL, parámetro, cabecera) unificadas.
+XSS reflejado: tu input vuelve en la respuesta **sin escapar**, en un contexto donde el navegador lo ejecuta. La teoría (contextos, sinks, explotación, evasión) vive en Red Team [[02 - XSS Reflejado]] y [[05 - Descubrimiento de XSS]]; aquí el escáner sobre el [[00 - Motor de fuzzing web|motor de fuzzing]], con las tres superficies del libro (URL, parámetro, cabecera) unificadas.
 
 > [!info]+ Fuente
 > Recetas "Automated URL-based Cross-site scripting", "Automated parameter-based Cross-site scripting" y "Header-based Cross-site scripting" de *Python Web Penetration Testing Cookbook* (2015). El original grepea `<script>`; aquí usamos canario único, detección de escape y verificación de ejecución.
@@ -74,6 +74,6 @@ Que el canario vuelva sin escapar es **necesario pero no suficiente**. Dónde at
 - **Conciencia de contexto** para elegir el payload de breakout, no un `<script>alert(1)</script>` que muere en cualquier atributo.
 
 > [!info]+ Arsenal
-> `dalfox` (Go) y `XSStrike` automatizan reflejo → contexto → ejecución con verificación headless y bypass de WAF. Tu escáner Go es la base didáctica y el punto de partida para lógica a medida. La evasión de filtros XSS está en Red Team [[05 - Evasión y ofuscación de XSS]]; la explotación avanzada, en [[00 - Introducción a la explotación XSS avanzada]].
+> `dalfox` (Go) y `XSStrike` automatizan reflejo → contexto → ejecución con verificación headless y bypass de WAF. Tu escáner Go es la base didáctica y el punto de partida para lógica a medida. La evasión de filtros XSS está en Red Team [[07 - Evasión y ofuscación de XSS]]; la explotación avanzada, en [[00 - Introducción a la explotación XSS avanzada]].
 
 El último escáner de la carpeta ataca un clásico de CGI legacy: ejecución de comandos vía Shellshock → [[03 - Escáner de Shellshock]].

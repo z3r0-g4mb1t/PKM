@@ -105,7 +105,7 @@ $ hcxpcapngtool -o HTB.22000 HTB-01.cap
 > $ hcxpcapngtool -o CyberCorp.22000 HTB-01.cap
 > $ hashcat -m 22000 CyberCorp.22000 /usr/share/wordlists/rockyou.txt -r best64.rule
 > ```
-> Las banderas `-j`/`-J` de `aircrack-ng` producen `HCCAPX`, el formato del **modo 2500 ya deprecado**. Usar `hcxpcapngtool` y el modo `22000`, que además admite `PMKID` y EAPOL en el mismo fichero. Ver [[00 - Introducción a Hashcat]] y [[01 - Wordlists y reglas personalizadas]].
+> Las banderas `-j`/`-J` de `aircrack-ng` producen `HCCAPX`, el formato del **modo 2500 ya deprecado**. Usar `hcxpcapngtool` y el modo `22000`, que además admite `PMKID` y EAPOL en el mismo fichero. Ver [[00 - Introducción a Hashcat]] y [[03 - Wordlists y reglas personalizadas]].
 
 `aircrack-ng` sigue siendo la opción razonable en tres casos: **WEP** (donde hashcat no compite porque no es fuerza bruta), una **comprobación rápida** contra un diccionario corto en el propio portátil, y **verificar que la captura es válida** antes de recogerla.
 
@@ -117,7 +117,7 @@ Las claves de Wi-Fi tienen un mínimo de 8 caracteres impuesto por el estándar,
 $ awk 'length($0) >= 8 && length($0) <= 63' rockyou.txt > wifi.txt
 ```
 
-Y donde más se acierta es en lo específico del objetivo: nombre de la empresa con años y sufijos, la dirección, el SSID mismo con variaciones, y sobre todo <mark style="background: #8000E1A6;">los patrones de clave por defecto del ISP</mark>, que en muchos operadores se derivan del BSSID o del SSID con un algoritmo conocido. Generarlos con reglas es más rentable que cualquier diccionario grande — [[01 - Wordlists y reglas personalizadas]].
+Y donde más se acierta es en lo específico del objetivo: nombre de la empresa con años y sufijos, la dirección, el SSID mismo con variaciones, y sobre todo <mark style="background: #8000E1A6;">los patrones de clave por defecto del ISP</mark>, que en muchos operadores se derivan del BSSID o del SSID con un algoritmo conocido. Generarlos con reglas es más rentable que cualquier diccionario grande — [[03 - Wordlists y reglas personalizadas]].
 
 > [!important]+ Para crackear en serio, esta no es la herramienta
 > `aircrack-ng` es CPU pura y queda dos o tres órdenes de magnitud por debajo de una GPU en `-m 22000`. Sirve para una comprobación rápida en el sitio; para el ataque real, la cadena es `hcxpcapngtool` → `hashcat`. La comparación con números y el árbol de decisión completo están en [[03 - Herramientas de crackeo y su estado en 2026]] y [[11 - Arsenal de cracking Wi-Fi]].

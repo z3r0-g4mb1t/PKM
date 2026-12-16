@@ -35,7 +35,7 @@ Este tipo de matiz es lo que separa un informe útil de uno que solo copia la ta
 
 # La relación $L_1$ / $L_2^2$ y cómo leerla
 
-![Dos gráficas de dispersión: L1 frente a L2 al cuadrado con curva de referencia, y dispersión porcentual frente a L2 al cuadrado con líneas de media, para 20 ataques](https://academy.hackthebox.com/storage/modules/320/ead_success_analysis.png)
+![Dos gráficas de dispersión: L1 frente a L2 al cuadrado con curva de referencia, y dispersión porcentual frente a L2 al cuadrado con líneas de media, para 20 ataques](03 - Archivos/Images/AI-Hacking/Ataques-dispersos/ead_success_analysis.png)
 
 La gráfica izquierda enfrenta $L_1$ contra $L_2^2$ con una curva de referencia $L_1 \propto \sqrt{L_2}$. Los puntos **por encima** de la curva corresponden a perturbaciones más dispersas (la energía se concentra en pocos píxeles, lo que sube $L_1$ relativo a $L_2$); los de debajo, a modificaciones más densas. Aquí todos quedan por encima, como se espera de un objetivo con término $L_1$.
 
@@ -47,7 +47,7 @@ La gráfica derecha muestra el compromiso dispersión-distorsión y confirma la 
 
 # Dónde caen los píxeles: siempre en los bordes
 
-![Mapas de calor de la magnitud de perturbación por píxel para 10 ejemplos y gráfica de barras de dispersión con línea de media](https://academy.hackthebox.com/storage/modules/320/ead_sparsity_analysis.png)
+![Mapas de calor de la magnitud de perturbación por píxel para 10 ejemplos y gráfica de barras de dispersión con línea de media](03 - Archivos/Images/AI-Hacking/Ataques-dispersos/ead_sparsity_analysis.png)
 
 Los mapas de calor destruyen la idea de que la perturbación se reparte al azar. <mark style="background: #FFB86CA6;">Se concentra sistemáticamente en los **bordes y trazos** del dígito:</mark> el ejemplo 1 en la curva inferior derecha, el 3 en el bucle central, el 5 a lo largo del trazo vertical. Ningún píxel del fondo uniforme recibe carga significativa.
 

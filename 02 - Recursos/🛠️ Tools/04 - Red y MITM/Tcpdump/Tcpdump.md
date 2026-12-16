@@ -122,7 +122,7 @@ tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 
 Al observar la salida de `tcpdump`, puede resultar un poco abrumadora. La imagen y la tabla de a continuación definirán cada campo.
 
 ## Desglose del shell de Tcpdump
-![Captura de paquetes de red que muestra la comunicación FTP entre las IP 172.16.146.2 y 172.16.146.1, incluido el mensaje de bienvenida y la solicitud de contraseña.](https://academy.hackthebox.com/storage/modules/81/breakdown.png)
+![Captura de paquetes de red que muestra la comunicación FTP entre las IP 172.16.146.2 y 172.16.146.1, incluido el mensaje de bienvenida y la solicitud de contraseña.](03 - Archivos/Images/Tcpdump/breakdown.png)
 
 | **Filtro**                                | **Resultado**                                                                                                                                                                                                                                                                                                                                                |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

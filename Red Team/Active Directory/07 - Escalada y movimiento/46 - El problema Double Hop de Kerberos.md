@@ -20,7 +20,7 @@ WinRM autentica con un *network logon*: HOST-A verifica tu identidad contra el D
 
 - **Credenciales explícitas**: crea un `PSCredential` y pásalo con `-Credential` a cada comando dirigido a HOST-B. Tedioso pero funciona.
 - **CredSSP**: habilita la delegación de credenciales… pero <mark style="background: #FF5582A6;">CredSSP cachea tu contraseña en HOST-A de forma recuperable</mark> (extraíble con `sekurlsa::` desde LSASS — riesgo de opsec, ver [[64 - Detección y evasión en AD]]), y por eso está desactivado por defecto.
-- **Inyectar un TGT (la vía ofensiva limpia)**: con la contraseña o el hash, solicita un TGT y ponlo en memoria (`Rubeus`, o Pass-the-Ticket → [[14 - Pass the Ticket (PtT)]]). Con un TGT válido en la sesión, Kerberos autentica el segundo salto sin cachear nada.
+- **Inyectar un TGT (la vía ofensiva limpia)**: con la contraseña o el hash, solicita un TGT y ponlo en memoria (`Rubeus`, o Pass-the-Ticket → [[16 - Pass the Ticket (PtT)]]). Con un TGT válido en la sesión, Kerberos autentica el segundo salto sin cachear nada.
 
 Por qué un TGT en memoria resuelve el salto —y por qué el problema no existiría con delegación— se entiende con el flujo de tickets de [[03 - Kerberos por dentro]]: el TGT es la credencial reutilizable que el *network logon* de WinRM no deja en el host.
 

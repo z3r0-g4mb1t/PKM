@@ -3,13 +3,15 @@ tags:
   - Wi-Fi/WPA3
   - Pentesting/Explotacion
 Descripción: "El downgrade de Dragonblood paso a paso: AP falso que sólo ofrece WPA2, medio handshake y por qué transition_disable es la contramedida que casi nadie activa"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[04 - Evil twin y portales hostiles]]"
 Nota siguiente: "[[06 - WPA3-SAE - fuerza bruta online y sus límites]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
 
 <mark style="background: #ADCCFFA6;">El modo transición existe para no dejar tirados a los clientes que sólo hablan WPA2, y al hacerlo devuelve toda la superficie de ataque que WPA3 eliminaba</mark>. Es el fallo más rentable contra WPA3 y, en la práctica, el estado por defecto de casi todos los despliegues.
+
+Esta nota es el **playbook de engagement**. El tratamiento técnico de WPA3 —reconocimiento del RSNXE, el intercambio SAE campo a campo, OWE, SAE-PK y el modo compatibilidad de 2026— está en el sub-tema [[00 - Superficie de ataque de WPA3|Ataques a WPA3]].
 
 # El fallo, con nombre y fuente
 

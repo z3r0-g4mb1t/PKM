@@ -4,14 +4,14 @@ tags:
   - Pentesting/Enumeracion
   - Recon
   - Fuzzing
-Descripción: "El recon y el fuzzing a escala generan mucho tráfico, y eso choca de frente con las defensas perimetrales"
-Fecha de actualización: 2026-06-13
+Descripción: "Evasión de volumen y huella, no de payload: ritmo, jitter, rotación de origen y el User-Agent que te delata antes del primer hallazgo"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[26 - Escaneo dirigido con nuclei]]"
 Nota siguiente: "[[28 - Origen real tras WAF, CDN y balanceadores]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 ---
 
-El recon y el fuzzing a escala generan **mucho** tráfico, y eso choca de frente con las defensas perimetrales: WAFs, *rate limiting* y baneo de IP. <mark style="background: #ADCCFFA6;">La evasión en esta fase no es de payload —eso pertenece a cada vulnerabilidad— sino de **volumen y huella**</mark>: cómo lanzar miles de peticiones sin que te corten ni te delaten. Esta nota reúne la doctrina que en el resto del sub-tema aparece como avisos sueltos ([[09 - Fingerprinting web|fingerprinting]], [[17 - Fuzzing de directorios y archivos|dirs]], [[18 - Fuzzing recursivo|recursivo]], [[26 - Escaneo dirigido con nuclei|nuclei]]).
+Antes de evadir conviene saber **qué se registra**, que es menos de lo que parece y distinto de lo que se supone ([[35 - Telemetría del recon - qué ve el defensor|la telemetría del recon]]). Dicho eso: el recon y el fuzzing a escala generan **mucho** tráfico, y eso choca de frente con las defensas perimetrales: WAFs, *rate limiting* y baneo de IP. <mark style="background: #ADCCFFA6;">La evasión en esta fase no es de payload —eso pertenece a cada vulnerabilidad— sino de **volumen y huella**</mark>: cómo lanzar miles de peticiones sin que te corten ni te delaten. Esta nota reúne la doctrina que en el resto del sub-tema aparece como avisos sueltos ([[09 - Fingerprinting web|fingerprinting]], [[17 - Fuzzing de directorios y archivos|dirs]], [[18 - Fuzzing recursivo|recursivo]], [[26 - Escaneo dirigido con nuclei|nuclei]]).
 
 # Primero, identificar la defensa
 
@@ -31,6 +31,28 @@ La primera palanca, y la que más baneos evita, es **bajar y aleatorizar** el vo
 | `nuclei` | `-rl 50` | `-c 10` | — |
 
 <mark style="background: #FFB8EBA6;">El `jitter` (delay aleatorio entre peticiones) es clave</mark>: un patrón de peticiones perfectamente regular grita "bot". `ffuf -p 0.1-2.0` introduce una pausa variable que imita tráfico humano y diluye la firma temporal.
+
+# Lo que `-p` hace de verdad, y los tres errores de ritmo
+
+El flag de retardo de `ffuf` está documentado como *"Seconds of `delay` between requests, or a range of random delay. For example `0.1` or `0.1-2.0`"*. <mark style="background: #ADCCFFA6;">Un valor único es un retardo fijo; un rango es un retardo aleatorio dentro de él</mark> — y solo el segundo sirve de evasión, porque un intervalo constante es una firma tan buena como un `User-Agent`.
+
+Tres errores que cuestan el acceso:
+
+| Error | Por qué falla | Qué hacer |
+| - | - | - |
+| Subir `-rate` pero dejar `-t 40` | <mark style="background: #FFB8EBA6;">`-rate` limita peticiones por segundo, `-t` limita hilos concurrentes</mark>. Con 40 hilos llegan 40 conexiones a la vez aunque el total por segundo sea bajo: el pico es lo que dispara la defensa | Bajar los dos: `-rate 30 -t 5` |
+| Poner retardo fijo | El patrón perfectamente regular es más detectable que el volumen | Rango: `-p 0.1-1.5` |
+| Reintentar al primer `429` | Reintentar inmediatamente es la señal de bot por excelencia y suele escalar de `429` a baneo | Parar, esperar, y leer `Retry-After` si viene |
+
+> [!important]+ Lee la respuesta antes de reaccionar
+> La cabecera `Retry-After` existe precisamente para esto, y muchos rate limiters la envían. <mark style="background: #8000E1A6;">Respetarla no es cortesía: es lo que evita que un límite temporal se convierta en un bloqueo persistente</mark>.
+> ```shell-session
+> $ curl -sI https://target.htb/api/users | grep -iE 'retry-after|ratelimit|x-rate'
+> retry-after: 60
+> x-ratelimit-limit: 100
+> x-ratelimit-remaining: 0
+> ```
+> Las cabeceras `X-RateLimit-*` son aún mejores: te dicen el presupuesto **antes** de agotarlo, así que puedes calcular el `-rate` en lugar de descubrirlo a base de baneos.
 
 # Rotación: IP, User-Agent y cabeceras
 

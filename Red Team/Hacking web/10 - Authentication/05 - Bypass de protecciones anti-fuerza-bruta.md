@@ -10,7 +10,7 @@ Nota siguiente: "[[06 - Credenciales por defecto]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
 
-Toda la fuerza bruta de las notas anteriores choca con dos defensas: **rate limiting** y **CAPTCHA**. Ambas se implementan mal con frecuencia. El catálogo completo de evasión vive en [[05 - Defensas y evasión|Brute Forcing]]; aquí están los dos fallos clásicos en el contexto de autenticación, con sus instancias reales.
+Toda la fuerza bruta de las notas anteriores choca con dos defensas: **rate limiting** y **CAPTCHA**. Ambas se implementan mal con frecuencia. El catálogo completo de evasión vive en [[07 - Defensas anti-fuerza-bruta|Brute Forcing]]; aquí están los dos fallos clásicos en el contexto de autenticación, con sus instancias reales.
 
 # Rate limiting confiado en cabeceras
 
@@ -23,7 +23,7 @@ POST /login HTTP/1.1
 X-Forwarded-For: 13.37.4.2      ← un valor distinto por intento
 ```
 
-Es un fallo real y recurrente: [CVE-2020-35590](https://nvd.nist.gov/vuln/detail/CVE-2020-35590) —en el plugin **Limit Login Attempts Reloaded** (< 2.17.4) de WordPress, no en el core— es exactamente esto. Otras variantes (doble `X-Forwarded-For`, `X-Real-IP`, race conditions, variación de endpoint) y la rotación real de IP con `fireprox`, en [[05 - Defensas y evasión|el catálogo de Brute Forcing]].
+Es un fallo real y recurrente: [CVE-2020-35590](https://nvd.nist.gov/vuln/detail/CVE-2020-35590) —en el plugin **Limit Login Attempts Reloaded** (< 2.17.4) de WordPress, no en el core— es exactamente esto. Otras variantes (doble `X-Forwarded-For`, `X-Real-IP`, race conditions, variación de endpoint) y la rotación real de IP con `fireprox`, en [[07 - Defensas anti-fuerza-bruta|el catálogo de Brute Forcing]].
 
 # CAPTCHA: cuándo no sirve de nada
 
@@ -49,4 +49,4 @@ La tercera defensa clásica es el **account lockout**: bloquear la cuenta tras N
 > [!info]+ Fuentes
 > - [PortSwigger — Bypassing brute-force protection](https://portswigger.net/web-security/authentication/password-based)
 > - [CVE-2020-35590 — plugin *Limit Login Attempts Reloaded* (WordPress), X-Forwarded-For rate limit bypass](https://nvd.nist.gov/vuln/detail/CVE-2020-35590)
-> - Catálogo de evasión: [[05 - Defensas y evasión]]
+> - Catálogo de evasión: [[07 - Defensas anti-fuerza-bruta]]

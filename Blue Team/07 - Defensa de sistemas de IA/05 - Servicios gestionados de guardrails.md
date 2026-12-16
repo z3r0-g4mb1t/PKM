@@ -14,7 +14,7 @@ Area: "[[Defensa de IA.base|Defensa de IA]]"
 
 La tercera vía, después de implementar a mano y de usar librería, es delegar la validación en un **servicio externo**. Se paga por uso y por latencia de red, y a cambio no hay que mantener modelos, actualizar taxonomías ni provisionar cómputo. `Model Armor` de Google Cloud es el ejemplo del módulo; AWS Bedrock Guardrails y Azure AI Content Safety ocupan el mismo espacio en sus respectivas nubes.
 
-![Diagrama del flujo de Model Armor: el usuario envía el prompt a la aplicación, que lo inspecciona y sanea antes de pasarlo al LLM; la respuesta se inspecciona de nuevo antes de devolverla](https://academy.hackthebox.com/storage/modules/307/diag1.png)
+![Diagrama del flujo de Model Armor: el usuario envía el prompt a la aplicación, que lo inspecciona y sanea antes de pasarlo al LLM; la respuesta se inspecciona de nuevo antes de devolverla](03 - Archivos/Images/IA-Defensa/diag1.png)
 
 El flujo tiene **dos puntos de inspección**: la aplicación manda el prompt al servicio, recibe una versión saneada, la pasa al LLM, y repite el proceso con la respuesta antes de devolverla al usuario.
 

@@ -65,10 +65,10 @@ Cada sink tiene su defensa correcta; un sanitizer de otra clase es *seguridad te
 2. ¿Hay **ruta alcanzable** desde fuera? (auth, routing, feature flag, código muerto)
 3. ¿Qué transformaciones sufre? (leer **cada** función intermedia)
 4. ¿El saneamiento es **el correcto para este sink**? (no "¿sanea algo?", sino "¿sanea *esto*?")
-5. ¿Es eludible? (encoding, multibyte, doble decode, [[02 - Bypasses básicos - traversal, null byte y encoding|normalización]])
+5. ¿Es eludible? (encoding, multibyte, doble decode, [[02 - Bypasses de filtros - traversal, encoding y normalización|normalización]])
 
 > [!warning]+ Second-order: el taint que duerme
-> El flujo no siempre es una petición: a veces guardas el dato en un sitio (BD, fichero, caché) y el sink está en **otra** petición que lo lee. El [[07 - SQL Injection de segundo orden|SQLi de segundo orden]] y el [[07 - Log Poisoning y envenenamiento de sesiones|log/session poisoning]] son esto. En código, trata también la **lectura de la BD** como una source si lo que hay almacenado pudo escribirlo un usuario.
+> El flujo no siempre es una petición: a veces guardas el dato en un sitio (BD, fichero, caché) y el sink está en **otra** petición que lo lee. El [[07 - SQL Injection de segundo orden|SQLi de segundo orden]] y el [[09 - Log Poisoning y envenenamiento de sesiones|log/session poisoning]] son esto. En código, trata también la **lectura de la BD** como una source si lo que hay almacenado pudo escribirlo un usuario.
 
 > [!info]+ Fuentes
 > - [OWASP — Source & Sink / Data Flow Analysis (Code Review Guide)](https://owasp.org/www-project-code-review-guide/)

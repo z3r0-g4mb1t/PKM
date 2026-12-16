@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/WEP
   - Pentesting/Explotacion
 Descripción: "Cómo el KSA y el PRGA de RC4 convierten IV más clave en keystream, y por qué anteponer el IV público es lo que rompe el cifrado"
-Fecha de actualización: 2026-08-01
+Fecha de actualización: 2026-12-16
 Nota previa: "[[00 - WEP, qué fue y por qué murió]]"
 Nota siguiente: "[[02 - El ICV CRC-32 y su linealidad]]"
 Area: "[[WEP.base|WEP]]"
@@ -11,7 +11,25 @@ Area: "[[WEP.base|WEP]]"
 
 <mark style="background: #ADCCFFA6;">`RC4` es un cifrado de flujo: genera una secuencia pseudoaleatoria —el `keystream`— que se combina con el texto en claro mediante XOR</mark>. Lo diseñó Ron Rivest en 1987 y su virtud fue la simplicidad: cabía en unas decenas de líneas y corría en el hardware de la época. Esa simplicidad es también su límite.
 
-![Flujo del cifrado WEP: el IV de 24 bits y la clave de 40/104 bits forman el seed que entra en RC4 (KSA y PRGA) para producir el keystream, que se XORea con el texto en claro más el CRC-32](https://academy.hackthebox.com/storage/modules/185/Diagrams/wep_1.png)
+```mermaid
+flowchart LR
+    IV["IV · 24 bits<br/>en claro en la trama"] --> SEED["Seed = IV || clave"]
+    K["Clave WEP<br/>40 o 104 bits"] --> SEED
+    SEED --> KSA["RC4 · KSA<br/>permuta el estado S"]
+    KSA --> PRGA["RC4 · PRGA<br/>genera el keystream"]
+    PRGA --> X(["XOR"])
+    P["Texto en claro<br/>+ ICV CRC-32"] --> X
+    X --> C["Texto cifrado"]
+```
+
+| Pieza | Tamaño | ¿Viaja en claro? |
+| ----- | ------ | ---------------- |
+| **IV** | 24 bits | <mark style="background: #FF5582A6;">**Sí**, en la cabecera</mark> |
+| Clave WEP | 40 o 104 bits | No |
+| Seed de RC4 | 64 o 128 bits | — |
+| Keystream | Tan largo como el texto | No |
+
+<mark style="background: #FFB86CA6;">Los 24 bits del IV son el fallo estructural</mark>: sólo hay 16 777 216 valores posibles, y el estándar no obliga a elegirlos de ninguna forma concreta ni prohíbe repetirlos. Dos tramas con el mismo IV y la misma clave producen el **mismo keystream**, y el XOR de ambos textos cifrados cancela ese keystream.
 
 # Las dos fases
 
@@ -155,3 +173,6 @@ Conviene distinguirlo, porque es la lección transferible: <mark style="backgrou
 Ese último punto tiene remedio conocido: **RC4-drop[n]** descarta los primeros *n* bytes del keystream (típicamente 768 o 3072), donde se concentra el sesgo. WEP no descarta ninguno. TKIP intentó parchearlo mezclando la clave por paquete, y aun así acabó retirado.
 
 La otra mitad del cifrado —el control de integridad que permite modificar paquetes sin la clave— es [[02 - El ICV CRC-32 y su linealidad]].
+
+> [!info]+ Fuentes de esta nota
+> El diseño de RC4 (KSA y PRGA) y su autoría son los descritos por Ron Rivest en 1987; el algoritmo se hizo público en 1994. La estructura de WEP —IV de 24 bits concatenado a la clave de 40 o 104 bits como semilla de RC4, y XOR del keystream con el texto en claro más el ICV— es la definida en **IEEE 802.11-1997, cláusula 8.2**. El tamaño del espacio de IV (2²⁴ = 16 777 216) es aritmética directa sobre esos 24 bits.

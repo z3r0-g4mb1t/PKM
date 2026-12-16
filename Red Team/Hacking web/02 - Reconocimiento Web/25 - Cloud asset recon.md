@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Recon
-Descripción: "El recon de DNS, subdominios y vhosts mapea lo que la organización publica por nombre, pero deja fuera buena parte de la superficie moderna: los activos alojados en la nube…"
-Fecha de actualización: 2026-06-13
+Descripción: "La superficie cloud que no cuelga de ningún subdominio: buckets, URLs prefirmadas y por qué el ASN engaña cuando el objetivo vive en AWS"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[24 - Fuzzing de APIs]]"
 Nota siguiente: "[[26 - Escaneo dirigido con nuclei]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -43,6 +43,26 @@ Confirmado un bucket, lo que cuenta es el **permiso**:
 - **Lectura** de objetos → descargas el contenido aunque no puedas listar (si conoces nombres).
 - <mark style="background: #FFB86CA6;">**Escritura** pública (`WRITE`)</mark> → el hallazgo más crítico: si el bucket sirve contenido del sitio (JS, imágenes), subir un fichero malicioso puede derivar en **XSS almacenado o RCE** sobre los usuarios de la web. Súbelo solo si el programa lo permite y con un PoC inocuo.
 
+# Qué ha cambiado, y dónde está hoy el hallazgo
+
+El bucket abierto de manual sigue existiendo, pero es menos frecuente de lo que sugieren las guías. La documentación de AWS afirma hoy que *"By default, new buckets, access points, and objects don't allow public access"*, así que el hallazgo rara vez viene de crear mal un bucket nuevo: viene del **legado** y de la **configuración activa**.
+
+Y hay una frase de la propia documentación que conviene tener presente porque define la forma del fallo:
+
+> *"Block public access settings don't alter existing policies or ACLs. Therefore, removing a block public access setting causes a bucket or object with a public policy or ACL to again be publicly accessible."*
+
+<mark style="background: #FF5582A6;">El bloqueo es una compuerta, no un arreglo</mark>: la política permisiva sigue debajo, intacta. Un bucket "protegido" por Block Public Access puede volverse público en cuanto alguien desactiva ese ajuste para depurar algo — y nadie lo revisa después. Es la razón de que merezca la pena re-comprobar un bucket que ya diste por cerrado semanas atrás.
+
+Tres superficies que rinden más que el barrido de nombres:
+
+| Superficie | Qué buscar | Dónde aparece |
+| - | - | - |
+| **URLs prefirmadas** | Caducidad larguísima, parámetros no firmados, `X-Amz-SignedHeaders=host` a secas | En el HTML, en el JS y en respuestas de la API |
+| **Política de bucket permisiva** | `"Principal": "*"` con `s3:GetObject` sobre `arn:…/*`, o condiciones que no acotan nada | Legible si el bucket expone `?policy` o vía un SSRF a la API de control |
+| **Credenciales en artefactos** | Claves en un bundle de JS, en un `.env` servido, en un backup | [[29 - Recon de JavaScript]] y [[13 - Web Archives]] |
+
+<mark style="background: #8000E1A6;">La URL prefirmada es la que más se pasa por alto</mark>: es un enlace que concede acceso a un objeto privado y que a menudo acaba en un correo, un ticket o el HTML de una página pública. Si la caducidad es de días o años, es equivalente a un bucket abierto para ese objeto, y basta encontrarla en un `wayback` para demostrarlo.
+
 # Recon por organización: ASN, Shodan y Censys
 
 Más allá de los buckets, conviene mapear toda la huella cloud de la org:
@@ -61,6 +81,7 @@ Más allá de los buckets, conviene mapear toda la huella cloud de la org:
 > [!info]+ Fuentes y herramientas
 > - [cloud_enum](https://github.com/initstring/cloud_enum) · [S3Scanner](https://github.com/sa7mon/S3Scanner) · [grayhatwarfare](https://buckets.grayhatwarfare.com/)
 > - [asnmap](https://github.com/projectdiscovery/asnmap) (ProjectDiscovery) · [Shodan](https://www.shodan.io/) · [Censys](https://search.censys.io/)
-> - [HackTricks Cloud](https://cloud.hacktricks.xyz/) — metodología por proveedor.
+> - [AWS — Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) (el bloqueo no altera políticas ni ACL existentes) y [Controlling ownership of objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html)
+> - [HackTricks Cloud](https://cloud.hacktricks.xyz/) — metodología por proveedor
 
 Con la superficie completa mapeada —DNS, subdominios, vhosts, APIs y ahora activos cloud—, el paso natural es **escanearla** en busca de vulnerabilidades conocidas de forma dirigida: [[26 - Escaneo dirigido con nuclei]].

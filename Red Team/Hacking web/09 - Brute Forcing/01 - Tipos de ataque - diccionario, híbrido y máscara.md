@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Brute-Forcing
-Descripción: "La taxonomía conceptual se traduce en tres técnicas que de verdad usas contra un login: diccionario (el caballo de batalla), híbrido (diccionario mutado) y máscara (brute force…"
-Fecha de actualización: 2026-06-23
+Descripción: "Las tres técnicas que de verdad usas contra un login y cómo cada una recorta el espacio de búsqueda antes de atacar"
+Fecha de actualización: 2026-12-10
 Nota previa: "[[00 - Introducción al brute forcing]]"
-Nota siguiente: "[[02 - Hydra]]"
+Nota siguiente: "[[02 - Generación de wordlists]]"
 Area: "[[Brute Forcing.base|Brute Forcing]]"
 ---
 
@@ -26,7 +26,7 @@ Wordlists de referencia para login web (vienen en Kali/Parrot o se sacan de [Sec
 | `top-usernames-shortlist.txt`               | Usuarios más comunes                        | Fase de [[01 - Enumeración de usuarios]] |
 | `Default-Credentials/default-passwords.txt` | `user:pass` de fábrica                      | [[06 - Credenciales por defecto]]        |
 
-<mark style="background: #FF5582A6;">La wordlist genérica es el plan B; la que de verdad rompe cuentas es la dirigida.</mark> En un engagement, construyes la lista con lo recolectado en [[00 - Reconocimiento web|recon]]: nombre de la empresa y variantes, nombres de empleados, jerga del sector, año en curso. Eso se cubre en [[04 - Generación de wordlists]].
+<mark style="background: #FF5582A6;">La wordlist genérica es el plan B; la que de verdad rompe cuentas es la dirigida.</mark> En un engagement, construyes la lista con lo recolectado en [[00 - Reconocimiento web|recon]]: nombre de la empresa y variantes, nombres de empleados, jerga del sector, año en curso. Eso se cubre en [[02 - Generación de wordlists]].
 
 También está la posibilidad de usar <mark style="background: #FFB86CA6;">`Python` para lanzar el ataque de fuerza bruta</mark> usando una *wordlist*:
 ```Python
@@ -80,15 +80,9 @@ $ grep -E '^.{8,}$' darkweb2017_top-10000.txt | grep -E '[A-Z]' | grep -E '[a-z]
 $ wc -l policy.txt
 89 policy.txt
 ```
-Respecto al `regex`: 
-- La expresión regular `^.{8,}$` actúa como un filtro, asegurando que <mark style="background: #FFB8EBA6;">solo las contraseñas que contienen al menos 8 caracteres</mark> pasen.
-- La expresión regular `[A-Z]` asegura que <mark style="background: #FFB8EBA6;">cualquier contraseña que no tenga una letra mayúscula sea descartada</mark>.
-- La expresión regular `[a-z]` sirve como filtro, <mark style="background: #FFB8EBA6;">conservando solo las contraseñas que incluyen al menos una letra minúscula</mark>.
-- La expresión regular `[0-9]` actúa como filtro, asegurando que las <mark style="background: #FFB8EBA6;">contraseñas que contienen al menos un dígito numérico se conserven</mark>.
+Cada `grep` encadenado exige una condición de la política: `^.{8,}$` descarta lo que mide menos de 8 caracteres, y `[A-Z]`/`[a-z]`/`[0-9]` exigen al menos una mayúscula, una minúscula y un dígito. <mark style="background: #FF5582A6;">De 10.000 a 89 candidatas</mark>: un ataque mucho más rápido y enfocado, porque todo lo que no cumple la política no puede ser la contraseña.
 
-De 10.000 a 89 candidatas: un <mark style="background: #FF5582A6;">ataque mucho más rápido y enfocado</mark>.
-
-**La forma moderna — reglas de mutación.** Encadenar `grep` filtra, pero no **genera** variantes nuevas. Para eso, el estándar son las reglas de `hashcat`/`John`, que mutan cada palabra (capitalizar, añadir años, `leet`...) y se pueden volcar a stdout para alimentar a un cracker `online` como [[02 - Hydra|Hydra]] o [[03 - Medusa y alternativas modernas|ffuf]]:
+**La forma moderna — reglas de mutación.** Encadenar `grep` filtra, pero no **genera** variantes nuevas. Para eso, el estándar son las reglas de `hashcat`/`John`, que mutan cada palabra (capitalizar, añadir años, `leet`...) y se pueden volcar a stdout para alimentar a un cracker `online` como [[03 - Hydra|Hydra]] o [[05 - ffuf y Burp Intruder para login|ffuf]]:
 
 ```shell-session
 $ hashcat --stdout rockyou.txt -r /usr/share/hashcat/rules/best64.rule > mutated.txt
@@ -112,7 +106,7 @@ Cuando conoces el **formato** exacto (p. ej. "Nombre + 2 dígitos" o el patrón 
 $ hashcat -a 3 -1 ?u?l 'Company?1?l?l?d?d?d' --stdout > masked.txt
 ```
 
-<mark style="background: #8000E1A6;">La máscara es brute force "con plantilla"</mark>: conocer la política convierte un espacio inabordable en uno recorrible. Generación de patrones y wordlists a medida con `crunch`, `CeWL` y compañía, en [[04 - Generación de wordlists]].
+<mark style="background: #8000E1A6;">La máscara es brute force "con plantilla"</mark>: conocer la política convierte un espacio inabordable en uno recorrible. Generación de patrones y wordlists a medida con `crunch`, `CeWL` y compañía, en [[02 - Generación de wordlists]].
 
 > [!info]+ Fuentes
 > - [SecLists — Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords) (wordlists)

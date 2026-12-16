@@ -19,7 +19,7 @@ Tres pasos:
 2. **Archiving**: cada captura se almacena asociada a una fecha y hora, creando una instantánea histórica. La frecuencia depende de la popularidad y el ritmo de cambio del sitio —desde varias veces al día hasta unas pocas capturas en años—.
 3. **Accessing**: introduces una URL y eliges una fecha para ver cómo lucía el sitio en ese momento.
 
-![Flujo de la Wayback Machine: Crawling → Archiving → Accessing](https://academy.hackthebox.com/storage/modules/144/ig_webarchives_1.png)
+![Flujo de la Wayback Machine: Crawling → Archiving → Accessing](03 - Archivos/Images/Web-Pentesting/Reconocimiento/ig_webarchives_1.png)
 
 No archiva todo: prioriza sitios de valor cultural, histórico o de investigación, y los dueños pueden pedir exclusión (sin garantía).
 

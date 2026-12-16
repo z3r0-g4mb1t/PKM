@@ -4,7 +4,7 @@ tags:
   - Tipo/Introduccion
   - Pentesting/Explotacion
 Descripción: "El framework de phishing inalámbrico: escenarios, interfaces necesarias y la opción que evita recoger contraseñas inventadas"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: 
 Nota siguiente: "[[01 - Escenarios y opciones de Wifiphisher]]"
 Area: "[[Wifiphisher.base|Wifiphisher]]"
@@ -85,9 +85,10 @@ $ sudo systemctl restart NetworkManager systemd-resolved
 
 | Herramienta | Cuándo |
 | ----------- | ------ |
-| **`airgeddon`** | Muy activa (jul-2026). Menú unificado y más mantenida |
-| **`Fluxion`** | Activa (jul-2026). Especializada en portal + validación de handshake |
-| `wifipumpkin3` | Estancada (ene-2024). Framework MITM más general |
+| **`airgeddon`** | **v12.10** (2026-11-12). Menú unificado y la mejor mantenida |
+| **`Fluxion`** | **v6.39** (2026-11-06). Portal + validación de handshake |
+| `wifipumpkin3` | Estancada: v1.1.7 (nov-2023), último push ene-2024 |
 | **`EAPHammer`** | Cuando el objetivo es 802.1X, no PSK |
+| **`berate_ap`** | Cuando se quiere un AP hostil guionizable, sin menú |
 
-Para un engagement en 2026, `airgeddon` es la opción por defecto por mantenimiento; `wifiphisher` conserva la ventaja de sus plantillas y de la validación por handshake integrada.
+Para un engagement en 2026, `airgeddon` es la opción por defecto por mantenimiento; `wifiphisher` conserva la ventaja de sus plantillas y de la validación por handshake integrada. La comparativa completa, con lo que cada framework monta por dentro y cuáles sobreviven a PMF, está en [[04 - Frameworks automatizados y cuál usar]].

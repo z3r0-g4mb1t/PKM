@@ -37,7 +37,7 @@ Sobre optimizadores conviene actualizar la lista habitual: `SGD` y `Adam` siguen
 
 Es la unidad mínima y el mejor sitio para ver la mecánica sin ruido.
 
-![Diagrama de un perceptrón: entradas x1..xn con pesos, sumatorio, sesgo y función de activación](https://academy.hackthebox.com/storage/modules/290/02%20-%20Perceptrons_0.png)
+![Diagrama de un perceptrón: entradas x1..xn con pesos, sumatorio, sesgo y función de activación](03 - Archivos/Images/Machine-Learning/Deep-Learning/02 - Perceptrons_0.png)
 
 - **Entradas** `x₁ … xₙ` — las features.
 - **Pesos** `w₁ … wₙ` — la importancia de cada entrada. Pueden ser negativos.

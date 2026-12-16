@@ -4,7 +4,7 @@ tags:
   - Seguridad/Contraseñas
   - Tipo/Introduccion
 Descripción: "Qué hace cada binario de hcxdumptool y hcxtools, el flujo canónico de captura a hash y por qué sustituyó a media suite Aircrack-ng"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: 
 Nota siguiente: "[[01 - hcxdumptool]]"
 Area: "[[hcxtools.base|hcxtools]]"
@@ -16,8 +16,8 @@ Son **dos repositorios separados** que se usan juntos:
 
 | Repositorio | Versión | Qué aporta |
 | ----------- | ------- | ---------- |
-| [`ZerBea/hcxdumptool`](https://github.com/ZerBea/hcxdumptool) | **7.1.2** (feb-2026) | Captura y ataque en el aire |
-| [`ZerBea/hcxtools`](https://github.com/ZerBea/hcxtools) | **7.1.2** (feb-2026) | Todo el procesado posterior |
+| [`ZerBea/hcxdumptool`](https://github.com/ZerBea/hcxdumptool) | **8.1.0** (2026-11-30) | Captura y ataque en el aire |
+| [`ZerBea/hcxtools`](https://github.com/ZerBea/hcxtools) | **8.1.0** (2026-11-30) | Todo el procesado posterior |
 
 # El flujo canónico
 
@@ -47,7 +47,7 @@ graph LR
 | `hcxhash2cap` | Camino inverso: de hash a `pcapng` |
 | `hcxwltool` | Manipulación de wordlists |
 | `hcxpottool` | Procesa ficheros *potfile* |
-| `whoismac` | Consulta el fabricante de una MAC |
+| ~~`whoismac`~~ | **Retirada en `hcxtools` 8.1.0** (2026-11-29). Usar `hcxhashtool --show-vendor=<MAC>` |
 | `wlancap2wpasec` | Sube capturas a `wpa-sec.stanev.org` |
 
 # Por qué desplazó a la suite clásica

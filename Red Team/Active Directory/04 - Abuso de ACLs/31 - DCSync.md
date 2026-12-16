@@ -32,11 +32,11 @@ Desde un **Beacon** de C2 el DCSync es de primera clase (`dcsync DOMINIO usuario
 
 # El botín
 
-- El hash de **`krbtgt`** → <mark style="background: #8000E1A6;">Golden Ticket</mark>: forjar TGT arbitrarios y persistir como cualquiera (ver [[14 - Pass the Ticket (PtT)]]). Por qué el hash de krbtgt permite forjar tickets con cualquier PAC está en [[03 - Kerberos por dentro]].
-- El hash de **`administrator`** → Pass-the-Hash inmediato ([[13 - Pass the Hash (PtH)]]).
+- El hash de **`krbtgt`** → <mark style="background: #8000E1A6;">Golden Ticket</mark>: forjar TGT arbitrarios y persistir como cualquiera (ver [[16 - Pass the Ticket (PtT)]]). Por qué el hash de krbtgt permite forjar tickets con cualquier PAC está en [[03 - Kerberos por dentro]].
+- El hash de **`administrator`** → Pass-the-Hash inmediato ([[15 - Pass the Hash (PtH)]]).
 - **Todos** los hashes → compromiso total y material para *cracking* offline.
 
-Es, en la práctica, el equivalente "en caliente" de volcar el [[09 - Ataque a Active Directory y NTDS.dit|NTDS.dit]] — mismo botín, sin apagar el DC ni copiar el fichero.
+Es, en la práctica, el equivalente "en caliente" de volcar el [[11 - Ataque a Active Directory y NTDS.dit|NTDS.dit]] — mismo botín, sin apagar el DC ni copiar el fichero.
 
 > [!warning]+ Detección
 > DCSync genera el evento `4662` (operación sobre un objeto) con el GUID de replicación —si la SACL de auditoría del objeto dominio está activa—, <mark style="background: #FFB86CA6;">y lo delator es el origen</mark>: una petición de replicación desde algo que **no es un DC** es anómala por definición. `Microsoft Defender for Identity` la detecta con alta fiabilidad. No hay "DCSync sigiloso"; se compensa con el momento y el contexto. Detalle en [[64 - Detección y evasión en AD]].

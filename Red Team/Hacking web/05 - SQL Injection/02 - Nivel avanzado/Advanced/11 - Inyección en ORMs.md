@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - SQLi
   - Pentesting/Explotacion
-Descripción: "La prevención concluye que parametrizar separa código y datos y elimina la SQLi"
-Fecha de actualización: 2026-06-13
+Descripción: "Dónde reaparece la SQLi pese al ORM: métodos raw, inyección HQL/JPQL, operator injection y los identificadores que ningún ORM parametriza"
+Fecha de actualización: 2026-12-10
 Nota previa: "[[10 - Prevención de SQL Injection]]"
-Nota siguiente:
+Nota siguiente: "[[12 - SQLi en APIs, JSON y GraphQL]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
 
@@ -80,4 +80,4 @@ Aunque uses el ORM correctamente, <mark style="background: #FFB8EBA6;">ningún O
 > - [PortSwigger — SQL injection](https://portswigger.net/web-security/sql-injection) · [OWASP — SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
 > - [PayloadsAllTheThings — HQL injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection) · docs de seguridad de Django (`raw()`/`extra()`), Sequelize (`Op`) y Prisma (`$queryRawUnsafe`).
 
-La inyección en ORMs cierra el panorama de SQLi moderna: la vulnerabilidad clásica vive ahora escondida bajo capas de abstracción que se asumen seguras. El siguiente territorio de inyección sin SQL es la [[01 - Introducción a la NoSQL injection|NoSQL injection]], que comparte la lógica de operator injection vista aquí.
+La inyección en ORMs es parte del panorama de SQLi moderna: la vulnerabilidad clásica vive ahora escondida bajo capas de abstracción que se asumen seguras. El mismo desplazamiento se ve en las APIs, donde la entrada llega por rutas (JSON, GraphQL) que escapan a la validación del formulario clásico: [[12 - SQLi en APIs, JSON y GraphQL]]. Y la lógica de operator injection vista aquí es exactamente la de la [[01 - Introducción a la NoSQL injection|NoSQL injection]].

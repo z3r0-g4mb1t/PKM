@@ -77,7 +77,7 @@ La firma se calcula sobre `header.payload` con una clave secreta y el algoritmo 
 - **Stateful** (sesión clásica): el cliente manda un identificador opaco; el servidor busca los datos asociados en su almacén. El servidor guarda el estado.
 - **Stateless** (JWT): el token **contiene** los datos del usuario en sus claims. Tras verificar la firma, el servidor los lee sin tocar la base de datos.
 
-![Autenticación stateless: el cliente envía un token criptográficamente protegido que contiene su nombre, email y expiración; el servidor lo verifica y confía en los datos.](https://academy.hackthebox.com/storage/modules/259/Diagram6.png)
+![Autenticación stateless: el cliente envía un token criptográficamente protegido que contiene su nombre, email y expiración; el servidor lo verifica y confía en los datos.](03 - Archivos/Images/Web-Pentesting/Authentication/Diagram6.png)
 
 <mark style="background: #FFB8EBA6;">Esa es la ventaja —y el riesgo—</mark>: el servidor confía en los claims firmados sin consultar nada. Consecuencia ofensiva: <mark style="background: #FFB86CA6;">un JWT robado es válido hasta su `exp` **aunque la víctima cierre sesión**</mark> — sin estado en el servidor no hay revocación (las defensas, como una denylist de `jti` o refresh tokens cortos, reintroducen estado). Si logras que acepte un token con la firma rota o forjada, le haces creer cualquier identidad. Todo el resto del sub-tema ataca esa verificación, empezando por el caso más simple: que [[02 - Ataques a la verificación de firma JWT|no la compruebe en absoluto]].
 

@@ -79,7 +79,7 @@ Como mínimo, para escuchar pasivamente, necesitamos estar conectados al segment
 
 ## Flujo de trabajo de NTA
 El análisis del tráfico no es una ciencia exacta. NTA puede ser un proceso muy dinámico y no es un bucle directo. Está muy influenciado por lo que buscamos (errores de red versus acciones maliciosas) y dónde tenemos visibilidad de nuestra red. La realización de análisis de tráfico puede reducirse a unos pocos inquilinos básicos.
-![Diagrama de ciclo que muestra cuatro pasos: 1. Ingerir tráfico, 2. Reducir el ruido mediante filtrado, 3. Analizar y explorar, 4. Detectar y alertar.](https://academy.hackthebox.com/storage/modules/81/workflow.png)
+![Diagrama de ciclo que muestra cuatro pasos: 1. Ingerir tráfico, 2. Reducir el ruido mediante filtrado, 3. Analizar y explorar, 4. Detectar y alertar.](03 - Archivos/Images/Analisis-de-red/workflow.png)
 ### 1. Ingerir tráfico
 Una vez que hayamos decidido nuestra ubicación, comencemos a capturar el tráfico. Utilice filtros de captura si ya tenemos una idea de lo que estamos buscando.
 

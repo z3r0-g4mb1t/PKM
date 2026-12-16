@@ -47,7 +47,7 @@ $ ./username-anarchy --recognise cindy.walker
 $ ./username-anarchy --input-file nombres.txt --select-format first.last > usuarios.txt
 ```
 
-La herramienta va por la **v0.6 (sep-2024)** y sigue siendo la referencia. El resto de la generación de usuarios —fuentes OSINT, metadatos de documentos— está en [[04 - Generación de wordlists]] y no se repite aquí.
+La herramienta va por la **v0.6 (sep-2024)** y sigue siendo la referencia. El resto de la generación de usuarios —fuentes OSINT, metadatos de documentos— está en [[02 - Generación de wordlists]] y no se repite aquí.
 
 # Fuerza bruta online: por qué casi nunca
 
@@ -57,7 +57,7 @@ HTB propone `air-hammer` para probar usuarios y contraseñas contra el AP real. 
 2. **Registro total.** El RADIUS deja un `Access-Reject` por intento, con usuario, MAC y hora. Es el evento más fácil de alertar que existe en una red inalámbrica.
 3. **La herramienta está muerta.** `air-hammer` no tiene ninguna versión publicada, su último cambio es de junio de 2024 y <mark style="background: #FF5582A6;">HTB la ejecuta con `python2`</mark>, un intérprete sin soporte desde enero de 2020.
 
-Sigue habiendo un caso legítimo: **password spraying muy acotado**, una o dos contraseñas plausibles (`Empresa2026!`, la estacional) contra una lista de usuarios, respetando el umbral de bloqueo y la ventana de reintentos del dominio. Eso es un ataque quirúrgico y defendible; recorrer un diccionario no lo es. La disciplina completa está en [[04 - Password spraying, stuffing y defaults]].
+Sigue habiendo un caso legítimo: **password spraying muy acotado**, una o dos contraseñas plausibles (`Empresa2026!`, la estacional) contra una lista de usuarios, respetando el umbral de bloqueo y la ventana de reintentos del dominio. Eso es un ataque quirúrgico y defendible; recorrer un diccionario no lo es. La disciplina completa está en [[06 - Password spraying, stuffing y defaults]].
 
 # La vía correcta: capturar el reto y crackearlo offline
 

@@ -47,8 +47,8 @@ Aquí está el trabajo de verdad. Para que tu JA3/JA4 parezca el de un navegador
 La regla: si el objetivo está tras Cloudflare/Akamai y recibes `403` pese a un UA perfecto, sospecha del JA3 y enruta por uno de estos.
 
 ## Ritmo, IP y alcance
-- **Throttling y jitter**: baja la velocidad del scanner/[[08 - Fuzzing web - Burp Intruder y ZAP Fuzzer|Intruder]] (resource pools), evita `-t` alto. El sigilo lento gana al barrido agresivo — misma lógica que en [[05 - Defensas y evasión|el brute forcing]].
-- **Rotación de IP**: un *upstream SOCKS* o cadena de proxies reparte el origen; `fireprox` para rotar (con el [[05 - Defensas y evasión|caveat de AWS]]). Útil cuando el control es por IP.
+- **Throttling y jitter**: baja la velocidad del scanner/[[08 - Fuzzing web - Burp Intruder y ZAP Fuzzer|Intruder]] (resource pools), evita `-t` alto. El sigilo lento gana al barrido agresivo — misma lógica que en [[07 - Defensas anti-fuerza-bruta|el brute forcing]].
+- **Rotación de IP**: un *upstream SOCKS* o cadena de proxies reparte el origen; `fireprox` para rotar (con el [[07 - Defensas anti-fuerza-bruta|caveat de AWS]]). Útil cuando el control es por IP.
 - **OOB propio**: usa `interactsh` self-hosted o un dominio tuyo en vez de `oastify.com` para los callbacks.
 - **Scope disciplinado**: excluye `/logout` y endpoints destructivos del [[09 - Escáner de vulnerabilidades - Burp y ZAP Scanner|scope]]; **nunca** lances un active scan contra producción sin autorización — es ruidoso y potencialmente dañino.
 

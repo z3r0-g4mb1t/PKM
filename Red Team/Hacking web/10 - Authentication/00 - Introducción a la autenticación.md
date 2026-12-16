@@ -15,7 +15,7 @@ Area: "[[Authentication.base|Authentication]]"
 
 No confundir con la **autorización**, que decide *qué* puede hacer una identidad ya verificada. La autenticación ocurre antes y responde a "¿eres tú?"; la autorización responde a "¿puedes hacer esto?". Saltarse la primera ([[08 - Bypass de autenticación - acceso directo|bypass de autenticación]]) y saltarse la segunda ([[06 - Introducción a IDOR|IDOR]]) son fallos distintos con notas distintas.
 
-![Comparativa autenticación vs. autorización: la autenticación verifica identidad con credenciales y ocurre primero; la autorización determina acceso según políticas y ocurre después.](https://academy.hackthebox.com/storage/modules/269/auth_vs_auth.png)
+![Comparativa autenticación vs. autorización: la autenticación verifica identidad con credenciales y ocurre primero; la autorización determina acceso según políticas y ocurre después.](03 - Archivos/Images/Web-Pentesting/Authentication/auth_vs_auth.png)
 
 # Los tres factores
 

@@ -62,7 +62,7 @@ Lo que se lleva al informe, como anexo:
 > [!important]+ Contar bien lo crackeado
 > hashcat puede reportar tres contraseñas recuperadas de las cuales dos sean el hash vacío `31d6cfe0d16ae931b73c59d7e0c089c0` de cuentas deshabilitadas (`Guest`, `DefaultAccount`). <mark style="background: #FF5582A6;">Incluirlas infla la cifra y desacredita el informe</mark> en cuanto el cliente lo revise. Se filtran las cuentas deshabilitadas y las de servicio antes de calcular porcentajes.
 
-La lista de cuentas que **comparten hash** merece su propio apartado: dos cuentas con el mismo NT hash son la misma contraseña, y un par `jsmith` / `jsmith_adm` idéntico es un hallazgo de primer orden aunque ninguna se craquee — porque el hash sirve igual para [[13 - Pass the Hash (PtH)|Pass the Hash]].
+La lista de cuentas que **comparten hash** merece su propio apartado: dos cuentas con el mismo NT hash son la misma contraseña, y un par `jsmith` / `jsmith_adm` idéntico es un hallazgo de primer orden aunque ninguna se craquee — porque el hash sirve igual para [[15 - Pass the Hash (PtH)|Pass the Hash]].
 
 El bucle que multiplica resultados: crackear, analizar los patrones obtenidos, generar máscaras y reglas a partir de ellos, y repetir. Las herramientas están en [[03 - Máscaras y charsets personalizados]].
 

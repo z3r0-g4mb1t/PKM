@@ -27,7 +27,7 @@ Como el login directo es inatacable por phishing, el senior ataca **todo lo dem�
 
 2. **Recuperación de cuenta.** El reset de credenciales suele volver a la [[07 - Reset de contraseña vulnerable|lógica de reset]] clásica: token predecible, host header poisoning, enlace sin expirar. Romper la recuperación salta la passkey por completo.
 
-3. **Registro de passkey sin step-up.** Si un atacante que ya tiene una sesión (vía [[09 - Robo de sesión|XSS]], sesión robada o CSRF) puede **registrar su propia passkey** sin re-autenticación fuerte, se otorga acceso persistente → ATO. Comprueba si `navigator.credentials.create()` exige step-up.
+3. **Registro de passkey sin step-up.** Si un atacante que ya tiene una sesión (vía [[11 - Robo de sesión|XSS]], sesión robada o CSRF) puede **registrar su propia passkey** sin re-autenticación fuerte, se otorga acceso persistente → ATO. Comprueba si `navigator.credentials.create()` exige step-up.
 
 4. **Validación de `rpId`/`origin` en servidor.** El servidor debe verificar que el `origin` y el `rpId` de la aserción son los suyos, el `challenge` es el que emitió (anti-replay), el `type` es correcto y el contador de firmas avanza. Implementaciones caseras que no validan `rpId` o reutilizan `challenge` reintroducen phishing/replay. Bibliotecas serias (`webauthn4j`, `@simplewebauthn/server`, `py_webauthn`) lo hacen bien; las artesanales fallan.
 

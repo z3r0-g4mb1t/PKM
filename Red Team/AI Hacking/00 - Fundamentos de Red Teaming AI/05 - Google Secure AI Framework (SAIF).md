@@ -84,7 +84,7 @@ El `Risk Map` de SAIF integra componentes, riesgos y controles en una sola vista
 
 <mark style="background: #8000E1A6;">Esa separación es la más valiosa del marco</mark>: el `data poisoning` se **introduce** en la recolección de datos, se **expone** en la inferencia (meses después y en otro componente), y se **mitiga** en la validación del pipeline de datos. Un equipo que solo audita el punto de exposición nunca encontrará la causa.
 
-![Mapa de riesgos de SAIF mostrando el flujo desde las fuentes de datos hasta la aplicación](https://academy.hackthebox.com/storage/modules/294/saif_riskmap.png)
+![Mapa de riesgos de SAIF mostrando el flujo desde las fuentes de datos hasta la aplicación](03 - Archivos/Images/AI-Hacking/Fundamentos/saif_riskmap.png)
 
 # Cuándo usar SAIF y cuándo OWASP
 

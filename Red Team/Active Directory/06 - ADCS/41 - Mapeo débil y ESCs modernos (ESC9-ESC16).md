@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Post-Explotacion
 Descripción: "Los ESC modernos que atacan cómo el DC mapea un certificado a una cuenta: ESC9/10/16 (quitar el SID para forzar mapeo débil), ESC13 (issuance policy), ESC14/15"
-Fecha de actualización: 2026-11-22
+Fecha de actualización: 2026-12-10
 Nota previa: "[[40 - Escalada por la CA y sus endpoints (ESC6, ESC7, ESC8, ESC11)]]"
 Nota siguiente: "[[42 - Persistencia por ADCS y detección]]"
 Area: "[[AD ADCS.base|ADCS]]"
@@ -78,4 +78,4 @@ $ certipy req -u raj@inlanefreight.local -p pass -ca 'INLANEFREIGHT-CA' -templat
 > **ESC5**: ACL abusable sobre objetos de la PKI en AD (el objeto CA, el contenedor `NTAuthCertificates`, el host de la CA) → control de la PKI por la vía del objeto, no del certificado. **ESC12**: shell en la CA vía YubiHSM mal protegido. **ESC17**: relay NTLM relacionado con WSUS. Ninguno lo detecta Certipy automáticamente; se revisan a mano. El catálogo crece — trata "ESC1-16" como la foto de 2026, no como un número cerrado.
 
 > [!info]+ Fuentes
-> [SpecterOps — ESC9/ESC10 (Certified Pre-Owned 2.0)](https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9), [Jonas Bülow Knudsen — ESC13](https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53), [CVE-2024-49019 / EKUwu — TrustedSec](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc), [Certipy wiki](https://github.com/ly4k/Certipy/wiki). Strong mapping en [[37 - Primer de ADCS]] y [[15 - Pass the Certificate]].
+> [SpecterOps — ESC14](https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9), [Jonas Bülow Knudsen — ESC13](https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53), [CVE-2024-49019 / EKUwu — TrustedSec](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc), ESC9/10/16 y el resto en la [Certipy wiki](https://github.com/ly4k/Certipy/wiki). Strong mapping en [[37 - Primer de ADCS]] y [[17 - Pass the Certificate]].

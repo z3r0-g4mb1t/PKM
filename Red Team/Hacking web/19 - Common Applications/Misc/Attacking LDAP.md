@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - LDAP
   - Pentesting/Explotacion
-Descripción: LDAP es el protocolo para acceder a servicios de directorio (usuarios, grupos, equipos)
+Descripción: "Nota puente: qué es LDAP como superficie de aplicación web y dónde está el tratamiento completo de su inyección"
 Fecha de actualización: 2026-07-16
 Nota previa: "[[Enumeración de tilde en IIS]]"
 Nota siguiente: "[[Vulnerabilidades de Mass Assignment]]"

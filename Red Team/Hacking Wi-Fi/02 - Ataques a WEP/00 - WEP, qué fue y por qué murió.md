@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "Los tres fallos de diseño de WEP —IV de 24 bits, ICV lineal y clave estática— y por qué sigue apareciendo en entornos industriales en 2026"
-Fecha de actualización: 2026-08-01
+Fecha de actualización: 2026-12-16
 Nota previa: 
 Nota siguiente: "[[01 - RC4 y la generación del keystream]]"
 Area: "[[WEP.base|WEP]]"
@@ -76,7 +76,25 @@ WEP admite dos modos de autenticación 802.11, y el que parece más seguro lo es
 
 **Shared Key** — el AP envía 128 bytes de texto de desafío en claro, el cliente los devuelve cifrados y el AP verifica.
 
-![Intercambio de autenticación WEP con clave compartida: petición, desafío, respuesta cifrada y confirmación](https://academy.hackthebox.com/storage/modules/222/Auth_Methods/Wep_process.png)
+```mermaid
+sequenceDiagram
+    participant C as Cliente
+    participant A as AP
+    C->>A: 1 · Authentication Request<br/>(algoritmo = Shared Key, seq 1)
+    A->>C: 2 · Authentication Response<br/>(seq 2, 128 bytes de desafío EN CLARO)
+    C->>A: 3 · Authentication Request<br/>(seq 3, desafío CIFRADO con la clave WEP)
+    A->>C: 4 · Authentication Response<br/>(seq 4, Success)
+    Note over C,A: Quien escuche las tramas 2 y 3 tiene<br/>el claro Y el cifrado del mismo bloque
+```
+
+<mark style="background: #FF5582A6;">Aquí está la ironía del diseño: *Shared Key* es **menos** seguro que *Open System*</mark>. Un observador pasivo que capture el par desafío-respuesta obtiene 128 bytes de texto en claro con su cifrado correspondiente, y el XOR de ambos entrega **128 bytes de keystream** válidos para ese IV.
+
+| Modo | Lo que regala al atacante |
+| ---- | ------------------------- |
+| **Open System** | Nada: no hay desafío que capturar |
+| **Shared Key** | <mark style="background: #FFB86CA6;">128 bytes de keystream por cada autenticación observada</mark> |
+
+Ese keystream basta para inyectar tráfico propio sin conocer la clave —reutilizando el mismo IV— que es la base del ataque de autenticación falsa de `aireplay-ng -1`. Por eso la recomendación histórica frente a WEP era usar *Open System*: el modo que parece más débil lo es menos.
 
 > [!warning]+ Shared Key es peor que Open
 > Un observador del intercambio obtiene el desafío **en claro** y **cifrado**. Ambos juntos revelan directamente 128 bytes de `keystream` válido para ese IV:

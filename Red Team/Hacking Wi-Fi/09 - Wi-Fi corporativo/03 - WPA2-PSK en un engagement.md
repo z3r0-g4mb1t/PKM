@@ -3,13 +3,13 @@ tags:
   - Wi-Fi/WPA
   - Pentesting/Explotacion
 Descripción: "El orden real de ataque a una red WPA2 corporativa: WPS primero, luego PMKID o handshake, y qué reportar cuando nada de eso rompe la clave"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[02 - Redes guest y portales cautivos]]"
 Nota siguiente: "[[04 - Evil twin y portales hostiles]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
 
-Contra una red WPA2-PSK hay cuatro vías, y <mark style="background: #ADCCFFA6;">el orden correcto no es el de dificultad sino el de coste y ruido</mark>: lo que puede resolverse sin molestar a ningún usuario va primero.
+Contra una red WPA2-PSK hay cuatro vías, y <mark style="background: #ADCCFFA6;">el orden correcto no es el de dificultad sino el de coste y ruido</mark>: lo que puede resolverse sin molestar a ningún usuario va primero. El desarrollo técnico de cada rama está en el sub-tema [[00 - Superficie de ataque de WPA y WPA2|Ataques a WPA/WPA2]]; aquí se usa como playbook.
 
 ```mermaid
 graph TD

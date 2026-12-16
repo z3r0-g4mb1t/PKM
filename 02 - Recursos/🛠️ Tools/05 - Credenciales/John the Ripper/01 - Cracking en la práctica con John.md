@@ -30,7 +30,7 @@ $ ssh2john id_rsa > ssh.hash
 $ john --wordlist=rockyou.txt ssh.hash
 ```
 
-Esto es la base de [[02 - Cracking de ficheros y archivos protegidos|cracking de ficheros protegidos]] en el módulo de ataques a contraseñas.
+Esto es la base de [[04 - Cracking de ficheros y archivos protegidos|cracking de ficheros protegidos]] en el módulo de ataques a contraseñas.
 
 # Reglas de mutación
 
@@ -41,7 +41,7 @@ $ john --wordlist=rockyou.txt --rules=Jumbo hashes.txt       # ruleset amplio
 $ john --wordlist=rockyou.txt --rules=Single hashes.txt      # rápido
 ```
 
-Las reglas se definen en `john.conf`; los rulesets `Jumbo` y `KoreLogic` son un enorme multiplicador. El diseño de reglas propias se trata en [[01 - Wordlists y reglas personalizadas]].
+Las reglas se definen en `john.conf`; los rulesets `Jumbo` y `KoreLogic` son un enorme multiplicador. El diseño de reglas propias se trata en [[03 - Wordlists y reglas personalizadas]].
 
 # Formatos que importan en pentest
 
@@ -49,14 +49,14 @@ Los hashes que realmente aparecen en un test de intrusión Windows/Linux:
 
 | **`--format`**    | **Origen**                                                                               |
 | ------------- | ------------------------------------------------------------------------------------ |
-| `nt`          | NTLM — hashes de la [[06 - Ataque a SAM, SYSTEM y SECURITY\|SAM]]                    |
+| `nt`          | NTLM — hashes de la [[08 - Ataque a SAM, SYSTEM y SECURITY\|SAM]]                    |
 | `netntlmv2`   | NetNTLMv2 capturado con Responder                                                    |
 | `krb5tgs`     | Kerberoasting (TGS de servicio)                                                      |
 | `krb5asrep`   | AS-REP Roasting                                                                      |
-| `sha512crypt` | `/etc/shadow` (`$6$`) en [[11 - Autenticación y credential hunting en Linux\|Linux]] |
+| `sha512crypt` | `/etc/shadow` (`$6$`) en [[13 - Autenticación y credential hunting en Linux\|Linux]] |
 | `bcrypt`      | `$2y$` (apps modernas)                                                               |
 
-<mark style="background: #FF5582A6;">`nt`, `netntlmv2` y `krb5tgs`/`krb5asrep` son el pan de cada día de un pentest de AD</mark> — enlazan con la [[05 - Autenticación de Windows - NTLM y Kerberos|autenticación de Windows]].
+<mark style="background: #FF5582A6;">`nt`, `netntlmv2` y `krb5tgs`/`krb5asrep` son el pan de cada día de un pentest de AD</mark> — enlazan con la [[07 - Autenticación de Windows - NTLM y Kerberos|autenticación de Windows]].
 
 # Sesiones, paralelismo y reanudación
 
@@ -69,4 +69,4 @@ $ john --restore=eng1                                  # reanudar tras un corte
 ```
 
 > [!info]+ ¿John o Hashcat aquí?
-> Para los `*2john` y el *single crack*, John es insuperable. Para volúmenes grandes con GPU (miles de NTLM, ataques de máscara), [[00 - Introducción a Hashcat|Hashcat]] es mucho más rápido. En la práctica se usan **los dos**: John para extraer y probar rápido, Hashcat para la fuerza bruta pesada. El arsenal completo, en [[18 - Arsenal de herramientas]] del módulo de contraseñas.
+> Para los `*2john` y el *single crack*, John es insuperable. Para volúmenes grandes con GPU (miles de NTLM, ataques de máscara), [[00 - Introducción a Hashcat|Hashcat]] es mucho más rápido. En la práctica se usan **los dos**: John para extraer y probar rápido, Hashcat para la fuerza bruta pesada. El arsenal completo, en [[21 - Arsenal de herramientas]] del módulo de contraseñas.

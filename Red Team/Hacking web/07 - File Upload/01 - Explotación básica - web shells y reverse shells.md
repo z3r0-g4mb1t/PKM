@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - File-Upload
-Descripción: "El caso más simple de file upload es el que no aplica validación alguna: la app acepta cualquier extensión y contenido por defecto"
-Fecha de actualización: 2026-06-21
+Descripción: "Elegir lenguaje y tipo de payload cuando no hay validación, y por qué la cookie de un web shell PHP casi nunca funciona aunque la documentación diga que sí"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[00 - Introducción a los File Upload Attacks]]"
 Nota siguiente: "[[02 - Bypass de validación en cliente]]"
 Area: "[[File Upload.base|File Upload]]"
@@ -37,13 +37,28 @@ Para confirmar que se ejecuta código antes de subir un shell completo, sube una
 <?php system($_REQUEST['cmd']); ?>
 ```
 
-`$_REQUEST` acepta el parámetro `cmd` por `GET`, `POST` o cookie, así que `shell.php?cmd=id` ejecuta `id`. En **Classic ASP** (IIS legacy, VBScript) el equivalente es:
+`$_REQUEST` recoge el parámetro `cmd` de varias fuentes de entrada, así que `shell.php?cmd=id` ejecuta `id` — con un matiz sobre las cookies que conviene conocer (justo debajo).
+
+En **Classic ASP** (IIS legacy, VBScript) el equivalente es:
 
 ```asp
 <% eval request("cmd") %>
 ```
 
 Ese payload es **Classic ASP**, no ASP.NET — no compila en un `.aspx` moderno (que es C#/VB.NET). Contra un stack .NET real (la mayoría hoy), el web shell va en C#/VB.NET: lo práctico es usar **Antak** (ver abajo) o un `.aspx` con `System.Diagnostics.Process.Start`.
+
+> [!important]+ `$_REQUEST` y las cookies: qué funciona de verdad
+> Se repite que `$_REQUEST` acepta el parámetro por `GET`, `POST` **y cookie**, y la documentación de PHP lo respalda a medias: *"An associative array that by default contains the contents of `$_GET`, `$_POST` and `$_COOKIE`"*. El mecanismo es que `request_order` viene vacío de fábrica y entonces *"If this directive is not set, `variables_order` is used for `$_REQUEST` contents"*, siendo el valor por defecto de `variables_order` **`"EGPCS"`** — la `C` incluye las cookies.
+>
+> Pero la misma página añade la frase que lo cambia todo en un servidor real:
+>
+> > *"Note that the default distribution php.ini files does not contain the `'C'` for cookies, due to security concerns."*
+>
+> <mark style="background: #FF5582A6;">O sea: el valor compilado por defecto incluye cookies, pero el `php.ini` que distribuye PHP —y que usa casi cualquier instalación— no</mark>. En la práctica `shell.php?cmd=id` funciona y `Cookie: cmd=id` normalmente no.
+>
+> Y de ahí sale un dato útil gratis: <mark style="background: #8000E1A6;">si la vía de la cookie **sí** funciona, el servidor está corriendo sin un `php.ini` distribuido</mark> —configuración mínima o contenedor sin plantilla—, lo que suele venir acompañado de otras directivas en su valor de fábrica. Vale la pena probar `display_errors` y `allow_url_include` a continuación.
+>
+> Para el sigilo, la cookie es el canal preferible cuando funciona: no aparece en el `access.log` del servidor web, mientras que el *query string* sí ([[13 - Telemetría y evasión - antivirus, EDR y disable_functions|telemetría]]). El `POST` es el término medio: tampoco se registra el cuerpo, y funciona siempre.
 
 > [!tip]+ Ver la salida en crudo
 > Con un web shell mínimo en el navegador, usa **source-view** (`CTRL+U`): muestra la salida del comando sin que el HTML la reformatee.
@@ -92,13 +107,14 @@ Tras recibir la shell, estabilízala (`python3 -c 'import pty; pty.spawn("/bin/b
 <mark style="background: #8000E1A6;">La reverse shell es preferible por interactividad, pero depende de que el servidor pueda salir hacia ti.</mark> En redes con egress filtrado (lo normal en producción seria) esa conexión no sale y hay que caer al web shell. Llevar ambos preparados es lo sensato.
 
 > [!warning]+ Gotchas de producción
-> - **`disable_functions`** en `php.ini` (`system`, `exec`, `shell_exec`, `passthru` deshabilitadas) tumba el web shell clásico. Hay bypasses (`proc_open`, FFI, `mail`+`LD_PRELOAD`), pero quedan fuera de este módulo.
+> - **`disable_functions`** en `php.ini` (`system`, `exec`, `shell_exec`, `passthru` deshabilitadas) tumba el web shell clásico. Los bypasses (`proc_open`, `FFI`, `LD_PRELOAD`) y lo que la propia documentación de PHP dice de esta directiva están en [[13 - Telemetría y evasión - antivirus, EDR y disable_functions|telemetría y evasión]].
 > - Los payloads de `msfvenom` por defecto tienen firma conocida: un **EDR** en el servidor los caza. Genera con encoders o usa shells custom.
 > - Si el upload acaba en un **bucket sin ejecución**, ningún shell correrá: replantea hacia XSS/XXE/SSRF.
 
 > [!info]+ Fuentes
 > - [pentestmonkey — php-reverse-shell](https://github.com/pentestmonkey/php-reverse-shell) · [revshells.com](https://www.revshells.com/)
 > - [weevely3](https://github.com/epinna/weevely3) · [p0wny-shell](https://github.com/flozz/p0wny-shell) · [SecLists/Web-Shells](https://github.com/danielmiessler/SecLists/tree/master/Web-Shells)
+> - [PHP — Description of core php.ini directives](https://www.php.net/manual/en/ini.core.php) (`request_order`, `variables_order`) y [`$_REQUEST`](https://www.php.net/manual/en/reserved.variables.request.php)
 > - [PortSwigger — Web shells](https://portswigger.net/web-security/file-upload#how-web-shells-work)
 
 Casi ninguna app real deja la subida sin validación. La defensa más básica —y más fácil de saltar— vive en el navegador: [[02 - Bypass de validación en cliente]].

@@ -61,7 +61,7 @@ Cuando pruebas si un parámetro es vulnerable a SSRF,<mark style="background: #F
 2. Inyectas la dirección de tu servidor en el parámetro sospechoso (ej. `dateserver=http://tu-servidor-oob.com`).
 3. Si en el panel de tu servidor ves entrar una petición HTTP o una consulta DNS proveniente de la dirección IP del objetivo, **la SSRF está 100% confirmada**. El servidor web ha sido coaccionado a realizar la conexión saliente.
 
-<mark style="background: #FFB86CA6;">En un objetivo real, usa `interactsh` o Burp Collaborator en vez de un puerto crudo</mark>: capturan **DNS y HTTP**, y el lookup DNS suele salir aunque el HTTP de egress esté bloqueado —un hit solo-DNS ya confirma la SSRF—. Es el mismo oráculo OOB que en [[01 - Detección de Command Injection|command injection ciega]] o el [[08 - Detección y fuzzing automatizado|RFI ciego]].
+<mark style="background: #FFB86CA6;">En un objetivo real, usa `interactsh` o Burp Collaborator en vez de un puerto crudo</mark>: capturan **DNS y HTTP**, y el lookup DNS suele salir aunque el HTTP de egress esté bloqueado —un hit solo-DNS ya confirma la SSRF—. Es el mismo oráculo OOB que en [[01 - Detección de Command Injection|command injection ciega]] o el [[11 - Detección y fuzzing automatizado|RFI ciego]].
 
 > [!tip] El lookup de DNS suele salir incluso cuando los cortafuegos bloquean el tráfico HTTP saliente. Por eso, registrar una consulta DNS en tu servidor OOB basta para dar el hallazgo por confirmado.
 

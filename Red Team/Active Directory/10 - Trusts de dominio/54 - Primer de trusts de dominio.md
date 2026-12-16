@@ -4,7 +4,7 @@ tags:
   - Windows
   - Pentesting/Enumeracion
 Descripción: "Un *trust* enlaza dos dominios para que los usuarios de uno accedan a recursos del otro: tipos, dirección, transitividad y por qué el bosque es el límite de seguridad"
-Fecha de actualización: 2026-07-21
+Fecha de actualización: 2026-12-10
 Nota previa: "[[53 - Detección y OPSEC de MSSQL y SCCM]]"
 Nota siguiente: "[[55 - Ataque a trust hijo a padre]]"
 Area: "[[AD Trusts de dominio.base|Trusts de dominio]]"
@@ -31,6 +31,17 @@ Un trust se define por dos ejes:
 # Por qué importan
 
 <mark style="background: #FFB86CA6;">El límite de seguridad real en AD es el bosque, no el dominio</mark>. Dentro de un bosque, todos los dominios confían transitivamente entre sí, así que <mark style="background: #8000E1A6;">comprometer un dominio hijo lleva al dominio raíz</mark> (y por tanto a `Enterprise Admins`) — es [[55 - Ataque a trust hijo a padre]]. Entre bosques, un trust mal filtrado puede dejar escalar de una empresa a otra ([[56 - Abuso de trust cross-forest]]).
+
+# Cómo autentica un trust (y de dónde salen los ataques)
+
+El mecanismo explica de golpe los dos ataques que siguen. Al crear un trust, ambos dominios guardan un **Trusted Domain Object (TDO)** y comparten una **clave de confianza** (*trust key*), derivada de una contraseña común que se rota sola (~30 días). Esa clave es, en la práctica, la contraseña de una cuenta `<DOMINIO_CONFIADO>$`.
+
+Cuando pides un recurso al otro lado del trust, tu KDC no puede emitir el TGS directamente (no conoce la clave del servicio remoto): te entrega un **TGT inter-realm** (*referral ticket*) cifrado con la **trust key**, que presentas al KDC del dominio de confianza; este lo descifra con esa misma clave y emite el TGS final. <mark style="background: #8000E1A6;">El referral ticket es el único punto por el que pasa la autenticación entre dominios</mark> — y por tanto el que se ataca.
+
+De aquí salen las dos ideas a retener:
+
+- <mark style="background: #FF5582A6;">Si vuelcas la **trust key**</mark> (DCSync del TDO, `lsadump::trust` en mimikatz, o `secretsdump` que la muestra como `[domain trust]`), puedes **forjar tickets inter-realm** y entrar en el otro dominio sin credenciales allí — un golden ticket que cruza la frontera.
+- El **SID filtering** se aplica justo en este borde inter-realm y decide qué SIDs del PAC sobreviven al cruce. Que esté **desactivado dentro del bosque** (hijo↔padre) es lo que hace trivial el [[55 - Ataque a trust hijo a padre|ataque ExtraSids]]; que esté **activo entre bosques** es lo que obliga a [[56 - Abuso de trust cross-forest]] a usar otras vías.
 
 # Enumeración
 

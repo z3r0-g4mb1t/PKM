@@ -4,7 +4,7 @@ tags:
   - Tipo/Arsenal
   - Pentesting/Explotacion
 Descripción: "Los modos de EAPHammer más allá de 802.1X: portal cautivo y hostil, Karma/MANA, captura de PMKID y el ataque de transición contra WPA3"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[01 - Ataques a WPA-Enterprise con EAPHammer]]"
 Nota siguiente: 
 Area: "[[EAPHammer.base|EAPHammer]]"
@@ -79,10 +79,16 @@ $ sudo ./eaphammer -i wlan1 --transition-ssid CorpWiFi --transition-bssid 9C:9A:
 
 | Opción | Función |
 | ------ | ------- |
-| `--transition-ssid` | SSID de la red en modo transición |
-| `--transition-bssid` | BSSID a suplantar |
+| `--auth owe-transition` | Levanta el par **BSS abierto + BSS OWE oculto** |
+| `--transition-ssid` | SSID del BSS abierto gemelo (`owe_transition_ssid`) |
+| `--transition-bssid` | BSSID del BSS abierto gemelo (`owe_transition_bssid`) |
 
-<mark style="background: #8000E1A6;">Automatiza el downgrade de *Dragonblood*</mark>: levanta un AP que sólo ofrece WPA2 con el mismo SSID y BSSID que uno en modo transición, para que los clientes compatibles con WPA3 se conecten por la vía antigua y entreguen un handshake crackeable. La mecánica completa, el contexto de la investigación y la contramedida `transition_disable` están en [[05 - WPA3 en modo transición y downgrade]].
+> [!danger]+ Esto es **OWE en transición**, no el downgrade de WPA3-SAE
+> Se repite mucho que estas opciones automatizan el downgrade de *Dragonblood*. En el código de EAPHammer están definidas dentro de `owe_transition_group`, su ayuda dice *"Only applicable if --auth owe-transition is used"* y acaban en las directivas `owe_transition_bssid` / `owe_transition_ssid` de `hostapd`. <mark style="background: #FF5582A6;">`--auth` no acepta `sae`</mark>: sus seis valores son `open`, `wpa-psk`, `wpa-eap`, `owe`, `owe-transition` y `owe-psk`.
+>
+> Para el downgrade de WPA3 en modo transición hay que montar un `hostapd` que sólo ofrezca PSK — ver [[05 - WPA3 en modo transición y downgrade]]. Y si lo que se quiere es **degradar** a los clientes de una red OWE, la configuración correcta es `--auth open` **sin** elemento de transición, no `--auth owe-transition`: el razonamiento está en [[10 - OWE en modo transición - el BSSID oculto]].
+
+Lo que `--auth owe-transition` sí hace es **clonar fielmente** un par OWE en transición, con el BSS OWE oculto (`owe_transition_ignore_broadcast_ssid=1`, etiquetado `; cloaking` en su `settings/core/hostapd.ini`). Es útil para interceptar clientes con OWE cuando se quiere que el gemelo cifrado también sea del atacante.
 
 # Configuración persistente
 

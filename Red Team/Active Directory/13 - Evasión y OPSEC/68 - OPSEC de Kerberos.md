@@ -4,8 +4,8 @@ tags:
   - Windows
   - Pentesting/Explotacion
   - Tipo/Deteccion
-Descripción: "Operar con Kerberos sin delatarte: el downgrade a RC4 que te quema, roasting dirigido, encryption types y los eventos 4769/4768 que modela el defensor"
-Fecha de actualización: 2026-11-20
+Descripción: "Operar con Kerberos sin delatarte: downgrade a RC4, roasting dirigido, FAST/armoring, encryption types y los eventos 4769/4768 que modela el defensor"
+Fecha de actualización: 2026-12-10
 Nota previa: "[[67 - Recon y enumeración sigilosa]]"
 Nota siguiente: "[[69 - Forjado de tickets y su detección]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
@@ -41,6 +41,14 @@ El AS-REP roasting ataca cuentas con la **pre-autenticación deshabilitada** ([[
 
 *Overpass-the-hash* (pass-the-key) convierte un hash/clave robado en un TGT legítimo: en vez de reutilizar el NT hash por NTLM (PtH), pides un TGT y operas por Kerberos, que es lo normal en el dominio. <mark style="background: #8000E1A6;">Hacerlo con la **clave AES** (`/aes256`) en vez de con el NT hash (`/rc4`) produce un TGT AES indistinguible de uno legítimo</mark>; hacerlo con el NT hash genera un TGT RC4 anómalo (misma alarma que arriba). Si robaste solo el NT hash y el dominio es AES, esa es una razón para preferir robar/derivar la clave AES cuando puedas.
 
+# FAST / Kerberos armoring: qué cambia (y qué no) para ti
+
+El **FAST** (*Flexible Authentication Secure Tunneling*, RFC 6113), o *Kerberos armoring*, envuelve el intercambio AS en un túnel cifrado con la clave de la **cuenta de máquina** del cliente. Cada vez se ve más en dominios endurecidos (Tier 0, cuentas privilegiadas), y conviene saber qué te toca:
+
+- **Lo que mata**: el esnifado y la manipulación del AS-REQ/AS-REP. En un dominio con FAST *exigido*, una petición AS **sin armar** —lo que mandan por defecto las herramientas de roasting— la **rechaza** el KDC, y eso en sí es un *tell*: tu tooling tiene que armar la petición (necesita un TGT de máquina como *armor ticket*). El `4768` lleva un indicador de armoring y aparece el `PA-ENCRYPTED-CHALLENGE` (tipo `138`) — telemetría nueva para el defensor.
+- <mark style="background: #FF5582A6;">Lo que **no** cambia</mark>: el **Kerberoasting** sigue igual (el TGS va cifrado con la clave del servicio, no con el canal) y el **AS-REP roasting** de cuentas sin pre-auth también (no hay pre-auth que armar — esas cuentas ni usan el túnel). <mark style="background: #FFB86CA6;">FAST **no es** una defensa contra el roasting, por mucho que se venda así</mark>; la cura del roasting sigue siendo AES + contraseñas fuertes + quitar `DONT_REQ_PREAUTH`.
+- **Estado**: desactivado por defecto, con cuatro niveles de soporte; solo el más alto (*Fail unarmored authentication requests*) lo exige. Operar dentro de un dominio con FAST exigido —y abusarlo— es lo que explora el PoC `BreakFAST`.
+
 # El checklist de OPSEC Kerberos
 
 Antes de cualquier operación Kerberos, las tres preguntas de [[66 - OPSEC en AD - el modelo de detección y el mindset]] se concretan así:
@@ -52,4 +60,4 @@ Antes de cualquier operación Kerberos, las tres preguntas de [[66 - OPSEC en AD
 El forjado de tickets (golden/silver/diamond) es el siguiente nivel y tiene su propia OPSEC —sobre todo el encryption type del ticket forjado y la heurística "TGT sin AS-REQ previo"—, en [[69 - Forjado de tickets y su detección]].
 
 > [!info]+ Fuentes
-> [Rubeus — kerberoast / opsec flags](https://github.com/GhostPack/Rubeus), eventos [`4769`](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769) y [`4768`](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768), [MDI — Kerberoasting / suspicious Kerberos](https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr). Mecánica en [[03 - Kerberos por dentro]].
+> [Rubeus — kerberoast / opsec flags](https://github.com/GhostPack/Rubeus), eventos [`4769`](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769) y [`4768`](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768), [MDI — Kerberoasting / suspicious Kerberos](https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr). FAST/armoring: [RFC 6113](https://www.rfc-editor.org/info/rfc6113), análisis de enforcement de [cbev0x (2026)](https://cbev0x.github.io/personal/research/2026/07/29/Kerberos_FAST_Research_part_1.html) y PoC [BreakFAST](https://github.com/monsieurPale/BreakFAST). Mecánica en [[03 - Kerberos por dentro]].

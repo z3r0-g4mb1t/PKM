@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Command-Injection
-  - Tipo/Defensa
-Descripción: "Entender la prevención no es material defensivo 'de relleno' para un pentester: conocer la defensa correcta es saber exactamente dónde busca su grieta"
+Descripción: "La única defensa sólida es no invocar la shell — con la excepción de Windows, donde el paso de argumentos como array tampoco basta (BatBadBut)"
+Fecha de actualización: 2026-12-11
 Fecha de actualización: 2026-06-13
 Nota previa: "[[08 - Herramientas de evasión y ofuscación]]"
 Nota siguiente: "[[10 - Arsenal de herramientas para Command Injection]]"
@@ -30,6 +30,27 @@ La causa de toda command injection es construir una cadena que se pasa a una she
 | Go | `exec.Command("sh","-c","ping "+ip)` | `exec.Command("ping","-c1",ip)` |
 
 <mark style="background: #8000E1A6;">Pasar argumentos como array significa que `; whoami` se trata como un único argumento literal de `ping`</mark> —un nombre de host inválido—, no como un comando nuevo. La inyección clásica deja de existir.
+
+> [!danger]+ Errata importante: en Windows, el array **no** basta — BatBadBut
+> La tabla anterior es correcta en Linux y <mark style="background: #FF5582A6;">falsa en Windows cuando el programa que se lanza es un `.bat` o un `.cmd`</mark>. La razón: Windows no puede ejecutar un script por lotes directamente, así que lo arranca **a través de `cmd.exe`**, y `cmd.exe` aplica sus propias reglas de parseo a la línea de comandos. Los argumentos que tu lenguaje había separado cuidadosamente en un array se reserializan en una cadena, y `cmd.exe` la vuelve a interpretar — con sus metacaracteres (`&`, `|`, `^`) otra vez vivos.
+>
+> Es la familia de vulnerabilidades que RyotaK (Flatt Security) bautizó **BatBadBut** en 2024, y afectó a las bibliotecas estándar de varios lenguajes a la vez:
+>
+> | CVE | Lenguaje / proyecto |
+> | - | - |
+> | [CVE-2024-24576](https://nvd.nist.gov/vuln/detail/CVE-2024-24576) | Rust stdlib < 1.77.2 — <mark style="background: #FFB86CA6;">CVSS **10.0**</mark> |
+> | CVE-2024-1874 | PHP |
+> | CVE-2024-27980 | Node.js |
+> | CVE-2024-22423 | yt-dlp |
+> | CVE-2024-3566 | Haskell (`process`) |
+>
+> <mark style="background: #8000E1A6;">Lo relevante es que el fallo no estaba en el código de las aplicaciones, sino en la capa que todo el mundo consideraba la defensa correcta</mark>: `Command::new(...).args([...])` de Rust, `execFile` de Node, y equivalentes. Cada proyecto lo corrigió endureciendo el escape o el arranque de `.bat`/`.cmd` por su cuenta.
+>
+> **Qué hacer con esto**, según el lado:
+> - **Defensa**: no lanzar `.bat`/`.cmd` con entrada del usuario en ningún argumento, ni con array; mantener el runtime al día; si hay que hacerlo, validar con una allow-list estricta **antes**, porque el escape no es de fiar en esta ruta.
+> - **Ofensiva**: ante una aplicación en Windows que invoque un script por lotes, <mark style="background: #FF5582A6;">el "usamos paso de argumentos seguro" del equipo de desarrollo no cierra el agujero</mark>. Comprueba la versión del runtime y prueba `&`, `|` y `^` aunque el código parezca correcto.
+>
+> Fuentes: [NVD — CVE-2024-24576](https://nvd.nist.gov/vuln/detail/CVE-2024-24576) · [CERT/CC VU#123335](https://kb.cert.org/vuls/id/123335) · [Flatt Security — BatBadBut](https://flatt.tech/research/posts/batbadbut-you-cant-securely-execute-commands-on-windows/). Tratamiento completo en [[12 - Command injection en Windows]].
 
 > [!important]+ `escapeshellcmd` no es suficiente; `escapeshellarg` por argumento
 > HTB menciona `escapeshellcmd` y `escape()`, pero el escaping es la defensa más débil: <mark style="background: #FF5582A6;">lo hemos bypasseado durante todo el módulo</mark>. `escapeshellcmd` escapa la línea entera y deja huecos (no acota argumentos). Si hay que escapar, `escapeshellarg()` —que envuelve **cada argumento** en comillas seguras— es correcto, pero sigue siendo inferior a no usar la shell. El escaping es el último recurso, no el primero.

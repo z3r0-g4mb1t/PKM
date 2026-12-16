@@ -23,12 +23,12 @@ El crecimiento es brutal. Para `/A(B|C+)+D/`, casar `ACCCX` cuesta 38 pasos, per
 
 El patrón vulnerable casi siempre tiene **ambigüedad**: un carácter que puede casar por más de un camino repetible.
 
-| Forma | Ejemplo | Por qué |
-| - | - | - |
-| Cuantificadores anidados | `(a+)+`, `(a*)*`, `([a-z]+)*` | Repetición dentro de repetición |
-| Alternancia solapada cuantificada | `(a\|a)+`, `(a\|aa)+`, `(a\|a?)+` | Las ramas casan el mismo char |
-| Adyacencia solapada | `.*.*`, `\d+\d+` | Dos cuantificadores compiten por lo mismo |
-| Repetición con cola difícil | `(.*a){x}` con x>10 | Rebobina en cada iteración |
+| **Forma**                             | **Ejemplo**                           | **Por qué**                                   |
+| --------------------------------- | --------------------------------- | ----------------------------------------- |
+| Cuantificadores anidados          | `(a+)+`, `(a*)*`, `([a-z]+)*`     | Repetición dentro de repetición           |
+| Alternancia solapada cuantificada | `(a\|a)+`, `(a\|aa)+`, `(a\|a?)+` | Las ramas casan el mismo char             |
+| Adyacencia solapada               | `.*.*`, `\d+\d+`                  | Dos cuantificadores compiten por lo mismo |
+| Repetición con cola difícil       | `(.*a){x}` con x>10               | Rebobina en cada iteración                |
 
 <mark style="background: #FF5582A6;">El manejo de espacios en blanco es el ofensor #1 del mundo real</mark>: grupos `\s*`/`.+` opcionales que pueden consumir el mismo espacio ([Doyensec regexploit](https://blog.doyensec.com/2021/03/11/regexploit.html)).
 
@@ -54,7 +54,7 @@ $ curl "http://<TARGET>:3000/api/check-email?email=jjjjjjjjjjjjjjjj@cccccccccccc
 
 ReDoS no es teórico — ha causado caídas globales:
 
-- <mark style="background: #FFB86CA6;">**Cloudflare, 2 jul 2019 — 27 min de caída global, CPU ~100%**</mark>. Una regla WAF con el sub-patrón `.*(?:.*=.*)`. La solución: migrar de PCRE a **RE2/Rust regex** (tiempo lineal) ([postmortem Cloudflare](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)).
+- <mark style="background: #FFB86CA6;">Cloudflare, 2 jul 2019 — 27 min de caída global, CPU ~100%</mark>. Una regla WAF con el sub-patrón `.*(?:.*=.*)`. La solución: migrar de PCRE a **RE2/Rust regex** (tiempo lineal) ([postmortem Cloudflare](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)).
 - **Stack Overflow, 20 jul 2016 — 34 min de caída**. Una regex de *trim* `^[\s‌]+|[\s‌]+$` sobre un post con ~20.000 espacios iniciales → ~200 millones de comprobaciones ([Snyk](https://learn.snyk.io/lesson/redos/)).
 - **`path-to-regexp` — CVE-2024-45296** (2024): alto impacto porque sostiene el *routing* de **Express**; `/:a-:b` genera una regex con backtracking ([Snyk](https://security.snyk.io/vuln/SNYK-JS-PATHTOREGEXP-7925106)). El ejemplo de "sigue pasando en 2024".
 - Otros CVEs de librerías masivas: `moment` (CVE-2022-31129), `lodash` (CVE-2020-28500), `ua-parser-js` (CVE-2020-7733).

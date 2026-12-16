@@ -4,7 +4,7 @@ tags:
   - Tipo/Introduccion
   - Pentesting/Explotacion
 Descripción: "Qué se puede crackear y qué no según el protocolo de la red, dónde se decide el éxito antes de lanzar hashcat, y por qué PMF marca la frontera del método clásico"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: 
 Nota siguiente: "[[01 - Capturar el material criptográfico]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
@@ -17,10 +17,11 @@ Crackear una red Wi-Fi es un problema de **recolección**, no de cómputo. La GP
 | Red | Material capturable | Ataque | Coste |
 | --- | ------------------- | ------ | ----- |
 | **WEP** | IV repetidos | Estadístico, sin diccionario | Minutos — ver [[10 - Cracking - PTW, FMS y KoreK]] |
-| **WPA2-PSK** | 4-way handshake o PMKID | **Offline**, diccionario/máscara | Depende de la passphrase |
+| **WPA2-PSK** | 4-way handshake o PMKID | **Offline**, diccionario/máscara | Depende de la passphrase — ver [[00 - Superficie de ataque de WPA y WPA2]] |
+| **WPA2 con 802.11r** | Además, `PMKR1Name` y MIC de FT (`WPA*03`/`WPA*04`) | Offline, misma PSK | Más material por la misma contraseña — [[04 - 802.11r Fast Transition como vector]] |
 | **WPA3-SAE** | Nada crackeable offline | **Online** contra el AP | Decenas de intentos/segundo |
 | **WPA3 transición** | Handshake WPA2 vía downgrade | Offline, como WPA2 | Igual que WPA2 |
-| **WPA2/3-Enterprise** | Reto/respuesta MSCHAPv2, identidades | Offline (el reto), online (el login) | Depende del método EAP |
+| **WPA2/3-Enterprise** | Reto/respuesta MSCHAPv2, identidades | Offline (el reto), online (el login) | Depende del método EAP — [[06 - WPA2-Enterprise - la arquitectura que hay que atacar]] |
 | **OWE / abierta** | Nada: no hay contraseña | Suplantación, no crackeo | — |
 
 <mark style="background: #8000E1A6;">La línea que separa todo lo demás es si existe un verificador offline</mark>. WPA2 lo tiene por diseño: el MIC del segundo mensaje del handshake es una función de la contraseña que cualquiera puede recalcular. [[04 - WPA3, SAE y OWE|SAE]] lo elimina, y por eso WPA3 cambia el ataque de sitio en vez de hacerlo más caro.
@@ -53,7 +54,7 @@ La receta clásica —desautenticar a un cliente para que se reconecte y captura
 > [!important]+ PMF ya no es opcional en el parque moderno
 > `PMF` es **obligatorio** para certificar desde Wi-Fi 6 (2020), y WPA3 lo exige siempre. Wi-Fi 7 añade además **beacon protection**. HTB presenta la deauth como el método estándar de captura sin mencionarlo, y esa omisión es la diferencia entre un ataque que funciona y uno que no deja rastro útil. Lo que se lee en el beacon son los bits `MFPC` (capable) y `MFPR` (required) de `RSN Capabilities`.
 
-Con `PMF` activo quedan tres vías: <mark style="background: #FF5582A6;">el **PMKID**, que no necesita cliente ni deauth</mark>; **esperar** pacientemente a una asociación natural; o forzar la reconexión por medios que `PMF` no cubre (beacons falsificados con parámetros inválidos, saturación del canal). Se desarrollan en [[01 - Capturar el material criptográfico]] y [[10 - Detección y evasión del cracking Wi-Fi]].
+Con `PMF` activo quedan tres vías: <mark style="background: #FF5582A6;">el **PMKID**, que no necesita cliente ni deauth</mark>; **esperar** pacientemente a una asociación natural; o forzar la reconexión por medios que `PMF` no cubre (beacons falsificados con parámetros inválidos, saturación del canal). Se desarrollan en [[01 - Capturar el material criptográfico]] y [[10 - Detección y evasión del cracking Wi-Fi]], y el catálogo completo de alternativas —con el matiz de que *beacon protection* de Wi-Fi 7 también cierra la vía del CSA— está en [[02 - Forzar el handshake sin romper la red]].
 
 # Dónde se decide el éxito
 

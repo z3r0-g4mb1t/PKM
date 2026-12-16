@@ -11,7 +11,7 @@ Nota siguiente: "[[02 - Escaneo evadiendo SYN cookies]]"
 Area: "[[Raw packets.base|Raw packets]]"
 ---
 
-El sniffer mínimo con valor ofensivo: capturar tráfico y pescar credenciales que viajan sin cifrar. Se construye sobre el handle de [[00 - gopacket - capturar y filtrar tráfico]] cambiando dos cosas — el filtro BPF y qué haces con el payload. La metodología completa (qué protocolos, cómo posicionarte, cómo exfiltrar el botín) es Red Team → [[12 - Credenciales en red - tráfico y shares]]; aquí está el motor en Go.
+El sniffer mínimo con valor ofensivo: capturar tráfico y pescar credenciales que viajan sin cifrar. Se construye sobre el handle de [[00 - gopacket - capturar y filtrar tráfico]] cambiando dos cosas — el filtro BPF y qué haces con el payload. La metodología completa (qué protocolos, cómo posicionarte, cómo exfiltrar el botín) es Red Team → [[14 - Credenciales en red - tráfico y shares]]; aquí está el motor en Go.
 
 ## Extraer el payload de la capa de aplicación
 

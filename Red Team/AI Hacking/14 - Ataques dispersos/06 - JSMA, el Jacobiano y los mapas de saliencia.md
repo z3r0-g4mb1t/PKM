@@ -88,7 +88,7 @@ Y una consecuencia que confunde a quien viene de FGSM: **un gradiente negativo n
 > - **Feature 1**: $\alpha = 0{,}6$ (sube el objetivo), $\beta = -0{,}4$ (hunde a los rivales). Cumple los signos → puntuación $0{,}6 \times 0{,}4 = 0{,}24$. Al subirla, el objetivo llega a 0,9 y adelanta a ambos.
 > - **Feature 2**: $\alpha = 0{,}3$, $\beta = 0{,}5$. Ayuda al objetivo, pero ayuda **más** a los competidores: viola la restricción de signo, puntuación 0. Subirla dejaría la clase 0 en 0,9, reforzando la predicción original.
 >
-> ![Ejemplo MNIST: los píxeles estratégicos que convierten un 3 en un 8](https://academy.hackthebox.com/storage/modules/320/jacobian_step4_mnist.png)
+> ![Ejemplo MNIST: los píxeles estratégicos que convierten un 3 en un 8](03 - Archivos/Images/AI-Hacking/Ataques-dispersos/jacobian_step4_mnist.png)
 >
 > Sobre un dígito real la lógica es idéntica: partiendo de un "3", el mapa de saliencia marca los píxeles que distinguen "3" de "8" —rellenar el lado izquierdo, reforzar el trazo central— y modificar solo esos basta para la transformación.
 
@@ -98,7 +98,7 @@ Este punto es la mejora técnica más relevante del módulo sobre implementacion
 
 # El ciclo iterativo
 
-![Diagrama de flujo del ciclo JSMA: calcular Jacobiano, construir mapa de saliencia, seleccionar feature, modificar, actualizar espacio de búsqueda](https://academy.hackthebox.com/storage/modules/320/jacobian_iterative_cycle.png)
+![Diagrama de flujo del ciclo JSMA: calcular Jacobiano, construir mapa de saliencia, seleccionar feature, modificar, actualizar espacio de búsqueda](03 - Archivos/Images/AI-Hacking/Ataques-dispersos/jacobian_iterative_cycle.png)
 
 Cada vuelta: Jacobiano → mapa de saliencia → seleccionar la mejor feature (o par) → modificar → actualizar el espacio de búsqueda. Se repite hasta lograr la clase objetivo o agotar el presupuesto. Dos parámetros lo gobiernan: el paso $\theta$ (magnitud por modificación) y el presupuesto $\gamma$ (fracción máxima de features tocables), detallados en [[07 - JSMA de un píxel, bucle de ataque y parámetros|la nota siguiente]].
 

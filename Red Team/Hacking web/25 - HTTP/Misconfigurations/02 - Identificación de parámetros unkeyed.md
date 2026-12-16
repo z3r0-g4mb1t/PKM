@@ -74,7 +74,7 @@ X-Backend-Server: t.htb"></script><script>...payload...</script>//
 Probar la checklist a mano es lento. **Param Miner** (extensión de Burp de PortSwigger) automatiza justo esto: prueba miles de cabeceras y parámetros de un diccionario, **añade cache busters automáticamente** y detecta cuáles son unkeyed y se reflejan (`Guess headers`, `Guess GET parameters`). Es el estándar para descubrir entradas unkeyed a escala. Lo detallamos, junto al resto del arsenal, en [[05 - Detección, herramientas y prevención de Cache Poisoning]].
 
 > [!info] Detectar caché cuando no hay `X-Cache`
-> Si el servidor no informa, la caché se infiere por: la cabecera `Age` (>0 = cacheada), el **tiempo de respuesta** (un `HIT` es notablemente más rápido), un `Date` que no avanza entre peticiones, o contenido dinámico que se queda "congelado". El descubrimiento del reflejo se apoya en las mismas técnicas que el [[04 - Descubrimiento de XSS|descubrimiento de XSS]].
+> Si el servidor no informa, la caché se infiere por: la cabecera `Age` (>0 = cacheada), el **tiempo de respuesta** (un `HIT` es notablemente más rápido), un `Date` que no avanza entre peticiones, o contenido dinámico que se queda "congelado". El descubrimiento del reflejo se apoya en las mismas técnicas que el [[05 - Descubrimiento de XSS|descubrimiento de XSS]].
 
 ## Referencias
 

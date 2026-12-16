@@ -23,7 +23,7 @@ flowchart LR
     A --> U["usa el TGT/hash<br/>DCSync, PtH, PtT"]
 ```
 
-<mark style="background: #FFB86CA6;">La clave de por qué esto escala a Domain Admin</mark>: si en `req` puedes influir en **a nombre de quién** sale el certificado (un SAN/UPN de `administrator`), `auth` te da un TGT de `administrator` vía `PKINIT`, y de ahí su NT hash (truco *UnPAC-the-hash*) — sin conocer ninguna contraseña. El fundamento está en [[37 - Primer de ADCS]] y el canje del cert en [[15 - Pass the Certificate]].
+<mark style="background: #FFB86CA6;">La clave de por qué esto escala a Domain Admin</mark>: si en `req` puedes influir en **a nombre de quién** sale el certificado (un SAN/UPN de `administrator`), `auth` te da un TGT de `administrator` vía `PKINIT`, y de ahí su NT hash (truco *UnPAC-the-hash*) — sin conocer ninguna contraseña. El fundamento está en [[37 - Primer de ADCS]] y el canje del cert en [[17 - Pass the Certificate]].
 
 # Qué cubre la v5
 

@@ -112,7 +112,7 @@ Esto tiene una implicación defensiva concreta: **monitorizar la confianza de sa
 | Iteraciones medias | 74,3 | **22,4** |
 | Coste por iteración | 15,0 ms | 17,1 ms (+14 %) |
 
-![Rejilla comparando JSMA de un píxel y por pares sobre 10 muestras: originales, perturbaciones y resultados](https://academy.hackthebox.com/storage/modules/320/jsma_attack_comparison.png)
+![Rejilla comparando JSMA de un píxel y por pares sobre 10 muestras: originales, perturbaciones y resultados](03 - Archivos/Images/AI-Hacking/Ataques-dispersos/jsma_attack_comparison.png)
 
 El desglose del coste explica por qué el $O(n^2)$ no duele: la saliencia por pares tarda **2,13 ms**, la de un píxel es demasiado rápida para medirla (<0,01 ms), pero **el Jacobiano cuesta 15 ms y domina la iteración entera**. Un 14 % más por iteración a cambio de un 70 % menos de iteraciones es un cambio trivialmente favorable.
 
@@ -140,7 +140,7 @@ La explicación no requiere invocar sinergia. La ventaja de la variante por pare
 
 # La distribución de $L_0$
 
-![Histograma de L0 (píxeles modificados) con marcadores de media y mediana](https://academy.hackthebox.com/storage/modules/320/jsma_l0_distribution.png)
+![Histograma de L0 (píxeles modificados) con marcadores de media y mediana](03 - Archivos/Images/AI-Hacking/Ataques-dispersos/jsma_l0_distribution.png)
 
 Sobre el conjunto de ataques de ambas variantes: **media 58,2, mediana 55,0, mínimo 12, máximo 118**. La media por encima de la mediana indica cola a la derecha — unos pocos casos caros arrastran el promedio.
 

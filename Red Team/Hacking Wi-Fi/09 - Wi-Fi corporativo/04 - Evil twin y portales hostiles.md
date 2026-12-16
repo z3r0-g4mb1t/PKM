@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/Evil-Twin
   - Pentesting/Explotacion
 Descripción: "Cuando la PSK no cae, se ataca al usuario: AP falso con portal de phishing, validación del handshake para no recoger basura, y los límites éticos del vector"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[03 - WPA2-PSK en un engagement]]"
 Nota siguiente: "[[05 - WPA3 en modo transición y downgrade]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
@@ -13,6 +13,8 @@ Cuando el diccionario se agota sin resultado, queda un camino que no depende de 
 
 > [!important]+ Esto es ingeniería social, y necesita constar en el alcance
 > Un portal que imita una actualización de firmware es un **ataque contra empleados**, no contra un sistema. Muchos RoE excluyen la ingeniería social por defecto, y en entornos como el sanitario la desautenticación previa puede afectar a equipamiento en uso. <mark style="background: #FF5582A6;">Lanzarlo sin autorización explícita convierte un pentest en un incidente</mark>. Si está autorizado, conviene acordar además qué se hace con las credenciales recogidas y cómo se destruyen.
+
+Esta nota es el **playbook de engagement**: cuándo usarlo y qué se acuerda antes. La mecánica completa —la pila montada a mano, los frameworks con su estado real, el MITM, el portal hostil sin interacción y el hardware de campo— vive en el sub-tema [[00 - Anatomía de un evil twin|Evil Twin]].
 
 # La mecánica
 

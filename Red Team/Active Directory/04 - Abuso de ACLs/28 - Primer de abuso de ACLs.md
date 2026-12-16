@@ -4,7 +4,7 @@ tags:
   - Windows
   - Pentesting/Post-Explotacion
 Descripción: "Las ACLs son el modelo de permisos de Active Directory: cada objeto del directorio —usuario, grupo, equipo, unidad organizativa, incluso el propio dominio— lleva una lista que…"
-Fecha de actualización: 2026-07-21
+Fecha de actualización: 2026-12-10
 Nota previa: "[[27 - AS-REP Roasting]]"
 Nota siguiente: "[[29 - Enumeración de ACLs]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
@@ -44,3 +44,6 @@ El peligro no es un ACE suelto, sino <mark style="background: #8000E1A6;">encade
 
 > [!info]+ BloodHound hace el trabajo pesado
 > Encadenar ACLs a mano con PowerView es tedioso y propenso a error. `BloodHound` modela cada ACE como una arista del grafo (`ForceChangePassword`, `GenericWrite`, `AddSelf`…) y te da la ruta directa. La enumeración se ve en [[29 - Enumeración de ACLs]] y el abuso concreto en [[30 - Tácticas de abuso de ACLs]].
+
+> [!info]+ Fuentes
+> Modelo de descriptores de seguridad (DACL/SACL/ACE) y derechos: [Microsoft — Access Control Lists](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists) y [ADSecurity — Scanning AD for ACLs](https://adsecurity.org/?p=3658). El matiz de `AllExtendedRights` sobre el dominio (DCSync sin `WriteDacl`): [SpecterOps — *An ACE Up the Sleeve*](https://specterops.io/wp-content/uploads/sites/3/2022/06/an_ace_up_the_sleeve.pdf). Aristas de ACL en el grafo: [BloodHound — Edges](https://bloodhound.specterops.io/resources/edges/overview).

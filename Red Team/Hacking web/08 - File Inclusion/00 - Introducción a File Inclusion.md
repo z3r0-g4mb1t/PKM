@@ -4,8 +4,8 @@ tags:
   - Introduccion
   - File-Inclusion
   - Tipo/Introduccion
-Descripción: "Los lenguajes de back-end modernos —PHP, JavaScript, Java, .NET— usan parámetros HTTP para decidir qué se muestra en la página: construyen páginas dinámicas cargando recursos…"
-Fecha de actualización: 2026-06-21
+Descripción: "Puerta de entrada al sub-tema: qué distingue path traversal de LFI y de RFI, y por qué el factor decisivo es si la función ejecuta o solo lee"
+Fecha de actualización: 2026-12-15
 Nota previa: ""
 Nota siguiente: "[[01 - Local File Inclusion (LFI)]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
@@ -44,7 +44,7 @@ No todas las funciones vulnerables son iguales. <mark style="background: #8000E1
 > Las combinaciones de máximo riesgo (`Java import`, `.NET include` cargando una URL remota) son construcciones específicas de esos frameworks, poco habituales en apps reales — el caso dominante sigue siendo el `include()` de PHP. Los ejemplos de código de abajo ilustran los sinks realmente frecuentes (PHP, NodeJS, `<jsp:include>`, `@Html.Partial()`); trata las filas exóticas como recordatorio de que la clase existe en otros stacks, no como algo que vayas a encontrar a diario.
 
 > [!important]+ La columna «URL remota» depende de la configuración
-> En PHP el ✅ de `include`/`require` exige `allow_url_include = On` (**Off por defecto** → por eso la RFI con ejecución es rara); el de `file_get_contents`/`fopen`/`file` exige `allow_url_fopen` (**On por defecto** → el SSRF vía estas funciones es mucho más accesible). Las filas de NodeJS/Java/.NET son representativas; los *sinks* exactos por lenguaje están en [[08 - Detección y fuzzing automatizado|detección white-box]].
+> En PHP el ✅ de `include`/`require` exige `allow_url_include = On` (**Off por defecto** → por eso la RFI con ejecución es rara); el de `file_get_contents`/`fopen`/`file` exige `allow_url_fopen` (**On por defecto** → el SSRF vía estas funciones es mucho más accesible). Las filas de NodeJS/Java/.NET son representativas; los *sinks* exactos por lenguaje y su semántica real están en [[03 - File Inclusion fuera de PHP - Java, Node, Python y .NET|la nota de stacks no-PHP]].
 
 El código vulnerable típico en PHP es tan simple como esto —el parámetro va directo al `include()`—:
 
@@ -82,7 +82,20 @@ flowchart TD
     RFI --> EXEC
 ```
 
-<mark style="background: #FF5582A6;">Incluso una LFI de "solo lectura" puede convertirse en RCE</mark>: leyendo código se encuentran credenciales reutilizadas, y la técnica moderna de [[04 - PHP wrappers II - RCE y filter chains|PHP filter chains]] (2022) transforma una LFI de lectura pura en ejecución sin necesidad de subir nada. Por eso ninguna LFI es "menor".
+<mark style="background: #FF5582A6;">Incluso una LFI de "solo lectura" puede convertirse en RCE</mark>: leyendo código se encuentran credenciales reutilizadas, y la técnica moderna de [[06 - PHP wrappers II - RCE y filter chains|PHP filter chains]] (2022) transforma una LFI de lectura pura en ejecución sin necesidad de subir nada. Por eso ninguna LFI es "menor".
+
+# Mapa del sub-tema
+
+Cuatro bloques, y conviene saber en cuál estás antes de elegir payload:
+
+| Bloque | Notas | Qué resuelve |
+| - | - | - |
+| **La primitiva** | [[01 - Local File Inclusion (LFI)\|01]] · [[02 - Bypasses de filtros - traversal, encoding y normalización\|02]] | Encontrar la inclusión y romper el filtro de ruta |
+| **Dónde vive el bug** | [[03 - File Inclusion fuera de PHP - Java, Node, Python y .NET\|03]] · [[04 - Traversal en la capa de servidor - Apache, Nginx, IIS y proxies\|04]] | Fuera de PHP, y en el web server o el proxy antes de la app |
+| **De lectura a ejecución** | [[05 - PHP wrappers I - php filter y disclosure de código\|05]] · [[06 - PHP wrappers II - RCE y filter chains\|06]] · [[07 - Remote File Inclusion (RFI)\|07]] · [[08 - LFI + File Upload a RCE\|08]] · [[09 - Log Poisoning y envenenamiento de sesiones\|09]] · [[10 - De lectura arbitraria a compromiso total\|10]] | Las cinco vías reales de escalada |
+| **Operativa** | [[11 - Detección y fuzzing automatizado\|11]] · [[12 - Evasión de WAF y restricciones del servidor\|12]] · [[13 - Telemetría y detección defensiva de File Inclusion\|13]] · [[14 - Prevención de File Inclusion\|14]] · [[15 - Arsenal de herramientas para File Inclusion\|15]] | Encontrarlo a escala, evadir, medir la huella y corregirlo |
+
+<mark style="background: #FFB8EBA6;">Si el objetivo no es PHP, los bloques 2 y 3 cambian de contenido por completo</mark>: no hay wrappers, la inclusión no ejecuta, y el trabajo pasa a ser decidir **qué leer** — por eso [[10 - De lectura arbitraria a compromiso total|la nota 10]] existe como nota propia y no como un apartado.
 
 > [!info]+ Fuentes
 > - [OWASP WSTG — Testing for Local File Inclusion](https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion) · [Testing for RFI](https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion)

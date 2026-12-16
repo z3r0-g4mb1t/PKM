@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/WEP
   - Pentesting/Explotacion
 Descripción: "Por qué usar CRC-32 como control de integridad permite modificar tráfico cifrado sin conocer la clave, con la demostración de la propiedad lineal"
-Fecha de actualización: 2026-08-01
+Fecha de actualización: 2026-12-16
 Nota previa: "[[01 - RC4 y la generación del keystream]]"
 Nota siguiente: "[[03 - Cifrado y descifrado WEP paso a paso]]"
 Area: "[[WEP.base|WEP]]"
@@ -11,7 +11,25 @@ Area: "[[WEP.base|WEP]]"
 
 WEP protege la integridad con un **`ICV`** (*Integrity Check Value*): un `CRC-32` calculado sobre el texto en claro, concatenado a él y cifrado junto con él. <mark style="background: #ADCCFFA6;">La elección es el segundo error de diseño de WEP, y el que permite manipular tráfico ajeno sin conocer la clave</mark>.
 
-![Construcción del ICV: al texto en claro del paquete se le añade su checksum CRC-32 antes de cifrar](https://academy.hackthebox.com/storage/modules/185/Diagrams/wep_2.png)
+```mermaid
+flowchart LR
+    P["Texto en claro<br/>(payload)"] --> CRC["CRC-32"]
+    CRC --> ICV["ICV · 4 bytes"]
+    P --> CAT["Payload || ICV"]
+    ICV --> CAT
+    CAT --> RC4["Se cifra con RC4<br/>(payload e ICV juntos)"]
+    RC4 --> OUT["Trama WEP"]
+```
+
+El orden importa y es la clave del fallo: <mark style="background: #ADCCFFA6;">el ICV se calcula **sobre el texto en claro** y después se cifra junto con él</mark>. No es un MAC con clave: es un checksum de detección de errores de transmisión, reutilizado como control de integridad.
+
+| Propiedad de CRC-32 | Consecuencia en WEP |
+| ------------------- | ------------------- |
+| **Es lineal respecto al XOR** | `CRC(A ⊕ B) = CRC(A) ⊕ CRC(B)` |
+| No depende de ninguna clave | Cualquiera puede calcularlo |
+| Se cifra con un cifrado de flujo | <mark style="background: #FFB86CA6;">Un bit volteado en el cifrado voltea el mismo bit en el claro</mark> |
+
+Esas tres juntas permiten **modificar un paquete ajeno y corregir su ICV sin conocer la clave**: se decide qué bits voltear, se calcula el CRC del patrón de cambio, y se aplica ese resultado a los cuatro bytes del ICV cifrado. El receptor descifra, valida el checksum y lo da por bueno.
 
 # CRC-32 detecta ruido, no ataques
 
@@ -128,3 +146,6 @@ La lección que WEP dejó para todo diseño posterior: <mark style="background: 
 > "Cifrar sin autenticar" y "usar un checksum donde hace falta un MAC" siguen apareciendo en auditorías de aplicaciones: cookies cifradas sin firmar, tokens con CRC, protocolos propietarios con AES-CBC y sin MAC. El resultado es el mismo — *padding oracle*, *bit-flipping*, manipulación controlada del texto en claro. Reconocer el patrón en WEP ayuda a reconocerlo en un binario de 2026.
 
 Con las dos piezas —keystream e ICV— ya se puede reconstruir el algoritmo completo: [[03 - Cifrado y descifrado WEP paso a paso]].
+
+> [!info]+ Fuentes de esta nota
+> El uso de CRC-32 como ICV calculado sobre el texto en claro y cifrado junto a él está definido en **IEEE 802.11-1997, cláusula 8.2.3**. La linealidad de CRC respecto al XOR —`CRC(A ⊕ B) = CRC(A) ⊕ CRC(B)` para mensajes de igual longitud— es una propiedad algebraica del CRC como resto polinómico en GF(2). La explotación práctica de esa propiedad contra WEP fue formalizada en *"Intercepting Mobile Communications: The Insecurity of 802.11"* (Borisov, Goldberg y Wagner, MobiCom 2001).

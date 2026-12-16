@@ -38,11 +38,11 @@ En todos los casos escribe un fichero nuevo con el sufijo `-dec.cap`; el origina
 
 Sin descifrar, Wireshark sólo ve `802.11`: ni protocolo real, ni IPs, ni nada útil en la columna de información.
 
-![Captura Wireshark cifrada mostrando sólo tramas 802.11 sin protocolo identificable](https://academy.hackthebox.com/storage/modules/222/airdecap-ng/Wireshark_1.JPG)
+![Captura Wireshark cifrada mostrando sólo tramas 802.11 sin protocolo identificable](03 - Archivos/Images/Aircrack-ng/Wireshark_1.JPG)
 
 Tras `airdecap-ng`, aparecen ARP, DHCP, TCP, HTTP y las direcciones IP reales:
 
-![La misma captura descifrada mostrando ARP, DHCP, TCP y direcciones IP](https://academy.hackthebox.com/storage/modules/222/airdecap-ng/Wireshark_2.JPG)
+![La misma captura descifrada mostrando ARP, DHCP, TCP y direcciones IP](03 - Archivos/Images/Aircrack-ng/Wireshark_2.JPG)
 
 <mark style="background: #FFB86CA6;">Ese salto es exactamente el impacto que hay que llevar al informe</mark>: no "la contraseña era débil", sino "con la contraseña recuperada se leyó el tráfico de los clientes, incluidas estas credenciales en claro".
 
@@ -115,7 +115,7 @@ Ventajas sobre `airdecap-ng`: se puede cambiar la clave sin reprocesar, se conse
 
 Una vez en claro, el trabajo es el de cualquier análisis de tráfico interno, y lo que sostiene el informe suele ser:
 
-- **Credenciales en protocolos sin TLS** — HTTP básico, FTP, Telnet, SNMP, LDAP simple. Enlaza con [[12 - Credenciales en red - tráfico y shares]].
+- **Credenciales en protocolos sin TLS** — HTTP básico, FTP, Telnet, SNMP, LDAP simple. Enlaza con [[14 - Credenciales en red - tráfico y shares]].
 - **Segmentación real** — qué VLAN, qué gateway, qué alcanza el cliente. Si desde la red de invitados se ve tráfico de la corporativa, el hallazgo es la segmentación, no el Wi-Fi.
 - **Inventario de dispositivos** — DHCP, mDNS y NetBIOS revelan nombres de host, sistemas operativos y roles sin escanear nada.
 - **Tráfico de gestión de los AP** — a veces el propio AP habla con su controlador en claro.

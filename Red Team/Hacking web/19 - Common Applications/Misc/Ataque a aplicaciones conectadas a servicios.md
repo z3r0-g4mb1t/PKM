@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Common-Applications
   - Pentesting/Explotacion
-Descripción: Las aplicaciones que se conectan a servicios (bases de datos, LDAP, APIs) llevan connection strings con credenciales
+Descripción: "Dónde viven las connection strings de una aplicación y cómo se convierten en acceso al servicio que describen"
 Fecha de actualización: 2026-07-16
 Nota previa: "[[Vulnerabilidades de Mass Assignment]]"
 Nota siguiente: "[[Otras aplicaciones destacables]]"

@@ -37,7 +37,7 @@ graph LR
 
 <mark style="background: #8000E1A6;">El fallo estructural es filtrar **antes** de canonicalizar</mark>. Cualquier lista negra aplicada sobre la cadena que envía el cliente se enfrenta a un espacio de representaciones que no controla.
 
-Las técnicas de *bypass* son idénticas a las de web y están en [[00 - Introducción a File Inclusion]]. Lo que sí cambia en un servicio binario:
+Las técnicas de *bypass* son idénticas a las de web y están en [[02 - Bypasses de filtros - traversal, encoding y normalización]]; la variante que ocurre en el propio web server o proxy, en [[04 - Traversal en la capa de servidor - Apache, Nginx, IIS y proxies]]. Lo que sí cambia en un servicio binario:
 
 - **No hay URL decoding automático**, así que `%2e%2e%2f` normalmente **no** funciona... salvo que el protocolo haga su propia decodificación en algún punto, que es justo lo que hay que averiguar.
 - **Windows acepta `/` y `\` indistintamente.** Un filtro que solo mira `\` (lo «natural» en Windows) se salta con `/`. Y al revés en código portado.

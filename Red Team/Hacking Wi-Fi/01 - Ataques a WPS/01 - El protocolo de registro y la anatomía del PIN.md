@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/WPS
   - Pentesting/Enumeracion
 Descripción: "Los ocho mensajes EAP del registro WPS, qué revela cada uno y por qué la validación en dos mitades reduce el espacio de PIN a 11.000"
-Fecha de actualización: 2026-08-01
+Fecha de actualización: 2026-12-16
 Nota previa: "[[00 - Qué es WPS y por qué sigue vivo]]"
 Nota siguiente: "[[02 - Reconocimiento de WPS]]"
 Area: "[[WPS.base|WPS]]"
@@ -37,7 +37,31 @@ En el caso normal el cliente es Enrollee y el AP es Registrar. Pero WPS admite u
 
 # La secuencia M1–M8
 
-![Secuencia de mensajes EAPOL entre el punto de acceso (Enrollee) y la estación (Registrar), de M1 a M8](https://academy.hackthebox.com/storage/modules/186/WPSAlgorithm/EAPSeries/WPS_EAP.png)
+```mermaid
+sequenceDiagram
+    participant E as Enrollee (cliente)
+    participant R as Registrar (AP)
+    E->>R: M1 · N1, PKe (clave pública Diffie-Hellman)
+    R->>E: M2 · N2, PKr, Authenticator
+    E->>R: M3 · E-Hash1, E-Hash2
+    R->>E: M4 · R-Hash1, R-Hash2
+    Note over E,R: Aquí el AP valida la PRIMERA mitad del PIN
+    E->>R: M5 · E-S1 (secreto de la 1ª mitad)
+    R->>E: M6 · R-S1
+    Note over E,R: Aquí valida la SEGUNDA mitad
+    E->>R: M7 · E-S2 (secreto de la 2ª mitad)
+    R->>E: M8 · Credenciales de red (¡la PSK!)
+```
+
+| Mensaje | Qué lleva | Valor para el atacante |
+| ------- | --------- | ---------------------- |
+| **M1 / M2** | Nonces y claves públicas DH | <mark style="background: #FF5582A6;">La entropía de los nonces es lo que rompe Pixie Dust</mark> → [[07 - Pixie Dust y el fallo de entropía]] |
+| M3 / M4 | Hashes de las dos mitades | Material del ataque offline |
+| **M5** | Secreto de la primera mitad | Si el AP responde, los 4 primeros dígitos son correctos |
+| **M7** | Secreto de la segunda mitad | Si responde, el PIN entero es correcto |
+| **M8** | **Las credenciales WPA de la red** | El objetivo: la PSK en claro |
+
+<mark style="background: #8000E1A6;">El fallo está en que el AP valida por mitades y lo delata con *cuándo* envía el `NACK`</mark>: un fallo en M4 significa primera mitad incorrecta; un fallo en M6 significa primera mitad correcta y segunda incorrecta. Esa fuga es lo que convierte 10⁸ en 11 000.
 
 | Mensaje | Dirección | Contenido |
 | ------- | --------- | --------- |
@@ -73,7 +97,24 @@ graph TD
 
 <mark style="background: #FF5582A6;">El momento en que llega el `NACK` dice en qué mitad se ha fallado</mark>. Eso convierte un espacio de búsqueda multiplicativo en uno aditivo.
 
-![Estructura del PIN WPS dividido en dos mitades de cuatro dígitos, con el último dígito como checksum](https://academy.hackthebox.com/storage/modules/186/WPSAlgorithm/PIN/WPS_PIN.png)
+```mermaid
+flowchart LR
+    PIN["PIN de 8 dígitos<br/>1 2 3 4 5 6 7 8"] --> H1["1ª mitad<br/>dígitos 1-4<br/>10⁴ = 10 000"]
+    PIN --> H2["2ª mitad<br/>dígitos 5-7<br/>10³ = 1 000"]
+    PIN --> CK["dígito 8<br/>CHECKSUM<br/>deducible"]
+    H1 --> T["10 000 + 1 000<br/>= 11 000 intentos"]
+    H2 --> T
+```
+
+| Tramo | Dígitos | Combinaciones |
+| ----- | ------- | ------------- |
+| Primera mitad | 1–4 | 10 000 |
+| Segunda mitad | 5–7 | 1 000 |
+| **Checksum** | 8 | <mark style="background: #FFB8EBA6;">**1**: se calcula, no se prueba</mark> |
+| **Total aditivo** | — | **11 000** |
+| Total si fuera multiplicativo | — | 10⁸ = 100 000 000 |
+
+<mark style="background: #FFB86CA6;">Son cuatro órdenes de magnitud de diferencia</mark>: a un intento por segundo, 11 000 intentos son unas tres horas; 10⁸ serían más de tres años. El octavo dígito no se busca porque es un dígito de control derivado de los siete anteriores, así que el espacio real es 10⁴ + 10³.
 
 # La cuenta de las 11.000 combinaciones
 

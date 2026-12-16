@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Post-Explotacion
 Descripción: "MSSQL como vía en AD: auth integrada, EXECUTE AS, xp_cmdshell, enlaces de servidor encadenados y la coerción por UNC path injection"
-Fecha de actualización: 2026-11-22
+Fecha de actualización: 2026-12-11
 Nota previa: "[[50 - Detección y OPSEC de GPO]]"
 Nota siguiente: "[[52 - SCCM y MECM en Active Directory]]"
 Area: "[[AD MSSQL y SCCM.base|MSSQL y SCCM]]"
@@ -39,6 +39,8 @@ EXEC sp_configure 'show advanced options', 1; RECONFIGURE;
 EXEC sp_configure 'xp_cmdshell', 1; RECONFIGURE;
 EXEC xp_cmdshell 'whoami';
 ```
+
+Lo que ejecutas ahí pasa por `cmd.exe`, con sus reglas propias y no las de `bash`: los operadores, los sustitutos del espacio y la telemetría que deja (Sysmon EID 1 con `sqlservr.exe` como padre) están en [[12 - Command injection en Windows]].
 
 <mark style="background: #FF5582A6;">Si la cuenta de servicio tiene `SeImpersonatePrivilege`</mark> (lo habitual), un ataque *Potato* escala de ahí a `SYSTEM` (ver [[04 - SeImpersonate y la familia Potato]]).
 

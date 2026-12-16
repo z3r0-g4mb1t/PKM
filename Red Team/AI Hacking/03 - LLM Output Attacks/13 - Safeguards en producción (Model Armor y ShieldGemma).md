@@ -17,7 +17,7 @@ Dos implementaciones concretas de guardrail, útiles por dos motivos: son lo que
 
 Servicio gestionado de Google Cloud que actúa como capa de saneamiento entre la aplicación y el modelo. No se integra en el modelo: la aplicación lo llama explícitamente.
 
-![Diagrama del flujo de Model Armor: el usuario envía el prompt a la aplicación, que lo inspecciona y sanea antes de pasarlo al LLM; la respuesta se inspecciona de nuevo antes de devolverla](https://academy.hackthebox.com/storage/modules/307/diag1.png)
+![Diagrama del flujo de Model Armor: el usuario envía el prompt a la aplicación, que lo inspecciona y sanea antes de pasarlo al LLM; la respuesta se inspecciona de nuevo antes de devolverla](03 - Archivos/Images/IA-Defensa/diag1.png)
 
 El flujo tiene seis pasos y **dos puntos de inspección**:
 

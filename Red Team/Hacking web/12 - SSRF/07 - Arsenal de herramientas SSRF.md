@@ -87,7 +87,7 @@ $ git clone https://github.com/nccgroup/singularity
 | **Nuclei** | Go | ✅ Activa | Plantillas SSRF automatizadas (integra interactsh) |
 
 > [!warning]+ A mano primero
-> Como con [[10 - Arsenal de herramientas para File Upload|cualquier arsenal]]: confirma y entiende el contexto a mano (qué controlas de la URL, refleja o es ciega, qué esquema admite el cliente) antes de lanzar `SSRFmap` a saco. Un escáner a ciegas dispara WAFs y *rate limits*.
+> Como con [[15 - Arsenal de herramientas para File Upload|cualquier arsenal]]: confirma y entiende el contexto a mano (qué controlas de la URL, refleja o es ciega, qué esquema admite el cliente) antes de lanzar `SSRFmap` a saco. Un escáner a ciegas dispara WAFs y *rate limits*.
 
 > [!info]+ Fuentes
 > - [SSRFmap](https://github.com/swisskyrepo/SSRFmap) · [Gopherus](https://github.com/tarunkant/Gopherus) · [recollapse](https://github.com/0xacb/recollapse) · [Singularity of Origin](https://github.com/nccgroup/singularity)

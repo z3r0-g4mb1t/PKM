@@ -33,7 +33,7 @@ Existen varias familias de DBMS según el modelo de datos: file-based, relaciona
 
 Una aplicación con base de datos se despliega en capas. <mark style="background: #ADCCFFA6;">La capa cliente (Tier I) son las interfaces de alto nivel —la web, una app de escritorio— donde el usuario inicia acciones como iniciar sesión o comentar</mark>. Esa entrada viaja a la capa de aplicación o *middleware* (Tier II), que la interpreta, la traduce a consultas y, mediante librerías y drivers específicos del motor, habla con el DBMS (Tier III). El DBMS ejecuta la operación —inserción, lectura, borrado, actualización— y devuelve datos o códigos de error.
 
-![Diagrama de arquitectura en capas: el cliente (Tier I) habla con un servidor de aplicación (Tier II), que a su vez consulta el DBMS (Tier III).](https://academy.hackthebox.com/storage/modules/33/db_2.png)
+![Diagrama de arquitectura en capas: el cliente (Tier I) habla con un servidor de aplicación (Tier II), que a su vez consulta el DBMS (Tier III).](03 - Archivos/Images/Bases-de-datos/db_2.png)
 
 > [!warning]+
 > El material original etiqueta este diagrama como arquitectura de *dos* capas, pero describe *tres* (cliente, aplicación y datos). La confusión es habitual: lo relevante es que entre la entrada del usuario y la ejecución de la consulta hay una capa de aplicación que **construye la query**. <mark style="background: #FF5582A6;">Ese punto de construcción —donde el dato del usuario se concatena en una sentencia SQL— es exactamente donde nace la inyección</mark>.

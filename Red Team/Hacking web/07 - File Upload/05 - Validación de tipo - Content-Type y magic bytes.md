@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - File-Upload
-Descripción: "Validar solo la extensión no basta —ya hemos visto que shell.php.jpg puede ejecutar código—, así que las apps serias inspeccionan también el contenido para confirmar que el…"
-Fecha de actualización: 2026-06-21
+Descripción: "Por qué el Content-Type es un dato del cliente y los magic bytes se falsifican en la primera línea del fichero"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[04 - Bypass de whitelist y doble extensión]]"
 Nota siguiente: "[[06 - Uploads limitados - SVG, polyglots y metadatos]]"
 Area: "[[File Upload.base|File Upload]]"
@@ -77,17 +77,47 @@ Combinado con el spoofing del `Content-Type`, supera filtros que validan ambas c
 
 # Cuando los magic bytes no bastan
 
-Aquí está el matiz que separa el lab del objetivo real, y que conviene tener claro:
+Aquí está el matiz que separa el lab del objetivo real, y hay que contarlo con el manual delante porque la intuición falla:
 
-- **`mime_content_type()` / `finfo`** miran solo los primeros bytes → el prefijo `GIF89a` (o el mínimo `GIF8`) los engaña.
-- **`getimagesize()`** intenta **parsear la estructura** de la imagen (dimensiones, cabeceras del formato). <mark style="background: #FFB86CA6;">Un `GIF89a` seguido de código PHP falla aquí</mark>, porque el resto no es un GIF válido. Para superarlo necesitas un fichero que sea **imagen válida de verdad** y contenga código.
-- **Re-procesado** (la app redimensiona o re-codifica la imagen con Pillow/ImageMagick): destruye cualquier payload que no sobreviva a la transformación. Es la defensa más dura.
+| Comprobación | Qué hace según el manual | Resistencia al prefijo `GIF89a` |
+| - | - | - |
+| `mime_content_type()` | *"Returns the MIME content type for a file as determined by using information from the magic.mime file"* | <mark style="background: #FF5582A6;">Ninguna</mark>: decide por los primeros bytes |
+| `finfo_file()` | *"This function is used to get information about a file"*, sobre la base de datos *magic* que abre `finfo_open()` | Ninguna, por el mismo motivo |
+| `getimagesize()` | Devuelve dimensiones y tipo para *"any supported given image file"* | <mark style="background: #FFB8EBA6;">Menos de la que se le atribuye: ver abajo</mark> |
+| Re-procesado (Pillow, ImageMagick, `sharp`) | Transforma la imagen | **Alta**: destruye cualquier payload que no sobreviva al re-encode |
 
-La respuesta a las dos últimas es el **polyglot**: una imagen real con el payload incrustado donde sobrevive (típicamente en metadatos EXIF o en un *chunk* que el re-encode preserva). Eso, junto con SVG y el resto de vectores de los uploads "limitados", se trata en la [[06 - Uploads limitados - SVG, polyglots y metadatos|nota siguiente]].
+> [!warning]+ Corrección: `getimagesize()` no es el control estricto que todos dan por supuesto
+> La idea extendida —y que esta nota afirmaba en una versión anterior— es que `getimagesize()` parsea la estructura y por tanto rechaza un `GIF89a` seguido de código PHP. <mark style="background: #FF5582A6;">El manual de PHP dice lo contrario, y con una advertencia explícita</mark>:
+>
+> > *"This function expects `filename` to be a valid image file. If a non-image file is supplied, it may be incorrectly detected as an image and the function will return successfully, but the array may contain nonsensical values."*
+>
+> Es decir: un fichero que no es imagen **puede pasar** y devolver éxito, con dimensiones sin sentido. Si el código de la aplicación solo comprueba `if (getimagesize($f) !== false)` —que es el patrón habitual— y no valida las dimensiones, el prefijo puede bastar.
+>
+> Y la frase que remata la cuestión, también del manual:
+>
+> > *"Do not use `getimagesize()` to check that a given file is a valid image. Use a purpose-built solution such as the Fileinfo extension instead."*
+>
+> <mark style="background: #8000E1A6;">PHP recomienda exactamente la dirección opuesta a la que suponen los tutoriales</mark>: Fileinfo (`finfo`) **en lugar de** `getimagesize()`, no al revés. Ninguna de las dos es una validación de seguridad, pero `getimagesize()` es la que el propio lenguaje desaconseja para esto.
+>
+> Consecuencia operativa: <mark style="background: #FFB86CA6;">cuando te topes con `getimagesize()`, prueba el prefijo antes de asumir que necesitas un polyglot</mark>. Y si hace falta el polyglot, lo sabrás por el mensaje de error, no por la función que aparezca en el código.
+
+> [!danger]+ Lo que PHP dice del `Content-Type` que envía el cliente
+> No hace falta argumentar que `$_FILES['uploadFile']['type']` no sirve: lo dice su documentación.
+>
+> > *"The mime type of the file, if the browser provided this information. […] This mime type is however **not checked on the PHP side** and therefore do not take its value for granted."*
+>
+> Y en su propio ejemplo:
+>
+> > *"You could use the `$_FILES['userfile']['type']` variable to throw away any files that didn't match a certain type criteria, but use this only as first of a series of checks, because this value is **completely under the control of the client** and not checked on the PHP side."*
+>
+> Es la cita que zanja un debate con un desarrollador en una reunión de triaje: el control no es débil, es inexistente, y su propio lenguaje lo documenta así.
+
+La respuesta al re-procesado —y a una validación de dimensiones— es el **polyglot**: una imagen real con el payload incrustado donde sobrevive (metadatos EXIF, o un *chunk* que el re-encode preserve). Eso, junto con SVG y el resto de vectores de los uploads "limitados", se trata en la [[06 - Uploads limitados - SVG, polyglots y metadatos|nota siguiente]].
 
 > [!info]+ Fuentes
 > - [PortSwigger — Flawed validation of the file's contents](https://portswigger.net/web-security/file-upload#flawed-validation-of-the-file-s-contents)
 > - [Wikipedia — List of file signatures](https://en.wikipedia.org/wiki/List_of_file_signatures)
+> - [PHP — POST method uploads](https://www.php.net/manual/en/features.file-upload.post-method.php) (`$_FILES[...]['type']` no se comprueba del lado de PHP), [`getimagesize()`](https://www.php.net/manual/en/function.getimagesize.php) (la advertencia de no usarla para validar), [`mime_content_type()`](https://www.php.net/manual/en/function.mime-content-type.php) y [`finfo_open()`](https://www.php.net/manual/en/function.finfo-open.php)
 > - [HackTricks — File Upload (magic bytes)](https://book.hacktricks.xyz/pentesting-web/file-upload)
 
 Aunque no logremos un upload arbitrario, un tipo permitido puede seguir siendo un arma: [[06 - Uploads limitados - SVG, polyglots y metadatos]].

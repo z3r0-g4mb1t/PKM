@@ -44,5 +44,6 @@ Como todas las peticiones se completan en **ese** paquete, el orden y el timing 
 
 - **First Sequence Sync** (RyotaK / Flatt Security, *"[Beyond the Limit](https://flatt.tech/research/posts/beyond-the-limit-expanding-single-packet-race-condition-with-first-sequence-sync/)"*, 2024): rompe el techo de la MTU con **fragmentación IP**, reteniendo el fragmento con el número de secuencia TCP inicial → el servidor no puede reensamblar **nada** hasta soltarlo. Demostró **10.000 peticiones en ~166ms** (limitado por `SETTINGS_MAX_CONCURRENT_STREAMS`). Para ataques que necesitan miles de intentos en una ventana (brute-force de un token de un solo uso).
 - **WebSocket Turbo Intruder** (PortSwigger, 2025): lleva la carrera al protocolo **WebSocket**, superficie que ni 2019 ni 2023 cubrían.
+- **El flujo de subida de ficheros** es una de las ventanas TOCTOU más explotables que quedan: el fichero se escribe, se valida y se borra en tres pasos separados, y el `single-packet attack` cabe justo en medio ([[09 - Nombre de fichero y race conditions|race conditions en file upload]]).
 
 La herramienta que implementa todo esto (Turbo Intruder, Burp Repeater paralelo), cómo lo detecta un defensor y cómo se previene, en la [[03 - Detección, prevención y arsenal de Race Conditions|nota siguiente]].

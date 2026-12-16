@@ -44,4 +44,4 @@ O manual: `ticketer.py -extra-sid <EA-519> …` + `secretsdump.py` contra el DC 
 > El `SID filtering` descarta SIDs "extraños" en autenticaciones que cruzan un trust. Dentro de un mismo bosque **está deshabilitado por defecto** (los dominios se consideran de igual confianza), así que el ExtraSid pasa — se puede poner en cuarentena (`netdom trust /quarantine:yes`), pero casi nadie lo hace porque rompe los grupos universales del bosque. Entre bosques suele estar activo — de ahí que [[56 - Abuso de trust cross-forest]] use otras vías.
 
 > [!warning]+ Es también persistencia
-> Un Golden Ticket forjado con el hash de `krbtgt` sobrevive a cambios de contraseña de usuario y dura hasta que se rota `krbtgt` (dos veces). Es Pass-the-Ticket en su forma más potente ([[14 - Pass the Ticket (PtT)]]); su detección, en [[64 - Detección y evasión en AD]].
+> Un Golden Ticket forjado con el hash de `krbtgt` sobrevive a cambios de contraseña de usuario y dura hasta que se rota `krbtgt` (dos veces). Es Pass-the-Ticket en su forma más potente ([[16 - Pass the Ticket (PtT)]]); su detección, en [[64 - Detección y evasión en AD]].

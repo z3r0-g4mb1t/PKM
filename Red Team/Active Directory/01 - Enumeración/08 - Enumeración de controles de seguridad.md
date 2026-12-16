@@ -4,7 +4,7 @@ tags:
   - Windows
   - Pentesting/Enumeracion
 Descripción: Antes de lanzar payloads o herramientas ruidosas conviene saber contra qué defensas juegas en el host donde tienes ejecución
-Fecha de actualización: 2026-07-21
+Fecha de actualización: 2026-12-10
 Nota previa: "[[07 - Enumeración inicial del dominio]]"
 Nota siguiente: "[[09 - Enumeración con credenciales]]"
 Area: "[[AD Enumeración.base|Enumeración]]"
@@ -43,6 +43,34 @@ $ExecutionContext.SessionState.LanguageMode
 ```
 
 Si devuelve `ConstrainedLanguage`, <mark style="background: #FF5582A6;">PowerShell está capado</mark>: bloquea .NET arbitrario, COM y buena parte del tooling ofensivo. Suele ir de la mano de AppLocker. Vías de evasión: *downgrade* a PowerShell v2 (`powershell -v 2`) —que además evita el *Script Block Logging* moderno— o *bypasses* de CLM conocidos. Ojo: la v2 requiere `.NET Framework 3.5` (no instalado por defecto) y la *feature* opcional `PowerShell 2.0 Engine`; en un dominio con mínima higiene de parcheo esta vía ya casi no está disponible en 2026.
+
+# ¿Se puede volcar LSASS? PPL, Credential Guard y WDigest
+
+Antes de intentar volcar [[09 - Ataque a LSASS|LSASS]] conviene saber si el host lo protege: decide si la vía es viable o si vas a estrellarte contra el EDR para nada.
+
+- **LSA Protection (`RunAsPPL`)** marca LSASS como *Protected Process Light*, así que un `sekurlsa::` corriente falla. Activo por defecto en instalaciones nuevas de Windows 11 (desde 22H2):
+
+```powershell
+reg query HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL
+```
+
+<mark style="background: #FF5582A6;">Si vale `1`, hay que eludir PPL</mark> (driver vulnerable tipo `mimidrv`, `PPLKiller`, `PPLBlade`) — y eso es ruidoso.
+
+- **Credential Guard** aísla los secretos en un proceso virtualizado (`LSAIso`), fuera del alcance de cualquier volcado de LSASS. Activo por defecto en Windows 11 Enterprise 22H2+ con hardware apto:
+
+```powershell
+(Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard).SecurityServicesRunning
+```
+
+<mark style="background: #FFB86CA6;">Un `1` en la lista = Credential Guard corriendo</mark>: olvídate de sacar hashes NTLM de la memoria de ese host; pivota a tickets Kerberos (que CredGuard no cubre entero) o a DPAPI. Esto es justo lo que hace que, contra un host moderno, el movimiento lateral se apoye en **tickets** y no en PtH.
+
+- **WDigest**: si `UseLogonCredential=1`, LSASS guarda contraseñas en **claro** — regalo, pero desactivado por defecto desde 2014 (KB2871997). Comprobar antes de descartar:
+
+```powershell
+reg query HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest /v UseLogonCredential
+```
+
+La extracción concreta y sus bypasses están en [[09 - Ataque a LSASS]]; la OPSEC de tocar LSASS con un EDR delante, en [[70 - OPSEC de credential access]].
 
 # LAPS
 

@@ -19,7 +19,7 @@ En seguridad aparece por todas partes: filtros de spam, scoring de fraude, clasi
 
 La regresión lineal produce cualquier valor real, y una probabilidad tiene que estar entre 0 y 1. La `logistic regression` resuelve esto pasando la combinación lineal de features por una **función sigmoide**:
 
-![Curva sigmoide en forma de S que mapea cualquier entrada real al intervalo 0-1](https://academy.hackthebox.com/storage/modules/290/sigmoid.png)
+![Curva sigmoide en forma de S que mapea cualquier entrada real al intervalo 0-1](03 - Archivos/Images/Machine-Learning/Fundamentos/sigmoid.png)
 
 ```text
 P(x) = 1 / (1 + e^(−z))     donde     z = m₁x₁ + m₂x₂ + … + mₙxₙ + c
@@ -39,7 +39,7 @@ Un coeficiente de `0,7` significa que aumentar esa feature en una unidad multipl
 
 # Frontera de decisión y umbral
 
-![Hiperplano separando dos clases de puntos en un espacio bidimensional](https://academy.hackthebox.com/storage/modules/290/hyperplane.png)
+![Hiperplano separando dos clases de puntos en un espacio bidimensional](03 - Archivos/Images/Machine-Learning/Fundamentos/hyperplane.png)
 
 El conjunto de puntos donde `z = 0` —probabilidad exactamente 0,5— forma la `decision boundary`. Con dos features es una recta; con tres, un plano; con `n`, un **hiperplano**: un subespacio de dimensión `n−1` que parte el espacio en dos regiones.
 

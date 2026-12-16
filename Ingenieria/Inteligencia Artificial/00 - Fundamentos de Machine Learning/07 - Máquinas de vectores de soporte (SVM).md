@@ -11,7 +11,7 @@ Area: "[[Fundamentos de ML.base|Fundamentos de ML]]"
 
 <mark style="background: #ADCCFFA6;">Una `Support Vector Machine` busca el hiperplano que separa las clases dejando el mayor margen posible a ambos lados.</mark> No le basta con encontrar *una* frontera que funcione —eso ya lo hace la [[04 - Regresión logística]]— sino la que queda más alejada de los datos de las dos clases. Esa idea, maximizar el margen, es lo que le da su capacidad de generalización y lo que la convirtió en el algoritmo dominante antes de la irrupción del deep learning.
 
-![Frontera de decisión de una SVM con márgenes y vectores de soporte marcados](https://academy.hackthebox.com/storage/modules/290/svm.png)
+![Frontera de decisión de una SVM con márgenes y vectores de soporte marcados](03 - Archivos/Images/Machine-Learning/Fundamentos/svm.png)
 
 # Margen y vectores de soporte
 
@@ -45,7 +45,7 @@ Esa formulación es de **margen duro** y exige que los datos sean perfectamente 
 
 # SVM no lineal y el truco del kernel
 
-![Frontera de decisión no lineal producida por una SVM con kernel](https://academy.hackthebox.com/storage/modules/290/svm_non_linear.png)
+![Frontera de decisión no lineal producida por una SVM con kernel](03 - Archivos/Images/Machine-Learning/Fundamentos/svm_non_linear.png)
 
 Cuando las clases no son separables por un hiperplano, se recurre al `kernel trick`: proyectar los datos a un espacio de dimensión mayor donde sí lo sean. La clave es que **no se calcula esa proyección explícitamente**; el kernel computa directamente el producto escalar en el espacio destino, que es lo único que la optimización necesita. Por eso proyectar a un espacio de dimensión infinita sale barato.
 

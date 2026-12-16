@@ -11,7 +11,7 @@ Nota siguiente:
 Area: "[[Authentication.base|Authentication]]"
 ---
 
-El instrumental específico de autenticación, por fase. Las herramientas de **fuerza bruta** (Hydra, Medusa, ffuf, fireprox, hashcat) viven en su propio sub-tema: [[06 - Arsenal de herramientas para Brute Forcing]]. Aquí, lo que ataca la **lógica** de autenticación, los tokens y la sesión.
+El instrumental específico de autenticación, por fase. Las herramientas de **fuerza bruta** (Hydra, Medusa, ffuf, fireprox, hashcat) viven en su propio sub-tema: [[09 - Arsenal de herramientas para Brute Forcing]]. Aquí, lo que ataca la **lógica** de autenticación, los tokens y la sesión.
 
 # Enumeración de usuarios
 
@@ -50,7 +50,7 @@ El instrumental específico de autenticación, por fase. Las herramientas de **f
 | Herramienta | Qué aporta |
 | - | - |
 | **Turbo Intruder** ([repo](https://github.com/PortSwigger/turbo-intruder)) | *Single-packet attack* HTTP/2 para [[04 - Fuerza bruta de códigos 2FA y MFA\|race conditions]] anti-lockout en OTP |
-| **fireprox** ([repo](https://github.com/ustayready/fireprox)) | Rotación de IP para evadir el rate limit del OTP. Ver [[05 - Defensas y evasión]] |
+| **fireprox** ([repo](https://github.com/ustayready/fireprox)) | Rotación de IP para evadir el rate limit del OTP. Ver [[07 - Defensas anti-fuerza-bruta]] |
 | <mark style="background: #FFB86CA6;">**Evilginx2**</mark> ([repo](https://github.com/kgretzky/evilginx2)) | Phishing *adversary-in-the-middle*: roba la cookie de sesión ya autenticada y **salta el MFA** por completo |
 
 # Escaneo automatizado

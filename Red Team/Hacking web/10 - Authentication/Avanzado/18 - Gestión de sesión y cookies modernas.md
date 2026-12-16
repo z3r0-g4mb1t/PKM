@@ -16,7 +16,7 @@ La sesión es donde desemboca toda la autenticación: da igual lo fuerte que sea
 
 | Atributo | Qué garantiza | Qué pasa si falta |
 | - | - | - |
-| `HttpOnly` | JS no lee la cookie | [[09 - Robo de sesión\|XSS roba la sesión]] directamente |
+| `HttpOnly` | JS no lee la cookie | [[11 - Robo de sesión\|XSS roba la sesión]] directamente |
 | `Secure` | sólo por HTTPS | viaja en claro, interceptable |
 | `SameSite` | limita envío cross-site | [[CSRF.base\|CSRF]] trivial |
 | `Domain`/`Path` | ámbito de la cookie | fuga a subdominios/paths ajenos |
@@ -57,7 +57,7 @@ La defensa de fondo contra el robo de token es hacerlo **sender-constrained** (l
 Que un objetivo de alto valor **no** use token binding para tokens sensibles es un hallazgo de hardening legítimo, aunque de severidad menor que un robo activo.
 
 > [!warning]+ Qué comprobar siempre
-> Decodifica las cookies: ¿`HttpOnly`+`Secure`+`SameSite`? ¿prefijo `__Host-`? ¿rota el id al login y lo invalida al logout? ¿la sesión caduca de verdad en servidor? ¿es un JWT no revocable? Cada "no" es un escalón que, combinado con [[09 - Robo de sesión|XSS]] o un subdominio, lleva a secuestro de sesión.
+> Decodifica las cookies: ¿`HttpOnly`+`Secure`+`SameSite`? ¿prefijo `__Host-`? ¿rota el id al login y lo invalida al logout? ¿la sesión caduca de verdad en servidor? ¿es un JWT no revocable? Cada "no" es un escalón que, combinado con [[11 - Robo de sesión|XSS]] o un subdominio, lleva a secuestro de sesión.
 
 > [!info]+ Fuentes
 > - [OWASP — Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)

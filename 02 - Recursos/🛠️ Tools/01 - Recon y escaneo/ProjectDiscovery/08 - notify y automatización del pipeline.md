@@ -6,7 +6,7 @@ tags:
 Descripción: "Convertir el pipeline en monitorización continua: notificar solo lo nuevo, gestionar los binarios y no ahogarse en repeticiones"
 Fecha de actualización: 2026-08-04
 Nota previa: "[[07 - uncover - recon pasivo vía motores de búsqueda]]"
-Nota siguiente: "[[09 - Evasión, rate-limiting y detección de la suite]]"
+Nota siguiente: "[[09 - interactsh - el canal out-of-band]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
 ---
 

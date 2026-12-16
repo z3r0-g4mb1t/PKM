@@ -19,10 +19,10 @@ Antes de los almacenes, los formatos, porque la confusión entre ellos es la cau
 
 | Formato | Qué es | ¿Reutilizable tal cual? |
 | --- | --- | --- |
-| `NT hash` | `MD4(contraseña_UTF16LE)`. El "hash NTLM" de la cuenta | **Sí** → Pass-the-Hash ([[13 - Pass the Hash (PtH)]]) |
+| `NT hash` | `MD4(contraseña_UTF16LE)`. El "hash NTLM" de la cuenta | **Sí** → Pass-the-Hash ([[15 - Pass the Hash (PtH)]]) |
 | `LM hash` | Hash legado (DES, débil), deshabilitado desde Vista | Sí, pero casi extinto |
 | `NetNTLMv1/v2` | Respuesta *challenge-response* del protocolo NTLM sobre la red | **No** — solo crackear o *relayar* ([[02 - NTLM por dentro]]) |
-| Ticket Kerberos (TGT/TGS) | Credencial temporal emitida por el KDC | **Sí** → Pass-the-Ticket ([[14 - Pass the Ticket (PtT)]]) |
+| Ticket Kerberos (TGT/TGS) | Credencial temporal emitida por el KDC | **Sí** → Pass-the-Ticket ([[16 - Pass the Ticket (PtT)]]) |
 | Clave Kerberos AES | `AES128/256` derivada de la contraseña | Sí → *overpass-the-hash* con AES, más sigiloso |
 | Contraseña en claro | — | Sí, todo |
 
@@ -44,15 +44,15 @@ flowchart TD
     end
 ```
 
-**SAM** (`Security Account Manager`) guarda los hashes NT de las cuentas **locales** del equipo (incluido el `Administrator` local). Está cifrado con una clave (la *SysKey* / *bootkey*) que vive en la *hive* `SYSTEM`. Por eso para volcar SAM hace falta leer `SAM` **y** `SYSTEM`, y eso exige `SYSTEM` o `SeBackupPrivilege`. Extracción: [[06 - Ataque a SAM, SYSTEM y SECURITY]]. <mark style="background: #FFB86CA6;">El botín de SAM es admin **local**, no de dominio</mark> — su valor está en la reutilización entre equipos con la misma imagen (de ahí LAPS como defensa).
+**SAM** (`Security Account Manager`) guarda los hashes NT de las cuentas **locales** del equipo (incluido el `Administrator` local). Está cifrado con una clave (la *SysKey* / *bootkey*) que vive en la *hive* `SYSTEM`. Por eso para volcar SAM hace falta leer `SAM` **y** `SYSTEM`, y eso exige `SYSTEM` o `SeBackupPrivilege`. Extracción: [[08 - Ataque a SAM, SYSTEM y SECURITY]]. <mark style="background: #FFB86CA6;">El botín de SAM es admin **local**, no de dominio</mark> — su valor está en la reutilización entre equipos con la misma imagen (de ahí LAPS como defensa).
 
-**LSASS** (`Local Security Authority Subsystem Service`) es el proceso que mantiene en **memoria** los secretos de las sesiones **activas**: NT hashes, tickets Kerberos, y —en sistemas viejos o con WDigest activo— contraseñas en claro. Es el objetivo más jugoso porque <mark style="background: #8000E1A6;">contiene las credenciales de **cualquiera que haya iniciado sesión** en ese host, incluido un admin de dominio que pasó por ahí</mark>. Volcarlo (mimikatz `sekurlsa::`, `comsvcs.dll`, etc.) requiere `SeDebugPrivilege`. Extracción y sus defensas (PPL, Credential Guard) en [[07 - Ataque a LSASS]]. Esto es lo que hace del movimiento lateral un problema: una sesión de DA en un servidor cualquiera expone al DA entero.
+**LSASS** (`Local Security Authority Subsystem Service`) es el proceso que mantiene en **memoria** los secretos de las sesiones **activas**: NT hashes, tickets Kerberos, y —en sistemas viejos o con WDigest activo— contraseñas en claro. Es el objetivo más jugoso porque <mark style="background: #8000E1A6;">contiene las credenciales de **cualquiera que haya iniciado sesión** en ese host, incluido un admin de dominio que pasó por ahí</mark>. Volcarlo (mimikatz `sekurlsa::`, `comsvcs.dll`, etc.) requiere `SeDebugPrivilege`. Extracción y sus defensas (PPL, Credential Guard) en [[09 - Ataque a LSASS]]. Esto es lo que hace del movimiento lateral un problema: una sesión de DA en un servidor cualquiera expone al DA entero.
 
-**LSA secrets** (en la *hive* `SECURITY`) guarda secretos de servicios, tareas programadas y —clave— la contraseña de la **cuenta de máquina** (`EQUIPO$`), que es una credencial de dominio válida. También en [[06 - Ataque a SAM, SYSTEM y SECURITY]].
+**LSA secrets** (en la *hive* `SECURITY`) guarda secretos de servicios, tareas programadas y —clave— la contraseña de la **cuenta de máquina** (`EQUIPO$`), que es una credencial de dominio válida. También en [[08 - Ataque a SAM, SYSTEM y SECURITY]].
 
-**NTDS.dit** es la base de datos de AD, y **solo existe en los DC**. Contiene los hashes NT (y claves Kerberos) de **todas** las cuentas del dominio. Es el premio final: quien lo lee tiene el dominio entero, incluido `krbtgt`. Se obtiene copiándolo (con VSS, por `SeBackupPrivilege`) o, en caliente y sin tocar el disco, por replicación — que es [[31 - DCSync|DCSync]]. Extracción offline en [[09 - Ataque a Active Directory y NTDS.dit]].
+**NTDS.dit** es la base de datos de AD, y **solo existe en los DC**. Contiene los hashes NT (y claves Kerberos) de **todas** las cuentas del dominio. Es el premio final: quien lo lee tiene el dominio entero, incluido `krbtgt`. Se obtiene copiándolo (con VSS, por `SeBackupPrivilege`) o, en caliente y sin tocar el disco, por replicación — que es [[31 - DCSync|DCSync]]. Extracción offline en [[11 - Ataque a Active Directory y NTDS.dit]].
 
-**DPAPI** (`Data Protection API`) es el sistema con el que Windows cifra los secretos "de usuario": contraseñas guardadas del navegador, credenciales del `Credential Manager`, claves wifi, certificados. La clave de cifrado deriva de la contraseña del usuario (o de una *backup key* del dominio que solo el DC tiene). Es una mina frecuentemente ignorada; detalle en [[08 - Ataque a Credential Manager y DPAPI]].
+**DPAPI** (`Data Protection API`) es el sistema con el que Windows cifra los secretos "de usuario": contraseñas guardadas del navegador, credenciales del `Credential Manager`, claves wifi, certificados. La clave de cifrado deriva de la contraseña del usuario (o de una *backup key* del dominio que solo el DC tiene). Es una mina frecuentemente ignorada; detalle en [[10 - Ataque a Credential Manager y DPAPI]].
 
 **Caché de dominio** (`MSCACHEv2`, *DCC2*): cuando inicias sesión con una cuenta de dominio en un portátil, Windows guarda un verificador en caché para dejarte entrar sin el DC (viajas, el DC no está). <mark style="background: #FFB8EBA6;">No es reutilizable (no es el NT hash ni PtH-able): solo se puede crackear offline</mark>, y es lento (`-m 2100` en Hashcat). Aun así, en un portátil es a veces la única credencial de dominio a mano.
 

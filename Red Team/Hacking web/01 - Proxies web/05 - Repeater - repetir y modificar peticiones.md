@@ -16,7 +16,7 @@ Interceptar, modificar, reenviar y comprobar en el navegador son 5-6 pasos por c
 
 Todo lo que pasa por el proxy queda en el **historial**: Burp en `Proxy > HTTP History`, ZAP en su pestaña `History`. Ambos filtran y ordenan (imprescindible cuando hay miles de peticiones).
 
-![Historial HTTP de Burp con las peticiones POST/GET, sus códigos de estado, URL y tipo MIME.](https://academy.hackthebox.com/storage/modules/110/burp_history_tab.png)
+![Historial HTTP de Burp con las peticiones POST/GET, sus códigos de estado, URL y tipo MIME.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_history_tab.png)
 
 > [!important]+ Original vs. editado (gotcha de Burp)
 > Burp guarda **tanto** la petición original como la modificada; si editaste una, la cabecera del panel dice `Original Request` y puedes cambiar a `Edited Request` para ver lo que de verdad se envió. <mark style="background: #FFB8EBA6;">ZAP solo muestra la petición final.</mark> Ambos mantienen además historial de **WebSockets** (conexiones asíncronas tras la carga) — relevante en testing avanzado.
@@ -25,13 +25,13 @@ Todo lo que pasa por el proxy queda en el **historial**: Burp en `Proxy > HTTP H
 
 Localiza la petición en el historial (o en cualquier sitio), `CTRL+R` para enviarla a `Repeater`, `CTRL+SHIFT+R` para ir a la pestaña, y `Send`. La respuesta aparece al lado. Modificas, reenvías, observas — el **bucle central** del testing manual:
 
-![Pestaña Repeater de Burp con una petición POST a /ping modificada con command injection y la respuesta con el listado de ficheros.](https://academy.hackthebox.com/storage/modules/110/burp_repeat_modify.png)
+![Pestaña Repeater de Burp con una petición POST a /ping modificada con command injection y la respuesta con el listado de ficheros.](03 - Archivos/Images/Web-Pentesting/Proxies-web/burp_repeat_modify.png)
 
 <mark style="background: #8000E1A6;">Cambiar el comando y obtener su salida al instante</mark> convierte la enumeración por command injection en algo tan ágil como una shell. Atajo útil: clic derecho → `Change Request Method` alterna POST/GET sin reescribir la petición.
 
 > [!important]+ Repeater moderno (2025)
 > - **Shadow Repeater** (Burp AI, Pro): mientras pruebas a mano, muta en segundo plano tu petición probando variaciones del payload y avisa si alguna cambia la respuesta — amplía tu ataque manual sin esfuerzo (ver [[Burp Suite.base|ficha de Burp]]).
-> - **Grupos de pestañas**: agrupa peticiones relacionadas y usa **Send group in sequence** en *single connection* o en paralelo; el modo **single-packet** (HTTP/2) es la base del ataque de [[05 - Defensas y evasión|race conditions]] (muchas peticiones que "llegan a la vez").
+> - **Grupos de pestañas**: agrupa peticiones relacionadas y usa **Send group in sequence** en *single connection* o en paralelo; el modo **single-packet** (HTTP/2) es la base del ataque de [[07 - Defensas anti-fuerza-bruta|race conditions]] (muchas peticiones que "llegan a la vez").
 
 # Request Editor y HUD (ZAP)
 

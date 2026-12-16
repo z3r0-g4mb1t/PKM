@@ -73,6 +73,6 @@ Como John, Hashcat guarda lo crackeado en `~/.local/share/hashcat/hashcat.potfil
 
 # Rendimiento y OPSEC
 
-<mark style="background: #8000E1A6;">El cracking es **offline**: no toca al objetivo</mark>, así que no genera telemetría en el cliente — se hace en tu propia máquina/rig sobre los hashes ya capturados. La restricción es de hardware (GPU) y tiempo, no de detección. Esto lo diferencia de los [[03 - Ataques remotos a servicios de red|ataques online]], que sí son ruidosos.
+<mark style="background: #8000E1A6;">El cracking es **offline**: no toca al objetivo</mark>, así que no genera telemetría en el cliente — se hace en tu propia máquina/rig sobre los hashes ya capturados. La restricción es de hardware (GPU) y tiempo, no de detección. Esto lo diferencia de los [[05 - Ataques remotos a servicios de red|ataques online]], que sí son ruidosos.
 
 Los ataques de máscara y reglas —donde Hashcat despliega su potencia— y la optimización, en la [[01 - Ataques avanzados y optimización con Hashcat|siguiente nota]]. Su papel dentro del flujo, en [[Ataques a contraseñas.base|ataques a contraseñas]].

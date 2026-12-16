@@ -25,15 +25,15 @@ Convolución y `pooling` se alternan formando una jerarquía; la salida final se
 
 Lo que hace interesantes a las CNN es lo que aprenden los filtros, y se puede visualizar. Para el dígito manuscrito "7":
 
-![Imagen de entrada: el dígito 7 manuscrito](https://academy.hackthebox.com/storage/modules/290/cnn_7.png)
+![Imagen de entrada: el dígito 7 manuscrito](03 - Archivos/Images/Machine-Learning/Deep-Learning/cnn_7.png)
 
 La primera capa convolucional se activa sobre **bordes y transiciones de intensidad** — el contorno del trazo:
 
-![Mapas de características de la primera capa convolucional, resaltando bordes del dígito](https://academy.hackthebox.com/storage/modules/290/cnn_layer_1.png)
+![Mapas de características de la primera capa convolucional, resaltando bordes del dígito](03 - Archivos/Images/Machine-Learning/Deep-Learning/cnn_layer_1.png)
 
 La segunda combina esas detecciones de borde en estructuras más complejas: líneas continuas, curvas, el interior del trazo:
 
-![Mapas de características de la segunda capa convolucional, resaltando estructura interna](https://academy.hackthebox.com/storage/modules/290/cnn_layer_2.png)
+![Mapas de características de la segunda capa convolucional, resaltando estructura interna](03 - Archivos/Images/Machine-Learning/Deep-Learning/cnn_layer_2.png)
 
 <mark style="background: #FFB8EBA6;">Nadie programó "detecta bordes": esos filtros emergieron del entrenamiento.</mark> Capas más profundas combinan estas formas en partes de objeto y objetos completos.
 

@@ -4,7 +4,7 @@ tags:
   - Seguridad/Contraseñas
   - Pentesting/Explotacion
 Descripción: "Qué dice exactamente cada campo de una línea hc22000, cómo leer el byte de message pair y por qué un par marcado como challenge puede darte una contraseña que la red rechaza"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[01 - Capturar el material criptográfico]]"
 Nota siguiente: "[[03 - Herramientas de crackeo y su estado en 2026]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
@@ -25,7 +25,7 @@ WPA*02*c38b3838fe073a8a8a6bf98700aab96d*fee1decea5e1*020000000300*537461724c6967
 | Campo | Contenido |
 | ----- | --------- |
 | `WPA` | Marca fija |
-| `TYPE` | `01` para PMKID, `02` para un par EAPOL |
+| `TYPE` | `01` PMKID · `02` par EAPOL · `03` PMKID de FT · `04` EAPOL de FT (ver abajo) |
 | `PMKID/MIC` | El verificador: el PMKID, o el MIC del mensaje que aporta la trama |
 | `MACAP` / `MACSTA` | BSSID y MAC del cliente, sin separadores |
 | `ESSID` | **En hexadecimal** — permite SSID con bytes no imprimibles |
@@ -41,6 +41,33 @@ StarLight-BYOD
 ```
 
 Una línea de **PMKID** es más corta porque no hay nonces ni trama: `WPA*01*<PMKID>*<MACAP>*<MACSTA>*<ESSID>***`. Los tres asteriscos finales son los campos vacíos.
+
+## Los tipos `03` y `04`: material de 802.11r
+
+`hashcat`, `hcxtools` y `hcxdumptool` **8.0.0** (25 de octubre de 2026) añadieron soporte de **WPA-FT-PSK** a los modos `2200x`, con dos tipos de línea nuevos que arrastran tres campos extra al final:
+
+```text
+WPA*03*PMKID*MAC_AP*MAC_STA*ESSID***MESSAGEPAIR*MDID*R0KH-ID*R1KH-ID
+WPA*04*MIC*MAC_AP*MAC_STA*ESSID*NONCE_AP*EAPOL*MESSAGEPAIR*MDID*R0KH-ID*R1KH-ID
+```
+
+Los campos nuevos son el **dominio de movilidad** y los dos *key holder ID* de la jerarquía `PMK-R0`/`PMK-R1`, que entran en la derivación. El parser de hashcat exige **12 campos** en una línea FT frente a los 9 de una normal: `if ((is_ft == true) && (token.token_cnt != 12)) return (PARSER_SALT_VALUE)`. <mark style="background: #FFB86CA6;">O están los tres o no está ninguno</mark>. El desarrollo del vector está en [[04 - 802.11r Fast Transition como vector]].
+
+> [!danger]+ Ruptura de compatibilidad hacia atrás
+> El changelog es explícito: *"the new hash file is not(!) backwards compatible with hashcat before commit 6847f77"*. Un `hc22000` generado con `hcxpcapngtool` 8.x **no se craquea con hashcat 7.x** si contiene líneas FT; hashcat aborta con un error de parseo que no menciona la versión. Mantener `hcxdumptool`, `hcxtools` y `hashcat` **en la misma versión mayor**, que es justo lo que el proyecto persigue sincronizando sus números.
+>
+> Además, `hcxhashtool` tuvo el soporte FT **roto y desactivado a propósito** entre el 15 y el 18 de noviembre de 2026 y arreglado en la 8.1.0. Una instalación de esa semana descarta material válido en silencio.
+
+El campo de *message pair* de las líneas `WPA*01` también cambió de semántica en 8.x para distinguir el origen del PMKID:
+
+```text
+0001 = PMKID tomado del AP
+0010 = PMKID tomado del AP, posible PSK256 o FT-PSK
+0100 = PMKID tomado del CLIENTE
+1000 = PMKID tomado del CLIENTE, FT-PSK
+```
+
+El bit `0010` avisa de que la derivación puede **no ser SHA-1**: si un PMKID marcado así no cae con una contraseña que se sabe correcta, el problema es el AKM, no el diccionario.
 
 # El byte de message pair
 

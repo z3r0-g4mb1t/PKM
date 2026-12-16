@@ -4,7 +4,7 @@ tags:
   - Tipo/Arsenal
   - Pentesting/Explotacion
 Descripción: "El toolkit de recuperación de PSK en 2026 con su estado real verificado, qué pieza sustituye a cuál y el árbol de decisión completo del ataque"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[10 - Detección y evasión del cracking Wi-Fi]]"
 Nota siguiente: 
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
@@ -16,7 +16,7 @@ Estado verificado contra la API de GitHub y las páginas oficiales el **2026-08-
 
 | Herramienta | Versión / actividad | Cuándo |
 | ----------- | ------------------- | ------ |
-| **`hcxdumptool`** | 7.1.2 (feb-2026), activo | Por defecto: PMKID, handshakes, filtro BPF, `--exitoneapol` |
+| **`hcxdumptool`** | **8.1.0** (2026-11-30), muy activo | Por defecto: PMKID, handshakes, filtro BPF, `--exitoneapol` |
 | `airodump-ng` | Suite 1.7 (**may-2022**) | Reconocimiento visual rápido, formato que todo consume |
 | `aireplay-ng` | Ídem | Deauth dirigida cuando no hay PMF |
 | `hostapd` | Activo | AP falso para medio handshake y downgrade |
@@ -41,7 +41,7 @@ Estado verificado contra la API de GitHub y las páginas oficiales el **2026-08-
 
 | Herramienta | Versión | Cuándo |
 | ----------- | ------- | ------ |
-| **`hashcat`** | **7.1.2** (ago-2025) | Siempre que haya GPU. `-m 22000` |
+| **`hashcat`** | **8.1.0** (2026-11-30) | Siempre que haya GPU. `-m 22000` |
 | `aircrack-ng` | 1.7 | CPU, prueba rápida, consumo por `stdin` |
 | `John the Ripper` jumbo | Activo, sin releases | `--fork`, `--restore`, modos externos |
 | `crack.sh` | Operativo | MSCHAPv2 de WPA-Enterprise: barrido DES completo |

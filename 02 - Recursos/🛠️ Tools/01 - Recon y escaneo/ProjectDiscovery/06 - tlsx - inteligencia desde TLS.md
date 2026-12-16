@@ -58,7 +58,7 @@ $ subfinder -d objetivo.com -silent | tlsx -tls-version -cipher -silent
 ```
 
 - **JARM** identifica al **servidor** por cómo responde a una batería de *Client Hello* distintos. Dos hosts con el mismo JARM comparten pila y configuración TLS: <mark style="background: #8000E1A6;">es la forma de descubrir que veinte IPs distintas son en realidad el mismo balanceador, o que un host tras CDN y una IP "suelta" son la misma máquina</mark>. Fuera del recon, es la técnica estándar para cazar servidores C2.
-- **JA3** es la huella del **cliente**. Aquí sirve sobre todo para entender qué te identifica a ti — ver [[09 - Evasión, rate-limiting y detección de la suite]].
+- **JA3** es la huella del **cliente**. Aquí sirve sobre todo para entender qué te identifica a ti — ver [[10 - Evasión, rate-limiting y detección de la suite]].
 
 # Modos de conexión
 

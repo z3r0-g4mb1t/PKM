@@ -10,7 +10,7 @@ Nota siguiente: "[[05 - Wordlists dirigidas a redes Wi-Fi]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
 ---
 
-Los patrones humanos genéricos —nombres de mascotas, `leet`, años al final— están desarrollados en [[01 - Wordlists y reglas personalizadas]] y valen igual aquí. Lo que cambia en Wi-Fi son **dos restricciones estructurales** que ninguna otra contraseña tiene, y que reordenan por completo qué ataque merece la pena.
+Los patrones humanos genéricos —nombres de mascotas, `leet`, años al final— están desarrollados en [[03 - Wordlists y reglas personalizadas]] y valen igual aquí. Lo que cambia en Wi-Fi son **dos restricciones estructurales** que ninguna otra contraseña tiene, y que reordenan por completo qué ataque merece la pena.
 
 # La restricción que lo cambia todo
 
@@ -22,7 +22,7 @@ Consecuencia inmediata: **buena parte de cualquier wordlist genérica no llega a
 $ awk 'length>=8 && length<=63' rockyou.txt > rockyou-wpa.txt
 ```
 
-Con reglas hay un matiz: `best64` **alarga** muchas candidatas, así que una palabra de 6 caracteres puede acabar siendo válida. Filtrar la lista de origen a ≥8 antes de aplicar reglas descarta candidatas legítimas. Lo correcto es rechazar dentro del propio fichero de reglas, con `>8` y `<63` (ver [[01 - Wordlists y reglas personalizadas]]), o dejar que hashcat rechace y aceptar el contador.
+Con reglas hay un matiz: `best64` **alarga** muchas candidatas, así que una palabra de 6 caracteres puede acabar siendo válida. Filtrar la lista de origen a ≥8 antes de aplicar reglas descarta candidatas legítimas. Lo correcto es rechazar dentro del propio fichero de reglas, con `>8` y `<63` (ver [[03 - Wordlists y reglas personalizadas]]), o dejar que hashcat rechace y aceptar el contador.
 
 La segunda restricción es que <mark style="background: #FFB8EBA6;">la contraseña la escribe **una persona una sola vez** y luego la teclea todo el mundo</mark>. Nadie usa un gestor para el Wi-Fi de casa: se elige algo dictable por teléfono, y a menudo se escribe en una pegatina del router. Eso empuja hacia dos extremos —lo trivialmente memorable o lo generado en fábrica— y vacía el centro.
 

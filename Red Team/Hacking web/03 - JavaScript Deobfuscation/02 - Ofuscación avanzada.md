@@ -47,7 +47,7 @@ Existen ofuscadores que reescriben el código usando un alfabeto mínimo de cara
 Sigue ejecutándose y produce el mismo resultado, aunque **mucho más lento** —prueba de que la ofuscación afecta al rendimiento—. Otros similares son `JJEncode` y `AAEncode` (que dibuja el código con emoticonos japoneses).
 
 > [!important]+ Por qué importan estos en ataque: evasión de WAF
-> Estos ofuscadores extremos rara vez se usan en producción legítima por su lentitud, pero <mark style="background: #FF5582A6;">son una técnica directa de *bypass* de filtros web y WAFs</mark>. Un payload `XSS` reescrito en `JSFuck` (solo `[]()!+`, sin letras ni comillas) o en `AAEncode` puede saltarse filtros que bloquean palabras como `alert` o `script`. Es una herramienta habitual al evadir defensas en el [[04 - Descubrimiento de XSS|descubrimiento de XSS]].
+> Estos ofuscadores extremos rara vez se usan en producción legítima por su lentitud, pero <mark style="background: #FF5582A6;">son una técnica directa de *bypass* de filtros web y WAFs</mark>. Un payload `XSS` reescrito en `JSFuck` (solo `[]()!+`, sin letras ni comillas) o en `AAEncode` puede saltarse filtros que bloquean palabras como `alert` o `script`. Es una herramienta habitual al evadir defensas en el [[05 - Descubrimiento de XSS|descubrimiento de XSS]].
 
 > [!warning]+ Ofuscación ≠ irreversibilidad
 > Por muy retorcido que sea el resultado, <mark style="background: #8000E1A6;">el navegador tiene que ejecutarlo, así que siempre se puede revertir</mark>: ejecutándolo en un *sandbox* y observando el resultado, o pasándolo por un desofuscador. No existe ofuscación que oculte la funcionalidad de forma permanente.

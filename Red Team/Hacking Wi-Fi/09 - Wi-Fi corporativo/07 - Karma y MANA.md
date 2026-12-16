@@ -3,13 +3,15 @@ tags:
   - Wi-Fi/Evil-Twin
   - Pentesting/Explotacion
 Descripción: "Suplantar la red que el cliente busca: en qué se diferencia MANA de KARMA, por qué el KARMA clásico ya casi no funciona y cómo montar el AP falso sin los errores del manual"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[06 - WPA3-SAE - fuerza bruta online y sus límites]]"
 Nota siguiente: "[[08 - WPA2-Enterprise, evil twin y robo de credenciales]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
 
 Cuando el reconocimiento encuentra un cliente buscando una red **que ya no existe** —el caso de `StarLight-INT` en el escenario guía—, no hay AP que atacar: hay un dispositivo dispuesto a conectarse a quien responda con ese nombre. <mark style="background: #ADCCFFA6;">Ese es el hueco que explotan KARMA y MANA</mark>.
+
+El tratamiento de por qué Karma dejó de rendir, el motor de PNL por dispositivo y las ACL que evitan convertir el ataque en un incidente está en [[03 - Karma, MANA y las respuestas dirigidas]].
 
 # KARMA y MANA no son lo mismo
 
@@ -161,4 +163,14 @@ El desarrollo del ataque Enterprise con herramienta dedicada, y las contramedida
 
 # Estado de la herramienta
 
-`sensepost/hostapd-mana` tiene el repositorio **activo** (commits en agosto de 2026) pero su última versión etiquetada es la **2.6.5, de enero de 2019**, basada en un `hostapd` antiguo. Funciona, pero no soporta lo que `hostapd` moderno sí: SAE, OWE, 6 GHz. Para un AP falso WPA3 hay que usar `hostapd` de serie, y para captura de credenciales EAP, `hostapd-mana` o [[08 - WPA2-Enterprise, evil twin y robo de credenciales|EAPHammer]], que lo empaqueta con mejor ergonomía.
+`sensepost/hostapd-mana` dio en agosto de 2026 el salto que llevaba años pendiente: publicó la **2.10** y, el mismo día, la **2.12**, portada al `hostapd` 2.12 (que es de 2026-08-07). Hasta entonces su última versión etiquetada era la 2.6.5 de enero de 2019, con una base de `hostapd` antigua que no hablaba SAE, OWE ni 6 GHz.
+
+La nota de release de la 2.12 lo declara sin ambigüedad: *"MANA really needed to make this move to keep up with the 802.11be 6GHz action"*, y afirma tener *"the test suite passing for all 16 EAP modes where we can intercept credentials or credential material on a 802.11be 6GHz network"*. El porte obligó a rehacer la integración con el manejo de sondas de `hostapd`, por los cambios que este introdujo para soportar **MLO y MBSSID**.
+
+> [!warning]+ Esto invalida la recomendación anterior
+> Hasta mediados de 2026 la regla era "para WPA3 o 6 GHz, `hostapd` de serie; MANA sólo para EAP sobre WPA2". <mark style="background: #FF5582A6;">Con la 2.12 esa separación ya no aplica</mark>. Conviene verificarlo en laboratorio antes de apoyarse en ello en un engagement —el soporte es declarado, no comprobado aquí— pero la limitación histórica está levantada.
+
+Para captura de credenciales EAP siguen valiendo `hostapd-mana` y [[08 - WPA2-Enterprise, evil twin y robo de credenciales|EAPHammer]], que lo empaqueta con mejor ergonomía a costa de una base más antigua (su última release es de septiembre de 2024). El desarrollo del ataque Enterprise a bajo nivel —arquitectura, downgrade y relay— está en [[06 - WPA2-Enterprise - la arquitectura que hay que atacar]] y siguientes.
+
+> [!info]+ Fuente
+> Fechas y contenido de las notas de release verificados contra la API de GitHub (`repos/sensepost/hostapd-mana/releases`) y el directorio [w1.fi/releases](https://w1.fi/releases/) el **2026-12-16**.

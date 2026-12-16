@@ -103,7 +103,7 @@ fofa:
 La suite es **muy** fácil de usar y por eso es fácil pasarse de la raya:
 
 - **El pipeline entero es activo a partir de `dnsx`.** `subfinder` es pasivo de verdad; todo lo que viene después manda paquetes al objetivo.
-- **Los valores por defecto son agresivos** para lo que espera un programa de bug bounty: `httpx` sale a **150 req/s** y `naabu` a **1.000 paquetes/s**. Ver [[09 - Evasión, rate-limiting y detección de la suite]].
+- **Los valores por defecto son agresivos** para lo que espera un programa de bug bounty: `httpx` sale a **150 req/s** y `naabu` a **1.000 paquetes/s**. Ver [[10 - Evasión, rate-limiting y detección de la suite]].
 - **`subfinder` puede sacar hosts fuera de scope.** Un `-d empresa.com` devuelve subdominios que pueden pertenecer a terceros (SaaS, proveedores). Filtrar contra el scope **antes** de la primera fase activa no es opcional ([[00 - Programas de bug bounty y scope]]).
 
 > [!info]+ Estado del ecosistema (verificado 2026-08-04 contra la API de GitHub)

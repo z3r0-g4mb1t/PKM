@@ -4,7 +4,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Arsenal
 Descripción: "Qué GPU alquilar en 2026 y por qué la receta clásica de Tesla K80 ya no existe, más el problema contractual de sacar hashes del cliente"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[04 - Backends, dispositivos y tuning]]"
 Nota siguiente: 
 Area: "[[Hashcat.base|Hashcat]]"
@@ -39,7 +39,7 @@ El paso que las guías se saltan: instalar el paquete de la distribución deja u
 
 1. **Driver propietario de NVIDIA** para el kernel de la VM.
 2. **CUDA Toolkit**, o al menos el runtime OpenCL correspondiente.
-3. **hashcat de hashcat.net**, no el del repositorio, si la distribución va retrasada — Debian 12 empaqueta la 6.2.6 y la rama actual es la **7.1.2**.
+3. **hashcat de hashcat.net**, no el del repositorio, si la distribución va retrasada — Debian 12 empaqueta la 6.2.6 y la rama actual es la **8.1.0** (2026-11-30).
 
 ```shell-session
 $ hashcat -I          # si no aparece la GPU, el problema es el driver

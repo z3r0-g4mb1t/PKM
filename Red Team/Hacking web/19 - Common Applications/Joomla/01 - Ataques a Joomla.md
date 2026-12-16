@@ -4,9 +4,9 @@ tags:
   - Joomla
   - Pentesting/Explotacion
 Descripción: "Como en WordPress y Drupal, la vía principal de RCE en Joomla es entrar al backend admin y abusar de la edición de plantillas"
-Fecha de actualización: 2026-07-16
+Fecha de actualización: 2026-12-14
 Nota previa: "[[00 - Descubrimiento y enumeración de Joomla]]"
-Nota siguiente: "[[00 - Descubrimiento y enumeración de Drupal]]"
+Nota siguiente: "[[02 - Detección y arsenal de Joomla]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
 

@@ -72,4 +72,4 @@ $ certipy template -u raj@inlanefreight.local -p pass -template 'VulnTemplate' -
 > [!warning]+ Limpieza y detección
 > ESC4 **modifica una plantilla de la PKI** (evento `4899`/`4900` — plantilla de certificado cambiada, de altísima fidelidad): restaura la configuración original **sin falta**. Todos los ESC de plantilla dejan además la **emisión del certificado** en la CA (`4886`/`4887`), y el posterior logon PKINIT desde un origen inusual. La detección y la OPSEC de todo el sub-tema están en [[42 - Persistencia por ADCS y detección]].
 >
-> Fuentes: [SpecterOps — Certified Pre-Owned (ESC1-ESC8)](https://posts.specterops.io/certified-pre-owned-d95910965cd2), [Certipy wiki — Privilege Escalation](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation). Uso del certificado en [[15 - Pass the Certificate]].
+> Fuentes: [SpecterOps — Certified Pre-Owned (ESC1-ESC8)](https://posts.specterops.io/certified-pre-owned-d95910965cd2), [Certipy wiki — Privilege Escalation](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation). Uso del certificado en [[17 - Pass the Certificate]].

@@ -57,7 +57,7 @@ Get-DomainUser -SPN | select samaccountname   # PowerView, enumerar primero
 Si tienes `GenericWrite`/`GenericAll` sobre una cuenta de usuario (ver [[30 - Tácticas de abuso de ACLs]]), puedes <mark style="background: #8000E1A6;">escribirle un SPN temporal, kerberoastearla y borrar el SPN</mark> — convirtiendo un permiso de escritura en la contraseña de esa cuenta. Una de las formas más limpias de saltar de un control ACL a credenciales.
 
 > [!info]+ No necesitas privilegios
-> El Kerberoasting solo requiere **una cuenta de dominio válida cualquiera**. Por eso es de lo primero que se prueba tras un spraying o un poisoning exitosos. Los fundamentos de Kerberos (TGT, TGS, AS-REQ) están en [[05 - Autenticación de Windows - NTLM y Kerberos]]; el abuso de tickets ya emitidos, en [[14 - Pass the Ticket (PtT)]].
+> El Kerberoasting solo requiere **una cuenta de dominio válida cualquiera**. Por eso es de lo primero que se prueba tras un spraying o un poisoning exitosos. Los fundamentos de Kerberos (TGT, TGS, AS-REQ) están en [[07 - Autenticación de Windows - NTLM y Kerberos]]; el abuso de tickets ya emitidos, en [[16 - Pass the Ticket (PtT)]].
 
 > [!warning]+ Detección
 > Pedir muchos TGS —y sobre todo pedirlos con **RC4** en un dominio que usa AES— es la firma clásica: evento `4769` con `Ticket Encryption Type 0x17`. `Microsoft Defender for Identity` lo detecta de serie. Pide solo los SPN que te interesen, en AES si el dominio lo usa. Más en [[64 - Detección y evasión en AD]].

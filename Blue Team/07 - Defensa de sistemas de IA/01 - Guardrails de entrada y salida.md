@@ -14,7 +14,7 @@ Area: "[[Defensa de IA.base|Defensa de IA]]"
 
 <mark style="background: #ADCCFFA6;">Un guardrail es un validador que se interpone entre el usuario y el modelo, en una dirección o en las dos.</mark> No forma parte del modelo: es código de la aplicación, y eso tiene una consecuencia de diseño que decide la mayoría de los engagements — se puede saltar.
 
-![Diagrama de guardrail de entrada filtrando PII, contenido fuera de tema e intentos de jailbreak; la aplicación LLM procesa el prompt; el guardrail de salida filtra alucinaciones, lenguaje ofensivo y menciones a la competencia](https://academy.hackthebox.com/storage/modules/322/diagram.png)
+![Diagrama de guardrail de entrada filtrando PII, contenido fuera de tema e intentos de jailbreak; la aplicación LLM procesa el prompt; el guardrail de salida filtra alucinaciones, lenguaje ofensivo y menciones a la competencia](03 - Archivos/Images/IA-Defensa/diagram.webp)
 
 # Guardrails de entrada
 

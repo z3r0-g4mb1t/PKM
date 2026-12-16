@@ -5,7 +5,7 @@ tags:
   - API
   - IDOR
 Descripción: "BOLA (Broken Object Level Authorization) es el IDOR de las APIs y el riesgo nº1 del OWASP API Top 10"
-Fecha de actualización: 2026-07-15
+Fecha de actualización: 2026-12-11
 Nota previa: "[[00 - Introducción a las API Attacks]]"
 Nota siguiente: "[[02 - Broken Authentication (API2)]]"
 Area: "[[API Attacks.base|API Attacks]]"
@@ -42,7 +42,7 @@ Pedimos el reporte con `ID=1`:
 }
 ```
 
-El `companyID` devuelto (`f9e58492...`) **no** es el nuestro (`b75a7c76...`). <mark style="background: #FF5582A6;">Estamos leyendo el reporte financiero de otra compañía</mark> → BOLA confirmado. El backend valida que tenemos el rol, pero **no** que el objeto pertenezca a nuestra empresa.
+El `companyID` devuelto (`f9e58492...`) **no** es el nuestro (`b75a7c76...`). <mark style="background: #FF5582A6;">Estamos leyendo el reporte financiero de otra compañía</mark> → BOLA confirmado. El backend valida que tenemos el rol, pero **no** que el objeto pertenezca a nuestra empresa. El caso general —el aislamiento entre clientes de un SaaS y por qué esa comprobación es la que más se olvida— está en [[11b - Aislamiento multi-tenant e IDOR en SaaS]].
 
 ## Abuso masivo
 

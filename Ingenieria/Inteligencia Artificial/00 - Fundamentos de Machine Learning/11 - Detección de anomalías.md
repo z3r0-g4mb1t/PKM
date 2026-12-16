@@ -39,7 +39,7 @@ Agrupan los datos y marcan como anómalo lo que no cae en ningún cluster o cae 
 
 ### One-Class SVM
 
-![Frontera de One-Class SVM encerrando los datos normales y dejando las anomalías fuera](https://academy.hackthebox.com/storage/modules/290/one_class_svm.png)
+![Frontera de One-Class SVM encerrando los datos normales y dejando las anomalías fuera](03 - Archivos/Images/Machine-Learning/Fundamentos/one_class_svm.png)
 
 Aprende una frontera que **envuelve** los datos normales; todo lo que quede fuera es anómalo. Al ser una SVM, admite kernels y por tanto fronteras no lineales. Su punto débil es el coste computacional y la sensibilidad al parámetro `nu`, que fija qué fracción de los datos de entrenamiento se acepta como outlier.
 

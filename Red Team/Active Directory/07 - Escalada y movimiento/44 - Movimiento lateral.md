@@ -11,7 +11,7 @@ Nota siguiente: "[[45 - LAPS y DPAPI de dominio]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
 
-<mark style="background: #ADCCFFA6;">Cuando tienes **admin local** sobre un host, el movimiento lateral es ejecutar código en él como ese admin desde otro sitio</mark>. El material con el que te mueves —contraseña, hash NT ([[13 - Pass the Hash (PtH)]]) o ticket ([[14 - Pass the Ticket (PtT)]])— es lo de menos; lo que decide el resultado es **qué método de ejecución eliges**, porque cada uno deja una huella distinta y un `logon type` distinto. Elegir bien es la diferencia entre pasar inadvertido y encender el SOC.
+<mark style="background: #ADCCFFA6;">Cuando tienes **admin local** sobre un host, el movimiento lateral es ejecutar código en él como ese admin desde otro sitio</mark>. El material con el que te mueves —contraseña, hash NT ([[15 - Pass the Hash (PtH)]]) o ticket ([[16 - Pass the Ticket (PtT)]])— es lo de menos; lo que decide el resultado es **qué método de ejecución eliges**, porque cada uno deja una huella distinta y un `logon type` distinto. Elegir bien es la diferencia entre pasar inadvertido y encender el SOC.
 
 # El toolbox de impacket (desde Linux / por SOCKS de un Beacon)
 
@@ -66,7 +66,22 @@ Entender el `logon type` no es trivia — decide **si tus credenciales quedan ca
 | Tarea programada | `4` (batch) | Sí (la de la tarea) |
 | Servicio | `5` (service) | Sí (la del servicio) |
 
-<mark style="background: #FFB86CA6;">La consecuencia doble</mark>: nunca hagas RDP con una cuenta valiosa (DA) a un host que no controlas —la dejas en su LSASS—; y a la inversa, si un admin ha hecho RDP a una máquina donde eres `SYSTEM`, su credencial está ahí para que la robes ([[07 - Ataque a LSASS]]).
+<mark style="background: #FFB86CA6;">La consecuencia doble</mark>: nunca hagas RDP con una cuenta valiosa (DA) a un host que no controlas —la dejas en su LSASS—; y a la inversa, si un admin ha hecho RDP a una máquina donde eres `SYSTEM`, su credencial está ahí para que la robes ([[09 - Ataque a LSASS]]).
+
+## Restricted Admin: Pass-the-Hash sobre RDP
+
+La excepción a la fila de RDP de arriba es **Restricted Admin mode**: el servidor autentica **sin que le delegues la credencial** (no queda material reutilizable en su LSASS) y, como no pide contraseña en claro, <mark style="background: #FF5582A6;">habilita Pass-the-Hash **sobre RDP**</mark> — normalmente imposible, porque RDP exige contraseña:
+
+```shell-session
+$ xfreerdp /v:172.16.5.25 /u:administrator /pth:<NThash> /restricted-admin
+```
+```powershell
+mstsc.exe /restrictedadmin
+```
+
+Es un arma de doble filo, y por eso las fuentes se contradicen (unas dicen que "previene" PtH, otras que lo "habilita"): **son dos ángulos distintos**. Para el **defensor** evita el robo de credenciales (la sesión del admin no deja nada volcable en el destino — ese es el "previene PtH" de la tabla de Microsoft). Para el **atacante** es lo contrario a nivel de *acceso*: <mark style="background: #8000E1A6;">un hash NT robado se convierte en login RDP sin crackear nada</mark>, y de paso esquiva el MFA montado sobre el logon interactivo.
+
+Requisitos: ser **admin local** en el destino (no basta `Remote Desktop Users`) y que el host tenga `DisableRestrictedAdmin=0` en `HKLM\SYSTEM\CurrentControlSet\Control\Lsa`. <mark style="background: #FFB86CA6;">Que esa clave aparezca o se ponga a `0` es un IoC</mark>: actores reales la habilitan ellos mismos durante la intrusión para poder PtH-ear por RDP. El `4624` tipo 10 del destino incluye el campo `Restricted Admin Mode`. La defensa que da RDP sin exposición **sin** abrir PtH es **Remote Credential Guard** (solo Kerberos, SSO del usuario local, sin PtH posible) → [[62 - Hardening de Active Directory]].
 
 # Detección y OPSEC
 
@@ -74,4 +89,4 @@ Entender el `logon type` no es trivia — decide **si tus credenciales quedan ca
 > `psexec` dispara `7045` (servicio instalado) — la firma más vigilada del lateral; `smbexec` igual. `wmiexec` deja a `wmiprvse.exe` engendrando `cmd`/`powershell` (`4688`), patrón que cazan EDR y reglas Sigma. Las tareas programadas, `4698`. Prefiere **WinRM o WMI** sobre PsExec, reutiliza *named pipes* con nombres creíbles, y mueve sobre hosts donde ya hay actividad legítima. El perfil de ruido completo y los *honeytokens* están en [[71 - Movimiento lateral, ejecución y deception]]; cuando el salto cruza redes, entra el pivoting (`07 - Pivoting y túneles`), y el gotcha de credenciales que no viajan, en [[46 - El problema Double Hop de Kerberos]].
 
 > [!info]+ Fuentes
-> [Impacket examples](https://github.com/fortra/impacket/tree/master/examples), [MITRE ATT&CK — Remote Services (T1021)](https://attack.mitre.org/techniques/T1021/), [Microsoft — Logon types (eventos 4624)](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/reference-tools-logon-types). El material con el que te mueves se obtiene en [[13 - Pass the Hash (PtH)]] / [[14 - Pass the Ticket (PtT)]].
+> [Impacket examples](https://github.com/fortra/impacket/tree/master/examples), [MITRE ATT&CK — Remote Services (T1021)](https://attack.mitre.org/techniques/T1021/), [Microsoft — Logon types (eventos 4624)](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/reference-tools-logon-types). El material con el que te mueves se obtiene en [[15 - Pass the Hash (PtH)]] / [[16 - Pass the Ticket (PtT)]].

@@ -31,7 +31,7 @@ for pp in [0.10, 0.20, 0.30, 0.40, 0.50]:
 
 <mark style="background: #FF5582A6;">Con el 10 % de las etiquetas invertidas, la precisión sobre datos limpios **no cambia**: sigue en 0,9933, idéntica a la línea base.</mark> Y se mantiene alta hasta que el envenenamiento se acerca al 50 %, punto en el que el modelo colapsa.
 
-![Gráfica de precisión del modelo frente al porcentaje de etiquetas invertidas: se mantiene alta hasta caer bruscamente al 50 %](https://academy.hackthebox.com/storage/modules/302/label_flipping_consolidated_accuracy.png)
+![Gráfica de precisión del modelo frente al porcentaje de etiquetas invertidas: se mantiene alta hasta caer bruscamente al 50 %](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/label_flipping_consolidated_accuracy.png)
 
 La explicación es geométrica. Con dos cúmulos claramente separados, la regresión logística busca la recta que mejor separa las dos nubes. Invertir etiquetas **al azar** reparte el ruido de forma aproximadamente uniforme entre ambos lados: por cada punto de la clase 0 que se marca como 1, hay estadísticamente otro de la clase 1 marcado como 0. <mark style="background: #8000E1A6;">Los errores se compensan entre sí y la posición óptima de la recta apenas se mueve.</mark>
 
@@ -41,7 +41,7 @@ Al 50 % la señal desaparece por completo: las etiquetas son ruido puro y no que
 
 Aunque la precisión no se mueva, **la frontera de decisión sí lo hace**, y de forma creciente con el porcentaje de veneno:
 
-![Superposición de las fronteras de decisión para 0 %, 10 %, 20 %, 30 %, 40 % y 50 % de envenenamiento, mostrando el desplazamiento progresivo](https://academy.hackthebox.com/storage/modules/302/label_flipping_consolidated.png)
+![Superposición de las fronteras de decisión para 0 %, 10 %, 20 %, 30 %, 40 % y 50 % de envenenamiento, mostrando el desplazamiento progresivo](03 - Archivos/Images/AI-Hacking/Ataques-a-datos/label_flipping_consolidated.png)
 
 Cada nivel de envenenamiento produce una recta distinta. Con datos tan limpios ese desplazamiento cae en la zona vacía entre cúmulos y no cambia ninguna clasificación. **En datos reales esa zona vacía no existe**: las clases se solapan, hay puntos ambiguos justo en la frontera, y cualquier desplazamiento cambia la predicción de muchos de ellos.
 

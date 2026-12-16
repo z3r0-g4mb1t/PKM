@@ -6,11 +6,11 @@
     "emojiStyle": "native",
     "iconColor": null,
     "recentlyUsedIcons": [
+      "RaHydra",
       "RaBleedingEye",
       "RaHelp",
       "LiBrokenLink",
-      "RaHood",
-      "FabWindows"
+      "RaHood"
     ],
     "recentlyUsedIconsSize": 5,
     "rules": [],
@@ -82,12 +82,13 @@
   "Red Team/Pentesting": "RaCrossedAxes",
   "Blue Team/00 - Manejo de incidentes": "RaCrackedShield",
   "Blue Team/02 - Manejo de logs": "LiLogs",
-  "Games": "IbGames",
-  "Games/BDO": "RaBarrier",
   "Red Team/Desarrollo ofensivo (GO)": "RiVirusLine",
   "Red Team/Active Directory": "FabWindows",
   "Red Team/Evasión de defensas": "RaHood",
   "Red Team/Hacking de protocolos": "LiBrokenLink",
   "Red Team/Doctrina pentesting": "RaHelp",
-  "Red Team/OSINT": "RaBleedingEye"
+  "Red Team/OSINT": "RaBleedingEye",
+  "Optimizaciones/Games": "IbGames",
+  "Optimizaciones/Games/BDO": "RaBarrier",
+  "Red Team/Command and Control (C2)": "RaHydra"
 }

@@ -25,7 +25,7 @@ Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 
 El caso típico: John quiere entrar en `academy.htb` con su cuenta de `hubgit.htb`. Pulsa "Login with hubgit", se autentica en hubgit, consiente, y academy obtiene acceso a su perfil **sin ver su contraseña**.
 
-![Flujo OAuth: el cliente pide autorización al dueño del recurso, recibe un grant, lo presenta al authorization server, obtiene un access token y con él accede al resource server.](https://academy.hackthebox.com/storage/modules/259/Diagram3.png)
+![Flujo OAuth: el cliente pide autorización al dueño del recurso, recibe un grant, lo presenta al authorization server, obtiene un access token y con él accede al resource server.](03 - Archivos/Images/Web-Pentesting/Authentication/Diagram3.png)
 
 # Authorization Code Grant (el flujo seguro)
 

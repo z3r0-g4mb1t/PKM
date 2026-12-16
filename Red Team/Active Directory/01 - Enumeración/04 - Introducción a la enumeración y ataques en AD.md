@@ -41,7 +41,7 @@ Para moverse por el resto del área conviene tener claro:
 - **Bosque (`forest`)**: uno o más dominios que comparten esquema y catálogo global. <mark style="background: #FFB8EBA6;">El bosque, no el dominio, es el verdadero límite de seguridad en AD.</mark>
 - **Domain Controller (DC)**: servidor que ejecuta `AD DS`, autentica peticiones y aloja `NTDS.dit`, la base de datos con **todos** los hashes del dominio.
 - **Objeto y ACL**: cada usuario, equipo o grupo es un objeto con una lista de control de acceso que define quién puede leerlo o modificarlo — el terreno del abuso de ACLs.
-- **Kerberos y NTLM**: los dos protocolos de autenticación de Windows; su funcionamiento a bajo nivel ya está en [[05 - Autenticación de Windows - NTLM y Kerberos]].
+- **Kerberos y NTLM**: los dos protocolos de autenticación de Windows; su funcionamiento a bajo nivel ya está en [[07 - Autenticación de Windows - NTLM y Kerberos]].
 - **LDAP**: el protocolo con el que se consulta el directorio. Es la vía principal para enumerar AD —con credenciales o incluso sin ellas vía `rootDSE`— y la mecánica de filtros, atributos de alto valor y su detección viven en su propio sub-tema: [[11 - LDAP en Active Directory]].
 
 # El modelo de "assumed breach"

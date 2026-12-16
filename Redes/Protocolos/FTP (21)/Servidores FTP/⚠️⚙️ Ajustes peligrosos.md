@@ -7,12 +7,11 @@ Descripción: "Existen muchas configuraciones diferentes relacionadas con la seg
 Fecha de actualización: 2024-10-06
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
-
 Existen muchas ==configuraciones diferentes relacionadas con la seguridad== que podemos realizar en cada servidor FTP. Estas pueden tener varios propósitos, como probar conexiones a través de los firewalls, probar rutas y mecanismos de autenticación. Uno de estos mecanismos de autenticación es el **usuario anónimo**. Esto se usa a menudo para permitir que todos en la red interna compartan archivos y datos sin acceder a las computadoras de los demás. 
 
 Con [[📂🖥️🌐 vsFTPd]], las [configuraciones opcionales](http://vsftpd.beasts.org/vsftpd_conf.html) que se pueden agregar al archivo de configuración para el inicio de sesión anónimo se ven así:
 
-| ==Ajustes==                        | ==Descripción==                                                                           |
+| **Ajustes**                        | **Descripción**                                                                           |
 | ------------------------------ | ------------------------------------------------------------------------------------- |
 | `anonymous_enable=YES`         | ¿Se permite **inicio de sesión anónimo**?                                             |
 | `anon_upload_enable=YES`       | ¿Se permite a usuarios anónimos **subir archivos**?                                   |
@@ -50,7 +49,7 @@ Una de las configuraciones más habituales de los servidores FTP es permitir el 
 
 La siguiente lista de ajustes afecta a la ==información que se muestra== acerca del servidor ftp:
 
-| ==Ajustes==               | ==Descripción==                                                                  |
+| **Ajustes**                   | **Descripción**                                                                      |
 | ------------------------- | -------------------------------------------------------------------------------- |
 | `dirmessage_enable=YES`   | Show a message when they first enter a new directory?                            |
 | `chown_uploads=YES`       | Change ownership of anonymously uploaded files?                                  |

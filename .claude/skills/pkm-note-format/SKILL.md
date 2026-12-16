@@ -127,16 +127,24 @@ $ ffuf -u http://target/FUZZ -w wordlist.txt
 
 ## Imágenes
 
-- HTB Academy: por URL pública.
+**Nunca enlazar a una URL remota: descargar siempre al vault.** En diciembre de 2026 HTB retiró la ruta `academy.hackthebox.com/storage/` y dejó **136 imágenes rotas de golpe** en 12 áreas. Un enlace remoto es una dependencia que caduca sin avisar.
+
+- **Destino**: `03 - Archivos/Images/<Tema>/<fichero>`, anidando por sub-tema cuando hace falta (`Web-Pentesting/Proxies-web/`, `Machine-Learning/Fundamentos/`, `AI-Hacking/Ataques-a-datos/`). Carpeta por tema o herramienta, igual que `Nmap/` o `Wireshark/`.
+- **Referencia**: ruta relativa a la raíz del vault, conservando el texto alternativo.
   ```markdown
-  ![Descripción accesible breve](https://academy.hackthebox.com/storage/modules/<id>/<file>.jpg)
+  ![Descripción accesible breve](03 - Archivos/Images/<Tema>/<fichero>.png)
   ```
-- Propias / del lab personal: ruta relativa.
-  ```markdown
-  ![Captura del payload ejecutándose](03 - Archivos/Images/<contexto>/captura.png)
+- **De dónde se descargan las de HTB**: el CDN actual es
+  `https://cdn.services-k8s.prod.aws.htb.systems/content/modules/<id>/<file>`
+  — mismo `<id>` de módulo y **mismo nombre de fichero** que la ruta vieja `/storage/modules/`; sólo cambian host y el segmento `storage`→`content`. Es público (no requiere sesión).
+  ```shell-session
+  $ curl -o "03 - Archivos/Images/<Tema>/<file>.png" \
+        "https://cdn.services-k8s.prod.aws.htb.systems/content/modules/<id>/<file>.png"
   ```
+- **Comprobar que es una imagen**, no una página de error: `file -b --mime-type <fichero>` debe devolver `image/*`. Un 404 de Laravel o un 403 de S3 se guardan igual de bien que un PNG y pasan desapercibidos.
 - **Criterio**: incluir solo si aporta valor (diagramas, screenshots de UI relevante, matrices). Una captura de terminal trivial → bloque de código, no imagen.
-- **Verificar que renderiza**: tras incrustar, comprobar que la imagen/diagrama se ve (URL viva, ruta correcta). Una imagen rota resta más de lo que una buena aporta.
+- **Verificar que renderiza**: tras incrustar, comprobar que la imagen se ve y que la ruta existe. Una imagen rota resta más de lo que una buena aporta.
+- **Diagramas**: se admiten propios (Mermaid, `.canvas`) o de fuentes citadas. Un buen gráfico (máquina de estados, flujo de protocolo, matriz) explica mejor que un párrafo denso — "todo entra mejor por los ojos".
 - **Diagramas**: se admiten propios (Mermaid, `.canvas`) o de fuentes citadas. Un buen gráfico (máquina de estados, flujo de protocolo, matriz) explica mejor que un párrafo denso — "todo entra mejor por los ojos".
 
 ## Fuentes y atribución

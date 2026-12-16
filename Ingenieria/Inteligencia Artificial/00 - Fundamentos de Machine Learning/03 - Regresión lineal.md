@@ -29,7 +29,7 @@ Cada `bᵢ` cuantifica la contribución de su feature manteniendo las demás con
 
 # Mínimos cuadrados ordinarios
 
-![Diagrama de regresión lineal mostrando los residuos entre cada punto y la recta ajustada](https://academy.hackthebox.com/storage/modules/290/ols.png)
+![Diagrama de regresión lineal mostrando los residuos entre cada punto y la recta ajustada](03 - Archivos/Images/Machine-Learning/Fundamentos/ols.png)
 
 `Ordinary Least Squares` (OLS) es el método estándar para encontrar los coeficientes. El procedimiento:
 

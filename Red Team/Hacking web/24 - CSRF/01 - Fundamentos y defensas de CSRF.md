@@ -5,7 +5,7 @@ tags:
   - CSRF
   - Tipo/Defensa
 Descripción: "El Cross-Site Request Forgery (CSRF) fuerza al navegador de la víctima a realizar, sin que ella lo sepa, acciones en una aplicación donde está autenticada"
-Fecha de actualización: 2026-06-08
+Fecha de actualización: 2026-12-11
 Nota previa: "[[00 - Primitivas y entorno de explotación]]"
 Nota siguiente: "[[02 - Same-Origin Policy y CORS]]"
 Area: "[[CSRF.base|CSRF]]"
@@ -67,6 +67,9 @@ El atributo [`SameSite`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Heade
 
 > [!warning]+ La ventana "Lax+POST" de Chrome
 > Chrome aplica una excepción poco conocida: una cookie recién creada con `SameSite=Lax` (o sin atributo) **sí** se envía en peticiones `POST` top-level durante los **primeros 2 minutos** de vida. Pensada para compatibilidad con flujos de login `POST`, abre una ventana real para CSRF `POST` si consigues que la víctima inicie sesión justo antes de disparar el payload. Firefox y Safari no implementan esta excepción, así que el comportamiento depende del navegador.
+
+> [!important]+ La vía que atraviesa **todas** estas defensas
+> Token, `SameSite`, validación de `Origin` y cabeceras personalizadas comparten una premisa: que la petición maliciosa venga **de otro sitio**. <mark style="background: #FF5582A6;">El [[14 - Client-Side Path Traversal (CSPT)|Client-Side Path Traversal]] la rompe</mark>: si el front-end construye la ruta de sus peticiones con datos que controlas, inyectas `../` y es la **propia aplicación** la que emite la petición alterada — con su token válido, desde su propio origen y como *same-site*. Es el `CSPT2CSRF` de Doyensec, y ante él ninguna de las capas de esta nota aplica. La defensa es validar el identificador antes de meterlo en la URL, no reforzar el anti-CSRF.
 
 La recomendación defensiva es **tokens CSRF como medida primaria**, con `SameSite` y validación de cabeceras como capas de *defense-in-depth*. Para entender cómo se rompen esas capas —y por qué CORS es la pieza central— primero hay que dominar la [[02 - Same-Origin Policy y CORS|Same-Origin Policy y CORS]].
 

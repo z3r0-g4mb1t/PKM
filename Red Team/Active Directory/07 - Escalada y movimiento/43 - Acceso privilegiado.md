@@ -21,6 +21,8 @@ Pertenecer a `Remote Desktop Users` en un host da escritorio remoto:
 $ xfreerdp /u:forend /p:Klmcargo2 /d:inlanefreight.local /v:172.16.5.25
 ```
 
+Si solo tienes el hash NT (no la contraseña) y eres **admin local** del destino, **Restricted Admin mode** habilita Pass-the-Hash sobre RDP (`/pth:`), detallado en [[44 - Movimiento lateral]].
+
 # WinRM
 
 Pertenecer a `Remote Management Users` da ejecución remota vía WinRM. Desde Linux, <mark style="background: #FFB86CA6;">`evil-winrm` es la herramienta estándar</mark>:

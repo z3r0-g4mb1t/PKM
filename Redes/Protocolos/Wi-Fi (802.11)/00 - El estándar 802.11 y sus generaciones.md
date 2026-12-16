@@ -5,7 +5,7 @@ tags:
   - Wi-Fi/802.11
   - Tipo/Introduccion
 Descripción: "Qué define IEEE 802.11, cómo se organiza en enmiendas y qué aporta cada generación Wi-Fi 1-7, con las enmiendas de seguridad que un pentester necesita reconocer"
-Fecha de actualización: 2026-08-01
+Fecha de actualización: 2026-12-16
 Area: "[[Protocolos de red.base|Protocolos de red]]"
 ---
 
@@ -74,3 +74,5 @@ La generación anunciada de un despliegue dice poco por sí sola; lo que fija la
 - **802.11v cambia el juego de la desconexión.** Donde `PMF` bloquea la deauth, una petición de transición BSS puede conseguir el mismo efecto por la vía legítima del protocolo: el AP le sugiere al cliente que se mueva y, si no lo hace antes de que expire el temporizador, lo desasocia ([Cisco · 802.11v BSS Transition](https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/201015-802-11v-Basic-Service-Set-BSS-on-AireO.html)).
 
 La forma concreta de esas tramas —qué campos lleva cada una y cuáles se pueden falsificar— se detalla en [[02 - Arquitectura 802.11 y la trama MAC]]. Dónde se emiten, con qué potencia y bajo qué límites legales, en [[01 - Bandas, canales y regulación del espectro]]. La contraparte ofensiva vive en [[00 - Metodología del pentest Wi-Fi]].
+
+La lectura ofensiva de las dos generaciones más recientes —qué prohíbe la banda de 6 GHz, cómo se descubre un AP que apenas emite beacons y qué rompe MLO en el instrumental clásico— está en [[00 - Lo que cambia para el atacante en 6 GHz]] y [[02 - MLO y la superficie de Wi-Fi 7]].

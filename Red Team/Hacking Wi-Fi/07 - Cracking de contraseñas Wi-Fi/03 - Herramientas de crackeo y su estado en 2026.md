@@ -4,7 +4,7 @@ tags:
   - Seguridad/Contraseñas
   - Pentesting/Explotacion
 Descripción: "Qué herramienta usar para crackear una PSK y cuál está muerta: modos de hashcat vigentes y obsoletos, dónde gana aircrack-ng, dónde John, y por qué cowpatty ya no cuenta"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[02 - El formato 22000 y los message pairs]]"
 Nota siguiente: "[[04 - Anatomía de una contraseña Wi-Fi]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
@@ -16,7 +16,7 @@ Los tutoriales de cracking Wi-Fi arrastran herramientas que llevan casi una déc
 
 | Herramienta | Estado | Para qué |
 | ----------- | ------ | -------- |
-| **`hcxpcapngtool`** | Vivo, `hcxtools` 7.1.2 (feb-2026) | Canónica: `pcap/pcapng` → `hc22000`. Recomendada por el propio hashcat |
+| **`hcxpcapngtool`** | Vivo, `hcxtools` **8.1.0** (2026-11-30) | Canónica: `pcap/pcapng` → `hc22000`. Recomendada por el propio hashcat |
 | `wpapcap2john` | Vivo, dentro de `openwall/john` | Formato nativo de John, sólo si se va a usar John |
 | `cap2hccapx` | Obsoleta | Producía `hccapx`, el formato que `22000` sustituyó |
 
@@ -27,10 +27,10 @@ Los tutoriales de cracking Wi-Fi arrastran herramientas que llevan casi una déc
 
 | Modo | Nombre | Estado |
 | ---- | ------ | ------ |
-| **`22000`** | WPA-PBKDF2-PMKID+EAPOL | **El que se usa.** Cubre PMKID y handshake a la vez |
+| **`22000`** | WPA-PBKDF2-PMKID+EAPOL | **El que se usa.** Cubre PMKID, handshake y, desde la 8.0.0, material FT |
 | `22001` | WPA-PMK-PMKID+EAPOL | Para atacar con **PMK ya calculados**, no con contraseñas |
 | `2500` / `2501` | WPA-EAPOL-PBKDF2 / -PMK | **Deprecados** en favor de 22000 |
-| `16800` / `16801` | WPA-PMKID-PBKDF2 / -PMK | **Deprecados** en favor de 22000 |
+| `16800` / `16801` | WPA-PMKID-PBKDF2 / -PMK | **Deprecados** en favor de 22000. Siguen compilando, pero con `OPTS_TYPE_AUTODETECT_DISABLE` y sin herramienta que genere su entrada |
 
 El aviso de deprecación está en el propio código de hashcat (`module_02500.c`): *"The plugin 2500 is deprecated and was replaced with plugin 22000"*. Si un apunte te dice que uses `-m 2500` con un `.hccapx`, es de antes de 2019.
 
@@ -41,8 +41,12 @@ $ hashcat -m 22000 hash.hc22000 wordlist.txt -r /usr/share/hashcat/rules/best64.
 $ hashcat -m 22000 hash.hc22000 --show          # lo ya crackeado, del potfile
 ```
 
-> [!info]+ El modo 37100 existe en hcxtools pero todavía no en hashcat
-> `hcxpcapngtool -f` escribe un fichero que su propia ayuda etiqueta como `hashcat -m 37100`, pensado para *"get full advantage of reuse of PBKDF2 on PMKID and EAPOL"* — es decir, compartir el cálculo PBKDF2 entre el PMKID y el handshake de una misma red en vez de repetirlo. <mark style="background: #FFB8EBA6;">Ese modo **no está implementado en hashcat**</mark> (verificado: cero coincidencias de `37100` en el repositorio). Es una optimización anticipada por el autor de hcxtools; hasta que aterrice, `-o` y `-m 22000` es lo que hay.
+> [!success]+ El modo 37100 nunca llegó: se retiró y lo sustituyó FT-PSK en 2200x
+> Durante años `hcxpcapngtool -f` escribió un fichero que su propia ayuda etiquetaba como `hashcat -m 37100`, pensado para *"get full advantage of reuse of PBKDF2 on PMKID and EAPOL"*. Ese modo **nunca se implementó en hashcat**, y el 3 de octubre de 2026 el changelog de `hcxtools` lo zanjó: *"removed 37100 test mode"*.
+>
+> Lo que sí aterrizó, en la misma entrada, es el soporte real de **WPA-FT-PSK para los modos 2200x**, con los tipos de línea `WPA*03` y `WPA*04`. <mark style="background: #FFB8EBA6;">La optimización anticipada se descartó; la capacidad nueva es otra</mark> y está desarrollada en [[02 - El formato 22000 y los message pairs]] y en [[04 - 802.11r Fast Transition como vector]].
+>
+> De paso, la 8.x fijó el límite de trama EAPOL en **512 bytes internos** y 255 para el fichero `22000` (límite de hashcat), y la 8.1.0 movió el directorio de perfiles de `~/.hcxtools` a `~/.local/share/hcxtools`. `whoismac` **se ha retirado** de la suite; su función la cumple ahora `hcxhashtool`, que además estrenó `--show-vendor=<MAC>`.
 
 # Dónde gana cada herramienta
 

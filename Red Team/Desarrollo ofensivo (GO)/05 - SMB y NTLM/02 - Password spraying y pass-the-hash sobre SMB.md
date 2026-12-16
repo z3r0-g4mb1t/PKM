@@ -90,6 +90,6 @@ El libro (2020) presenta PtH como casi infalible. Hoy hay más fricción, y conv
 - **Credential Guard** aísla los secretos de LSASS (paso 3 más difícil), y el grupo **Protected Users** impide el uso de NTLM para esas cuentas.
 
 > [!info]+ Dónde vive esto en el vault
-> Pass-the-hash a fondo —con su detección y mitigación— está en Red Team: [[13 - Pass the Hash (PtH)|Pass the Hash]]. Pass-the-ticket, NetExec y el compromiso completo de AD, en las áreas de **Active Directory** y **Ataques a contraseñas** del CPTS. Esta nota es solo la construcción en Go.
+> Pass-the-hash a fondo —con su detección y mitigación— está en Red Team: [[15 - Pass the Hash (PtH)|Pass the Hash]]. Pass-the-ticket, NetExec y el compromiso completo de AD, en las áreas de **Active Directory** y **Ataques a contraseñas** del CPTS. Esta nota es solo la construcción en Go.
 
 Los dos ataques dependen del hash NTLM. El último paso: cómo se calcula ese hash y cómo se crackea → [[03 - NTLM - cálculo y cracking del hash]].

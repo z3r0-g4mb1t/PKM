@@ -7,7 +7,7 @@ tags:
 Descripción: "Burp Suite (PortSwigger) es el proxy de interceptación estándar del pentest web: interceptar, repetir, fuzzear y escanear tráfico HTTP(S)"
 Fecha de actualización: 2026-11-12
 Nota previa:
-Nota siguiente:
+Nota siguiente: "[[01 - Burp Suite aplicado a SQL injection]]"
 Area: "[[Burp Suite.base|Burp Suite]]"
 ---
 

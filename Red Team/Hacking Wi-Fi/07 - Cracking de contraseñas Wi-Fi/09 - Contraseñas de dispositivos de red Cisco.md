@@ -93,7 +93,7 @@ Por eso, al recuperar credenciales de un equipo de red, el paso inmediato es pro
 $ nxc smb 172.16.10.72 -u admin_red -p 'Recuperada123' --shares
 ```
 
-La técnica y sus límites están en [[04 - Password spraying, stuffing y defaults]]; el hallazgo se reporta como **reutilización de credenciales administrativas**, que es de impacto mucho mayor que "contraseña débil en un switch".
+La técnica y sus límites están en [[06 - Password spraying, stuffing y defaults]]; el hallazgo se reporta como **reutilización de credenciales administrativas**, que es de impacto mucho mayor que "contraseña débil en un switch".
 
 # Referencia
 

@@ -3,7 +3,7 @@ tags:
   - Seguridad/Contraseñas
   - Pentesting/Post-Explotacion
 Descripción: "Elegir dispositivo y perfil de carga con criterio: qué mide realmente -w, cuándo -O recorta la contraseña y qué opciones se citan mal en los cursos"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-16
 Nota previa: "[[03 - Máscaras y charsets personalizados]]"
 Nota siguiente: "[[05 - Cracking en la nube y rigs]]"
 Area: "[[Hashcat.base|Hashcat]]"
@@ -76,9 +76,9 @@ En un rig dedicado, `-w 4`. En el portátil con el que se está trabajando, `-w 
 
 `--force` merece énfasis aparte: no es un flag de uso normal. Silencia avisos que casi siempre señalan un backend mal instalado, y la documentación del propio hashcat advierte de que puede ocultar problemas serios y producir resultados incorrectos. <mark style="background: #FFB8EBA6;">Si un comando necesita `--force`, lo que hay que arreglar es el driver</mark>, no añadir el flag.
 
-# Novedades de hashcat 7
+# Novedades de hashcat 7 y 8
 
-La rama 7.x (v7.0.0 en agosto de 2025, **v7.1.2** en agosto de 2025) aporta tres cosas relevantes para el tuning:
+La rama actual es la **8.x** (v8.0.0 el 2026-10-25, **v8.1.0** el 2026-11-30). La 7.x (v7.0.0 y v7.1.2, ambas de agosto de 2025) aportó tres cosas relevantes para el tuning, que la 8.x conserva:
 
 | Novedad | Para qué |
 | ------- | -------- |
@@ -88,6 +88,11 @@ La rama 7.x (v7.0.0 en agosto de 2025, **v7.1.2** en agosto de 2025) aporta tres
 | Plugins en Python y Rust | Añadir algoritmos sin recompilar |
 
 Los dispositivos virtuales resuelven un problema concreto: los algoritmos con poco paralelismo interno dejan la GPU infrautilizada, y partirla en varias instancias lógicas la satura. Para `-m 22000`, que ya paraleliza bien, la ganancia es marginal.
+
+> [!warning]+ Lo que la 8.0.0 cambió en `-m 22000`, y por qué importa fuera del tuning
+> La 8.0.0 añadió **soporte de WPA-FT-PSK** a los modos `2200x`, con dos tipos de línea nuevos (`WPA*03` y `WPA*04`) que arrastran tres campos extra: MDID, R0KH-ID y R1KH-ID. <mark style="background: #FF5582A6;">El fichero resultante **no es compatible hacia atrás**</mark>: hashcat 7.x y anteriores abortan con un error de parseo al encontrar una línea FT, sin mencionar la versión.
+>
+> En un rig que se actualiza a otro ritmo que el portátil de captura, esto rompe el flujo en silencio. Detalle en [[02 - El formato 22000 y los message pairs]] y [[04 - 802.11r Fast Transition como vector]].
 
 # Temperatura, sesiones y límites
 

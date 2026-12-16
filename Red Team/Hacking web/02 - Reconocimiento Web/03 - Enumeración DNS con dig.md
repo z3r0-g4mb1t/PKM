@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Recon
-Descripción: "Con la teoría del DNS clara, toca interrogarlo"
-Fecha de actualización: 2026-06-02
+Descripción: "Interrogar al DNS con dig: los flags que no son una consulta más (+trace, +nssearch, +dnssec) y qué aporta cada tipo de registro"
+Fecha de actualización: 2026-12-15
 Nota previa: "[[02 - DNS - fundamentos]]"
 Nota siguiente: "[[04 - Transferencias de zona DNS]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -75,8 +75,56 @@ $ dig +short hackthebox.com
 104.18.21.126
 ```
 
-> [!warning]+ Detección y rate limiting
-> Algunos servidores detectan y bloquean ráfagas de consultas DNS. Respeta los límites y, sobre todo, <mark style="background: #FF5582A6;">confirma que tienes autorización antes de una enumeración DNS extensa</mark> sobre un objetivo. Además, la consulta `ANY` está prácticamente muerta: por el `RFC 8482`,<mark style="background: #ADCCFFA6;"> la mayoría de servidores la ignoran o devuelven una respuesta mínima para evitar abuso y amplificación</mark>.
+# Los flags que de verdad cambian el trabajo
+
+Tres opciones hacen cosas que no son "consultar un registro", y la documentación de BIND las define con precisión:
+
+| Flag | Qué dice el manual de BIND 9 | Para qué sirve en recon |
+| - | - | - |
+| `+trace` | *"toggles tracing of the delegation path from the root name servers for the name being looked up"* | <mark style="background: #ADCCFFA6;">Hace consultas **iterativas** desde la raíz y sigue las delegaciones</mark>, así que muestra la cadena completa de NS y salta la caché del resolutor. Es como se detecta una delegación rota o un NS olvidado |
+| `+nssearch` | *"dig attempts to find the authoritative name servers for the zone containing the name being looked up, and display the SOA record that each name server has for the zone"* | <mark style="background: #FFB86CA6;">Pregunta el SOA a **cada** autoritativo y los compara</mark>. Si uno devuelve un `serial` distinto, hay un secundario desincronizado — y un desincronizado suele ser el que todavía permite `AXFR` |
+| `+dnssec` | *"requests that DNSSEC records be sent by setting the DNSSEC OK (DO) bit in the OPT record"* | Trae `RRSIG`, `NSEC`/`NSEC3` y `DNSKEY`. Los `NSEC` son el material de [[04 - Transferencias de zona DNS\|zone walking]] |
+
+<mark style="background: #FF5582A6;">`+nssearch` es el flag infravalorado del recon DNS</mark>: en treinta segundos te dice cuál de los servidores de nombres está peor mantenido, que es exactamente donde hay que probar la transferencia de zona.
+
+```shell-session
+$ dig +nssearch inlanefreight.com
+SOA ns1.inlanefreight.com. admin.inlanefreight.com. 2026121501 7200 3600 1209600 300 \
+    from server 203.0.113.11 in 24 ms.
+SOA ns2.inlanefreight.com. admin.inlanefreight.com. 2026091802 7200 3600 1209600 300 \
+    from server 203.0.113.12 in 31 ms.
+#  ← los serials no coinciden: ns2 lleva meses sin recibir la zona
+```
+
+`+short` y `+noall +answer` son los dos modos de salida que hay que tener en los dedos. El manual define `+all`/`+noall` como *"sets or clears all display flags"*, así que `+noall +answer` es "apaga todo y enciende solo la respuesta" — el formato que da nombre, tipo, TTL y valor, y nada más.
+
+# Tipos de registro, con su número
+
+Los números importan cuando lees capturas de tráfico o cuando una herramienta los reporta en crudo. Verificados contra el registro de IANA:
+
+| Tipo | Nº | Qué aporta al recon |
+| - | :-: | - |
+| `A` / `AAAA` | 1 / 28 | La IP. El objetivo final de casi todo |
+| `NS` | 2 | Los autoritativos: a quién preguntar y contra quién probar `AXFR` |
+| `CNAME` | 5 | <mark style="background: #FFB86CA6;">Apunta a infraestructura de terceros → candidato a *subdomain takeover*</mark> |
+| `SOA` | 6 | `serial` (sincronización) y el correo del administrador |
+| `MX` | 15 | Proveedor de correo: Google, Microsoft, Proofpoint… |
+| `TXT` | 16 | SPF, DKIM, DMARC y **verificaciones de servicios SaaS**: cada `-site-verification` delata un proveedor |
+| `SRV` | 33 | Servicios internos: `_ldap._tcp`, `_sip._tcp`, `_kerberos._tcp` |
+| `CAA` | 257 | Qué CA puede emitir: acota la búsqueda en [[07 - Certificate Transparency logs\|CT]] |
+| `NSEC` / `NSEC3` | 47 / 50 | Material de *zone walking* |
+| `SVCB` / `HTTPS` | 64 / 65 | Parámetros de conexión; el `HTTPS` puede revelar ALPN e **IPv4/IPv6 hints** distintas del `A` |
+| `AXFR` / `IXFR` | 252 / 251 | Pseudo-tipos de transferencia de zona |
+
+<mark style="background: #FFB8EBA6;">El `TXT` es el registro más rentable y el que menos se mira</mark>: el SPF enumera por `include:` toda la infraestructura de correo de terceros, y las líneas de verificación (`google-site-verification`, `atlassian-domain-verification`, `MS=`…) son un inventario gratis de qué SaaS usa la organización.
+
+> [!warning]+ Precisión: el tipo 255 no se llama "ANY"
+> En el registro de IANA el tipo 255 está dado de alta como **`*`**, con el significado *"A request for some or all records the server has available"*. "ANY" es el nombre que le pone `dig`, no el nombre registrado. Da igual para el día a día, e importa si lees la especificación.
+>
+> Y en todo caso la consulta está prácticamente muerta: por la **RFC 8482**, la mayoría de servidores la ignoran o devuelven una respuesta mínima para evitar abuso y amplificación.
+
+> [!warning]+ Autorización y rate limiting
+> Algunos autoritativos detectan y bloquean ráfagas de consultas, y una enumeración extensa contra los NS del objetivo deja de ser pasiva. <mark style="background: #FF5582A6;">Confirma autorización y alcance antes de barrer</mark>, y para volumen usa resolutores públicos en lugar de los del objetivo.
 
 > [!info]+ Alternativas modernas a `dig`
 > En recon automatizado actual conviene conocer relevos más rápidos y *script-friendly*:

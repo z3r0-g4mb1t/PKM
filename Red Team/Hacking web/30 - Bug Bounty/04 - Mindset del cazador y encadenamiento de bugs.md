@@ -4,7 +4,7 @@ tags:
   - Bug-Bounty
   - Pentesting/Explotacion
 Descripción: "La técnica es la mitad; la otra mitad es cómo piensas"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-11
 Nota previa: "[[03 - Metodología de caza - mapear y atacar la aplicación]]"
 Nota siguiente: "[[05 - Escribir un buen reporte]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
@@ -28,7 +28,7 @@ Ese hueco —acciones **intencionadas** vs **no intencionadas**— es donde vive
 | Cadena | Resultado |
 | - | - |
 | [[00 - Introducción a Open Redirect\|Open redirect]] → `redirect_uri` de OAuth | Robo del token → [[08 - Robo de tokens de acceso OAuth\|account takeover]] |
-| Self-XSS + CSRF de login/logout | Convertir un self-XSS "inútil" en XSS explotable contra cualquiera |
+| [[13 - Escalado de Self-XSS\|Self-XSS]] + CSRF de login, cookie tossing o CSRF sobre el campo | Convertir un self-XSS "inútil" en XSS explotable contra cualquiera |
 | [[00 - Introducción a XSS\|XSS]] → robo del token anti-CSRF | Acciones sensibles en nombre de la víctima ([[01 - Fundamentos y defensas de CSRF\|CSRF]]) |
 | [[00 - Introducción a los ataques server-side\|SSRF]] → `169.254.169.254` | Credenciales de la metadata cloud → escalada en la infraestructura |
 | [[06 - Introducción a IDOR\|IDOR]] → info disclosure | Fuga de datos de otros → [[11 - Encadenamiento de IDOR\|escalada a ATO]] |

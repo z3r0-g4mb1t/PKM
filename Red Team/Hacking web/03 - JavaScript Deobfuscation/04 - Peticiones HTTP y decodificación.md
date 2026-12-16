@@ -79,4 +79,4 @@ uggcf://jjj.unpxgurobk.rh/
 
 ---
 
-Con esto cerramos el flujo completo: <mark style="background: #8000E1A6;">localizar el JS → reconocer la ofuscación → desofuscar → analizar la función → replicarla → decodificar su salida</mark>. La misma metodología que aplicas a un *stager* de malware sirve para destapar endpoints ocultos y lógica del lado cliente en un pentest web — y enlaza directamente con el análisis de `js_files` del [[11 - Spidering con Scrapy|recon]] y con la lectura de payloads ofuscados en [[04 - Descubrimiento de XSS|XSS]].
+Con esto cerramos el flujo completo: <mark style="background: #8000E1A6;">localizar el JS → reconocer la ofuscación → desofuscar → analizar la función → replicarla → decodificar su salida</mark>. La misma metodología que aplicas a un *stager* de malware sirve para destapar endpoints ocultos y lógica del lado cliente en un pentest web — y enlaza directamente con el análisis de `js_files` del [[11 - Spidering con Scrapy|recon]] y con la lectura de payloads ofuscados en [[05 - Descubrimiento de XSS|XSS]].

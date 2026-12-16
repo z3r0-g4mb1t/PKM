@@ -3,7 +3,7 @@ tags:
   - Wi-Fi/WEP
   - Pentesting/Enumeracion
 Descripción: "Localizar una red WEP, capturar su tráfico y leer el IV, el índice de clave y el ICV en Wireshark, con los filtros y el conteo de IVs únicos"
-Fecha de actualización: 2026-08-01
+Fecha de actualización: 2026-12-16
 Nota previa: "[[03 - Cifrado y descifrado WEP paso a paso]]"
 Nota siguiente: "[[05 - ARP Request Replay]]"
 Area: "[[WEP.base|WEP]]"
@@ -54,13 +54,24 @@ Reduce el fichero en más de un orden de magnitud. La contrapartida: <mark style
 
 Abriendo el `.cap` y seleccionando una trama de datos, los campos viven bajo *IEEE 802.11 Data ▸ WEP parameters*:
 
-![Detalle de una trama 802.11 en Wireshark mostrando los parámetros WEP: vector de inicialización, índice de clave e ICV](https://academy.hackthebox.com/storage/modules/185/Wireshark/IV.png)
+```text
+IEEE 802.11 Data, Flags: .p.....T
+    Frame Control Field: 0x0841
+    .... .... .... .... = Protected flag: Data is protected
+WEP parameters
+    Initialization Vector: 0x6f1a2b
+    Key Index: 0
+    WEP ICV: 0x9c4e7f21 (not verified)
+```
 
-| Campo | Filtro | Contenido |
-| ----- | ------ | --------- |
-| Initialization Vector | `wlan.wep.iv` | 3 bytes, **en claro** |
-| Key Index | `wlan.wep.key` | Cuál de las 4 claves configurables se usó |
-| WEP ICV | `wlan.wep.icv` | El checksum, cifrado. Wireshark no lo verifica sin la clave |
+| Campo en el árbol | Filtro de Wireshark | Qué significa |
+| ----------------- | ------------------- | ------------- |
+| `Protected flag` | `wlan.fc.protected` | Confirma que la trama va cifrada |
+| **Initialization Vector** | `wlan.wep.iv` | Los 24 bits que se repiten → [[01 - RC4 y la generación del keystream]] |
+| `Key Index` | `wlan.wep.key` | Cuál de las 4 claves configuradas se usó |
+| `WEP ICV` | `wlan.wep.icv` | El CRC-32 cifrado; Wireshark lo marca *(not verified)* sin la clave |
+
+<mark style="background: #FFB8EBA6;">`Key Index` suele ser `0` en todos los despliegues reales</mark>: WEP admitía cuatro claves simultáneas y casi nadie usó más de una, así que ver un índice distinto de cero es señal de una configuración poco común y merece anotarse.
 
 Filtros útiles:
 
@@ -111,3 +122,6 @@ Esa última fila es el motivo de todo lo que viene: <mark style="background: #FF
 > Si dice `Got 12000 out of 95000 IVs`, hay que seguir capturando.
 
 La forma clásica y más fiable de acelerar es [[05 - ARP Request Replay]].
+
+> [!info]+ Fuente de los nombres de campo
+> El subárbol `WEP parameters` y los campos `Initialization Vector` (`wlan.wep.iv`), `Key Index` (`wlan.wep.key`) y `WEP ICV` (`wlan.wep.icv`), junto al formato `0x%08x (not verified)` del ICV y los valores *"Data is protected"* / *"Data is not protected"* del `Protected flag` (`wlan.fc.protected`), se verificaron en `epan/dissectors/packet-ieee80211.c` del [código de Wireshark](https://github.com/wireshark/wireshark) el 2026-12-16.

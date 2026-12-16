@@ -16,7 +16,7 @@ Django, Flask y Rails son "seguros por defecto" en muchas cosas (ORM parametriza
 
 - **ORM — las puertas traseras de SQLi**: el ORM parametriza, pero `.raw()`, `.extra()`, `RawSQL()` y `.annotate()` con `RawSQL` dejan concatenar. Grep: `\.raw\(`, `\.extra\(`, `RawSQL`.
 - **Plantillas**: Django autoescapa, pero `mark_safe()`, el filtro `|safe` y `{% autoescape off %}` reintroducen [[01 - XSS Almacenado|XSS]]. El SSTI es raro (el motor es restringido), **salvo** que se use Jinja2.
-- **`SECRET_KEY` = llave maestra**: firma cookies de sesión, tokens de reset de contraseña y CSRF. Si se filtra ([[03 - PHP wrappers I - php filter y disclosure de código|disclosure]], `/actuator`-equivalente, repo público, `DEBUG=True`), puedes **forjar** sesiones y tokens. Y si `SESSION_SERIALIZER = PickleSerializer`, una sesión forjada es <mark style="background: #FFB86CA6;">deserialización pickle → RCE</mark>.
+- **`SECRET_KEY` = llave maestra**: firma cookies de sesión, tokens de reset de contraseña y CSRF. Si se filtra ([[05 - PHP wrappers I - php filter y disclosure de código|disclosure]], `/actuator`-equivalente, repo público, `DEBUG=True`), puedes **forjar** sesiones y tokens — el orden en que se persiguen esos ficheros desde una lectura arbitraria está en [[10 - De lectura arbitraria a compromiso total]]. Y si `SESSION_SERIALIZER = PickleSerializer`, una sesión forjada es <mark style="background: #FFB86CA6;">deserialización pickle → RCE</mark>.
 - **`DEBUG=True`**: página de error con settings, trazas y, a veces, el `SECRET_KEY`. Bandera roja en producción.
 - **Mass assignment**: `ModelForm` con `fields = '__all__'` enlaza todos los campos → [[01 - Parameter tampering y mass assignment|overposting]].
 

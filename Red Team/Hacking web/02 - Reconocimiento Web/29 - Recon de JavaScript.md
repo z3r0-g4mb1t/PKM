@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "El JavaScript del front-end es el mapa del back-end: de él se extraen rutas de API, endpoints ocultos y secretos que ningún crawler de HTML ve"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-11
 Nota previa: "[[28 - Origen real tras WAF, CDN y balanceadores]]"
 Nota siguiente: "[[30 - Wordlists a medida]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -58,7 +58,7 @@ Lo que persigues en el JS, y a dónde lleva cada hallazgo:
 | Clave de AWS / token | Acceso directo — verifica alcance antes de usarla |
 | Config de Firebase | Prueba la RTDB abierta añadiendo `.json` a la URL de la base |
 | URLs de buckets S3/GCS | [[25 - Cloud asset recon\|recon de almacenamiento cloud]] |
-| Handlers `postMessage`/`window.addEventListener` | Superficie de **DOM XSS** |
+| Handlers `postMessage`/`window.addEventListener` | Superficie de **DOM XSS**: ver [[12 - XSS vía postMessage\|validación de origen defectuosa]] |
 | Queries GraphQL embebidas | Esquema parcial sin introspección |
 
 > [!warning]+ Una clave encontrada no es una clave usable

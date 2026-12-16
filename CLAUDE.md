@@ -26,7 +26,7 @@ HTB Academy permite usar su contenido para apuntes personales; **prohíbe** come
 
 | Sigla | Path HTB | Estado |
 | - | - | - |
-| CWPE | Wi-Fi Penetration Tester (421, 10 módulos) | En pausa · pendientes 282, 291, 304, 299, 298 |
+| CWPE | Wi-Fi Penetration Tester (421, 10 módulos) | ✅ 2026-12-16 · + 3 Level-2 senior fuera del path (`10`-`12`) |
 | CWES | Web Penetration Tester | Prácticamente completa |
 | CWEE | Senior Web Penetration Tester (15 módulos) | ✅ 2026-12-03 |
 | CPTS | Penetration Tester (28 módulos) | **Foco activo**: estudio según el plan del Temario (notas completas 2026-07-31) |

@@ -1,8 +1,7 @@
 views:
   - type: table
     name: Notas
-    filters:
-      Area == link("SQL Injection.base", "SQL Injection")
+    filters: Area == link("SQL Injection.base", "SQL Injection")
     order:
       - file.name
       - Descripción
