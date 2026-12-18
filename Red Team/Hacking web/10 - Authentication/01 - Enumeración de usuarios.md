@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Authentication
 Descripción: "Hay enumeración de usuarios cuando la app responde de forma distinta ante un usuario válido y uno inválido"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa: "[[00 - Introducción a la autenticación]]"
 Nota siguiente: "[[02 - Fuerza bruta de contraseñas en el login]]"
 Area: "[[Authentication.base|Authentication]]"
@@ -48,6 +48,39 @@ La defensa moderna unifica el mensaje a "Invalid credentials" siempre. Pero la d
 > [!warning]+ La protección mal hecha filtra igual
 > Una app puede mostrar el mismo error pero **bloquear la cuenta** solo si el usuario existe (PortSwigger: *username enumeration via account lock*). El atacante no necesita el mensaje: el cambio de comportamiento —tiempo, bloqueo, longitud— basta. Por eso la única defensa robusta es que **todos** los caminos (mensaje, tiempo, estado) sean indistinguibles, algo difícil de garantizar.
 
+# El vector de 2026: el proveedor de identidad
+
+Los tres vectores anteriores son los de la app. Pero <mark style="background: #ADCCFFA6;">cuando la organización usa SSO, el oráculo de enumeración no está en la aplicación: está en el IdP</mark>, y el IdP responde igual para **todas** las aplicaciones del tenant. Un solo endpoint enumera la plantilla entera.
+
+| Plataforma | Endpoint | Qué diferencia |
+| - | - | - |
+| **Entra ID** | `POST /common/GetCredentialType` | <mark style="background: #FF5582A6;">`IfExistsResult`: `0` = la cuenta existe, `1` = no existe</mark> — un campo JSON explícito, sin ambigüedad |
+| **Okta** | `POST /api/v1/authn` | El `errorCode` y el `status` difieren entre usuario conocido y desconocido |
+| **Firebase** | `accounts:createAuthUri` | Devuelve `registered: true/false` y los proveedores asociados |
+| **Genérico OIDC** | La pantalla de login en dos pasos | Si pide la contraseña **solo** después de validar el correo, el paso intermedio es el oráculo |
+
+La última fila es la más extendida y la menos reconocida como fallo: <mark style="background: #8000E1A6;">cualquier login partido en dos pantallas ("introduce tu correo" → "introduce tu contraseña") es un oráculo de enumeración por diseño</mark>, porque la transición entre pantallas solo ocurre si la cuenta existe. Es el patrón de Google, Microsoft y media industria, y se asume como coste aceptable para poder derivar al IdP correcto. En un informe se reporta como *informativo* salvo que se encadene.
+
+```shell-session
+# Entra ID: el campo IfExistsResult decide
+$ curl -s https://login.microsoftonline.com/common/GetCredentialType \
+    -H 'Content-Type: application/json' \
+    -d '{"Username":"victima@empresa.com"}' | jq '.IfExistsResult'
+0
+```
+
+> [!warning]+ Enumerar en un tenant real tiene consecuencias
+> Estas peticiones **no** son intentos de login y no incrementan el contador de bloqueo, pero sí quedan registradas, y un barrido de miles de correos contra un tenant es ruidoso y detectable. Microsoft ha ido endureciendo el comportamiento de `GetCredentialType` y existe la opción de *Desktop SSO* que altera la respuesta, así que <mark style="background: #FFB8EBA6;">verifica el comportamiento con una cuenta que controles antes de interpretar resultados masivos</mark>. En bug bounty, la enumeración contra la infraestructura del IdP suele estar **fuera de alcance**: el objetivo es el tenant del cliente, no Microsoft.
+
+## Cómo se mide el timing en serio
+
+El canal lateral de tiempo del bloque anterior merece método, porque hecho mal produce falsos positivos constantes. Lo que funciona:
+
+1. **Muestrear en paralelo, no en serie**: alternar usuario conocido-válido y usuario conocido-inválido en la misma ventana temporal, para que la deriva de carga del servidor afecte a ambos por igual.
+2. **≥ 30 repeticiones por candidato** y comparar la **mediana** o el percentil 10, no la media: una sola petición lenta por *garbage collection* desplaza la media y no la mediana.
+3. **Buscar un delta coherente con el coste del hash**: bcrypt con `cost=12` tarda del orden de 250–300 ms. <mark style="background: #FFB86CA6;">Un delta de ~250 ms es un oráculo; uno de 15 ms es jitter de red</mark>.
+4. **Confirmar con una contraseña absurdamente larga**: si la app hashea solo cuando el usuario existe, enviar una contraseña de 100 KB amplifica el delta — con la precaución de que algunas implementaciones truncan y otras se caen.
+
 # Casos reales: enumeración en CMS
 
 WordPress enumera usuarios por defecto por múltiples vías, útiles en cualquier bug bounty con WP:
@@ -64,4 +97,5 @@ La REST API (`/wp-json/wp/v2/users`) lista logins y slugs sin autenticación sal
 > [!info]+ Fuentes
 > - [PortSwigger — Username enumeration](https://portswigger.net/web-security/authentication/securing#preventing-username-enumeration) · [via response timing](https://portswigger.net/web-security/authentication/password-based)
 > - [OWASP WSTG — Testing for Account Enumeration](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account)
+> - [Microsoft — Entra ID y la enumeración de usuarios](https://learn.microsoft.com/entra/identity/authentication/howto-password-smart-lockout) · [Okta — Authentication API](https://developer.okta.com/docs/reference/api/authn/) · [Firebase — Auth REST API](https://firebase.google.com/docs/reference/rest/auth)
 > - [SecLists — Usernames](https://github.com/danielmiessler/SecLists/tree/master/Usernames)

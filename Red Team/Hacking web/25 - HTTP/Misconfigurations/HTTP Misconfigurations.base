@@ -1,8 +1,7 @@
 views:
   - type: table
     name: Notas
-    filters:
-      Area == link("HTTP Misconfigurations.base", "HTTP Misconfigurations")
+    filters: Area == link("HTTP Misconfigurations.base", "HTTP Misconfigurations")
     order:
       - file.name
       - Descripción

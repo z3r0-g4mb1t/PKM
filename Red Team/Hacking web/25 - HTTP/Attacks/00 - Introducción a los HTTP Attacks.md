@@ -5,7 +5,7 @@ tags:
   - HTTP
   - Tipo/Introduccion
 Descripción: "Este módulo ataca el protocolo HTTP en sí cuando varios sistemas —navegador, proxy inverso, servidor— lo interpretan de forma inconsistente"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: ""
 Nota siguiente: "[[01 - Introducción a CRLF Injection]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
@@ -33,6 +33,14 @@ Este módulo ataca el **protocolo HTTP en sí** cuando varios sistemas —navega
 - **CRLF Injection**: los caracteres de control `CR` (`\r`, Carriage Return) y `LF` (`\n`, Line Feed) marcan el fin de línea en HTTP. Si la app no los **sanea** en la entrada del usuario, el atacante inyecta líneas nuevas y <mark style="background: #FFB86CA6;">manipula cabeceras, logs o respuestas</mark>. Impacto variable, desde envenenar logs hasta [[03 - HTTP Response Splitting|response splitting]].
 - **HTTP Request Smuggling / Desync**: la desincronización proxy↔servidor descrita arriba. <mark style="background: #FFB86CA6;">Permite saltar WAFs y controles, y comprometer a otros usuarios</mark> inyectando en sus peticiones. Es el ataque estrella del módulo.
 - **HTTP/2 Downgrading**: smuggling que aprovecha la reescritura HTTP/2→HTTP/1.1 en el borde.
+
+Y tres bloques que el material original de HTB no cubre, porque son posteriores:
+
+- **Desync moderno** (notas 17-21): [[17 - Client-side desync y browser-powered desync|client-side desync]], [[18 - Desync a nivel de conexión - 0.CL, CL.0 y el doble desync|0.CL/CL.0]], [[19 - Response queue poisoning y pause-based desync|response queue poisoning]], el [[20 - CRLF-Powered Desync - de header injection a desync|desync por inyección de CRLF]] y la [[21 - Shared-Parser Confusion y los vectores de HTTP Terminator|Shared-Parser Confusion]]. <mark style="background: #FF5582A6;">Aquí es donde está el impacto real en bug bounty hoy</mark>.
+- **Disponibilidad**: la familia de DoS propia de HTTP/2 ([[22 - DoS de HTTP-2 - Rapid Reset, CONTINUATION Flood y MadeYouReset|Rapid Reset, CONTINUATION Flood y MadeYouReset]]), responsable de los DDoS más grandes registrados.
+- **Evasión**: el catálogo razonado de ofuscaciones para todo lo anterior, en [[23 - Evasión de WAF y filtros en ataques HTTP]].
+
+El protocolo siguiente tiene su propio bloque: [[00 - Introducción al hacking de HTTP-3|hacking de HTTP/3]], con los fundamentos en [[HTTP3 (QUIC)]].
 
 > [!info] Contexto: la investigación de James Kettle
 > El request smuggling moderno lo (re)definió **James Kettle (PortSwigger)** con *HTTP Desync Attacks* (2019) y trabajos posteriores (*Browser-Powered Desync*, *HTTP/2 smuggling*). Es de los campos más activos del web hacking y de los mejor pagados en bug bounty, porque un solo desync puede afectar a **todos** los usuarios de un sitio. Buena parte del enriquecimiento de estas notas viene de ahí, ya que el material de HTB tiene años y no cubre las técnicas más recientes.

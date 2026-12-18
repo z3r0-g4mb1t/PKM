@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - HTTP/Cache-Poisoning
 Descripción: "El primer paso de todo cache poisoning es encontrar una entrada unkeyed que llegue reflejada a la respuesta"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[01 - Introducción a Web Cache Poisoning]]"
 Nota siguiente: "[[03 - Ataques de Web Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -67,7 +67,29 @@ X-Backend-Server: t.htb"></script><script>...payload...</script>//
 > [!warning] Sin cache buster, tus resultados son ruido
 > En un lab con `X-Cache-Status` es trivial. En producción, con **miles de usuarios** golpeando el sitio a la vez, es imposible saber si un `HIT` viene de tu parámetro unkeyed o de que **otro usuario** cacheó la respuesta un segundo antes. Además, <mark style="background: #FF5582A6;">si envenenas mal, sirves el payload roto a usuarios reales</mark> hasta que expire el TTL — ruidoso y potencialmente dañino.
 >
-> La solución es el **cache buster**: un parámetro/valor **único y unkeyed** en cada prueba (`?cb=8f3a1`, un `Accept-Encoding` raro, etc.) que te da un "carril" de caché propio, aislado del resto de usuarios. Toda prueba de cache poisoning en real se hace con cache buster.
+> La solución es el **cache buster**: un valor **único** en algo **keyed** en cada prueba, que te da un "carril" de caché propio, aislado del resto de usuarios. Toda prueba de cache poisoning en real se hace con cache buster.
+
+## Dónde poner el cache buster (y el error que casi todos cometen)
+
+<mark style="background: #FF5582A6;">El buster tiene que ir en algo **keyed**</mark>. Es el punto que más se malinterpreta: si lo pones en un parámetro unkeyed, no cambia la cache key y no te aísla de nada — sigues compartiendo carril con todos los usuarios. Las cuatro ubicaciones válidas, por orden de preferencia:
+
+| Dónde | Ejemplo | Cuándo usarlo |
+| - | - | - |
+| **Un parámetro nuevo** | `?cb=9f3a1` | El caso normal. Funciona si la caché clavija **todos** los args |
+| **Un parámetro keyed existente** | `?language=cb-9f3a1` | <mark style="background: #FFB8EBA6;">Cuando la caché solo clavija parámetros concretos</mark> (`proxy_cache_key …$arg_language`) y un `cb` nuevo sería ignorado |
+| **La ruta** | `/index.php?x=1` → `/index.php/cb9f3a1?x=1` | Si ni los args están en la key. Cuidado: puede cambiar la respuesta |
+| **`Accept-Encoding` con un valor raro** | `Accept-Encoding: gzip, deflate, cb9f3a1` | Cuando el `Vary` incluye `Accept-Encoding`. Es la vía estándar en CDN |
+
+Y la regla que se olvida en la segunda petición: <mark style="background: #FF5582A6;">**cada petición de verificación necesita un buster nuevo**</mark> si lo que quieres es un `MISS` fresco; y **el mismo** buster si lo que quieres es comprobar el `HIT` envenenado. Confundir ambas cosas es la causa del "me ha funcionado pero no lo puedo reproducir".
+
+> [!example]+ El bucle de prueba, paso a paso
+> ```text
+> 1. GET /?language=en&cb=A              → MISS   (línea base, carril A)
+> 2. GET /?language=en&cb=A              → HIT    (confirma que hay caché en este carril)
+> 3. GET /?language=en&cb=B  + X-Forwarded-Host: evil.htb   → MISS  (envenenas el carril B)
+> 4. GET /?language=en&cb=B              → HIT con el payload  ← ✅ CONFIRMADO
+> ```
+> El paso 4 es el que prueba el hallazgo: una petición **limpia**, sin tu cabecera, que recibe tu payload. <mark style="background: #8000E1A6;">Si el paso 4 no devuelve el payload, no tienes cache poisoning</mark> — tienes, como mucho, un reflejo. Y hazlo desde otra sesión o navegador para descartar caché local.
 
 # Herramienta clave: Param Miner
 

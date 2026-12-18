@@ -10,7 +10,6 @@ Nota previa:
 Nota siguiente: "[[01 - Middleware - el patrón de envoltura]]"
 Area: "[[Servidores HTTP.base|Servidores HTTP]]"
 ---
-
 El reverso del Cap. 3: en vez de consumir servicios, **montarlos**. Un servidor HTTP en Go es la base de casi todo el tooling ofensivo de red team con cara web — phishing, keylogging, C2, redirectores, frontends para tus herramientas. `net/http` hace de servidor completo sin librerías externas, y aquí hay una modernización **grande** frente al libro: desde Go 1.22 el `ServeMux` de la stdlib enruta por método y con wildcards, así que `gorilla/mux` —que el libro presenta como imprescindible— ya casi no hace falta.
 
 ## El servidor mínimo
@@ -67,7 +66,7 @@ srv := &http.Server{
 log.Fatal(srv.ListenAndServe())
 ```
 
-`ReadHeaderTimeout` es el que corta a Slowloris de raíz. Para HTTPS —imprescindible en un servidor de phishing creíble— usas `srv.ListenAndServeTLS(cert, key)` (con un certificado de Let's Encrypt, el navegador de la víctima no chilla).
+`ReadHeaderTimeout` es el que corta a Slowloris de raíz. Para [[HTTPS]] —imprescindible en un servidor de phishing creíble— usas `srv.ListenAndServeTLS(cert, key)` (con un certificado de Let's Encrypt, el navegador de la víctima no chilla).
 
 ## Apagado limpio: graceful shutdown
 

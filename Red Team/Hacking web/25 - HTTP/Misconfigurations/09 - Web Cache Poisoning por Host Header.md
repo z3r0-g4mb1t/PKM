@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - HTTP/Host-Header
-Descripción: "Aquí convergen los dos bloques del módulo: un host header attack que, por sí solo, no era explotable (no puedes forzar el Host del navegador de la víctima) se weaponiza con web…"
-Fecha de actualización: 2026-07-14
+Descripción: "Donde convergen los dos bloques: una override header unkeyed convierte un reflejo inofensivo del Host en XSS masivo o robo de credenciales"
+Fecha de actualización: 2026-12-18
 Nota previa: "[[08 - Password Reset Poisoning]]"
 Nota siguiente: "[[10 - Bypass de validación del Host Header]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Fuzzing
 Descripción: "Una ruta descubierta que devuelve 403 o 401 existe: las técnicas de bypass intentan alcanzar su contenido explotando que proxy y backend no coinciden al normalizar"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-17
 Nota previa: "[[30 - Wordlists a medida]]"
 Nota siguiente: "[[32 - Recon visual a escala]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -78,7 +78,7 @@ El `401` no es un "prohibido" a saltar por normalización, sino un "falta autent
 
 No pruebes las decenas de variantes a mano:
 
-- <mark style="background: #ADCCFFA6;">`nomore403`</mark> (devploit, mantenido): lanza ~8-17 familias de técnicas en paralelo (normalización, cabeceras, verbos) y marca el cambio `403 → 200` como bypass probable.
+- <mark style="background: #ADCCFFA6;">`nomore403`</mark> (devploit, `v2.0.1` de oct-2026): lanza en paralelo una treintena de técnicas seleccionables con `-k` —`path-normalization`, `headers`, `forwarded-trust`, `method-override`, `hop-by-hop`, `double-encoding`, `unicode`, `absolute-uri`, `raw-desync`, `http-parser`…— y **puntúa** los resultados. <mark style="background: #FFB86CA6;">Antes de atacar auto-calibra contra rutas inexistentes</mark> para aprender el error por defecto del objetivo, que es lo que evita el falso positivo del "`200` que era la página de login" del aviso de abajo. Se endurece con `--strict-calibrate` y se desactiva con `--no-calibrate`.
 - `byp4xx`, `bypass-403`, `4-ZERO-3`: alternativas con el mismo enfoque.
 - En Burp, la extensión **`403 Bypasser`**.
 
@@ -97,3 +97,6 @@ $ nomore403 -u https://target.com/admin
 > - [nomore403](https://github.com/devploit/nomore403) · [PortSwigger — Access control](https://portswigger.net/web-security/access-control)
 
 Reaccionar a cada `403` a mano no escala cuando tienes cientos de hosts. Antes de eso conviene triar visualmente qué hosts merecen atención: [[32 - Recon visual a escala]].
+
+> [!info]+ La misma clase, vista desde la autenticación
+> Esta nota cataloga las **técnicas**. El *porqué* —que proxy y backend interpretan distinto la misma petición— y los CVE recientes que lo demuestran con su causa raíz (`CVE-2025-29927` de Next.js, `CVE-2026-76835` de OAuth2 Proxy, `CVE-2026-104099` de Fabio) están en [[11 - Bypass en el perímetro - proxies, middleware y confusión de ruta]]. Cuando el `403` que saltas protegía un recurso **autenticado**, el hallazgo se reporta como bypass de autenticación, no como broken access control de recon.

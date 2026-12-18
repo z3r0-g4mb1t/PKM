@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/H2
 Descripción: "El H2.CL/H2.TE básico requiere que el proxy arrastre un CL/TE mentido"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[14 - HTTP2 Downgrading]]"
 Nota siguiente: "[[16 - Herramientas y prevención de HTTP2 Downgrading]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
@@ -61,6 +61,22 @@ De nuevo H2.TE, esta vez inyectando el `TE` desde el propio método.
 
 > [!important] Por qué probar SIEMPRE los pseudo-headers
 > Muchos proxies validan las cabeceras normales pero <mark style="background: #FFB8EBA6;">tratan los pseudo-headers (`:method`, `:path`, `:authority`, `:scheme`) por un camino distinto</mark> donde la validación de CRLF puede faltar. Inyectar en `:path` o `:authority` no solo abre smuggling: puede envenenar el enrutamiento, la [[01 - Introducción a Web Cache Poisoning|caché]] (el `:authority` es el `Host`) o saltarse controles de acceso por ruta. Es de los rincones más fértiles del HTTP/2 moderno.
+
+# Request tunnelling: el premio de consolación que vale dinero
+
+Hay un escenario intermedio que no se cuenta casi nunca y que **sí** es reportable. A veces el borde <mark style="background: #ADCCFFA6;">**no reutiliza** la conexión con el back-end entre usuarios</mark> — cada petición del cliente va por un socket propio. En ese caso no puedes contaminar a nadie… pero la inyección sigue funcionando **dentro de tu propia conexión**.
+
+Eso es **request tunnelling**: cuelas una segunda petición que el back-end procesa, aunque solo tú veas la respuesta. Qué consigues con ello:
+
+| Objetivo | Por qué funciona aunque no haya víctima |
+| - | - |
+| **Bypass de controles del borde** | El WAF, la allow-list de IP o la autenticación del borde solo evaluaron la petición externa |
+| **Alcanzar vhosts y rutas internas** | La petición tunelizada lleva el `Host` y el path que tú quieras |
+| **Leer cabeceras que el borde oculta** | Las cabeceras internas que el borde normalmente elimina llegan en la respuesta de la petición tunelizada |
+
+<mark style="background: #FFB86CA6;">El truco para **leer** la respuesta tunelizada</mark>: el borde solo te devuelve una respuesta, así que hay que hacer que el contenido de la segunda caiga **dentro** de la primera. Se consigue smuggleando la segunda petición en un parámetro reflejado o en un cuerpo que la app devuelva, y pidiendo un `Content-Length` lo bastante grande en la primera como para que su lectura absorba la respuesta de la segunda. Es la misma mecánica de "ventana de captura" de [[11 - Explotación de Request Smuggling|la captura de peticiones]], aplicada a tu propia conexión.
+
+El HTTP Request Smuggler lo detecta explícitamente (su documentación lista *HTTP/2 tunnelling* como categoría propia, con el script `H2-TUNNEL.py`). <mark style="background: #FF5582A6;">Si tu desync "no afecta a otros usuarios", no lo descartes: comprueba si al menos tuneliza</mark>. Un bypass de control de acceso del borde es un hallazgo válido por sí mismo.
 
 > [!info] La conexión con el bloque CRLF
 > Esto es [[03 - HTTP Response Splitting|CRLF injection]] llevada a la capa de transporte: el mismo `\r\n` que inyecta cabeceras en una respuesta, aquí inyecta cabeceras **entre dos protocolos**. HTTP/2 lo permite, HTTP/1.1 lo interpreta, y en la costura entre ambos aparece el bug. Es la investigación de **James Kettle** *HTTP/2: The Sequel is Always Worse* (2021), que catalogó estos vectores contra objetivos reales enormes.

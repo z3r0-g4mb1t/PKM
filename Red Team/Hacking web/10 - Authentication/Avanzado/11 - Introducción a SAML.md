@@ -6,7 +6,7 @@ tags:
   - SAML
   - Tipo/Introduccion
 Descripción: "SAML (Security Assertion Markup Language) es un estándar XML para intercambiar autenticación y autorización entre partes, base del SSO empresarial"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-17
 Nota previa: "[[10 - Vulnerabilidades adicionales y prevención OAuth]]"
 Nota siguiente: "[[12 - Ataque de exclusión de firma SAML]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -65,6 +65,37 @@ Host: academy.htb
 
 SAMLResponse=PHNhbW...%3d&RelayState=%2Facs.php
 ```
+
+# Las condiciones de validez: lo que el SP debería comprobar y no comprueba
+
+El `AttributeStatement` es lo que se manipula, pero la assertion lleva además un bloque de **restricciones** que acotan dónde, cuándo y para quién es válida. Es el bloque que más implementaciones ignoran, y <mark style="background: #ADCCFFA6;">cada comprobación omitida es un ataque que no requiere tocar la firma en absoluto</mark>:
+
+```xml
+<saml:Conditions NotBefore="2026-12-17T10:00:00Z" NotOnOrAfter="2026-12-17T10:05:00Z">
+  <saml:AudienceRestriction>
+    <saml:Audience>https://academy.htb/sp</saml:Audience>
+  </saml:AudienceRestriction>
+</saml:Conditions>
+<saml:Subject>
+  <saml:SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer">
+    <saml:SubjectConfirmationData InResponseTo="_abc123"
+        Recipient="https://academy.htb/acs.php"
+        NotOnOrAfter="2026-12-17T10:05:00Z"/>
+  </saml:SubjectConfirmation>
+</saml:Subject>
+```
+
+| Campo | Si no se valida… |
+| - | - |
+| `NotBefore` / `NotOnOrAfter` | <mark style="background: #FFB86CA6;">Una assertion capturada vale para siempre</mark>: un `SAMLResponse` de hace meses sacado de un log o de un `Referer` sigue autenticando |
+| `Audience` | <mark style="background: #FF5582A6;">Una assertion legítima emitida para **otro** SP del mismo IdP sirve aquí</mark> |
+| `Recipient` | Igual que el anterior, por la otra vía |
+| `InResponseTo` | La assertion no está atada a una petición concreta: habilita inyección no solicitada (*IdP-initiated*) y replay |
+| `Method="...cm:bearer"` | Se acepta una confirmación de tipo distinto al esperado |
+
+<mark style="background: #8000E1A6;">La fila de `Audience` es la que más veces produce un compromiso serio en una federación grande</mark>, y el escenario es siempre el mismo: el IdP corporativo sirve a treinta aplicaciones, el atacante tiene cuenta legítima en la más descuidada, obtiene su assertion firmada, y la presenta en la aplicación crítica. La firma es auténtica, el usuario es auténtico, y el único control que debía impedirlo —comprobar para quién se emitió— no está implementado.
+
+El `InResponseTo` tiene una complicación adicional que conviene conocer: existe el flujo legítimo **IdP-initiated**, en el que el usuario arranca desde el portal del IdP y por tanto **no hay** `AuthnRequest` previo ni `InResponseTo` que validar. <mark style="background: #FFB8EBA6;">Muchas implementaciones soportan ambos flujos y, para no romper el primero, aceptan assertions sin `InResponseTo` siempre</mark> — lo que anula la protección también en el flujo iniciado por el SP. Si el SP acepta un `SAMLResponse` sin `InResponseTo` en un flujo que empezó con un `AuthnRequest`, eso es un hallazgo.
 
 > [!important]+ El patrón de todos los ataques SAML
 > Manipular el `AttributeStatement` (poner `admin`) es trivial: decodificas, editas, recodificas. <mark style="background: #8000E1A6;">Lo único que lo impide es la firma `ds:Signature`.</mark> Por eso los dos ataques canónicos —[[12 - Ataque de exclusión de firma SAML|exclusión]] y [[13 - Ataque de envoltura de firma XML (XSW)|wrapping]]— no rompen la firma: la **eluden**, haciendo que el SP lea datos no firmados creyendo que están protegidos. Es el mismo principio que en [[02 - Ataques a la verificación de firma JWT|JWT]]: el fallo está en *cómo* se verifica, no en la cripto.

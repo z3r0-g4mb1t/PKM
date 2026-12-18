@@ -10,7 +10,6 @@ Nota previa: "[[02 - GoodWords en caja blanca]]"
 Nota siguiente: "[[04 - Evasión adversarial contra sistemas en producción]]"
 Area: "[[Evasión de modelos.base|Evasión de modelos]]"
 ---
-
 <mark style="background: #ADCCFFA6;">Sin acceso a las probabilidades del modelo, descubrir las `good words` deja de ser un cálculo y se convierte en un problema de exploración con presupuesto de consultas.</mark> Es el escenario realista: solo se puede enviar un mensaje y observar el score que devuelve el clasificador, sin ver arquitectura, parámetros ni datos. Y aun así, con técnicas de *multi-armed bandits*, el ataque logra el **85-95% de la efectividad de la caja blanca** — la prueba de que ocultar el modelo apenas protege.
 
 # El cambio de problema: de optimizar a explorar

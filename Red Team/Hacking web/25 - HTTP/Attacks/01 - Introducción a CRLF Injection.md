@@ -5,7 +5,7 @@ tags:
   - HTTP/CRLF
   - Tipo/Introduccion
 Descripción: "La CRLF Injection consiste en inyectar saltos de línea en un contexto donde el inicio de una nueva línea tiene significado semántico y la aplicación no sanea la entrada"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[00 - Introducción a los HTTP Attacks]]"
 Nota siguiente: "[[02 - Log Injection]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
@@ -54,16 +54,36 @@ GET /page?param=value%0d%0aInjected-Header:%20true HTTP/1.1
 
 Si la respuesta incluye `Injected-Header: true` como cabecera real, hay CRLF injection. Variantes a probar cuando el filtro bloquea `%0d%0a`:
 
-```text
-%0d%0a      (CRLF estándar)
-%0a         (solo LF — muchos parsers lo aceptan)
-%0d         (solo CR)
-%23%0d%0a   (con un # delante)
-%E5%98%8D%E5%98%8A   (bytes Unicode que algunos backends normalizan a \r\n)
-```
+| Variante | Por qué funciona |
+| - | - |
+| `%0d%0a` | El estándar. Siempre la primera |
+| `%0a` a secas | <mark style="background: #FFB8EBA6;">El [RFC 9112 §2.2](https://www.rfc-editor.org/rfc/rfc9112#section-2.2) permite reconocer un **LF solo** como terminador</mark>; muchos filtros solo buscan la pareja |
+| `%0d` a secas | Simétrico, en parsers que aceptan CR |
+| `%250d%250a` | **Doble decodificación**: el filtro ve `%0d%0a` (inofensivo para él) y un componente posterior lo decodifica otra vez |
+| `%E5%98%8D%E5%98%8A` | **Truncamiento `char`→`byte`**: son U+560D (嘍) y U+560A (嘊), cuyos bytes bajos son `0x0D` y `0x0A`. Un cast `(byte)` en Java y stacks similares los convierte en un CRLF real. <mark style="background: #FF5582A6;">El orden importa: CR antes que LF</mark> |
+| `%23%0d%0a` | Un `#` delante, por si el filtro corta en el fragmento |
 
-> [!warning] Estado moderno: más difícil, no muerto
-> Los servidores y frameworks modernos suelen **rechazar** `CR`/`LF` crudos en cabeceras, así que el CRLF "clásico" en respuestas está mitigado en muchos stacks. Pero sigue vivo en: cabeceras `Location` de redirects, `Set-Cookie`, cabeceras generadas por **proxies inversos** mal configurados, y — el más relevante hoy — como pieza del [[06 - Introducción a HTTP Request Smuggling|request smuggling]], donde inyectar `\r\n` en el sitio justo desincroniza proxy y servidor. En bug bounty, CRLF suele encadenarse (open redirect, cache poisoning, smuggling) más que explotarse solo.
+El catálogo completo, con el mecanismo de cada ofuscación, está en [[23 - Evasión de WAF y filtros en ataques HTTP]].
+
+## La técnica que vale más que buscar reflejos
+
+Buscar que `Injected-Header: true` aparezca en la respuesta exige que la app te devuelva algo. Hay un método mejor y aplicable a ciegas: <mark style="background: #ADCCFFA6;">inyectar algo cuyo efecto en el parser sea un **código de estado predecible**</mark>.
+
+| Lo que inyectas | Respuesta esperada si el CRLF llegó |
+| - | - |
+| Una request line con `HTTP/13.37` | `505 Version Not Supported` |
+| `Transfer-Encoding: x` | `501 Not Implemented` |
+| `Expect: 100-continue` | `100 Continue` |
+| Un `Content-Length: X` inválido | `400 Bad Request` |
+
+Es la técnica central de la investigación de 2026 y está desarrollada en [[20 - CRLF-Powered Desync - de header injection a desync]].
+
+> [!warning]+ Errata de encuadre: el CRLF **no** es de severidad baja
+> El material de HTB (y la mayoría de guías anteriores a 2026) cierra este bloque diciendo que el CRLF "clásico" está mitigado y que en bug bounty <mark style="background: #FFB8EBA6;">"suele encadenarse más que explotarse solo"</mark>. En agosto de 2026 eso dejó de ser cierto.
+>
+> Lo que cambió: no se trata de inyectar en la respuesta que **tú** recibes, sino en la petición que el proxy reenvía **upstream**. Un `%0d%0a` en la URL contra un Nginx con `proxy_pass http://backend$uri;` es un <mark style="background: #FFB86CA6;">desync completo</mark> — porque Nginx **decodifica** `$uri` al interpolarlo. Recompensas publicadas: hasta **$20.000**. <mark style="background: #FF5582A6;">Si buscas impacto real, el destino de este bloque es [[20 - CRLF-Powered Desync - de header injection a desync]]</mark>.
+>
+> Dónde sigue vivo el CRLF "clásico", además: cabeceras `Location` de redirects, `Set-Cookie` (→ **cookie tossing**), cabeceras generadas por proxies inversos mal configurados, y como pieza del [[06 - Introducción a HTTP Request Smuggling|request smuggling]].
 
 Las siguientes notas desarrollan cada contexto: [[02 - Log Injection|logs]], [[03 - HTTP Response Splitting|response splitting]] y [[04 - SMTP Header Injection|SMTP]].
 

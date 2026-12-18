@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - TLS
 Descripción: "Los ataques anteriores atacaban el padding de la criptografía simétrica (CBC)"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[04 - POODLE y BEAST]]"
 Nota siguiente: "[[06 - Ataques de compresión (CRIME y BREACH)]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
@@ -24,7 +24,7 @@ Cumplido esto, se filtra el `premaster secret` → la clave de sesión → desci
 
 # Ataque DROWN
 
-**DROWN** (*Decrypting RSA with Obsolete and Weakened eNcryption*, 2016) es un Bleichenbacher que explota **SSL 2.0**. El atacante intercepta muchas conexiones y ejecuta el Bleichenbacher contra un servidor SSL 2.0, que usa <mark style="background: #FFB8EBA6;">cifradores `export` deliberadamente débiles</mark> (herencia de las regulaciones de exportación de EE.UU. de los 90). El hardware moderno rompe esa cripto sin esfuerzo, y bugs de OpenSSL viejo lo aceleran.
+**DROWN** (*Decrypting RSA with Obsolete and Weakened eNcryption*, 2016, `CVE-2016-0800`) es un Bleichenbacher que explota **SSL 2.0**. El atacante intercepta muchas conexiones y ejecuta el Bleichenbacher contra un servidor SSL 2.0, que usa <mark style="background: #FFB8EBA6;">cifradores `export` deliberadamente débiles</mark> (herencia de las regulaciones de exportación de EE.UU. de los 90). El hardware moderno rompe esa cripto sin esfuerzo, y bugs de OpenSSL viejo lo aceleran.
 
 > [!important] El giro cross-protocol de DROWN
 > Lo peligroso de DROWN es que el servidor SSL 2.0 vulnerable **no tiene por qué ser el mismo** que quieres atacar: basta con que **comparta la clave/certificado RSA**. Un servidor de correo con SSL 2.0 activo puede servir para descifrar el tráfico TLS moderno de la web que reutiliza esa clave. En 2016, <mark style="background: #FFB86CA6;">~33% de los servidores HTTPS eran vulnerables</mark>. La variante *Special DROWN* (CVE-2016-0703) con OpenSSL buggy era aún más rápida.

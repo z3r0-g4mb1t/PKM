@@ -6,7 +6,7 @@ tags:
   - Introduccion
   - Tipo/Introduccion
 Descripción: "Broken Authentication cubrió los ataques 'básicos' a un login: fuerza bruta, bypass, sesión"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa:
 Nota siguiente: "[[01 - Introducción a JWT]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -44,11 +44,29 @@ La distinción importa más aquí que en ningún sitio, porque estos frameworks 
 | [[07 - Introducción a OAuth 2.0\|OAuth 2.0]] | Protocolo de **autorización** delegada | "Entrar con Google", acceso de apps a APIs sin compartir contraseña |
 | [[11 - Introducción a SAML\|SAML]] | Estándar XML de SSO entre IdP y SP | SSO empresarial (federación) |
 
-- <mark style="background: #FFB8EBA6;">`JWT`</mark> no es en sí un mecanismo de login: es un **formato** de token. Su atractivo es ser stateless — el servidor confía en los `claims` firmados sin consultar una base de datos. Si la firma se rompe o se elude, se forjan identidades.
-- <mark style="background: #FFB8EBA6;">`OAuth`</mark> es **autorización delegada**: permite que una app de terceros acceda a tus recursos en otro servicio sin darle tu contraseña. Es el motor del "Login with...". Se abusa robando tokens de acceso y rompiendo su protección CSRF.
-- <mark style="background: #FFB8EBA6;">`SAML`</mark> es SSO empresarial sobre XML firmado. Sus ataques explotan la complejidad del procesamiento de firmas XML (exclusión y wrapping).
+La confusión más extendida es tratar OAuth como un protocolo de autenticación. <mark style="background: #FFB8EBA6;">No lo es: OAuth 2.0 autoriza el acceso de una aplicación a un recurso, y no define cómo averiguar **quién** es el usuario</mark>. Esa pieza la añade OIDC encima, con el `id_token`. Las implementaciones que usan OAuth a secas como login —tomando el `access_token` y preguntando "¿de quién es?" a una API de perfil— son precisamente las que caen a la [[16 - Ataques a OpenID Connect y OAuth moderno|confusión de audiencia]], porque un `access_token` no dice para qué cliente se emitió a menos que alguien lo compruebe.
 
-Los tres comparten un patrón de fallo: <mark style="background: #FFB86CA6;">confían en datos firmados, y la seguridad colapsa cuando la **verificación de la firma** es débil, opcional o eludible.</mark> Ese es el hilo conductor de todo el sub-tema, empezando por la pieza común: el [[01 - Introducción a JWT|JWT]].
+# Reconocerlos en el tráfico
+
+Antes de atacar hay que saber qué tienes delante, y los tres dejan huellas inconfundibles. <mark style="background: #ADCCFFA6;">Esta es la primera lectura de cualquier auditoría de autenticación: cinco minutos con el proxy y sabes qué notas de este sub-tema aplican</mark>.
+
+| Lo que ves | Qué es | Por dónde seguir |
+| - | - | - |
+| Una cadena `eyJ…` con **dos puntos** | JWT. El primer segmento decodifica a `{"alg":…,"typ":"JWT"}` | [[01 - Introducción a JWT\|01]] → `02`–`06`, `17` |
+| Un parámetro `SAMLResponse` en un `POST`, Base64 de XML | SAML | [[11 - Introducción a SAML\|11]] → `12`–`14` |
+| Redirecciones con `client_id`, `redirect_uri`, `response_type`, `state` | OAuth 2.0 u OIDC | [[07 - Introducción a OAuth 2.0\|07]] → `08`–`10`, `15`, `16` |
+| Un `scope` que incluye `openid` | <mark style="background: #FFB86CA6;">OIDC, no OAuth a secas</mark>: hay un `id_token` con identidad firmada | [[15 - OpenID Connect (OIDC) - de OAuth a la identidad federada\|15]], `16` |
+| `Authorization: DPoP …` en vez de `Bearer` | Tokens *sender-constrained* | [[18 - Gestión de sesión y cookies modernas\|18]] |
+| Un `POST` con `assertion` y `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` | Puente JWT→OAuth | `06` y `07` |
+| Una cookie opaca sin estructura | Sesión clásica con estado en servidor | [[10 - Ataques a tokens de sesión\|área fundacional]] |
+
+Dos atajos que ahorran tiempo:
+
+- **`/.well-known/openid-configuration`** es el documento de descubrimiento. Si responde, el objetivo habla OIDC y ese JSON te entrega los endpoints, los algoritmos aceptados (`id_token_signing_alg_values_supported`), los flujos permitidos (`response_types_supported`) y la URL del JWKS. <mark style="background: #FF5582A6;">Es el mejor único punto de partida del sub-tema</mark>: media auditoría de OIDC sale de leer ese fichero con atención.
+- **El metadata del SP/IdP en SAML** (`/metadata`, `/saml/metadata`, `/simplesaml/module.php/saml/sp/metadata.php`) revela qué certificado espera el SP, si exige firma y qué *bindings* acepta.
+
+> [!warning]+ Convivencia: lo normal es encontrar varios a la vez
+> Una aplicación empresarial típica usa **SAML** para el SSO corporativo, **OIDC** para el login social, y un **JWT** propio como sesión interna una vez autenticado. <mark style="background: #8000E1A6;">Cada frontera entre dos de ellos es una traducción de identidad, y las traducciones son donde se pierden las validaciones</mark>: el `aud` que el IdP puso y el consumidor no comprueba, el `NameID` de SAML que se convierte en un claim de JWT sin verificar unicidad, el rol que viaja en un atributo y se copia al token interno. Mapea las tres capas antes de atacar una.
 
 > [!info]+ Fuentes
 > - [RFC 7519 — JWT](https://datatracker.ietf.org/doc/html/rfc7519) · [RFC 6749 — OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) · [SAML (OASIS)](https://wiki.oasis-open.org/security/FrontPage)

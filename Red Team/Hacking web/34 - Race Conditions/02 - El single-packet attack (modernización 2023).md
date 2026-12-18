@@ -46,4 +46,6 @@ Como todas las peticiones se completan en **ese** paquete, el orden y el timing 
 - **WebSocket Turbo Intruder** (PortSwigger, 2025): lleva la carrera al protocolo **WebSocket**, superficie que ni 2019 ni 2023 cubrían.
 - **El flujo de subida de ficheros** es una de las ventanas TOCTOU más explotables que quedan: el fichero se escribe, se valida y se borra en tres pasos separados, y el `single-packet attack` cabe justo en medio ([[09 - Nombre de fichero y race conditions|race conditions en file upload]]).
 
+- **HTTP/3** (2026): dos técnicas de agrupación que **superan** al single-packet attack — el *single datagram attack* y la orquestación server-side vía *blocked streams* de QPACK, donde <mark style="background: #FF5582A6;">es el propio servidor quien agrupa y libera las peticiones por ti</mark>. Son las que alcanzan ventanas demasiado estrechas para HTTP/2: [[05 - Race conditions sobre HTTP-3]].
+
 La herramienta que implementa todo esto (Turbo Intruder, Burp Repeater paralelo), cómo lo detecta un defensor y cómo se previene, en la [[03 - Detección, prevención y arsenal de Race Conditions|nota siguiente]].

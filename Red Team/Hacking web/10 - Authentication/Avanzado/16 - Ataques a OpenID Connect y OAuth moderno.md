@@ -47,7 +47,7 @@ El robo del `code`/token vía `redirect_uri` + open redirect es una de las caden
 
 # OAuth 2.1 — la línea base moderna
 
-OAuth 2.1 (Internet-Draft `draft-ietf-oauth-v2-1`, aún no RFC a finales de 2026, camino a IESG) **consolida las *best practices*** y convierte en obligatorio lo que antes era recomendación:
+OAuth 2.1 (`draft-ietf-oauth-v2-1`, **revisión 18** a 11 de diciembre de 2026, con revisión temprana del HTTP directorate ese mismo mes y <mark style="background: #FFB8EBA6;">todavía sin número de RFC</mark>) **consolida las *best practices*** y convierte en obligatorio lo que antes era recomendación:
 
 - <mark style="background: #ADCCFFA6;">PKCE **obligatorio para todos** los clientes</mark>, públicos y confidenciales.
 - **Exact string matching** del `redirect_uri` (se acabó el matching laxo).

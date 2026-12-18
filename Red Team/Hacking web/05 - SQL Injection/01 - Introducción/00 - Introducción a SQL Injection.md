@@ -64,18 +64,18 @@ La comilla rompe el `LIKE`, y `DROP TABLE users` se ejecuta como sentencia propi
 
 La taxonomía habitual ("in-band, blind, out-of-band") mezcla dos preguntas distintas. Separarlas evita confusiones que luego cuestan horas de explotación:
 
-| Eje | Pregunta | Valores |
-| - | - | - |
-| **Canal de salida** | ¿Por dónde me vuelve el dato? | In-band (`UNION`, error) · Blind (booleano, tiempo) · Out-of-band (DNS, HTTP) |
-| **Momento de ejecución** | ¿El payload detona en mi petición o en otra posterior? | Primer orden · [[07 - SQL Injection de segundo orden\|Segundo orden]] |
+| **Eje**                | **Pregunta**                                           | **Valores**                                                                   |
+| ---------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| *Canal de salida*      | ¿Por dónde me vuelve el dato?                          | In-band (`UNION`, error) · Blind (booleano, tiempo) · Out-of-band (DNS, HTTP) |
+| *Momento de ejecución* | ¿El payload detona en mi petición o en otra posterior? | Primer orden · [[07 - SQL Injection de segundo orden\|Segundo orden]]         |
 
 Son **ortogonales**: existe la segundo-orden a ciegas por tiempo igual que la de primer orden con `UNION` visible. Confundirlos es el motivo por el que muchos escáneres no encuentran la segundo-orden: prueban los canales de salida, pero solo observan la respuesta **inmediata**.
 
-![Matriz de tipos de SQL injection: In-band (Union-based, Error-based), Blind (Boolean-based, Time-based) y Out-of-band.](03 - Archivos/Images/Web-Pentesting/SQL-Injection/types_of_sqli.jpg)
+![[types_of_sqli.jpg]]
 
 Sobre el eje del canal de salida:
 
-- **In-band**: la salida aparece en la misma respuesta. Dos variantes: <mark style="background: #ADCCFFA6;">`Union Based`</mark> (se usa `UNION` para dirigir el resultado a columnas visibles) y `Error Based` (se provoca un error de conversión o de XPath que arrastra el dato al mensaje).
+- **In-band**: la salida aparece en la misma respuesta. Dos variantes: `Union Based` (se usa `UNION` para dirigir el resultado a columnas visibles) y `Error Based` (se provoca un error de conversión o de [[XPath Injection.base|Xpath]] que arrastra el dato al mensaje).
 - **Blind**: no hay salida directa; se infiere dato a dato con un **oráculo** binario. `Boolean Based` (una condición decide si la página responde de una u otra forma), `Time Based` (una condición introduce un retardo) y el canal que HTB omite, el **error condicional** (la condición decide si hay error o no).
 - **Out-of-band (OOB)**: sin acceso a la salida ni al tiempo, se obliga al servidor a conectar con un dominio que controlamos. Es el único canal que delata una inyección totalmente muda.
 
@@ -89,7 +89,7 @@ Dos referencias que se citan a la vez y apuntan en direcciones opuestas:
 - En el **OWASP Top 10:2025** (publicado en noviembre de 2025) la categoría *Injection* **baja a la quinta posición**, `A05:2025`. Es la primera vez en la historia de la lista que sale del top 3. Arriba quedan Broken Access Control (#1), Security Misconfiguration (#2) y la nueva Software Supply Chain Failures (#3).
 - En el **CWE Top 25 de 2025**, `CWE-89` (SQL Injection) **sube al puesto 2**, desde el 3 que ocupaba en 2024.
 
-<mark style="background: #8000E1A6;">No es una contradicción: miden cosas distintas</mark>. El OWASP Top 10 se construye sobre la **tasa de incidencia** en aplicaciones escaneadas —y ahí los frameworks modernos, que parametrizan por defecto, han hecho su trabajo—. El CWE Top 25 se construye sobre **CVE reales y su presencia en el catálogo KEV** de CISA, es decir, sobre vulnerabilidades explotadas de verdad en productos concretos. <mark style="background: #FF5582A6;">La lectura conjunta es la que importa para un pentester: la SQLi es menos frecuente por aplicación, pero cuando aparece se explota y se arma antes que casi cualquier otra cosa</mark>.
+No es una contradicción: <mark style="background: #FFB86CA6;">miden cosas distintas</mark>. El OWASP Top 10 se construye sobre la **tasa de incidencia** en aplicaciones escaneadas —y ahí los frameworks modernos, que parametrizan por defecto, han hecho su trabajo—. El CWE Top 25 se construye sobre **CVE reales y su presencia en el catálogo KEV** de CISA, es decir, sobre vulnerabilidades explotadas de verdad en productos concretos. <mark style="background: #FF5582A6;">La lectura conjunta es la que importa para un pentester: la SQLi es menos frecuente por aplicación, pero cuando aparece se explota y se arma antes que casi cualquier otra cosa</mark>.
 
 # Dónde sobrevive SQLi hoy
 

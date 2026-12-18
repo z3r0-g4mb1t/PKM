@@ -4,7 +4,7 @@ tags:
   - Server-Side/Prototype-Pollution
   - Pentesting/Explotacion
 Descripción: "Contaminar Object.prototype es medio camino"
-Fecha de actualización: 2026-07-17
+Fecha de actualización: 2026-12-17
 Nota previa: "[[01 - Prototype Pollution server-side]]"
 Nota siguiente: "[[03 - Detección, herramientas y prevención]]"
 Area: "[[Prototype Pollution.base|Prototype Pollution]]"
@@ -84,6 +84,18 @@ Pug compila la plantilla a una **función JavaScript** a partir de un AST; al co
 ```
 
 `Handlebars`, `lodash.template` (vía `sourceURL`) y otros tienen gadgets equivalentes; <mark style="background: #FFB8EBA6;">el gadget concreto depende de la versión exacta de la librería</mark>.
+
+# Gadget en el filtro de consulta: contaminación → NoSQL injection
+
+Un gadget que no aparece en los catálogos de RCE y que es muy rentable en un stack Node + MongoDB. Los filtros de consulta se construyen como objetos literales, y <mark style="background: #ADCCFFA6;">un objeto literal hereda de `Object.prototype`</mark>, así que una propiedad contaminada aparece como clave del filtro:
+
+```json
+{"__proto__":{"$ne":null}}
+```
+
+Después de eso, un login perfectamente limpio (`{"email":"a@b.c","password":"loquesea"}`) se convierte, desde el punto de vista del driver, en un filtro que casa con cualquier documento.
+
+<mark style="background: #FF5582A6;">Es la evasión definitiva de cualquier sanitizador de entrada</mark>: la petición de ataque no contiene ningún operador, así que ni un filtro de claves con `$` ni un WAF por firmas ven nada. También sortea `express-mongo-sanitize`, que solo recorre las propiedades **propias** de `req.body`. El detalle, con el sink exacto y las defensas que sí cortan la cadena (`Object.create(null)` al construir el filtro), en [[08 - NoSQLi en Mongoose y el stack Node]] y [[14 - Evasión de filtros y WAF en NoSQL]].
 
 > [!warning]+ El gadget vive en las dependencias, no en tu endpoint
 > La contaminación y el sink suelen estar en **sitios distintos**: contaminas en un `POST /api/update` que hace `merge`, y el gadget dispara en un render de plantilla o un `child_process` de otra parte de la app —o de una dependencia transitiva—. Por eso la detección OAST de `child_process` es tan valiosa: revela sinks que no ves en el código que tocas. Es el mismo principio *out-of-band* que en [[03 - Explotación de SSRF|SSRF ciego]] o [[18 - Exfiltración de datos ciega (OOB)|XXE OOB]].

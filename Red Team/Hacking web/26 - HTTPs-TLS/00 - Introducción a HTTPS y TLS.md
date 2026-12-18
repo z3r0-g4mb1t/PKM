@@ -5,7 +5,7 @@ tags:
   - TLS
   - Tipo/Introduccion
 Descripción: "Este módulo ataca la criptografía de transporte, no la lógica de la aplicación"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: ""
 Nota siguiente: "[[01 - Infraestructura de Clave Pública (PKI)]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
@@ -55,7 +55,15 @@ Los ataques se agrupan en tres familias, más las misconfiguraciones:
 - **[[06 - Ataques de compresión (CRIME y BREACH)|Compresión]]**: comprimir antes de cifrar filtra información por el **tamaño** del cifrado, recuperando secretos como cookies de sesión o tokens `CSRF`. Casos: `CRIME` y `BREACH`.
 - **Misc. y misconfiguraciones**: [[07 - Heartbleed|Heartbleed]] (fuga de memoria en OpenSSL), [[08 - SSL Stripping|SSL Stripping]], [[10 - Downgrade Attacks|Downgrade]], y [[09 - Primitivas criptográficas inseguras|primitivas débiles]].
 
-El módulo cierra con [[11 - Detección, testeo y hardening de TLS]], la nota operativa: cómo auditar todo lo anterior con herramientas reales y qué configuración considerar segura.
+El material de HTB cierra con [[11 - Detección, testeo y hardening de TLS]], la nota operativa: cómo auditar todo lo anterior con herramientas reales y qué configuración considerar segura.
+
+Y dos notas más, net-new, porque <mark style="background: #ADCCFFA6;">TLS 1.3 no fue el final de la historia</mark>:
+
+- **[[12 - Encrypted ClientHello (ECH)|ECH]]** — el `ClientHello` deja de ir en claro (RFC 9849, marzo de 2026). Mata el recon por SNI y rompe cualquier control que filtre por nombre de servidor.
+- **[[13 - TLS post-cuántico|Post-cuántico]]** — `X25519MLKEM768` ya protege la mayoría del tráfico de navegador, pero solo el intercambio de claves: la autenticación sigue siendo clásica.
+
+> [!warning] El tercer frente, fuera de este bloque
+> TLS 1.3 también dejó de ser *una capa sobre TCP*: dentro de **QUIC** el handshake viaja en frames del propio transporte. Ninguna de las herramientas de este módulo lo audita. Ver [[07 - Detección, herramientas y hardening de HTTP-3]] y [[HTTP3 (QUIC)]].
 
 > [!info] Prerrequisitos conceptuales
 > Antes de los ataques conviene tener claros dos cimientos: la [[01 - Infraestructura de Clave Pública (PKI)|PKI]] (certificados, CAs, cadena de confianza) y el [[02 - Handshake TLS 1.2 y 1.3|handshake]] (dónde y cómo se negocia la cripto). Casi todos los vectores atacan un paso concreto de esa negociación o un fallo en la validación del certificado.

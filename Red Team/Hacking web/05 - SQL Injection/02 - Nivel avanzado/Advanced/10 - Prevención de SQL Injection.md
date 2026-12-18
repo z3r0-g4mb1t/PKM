@@ -5,7 +5,7 @@ tags:
   - Seguridad/Prevencion-Vulnerabilidad
   - Tipo/Defensa
 Descripción: "Parametrizar y lo que parametrizar no cubre: listas blancas para identificadores, el PreparedStatement que no protege y el endurecimiento del propio PostgreSQL"
-Fecha de actualización: 2026-12-14
+Fecha de actualización: 2026-12-17
 Nota previa: "[[09 - PostgreSQL ejecución de comandos]]"
 Nota siguiente: "[[11 - Inyección en ORMs]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
@@ -115,6 +115,9 @@ El `search_path` fijo cierra una clase de ataque distinta: sin él, un usuario c
 > El cierre conceptual: <mark style="background: #8000E1A6;">la SQLi nace de mezclar código y datos; parametrizar los separa y la elimina</mark>. Todo lo demás reduce el impacto cuando algo se escapa, pero no sustituye a la parametrización. En 2026, la SQLi que el pentester encuentra vive justo en los huecos donde no se pudo parametrizar: identificadores como `ORDER BY`, [[07 - SQL Injection de segundo orden|datos releídos de la BD]], `${}` de MyBatis, y APIs con entrada por rutas inesperadas.
 
 Con esto se completa el recorrido clásico, de los [[00 - Introducción a SQL Injection|fundamentos]] a la explotación avanzada en tres motores. Y la defensa más extendida hoy —el ORM, que parametriza por defecto— tiene sus propios huecos: [[11 - Inyección en ORMs]].
+
+> [!important]+ Nada de esto se traslada tal cual a NoSQL
+> <mark style="background: #FFB8EBA6;">La parametrización, que es la defensa central de esta nota, **no existe en MongoDB**</mark> — y no puede existir, porque la consulta no es una cadena con huecos sino un documento estructurado. Allí la raíz es la confusión de tipos, y la defensa equivalente es tipar la entrada más una allow-list recursiva de operadores: [[17 - Prevención de NoSQL injection]].
 
 > [!info]+ Fuentes
 > - [OWASP — SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) (parametrización, listas blancas para identificadores, por qué los procedimientos almacenados no son automáticamente seguros) y [OWASP ASVS v5 — V5 Validation, Sanitization and Encoding](https://owasp.org/www-project-application-security-verification-standard/).

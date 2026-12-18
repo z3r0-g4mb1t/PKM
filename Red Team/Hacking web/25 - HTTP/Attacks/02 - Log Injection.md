@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/CRLF
 Descripción: "Las aplicaciones registran detalles de cada petición (IP, ruta, parámetros) para depurar y para análisis de incidentes; un WAF además loguea lo que considera sospechoso"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[01 - Introducción a CRLF Injection]]"
 Nota siguiente: "[[03 - HTTP Response Splitting]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
@@ -30,8 +30,11 @@ Si en `/log.php` aparecen `test1` y `test2` en **líneas separadas**, el salto d
 **Log forging.** Inyectar una línea completa falsa que parezca de otro usuario:
 
 ```http
-message=test1';%0a%0dMalicious+message+from+admin+(127.0.0.1):+'+OR+1=1+--+-
+message=test1';%0d%0aMalicious+message+from+admin+(127.0.0.1):+'+OR+1=1+--+-
 ```
+
+> [!warning]+ `%0d%0a`, no `%0a%0d`
+> El material original de HTB trae este payload con el orden **invertido** (`%0a%0d`, LF seguido de CR). La secuencia correcta de fin de línea es `\r\n` = <mark style="background: #FF5582A6;">**`%0d%0a`**</mark>. El payload invertido *suele* funcionar igualmente —el LF ya provoca el salto de línea y el CR queda como byte residual al principio de la línea nueva—, pero produce una entrada con un carácter espurio y falla en cualquier consumidor que exija la pareja completa. En [[03 - HTTP Response Splitting|response splitting]], donde el parser **sí** exige `\r\n`, el orden invertido no funciona. Escribe siempre `%0d%0a`.
 
 Esto inserta una entrada que aparenta que **el admin** intentó un SQLi. <mark style="background: #FFB86CA6;">Invalida el log entero</mark>: descubierta la inyección, los administradores no pueden saber qué entradas son reales y cuáles forjadas — un problema de trazabilidad y anti-forense.
 

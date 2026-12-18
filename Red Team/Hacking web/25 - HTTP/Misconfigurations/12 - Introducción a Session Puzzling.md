@@ -5,7 +5,7 @@ tags:
   - HTTP/Session-Puzzling
   - Tipo/Introduccion
 Descripción: "Las sesiones dan contexto a un protocolo que no lo tiene"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[11 - Detección, herramientas y prevención de Host Header Attacks]]"
 Nota siguiente: "[[13 - Session IDs débiles]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -15,7 +15,7 @@ Las sesiones dan **contexto** a un protocolo que no lo tiene. Robar o corromper 
 
 # HTTP es stateless; las sesiones lo arreglan
 
-La [RFC 7230](https://www.rfc-editor.org/rfc/rfc7230) dice que <mark style="background: #ADCCFFA6;">cada petición HTTP se entiende **en aislamiento**</mark>, independiente de las demás. En una tienda online, "añadir al carrito" y "pagar" son peticiones separadas; lo que las cose es la **sesión**: un identificador (cookie) más las **variables de sesión** asociadas en el servidor. (`TCP`, en cambio, sí es stateful: su número de secuencia ata los paquetes.)
+El [RFC 9110 §3.3](https://www.rfc-editor.org/rfc/rfc9110#section-3.3) —que sustituyó al 7230, citado todavía por casi todo el material— establece que <mark style="background: #ADCCFFA6;">cada petición HTTP se entiende **en aislamiento**</mark>, independiente de las demás. En una tienda online, "añadir al carrito" y "pagar" son peticiones separadas; lo que las cose es la **sesión**: un identificador (cookie) más las **variables de sesión** asociadas en el servidor. (`TCP`, en cambio, sí es stateful: su número de secuencia ata los paquetes.)
 
 # Tokens stateful vs stateless
 

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/Session-Puzzling
 Descripción: "Aunque las variables de sesión se manejen bien, si el propio session ID es débil el atacante puede adivinar o forzar la sesión de otro usuario y secuestrar su cuenta"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[12 - Introducción a Session Puzzling]]"
 Nota siguiente: "[[14 - Variables de sesión compartidas - bypass de autenticación]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -25,7 +25,20 @@ $ ffuf -u http://target/profile.php -b 'sessionID=FUZZ' -w wordlist.txt -fc 302 
 a7sh   [Status: 200, Size: 2262]   ← sesión válida de otro usuario → secuestro
 ```
 
-El ID `a7sh` pertenece a un usuario logueado (el admin); poniéndolo como cookie en Burp, <mark style="background: #FFB86CA6;">tomas su sesión</mark>. Con 36^4 ≈ 1.7M combinaciones, es cuestión de minutos.
+El ID `a7sh` pertenece a un usuario logueado (el admin); poniéndolo como cookie en Burp, <mark style="background: #FFB86CA6;">tomas su sesión</mark>. Con 36⁴ = 1.679.616 combinaciones, es cuestión de minutos.
+
+> [!danger]+ El cálculo de "forzable" ha cambiado, y mucho
+> La regla heredada es que un espacio de clave grande hace inviable la fuerza bruta. <mark style="background: #FF5582A6;">Esa intuición está calibrada para ~100 peticiones por segundo, y hoy el techo es otro</mark>:
+>
+> | Técnica | Throughput medido | 36⁴ (1,7 M) tarda |
+> | - | - | - |
+> | Fuerza bruta "normal" (~100 rps) | 100/s | ~4,7 horas |
+> | Turbo Intruder sobre HTTP/1.1 | ~30.000/s | **~56 segundos** |
+> | Turbo Intruder con el motor HTTP/3 | ~100.000/s desde un portátil | <mark style="background: #FFB86CA6;">**~17 segundos**</mark> |
+>
+> Consecuencia práctica para el informe: un session ID de 6 caracteres alfanuméricos (36⁶ ≈ 2.176 millones) seguía considerándose "suficiente" en muchas auditorías; a 100.000 rps son ~6 horas. <mark style="background: #8000E1A6;">El umbral de los 128 bits de OWASP no es conservadurismo: es el único margen que aguanta</mark>. Ver [[05 - Race conditions sobre HTTP-3|el motor HTTP/3 de Turbo Intruder]] y el truco de respuesta mínima (`HEAD` o `Range: bytes=-1`) que multiplica el ritmo.
+>
+> Y el reverso ético: a ese ritmo **tiras el servicio**. Para demostrar un ID débil en bug bounty no hace falta recorrer el espacio entero — basta con medir la entropía con Sequencer y mostrar unas pocas colisiones. Reporta el cálculo, no el barrido.
 
 # Aleatoriedad insuficiente → entropía baja
 

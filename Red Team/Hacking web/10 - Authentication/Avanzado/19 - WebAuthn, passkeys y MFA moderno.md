@@ -5,9 +5,9 @@ tags:
   - Authentication
   - WebAuthn
 Descripción: "Por qué WebAuthn/passkeys matan el phishing de credenciales y dónde se desplaza entonces el ataque: validación de origin, downgrade al factor débil y recuperación de cuenta"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-17
 Nota previa: "[[18 - Gestión de sesión y cookies modernas]]"
-Nota siguiente: ""
+Nota siguiente:
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
 
@@ -43,11 +43,56 @@ graph TD
     REG --> ATO
 ```
 
+# Cómo se prueba de verdad la validación del servidor
+
+El punto 4 de la lista anterior es el único ataque *criptográfico* viable, y merece el detalle concreto, porque en Burp una aserción WebAuthn parece una masa de Base64 inmanipulable. No lo es: <mark style="background: #ADCCFFA6;">la respuesta que el navegador envía al servidor son cuatro campos, y tres de ellos se pueden modificar sin tocar la firma</mark>.
+
+```json
+{
+  "id": "…",
+  "rawId": "…",
+  "type": "public-key",
+  "response": {
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoi…",
+    "authenticatorData": "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAQ",
+    "signature": "MEUCIQ…"
+  }
+}
+```
+
+El `clientDataJSON` es **Base64URL de un JSON en claro** que el servidor debe validar. Decodificado:
+
+```json
+{"type":"webauthn.get","challenge":"<el que emitió el servidor>","origin":"https://app.htb","crossOrigin":false}
+```
+
+La firma cubre `authenticatorData` concatenado con el **hash** de `clientDataJSON`, así que modificar el `clientDataJSON` invalida la firma. <mark style="background: #FFB86CA6;">Pero eso solo importa si el servidor **verifica** la firma</mark>, y la prueba consiste precisamente en averiguar si lo hace:
+
+| Manipulación | Qué fallo revela |
+| - | - |
+| Cambiar `"origin"` a `https://evil.htb` y dejar la firma intacta | <mark style="background: #FF5582A6;">Si autentica, el servidor no verifica la firma o no valida el origin: phishing reintroducido</mark> |
+| Cambiar `"type"` de `webauthn.get` a `webauthn.create` | Confusión entre ceremonia de registro y de autenticación |
+| Reenviar una aserción **completa y válida** por segunda vez | Falta de anti-replay: el `challenge` no se invalida tras usarse |
+| Usar un `challenge` de una sesión anterior | El servidor no ata el challenge a la sesión |
+| Poner el contador de firmas a un valor **menor** que el anterior | No se detecta clonación del autenticador |
+| Cambiar el `id`/`rawId` por el de **otra** cuenta conservando la firma | <mark style="background: #8000E1A6;">El servidor no comprueba que la credencial pertenezca al usuario que dice ser</mark> |
+
+La última fila es el fallo más grave y el menos intuitivo: si el servidor localiza la clave pública **por el `id` que viene en la petición** y luego verifica la firma contra ella, la verificación siempre cuadra —porque es tu propia credencial— y el servidor te autentica como el usuario que tú indiques en otro campo. Es un fallo de **atadura**, no de criptografía, y es el mismo error conceptual que el [[12 - Ataque de exclusión de firma SAML#La variante hermana: sustituir el certificado|certificado adjunto en SAML]].
+
+## El alcance del `rpId`
+
+Un detalle con consecuencias que casi nadie prueba. El `rpId` puede ser el dominio exacto o **cualquier sufijo registrable** del origin: una credencial creada por `app.empresa.htb` con `rpId: "empresa.htb"` es válida para **todos** los subdominios.
+
+<mark style="background: #FFB8EBA6;">Eso convierte un subdominio comprometido en un problema de toda la organización</mark>: si `blog.empresa.htb` tiene un XSS y el `rpId` está puesto en el dominio padre, desde ahí se puede invocar `navigator.credentials.get()` con ese `rpId` y obtener una aserción que `app.empresa.htb` acepta. La recomendación para el informe es fijar el `rpId` al host más específico que la aplicación necesite, nunca al eTLD+1 por comodidad.
+
+> [!warning]+ Lo que no se puede probar desde fuera
+> La seguridad del autenticador —que la clave privada no salga del TPM o del Secure Enclave— no es auditable en una prueba web, y tampoco lo es la *attestation* si el servidor no la exige. <mark style="background: #FF5582A6;">No reportes "el autenticador podría estar comprometido" como hallazgo</mark>: no es demostrable y resta credibilidad al resto del informe. Lo auditable es exactamente lo de la tabla de arriba, más los caminos que rodean la passkey.
+
 # Qué reportar
 
 <mark style="background: #FF5582A6;">Con passkeys desplegadas, el hallazgo de alto valor casi nunca es la passkey: es el **camino que la evita**</mark> — un fallback phishable, una recuperación débil, o el registro de credencial sin step-up. Recomendar: exigir step-up para registrar/eliminar passkeys, endurecer (o eliminar) los fallbacks, y tratar la recuperación con el mismo rigor que el login.
 
 > [!info]+ Fuentes
-> - [W3C — Web Authentication Level 3 (spec)](https://www.w3.org/TR/webauthn-3/)
+> - [W3C — Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/): la regla del `rpId` como *"registrable domain suffix of or is equal to"* el dominio efectivo del origin es literal de la spec; la anatomía de `clientDataJSON` y los campos a validar, también
 > - [FIDO Alliance — Passkeys](https://fidoalliance.org/passkeys/)
 > - [OWASP — Authentication Cheat Sheet (MFA / recovery)](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)

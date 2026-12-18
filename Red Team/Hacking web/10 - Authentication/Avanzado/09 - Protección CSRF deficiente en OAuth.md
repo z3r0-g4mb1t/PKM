@@ -5,7 +5,7 @@ tags:
   - Authentication
   - OAuth
 Descripción: "El parámetro state es opcional en OAuth pero crítico: es el token anti-CSRF del flujo"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa: "[[08 - Robo de tokens de acceso OAuth]]"
 Nota siguiente: "[[10 - Vulnerabilidades adicionales y prevención OAuth]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -53,6 +53,11 @@ GET /client/callback?code=...&state=1337 HTTP/1.1
 
 > [!warning]+ Presente no basta: el state debe ser impredecible
 > <mark style="background: #FF5582A6;">Como cualquier token CSRF, la seguridad del `state` depende de que no se pueda adivinar.</mark> Si es un valor fijo, secuencial o derivado de algo conocido, el atacante lo replica en su request y la protección cae. Al auditar: comprueba que el `state` (1) existe, (2) se valida server-side contra la sesión, y (3) tiene entropía real. Un `state=1`, `state=true` o ausente es hallazgo.
+
+> [!warning]+ El `state` no cubre el ataque a la pantalla de consentimiento
+> <mark style="background: #8000E1A6;">El `state` protege el **callback**, no el **clic de autorización**</mark>. El [[08 - Clickjacking#DoubleClickjacking: el ataque que no usa iframe|DoubleClickjacking]] ataca justo la otra mitad: lleva a la víctima a `/oauth/authorize?client_id=ATACANTE&scope=...` en una ventana real y le roba el segundo clic de un doble clic, así que la autorización se concede de verdad —con un `state` perfectamente válido que genera el propio servidor—. No lo frenan `X-Frame-Options`, `CSP frame-ancestors` ni `SameSite`, porque no hay iframe ni petición cross-site.
+>
+> Al auditar un servidor de autorización, el `state` es la mitad de la lista: la otra es si la pantalla de consentimiento exige un gesto real (botón deshabilitado hasta `mousemove`/`keydown`) o reautenticación antes de conceder *scopes* sensibles.
 
 > [!info]+ Fuentes
 > - [PortSwigger — Flawed CSRF protection in OAuth](https://portswigger.net/web-security/oauth#flawed-csrf-protection)

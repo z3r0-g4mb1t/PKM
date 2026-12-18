@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Authentication
 Descripción: "Con un usuario válido confirmado, el login depende solo de la contraseña"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa: "[[01 - Enumeración de usuarios]]"
 Nota siguiente: "[[03 - Fuerza bruta de tokens de reset]]"
 Area: "[[Authentication.base|Authentication]]"
@@ -32,6 +32,25 @@ $ ffuf -w custom.txt -u http://target/index.php -X POST \
 
 <mark style="background: #FFB8EBA6;">Forzar un único usuario solo funciona si no hay lockout.</mark> Contra cualquier app con bloqueo de cuenta, este ataque se agota a los 3-5 intentos. Por eso el ataque real invierte el problema.
 
+# Qué política esperar en 2026
+
+Recortar la lista a la política solo funciona si sabes cuál es la política. Y la referencia cambió: <mark style="background: #ADCCFFA6;">**NIST SP 800-63B-4**, final en julio de 2025, invirtió casi todo lo que se enseñaba sobre contraseñas</mark>.
+
+| Requisito | SP 800-63B-4 (2025) | Lo que implica para el atacante |
+| - | - | - |
+| Longitud mínima | **15 caracteres** si la contraseña es factor único; 8 si va dentro de MFA | <mark style="background: #FF5582A6;">`rockyou` entero queda inservible contra un login conforme</mark>: casi ninguna de sus 14,3 M entradas llega a 15 |
+| Reglas de composición | `SHALL NOT` imponerlas (nada de "una mayúscula y un dígito") | Desaparece el filtro `awk` de arriba, y con él la mutación `Password1!` |
+| Rotación periódica | `SHALL NOT` exigirla; solo se fuerza el cambio ante **evidencia de compromiso** | Mueren los patrones estacionales tipo `Otoño2026!`, que existían *por* la rotación trimestral |
+| Lista de bloqueo | **Obligatoria** contra corpus de brechas, palabras de diccionario y el nombre del propio servicio | Las candidatas obvias del *spraying* están pre-bloqueadas |
+| Máximo y conjunto | `SHOULD` admitir ≥ 64 caracteres y Unicode, contando **cada code point como un carácter** | Las frases de paso largas son la norma esperada |
+
+> [!important]+ Qué significa esto en un test real
+> <mark style="background: #8000E1A6;">Una aplicación conforme a 800-63B-4 es prácticamente inmune a la fuerza bruta de contraseñas por diccionario</mark>, y eso **reorienta el test**: si el registro acepta `correcthorsebatterystaple` pero rechaza `Primavera2026!` por estar en la lista de bloqueo, la app está al día y el tiempo se invierte mejor en la lógica (reset, 2FA, sesión, perímetro) que en la contraseña.
+>
+> El valor del hallazgo se invierte igual: <mark style="background: #FFB86CA6;">lo reportable ya no es "la contraseña era débil", sino "la política permite contraseñas de 8 caracteres como factor único" o "no hay lista de bloqueo"</mark> — un `SHALL` incumplido de la publicación vigente, no una apreciación. Pruébalo registrando una cuenta con `password123`, con `123456789012345` (15 caracteres, trivial) y con el nombre del propio servicio: si alguna pasa, hay hallazgo.
+>
+> Y la implicación menos obvia: la mayoría del parque **no** es conforme. La política de los ejemplos de esta nota —10 caracteres con mezcla obligatoria— sigue siendo la que se encuentra, y es la que produce `Empresa2026!`, porque las reglas de composición empujan a los usuarios a patrones predecibles. Esa es la razón técnica por la que NIST las prohibió.
+
 # Password spraying: la técnica que sí funciona
 
 <mark style="background: #ADCCFFA6;">El `password spraying` prueba **pocas** contraseñas muy probables contra **muchos** usuarios</mark>, en vez de muchas contraseñas contra un usuario. Cada cuenta recibe 1-2 intentos → nunca dispara el lockout, mientras barres toda la organización.
@@ -58,4 +77,5 @@ La protección de todo esto (rate limiting, lockout) y cómo se evade, en [[05 -
 
 > [!info]+ Fuentes
 > - [PortSwigger — Password-based vulnerabilities](https://portswigger.net/web-security/authentication/password-based)
+> - [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) (final, julio 2025): los 15 caracteres para factor único, el `SHALL NOT` de composición y rotación, y la lista de bloqueo obligatoria son citas de la publicación; contexto del cambio en la [FAQ de implementación](https://pages.nist.gov/800-63-4-Implementation-Resources/faqs/index.html)
 > - [MITRE ATT&CK — Password Spraying (T1110.003)](https://attack.mitre.org/techniques/T1110/003/) · [Credential Stuffing (T1110.004)](https://attack.mitre.org/techniques/T1110/004/)

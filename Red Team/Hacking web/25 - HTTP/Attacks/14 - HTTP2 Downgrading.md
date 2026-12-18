@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/H2
 Descripción: "El HTTP/2 Downgrading ocurre cuando el cliente habla HTTP/2 con el proxy inverso, pero el proxy habla HTTP/1.1 con el servidor"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[13 - Introducción a HTTP2]]"
 Nota siguiente: "[[15 - Más vulnerabilidades HTTP2]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
@@ -13,6 +13,36 @@ Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 El **HTTP/2 Downgrading** ocurre cuando el cliente habla [[13 - Introducción a HTTP2|HTTP/2]] con el proxy inverso, pero el proxy habla **HTTP/1.1** con el servidor. El proxy tiene que **reescribir** cada petición HTTP/2 a HTTP/1.1 — y <mark style="background: #ADCCFFA6;">esa reescritura reintroduce la ambigüedad `CL`/`TE`</mark> que HTTP/2 había eliminado. El resultado: smuggling incluso usando el "seguro" HTTP/2.
 
 ¿Por qué existiría este setup? El back-end aún no soporta HTTP/2, una misconfiguración, o el comportamiento por defecto del proxy. Sea como sea, es **común** en el mundo real.
+
+# Detectar que hay downgrade
+
+Antes de construir ningún payload hay que responder a una pregunta: <mark style="background: #FF5582A6;">¿el borde habla HTTP/2 con el origen, o lo reescribe?</mark> Si no hay reescritura, todo este bloque no aplica. Las señales, de la más barata a la más concreta:
+
+**1 · ¿El objetivo habla HTTP/2 contigo?** Condición previa.
+
+```shell-session
+$ curl -sS -o /dev/null -w '%{http_version}\n' --http2 https://target.htb/
+2
+```
+
+**2 · Cabeceras que solo existen en HTTP/1.1.** Si la respuesta trae `Transfer-Encoding: chunked`, o un `Connection: keep-alive`, hay un tramo HTTP/1.1 en la cadena: <mark style="background: #FFB8EBA6;">ambas están **prohibidas** en HTTP/2</mark> y lo que ves es el resultado de traducir de vuelta.
+
+**3 · La sonda del byte de control (la más concluyente).** Manda una cabecera HTTP/2 cuyo **valor** contenga un `\r\n`. En HTTP/2 es un valor binario cualquiera; si hay downgrade, se convierte en un separador de cabeceras real:
+
+```text
+:method GET · :path / · :authority target.htb
+foo:  bar\r\nX-Probe: 1
+```
+
+| Respuesta | Qué significa |
+| - | - |
+| `200` normal | El borde **validó** y limpió el valor (correcto por [RFC 9113 §8.2.1](https://www.rfc-editor.org/rfc/rfc9113#section-8.2.1)) |
+| `400` / `502` | El valor llegó a un parser HTTP/1.1 que lo rechazó → <mark style="background: #FFB86CA6;">**hay downgrade**</mark> |
+| La app refleja `X-Probe` como cabecera | Downgrade **y** sin validación → ve directo a [[15 - Más vulnerabilidades HTTP2]] |
+
+**4 · Escalar solo si la sonda pasa.** Si el `\r\n` sobrevive, entonces —y solo entonces— sustituye `X-Probe: 1` por `Transfer-Encoding: chunked`. <mark style="background: #FF5582A6;">Empezar directamente por el `Transfer-Encoding` es el error típico</mark>: si da error no sabes si falló la inyección o el desync, y ya has mandado una petición potencialmente dañina.
+
+Es exactamente la misma escalera que se aplica en [[02 - Downgrade de HTTP-3 y smuggling en la conversión|HTTP/3]]: sonda inocua primero, cabecera peligrosa después.
 
 # La ventaja del atacante en HTTP/2
 

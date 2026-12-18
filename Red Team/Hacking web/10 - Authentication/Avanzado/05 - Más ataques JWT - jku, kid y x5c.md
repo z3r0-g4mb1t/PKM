@@ -5,7 +5,7 @@ tags:
   - Authentication
   - JWT
 Descripción: "Más allá de alg, el header de un JWT admite claims que indican qué clave usar para verificar"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa: "[[04 - Confusión de algoritmos JWT]]"
 Nota siguiente: "[[06 - Herramientas JWT y prevención]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -64,6 +64,42 @@ $ jwt_tool <JWT> -I -hc kid -hv "../../../../../dev/null" -S hs256 -p ""
 
 > [!warning]+ kid: el claim que convierte un JWT en cualquier inyección
 > El `kid` es peligroso porque su valor viaja a un **sink** (filesystem, SQL, shell). Trátalo como cualquier otro input no confiable: prueba traversal, comillas SQL y metacaracteres. Requiere una app bastante descuidada, pero el impacto —firmar con una clave que tú controlas— es total.
+
+# Cuando hay allow-list: romperla
+
+Los ataques anteriores funcionan contra implementaciones que no restringen nada. Hoy, lo normal es que exista **alguna** restricción sobre el `jku`, y el trabajo pasa a ser romperla. <mark style="background: #ADCCFFA6;">Las allow-lists de URL fallan exactamente igual que las de `redirect_uri` en OAuth, porque son el mismo problema: comparar URLs es más difícil de lo que parece</mark>.
+
+| Comprobación del servidor | Bypass |
+| - | - |
+| `startsWith("https://idp.htb")` | `https://idp.htb.attacker.htb/jwks.json` |
+| "El host debe contener `idp.htb`" | `https://attacker.htb/?x=idp.htb` o `https://idp.htb@attacker.htb/` |
+| Host exacto `idp.htb` | <mark style="background: #FF5582A6;">Un **open redirect** en `idp.htb` que lleve a tu JWKS</mark> |
+| Host exacto, sin seguir redirecciones | Cualquier endpoint de `idp.htb` que **refleje** contenido controlado: un *upload*, un perfil con campo libre, un error que devuelva tu input en JSON |
+| Dominio padre `*.idp.htb` | Un subdominio tomado ([[Subdomain Takeover.base\|takeover]]) o un servicio de terceros alojado bajo ese dominio |
+
+La tercera y la cuarta fila son las interesantes y las que convierten un *open redirect* o un *file upload* de severidad baja en el eslabón de una cadena crítica. <mark style="background: #8000E1A6;">No necesitas alojar el JWKS en tu dominio: necesitas que el servidor lea un JWKS que tú controlas desde una URL que él considera suya</mark>. Un endpoint que devuelva tu JSON con cualquier `Content-Type` suele bastar, porque casi ninguna implementación lo comprueba.
+
+## Averiguar qué acepta, sin adivinar
+
+Antes de construir nada conviene leer lo que el propio servidor publica:
+
+```shell-session
+# El documento de descubrimiento dice qué algoritmos y qué JWKS usa
+$ curl -s https://idp.htb/.well-known/openid-configuration | jq '{jwks_uri, id_token_signing_alg_values_supported}'
+
+# El JWKS real: cuántas claves, qué kid usan, qué formato tienen
+$ curl -s https://idp.htb/.well-known/jwks.json | jq '.keys[] | {kid, kty, alg}'
+```
+
+Con eso sabes qué `kid` son legítimos —y por tanto qué valor de `kid` imita uno real mientras tu `jku` apunta a otro sitio—, y si el emisor usa `RS256` o algo más exótico. <mark style="background: #FFB8EBA6;">Un detalle que decide muchos intentos: el `kid` de tu JWKS debe coincidir con el `kid` del header de tu token</mark>, o la implementación no encontrará la clave y rechazará el token por un motivo que no tiene nada que ver con la allow-list, llevándote a concluir que la defensa funciona.
+
+La secuencia de prueba ordenada, de menos a más esfuerzo:
+
+1. `jwk` inline (`-X i`): si pasa, nada más hace falta.
+2. `jku` a tu dominio (`-X s -ju`): comprueba si hay allow-list.
+3. Si la hay, las cinco variantes de la tabla, empezando por el prefijo.
+4. Buscar un *open redirect* o un reflejo de contenido en el host permitido.
+5. `kid` como sink de inyección, que es independiente de todo lo anterior.
 
 # Prevención
 

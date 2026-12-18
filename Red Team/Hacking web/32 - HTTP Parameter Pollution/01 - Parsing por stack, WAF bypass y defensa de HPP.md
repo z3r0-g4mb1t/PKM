@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Defensa
 Descripción: "El HPP server-side vive de que las capas del path (WAF, proxy, framework, microservicio) no se ponen de acuerdo en qué copia de un parámetro duplicado es la buena"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-18
 Nota previa: "[[00 - Introducción a HTTP Parameter Pollution]]"
 Nota siguiente: ""
 Area: "[[HTTP Parameter Pollution.base|HTTP Parameter Pollution]]"
@@ -57,6 +57,27 @@ Es el vector relevante en 2025 porque encaja con la arquitectura real: gateways,
 # JSON: el mismo mal, otro content-type
 
 El [RFC 8259 §4](https://www.rfc-editor.org/rfc/rfc8259) dice que las claves duplicadas en un objeto JSON son *comportamiento impredecible*: la mayoría (JS, Python, Java, Go `encoding/json`, Ruby, PHP) toman la **última**, pero algunas librerías (Go `jsonparser`, o `json-iterator` en su puerto **Java**) toman la **primera**. En una cadena de microservicios donde dos servicios parsean el mismo body con librerías distintas, ahí aparece el desacuerdo explotable.
+
+# Donde HPP deja de ser un truco y pasa a ser una primitiva
+
+El desacuerdo de parsers que describe este bloque es **la misma causa raíz** que tres vectores de mucho más impacto. Verlos juntos es lo que convierte HPP en una herramienta y no en una curiosidad:
+
+| Vector | Qué discrepa | Dónde está |
+| - | - | - |
+| **Parameter cloaking** (caché) | La caché y el servidor difieren en el **separador** (`;` en Bottle/Spring) o en la precedencia de duplicados → envenenas una cache key legítima | [[04 - Técnicas avanzadas de Cache Poisoning]] |
+| **Fat GET** | El servidor lee parámetros del **cuerpo** de un GET que la caché no ve | [[04 - Técnicas avanzadas de Cache Poisoning]] |
+| **Request smuggling** | Front-end y back-end difieren en el **framing** del mensaje, no en los parámetros. Mismo patrón, capa más abajo | [[06 - Introducción a HTTP Request Smuggling]] |
+
+<mark style="background: #8000E1A6;">Es una escalera: el mismo desacuerdo aplicado a parámetros da HPP, aplicado a la cache key da cache poisoning, y aplicado al framing da desync</mark>. Cuando encuentres que dos capas no se ponen de acuerdo en algo, la pregunta útil no es "¿qué puedo hacer con este parámetro?" sino "¿en qué más discrepan?".
+
+## El punto ciego: HTTP/2 y HTTP/3
+
+Toda la tabla de parseos de arriba se midió sobre HTTP/1.1. En HTTP/2 y HTTP/3 hay una capa más:
+
+- <mark style="background: #FFB8EBA6;">La query string viaja en el pseudo-header `:path`</mark>, y cuando el borde **degrada** a HTTP/1.1 reconstruye la línea de petición a partir de él. Ese paso de reescritura es un parser más que puede discrepar: `:path` con un `?` extra, con `%3F` codificado, o con bytes que el borde normaliza y el origen no.
+- El WAF suele inspeccionar la petición **ya normalizada** por el terminador TLS, mientras el origen recibe la versión degradada. <mark style="background: #FF5582A6;">Es exactamente la condición que hace útil el HPP para evadir WAFs</mark>, pero con una capa de traducción extra a favor del atacante.
+
+No conozco un estudio público que mida el parseo de duplicados por stack **sobre HTTP/2 end-to-end**, así que esto es metodología, no catálogo: prueba la misma pollution sobre h1 y sobre h2/h3 del mismo objetivo y compara. Si difieren, tienes el desacuerdo servido. Ver [[23 - Evasión de WAF y filtros en ataques HTTP]] y [[06 - Evasión de WAF y CDN vía HTTP-3]].
 
 # Relevancia, defensa y arsenal
 

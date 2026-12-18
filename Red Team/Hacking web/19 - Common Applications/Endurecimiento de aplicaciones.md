@@ -83,7 +83,7 @@ Un WAF y la monitorización de seguridad entran aquí también, con el matiz hon
 >
 > Y hay una capa que ningún control técnico cubre y que produce buena parte de los hallazgos críticos de este tema: **qué se escribe dentro de las aplicaciones**. La contraseña del entorno de pruebas en una página de Confluence, los datos de producción en la salida de una celda de Jupyter, las credenciales temporales en un ticket de soporte. Eso es política y revisión periódica —buscando por los mismos términos que buscaría un atacante—, no configuración.
 
-Enlaza con la prevención específica de cada inyección: [[08 - Prevención de XPath Injection|XPath]], [[06 - Prevención de LDAP Injection|LDAP]], [[09 - Prevención de NoSQL injection|NoSQL]], [[10 - Prevención de SQL Injection|SQLi]].
+Enlaza con la prevención específica de cada inyección: [[08 - Prevención de XPath Injection|XPath]], [[06 - Prevención de LDAP Injection|LDAP]], [[17 - Prevención de NoSQL injection|NoSQL]], [[10 - Prevención de SQL Injection|SQLi]].
 
 > [!info]+ Fuentes
 > - Cada control está verificado contra la documentación del producto correspondiente y citado en su nota de este tema.

@@ -104,7 +104,7 @@ Como HTTP no recuerda nada, la sesión se mantiene con un identificador que el s
 - **HTTP/1.0** (1996): cabeceras, códigos de estado, `POST`.
 - **HTTP/1.1** (1997): ==`Host` obligatorio, conexiones persistentes (`keep-alive`), *pipelining*, `chunked` transfer==. Es la base del texto plano que sigue circulando internamente entre proxies aún hoy.
 - **HTTP/2** (2015): ==**binario** (no texto), multiplexación de streams sobre una conexión, compresión de cabeceras `HPACK`==. Elimina de raíz muchas ambigüedades de HTTP/1.1, pero cuando un front-end HTTP/2 reescribe a HTTP/1.1 hacia el back-end aparece el [[13 - Introducción a HTTP2|HTTP/2 Downgrading]].
-- **HTTP/3** (2022): sobre **QUIC** (UDP + TLS 1.3 integrado), no TCP. Reduce latencia y elimina el *head-of-line blocking*.
+- **HTTP/3** (2022, [RFC 9114](https://www.rfc-editor.org/rfc/rfc9114)): sobre **QUIC** (UDP + TLS 1.3 integrado), no TCP. Reduce latencia y elimina el *head-of-line blocking* de transporte. Desarrollado en [[HTTP3 (QUIC)]].
 
 > [!important] Por qué el pentester debe dominar el HTTP "de bajo nivel"
 > La mayoría de vulnerabilidades web no están en la lógica de la aplicación, sino en **cómo se parsea e interpreta el propio HTTP**: discrepancias de `Content-Length`/`Transfer-Encoding` (smuggling), inyección de `\r\n` en cabeceras ([[01 - Introducción a CRLF Injection|CRLF Injection]]), confianza ciega en `Host`, cacheo de respuestas envenenadas. Entender la estructura exacta de una petición/respuesta es el prerrequisito de todo el módulo [[00 - Introducción a los HTTP Attacks|HTTP Attacks]].

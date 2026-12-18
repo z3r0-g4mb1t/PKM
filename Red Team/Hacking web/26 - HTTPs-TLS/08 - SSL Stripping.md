@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - TLS
 Descripción: "En lugar de romper TLS, el SSL Stripping (o *HTTP downgrade*) fuerza a la víctima a no usar HTTPS en absoluto y comunicarse por HTTP plano"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[07 - Heartbleed]]"
 Nota siguiente: "[[09 - Primitivas criptográficas inseguras]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
@@ -65,6 +65,52 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 > [!warning] HSTS no protege la PRIMERA visita
 > HSTS es *Trust-On-First-Use*: si el navegador **nunca** ha visitado el sitio, su primera petición puede ir por HTTP y ser strippeada. Ese hueco lo cierra la <mark style="background: #FFB8EBA6;">**HSTS preload list**</mark> ([hstspreload.org](https://hstspreload.org)): una lista **precargada en el propio navegador** (Chrome, Firefox, Safari) de dominios forzados a HTTPS desde el minuto cero, sin necesidad de visita previa. Un dominio serio debe estar en ella.
 
+
+# La versión web del stripping: `X-Forwarded-Proto`
+
+Esta es la parte que convierte una nota de red en una nota de bug bounty, y el material clásico no la toca. <mark style="background: #ADCCFFA6;">Una aplicación detrás de un proxy que termina TLS **no sabe** si el cliente llegó por HTTPS</mark>: desde su punto de vista toda petición entra por HTTP plano desde el proxy. Para saberlo lee una cabecera que el proxy añade:
+
+```http
+X-Forwarded-Proto: https
+```
+
+Y ahí está el problema de siempre: <mark style="background: #FF5582A6;">esa cabecera es **input del cliente**</mark> si el borde no la sanea. Exactamente el mismo antipatrón que el [[06 - Introducción a los Host Header Attacks|`Host`]] y que `X-Forwarded-For`.
+
+## Qué rompe exactamente
+
+Mandar `X-Forwarded-Proto: http` sobre una conexión HTTPS legítima puede provocar, según cómo use la app el valor:
+
+| Decisión de la app | Consecuencia de mentirle |
+| - | - |
+| Emitir o no `Strict-Transport-Security` | <mark style="background: #FFB86CA6;">La app **deja de mandar HSTS**</mark> — y si consigues que esa respuesta se cachee, se lo quitas a todos |
+| Poner el flag `Secure` en las cookies | Cookies de sesión emitidas **sin `Secure`**, viajables por HTTP plano |
+| Redirigir a HTTPS (`if proto != https → 301`) | **Bucle de redirección** (el proxy ya está en HTTPS) → DoS del endpoint |
+| Construir URLs absolutas | Enlaces, formularios y enlaces de reset generados con esquema `http://` → *downgrade* servido por el propio sitio |
+| Decidir si la petición es "interna" | Un bypass más de los de [[07 - Bypass de autenticación por Host Header\|auth por cabecera]] |
+
+Las variantes a probar, porque cada stack lee una distinta: `X-Forwarded-Proto`, `X-Forwarded-Protocol`, `X-Forwarded-Scheme`, `X-Url-Scheme`, `Front-End-Https: off`, `X-Forwarded-Ssl: off`, y la estándar del [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239) `Forwarded: proto=http`.
+
+```shell-session
+# Línea base: ¿emite HSTS?
+$ curl -sI https://target.htb/ | grep -i 'strict-transport\|set-cookie'
+
+# ¿La app se cree la cabecera? Compara ambas respuestas
+$ curl -sI https://target.htb/ -H 'X-Forwarded-Proto: http' | grep -i 'strict-transport\|set-cookie\|location'
+```
+
+> [!success]+ Por qué este hallazgo vale más de lo que parece
+> Por sí solo, "la app omite HSTS si le mandas una cabecera" suena menor: solo te afecta a ti. <mark style="background: #8000E1A6;">El multiplicador es la caché</mark>. Si `X-Forwarded-Proto` resulta ser un [[02 - Identificación de parámetros unkeyed|parámetro unkeyed]], envenenas la respuesta sin HSTS —o con cookies sin `Secure`— y se la sirves a **todos los visitantes**, que es precisamente lo que el stripping clásico necesitaba un MitM para lograr.
+>
+> Es el patrón del módulo entero: una cabecera "inexplotable" se weaponiza con [[01 - Introducción a Web Cache Poisoning|cache poisoning]]. Pruébalo siempre que encuentres una app detrás de un CDN.
+
+**La corrección** es la misma de todo este bloque: el borde debe <mark style="background: #FF5582A6;">**sobrescribir** `X-Forwarded-Proto`, no reenviar el valor del cliente</mark>, y la app no debe aceptarlo de ningún origen que no sea su proxy de confianza.
+
+```nginx
+# Nginx: fija el valor, no lo propaga
+proxy_set_header X-Forwarded-Proto $scheme;
+```
+
+Nótese que `proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;` —que se ve en guías— hace justo lo contrario: <mark style="background: #FF5582A6;">propaga lo que mandó el cliente</mark>. Si lo encuentras en una revisión de configuración, es el bug.
 # Realidad 2026 y bypasses
 
 El SSL stripping "clásico" es hoy mucho más difícil, pero no ha muerto:
@@ -89,4 +135,5 @@ El SSL stripping "clásico" es hoy mucho más difícil, pero no ha muerto:
 
 - [Moxie Marlinspike — sslstrip (Black Hat 2009)](https://www.thoughtcrime.org/software/sslstrip/)
 - [hstspreload.org](https://hstspreload.org/)
-- [bettercap — HSTS hijacking](https://www.bettercap.org/modules/ethernet/spoofers/arp.spoof/)
+- [bettercap — módulo `arp.spoof`](https://www.bettercap.org/modules/ethernet/spoofers/arp.spoof/) (el envenenamiento ARP; el *hstshijack* es un **caplet** aparte, no este módulo)
+- [RFC 7239 — Forwarded HTTP Extension](https://www.rfc-editor.org/rfc/rfc7239) — la alternativa estándar a las cabeceras `X-Forwarded-*`

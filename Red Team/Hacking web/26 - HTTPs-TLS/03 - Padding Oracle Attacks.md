@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - TLS
 Descripción: "Un padding oracle es un ataque criptográfico que surge cuando el servidor filtra de forma observable si el padding de un texto cifrado en modo CBC es correcto tras descifrarlo"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[02 - Handshake TLS 1.2 y 1.3]]"
 Nota siguiente: "[[04 - POODLE y BEAST]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
@@ -68,7 +68,40 @@ $ padbuster http://target/admin "AAAA...JQB/nhNEuPuNC8ox7cN1z0=" 16 \
 [+] Decrypted value (ASCII): user=htb-stdnt
 ```
 
-`-encoding 0` = base64; `-cookies` ubica el cifrado en la cookie (`-post` si va en el cuerpo); `-usebody`/`-error 'Invalid Padding'` afinan cómo distingue el padding válido. Descubierto que la cookie es `user=<nombre>`, se **forja** una nueva para `admin`:
+## Los flags que de verdad hacen falta
+
+El uso de PadBuster está en la cabecera del propio `padBuster.pl` (v0.3.3), **no** en el README del repositorio. Los argumentos **posicionales** son tres y son obligatorios: `URL`, `EncryptedSample` y `BlockSize`.
+
+| Flag | Qué hace | Cuándo lo necesitas |
+| - | - | - |
+| `-encoding [0-4]` | <mark style="background: #FF5582A6;">El flag que más falla</mark>. `0`=Base64 (**defecto**), `1`=hex minúscula, `2`=hex mayúscula, `3`=.NET UrlToken, `4`=Base64 web-safe | Siempre. Un `-encoding` equivocado produce basura sin error claro |
+| `-cookies "n=v; n2=v2"` | Dónde vive la muestra, si va en cookie | La muestra se sustituye **también** dentro de esta cadena |
+| `-post "<body>"` | Cuerpo POST. Cambia el método a POST | Si el blob viaja en el cuerpo |
+| `-error "<cadena>"` | La cadena del error de padding | <mark style="background: #FFB8EBA6;">Si lo omites, PadBuster hace **análisis de respuestas** y te pide elegir la firma</mark> |
+| `-usebody` | Incluir el cuerpo en ese análisis | Cuando el oráculo está en el cuerpo, no en el status |
+| `-plaintext "<texto>"` | **Modo cifrado**: forja un criptograma válido para ese texto | La fase de explotación |
+| `-noiv` | La muestra **no** incluye IV | Antepone un bloque de ceros y descifra el primer bloque |
+| `-prefix` | Bytes (codificados) a anteponer a cada muestra de prueba | Formatos donde el blob va precedido de algo fijo |
+| `-log` | Vuelca logs a un directorio | <mark style="background: #FF5582A6;">Prácticamente obligatorio</mark>: crea `ActivityLog.txt` y `Response_Analysis_Signature_N.txt`, que es como entiendes por qué falla |
+| `-interactive` | Pregunta Sí/No/Todos por cada byte descifrado | Depurar un oráculo dudoso |
+| `-resume [N]` | Reanudar en el bloque N | Ataques largos interrumpidos |
+| `-bruteforce` | Fuerza bruta del primer bloque en vez de descifrarlo | <mark style="background: #FF5582A6;">El propio código estima **16,5 millones de peticiones**</mark>. Último recurso |
+| `-proxy` / `-proxyauth` / `-auth` | Proxy y autenticación | Pasar por Burp o atravesar Basic auth |
+| `-verbose` / `-veryverbose` | Verbosidad / depuración | |
+
+> [!warning]+ Dos cosas que no vas a encontrar donde esperas
+> - **El repositorio se movió.** La URL `AonCyberLabs/PadBuster` sirve hoy el contenido de <mark style="background: #FFB8EBA6;">`strozfriedberg/PadBuster`</mark>. Es el mismo proyecto (autor original Brian Holyfield, Gotham Digital Science, Apache-2.0), pero cita el nuevo.
+> - **`-ignorebody` no existe.** Aparece en varias guías y **no está en el script**. Hay un `-ignorecontent` registrado en `Getopt::Long` pero ausente de la ayuda y sin uso en el código. Y cuando los mensajes internos hablan de "la opción `-e`", se refieren a `-error`.
+
+## El paso donde todo el mundo se atasca: el análisis de respuestas
+
+Si no pasas `-error`, PadBuster manda un lote de peticiones de calibración y te presenta las **firmas de respuesta** que ha encontrado, numeradas, pidiéndote que elijas la que corresponde al **error de padding**. Cómo acertar:
+
+- La firma correcta suele ser la **más frecuente** (el padding inválido es el caso común), y PadBuster la marca por defecto con `**`.
+- <mark style="background: #FF5582A6;">Si todas las firmas son idénticas, no hay oráculo observable por contenido</mark> — toca medir timing a mano, porque PadBuster no lo hace.
+- Con `-log`, cada firma queda en su `Response_Analysis_Signature_N.txt`: ábrelos y compara en vez de decidir a ciegas desde el prompt.
+
+Descubierto que la cookie es `user=<nombre>`, se **forja** una nueva para `admin`:
 
 ```shell-session
 $ padbuster http://target/admin "AAAA...=" 16 -encoding 0 \
@@ -96,5 +129,5 @@ HTB lo presenta en TLS, pero los padding oracles **famosos son web**:
 ## Referencias
 
 - [Vaudenay 2002 — CBC Padding Oracle](https://www.iacr.org/archive/eurocrypt2002/23320530/cbc02_e02d.pdf)
-- [PadBuster (GitHub)](https://github.com/AonCyberLabs/PadBuster)
+- [PadBuster (strozfriedberg/PadBuster)](https://github.com/strozfriedberg/PadBuster) — la URL antigua `AonCyberLabs/PadBuster` redirige aquí; el uso está en la cabecera de `padBuster.pl`, no en el README
 - [MS10-070 — ASP.NET Padding Oracle](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-070)

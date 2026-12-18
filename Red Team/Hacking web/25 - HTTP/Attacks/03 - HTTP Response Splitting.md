@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/CRLF
 Descripción: "El HTTP Response Splitting es la variante grave de CRLF injection: cuando el servidor refleja input en una cabecera de respuesta sin sanear, inyectar \r\n rompe la cabecera…"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[02 - Log Injection]]"
 Nota siguiente: "[[04 - SMTP Header Injection]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
@@ -56,10 +56,27 @@ Controlar la respuesta abre otros impactos:
 - **Escalado con [[01 - Introducción a Web Cache Poisoning|cache poisoning]]**: si la respuesta partida se **cachea**, el XSS se sirve a **todos** los usuarios (impacto masivo, sin interacción).
 - <mark style="background: #FFB86CA6;">**Bypass de cabeceras de seguridad**</mark>: si la app usa cabeceras para protegerse ([[04 - Content Security Policy (CSP)|CSP]], `X-Frame-Options` anti-[[08 - Clickjacking|clickjacking]]), el response splitting permite **inyectar o sobrescribir** esas cabeceras — colar un CSP permisivo o eliminar el anti-framing, desactivando la defensa que bloqueaba tu XSS.
 
+- <mark style="background: #FFB86CA6;">**Cookie tossing**</mark>: inyectar un `Set-Cookie` propio en la respuesta de la víctima. No roba su sesión — le **impone** una:
+  ```http
+  GET /%0d%0aSet-Cookie:%20sess=abc%0d%0a%0d%0a HTTP/1.1
+  ```
+  Con eso fijas la sesión de la víctima a una que tú controlas ([[10 - Ataques a tokens de sesión|fijación de sesión]]) y, a partir de ahí, todo lo que haga ocurre en *tu* cuenta: sube un documento, introduce una tarjeta, y tú lo lees. Es un vector que la gente infravalora porque "solo" escribe una cookie. En 2026 pagó **$4.500** en TikTok por esta vía exacta.
+- **Supresión de cabeceras**: en Cloudflare, la cabecera `CDN-Cache-Control` <mark style="background: #FF5582A6;">instruye al CDN a **eliminar** la cabecera de respuesta que le indiques</mark>. Inyectándola, borras cabeceras de seguridad del origen antes de que lleguen al navegador.
+
 # Detección y prevención
 
-- **Detección**: inyecta `%0d%0a` en cada input reflejado en cabeceras (`Location`, `Refresh`, `Set-Cookie`, custom); busca cabeceras nuevas o cuerpo controlado.
-- **Prevención**: **sanear/rechazar `CR` y `LF`** en cualquier valor que vaya a una cabecera; usar las funciones de redirect del framework (bloquean CRLF); no reflejar input crudo en cabeceras.
+- **Detección**: inyecta `%0d%0a` en cada input reflejado en cabeceras (`Location`, `Refresh`, `Set-Cookie`, custom); busca cabeceras nuevas o cuerpo controlado. Si no hay reflejo visible, pasa a las **sondas de código de estado** de [[20 - CRLF-Powered Desync - de header injection a desync]].
+- **Prevención**: **rechazar** (no "sanear") `CR` y `LF` en cualquier valor que vaya a una cabecera; usar las funciones de redirect del framework; no reflejar input crudo en cabeceras.
+
+> [!important]+ La diferencia que decide la severidad
+> Response splitting e [[20 - CRLF-Powered Desync - de header injection a desync|inyección en la petición upstream]] se parecen y no son lo mismo, y confundirlos hace que infravalores un hallazgo:
+>
+> | | Dónde inyectas | A quién afecta | Severidad típica |
+> | - | - | - | - |
+> | **Response splitting** | la **respuesta** que tú recibes | a ti, salvo que haya caché o cookie tossing | Media |
+> | **CRLF-powered desync** | la **petición** que el proxy reenvía al origen | a **otros usuarios**, por el socket compartido | Crítica |
+>
+> <mark style="background: #FF5582A6;">Si encuentras un CRLF reflejado, prueba **siempre** las dos cosas</mark>. El mismo parámetro vulnerable puede dar un XSS de severidad media por una vía y un robo de sesiones ajenas por la otra.
 
 ## Referencias
 

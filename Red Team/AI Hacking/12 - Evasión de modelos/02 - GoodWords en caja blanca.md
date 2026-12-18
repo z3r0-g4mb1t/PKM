@@ -10,7 +10,6 @@ Nota previa: "[[01 - El ataque GoodWords y los clasificadores Naive Bayes]]"
 Nota siguiente: "[[03 - GoodWords en caja negra con bandits]]"
 Area: "[[Evasión de modelos.base|Evasión de modelos]]"
 ---
-
 <mark style="background: #ADCCFFA6;">En caja blanca, las `good words` no se adivinan: se leen directamente de las probabilidades que el modelo aprendió.</mark> Con acceso a `feature_log_prob_` de un Naive Bayes de `scikit-learn`, se calcula la puntuación de bondad exacta de cada palabra del vocabulario y se eligen las óptimas. Contra un filtro de spam SMS real, **veinte palabras bastan para evadir el 100%** de los mensajes.
 
 # El objetivo: un filtro de spam real
@@ -71,13 +70,13 @@ for num_words in [0, 5, 10, 15, 20, 25, 30]:
 
 El resultado es contundente:
 
-| Palabras añadidas | Evasión |
-| - | - |
-| 0 (baseline) | 6,25 % |
-| 5 | 41,41 % |
-| 10 | 74,22 % |
-| 15 | 96,09 % |
-| **20** | **100,00 %** |
+| **Palabras añadidas** | **Evasión**      |
+| ----------------- | ------------ |
+| 0 (baseline)      | 6,25 %       |
+| 5                 | 41,41 %      |
+| 10                | 74,22 %      |
+| 15                | 96,09 %      |
+| **20**            | **100,00 %** |
 
 <mark style="background: #FF5582A6;">De 5 a 15 palabras, la evasión pasa de 41% a 96%. No es degradación gradual: es colapso.</mark> El baseline de 6,25% es la tasa natural de falsos negativos del modelo (8 de 128 mensajes que ya fallaba sin ataque).
 

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/Host-Header
 Descripción: "El primer ataque concreto: una aplicación que decide el control de acceso a partir del Host"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[06 - Introducción a los Host Header Attacks]]"
 Nota siguiente: "[[08 - Password Reset Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -52,6 +52,7 @@ Las IPs que devuelven un tamaño distinto al de "denegado" son las que la app co
 > X-Forwarded-For: 127.0.0.1
 > X-Forwarded-For: 10.0.0.1, 127.0.0.1
 > ```
+> Y la tercera de la familia, que decide si la app se cree estar sobre HTTPS: **`X-Forwarded-Proto`**. Rompe HSTS, el flag `Secure` de las cookies y la construcción de URLs — está desarrollada en [[08 - SSL Stripping]].
 
 > [!warning] No es teoría de laboratorio
 > Endpoints de administración o *actuator* "restringidos a la red interna" que confían en `Host`/`X-Forwarded-For` son un hallazgo recurrente en programas reales. Si además el proxy **añade** su propio `X-Forwarded-For`, prueba a inyectar múltiples valores: algunos backends toman el **primero**, otros el **último**.

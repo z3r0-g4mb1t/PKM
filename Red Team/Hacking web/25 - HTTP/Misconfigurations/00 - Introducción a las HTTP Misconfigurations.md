@@ -4,8 +4,8 @@ tags:
   - Pentesting/Explotacion
   - HTTP
   - Tipo/Introduccion
-Descripción: "Este módulo no ataca la aplicación en aislamiento, sino su despliegue real: los sistemas que la rodean —cachés web, proxies inversos, balanceadores— y las peculiaridades del…"
-Fecha de actualización: 2026-07-14
+Descripción: "Ataca el despliegue real de la app —cachés, proxies inversos, balanceadores— en vez del código: bugs de configuración que el escáner no ve"
+Fecha de actualización: 2026-12-18
 Nota previa: ""
 Nota siguiente: "[[01 - Introducción a Web Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -37,8 +37,9 @@ Como HTTP es **stateless**, las aplicaciones usan **variables de sesión** para 
 | **Web Cache Poisoning** | [[01 - Introducción a Web Cache Poisoning\|01]]–[[05 - Detección, herramientas y prevención de Cache Poisoning\|05]] | Envenenar la copia cacheada vía entradas *unkeyed* |
 | **Host Header Attacks** | [[06 - Introducción a los Host Header Attacks\|06]]–[[11 - Detección, herramientas y prevención de Host Header Attacks\|11]] | Abusar de la confianza en la cabecera `Host` |
 | **Session Puzzling** | [[12 - Introducción a Session Puzzling\|12]]–[[17 - Detección, herramientas y prevención de Session Puzzling\|17]] | Corromper variables de sesión mal gestionadas |
+| **Más allá de HTB** | [[18 - Web Cache Deception\|18]]–[[19 - Evasión de defensas de caché\|19]] | El gemelo inverso del poisoning, y qué hacer cuando la caché se resiste |
 
-Cada bloque cierra con una nota de **detección, herramientas y prevención**, el enfoque operativo que necesitas para llevarlo a un engagement real. El prerrequisito conceptual —estructura de peticiones, cabeceras, cachés, statelessness— vive en [[HTTP]].
+Cada uno de los tres bloques de HTB cierra con una nota de **detección, herramientas y prevención**, el enfoque operativo que necesitas para llevarlo a un engagement real. Las notas `18` y `19` son net-new: cubren el ángulo que el módulo deja fuera —cómo conseguir que la caché **coopere**, que es el 90% del trabajo real— y enlazan con el [[06 - Introducción a HTTP Request Smuggling|request smuggling]], que es el techo de esta familia de ataques. El prerrequisito conceptual —estructura de peticiones, cabeceras, cachés, statelessness— vive en [[HTTP]].
 
 ## Referencias
 

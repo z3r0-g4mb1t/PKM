@@ -5,7 +5,7 @@ tags:
   - HTTP/Session-Puzzling
   - Tipo/Deteccion
 Descripción: "Cierre del bloque y del módulo. El session puzzling es el único vector de aquí que ningún escáner detecta: es lógica de estado pura"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[16 - Variables de sesión compartidas - account takeover]]"
 Nota siguiente: "[[18 - Web Cache Deception]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -79,7 +79,24 @@ if (isset($_POST['Submit'])) {
 > 3. **Poblar solo cuando todos los prerrequisitos** se cumplen y el proceso está **completo**.
 
 > [!info] Dónde encaja en el PKM
-> El session puzzling es primo de los [[10 - Ataques a tokens de sesión|ataques a tokens de sesión]] y de los [[00 - Introducción a la autenticación|bypass de autenticación]] del módulo de autenticación: allí se ataca el token o las credenciales; aquí, la **lógica de estado** que los rodea. Con esto cierra el módulo de HTTP Misconfigurations (cache poisoning, host header, session puzzling).
+> El session puzzling es primo de los [[10 - Ataques a tokens de sesión|ataques a tokens de sesión]] y de los [[00 - Introducción a la autenticación|bypass de autenticación]] del módulo de autenticación: allí se ataca el token o las credenciales; aquí, la **lógica de estado** que los rodea.
+
+> [!important]+ El bloque no acaba aquí
+> Con esto cierra el material original de HTB (cache poisoning, host header, session puzzling). Quedan dos notas que el módulo no cubre:
+>
+> - [[18 - Web Cache Deception]] — el gemelo inverso del cache poisoning: en vez de servir tu contenido a otros, hace que la caché guarde el contenido **privado** de otros y te lo sirva a ti.
+> - [[19 - Evasión de defensas de caché]] — qué hacer cuando encuentras una entrada unkeyed reflejada y la respuesta **no se cachea**, que es el caso realista: normalización divergente, *cache key injection* y cachés internas.
+>
+> Y el vector transversal que comparte terreno con todo esto: <mark style="background: #FF5582A6;">una [[06 - Introducción a HTTP Request Smuggling|desincronización]] convierte cualquiera de estos ataques en trivial</mark>, porque deja de haber una caché o un WAF que convencer.
+
+# La conexión con las race conditions
+
+Un apunte que vale el precio de la nota: <mark style="background: #ADCCFFA6;">session puzzling y [[00 - Fundamentos de Race Conditions (TOCTOU)|race conditions]] son el mismo tipo de bug visto desde dos ángulos</mark>. Ambos explotan que un flujo multi-paso asume un orden y un aislamiento que el servidor no garantiza:
+
+- El **session puzzling** rompe el **orden**: ejecutas los pasos en una secuencia que el desarrollador no previó.
+- La **race condition** rompe el **aislamiento**: ejecutas el mismo paso varias veces antes de que el estado se actualice.
+
+Consecuencia operativa: cuando mapees los flujos del paso 1 de la metodología, anota también <mark style="background: #FFB86CA6;">qué pasos son **no idempotentes**</mark> (consumir un token, decrementar un contador, cambiar de fase). Esos son, a la vez, candidatos a puzzling **y** a race. Probar ambos sobre el mismo flujo cuesta poco más que probar uno.
 
 ## Referencias
 

@@ -210,6 +210,7 @@
     "http/cache-poisoning": 1,
     "http/crlf": 2,
     "http/h2": 3,
+    "http/h3": 8,
     "http/host-header": 4,
     "http/request-smuggling": 5,
     "http/session-puzzling": 6,

@@ -5,7 +5,7 @@ tags:
   - HTTP/Host-Header
   - Tipo/Introduccion
 Descripción: "La cabecera Host es obligatoria desde HTTP/1.1 e indica a qué host va la petición"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[05 - Detección, herramientas y prevención de Cache Poisoning]]"
 Nota siguiente: "[[07 - Bypass de autenticación por Host Header]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -45,6 +45,8 @@ Existen cabeceras que **anulan o complementan** el significado del `Host`, y que
 | `Forwarded` | La estándar (RFC 7239): `Forwarded: host=evil.htb` |
 | `X-Original-Host` | Otra variante frecuente |
 
+Y sus dos primas, que no reescriben el host pero sí otras decisiones que la app toma sobre la petición: <mark style="background: #FFB8EBA6;">**`X-Forwarded-For`** (la IP de origen, base del [[07 - Bypass de autenticación por Host Header|auth bypass por IP]]) y **`X-Forwarded-Proto`** (si la conexión es HTTPS, que rompe HSTS y el flag `Secure` — ver [[08 - SSL Stripping]])</mark>. Se prueban las tres juntas: comparten causa raíz y el mismo fix.
+
 <mark style="background: #FFB86CA6;">El fallo típico: la validación se aplica **solo al `Host`** y no a las override headers</mark>. Si la app las soporta, colar `X-Forwarded-Host: evil.htb` sortea la validación y reintroduce el ataque. **Siempre** se prueban todas.
 
 # Cuando no puedes tocar el `Host` directamente (evasión)
@@ -60,6 +62,29 @@ En un objetivo real tras un CDN, poner un `Host` inventado suele fallar: el inte
 - **URL absoluta en la request line** + `Host`: `GET https://legit.htb/ HTTP/1.1` con `Host: evil.htb` — algunos servidores prefieren uno u otro.
 - **Line wrapping / indentación**: una línea `Host` indentada con espacio/tab que el front-end ignora pero el back-end procesa.
 - **Puerto o subdominio arbitrario**: `Host: legit.htb:evil` o inyectar en el puerto si solo se valida el dominio base.
+
+# En HTTP/2 y HTTP/3 no hay `Host`: hay `:authority`
+
+El material clásico asume HTTP/1.1, y eso deja fuera el vector más fértil de 2026. <mark style="background: #ADCCFFA6;">En HTTP/2 y HTTP/3 la cabecera `Host` **no existe**: su función la cumple el pseudo-header `:authority`</mark>. Cuando el borde degrada a HTTP/1.1 para hablar con el origen, tiene que **sintetizar** un `Host` a partir de él.
+
+Las preguntas que abre, y que casi nadie prueba:
+
+| Prueba | Qué revelaría |
+| - | - |
+| Mandar `:authority` **y** una cabecera `host` explícita, con valores distintos | ¿Cuál usa el WAF y cuál el origen? Si difieren, <mark style="background: #FFB86CA6;">todos los ataques de este bloque vuelven por una puerta sin validar</mark> |
+| `:authority` con un valor que la validación del `Host` rechazaría | ¿Se aplica la misma allow-list a los pseudo-headers? Suelen seguir **caminos de validación distintos** |
+| `:authority` con un `\r\n` dentro | [[15 - Más vulnerabilidades HTTP2\|Inyección de cabeceras en el downgrade]], que es smuggling |
+| `:authority` vacío o ausente | Algunos backends caen al `Host` de la petición **siguiente** de la conexión |
+
+En Burp se editan desde el **Inspector → Request pseudo-headers**; en Turbo Intruder, escribiéndolos como líneas de cabecera:
+
+```http
+GET / HTTP/1.1
+:authority: intranet.target.htb
+host: www.target.htb
+```
+
+<mark style="background: #FF5582A6;">La regla operativa: si el objetivo habla HTTP/2 o HTTP/3, el `Host` **no** es el único punto de inyección</mark>. Ver [[06 - Evasión de WAF y CDN vía HTTP-3|evasión vía HTTP/3]] para la versión h3 del mismo problema.
 
 > [!warning] Detección tras un CDN
 > Si el `Host` inválido se descarta antes de llegar al backend, el ataque puede seguir siendo viable **combinado con [[01 - Introducción a Web Cache Poisoning|web cache poisoning]]**: envenenas la caché con un `Host`/`X-Forwarded-Host` malicioso para un recurso legítimo, y la respuesta envenenada se sirve a las víctimas. <mark style="background: #8000E1A6;">Host header y cache poisoning se potencian mutuamente</mark>.

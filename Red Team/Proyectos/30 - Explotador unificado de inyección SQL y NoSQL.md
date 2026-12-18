@@ -300,7 +300,7 @@ Presentable cuando, en un laboratorio con (a) una API REST con un SQLi en un par
 
 El proyecto materializa casi todo el conocimiento de inyección del vault. La base SQL está en [[00 - Introducción a SQL Injection]] y [[01 - Detección de SQL Injection]]; el blind y los oráculos, en [[01 - Introducción a Blind SQL Injection]], [[03 - Diseño del oráculo booleano]] y [[07 - Diseño del oráculo temporal]]; la exfiltración alternativa, en [[09 - Exfiltración Out-of-Band por DNS]]; los casos difíciles, en [[07 - SQL Injection de segundo orden]], [[05 - Bypass de caracteres comunes]] y [[11 - Inyección en ORMs]]. La referencia de la herramienta madura es [[SQLMap.base|SQLMap]].
 
-El lado NoSQL viene de [[01 - Introducción a la NoSQL injection]], [[02 - Detección de NoSQL injection]] (la matriz SQLi vs NoSQLi del fingerprint sale de aquí), [[03 - Bypass de autenticación]], [[05 - Extracción de datos ciega y automatización]], [[06 - Server-Side JavaScript Injection]] y [[07 - Evasión de filtros y WAF en NoSQL]].
+El lado NoSQL viene de [[01 - Introducción a la NoSQL injection]], [[02 - Detección de NoSQL injection]] (la matriz SQLi vs NoSQLi del fingerprint sale de aquí), [[03 - Bypass de autenticación]], [[05 - Extracción de datos ciega y automatización]], [[07 - Server-Side JavaScript Injection]], [[06 - Inyección en el aggregation pipeline]] y [[14 - Evasión de filtros y WAF en NoSQL]].
 
 La superficie moderna conecta con [[03 - Injection Attacks]] de GraphQL, el descubrimiento de parámetros de [[19 - Fuzzing de parámetros y valores]] y [[24 - Fuzzing de APIs]]. Los fundamentos de motor —sintaxis que alimenta el fingerprint— viven en [[Bases de Datos.base|Bases de Datos]] e [[Introducción a las bases de datos]].
 

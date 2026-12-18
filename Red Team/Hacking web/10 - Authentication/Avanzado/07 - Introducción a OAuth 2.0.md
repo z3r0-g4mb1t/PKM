@@ -6,7 +6,7 @@ tags:
   - OAuth
   - Tipo/Introduccion
 Descripción: "OAuth 2.0 es un estándar de autorización delegada: permite que una app acceda a tus recursos en otro servicio sin que le des tu contraseña"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa: "[[06 - Herramientas JWT y prevención]]"
 Nota siguiente: "[[08 - Robo de tokens de acceso OAuth]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -84,6 +84,49 @@ GET /callback#access_token=RsT5OjbzRn430zqMLgV3Ia&token_type=Bearer&expires_in=3
 
 > [!warning]+ OAuth 2.1 elimina el implicit grant
 > El borrador de [OAuth 2.1](https://oauth.net/2.1/) **retira el implicit grant** por inseguro: las SPAs deben usar ahora *authorization code grant con PKCE*. Si encuentras `response_type=token` en producción, ya es una bandera: implementación antigua y con el token expuesto en el cliente. <mark style="background: #FFB86CA6;">`PKCE` (`code_challenge`/`code_verifier`) ya no es solo cosa de SPAs: OAuth 2.1 lo exige en **todos** los flujos de authorization code</mark>, también los clientes confidenciales server-side. Un authz server que acepta el flujo **sin** `code_challenge` (PKCE downgrade) es un hallazgo válido en 2025.
+
+# PKCE: qué es exactamente y qué problema resuelve
+
+Se nombra en todas partes y se explica en pocas. <mark style="background: #ADCCFFA6;">**PKCE** ([RFC 7636](https://www.rfc-editor.org/rfc/rfc7636.txt), *Proof Key for Code Exchange*) resuelve un problema concreto: que quien **intercepte** el `code` en el camino de vuelta no pueda canjearlo, porque le falta un secreto que nunca viajó por ese camino</mark>.
+
+El problema que ataca es real y específico de los clientes públicos. En una SPA o una app móvil no existe un `client_secret` que proteger —cualquiera puede extraerlo del binario o del bundle—, así que el `code` que llega al `redirect_uri` es, por sí solo, suficiente para obtener tokens. Y ese `code` viaja por sitios donde se puede interceptar: el historial del navegador, el `Referer`, los logs del servidor, un `redirect_uri` mal validado, o —en móvil— una aplicación distinta que haya registrado el mismo esquema de URI.
+
+La mecánica son tres valores:
+
+```text
+1 · El cliente genera   code_verifier   ← cadena aleatoria de alta entropía,
+                                          43–128 caracteres de [A-Za-z0-9-._~]
+2 · Y deriva            code_challenge = BASE64URL(SHA256(ASCII(code_verifier)))
+3 · En /authorize envía code_challenge + code_challenge_method=S256
+    → el servidor lo guarda junto al code que emite
+4 · En /token envía     code + code_verifier
+    → el servidor recalcula y compara
+```
+
+La comprobación que hace el servidor es literalmente esta igualdad de la RFC:
+
+```text
+BASE64URL-ENCODE(SHA256(ASCII(code_verifier))) == code_challenge
+```
+
+<mark style="background: #8000E1A6;">La clave está en que el `code_verifier` solo viaja en la petición directa al `token_endpoint`, de cliente a servidor, nunca por la redirección del navegador</mark>. Un atacante que capture el `code` tiene el `code_challenge` —que es público, va en la URL de autorización— pero no puede obtener el `code_verifier` de él, porque eso exigiría invertir un SHA-256.
+
+## Los dos métodos, y por qué solo uno vale
+
+| `code_challenge_method` | Qué hace | Veredicto |
+| - | - | - |
+| `S256` | `code_challenge` es el SHA-256 del verifier | <mark style="background: #FFB86CA6;">El único aceptable</mark> |
+| `plain` | `code_challenge = code_verifier`, tal cual | <mark style="background: #FF5582A6;">Inútil: quien ve la URL de autorización ya tiene el verifier</mark> |
+
+El método `plain` existe por compatibilidad con clientes incapaces de calcular SHA-256, un caso que en 2026 no se da. Por eso <mark style="background: #FFB8EBA6;">la prueba de *PKCE downgrade* consiste en forzar `code_challenge_method=plain`</mark>: si el servidor lo acepta, la protección se desactiva con un parámetro, y el `code` interceptado vuelve a ser canjeable.
+
+Las tres pruebas que se hacen siempre contra un authorization server, en orden:
+
+1. **Omitir `code_challenge`** en `/authorize` y, si el flujo continúa, **omitir `code_verifier`** en `/token`. Si devuelve tokens, PKCE no se exige.
+2. **Forzar `plain`** y comprobar si se acepta.
+3. **Canjear el code con un `code_verifier` incorrecto**. Debe fallar; si no falla, la comparación no se hace.
+
+La primera es la más productiva, y tiene un matiz operativo: <mark style="background: #FF5582A6;">algunos servidores exigen PKCE en `/authorize` pero no lo verifican en `/token`</mark>, así que hay que probar las dos mitades por separado y no concluir nada tras la primera.
 
 El resto del sub-tema explota los dos parámetros críticos de este flujo: el [[08 - Robo de tokens de acceso OAuth|`redirect_uri`]] y el [[09 - Protección CSRF deficiente en OAuth|`state`]].
 

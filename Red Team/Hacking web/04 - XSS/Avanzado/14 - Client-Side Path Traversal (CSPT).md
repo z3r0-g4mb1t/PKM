@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - XSS
 Descripción: "Redirigir las peticiones que el propio front-end emite: un path traversal en el cliente que convierte la aplicación en el ejecutor del ataque y anula los tokens CSRF"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-17
 Nota previa: "[[13 - Escalado de Self-XSS]]"
 Nota siguiente: "[[15 - Persistencia post-XSS con Service Workers]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
@@ -126,6 +126,9 @@ await fetch(`/api/v1/users/${encodeURIComponent(id)}/preferences`, ...);
 
 > [!warning]+ El matiz del `%2F`
 > Codificar no siempre basta, porque algunos servidores y proxies **normalizan o decodifican** `%2F` antes de enrutar, reabriendo el traversal. Por eso la validación de formato es la defensa primaria y la codificación la secundaria. Si auditas una corrección basada solo en `encodeURIComponent`, prueba `..%252f` y comprueba qué ruta llega al backend.
+
+> [!info]+ Casos reales con CVE
+> Tres CSPT2CSRF públicos y verificados —dos en Mattermost (uno con sink `POST`) y uno en el plugin JSON datasource de Grafana—, con el endpoint vulnerable exacto de cada uno, están tabulados en [[07 - Variantes de CSRF - login CSRF, method override y CSPT2CSRF#Casos reales verificados]], junto al encadenamiento GET→POST que usa la subida de ficheros como gadget.
 
 El último vector del sub-tema es el que convierte un XSS puntual en control persistente del origen: [[15 - Persistencia post-XSS con Service Workers]].
 

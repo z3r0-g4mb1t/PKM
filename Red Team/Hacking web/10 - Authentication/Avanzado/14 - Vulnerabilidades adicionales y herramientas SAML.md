@@ -5,7 +5,7 @@ tags:
   - Authentication
   - SAML
 Descripción: "SAML es XML, y eso abre una segunda superficie además de los ataques de firma: todo lo que afecta a un parser XML mal configurado aplica a la SAMLResponse"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa: "[[13 - Ataque de envoltura de firma XML (XSW)]]"
 Nota siguiente: "[[15 - OpenID Connect (OIDC) - de OAuth a la identidad federada]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -65,9 +65,28 @@ Una clase distinta del [[13 - Ataque de envoltura de firma XML (XSW)|XSW]]: no i
 > - **Inconsistencia de parsers**: atributos duplicados con distinto namespace (`ID` vs `samlp:ID`) se resuelven distinto en el verificador de firma y en la lógica de negocio (REXML vs Nokogiri en Ruby-SAML) → firman un valor y leen otro.
 > - Afecta a **Ruby-SAML (< 1.18.0)**, PHP-SAML y `xmlseclibs` (fix 3.1.4); demo contra GitLab EE 17.8.4. Es el bypass SAML más moderno disponible hoy.
 
+# Assertions múltiples: el bypass que no toca la firma
+
+Una clase propia, y la más fácil de probar de todas. <mark style="background: #ADCCFFA6;">Si la `SAMLResponse` contiene **dos** elementos `<saml:Assertion>`, el verificador de firma y la lógica de negocio pueden no estar mirando la misma</mark>: uno valida la assertion firmada legítima y el otro lee la inyectada.
+
+```xml
+<samlp:Response>
+  <saml:Assertion>            <!-- la tuya, sin firma: name = admin -->
+    <saml:AttributeStatement>...</saml:AttributeStatement>
+  </saml:Assertion>
+  <saml:Assertion>            <!-- la legítima, con su ds:Signature intacta -->
+    <ds:Signature>...</ds:Signature>
+  </saml:Assertion>
+</samlp:Response>
+```
+
+El caso canónico es [`CVE-2022-41912`](https://github.com/advisories/GHSA-j2jp-wvqg-wc2g) (**critical**, nov-2022) en `github.com/crewjam/saml` por debajo de `0.4.9`: *signature bypass via multiple Assertion elements*. <mark style="background: #FF5582A6;">No hay que romper nada criptográfico: la firma original se conserva intacta y válida</mark>, solo se añade una assertion al lado. Es la razón de que la prueba cueste treinta segundos y merezca hacerse siempre, antes incluso que el XSW.
+
+El orden importa y es dependiente de implementación: prueba la assertion inyectada **antes** y **después** de la firmada, porque unos verificadores toman la primera coincidencia y otros la última.
+
 # El tooling: SAML Raider
 
-Hacer todo esto a mano (decodificar, editar XML, recodificar) es tedioso y propenso a error. <mark style="background: #FFB86CA6;">[`SAML Raider`](https://github.com/CompassSecurity/SAMLRaider)</mark> es la extensión de Burp que lo automatiza:
+Hacer todo esto a mano (decodificar, editar XML, recodificar) es tedioso y propenso a error. <mark style="background: #FFB86CA6;">[`SAML Raider`](https://github.com/CompassSecurity/SAMLRaider)</mark> es la extensión de Burp que lo automatiza; el tutorial a fondo —pestañas, clonado de certificados y qué variante de XSW aplica según qué esté firmado— está en [[00 - Introducción a SAML Raider y sus pestañas|su carpeta de Tools]]:
 
 | Función | Qué hace |
 | - | - |
@@ -75,10 +94,25 @@ Hacer todo esto a mano (decodificar, editar XML, recodificar) es tedioso y prope
 | `Remove Signatures` | [[12 - Ataque de exclusión de firma SAML\|Exclusión de firma]] con un clic |
 | XXE / XSLT | Inyecta los payloads de esta nota |
 | Signature Wrapping | Las **8 variantes** de [[13 - Ataque de envoltura de firma XML (XSW)\|XSW]] automatizadas |
-| Parser differentials | v2.4.0 detecta discrepancias parser-verificación (la generalización moderna del XSW, p. ej. CVE-2025-23369) |
+| Assertions múltiples | `v2.5.0` (dic-2025) añadió el ataque de `CVE-2022-41912`: inyecta una segunda assertion conservando la firma legítima |
 | Gestión de certificados | Clona/genera certs para re-firmar assertions |
 
 Se instala desde `Extensions > BApp Store`, resalta las peticiones con SAML y añade una pestaña en Repeater. Seleccionas el ataque, reenvías, y SAML Raider recodifica por ti. <mark style="background: #8000E1A6;">Es la diferencia entre probar una variante XSW a mano y probar las ocho en un minuto.</mark>
+
+> [!important]+ Qué cubre cada versión, y el detalle de XSW9
+> La versión vigente es <mark style="background: #FFB8EBA6;">**`v2.5.2`** (feb-2026)</mark>. El historial de lo que importa, leído de los commits de `src/main/java/helpers/`:
+>
+> | Versión | Qué añadió |
+> | - | - |
+> | `v2.4.0` (jun-2025) | Los *parser differentials*: [`CVE-2025-23369`](https://github.com/advisories/GHSA-jqqp-8w3h-pwg3) (GitHub Enterprise Server, *medium*) y los de Ruby-SAML [`CVE-2025-25291`](https://github.com/advisories/GHSA-4vc4-m8qh-g8jm) (manejo de `DOCTYPE`) y [`CVE-2025-25292`](https://github.com/advisories/GHSA-754f-8gm6-c4r2) (manejo de namespaces), ambos **critical** y afectando a `< 1.12.4` y `>= 1.13.0, < 1.18.0` |
+> | `v2.5.0` (dic-2025) | El ataque de assertions múltiples de `CVE-2022-41912` |
+> | `v2.5.1`, `v2.5.2` | Correcciones y cambios de dependencias |
+>
+> Son **cuatro CVE con implementación propia**, cada uno en su fichero, lo que convierte a la herramienta en la vía rápida para probar esa familia y no solo el XSW clásico.
+>
+> <mark style="background: #FF5582A6;">Lo que sigue sin automatizar es la *void canonicalization*</mark> del apartado anterior: esa se construye a mano sobre el XML decodificado.
+>
+> Y un detalle que explica por qué siempre se habla de **ocho** variantes de XSW y no de nueve: el código implementa `applyXSW1` hasta `applyXSW9`, pero la lista que expone la interfaz se queda en ocho, con este comentario literal en el fuente — *"XSW9 was removed b/c it does not work. Code is still there if you want to have a look :)"*. Las ocho son las del paper *On Breaking SAML: Be Whoever You Want to Be*.
 
 > [!success]+ Flujo de auditoría SAML
 > 1. Captura el `SAMLResponse` → SAML Raider (`SAML Message Info`) para leer el XML.
@@ -92,4 +126,6 @@ Se instala desde `Extensions > BApp Store`, resalta las peticiones con SAML y a�
 
 > [!info]+ Fuentes
 > - [SAML Raider (Compass Security)](https://github.com/CompassSecurity/SAMLRaider) · [PortSwigger BApp](https://portswigger.net/bappstore/c61cfa893bb14db4b01775554f7b802e)
+> - CVE y rangos de versión verificados contra la API de advisories de GitHub el 2026-12-17; el historial de releases de SAML Raider, contra la API de releases del repositorio
+> - [The Fragile Lock (Zakhar Fedotkin, PortSwigger Research)](https://portswigger.net/research/the-fragile-lock)
 > - [OWASP — SAML Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html)

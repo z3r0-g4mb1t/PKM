@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/Cache-Poisoning
 Descripción: "Cuando no hay entradas unkeyed reflejadas obvias, la caché parece segura"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[03 - Ataques de Web Cache Poisoning]]"
 Nota siguiente: "[[05 - Detección, herramientas y prevención de Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -14,7 +14,18 @@ Cuando no hay entradas unkeyed reflejadas obvias, la caché parece segura. Las t
 
 # Fat GET: meter parámetros en el cuerpo de un GET
 
-Una `Fat GET` es una petición **GET con cuerpo**. Suena raro porque los parámetros GET van en la query string, pero cualquier petición puede llevar body. La [RFC 7231 §4.3.1](https://www.rfc-editor.org/rfc/rfc7231#section-4.3.1) lo permite pero dice que <mark style="background: #FFB8EBA6;">un payload en un GET **no tiene semántica definida**</mark>. El fallo: algunos servidores mal implementados **sí parsean** parámetros del cuerpo de un GET.
+Una `Fat GET` es una petición **GET con cuerpo**. Suena raro porque los parámetros GET van en la query string, pero cualquier petición puede llevar body.
+
+> [!warning]+ Errata de referencia: el RFC que se cita está derogado
+> La mayoría de guías (y el material original) citan el **RFC 7231 §4.3.1**. Ese documento <mark style="background: #FF5582A6;">está **obsoleto**</mark>: lo reemplazó el **[RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-9.3.1)**, que obsoleta explícitamente los RFC 2818, 7231, 7232, 7233, 7235, 7538, 7615, 7694 y parte del 7230.
+>
+> Y el texto nuevo dice bastante más que "no tiene semántica definida". **§9.3.1**, literal: *"content received in a GET request has no generally defined semantics, cannot alter the meaning or target of the request,"* y <mark style="background: #FFB86CA6;">*"might lead some implementations to reject the request and close the connection because of its potential as a **request smuggling attack**"*</mark>. El propio estándar nombra el smuggling como razón para rechazarlo.
+>
+> Añade además dos recomendaciones que son munición para un informe: *"A client SHOULD NOT generate content in a GET request unless…"* y *"An origin server SHOULD NOT rely on private agreements to receive content, since participants in HTTP communication are often unaware of intermediaries along the request chain."* <mark style="background: #8000E1A6;">Esa última frase es, palabra por palabra, la descripción del fat GET</mark>.
+>
+> El mismo párrafo existe íntegro para **HEAD** (§9.3.2) y **DELETE** (§9.3.5). Por eso la recomendación de [[21 - Shared-Parser Confusion y los vectores de HTTP Terminator|HTTP Terminator]] —una allow-list separada de métodos que pueden llevar cuerpo, de la que `GET`, `HEAD` y `OPTIONS` quedan fuera— está respaldada por el estándar, no es una opinión.
+
+El fallo, entonces: algunos servidores mal implementados **sí parsean** parámetros del cuerpo de un GET.
 
 Si `ref` es ahora **keyed** (no sirve el ataque básico), probamos si el servidor lee el cuerpo:
 

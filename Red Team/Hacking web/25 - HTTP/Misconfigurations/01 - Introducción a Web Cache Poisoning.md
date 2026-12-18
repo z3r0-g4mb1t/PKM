@@ -5,7 +5,7 @@ tags:
   - HTTP/Cache-Poisoning
   - Tipo/Introduccion
 Descripción: "El Web Cache Poisoning fuerza a una caché a almacenar y servir contenido malicioso a todos los usuarios que pidan un recurso"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[00 - Introducción a las HTTP Misconfigurations]]"
 Nota siguiente: "[[02 - Identificación de parámetros unkeyed]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -54,6 +54,30 @@ add_header X-Cache-Status $upstream_cache_status;   # HIT / MISS en la respuesta
 
 Cambiar la key para incluir **solo** un parámetro (`$arg_language`) deja el resto **unkeyed**: `/x?language=de&timestamp=1` y `...&timestamp=2` comparten respuesta cacheada. Esas configuraciones a medida son justo donde nacen los fallos.
 
+
+## La jerarquía de cabeceras de caché (lo que decide quién manda)
+
+Hay un detalle que decide si un ataque es viable y que casi nunca se explica: <mark style="background: #ADCCFFA6;">no hay **una** caché, hay una **cadena** de cachés, y cada una obedece a una cabecera distinta</mark>. De más específica a más general, y la específica **gana** en el salto que le corresponde:
+
+| Cabecera | A quién gobierna | Quién la ve |
+| - | - | - |
+| `Cloudflare-CDN-Cache-Control` | Solo Cloudflare | Cloudflare |
+| `CDN-Cache-Control` | Cualquier CDN que la entienda | El CDN; <mark style="background: #FFB8EBA6;">**se elimina** antes de llegar al navegador</mark> |
+| `Surrogate-Control` | Cachés intermedias (Fastly, Varnish) | El surrogate; también se elimina |
+| `Cache-Control` | Todos: CDN **y** navegador | <mark style="background: #FFB86CA6;">El navegador la ve</mark> |
+
+Las dos consecuencias prácticas:
+
+**Para atacar.** Una respuesta puede decir `Cache-Control: no-store` al navegador y aun así estar cacheada en el CDN por un `CDN-Cache-Control: max-age=600` que tú no ves. <mark style="background: #FF5582A6;">Leer solo `Cache-Control` y concluir "esto no se cachea" es el error de diagnóstico más frecuente</mark> de este bloque. La forma de salir de dudas no es leer cabeceras, es **medir**: pide dos veces y mira `Age`, `X-Cache` y el tiempo de respuesta.
+
+**Para defender.** Esa misma supresión es un arma: en el [[20 - CRLF-Powered Desync - de header injection a desync|desync por CRLF]], inyectar un `CDN-Cache-Control` propio permite que el CDN se trague instrucciones que el navegador nunca llegará a ver, y por tanto que nadie audite desde el cliente.
+
+> [!warning]+ `Vary` es la cabecera que más confusión causa
+> `Vary` **amplía** la cache key con las cabeceras que nombra. `Vary: User-Agent` significa que cada `User-Agent` distinto tiene su propia entrada en caché — y eso tiene dos caras:
+> - <mark style="background: #FFB8EBA6;">Te obliga a envenenar **cada grupo por separado**</mark>, lo que reduce el alcance real de tu ataque y, por tanto, la severidad que puedes reclamar.
+> - Pero también te da un **cache buster gratis**: mandar un `User-Agent` irrepetible te aísla en tu propio carril sin tocar la URL.
+>
+> Y el matiz que se escapa: `Vary` es lo que la caché **declara**, no necesariamente lo que hace. Un CDN con una `proxy_cache_key` a medida puede ignorar el `Vary` del origen por completo. Verifícalo empíricamente antes de construir el PoC encima.
 # Detección: reconocer que hay caché (y su comportamiento)
 
 Antes de envenenar, confirma que hay caché y observa sus cabeceras-indicador:
@@ -66,6 +90,7 @@ Antes de envenenar, confirma que hay caché y observa sus cabeceras-indicador:
 | `Cache-Control` / `Expires` | Política y TTL |
 | `Vary` | Qué cabeceras **añade** a la cache key (p. ej. `Vary: User-Agent`) |
 | `X-Served-By`, `X-Cache-Hits` | Fastly y otros CDN |
+| `CDN-Cache-Control`, `Surrogate-Control` | Política dirigida **solo al CDN**; normalmente no llega al navegador (ver arriba) |
 
 La técnica base: pedir dos veces el recurso y ver si la segunda llega con `HIT`/`Age>0`. Si un input que reflejas en la respuesta **no** cambia el `HIT`, ese input es **unkeyed** — candidato a poison. Lo sistematizamos en [[02 - Identificación de parámetros unkeyed]].
 

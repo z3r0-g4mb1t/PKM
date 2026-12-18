@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Authentication
 Descripción: "Las notas anteriores rompen la autenticación adivinando algo"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-17
 Nota previa: "[[07 - Reset de contraseña vulnerable]]"
 Nota siguiente: "[[09 - Bypass de autenticación - modificación de parámetros]]"
 Area: "[[Authentication.base|Authentication]]"
@@ -40,6 +40,39 @@ if(!$_SESSION['active']) {
     exit;                            // ahora sí detiene la ejecución
 }
 ```
+
+# Encontrar los recursos protegidos
+
+El ataque es trivial; lo difícil es saber **qué** pedir. Cuatro fuentes, de más a menos rentable:
+
+| Fuente | Cómo se explota |
+| - | - |
+| **El bundle de JavaScript** | <mark style="background: #FF5582A6;">La SPA contiene todas las rutas de la API, incluidas las que tu rol no ve</mark>. `grep -oE '"/api/[a-zA-Z0-9/_-]+"' app.js \| sort -u` saca el inventario completo en una línea |
+| **Source maps** | Si hay `.js.map`, se reconstruye el código original y con él el router entero y los guards de cada ruta |
+| **Rutas de framework conocidas** | `/actuator/*` (Spring), `/_next/*`, `/api/trpc/*`, `/graphql`, `/swagger.json`, `/.well-known/*` |
+| **Fuzzing con diccionario** | `ffuf` con `raft-*-directories.txt`, filtrando por el tamaño del `302` al login |
+
+```shell-session
+# El inventario de la API desde el propio cliente — el paso que más endpoints descubre
+$ curl -s https://target.htb/static/js/main.a1b2c3.js | grep -oE '"/api/[a-zA-Z0-9/_{}$.-]+"' | sort -u
+
+# Endpoints protegidos: lo interesante es lo que NO devuelve el tamaño del login
+$ ffuf -u https://target.htb/FUZZ -w raft-medium-directories.txt \
+    -mc all -fs $(curl -so /dev/null -w '%{size_download}' https://target.htb/admin)
+```
+
+<mark style="background: #8000E1A6;">La primera fila es la que cambia el resultado de un test</mark>: la app esconde el enlace al panel de administración, pero el JavaScript que construye el menú contiene la ruta de todos modos, porque es el mismo bundle para todos los roles. Esconder el enlace nunca esconde la ruta.
+
+# La misma clase, en frameworks modernos
+
+El `header()` sin `exit` es el ejemplo didáctico de PHP. El patrón —<mark style="background: #ADCCFFA6;">el control existe pero no está en el camino de la ejecución</mark>— tiene una instancia en cada pila:
+
+- **Express**: `app.use(requireAuth)` declarado **después** de la ruta que debía proteger. El orden de registro *es* el control de acceso, y basta con que un `router.get()` esté una línea más arriba.
+- **Spring Security**: una regla `permitAll()` con un patrón más general que la regla restrictiva que va detrás. La cadena de filtros aplica **la primera coincidencia**, así que el orden de las reglas decide.
+- **React / Vue**: el *guard* vive en el router del cliente. Pedir el endpoint de datos directamente lo ignora por completo, porque nunca llegó a ejecutarse nada del cliente.
+- **GraphQL**: el resolver de un campo anidado sin su propia comprobación, alcanzable a través de una consulta que empieza en un tipo público.
+
+La tercera es hoy la más común, y la razón por la que <mark style="background: #FFB86CA6;">en una SPA la pregunta nunca es "¿me deja entrar la interfaz?" sino "¿qué responde el endpoint de datos sin sesión?"</mark>. La interfaz es decoración; el control vive —o no— en la API.
 
 # Dónde aparece en el mundo real
 

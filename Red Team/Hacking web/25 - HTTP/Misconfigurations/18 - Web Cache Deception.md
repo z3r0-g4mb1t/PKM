@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - HTTP/Cache-Deception
-Descripción: "El gemelo inverso del cache poisoning: engañar a la caché para que guarde la respuesta privada de una víctima y servírtela a ti, explotando la discrepancia de rutas caché↔origen"
-Fecha de actualización: 2026-12-03
+Descripción: "El gemelo inverso del poisoning: engañar a la caché para que guarde la respuesta privada de una víctima y te la sirva a ti"
+Fecha de actualización: 2026-12-18
 Nota previa: "[[17 - Detección, herramientas y prevención de Session Puzzling]]"
-Nota siguiente: ""
+Nota siguiente: "[[19 - Evasión de defensas de caché]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
 

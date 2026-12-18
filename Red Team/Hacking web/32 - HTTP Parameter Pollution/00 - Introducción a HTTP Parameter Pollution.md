@@ -4,8 +4,8 @@ tags:
   - HPP
   - Pentesting/Explotacion
   - Tipo/Introduccion
-Descripción: "La *HTTP Parameter Pollution* (HPP) consiste en manipular cómo una aplicación trata los parámetros que recibe, inyectando parámetros extra —normalmente duplicando uno existente—…"
-Fecha de actualización: 2026-07-27
+Descripción: "Manipular cómo una app trata los parámetros duplicados, explotando que cada capa del path resuelve el duplicado de forma distinta"
+Fecha de actualización: 2026-12-18
 Nota previa: ""
 Nota siguiente: "[[01 - Parsing por stack, WAF bypass y defensa de HPP]]"
 Area: "[[HTTP Parameter Pollution.base|HTTP Parameter Pollution]]"

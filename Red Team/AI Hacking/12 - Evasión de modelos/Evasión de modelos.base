@@ -1,8 +1,7 @@
 views:
   - type: table
     name: Notas
-    filters:
-      Area == link("Evasión de modelos.base", "Evasión de modelos")
+    filters: Area == link("Evasión de modelos.base", "Evasión de modelos")
     order:
       - file.name
       - Descripción

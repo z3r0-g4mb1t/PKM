@@ -5,7 +5,7 @@ tags:
   - CORS
   - CSRF
 Descripción: "Una CORS misconfiguration concede a un origen atacante una excepción a la Same-Origin Policy"
-Fecha de actualización: 2026-06-08
+Fecha de actualización: 2026-12-17
 Nota previa: "[[02 - Same-Origin Policy y CORS]]"
 Nota siguiente: "[[04 - Bypass de tokens CSRF vía CORS]]"
 Area: "[[CSRF.base|CSRF]]"
@@ -89,9 +89,40 @@ El atacante ni siquiera necesita conocer la IP: el payload puede **escanear** la
 > [!warning]+ OPSEC: no exfiltres con `location`
 > El ejemplo de arriba usa `location = ...` por brevedad, pero provoca una redirección visible. En un ataque real, exfiltra en segundo plano con `fetch`/`XMLHttpRequest` (ver [[00 - Primitivas y entorno de explotación]]); además, un `GET` con los datos en la URL choca con el límite de longitud para respuestas grandes.
 
+# 5. Envenenamiento de caché por falta de `Vary: Origin`
+
+La misconfiguración que convierte un reflejo de `Origin` en un ataque **sin víctima que engañar**, y que casi ninguna guía cubre.
+
+Cuando el servidor refleja el `Origin` en `Access-Control-Allow-Origin`, la respuesta **depende de una cabecera de petición**. Si no lo declara con `Vary: Origin`, cualquier caché intermedia (CDN, proxy inverso, caché del navegador) guarda **una sola copia** de esa respuesta, con el `ACAO` que llevaba la primera petición que la generó:
+
+```http
+GET /api/me HTTP/1.1
+Origin: https://attacker.htb
+
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: https://attacker.htb   ← reflejado
+Access-Control-Allow-Credentials: true
+Cache-Control: public, max-age=300
+                                                     ← falta Vary: Origin
+```
+
+<mark style="background: #FF5582A6;">A partir de ahí, la caché sirve esa cabecera a **todos** los usuarios durante 300 segundos</mark>: el sitio objetivo le está diciendo a cada navegador que `attacker.htb` puede leer respuestas autenticadas. El atacante no necesita que nadie visite su página en el momento justo; envenena y espera.
+
+La prueba es directa: enviar la petición con tu `Origin`, y volver a pedirla **sin** cabecera `Origin` o con otra distinta. Si la respuesta sigue trayendo tu dominio en `ACAO`, está cacheada.
+
+```shell-session
+$ curl -s -D- -o/dev/null 'https://target.htb/api/me' -H 'Origin: https://attacker.htb' | grep -iE 'access-control|vary|cache|age'
+$ curl -s -D- -o/dev/null 'https://target.htb/api/me' | grep -iE 'access-control|vary|age'
+# Si la segunda respuesta trae Access-Control-Allow-Origin: https://attacker.htb → envenenada
+```
+
+<mark style="background: #FFB8EBA6;">El campo `Age` de la respuesta confirma que viene de caché</mark>, y es lo que distingue este hallazgo de un simple reflejo. En el informe, el impacto sube de "reflejo de Origin" a "envenenamiento de caché afectando a todos los usuarios", que es otra categoría de severidad. Mecánica completa de la caché y de las claves en [[01 - Introducción a Web Cache Poisoning|web cache poisoning]].
+
+El reverso defensivo: **cualquier** respuesta con `Access-Control-Allow-Origin` dinámico tiene que llevar `Vary: Origin`. No es opcional ni una optimización.
+
 # Herramientas
 
-La detección manual en Repeater es fiable, pero a escala conviene automatizar: `Corsy` y `CORScanner` prueban las misconfiguraciones típicas (reflejo, null, prefijo/sufijo) sobre una lista de URLs. El detalle de su uso está en [[07 - Herramientas para CSRF y CORS]].
+La detección manual en Repeater es fiable, pero a escala conviene automatizar: `Corsy` y `CORScanner` prueban las misconfiguraciones típicas (reflejo, null, prefijo/sufijo) sobre una lista de URLs. El detalle de su uso está en [[11 - Herramientas para CSRF y CORS]].
 
 Si la misconfiguración permite leer respuestas autenticadas, podemos ir más allá de exfiltrar datos: leer un token CSRF válido y usarlo para completar un ataque CSRF que la protección por tokens debería haber impedido — [[04 - Bypass de tokens CSRF vía CORS]].
 

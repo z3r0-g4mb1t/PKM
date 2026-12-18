@@ -5,7 +5,7 @@ tags:
   - CSRF
   - Tipo/Defensa
 Descripción: "El Cross-Site Request Forgery (CSRF) fuerza al navegador de la víctima a realizar, sin que ella lo sepa, acciones en una aplicación donde está autenticada"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-17
 Nota previa: "[[00 - Primitivas y entorno de explotación]]"
 Nota siguiente: "[[02 - Same-Origin Policy y CORS]]"
 Area: "[[CSRF.base|CSRF]]"
@@ -65,8 +65,33 @@ El atributo [`SameSite`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Heade
 
 <mark style="background: #FFB86CA6;">Los navegadores basados en **Chromium** (Chrome, Edge, Opera) aplican `Lax` por defecto</mark> si no se fija el atributo. Esto neutraliza por sí solo la mayoría de CSRF basados en `POST`, dejando vivos sobre todo los `GET` state-changing. <mark style="background: #FF5582A6;">Firefox y Safari **no** comparten ese default</mark> (usan sus propios mecanismos anti-tracking — ETP/ITP): contra usuarios de esos navegadores, un CSRF `POST` "de libro" puede seguir vivo sin ningún bypass, así que pruébalo antes de asumir que hace falta CORS/XSS. Aun así, el CSRF clásico ha perdido mucho terreno y la explotación real suele pasar por combinarlo con CORS o XSS.
 
-> [!warning]+ La ventana "Lax+POST" de Chrome
-> Chrome aplica una excepción poco conocida: una cookie recién creada con `SameSite=Lax` (o sin atributo) **sí** se envía en peticiones `POST` top-level durante los **primeros 2 minutos** de vida. Pensada para compatibilidad con flujos de login `POST`, abre una ventana real para CSRF `POST` si consigues que la víctima inicie sesión justo antes de disparar el payload. Firefox y Safari no implementan esta excepción, así que el comportamiento depende del navegador.
+## La ventana "Lax+POST" de Chrome — con el matiz que lo cambia todo
+
+> [!warning]+ Una excepción temporal y sin fecha de retirada
+> Chrome aplica una excepción poco conocida: durante los **primeros 2 minutos** de vida, una cookie se envía en peticiones `POST` top-level cross-site. Pensada para no romper los flujos de login `POST`, abre una ventana real de CSRF si consigues que la víctima inicie sesión justo antes de disparar el payload.
+>
+> <mark style="background: #FF5582A6;">El matiz crítico: la excepción aplica **solo a cookies sin atributo `SameSite` explícito**</mark>. Una cookie con `SameSite=Lax` escrito a mano **no** tiene periodo de gracia; la que se beneficia es la que Chromium marca como *Lax-by-default* por no declarar nada. Es la diferencia entre "el objetivo olvidó poner el atributo" y "el objetivo puso `Lax`", y decide si el ataque existe.
+>
+> Chromium documenta la excepción como **temporal** ("will be phased out in future Chrome releases") **sin fecha de retirada**, y a finales de 2026 no hay nota de versión que confirme su eliminación. <mark style="background: #8000E1A6;">No lo asumas en ninguna dirección: compruébalo en el navegador del objetivo</mark> — en DevTools, pestaña *Network* → *Cookies*, mira si la cookie de sesión declara `SameSite` o lo deja vacío, y si lo deja vacío, lanza el PoC dentro de los 2 minutos siguientes al login. Firefox y Safari no implementan la excepción.
+
+## Prefijos de cookie: `__Host-` y `__Secure-`
+
+La pieza que falta en casi todas las guías de CSRF, y que cierra el bypass de subdominio. <mark style="background: #ADCCFFA6;">Los prefijos de nombre son una convención que el **navegador** hace cumplir</mark>: si una cookie se llama así pero no cumple las condiciones del prefijo, el navegador la rechaza al escribirla.
+
+| Prefijo | Condiciones que el navegador exige | Qué cierra |
+| - | - | - |
+| `__Secure-` | `Secure` y origen HTTPS | Escritura desde HTTP |
+| `__Host-` | `Secure`, origen HTTPS, `Path=/` y **sin `Domain`** | <mark style="background: #FF5582A6;">**Cookie tossing**: un subdominio comprometido ya no puede sobrescribir la cookie del dominio padre</mark> |
+
+```http
+Set-Cookie: __Host-session=abc123; Secure; Path=/; SameSite=Lax; HttpOnly
+```
+
+Importa aquí porque el [[05 - Bypass de SameSite y defensas de cabecera#Bypass vía XSS en un subdominio|bypass por subdominio]] tiene dos sabores: usar el subdominio como origen *same-site* desde el que lanzar la petición (que `__Host-` **no** impide), y **escribir** una cookie desde el subdominio para fijar el token CSRF del dominio padre (*cookie tossing*, que `__Host-` sí impide). Si el objetivo usa el patrón *double-submit cookie*, la ausencia de `__Host-` es un hallazgo por sí sola.
+
+## La capa que falta en esta lista
+
+Las cuatro defensas anteriores son las de los manuales. <mark style="background: #8000E1A6;">La que recomiendan hoy Google y OWASP para aplicaciones nuevas es distinta: **Fetch Metadata**</mark> — rechazar en un middleware toda petición cuyo `Sec-Fetch-Site` no sea `same-origin`/`same-site`, sin tokens ni estado. Está en [[09 - Fetch Metadata y el diseño anti-CSRF de 2026]].
 
 > [!important]+ La vía que atraviesa **todas** estas defensas
 > Token, `SameSite`, validación de `Origin` y cabeceras personalizadas comparten una premisa: que la petición maliciosa venga **de otro sitio**. <mark style="background: #FF5582A6;">El [[14 - Client-Side Path Traversal (CSPT)|Client-Side Path Traversal]] la rompe</mark>: si el front-end construye la ruta de sus peticiones con datos que controlas, inyectas `../` y es la **propia aplicación** la que emite la petición alterada — con su token válido, desde su propio origen y como *same-site*. Es el `CSPT2CSRF` de Doyensec, y ante él ninguna de las capas de esta nota aplica. La defensa es validar el identificador antes de meterlo en la URL, no reforzar el anti-CSRF.
@@ -76,4 +101,5 @@ La recomendación defensiva es **tokens CSRF como medida primaria**, con `SameSi
 > [!info]+ Fuentes de referencia
 > - [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 > - [PortSwigger — CSRF](https://portswigger.net/web-security/csrf) y [SameSite cookies](https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions)
-> - [MDN — SameSite cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite)
+> - [MDN — SameSite cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite) y [prefijos `__Host-`/`__Secure-`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#cookie_prefixes)
+> - La excepción Lax+POST y su carácter temporal, de [Chromium — Tips for testing and debugging SameSite-by-default cookies](https://www.chromium.org/updates/same-site/test-debug/); estado a 2026-12-17: sin nota de versión que confirme su retirada

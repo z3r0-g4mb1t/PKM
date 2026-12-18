@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Server-Side/SSRF
 Descripción: "Confirmada la SSRF y mapeada la red interna, el objetivo es aumentar el impacto: alcanzar endpoints que solo escuchan en local, leer ficheros del servidor y —el salto…"
-Fecha de actualización: 2026-06-22
+Fecha de actualización: 2026-12-17
 Nota previa: "[[02 - Identificación de SSRF]]"
 Nota siguiente: "[[04 - Blind SSRF]]"
 Area: "[[SSRF.base|SSRF]]"
@@ -155,7 +155,7 @@ with open(seclist_path, "r", encoding="utf-8", errors="ignore") as file:
 
 Aquí está el verdadero peligro. Con gopher se interactúa con servicios que asumen que solo les habla la red interna y suelen estar **sin autenticar**:
 
-- **Redis** → escribir un cron job o una webshell = **RCE**.
+- **Redis** → escribir un cron job o una webshell = **RCE**, pero <mark style="background: #FFB8EBA6;">solo contra Redis 6 o anterior</mark>: desde Redis 7, `dir` y `dbfilename` son inmutables en caliente y `protected-mode` viene activo, así que `CONFIG SET` ya no escribe ficheros. Lo que sí sigue funcionando (inyección de claves, envenenamiento de caché, `EVAL`) está en [[09 - Redis - inyección de comandos y abuso del protocolo]].
 - **FastCGI** (`9000`) → ejecución de PHP = **RCE**.
 - **SMTP** (`25`) → enviar correo interno falsificado.
 - **MySQL / PostgreSQL** → consultas con el usuario del servicio.

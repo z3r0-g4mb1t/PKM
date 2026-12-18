@@ -61,6 +61,6 @@ Clásicos a inyectar: `admin`, `is_admin`, `role`, `confirmed`, `verified`, `bal
 | Spring / Node | DTOs explícitos, validación (`joi`), nunca pasar `req.body` crudo |
 
 > [!info]+ Modernización
-> Es un *staple* de bug bounty en **APIs JSON**: en cada endpoint de creación/actualización, probar a añadir `isAdmin`, `role`, `verified`, `user_id`. Misma raíz que la [[06 - Server-Side JavaScript Injection|confusión de tipos en NoSQLi]] y la [[11 - Inyección en ORMs|inyección en ORMs]]: confiar en la entrada del usuario para construir objetos. Fuzzear nombres de campo con wordlists de parámetros comunes.
+> Es un *staple* de bug bounty en **APIs JSON**: en cada endpoint de creación/actualización, probar a añadir `isAdmin`, `role`, `verified`, `user_id`. Misma raíz que la [[01 - Introducción a la NoSQL injection|confusión de tipos en NoSQLi]] y la [[11 - Inyección en ORMs|inyección en ORMs]]: confiar en la entrada del usuario para construir objetos. Fuzzear nombres de campo con wordlists de parámetros comunes.
 
 Siguiente, aplicaciones que se conectan a servicios y cómo abusar esa confianza: [[Ataque a aplicaciones conectadas a servicios]].

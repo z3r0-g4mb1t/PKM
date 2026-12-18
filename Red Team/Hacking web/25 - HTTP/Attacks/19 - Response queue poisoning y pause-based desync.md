@@ -4,9 +4,9 @@ tags:
   - Pentesting/Explotacion
   - HTTP/Request-Smuggling
 Descripción: "Dos gadgets senior del desync: desincronizar la cola de respuestas para servir a cada usuario la respuesta de otro, y el desync inducido por pausas de temporización"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-18
 Nota previa: "[[18 - Desync a nivel de conexión - 0.CL, CL.0 y el doble desync]]"
-Nota siguiente: ""
+Nota siguiente: "[[20 - CRLF-Powered Desync - de header injection a desync]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
 
@@ -45,17 +45,19 @@ El **pause-based desync** no depende de un conflicto CL/TE en el texto, sino de 
 
 Es especialmente útil contra **servidores sin front-end** (igual que el [[17 - Client-side desync y browser-powered desync|CSD]]) y contra configuraciones donde el conflicto de cabeceras ya está parcheado pero la gestión de *read timeouts* sigue siendo divergente. <mark style="background: #FF5582A6;">La temporización es un canal que los WAFs y normalizadores de cabeceras no inspeccionan.</mark>
 
-# El ángulo HTTP/2: H2.CL y H2.TE
+# Cómo se llega al RQP desde otros protocolos
 
-HTTP/2 es binario y delimita la longitud **por frame**, así que es inmune al CL/TE... hasta que el front-end **degrada a HTTP/1.1** para hablar con el back-end (ver [[14 - HTTP2 Downgrading|HTTP/2 downgrading]] y [[15 - Más vulnerabilidades HTTP2|más vulnerabilidades HTTP/2]]). En ese momento reaparecen:
+El response queue poisoning es un **impacto**, no un vector: lo único que necesita es un desacuerdo de frontera de petición, venga de donde venga. Los tres caminos que llevan hasta aquí, cada uno desarrollado en su nota:
 
-| Vector | Qué inyectas en la petición HTTP/2 | Qué pasa al degradar a HTTP/1.1 |
-| - | - | - |
-| **H2.CL** | un `content-length` que **miente** respecto al tamaño real del frame | el back-end honra ese CL falso → desync |
-| **H2.TE** | un `transfer-encoding: chunked` | el back-end reintroduce el parsing chunked → desync |
-| **CRLF en valores** | `\r\n` dentro de un valor/nombre de cabecera h2 (h2 no usa CRLF como separador) | al reescribir a h1 se convierte en **división de cabeceras** → request splitting |
+| Camino | Dónde se explica |
+| - | - |
+| Degradación de HTTP/2 a HTTP/1.1 (**H2.CL**, **H2.TE**, CRLF en valores de cabecera) | [[14 - HTTP2 Downgrading]] y [[15 - Más vulnerabilidades HTTP2]] |
+| Desacuerdo a nivel de conexión (**0.CL**, **CL.0**, doble desync) | [[18 - Desync a nivel de conexión - 0.CL, CL.0 y el doble desync]] |
+| Inyección de CRLF en la petición **upstream** | [[20 - CRLF-Powered Desync - de header injection a desync]] |
 
-<mark style="background: #FFB86CA6;">La defensa correcta es que el front-end **rechace** peticiones h2 con `content-length`/`transfer-encoding` o CRLF en los valores, no que intente "arreglarlas"</mark>.
+El último es el más relevante para el RQP: la investigación de 2026 demostró que <mark style="background: #FFB86CA6;">un simple `%0d%0a%0d%0a` en la URL basta para colar una petición entera en la cola</mark>, y que el payload se puede entregar **desde un navegador**. La variante que resuelve el *stacked-response problem* sin necesitar volumen —el **dangling byte**— está en [[21 - Shared-Parser Confusion y los vectores de HTTP Terminator]].
+
+<mark style="background: #FF5582A6;">La defensa correcta es siempre la misma: que el front-end **rechace** la petición ambigua, no que intente "arreglarla"</mark> — normalizar y reenviar es lo que crea la discrepancia.
 
 > [!warning]+ Detección y ética
 > El response queue poisoning se confirma pidiendo repetidamente un recurso neutro y observando respuestas **que no te corresponden**; en cuanto veas datos ajenos, **para** y reporta — seguir recolectando sesiones reales es acceso no autorizado. El pause-based necesita control fino del socket (la extensión `HTTP Request Smuggler` y `turbo intruder` lo soportan). Igual que con [[18 - Desync a nivel de conexión - 0.CL, CL.0 y el doble desync|0.CL/CL.0]]: sin gadget demostrado, es ruido.

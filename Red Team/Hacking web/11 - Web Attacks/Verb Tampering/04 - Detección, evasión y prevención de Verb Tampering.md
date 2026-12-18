@@ -4,8 +4,8 @@ tags:
   - Pentesting/Enumeracion
   - Verb-Tampering
 Descripción: "Encontrar verb tampering de forma sistemática, confirmar qué cabecera de override respeta el objetivo, y el rastro que deja cada variante"
-Fecha de actualización: 2026-12-11
-Fecha de actualización: 2026-07-15
+Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-17
 Nota previa: "[[03 - Bypass de filtros de seguridad]]"
 Nota siguiente: "[[05 - Herramientas para HTTP Verb Tampering]]"
 Area: "[[Verb Tampering.base|Verb Tampering]]"
@@ -161,6 +161,9 @@ Identificar esto en código es más difícil: hay que encontrar **incoherencias 
 - Routing **explícito** por método (no *catch-all* que luego lee cualquier verbo).
 
 <mark style="background: #8000E1A6;">La invariante defensiva: el conjunto de datos que se valida debe ser un superconjunto del que se usa</mark>. Si validas `$_POST` pero ejecutas con `$_REQUEST`, hay un hueco por definición.
+
+> [!info]+ La clase general: el guardián y el ejecutor no coinciden
+> El verb tampering es un caso de un patrón más amplio: la regla de seguridad y el código que sirve la petición no interpretan igual lo mismo. Con la **ruta** en vez del método, la misma idea produce la familia de bypass perimetral de [[11 - Bypass en el perímetro - proxies, middleware y confusión de ruta]], donde se analizan los CVE de 2025-2026 que la materializan. Si un `<LimitExcept>` mal escrito te deja pasar, prueba también las variantes de ruta y las cabeceras de confianza sobre el mismo endpoint.
 
 > [!info]+ Fuentes de referencia
 > - OWASP WSTG — [Testing for HTTP Verb Tampering](https://owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/07-Input_Validation_Testing/03-Testing_for_HTTP_Verb_Tampering)

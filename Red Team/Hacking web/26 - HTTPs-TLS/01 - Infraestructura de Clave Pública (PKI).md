@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - TLS
 Descripción: "TLS combina cifrado simétrico y asimétrico, y la parte asimétrica se apoya en una Public Key Infrastructure (PKI)"
-Fecha de actualización: 2026-07-14
+Fecha de actualización: 2026-12-18
 Nota previa: "[[00 - Introducción a HTTPS y TLS]]"
 Nota siguiente: "[[02 - Handshake TLS 1.2 y 1.3]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
@@ -84,9 +84,46 @@ El material de HTB se queda en OpenSSL manual. En 2026 la operativa real gira en
 $ curl -s "https://crt.sh/?q=%25.hackthebox.com&output=json" | jq -r '.[].name_value' | sort -u
 ```
 
-- **Revocación**: cuando una clave se compromete, el certificado debe invalidarse antes de expirar, vía **CRL** (listas) u **OCSP** (consulta en tiempo real). El **OCSP stapling** deja que el propio servidor adjunte la prueba de no-revocación, evitando fugas de privacidad. En un pentest, un servidor sin comprobación de revocación es un matiz a reportar.
+- **Revocación**: cuando una clave se compromete, el certificado debe invalidarse antes de expirar, vía **CRL** (listas) u **OCSP** (consulta en tiempo real). El **OCSP stapling** dejaba que el propio servidor adjuntase la prueba de no-revocación para evitar esa fuga de privacidad. <mark style="background: #FFB8EBA6;">Ese modelo ya es historia</mark>: lo que sigue, abajo.
 - **Pinning**: fijar qué clave/CA se espera. El HTTP Public Key Pinning (`HPKP`) murió en navegadores por su fragilidad, pero el pinning sigue vivo en **apps móviles** — y bypassearlo (`Frida`, `objection`) es parte del pentest de móviles.
 
+
+## La revocación cambió de modelo: OCSP está muerto
+
+> [!warning]+ Errata: no recomiendes OCSP stapling en un informe de 2026
+> Durante años, "activa OCSP stapling" fue la recomendación estándar. <mark style="background: #FF5582A6;">Ya no aplica</mark>, y recomendarlo delata un informe copiado de una plantilla vieja. Let's Encrypt —la CA que emite la mayoría de los certificados de Internet— lo retiró con un calendario público:
+>
+> | Fecha | Qué pasó |
+> | - | - |
+> | 2025-01-30 | Las peticiones de **OCSP Must-Staple** empiezan a fallar |
+> | 2025-05-07 | <mark style="background: #FFB86CA6;">Las URLs de OCSP **dejan de incluirse** en los certificados nuevos</mark>; antes de esta fecha se añadieron las de CRL |
+> | 2025-08-06 | *"we will turn off our OCSP responders"* |
+>
+> El motivo principal es de privacidad, y está declarado sin rodeos: *"We plan to end support for OCSP primarily because it represents a considerable risk to privacy on the Internet."* Una consulta OCSP le cuenta a la CA **qué sitio** está visitando **qué cliente**, en tiempo real. A eso se sumó el coste operativo y la redundancia: *"Now that we support CRLs, our OCSP service has become unnecessary."* Y sobre Must-Staple, el epitafio: *"has failed to get wide browser support after many years."*
+>
+> **El sustituto son las CRL**, que la propia entrada defiende como superiores: *"CRLs have wide browser support and can provide privacy benefits to all sites, without requiring special web server configuration."* En navegadores, en la práctica eso significa listas agregadas y empujadas al cliente (CRLite en Firefox, CRLSets en Chrome), no que el navegador descargue una CRL enorme por sitio.
+>
+> **Lo que sí reportas hoy**: clientes **no-navegador** que siguen exigiendo una URL de OCSP en el certificado. La propia entrada avisa: hay que revisar software como clientes de VPN para confirmar que funciona *"if certificates contain no OCSP URL"*. <mark style="background: #8000E1A6;">Una app móvil o un cliente IoT que falle al validar un certificado sin OCSP es un fallo de disponibilidad esperando a ocurrir</mark>, y a menudo se "arregla" desactivando la validación entera — que es el hallazgo de verdad.
+
+## Certificados de 47 días: la otra transformación en curso
+
+La vida máxima de un certificado TLS se está recortando por acuerdo del CA/Browser Forum (votación cerrada el **11 de abril de 2025**). El calendario, con las cifras exactas:
+
+| Desde | Vida máxima del certificado | Reutilización de la validación de dominio (DCV) |
+| - | - | - |
+| Hasta 2026-03-15 | 398 días | 398 días |
+| **2026-03-15** *(ya en vigor)* | <mark style="background: #FFB8EBA6;">**200 días**</mark> | 200 días |
+| 2027-03-15 | 100 días | 100 días |
+| 2029-03-15 | **47 días** | <mark style="background: #FF5582A6;">**10 días**</mark> |
+
+La columna que de verdad duele no es la primera: es la segunda. Con 10 días de reutilización de la validación de dominio, <mark style="background: #8000E1A6;">la renovación manual deja de ser viable</mark> — como lo resume DigiCert, *"Manual revalidation will still technically be possible, but doing so would be a recipe for failure and outages."*
+
+Qué significa para un pentest, que es lo que importa aquí:
+
+- **La automatización deja de ser una buena práctica y pasa a ser un requisito de disponibilidad.** Un servicio sin ACME automatizado tiene una caída programada. Eso convierte "no usa ACME" en un hallazgo legítimo, no en una preferencia.
+- **Más certificados = más entradas en los CT logs.** Para el recon es bueno: la superficie que publicas crece y se refresca más a menudo.
+- **El pinning se vuelve inviable** salvo que se fije la CA o la clave pública (que puede reutilizarse entre renovaciones), nunca el certificado concreto. Una app móvil que pinee el certificado hoja se romperá cada 47 días.
+- Para certificados **OV/EV**, la reutilización de la *Subject Identity Information* bajó a 398 días desde 2026-03-15 (antes 825). No afecta a los DV, que son la mayoría.
 > [!info] Valor de la PKI para el pentester
 > Más allá del cifrado, el certificado es **inteligencia**: `SAN` y CT logs mapean la superficie de ataque; el `issuer` y el algoritmo de firma delatan configs viejas; una cadena rota o un self-signed en producción son hallazgos. La auditoría sistemática de todo esto se ve en [[11 - Detección, testeo y hardening de TLS]].
 
@@ -95,3 +132,5 @@ $ curl -s "https://crt.sh/?q=%25.hackthebox.com&output=json" | jq -r '.[].name_v
 - [RFC 5280 — X.509 PKI Certificate](https://www.rfc-editor.org/rfc/rfc5280)
 - [crt.sh — Certificate Transparency search](https://crt.sh)
 - [Let's Encrypt — How it works](https://letsencrypt.org/how-it-works/)
+- [Let's Encrypt — Ending OCSP Support in 2025](https://letsencrypt.org/2024/12/05/ending-ocsp/) (Josh Aas, 2024-12-05) — de aquí salen el calendario de retirada y las citas sobre privacidad y CRL
+- [DigiCert — TLS Certificate Lifetimes Will Officially Reduce to 47 Days](https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days) (Stephen Davidson, 2025-05-16) — el calendario de 398→200→100→47 días y la reutilización de DCV; la votación del CA/Browser Forum cerró el 2025-04-11
