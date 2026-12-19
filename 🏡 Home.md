@@ -89,7 +89,13 @@ function medir(area) {
   const sub = new Set();
   for (const p of paginas) {
     const trozos = p.file.folder.split("/");
-    if (trozos.length > profundidad) sub.add(trozos[profundidad]);
+    /* Tools anida por función: `Tools/NN - función/Herramienta/`. Una
+       «herramienta» es la carpeta de 2.º nivel, no la de función (ADR 026).
+       Clave `función/herramienta` para no fundir dos homónimas —evilginx
+       vive a la vez en Web y en Wi-Fi—. */
+    if (trozos.length > profundidad + 1) {
+      sub.add(trozos[profundidad] + "/" + trozos[profundidad + 1]);
+    }
   }
   return sub.size;
 }
@@ -741,18 +747,73 @@ function panel(destino, { titulo, accent, nota, items, vacio, pie }) {
 
 try {
   /* ══ Buscador ═══════════════════════════════════════════════════════════
-     Filtra en cliente sobre el índice ya cargado: no consulta nada al teclear. */
+     Filtra en cliente sobre el índice ya cargado: no consulta nada al teclear.
+
+     Busca por TOKENS, no por la frase literal. El buscador viejo hacía
+     `incluye(frase entera)`, así que una consulta como «kerberoasting con
+     rubeus sin levantar alertas» no casaba ninguna nota —ninguna contiene
+     esa frase—. Ahora parte la consulta en términos, los normaliza (sin
+     acentos, sin plural, sin stopwords) y puntúa cada nota con BM25 sobre
+     tres campos: nombre (peso 3), descripción y etiquetas (peso 1). El IDF
+     hace que un término raro como «kerberoasting» mande sobre uno común como
+     «web», y la carpeta aporta más señal vía las etiquetas jerárquicas.
+
+     NO lee el cuerpo de las notas a propósito: este buscador es «ir a una
+     nota» y debe responder al instante en cada recarga de la Home. La
+     búsqueda sobre el contenido —«¿qué pruebo en este parámetro?»— vive en
+     otra capa (un copiloto de auditoría sobre Claude), no aquí. */
+
+  const sinAcentos = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const PARE = new Set("a al ante con contra de del desde el en entre la las lo los o para por que se si sin so su sus un una unas unos y e u como".split(" "));
+  /* Raíz tosca: baja el plural para que «técnicas» case «técnica». Solo en
+     palabras largas, para no destrozar siglas ni términos de 3-4 letras. */
+  const raiz = (t) => (t.length > 4 ? t.replace(/(es|s)$/, "") : t);
+  const tokenizar = (s) => (sinAcentos(String(s).toLowerCase()).match(/[a-z0-9]+/g) || [])
+    .filter((t) => t.length > 1 && !PARE.has(t))
+    .map(raiz);
 
   const indice = dv.pages()
     .where((p) => p.file.path !== YO)
-    .map((p) => ({
-      n: p.file.name,
-      d: String(p["Descripción"] ?? ""),
-      ruta: p.file.path,
-      carpeta: p.file.folder,
-      k: (p.file.name + " " + (p["Descripción"] ?? "")).toLowerCase(),
-    }))
+    .map((p) => {
+      let tagsArr = [];
+      try { const r = p.file.tags; tagsArr = r && r.array ? r.array() : Array.from(r || []); } catch (e) {}
+      const tags = tagsArr.join(" ").replace(/[#/_-]/g, " ");
+      const tf = new Map();
+      const sumar = (texto, peso) => {
+        for (const t of tokenizar(texto)) tf.set(t, (tf.get(t) || 0) + peso);
+      };
+      sumar(p.file.name, 3);
+      sumar(String(p["Descripción"] ?? ""), 1);
+      sumar(tags, 1);
+      return {
+        n: p.file.name,
+        d: String(p["Descripción"] ?? ""),
+        ruta: p.file.path,
+        carpeta: p.file.folder,
+        tf,
+        len: [...tf.values()].reduce((a, b) => a + b, 0) || 1,
+      };
+    })
     .array();
+
+  /* Document frequency, para ponderar por rareza. */
+  const df = new Map();
+  for (const x of indice) for (const t of x.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+  const N = indice.length || 1;
+  const lenMedia = indice.reduce((a, x) => a + x.len, 0) / N;
+
+  /* BM25 (k1=1.2, b=0.75): cuánto casa una nota con los términos. */
+  function puntuar(x, terminos) {
+    let s = 0;
+    for (const t of terminos) {
+      const f = x.tf.get(t);
+      if (!f) continue;
+      const n = df.get(t) || 1;
+      const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+      s += idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * x.len / lenMedia));
+    }
+    return s;
+  }
 
   const secB = dv.container.createDiv({ cls: "pkm-section" });
   secB.createDiv({ cls: "pkm-h", text: "Ir a una nota" });
@@ -763,19 +824,24 @@ try {
   const input = caja.createEl("input", {
     attr: {
       type: "text",
-      placeholder: "Buscar entre " + indice.length + " notas por nombre o descripción…",
+      placeholder: "Buscar entre " + indice.length + " notas por nombre, descripción o etiqueta…",
       spellcheck: "false",
     },
   });
   const contador = caja.createSpan({ cls: "pkm-search-count" });
   const salida = secB.createDiv({ cls: "pkm-results" });
 
-  /* Resalta el término encontrado sin permitir HTML del dato. */
-  function resaltar(texto, termino) {
+  /* Resalta en el texto las palabras que escribió el usuario —crudas, con
+     sus acentos—, no las normalizadas, para que el marcado case lo que se ve.
+     Es cosmético: si una palabra no resalta por un acento, la nota se abre
+     igual. Nunca interpola HTML del dato. */
+  function resaltar(texto, palabras) {
     const limpio = String(texto).replace(/[&<>"]/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    if (!termino) return limpio;
-    const patron = termino.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (!palabras.length) return limpio;
+    const patron = palabras
+      .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|");
     return limpio.replace(new RegExp("(" + patron + ")", "gi"), "<mark>$1</mark>");
   }
 
@@ -783,35 +849,38 @@ try {
   input.addEventListener("input", () => {
     clearTimeout(temporizador);
     temporizador = setTimeout(() => {
-      const q = input.value.trim().toLowerCase();
+      const crudo = input.value.trim();
       salida.empty();
       contador.setText("");
-      if (q.length < 2) return;
+      if (crudo.length < 2) return;
 
-      const hit = indice.filter((x) => x.k.includes(q));
+      const terminos = [...new Set(tokenizar(crudo))];
+      if (!terminos.length) return;
+      /* Palabras tal cual para el resaltado (sin stopwords ni raíz). */
+      const palabras = crudo.split(/\s+/)
+        .filter((w) => w.length > 1 && !PARE.has(sinAcentos(w.toLowerCase())));
+
+      const hit = indice
+        .map((x) => ({ x, s: puntuar(x, terminos) }))
+        .filter((r) => r.s > 0)
+        .sort((a, b) => b.s - a.s);
+
       contador.setText(hit.length + (hit.length === 1 ? " nota" : " notas"));
 
       if (!hit.length) {
-        salida.createDiv({ cls: "pkm-search-empty", text: "Ninguna nota coincide con «" + q + "»." });
+        salida.createDiv({ cls: "pkm-search-empty", text: "Ninguna nota coincide con «" + esc(crudo) + "»." });
         return;
       }
-      /* Primero las que casan por nombre; dentro, el nombre más corto (más
-         específico) antes que el largo. */
-      hit.sort((a, b) => {
-        const an = a.n.toLowerCase().includes(q), bn = b.n.toLowerCase().includes(q);
-        if (an !== bn) return an ? -1 : 1;
-        return a.n.length - b.n.length;
-      });
 
-      for (const x of hit.slice(0, 25)) {
+      for (const { x } of hit.slice(0, 25)) {
         const a = salida.createEl("a", {
           cls: "internal-link pkm-result",
           href: x.ruta,
           attr: { "data-href": x.ruta },
         });
         a.insertAdjacentHTML("beforeend",
-          '<span class="pkm-result-name">' + resaltar(x.n, q) + "</span>" +
-          '<span class="pkm-result-desc">' + resaltar(x.d || x.carpeta, q) + "</span>");
+          '<span class="pkm-result-name">' + resaltar(x.n, palabras) + "</span>" +
+          '<span class="pkm-result-desc">' + resaltar(x.d || x.carpeta, palabras) + "</span>");
       }
       if (hit.length > 25) {
         salida.createDiv({ cls: "pkm-search-empty", text: "…y " + (hit.length - 25) + " más. Afina la búsqueda." });

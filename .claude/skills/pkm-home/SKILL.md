@@ -18,7 +18,12 @@ description: Use when editing the vault dashboard (🏡 Home.md), the study trac
 | `.obsidian/snippets/home-dashboard.css` | Todo el estilo, *scoped* bajo `.home` (llega por `cssclasses: [home]`). Ninguna regla escapa a otras notas |
 | `.obsidian/appearance.json` | Solo `enabledCssSnippets: ["home-dashboard"]` |
 
-**Qué muestra**, de arriba abajo: hero · 6 tarjetas de área que enlazan a los `.base` Level 0 con su recuento real · 4 **anillos de certificación calculados desde el temario** · **qué toca ahora** (los módulos sin marcar, en orden) · **buscador** que filtra en cliente por nombre y `Descripción` · **los 3 ejes del vault** (cada uno declara su criterio y reparte el total por área) · lo último tocado · radar de deuda · **cadenas Zettelkasten rotas**.
+**Qué muestra**, de arriba abajo: hero · 6 tarjetas de área que enlazan a los `.base` Level 0 con su recuento real · 4 **anillos de certificación calculados desde el temario** · **qué toca ahora** (los módulos sin marcar, en orden) · **buscador** por tokens sobre nombre, `Descripción` y etiquetas · **los 3 ejes del vault** (cada uno declara su criterio y reparte el total por área) · lo último tocado · radar de deuda · **cadenas Zettelkasten rotas**.
+
+> [!info]+ El buscador «Ir a una nota» busca por tokens, no por frase
+> Parte la consulta en términos, los normaliza (minúsculas, sin acentos, sin plural, sin stopwords) y puntúa cada nota con **BM25** sobre tres campos: nombre (peso 3), `Descripción` y etiquetas (peso 1). El `IDF` hace que un término raro («kerberoasting») mande sobre uno común («web»). Así una consulta en lenguaje natural —«kerberoasting con rubeus sin levantar alertas»— encuentra la nota; el buscador viejo hacía `incluye(frase entera)` y devolvía cero. **No lee el cuerpo de las notas a propósito**: es «ir a una nota» y responde al instante en cada recarga. La búsqueda sobre el contenido (la pregunta «¿qué pruebo aquí?») vive en otra capa —un copiloto de auditoría sobre Claude—, no en la Home.
+>
+> La tarjeta **Arsenal** cuenta carpetas de herramienta de 2.º nivel (`Tools/NN - función/Herramienta/`, ADR 026), con clave `función/herramienta` para no fundir dos homónimas (evilginx está en Web y en Wi-Fi). Contar el 1.er nivel daría las 11 funciones, no las herramientas.
 
 ### El temario manda sobre el progreso
 

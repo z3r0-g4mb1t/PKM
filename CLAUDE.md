@@ -119,6 +119,7 @@ Area: "[[XSS.base|XSS]]"   # .base Level 2, con alias, nunca Level 1
 | Tocar un `.base` o renombrar carpetas | skill `pkm-bases` |
 | Tocar Home, Temario, plan de estudio o el CSS | skill `pkm-home` |
 | Decidir algo estructural | skill `pkm-design-grilling` |
+| Operar en un pentest / bug bounty real («¿qué pruebo aquí?», «¿ahora qué?») | skill `pkm-copilot` · guía de uso en `02 - Recursos/Copiloto de auditoría - guía de uso.md` |
 | Auditar el vault | skill `pkm-structure-audit` |
 | Catalogar un PDF | skill `pkm-library-workflow` |
 
@@ -143,6 +144,7 @@ Referencias en `.claude/skills/htb-extraction-workflow/references/` (leer la que
 - `Grep` **no es fiable con emoji**: usar `grep -rn` de bash, y contrastar si un `Grep` devuelve cero inesperado.
 - El clasificador de auto-mode a veces bloquea `Bash` benigno por el contexto ofensivo: preferir `Grep`/`Glob`/`Read`/`Edit` y, si no, comandos atómicos sin bucles ni pipes.
 - Tras **ejecutar una decisión estructural**, registrar un ADR en `02 - Recursos/Decisiones estructurales/NNN - <título>.md` (contexto → decisión → alternativas → consecuencias; sin Zettelkasten ni `Area`).
+- **Copiloto de auditoría** (`pkm-copilot`): la vía de uso del PKM *durante* un engagement, no para estudiar. Recupera por el campo `Descripción` + las áreas transversales (reporting en `Pentesting/10`, pivoting, OPSEC, OSINT). Es una herramienta **viva**: al añadir un área o un playbook nuevo al vault, reflejarlo en el mapa de su `SKILL.md`. Guía de uso y ejemplos en `02 - Recursos/Copiloto de auditoría - guía de uso.md`.
 
 ## Deuda abierta
 
