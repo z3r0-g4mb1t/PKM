@@ -38,7 +38,7 @@ $ atexec.py inlanefreight.local/user:pass@172.16.5.25 'whoami'
 
 # Desde Windows y desde un Beacon
 
-Nativo de Windows (living off the land): `sc.exe \\host create`, `schtasks /create /s host`, `winrs -r:host cmd`, `wmic /node:host process call create`, `Invoke-Command -ComputerName host`, o `PsExec.exe` de Sysinternals.
+Nativo de Windows (living off the land): `sc.exe \\host create`, `schtasks /create /s host`, `winrs -r:host cmd`, `Invoke-Command -ComputerName host`, o `PsExec.exe` de Sysinternals. (`wmic /node:host process call create` aparece en todos los recopilatorios, pero WMIC está **eliminado** desde Windows 11 24H2 — ver [[18 - CVEs de Windows recientes]].) El mismo mecanismo de tareas programadas usado en local para escalar, con los permisos que lo hacen posible, en [[14 - Tareas programadas, autoruns y COM hijacking]].
 
 Desde un **Beacon** de C2 el movimiento es de primera clase y en memoria (detalle del modelo en [[05 - Operar AD desde un C2]]):
 

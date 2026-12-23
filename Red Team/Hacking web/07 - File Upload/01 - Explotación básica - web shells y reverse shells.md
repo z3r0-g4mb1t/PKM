@@ -117,4 +117,7 @@ Tras recibir la shell, estabilízala (`python3 -c 'import pty; pty.spawn("/bin/b
 > - [PHP — Description of core php.ini directives](https://www.php.net/manual/en/ini.core.php) (`request_order`, `variables_order`) y [`$_REQUEST`](https://www.php.net/manual/en/reserved.variables.request.php)
 > - [PortSwigger — Web shells](https://portswigger.net/web-security/file-upload#how-web-shells-work)
 
+> [!info]+ Una web shell también es un pivot
+> Cuando el host comprometido **no tiene ningún egress** —no sale SSH, ni HTTPS, ni DNS, ni puedes recibir una reverse shell—, la propia conversación HTTP que te da la web shell basta para montar un proxy SOCKS sobre peticiones `POST`. Es lento hasta lo inusable para escanear, pero suficiente para alcanzar servicios internos y, sobre todo, para saltar a un host que **sí** tenga salida: [[15 - Pivoting a través de una web shell]].
+
 Casi ninguna app real deja la subida sin validación. La defensa más básica —y más fácil de saltar— vive en el navegador: [[02 - Bypass de validación en cliente]].

@@ -65,6 +65,10 @@ $ dpapi.py masterkey -file <masterkey> -pvk key.pvk
 $ SharpDPAPI.exe credentials /pvk:key.pvk    # descifra todas las credenciales guardadas
 ```
 
+
+> [!info]+ La misma clave, vista desde el host
+> La mecánica de DPAPI por dentro —la cadena secreto → *masterkey* → hash del usuario, y por qué la clave de respaldo del dominio la rompe de forma permanente e irreversible— está en [[21 - Robo de credenciales avanzado]], junto con lo que cambió en los navegadores con *App-Bound Encryption*. Y el modelo de tokens, SID e integridad del que todo esto depende, en [[01 - El modelo de seguridad de Windows - SID, tokens e integridad]].
+
 # Detección y OPSEC
 
 > [!warning]+ Qué deja cada técnica

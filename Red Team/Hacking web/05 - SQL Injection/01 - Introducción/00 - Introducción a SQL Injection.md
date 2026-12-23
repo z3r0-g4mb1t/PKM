@@ -2,7 +2,6 @@
 tags:
   - Web/Red-Team
   - SQLi
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "La SQL injection es la explotación de una consulta que mezcla código y datos en una misma cadena, y de un parser que no sabe distinguirlos"
 Fecha de actualización: 2026-12-10

@@ -19,7 +19,7 @@ Area: "[[MCP.base|MCP]]"
 
 Un protocolo mal implementado genera bugs explotables. La spec tiene requisitos de seguridad **verificables**, no opcionales:
 
-- **Validar la cabecera `Origin`** en `Streamable HTTP` (HTTP 403 si es inválida) para cortar [[04 - DNS Rebinding para bypass de Same-Origin Policy|DNS rebinding]]. Especialmente crítico en servidores locales alcanzables desde el navegador.
+- **Validar la cabecera `Origin`** en `Streamable HTTP` (HTTP 403 si es inválida) para cortar [[03 - DNS Rebinding para bypass de Same-Origin Policy|DNS rebinding]]. Especialmente crítico en servidores locales alcanzables desde el navegador.
 - **No implementar el protocolo a mano.** Usar un SDK probado y mantenido — pero manteniéndolo actualizado, porque los propios SDKs tienen [[09 - CVEs y ataques reales de MCP|CVEs]].
 - **Verificar autorización en toda petición** (modelo stateless), sin tratar un `state handle` como autenticación. Handles no deterministas ligados al usuario.
 

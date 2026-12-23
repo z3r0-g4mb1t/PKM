@@ -3,10 +3,10 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Server-Side/SSTI
-Descripción: "Los payloads 'de libro' (self.__init__.__globals__...) son verbosos y están llenos de guiones bajos y keywords que cualquier filtro bloquea"
+Descripción: Los payloads 'de libro' (self.__init__.__globals__...) son verbosos y están llenos de guiones bajos y keywords que cualquier filtro bloquea
 Fecha de actualización: 2026-06-22
 Nota previa: "[[03 - Explotación de SSTI - Twig]]"
-Nota siguiente: "[[05 - Prevención de SSTI]]"
+Nota siguiente: "[[05 - SSTI en motores de JavaScript y .NET]]"
 Area: "[[SSTI.base|SSTI]]"
 ---
 
@@ -86,4 +86,4 @@ Ofuscar el payload SSTI: espacios/saltos, **comentarios de plantilla** (`{# #}` 
 > - [PayloadsAllTheThings — SSTI (bypass)](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Server%20Side%20Template%20Injection/README.md) · [HackTricks — Jinja2 bypass](https://book.hacktricks.xyz/pentesting-web/ssti-server-side-template-injection/jinja2-ssti)
 > - [Hackmanit — Template injection table](https://github.com/Hackmanit/template-injection-table) · [PortSwigger — SSTI](https://portswigger.net/web-security/server-side-template-injection)
 
-Vista la evasión, el reverso defensivo —cómo se cierra de verdad una SSTI— es la [[05 - Prevención de SSTI]].
+Vista la evasión, el reverso defensivo —cómo se cierra de verdad una SSTI— es la [[07 - Prevención de SSTI]].

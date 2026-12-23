@@ -2,7 +2,6 @@
 tags:
   - Active-Directory
   - Windows
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Kerberos de punta a punta: AS-REQ/TGT, TGS/SPN, claves de sesión, y el PAC — la pieza que explica kerberoasting, golden/silver/diamond tickets y la delegación"
 Fecha de actualización: 2026-12-10

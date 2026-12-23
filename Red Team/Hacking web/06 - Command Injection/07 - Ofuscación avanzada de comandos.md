@@ -200,7 +200,7 @@ Esta es la parte que decide qué técnica usar en un engagement con requisitos d
 
 > [!info]+ Fuentes
 > - [PayloadsAllTheThings — Command Injection (obfuscation)](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md) — wildcards, regex, integer expansion y más.
-> - [GTFOBins](https://gtfobins.github.io/) — binarios alternativos (`openssl`, `xxd`, `sh`) cuando el habitual está filtrado.
+> - [GTFOBins](https://gtfobins.org/) — binarios alternativos (`openssl`, `xxd`, `sh`) cuando el habitual está filtrado.
 > - [HackTricks — Bypass Linux shell restrictions](https://book.hacktricks.xyz/linux-hardening/bypass-bash-restrictions) — referencia viva de combinaciones.
 
 Hacer todo esto a mano es lento y propenso a error. El siguiente paso es automatizar la ofuscación con herramientas dedicadas: [[08 - Herramientas de evasión y ofuscación]].

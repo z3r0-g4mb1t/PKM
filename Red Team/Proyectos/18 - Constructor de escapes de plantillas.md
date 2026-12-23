@@ -130,7 +130,7 @@ Presentable cuando: dado un `SandboxedEnvironment` local (estándar y una subcla
 
 # Conexiones en el vault
 
-El fundamento de la técnica está en [[00 - Motores de plantillas e introducción a SSTI]], [[02 - Explotación de SSTI - Jinja2]] y sobre todo [[04 - Evasión de filtros y sandbox en SSTI]], que este proyecto automatiza y lleva al caso de config no estándar. La primitiva final (RCE) conecta con la familia de [[00 - Introducción a los ataques server-side]] y con el whitebox de revisión de código. La generación de variantes evasivas se apoya en las herramientas de [[06 - Arsenal de herramientas SSTI]].
+El fundamento de la técnica está en [[00 - Motores de plantillas e introducción a SSTI]], [[02 - Explotación de SSTI - Jinja2]] y sobre todo [[04 - Evasión de filtros y sandbox en SSTI]], que este proyecto automatiza y lleva al caso de config no estándar. La primitiva final (RCE) conecta con la familia de [[00 - Introducción a los ataques server-side]] y con el whitebox de revisión de código. La generación de variantes evasivas se apoya en las herramientas de [[08 - Arsenal de herramientas SSTI]].
 
 > [!info]+ Fuentes
 > - Jinja2, [documentación de `SandboxedEnvironment`](https://jinja.palletsprojects.com/en/stable/sandbox/) — `is_safe_attribute`/`is_safe_callable`, la política real (consultado 2026-09-21).

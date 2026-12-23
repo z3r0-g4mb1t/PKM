@@ -51,7 +51,7 @@ const result = eval(trustedConfig); // nosemgrep: js-eval — config interna, no
 ```
 
 > [!warning]+ Cada `nosemgrep` es una decisión que hay que justificar
-> Silenciar un hallazgo es afirmar que es seguro. En un whitebox, cada `nosemgrep` debería llevar el motivo en el comentario, porque es exactamente el tipo de supresión que un atacante busca: <mark style="background: #FFB8EBA6;">un `eval` marcado como "config interna" que en realidad recibe un valor de la base de datos es una inyección de segundo orden esperando</mark> ([[10 - Second-Order Command Injection]]). Revisar los `nosemgrep` existentes en el código del cliente es, en sí, una técnica de caza.
+> Silenciar un hallazgo es afirmar que es seguro. En un whitebox, cada `nosemgrep` debería llevar el motivo en el comentario, porque es exactamente el tipo de supresión que un atacante busca: <mark style="background: #FFB8EBA6;">un `eval` marcado como "config interna" que en realidad recibe un valor de la base de datos es una inyección de segundo orden esperando</mark> ([[04 - Second-Order Command Injection]]). Revisar los `nosemgrep` existentes en el código del cliente es, en sí, una técnica de caza.
 
 # Integración en CI — la revisión incremental
 

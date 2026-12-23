@@ -1,7 +1,6 @@
 ---
 tags:
   - Web/Red-Team
-  - Introduccion
   - LDAP
   - Tipo/Introduccion
 Descripción: "LDAP (Lightweight Directory Access Protocol) es el protocolo para consultar servidores de directorio como Active Directory u OpenLDAP. Muchas aplicaciones —sobre todo…"

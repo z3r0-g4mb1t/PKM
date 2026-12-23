@@ -3,7 +3,7 @@ tags:
   - Blue-Team
   - Redes
   - Sniffing
-  - Introduccion
+  - Tipo/Introduccion
 Descripción: "Network Traffic Analysis (NTA) puede describirse como el acto de examinar el tráfico de la red para caracterizar los puertos y protocolos comunes utilizados, establecer una…"
 Fecha de actualización: 2025-10-20
 Nota previa: 

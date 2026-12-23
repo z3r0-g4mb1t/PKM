@@ -2,7 +2,6 @@
 tags:
   - Active-Directory
   - Windows
-  - Introduccion
   - Tipo/Introduccion
 Descripción: Qué es la delegación de Kerberos, por qué existe, los tres tipos (unconstrained, constrained, RBCD) y las extensiones S4U2Self/S4U2Proxy que todas abusan
 Fecha de actualización: 2026-11-22

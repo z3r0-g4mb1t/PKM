@@ -5,7 +5,7 @@ tags:
   - OSINT
   - Tipo/Deteccion
 Descripción: "Los datos llegan a tener 7 días, no hay IPv6 y el objetivo nunca te ve — pero Shodan sí registra tus consultas"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[00 - Smap - escaneo pasivo con datos de Shodan]]"
 Nota siguiente:
 Area: "[[Smap.base|Smap]]"
@@ -43,7 +43,7 @@ $ smap --active -Pn -sV --version-light 1.1.1.1
 Toma los puertos que Shodan reporta e invoca a **Nmap** para comprobarlos. Es lo correcto antes de reportar, y conviene ser consciente del cambio de naturaleza:
 
 > [!warning]+ `--active` te devuelve al mundo visible
-> A partir de ese flag hay paquetes reales hacia el objetivo, con tu IP y con todas las implicaciones de [[07 - Evasión de firewalls, IDS e IPS|evasión de firewalls]] y [[08 - Detección de escaneos y evasión moderna|detección]]. La ventaja es que el escaneo va **dirigido** —solo a los puertos que Shodan ya listaba— y por tanto es mucho más pequeño y silencioso que un barrido a ciegas. Sigue siendo un escaneo, y sigue necesitando estar en scope.
+> A partir de ese flag hay paquetes reales hacia el objetivo, con tu IP y con todas las implicaciones de [[07 - Evasión de firewalls, IDS e IPS|evasión de firewalls]] y [[11 - Detección y evasión del escaneo|detección]]. La ventaja es que el escaneo va **dirigido** —solo a los puertos que Shodan ya listaba— y por tanto es mucho más pequeño y silencioso que un barrido a ciegas. Sigue siendo un escaneo, y sigue necesitando estar en scope.
 
 # La traza que sí dejas
 
@@ -71,7 +71,7 @@ Aunque los datos fueran de hoy mismo, seguiría habiendo un hueco estructural. S
 # Dependencia de un servicio de terceros
 
 > [!warning]+ Riesgo operativo real
-> `Smap` es un envoltorio sobre una API gratuita que Shodan puede limitar, cambiar o cerrar cuando quiera. El proyecto es pequeño (`s0md3v/Smap`, v0.2.0-rc de abril de 2026, un solo autor). <mark style="background: #FF5582A6;">No lo metas en el camino crítico de una automatización sin plan B</mark> — y el plan B natural es [[04 - naabu - descubrimiento de puertos|`naabu -passive`]], que usa exactamente la misma fuente desde un proyecto con mucho más mantenimiento detrás.
+> `Smap` es un envoltorio sobre una API gratuita que Shodan puede limitar, cambiar o cerrar cuando quiera. El proyecto es pequeño (`s0md3v/Smap`, v1.0.0-beta de agosto de 2026, un solo autor). <mark style="background: #FF5582A6;">No lo metas en el camino crítico de una automatización sin plan B</mark> — y el plan B natural es [[04 - naabu - descubrimiento de puertos|`naabu -passive`]], que usa exactamente la misma fuente desde un proyecto con mucho más mantenimiento detrás.
 
 > [!info]+ Fuente
-> [README de Smap](https://github.com/s0md3v/Smap) — limitaciones declaradas (7 días de antigüedad, sin IPv6, fiabilidad del *fingerprinting* sin `--active`, dependencia de Nmap para la verificación). Metodología de recon pasivo en [[08 - Detección de escaneos y evasión moderna]].
+> [README de Smap](https://github.com/s0md3v/Smap) — limitaciones declaradas (7 días de antigüedad, sin IPv6, fiabilidad del *fingerprinting* sin `--active`, dependencia de Nmap para la verificación). Metodología de recon pasivo en [[11 - Detección y evasión del escaneo]].

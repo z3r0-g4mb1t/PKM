@@ -5,7 +5,7 @@ tags:
   - API
   - Server-Side/SSRF
 Descripción: "Una API es vulnerable a SSRF (Server-Side Request Forgery, también *XSPA*) si usa entrada controlada por el usuario para pedir recursos remotos o locales sin validarla"
-Fecha de actualización: 2026-07-15
+Fecha de actualización: 2026-12-21
 Nota previa: "[[06 - Unrestricted Access to Sensitive Business Flows (API6)]]"
 Nota siguiente: "[[08 - Security Misconfiguration (API8)]]"
 Area: "[[API Attacks.base|API Attacks]]"
@@ -48,10 +48,10 @@ flowchart LR
 
 El lab usa `file://`, pero el SSRF clásico en APIs usa `http://` hacia destinos internos. Todo el arsenal del módulo [[00 - Introducción a los ataques server-side|Server-Side Attacks]] aplica:
 
-- <mark style="background: #FFB86CA6;">**Metadatos cloud**</mark>: `http://169.254.169.254/latest/meta-data/` (AWS), `metadata.google.internal` (GCP), IMDSv1 sin token → robo de credenciales de rol.
+- <mark style="background: #FFB86CA6;">**Metadatos cloud**</mark>: `http://169.254.169.254/latest/meta-data/` (AWS), `metadata.google.internal` (GCP), IMDSv1 sin token → robo de credenciales de rol. Lo que viene después —medir el alcance del rol sin pasarse de alcance— está en [[06 - De la SSRF al compromiso de la cuenta cloud]].
 - **Red interna**: escaneo de puertos, acceso a paneles/DBs internas, `http://localhost:8080/admin`.
 - **Esquemas alternativos**: `file://`, `gopher://` (peticiones arbitrarias, incluso a Redis/SMTP), `dict://`.
-- **Bypass de filtros**: IPs alternativas (decimal, octal, IPv6), redirects, DNS rebinding ([[00 - Introducción a Modern Web Exploitation Techniques|Modern Web Exploitation]]). Ver [[05 - Evasión de defensas SSRF|evasión SSRF]].
+- **Bypass de filtros**: IPs alternativas (decimal, octal, IPv6), redirects, [[00 - Introducción a DNS Rebinding|DNS rebinding]]. Ver [[05 - Evasión de defensas SSRF|evasión SSRF]].
 
 > [!tip]+ Dónde buscar SSRF en una API
 > Cualquier parámetro que sea una **URL, una ruta o un `fileURI`**: webhooks, "importar desde URL", generación de PDF/thumbnails, avatares por URL, callbacks, integraciones. Y como aquí, campos que almacenan rutas y que un mass assignment permite reescribir.

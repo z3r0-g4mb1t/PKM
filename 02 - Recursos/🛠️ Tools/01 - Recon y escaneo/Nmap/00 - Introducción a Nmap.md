@@ -4,8 +4,8 @@ tags:
   - Escaneo/Redes
   - Linux
   - Tipo/Introduccion
-Descripción: "Nmap (*Network Mapper*) es un escáner de red y herramienta de auditoría de seguridad open-source, escrito en C, C++, Python y Lua"
-Fecha de actualización: 2026-11-12
+Descripción: "Qué es Nmap, dónde vive realmente su inteligencia (los ficheros de datos que puedes auditar) y el recorrido de las siete notas de la carpeta"
+Fecha de actualización: 2026-12-22
 Nota previa:
 Nota siguiente: "[[01 - Host Discovery]]"
 Area: "[[Nmap.base|Nmap]]"
@@ -34,6 +34,48 @@ Nmap se organiza en cinco técnicas que son, además, el **orden lógico** de tr
 3. [[03 - Enumeración de servicios y versiones|Service & version detection]] — qué software corre y en qué versión.
 4. **Detección de SO** (`-O`) — fingerprinting del sistema operativo (se cubre junto a la enumeración de versiones).
 5. [[04 - Nmap Scripting Engine (NSE)|NSE]] — interacción scriptable con el servicio (vuln checks, brute, discovery…).
+
+A eso se le suman las tres notas que no son una técnica sino el oficio alrededor: el [[05 - Rendimiento y timing|timing]], la [[06 - Guardar y explotar resultados|gestión de la salida]] y la [[07 - Evasión de firewalls, IDS e IPS|evasión]].
+
+# Los ficheros de datos: dónde vive la inteligencia de Nmap
+
+Nmap no lleva su conocimiento en el binario sino en **ficheros de texto plano** que puedes leer, auditar y modificar. Saber cuál manda en cada cosa es lo que permite explicar por qué un escaneo da lo que da:
+
+| Fichero | Qué contiene | Qué decide |
+| - | - | - |
+| `nmap-services` | Puertos con nombre de servicio y su **open-frequency** | Qué entra en `--top-ports` y en `--port-ratio` (ver [[02 - Escaneo de puertos y hosts]]) |
+| `nmap-service-probes` | Sondas, `match`, `softmatch`, `rarity`, `ports` | Todo el comportamiento de `-sV` (ver [[03 - Enumeración de servicios y versiones]]) |
+| `nmap-os-db` | *Fingerprints* de pila TCP/IP | Los resultados de `-O` |
+| `nmap-mac-prefixes` | OUI → fabricante | El fabricante que muestra en LAN y los nombres que acepta `--spoof-mac` |
+| `nmap-protocols` | Números de protocolo IP con nombre | La salida de `-sO` y los protocolos de `-PO` |
+| `nmap-rpc` | Programas RPC con su número | El `direct RPC scan` y la identificación de servicios RPC |
+| `scripts/` + `script.db` | Los 620 `.nse` y su índice | Qué encuentra `--script` por nombre o categoría |
+
+<mark style="background: #8000E1A6;">Son ficheros, no una base de datos opaca</mark>: un `grep` sobre `nmap-services` te dice al instante si un puerto está en el top-1000 y con qué frecuencia, y un vistazo a `nmap-service-probes` te enseña exactamente qué bytes va a enviar una sonda antes de enviarla. En un engagement con restricciones, esa capacidad de auditar el tráfico *antes* de generarlo vale más que cualquier flag.
+
+```shell-session
+$ grep -P "\t3389/tcp\t" /usr/share/nmap/nmap-services
+ms-wbt-server	3389/tcp	0.083904	# Microsoft Remote Display Protocol (aka ms-term-serv, microsoft-rdp) | MS WBT Server
+
+$ grep -P "\t22/tcp\t" /usr/share/nmap/nmap-services
+ssh	22/tcp	0.182286	# Secure Shell Login
+```
+
+La cabecera del fichero declara los campos: «nombre de servicio, portnum/protocolo, **open-frequency**, comentarios opcionales». Ese `0.083904` del RDP frente al `0.182286` de SSH es lo que ordena el `--top-ports`: <mark style="background: #FFB8EBA6;">SSH apareció abierto más del doble de veces que RDP</mark> en el estudio con el que se generó el fichero. Y explica por qué puertos "obvios" de una red corporativa concreta pueden no entrar en el top-1000 global: la frecuencia es de Internet, no de tu cliente.
+
+# El recorrido de esta carpeta
+
+| Nota | Qué resuelve |
+| - | - |
+| [[01 - Host Discovery]] | Qué máquinas están vivas, y por qué un `/24` puede salir falsamente entero |
+| [[02 - Escaneo de puertos y hosts]] | Los seis estados y qué significa de verdad cada respuesta |
+| [[03 - Enumeración de servicios y versiones]] | Cómo funciona `-sV` por dentro, y `-O` |
+| [[04 - Nmap Scripting Engine (NSE)]] | Interrogar la lógica del servicio, con expresiones de selección |
+| [[05 - Rendimiento y timing]] | Las palancas del tiempo y por qué más rápido puede tardar más |
+| [[06 - Guardar y explotar resultados]] | La salida como entrada, y el escaneo diferencial con `ndiff` |
+| [[07 - Evasión de firewalls, IDS e IPS]] | Los flags de evasión nativos y qué esperar de ellos hoy |
+
+Lo **tool-agnostic** —estados de puerto como concepto, descubrimiento sin escanear, IPv6, escala, detección— vive en [[00 - El problema del descubrimiento de red|Descubrimiento y escaneo de red]], y las alternativas a Nmap en [[12 - Arsenal de descubrimiento y escaneo]].
 
 # Sintaxis
 
@@ -100,11 +142,18 @@ Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
 Cada línea es `puerto/protocolo`, `estado` y `servicio`. La distinción entre `open`, `closed` y `filtered` es la base de todo lo demás y se detalla en [[02 - Escaneo de puertos y hosts]].
 
 > [!warning]+ Sigiloso ≠ indetectable
-> El SYN scan se llamaba "*stealth scan*" cuando los IDS solo miraban conexiones completas. <mark style="background: #FF5582A6;">En 2026 eso ya no es cierto</mark>: <mark style="background: #ADCCFFA6;">cualquier IDS/IPS moderno (Suricata, Zeek, Snort) detecta el patrón de medio-open contra muchos puertos como portscan trivial</mark>. La evasión real se trabaja en [[07 - Evasión de firewalls, IDS e IPS]] y [[08 - Detección de escaneos y evasión moderna]].
+> El SYN scan se llamaba "*stealth scan*" cuando los IDS solo miraban conexiones completas. <mark style="background: #FF5582A6;">En 2026 eso ya no es cierto</mark>: <mark style="background: #ADCCFFA6;">cualquier IDS/IPS moderno (Suricata, Zeek, Snort) detecta el patrón de medio-open contra muchos puertos como portscan trivial</mark>. La evasión real se trabaja en [[07 - Evasión de firewalls, IDS e IPS]] y [[11 - Detección y evasión del escaneo]].
 
 # Nmap en el flujo profesional actual
 
-Nmap prima **profundidad y fiabilidad**, no velocidad bruta. El patrón habitual en pentest/bug bounty moderno es de **dos fases**: primero un barrido ultrarrápido de puertos con `masscan` o `RustScan` sobre todo el rango, y luego Nmap dirigido (`-sCV`) solo a los puertos vivos para enumerar servicio, versión y NSE. Ese arsenal complementario se detalla en [[09 - Arsenal de herramientas de escaneo]].
+Nmap prima **profundidad y fiabilidad**, no velocidad bruta. El patrón habitual en pentest/bug bounty moderno es de **dos fases**: primero un barrido ultrarrápido de puertos con `masscan` o `RustScan` sobre todo el rango, y luego Nmap dirigido (`-sCV`) solo a los puertos vivos para enumerar servicio, versión y NSE. Ese arsenal complementario se detalla en [[12 - Arsenal de descubrimiento y escaneo]].
 
 > [!important]+ Autorización
 > Escanear infraestructura sin permiso escrito es ilegal en la mayoría de jurisdicciones y viola las reglas de casi todo programa de bug bounty. Acota siempre el escaneo al *scope* autorizado; un `-p-` a un rango entero fuera de alcance es un incidente, no un hallazgo.
+
+> [!info]+ El *qué* y el *porqué*, fuera de esta carpeta
+> Estas notas cubren **cómo se usa Nmap**. La teoría tool-agnostic —por qué una sonda L2 es más fiable que una L3, qué significa de verdad cada estado de puerto, cómo funciona el motor de fingerprinting, qué escaneos explotan ambigüedades de la RFC de TCP, cómo se descubre en IPv6 o detrás de un CDN— vive en el sub-tema [[00 - El problema del descubrimiento de red|Descubrimiento y escaneo de red]]. Si un comando de aquí no te cuadra, la explicación suele estar allí.
+
+> [!info]+ Fuentes
+> - Nmap — [nmap.org/book](https://nmap.org/book/) (referencia canónica) y [changelog](https://nmap.org/changelog.html) para versiones y cifras por release.
+> - Los ficheros de datos y sus valores están verificados contra el repositorio del proyecto: [`nmap-services`](https://github.com/nmap/nmap/blob/master/nmap-services) —cabecera «Service name, portnum/protocol, open-frequency, optional comments» y las líneas de `3389/tcp` (`0.083904`) y `22/tcp` (`0.182286`)— y el [listado de la raíz del repositorio](https://github.com/nmap/nmap) para `nmap-os-db`, `nmap-mac-prefixes`, `nmap-protocols` y `nmap-rpc`. Consultado 2026-12-22.

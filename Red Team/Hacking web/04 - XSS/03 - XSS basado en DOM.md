@@ -112,7 +112,7 @@ El laboratorio clásico es cómodo porque no genera tráfico al añadir un ítem
 
 Para encontrar el flujo, la revisión estática del bundle es tediosa y la dinámica es lo que funciona:
 
-- <mark style="background: #FFB86CA6;">**DOM Invader**</mark> (integrado en el navegador de [[Burp Suite]]) instrumenta los sources y sinks del navegador y te dice qué entrada llega a qué sink, con la pila de llamadas. Es la herramienta decisiva del tema.
+- <mark style="background: #FFB86CA6;">**DOM Invader**</mark> (integrado en el navegador de [[Burp Suite]]) instrumenta los sources y sinks del navegador y te dice qué entrada llega a qué sink, con la pila de llamadas. Es la herramienta decisiva del tema. Desde la **v3** (dic-2026) además confirma si el hallazgo ejecuta de verdad y da un veredicto de qué defensa lo bloquea: [[05 - DOM Invader v3|qué trae la reescritura]].
 - **Eval Villain** (extensión de Firefox) hace algo equivalente: engancha sinks y avisa cuando reciben datos que tú controlas, con buena visibilidad de `eval` y de las transformaciones intermedias.
 - Para revisión estática, recupera los *sourcemaps* si están publicados (el bundle minificado es ilegible) y busca los nombres de los sinks de la tabla.
 

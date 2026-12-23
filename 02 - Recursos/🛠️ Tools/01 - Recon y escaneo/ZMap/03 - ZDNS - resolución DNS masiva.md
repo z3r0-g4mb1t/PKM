@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - DNS
 Descripción: "Resolver millones de nombres con recursión propia, sin depender de un resolver ajeno que te limite o te mienta"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[02 - ZGrab2 - handshakes L7 y banners a escala]]"
 Nota siguiente: "[[04 - Evasión, detección y ética del escaneo a escala]]"
 Area: "[[ZMap.base|ZMap]]"
@@ -39,7 +39,7 @@ $ echo "censys.io" | zdns mxlookup --ipv4-lookup
 | --- | --- |
 | `--iterative` | Recursión propia desde los servidores raíz. |
 | `--name-servers` | Resolutores a usar (los rota por consulta). |
-| `--threads` | Goroutines concurrentes — **por defecto 1.000**. |
+| `--threads` | Goroutines concurrentes — **por defecto 1.000** (ver el aviso del `ulimit`). |
 | `--input-file` / `--output-file` | Entrada y salida por fichero. |
 | `--retries` | Reintentos por servidor durante la iteración. |
 | `--timeout` | Tope por consulta. |
@@ -94,5 +94,16 @@ Pregunta **el mismo nombre a servidores distintos** y compara. <mark style="back
 > [!important]+ El error de medida clásico
 > Con 1.000 goroutines por defecto y `--timeout` bajo, ZDNS produce **falsos `SERVFAIL`** por saturación propia o del camino, no porque el nombre no exista. Antes de dar por muerta una lista de subdominios, repite los fallos con menos hilos y más timeout. Es el equivalente DNS del falso negativo por falta de reintentos de [[00 - Introducción a masscan y el escaneo stateless|masscan]].
 
+> [!danger]+ 1.000 hilos contra un `ulimit` de 1.024: el mismo fallo que RustScan
+> ZDNS abre **un socket (y por tanto un descriptor y un puerto efímero) por hilo**. Su propia documentación lo avisa: el default de 1.000 hilos está <mark style="background: #FF5582A6;">justo por debajo del máximo de ficheros abiertos por defecto en Linux, que es 1.024</mark>. Subir `--threads` por encima de eso **sin tocar el `ulimit` antes** no da un error claro: da fallos de resolución que parecen problemas de red o nombres inexistentes.
+>
+> ```shell-session
+> $ ulimit -n                 # comprobar ANTES
+> 1024
+> $ ulimit -n 65535 && zdns A --iterative --threads 5000 -o out.json
+> ```
+>
+> Es exactamente el mismo fallo silencioso que el `--batch-size` de [[01 - Configuración, rendimiento y Scripting Engine|RustScan]], y por el mismo motivo: una herramienta que trabaja con sockets del sistema operativo está limitada por el sistema operativo, no por la red.
+
 > [!info]+ Fuente
-> [README de ZDNS](https://github.com/zmap/zdns) — recursión propia, `--iterative`, lista de módulos y tipos de registro, `--threads` por defecto 1.000, niveles de verbosidad, `--name-server-mode` y ejemplos de invocación. Estado verificado 2026-08-04: **v2.1.1 (mayo 2026)**.
+> [README de ZDNS](https://github.com/zmap/zdns), consultado el 2026-12-22 — recursión propia, `--iterative`, lista de módulos y tipos de registro, niveles de verbosidad, `--name-server-mode` y ejemplos de invocación. La sección *Threads, Sockets, and Performance* es la fuente del aviso del `ulimit`: *«ZDNS uses 1,000 threads, which is less than Linux's default max number of 1024 [open files]»*. Estado re-verificado contra la API de GitHub: último *release* **v2.1.1 (2026-05-28)**, último commit **2026-12-22**.

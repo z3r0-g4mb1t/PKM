@@ -168,6 +168,6 @@ mapfile -t x < /etc/passwd; echo "${x[@]}"
 
 > [!info]+ Fuentes
 > - [PayloadsAllTheThings — Bypass blacklisted commands](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md#bypass-blacklisted-commands)
-> - [GTFOBins](https://gtfobins.github.io/) — binarios alternativos para la misma acción cuando el habitual está vetado.
+> - [GTFOBins](https://gtfobins.org/) — binarios alternativos para la misma acción cuando el habitual está vetado.
 
 Estas inserciones cambian el aspecto del comando, pero un WAF las reconoce. El siguiente paso es la ofuscación que transforma el comando hasta hacerlo irreconocible: [[07 - Ofuscación avanzada de comandos]].

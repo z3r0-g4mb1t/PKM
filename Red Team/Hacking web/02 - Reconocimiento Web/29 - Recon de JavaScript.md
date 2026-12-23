@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "El JavaScript del front-end es el mapa del back-end: de él se extraen rutas de API, endpoints ocultos y secretos que ningún crawler de HTML ve"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-21
 Nota previa: "[[28 - Origen real tras WAF, CDN y balanceadores]]"
 Nota siguiente: "[[30 - Wordlists a medida]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -68,7 +68,7 @@ Lo que persigues en el JS, y a dónde lleva cada hallazgo:
 
 El salto de nivel. Cuando un bundle minificado conserva su `source map` (`.js.map`), <mark style="background: #FF5582A6;">recuperas el **código fuente original**</mark>: nombres de variables reales, comentarios, estructura de carpetas interna, endpoints y a veces secretos que la minificación ocultaba a la vista pero no borraba.
 
-Cómo localizarlo: busca el comentario `//# sourceMappingURL=main.js.map` al final del bundle, o prueba a pelo `main.js.map` / `app.js.map`. Para reconstruir el árbol completo:
+Cómo localizarlo: busca el comentario `//# sourceMappingURL=main.js.map` al final del bundle, o prueba a pelo `main.js.map` / `app.js.map`. <mark style="background: #FFB8EBA6;">Dos vías más que ese grep no ve</mark>: la cabecera HTTP `sourcemap`, que según ECMA-426 **tiene precedencia sobre el comentario** (así que un build que borró el comentario puede seguir sirviendo el mapa), y el comentario legacy `//@`, que los consumidores aceptan pero el grep de `//#` no encuentra. El detalle completo de los campos y la precedencia, en [[04 - Fuga de código por source maps y artefactos de build]]. Para reconstruir el árbol completo:
 
 ```shell-session
 $ npx unwebpack-sourcemap -o ./src https://target.com/static/js/main.abcd1234.js.map
@@ -76,6 +76,9 @@ $ sourcemapper -url https://target.com/static/js/main.js.map -output ./src
 ```
 
 Si el JS está **ofuscado** (minificado agresivo, *packed*, `obfuscator.io`) y no hay source map, primero hay que revertirlo para poder leerlo: [[00 - Introducción y código fuente|desofuscación de JavaScript]].
+
+> [!important]+ En aplicaciones SSR modernas, el bundle no es un atajo: es la única vía
+> Todo lo de arriba aplica a cualquier aplicación con JavaScript. Pero en Next.js, Nuxt, SvelteKit y Remix <mark style="background: #FF5582A6;">una parte grande de la superficie **no tiene URL propia** y no se descubre de ninguna otra forma</mark>: se invoca por un identificador generado en el build que solo existe en los artefactos de compilación. Ahí este pipeline deja de ser un complemento del fuzzing y pasa a ser el método principal. El modelo de confianza de esos frameworks, los `grep` específicos y qué hacer con lo que encuentres están en [[00 - Introducción a los frameworks SSR modernos|frameworks SSR modernos]] y [[03 - Metodología y arsenal para frameworks SSR|su arsenal]].
 
 # OPSEC y recon continuo
 

@@ -77,6 +77,6 @@ Para el endpoint, la vía no son los [[05 - Encoders|encoders]] (que <mark style
 Lo que un pentest debe recomendar al cliente para cazar MSF: EDR con detección de *reflective injection* y *remote thread*, reglas de red para el puerto 4444 y los certificados/JA3 conocidos de Metasploit, egress filtering, y firmas YARA para Meterpreter. Documentar qué se detectó y qué no es el entregable — [reglas de detección de MSF en Sigma/Elastic](https://github.com/SigmaHQ/sigma) son un buen punto de partida.
 
 > [!info]+ Fuentes
-> [MITRE ATT&CK](https://attack.mitre.org) · [reglas Sigma](https://github.com/SigmaHQ/sigma) · investigaciones de detección de Meterpreter (Red Canary, Elastic Security Labs). La evasión de red comparte principios con [[08 - Detección de escaneos y evasión moderna|la de Nmap]].
+> [MITRE ATT&CK](https://attack.mitre.org) · [reglas Sigma](https://github.com/SigmaHQ/sigma) · investigaciones de detección de Meterpreter (Red Canary, Elastic Security Labs). La evasión de red comparte principios con [[11 - Detección y evasión del escaneo|la de Nmap]].
 
 Cierra el sub-tema el [[13 - Arsenal - automatización y alternativas|arsenal moderno]]: automatización de MSF y las alternativas cuando MSF no es la herramienta adecuada.

@@ -77,7 +77,7 @@ Relevante en 2026 por los puntos ciegos que crea:
 
 # Relevancia ofensiva
 
-DNS filtra información a raudales mal configurado: una `AXFR` abierta entrega subdominios e IPs internas de golpe, los `SRV`/`TXT` revelan la infraestructura (incluidos los DCs de AD), y los `CNAME` colgantes habilitan *takeover*. El recon pasivo de dominio está en [[01 - Reconocimiento de dominio]]; el ataque directo a un servidor DNS en [[07 - DNS|Footprinting de DNS]] y [[08 - Ataque a DNS]].
+DNS filtra información a raudales mal configurado: una `AXFR` abierta entrega subdominios e IPs internas de golpe, los `SRV`/`TXT` revelan la infraestructura (incluidos los DCs de AD), y los `CNAME` colgantes habilitan *takeover*. El recon pasivo de dominio está en [[01 - Reconocimiento de dominio]]; el ataque directo a un servidor DNS en [[07 - DNS|Footprinting de DNS]] y [[10 - Ataque a DNS]].
 
 > [!info]+ Fuentes
 > - [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034)/[1035](https://datatracker.ietf.org/doc/html/rfc1035) (DNS), [RFC 4033-4035](https://datatracker.ietf.org/doc/html/rfc4033) (DNSSEC), [RFC 7858](https://datatracker.ietf.org/doc/html/rfc7858) (DoT), [RFC 8484](https://datatracker.ietf.org/doc/html/rfc8484) (DoH).

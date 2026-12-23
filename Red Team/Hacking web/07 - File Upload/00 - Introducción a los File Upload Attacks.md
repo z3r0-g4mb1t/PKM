@@ -1,7 +1,6 @@
 ---
 tags:
   - Web/Red-Team
-  - Introduccion
   - File-Upload
   - Tipo/Introduccion
 Descripción: "Una vulnerabilidad de subida de ficheros (file upload) existe cuando una aplicación permite al usuario almacenar un fichero en el servidor sin validar correctamente su tipo…"

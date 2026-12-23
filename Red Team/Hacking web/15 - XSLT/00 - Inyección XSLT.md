@@ -4,10 +4,10 @@ tags:
   - Pentesting/Explotacion
   - Server-Side/XSLT
   - Tipo/Introduccion
-Descripción: "XSLT (eXtensible Stylesheet Language Transformations) es un lenguaje para transformar documentos XML en otros formatos —HTML, texto, otro XML—"
-Fecha de actualización: 2026-06-22
-Nota previa: ""
-Nota siguiente: "[[01 - Prevención de XSLT]]"
+Descripción: XSLT (eXtensible Stylesheet Language Transformations) es un lenguaje para transformar documentos XML en otros formatos —HTML, texto, otro XML—
+Fecha de actualización: 2026-12-21
+Nota previa: 
+Nota siguiente: "[[01 - Fingerprinting y capacidades del procesador XSLT]]"
 Area: "[[XSLT.base|XSLT]]"
 ---
 
@@ -28,57 +28,28 @@ Una hoja XSLT define la plantilla de salida y la rellena con datos del XML. Elem
 
 produce una línea por fruta. Lo relevante para el ataque: si controlamos parte de la hoja XSL, podemos añadir nuestros propios elementos `<xsl:...>`.
 
-# Identificar la inyección
+# Dónde aparece de verdad
 
-Igual que con [[01 - Identificación de SSTI|SSTI]], se empieza rompiendo la sintaxis. Un campo reflejado (p. ej. un nombre que aparece en la cabecera de una lista renderizada por XSLT) con un `<` suelto debería provocar un error de XML mal formado:
+El patrón vulnerable no es "la app usa XSLT", es **la app construye la hoja XSL con datos de entrada**. Los sitios donde pasa:
 
-```
-name=<
-```
+- **Generación de informes y exportaciones.** Un XML de datos + una plantilla XSL que produce el HTML o el PDF, con el título, el rango de fechas o el nombre del cliente insertados en la plantilla.
+- **Integraciones B2B y procesamiento de documentos.** Facturación electrónica, SOAP heredado, intercambio de catálogos: dominios donde el XML sigue siendo el formato nativo y donde [[00 - Introducción a Web Services y APIs|los web services]] viven.
+- **Plantillas de correo y de documentos configurables por el cliente.** Lo más peligroso: la aplicación **ofrece** editar la plantilla como una funcionalidad, con lo que la inyección es por diseño y la única barrera es el *sandbox* del procesador.
+- **Renderizado de feeds.** RSS/Atom transformados a HTML del lado servidor.
 
-Un `500 Internal Server Error` no confirma, pero delata el problema. La confirmación —y un *fingerprint* valioso— llega inyectando elementos XSL que leen propiedades del sistema:
+<mark style="background: #FFB86CA6;">Cuando la edición de plantillas es una feature de pago, el bug se convierte en "cualquier cliente de la plataforma puede ejecutar código en el servidor"</mark> — y eso es un fallo multi-tenant, no solo una inyección ([[07 - Lógica multi-tenant y de organización|lógica multi-tenant]]).
 
-```xml
-Version: <xsl:value-of select="system-property('xsl:version')" />
-Vendor: <xsl:value-of select="system-property('xsl:vendor')" />
-Vendor URL: <xsl:value-of select="system-property('xsl:vendor-url')" />
-```
+# Cómo se ataca
 
-<mark style="background: #FF5582A6;">Si la respuesta interpreta estos elementos, la inyección está confirmada</mark> y, de paso, identificamos el procesador. (En XSLT **1.0**/`libxslt` solo existen `version`, `vendor` y `vendor-url`; `product-name`/`product-version` son de XSLT 2.0 y devuelven vacío en libxslt.) El *fingerprint* decide el payload: `vendor`=`libxslt` → PHP/XSLT 1.0 → probar `php:function`; `vendor`=`Saxonica` → Java/XSLT 2.0 → probar `unparsed-text`/`document`.
+Lo relevante para el ataque: si controlamos parte de la hoja XSL, podemos añadir nuestros propios elementos `<xsl:…>`. A partir de ahí el proceso es siempre el mismo y está desarrollado en las dos notas siguientes:
 
-# Lectura de ficheros (LFI)
+1. **Confirmar e identificar el procesador** — [[01 - Fingerprinting y capacidades del procesador XSLT|fingerprinting]]. No es un paso opcional: el estándar deja a cada implementación decidir qué puede tocar del exterior, así que <mark style="background: #FF5582A6;">no existe "el payload de XSLT", existe el payload de *ese* procesador</mark>.
+2. **Explotar según sus capacidades** — [[02 - Explotación de XSLT - lectura, SSRF y RCE|lectura, SSRF y RCE]]: `php:function` en PHP, `unparsed-text()` en 2.0+, `document()` en todos.
 
-Qué función sirve depende de la **versión** y la **configuración** del procesador:
-
-- **`unparsed-text`** (XSLT **2.0**) lee un fichero local:
-
-```xml
-<xsl:value-of select="unparsed-text('/etc/passwd', 'utf-8')" />
-```
-
-Pero `libxslt` solo soporta XSLT **1.0**, así que ahí falla. La vía real en stacks PHP:
-
-- **`php:function`** (si el procesador admite funciones PHP — habitual con el `libxslt` de PHP): <mark style="background: #FFB86CA6;">llama a cualquier función PHP</mark>, incluida `file_get_contents`:
-
-```xml
-<xsl:value-of select="php:function('file_get_contents','/etc/passwd')" />
-```
-
-# Remote Code Execution (RCE)
-
-Si el procesador permite funciones PHP, el salto a RCE es inmediato llamando a `system`:
-
-```xml
-<xsl:value-of select="php:function('system','id')" />
-```
-
-<mark style="background: #8000E1A6;">`php:function` es la llave maestra</mark>: convierte la inyección XSLT en ejecución de PHP arbitrario (LFI con `file_get_contents`, RCE con `system`/`passthru`). Por eso, en un objetivo PHP, lo primero tras confirmar es probar `php:function`.
-
-> [!info]+ Más allá de PHP: `document()` y SSRF
-> El elemento `<xsl:value-of select="document('http://169.254.169.254/...')"/>` puede forzar al procesador a **traer un recurso externo** → [[01 - Introducción a SSRF|SSRF]] / lectura de ficheros vía `document('file:///etc/passwd')`, incluso sin funciones PHP. **También funciona en `libxslt` (PHP)**, con dos gates de seguridad **independientes**: el vector de **red** (`http://`) lo corta `XSL_SECPREF_READ_NETWORK` y el de **fichero local** (`file://`) lo corta `XSL_SECPREF_READ_FILE` — para el SSRF importa el primero (no basta con desactivar `READ_FILE`). Es la vía principal cuando el procesador no es PHP (Java/Saxon, .NET). Como en [[00 - Motores de plantillas e introducción a SSTI|SSTI]], el payload concreto depende del motor —identifícalo primero—.
+Como en [[00 - Motores de plantillas e introducción a SSTI|SSTI]], el orden importa: identificar primero, disparar después.
 
 > [!info]+ Fuentes
-> - [W3C — XSLT 3.0](https://www.w3.org/TR/xslt-30/) · [PortSwigger / HackTricks — XSLT Server Side Injection](https://book.hacktricks.xyz/pentesting-web/xslt-server-side-injection-extensible-stylesheet-language-transformations)
+> - [W3C — XSLT 1.0](https://www.w3.org/TR/xslt-10/) (la versión que implementa la mayoría de procesadores desplegados) · [XSLT 3.0](https://www.w3.org/TR/xslt-30/)
 > - [PayloadsAllTheThings — XSLT Injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XSLT%20Injection)
 
-El reverso defensivo cierra el sub-tema y el módulo: [[01 - Prevención de XSLT]].
+El reverso defensivo cierra el sub-tema: [[03 - Prevención y detección de XSLT]].

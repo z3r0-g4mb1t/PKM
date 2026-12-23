@@ -68,7 +68,7 @@ flowchart TD
 > Que `{{7*7}}` se **evalúe a 49** es la firma de SSTI (ejecución server-side). Si el `{{7*7}}` se refleja **literal** en el HTML, no hay motor evaluándolo: será [[00 - Introducción a XSS|XSS]] u otra cosa, no SSTI. Comprueba siempre que el resultado es el **producto**, no la cadena.
 
 > [!important]+ Contexto importa
-> El payload debe encajar en el contexto donde cae tu input (atributo, texto, comentario de plantilla). Si `{{7*7}}` no se evalúa pero sospechas SSTI, prueba a **cerrar** el contexto previo y variantes por motor (`{%...%}` en Jinja, etiquetas de bloque). Los escáneres ([[06 - Arsenal de herramientas SSTI|SSTImap]]) automatizan este barrido de firmas.
+> El payload debe encajar en el contexto donde cae tu input (atributo, texto, comentario de plantilla). Si `{{7*7}}` no se evalúa pero sospechas SSTI, prueba a **cerrar** el contexto previo y variantes por motor (`{%...%}` en Jinja, etiquetas de bloque). Los escáneres ([[08 - Arsenal de herramientas SSTI|SSTImap]]) automatizan este barrido de firmas.
 
 > [!info]+ Fuentes
 > - [PortSwigger — Identifying SSTI](https://portswigger.net/web-security/server-side-template-injection#identify) · [Hackmanit — Template injection table](https://github.com/Hackmanit/template-injection-table)

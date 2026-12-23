@@ -170,7 +170,7 @@ Mail To :  victim@academy.htb
 gopher://127.0.0.1:25/_MAIL%20FROM:attacker%40academy.htb%0ARCPT%20To:victim%40academy.htb%0ADATA%0A...
 ```
 
-<mark style="background: #FFB86CA6;">El salto de "leer una respuesta interna" a "ejecutar comandos vía Redis/FastCGI" es lo que convierte una SSRF en *critical*</mark>. Gopherus depende de **Python 2** (heredado); el detalle del arsenal y alternativas, en [[07 - Arsenal de herramientas SSRF|arsenal]].
+<mark style="background: #FFB86CA6;">El salto de "leer una respuesta interna" a "ejecutar comandos vía Redis/FastCGI" es lo que convierte una SSRF en *critical*</mark>. Gopherus depende de **Python 2** (heredado); el detalle del arsenal y alternativas, en [[08 - Arsenal de herramientas SSRF|arsenal]].
 
 > [!info]+ Fuentes
 > - [PortSwigger — Exploiting SSRF](https://portswigger.net/web-security/ssrf) · [Gopherus](https://github.com/tarunkant/Gopherus)

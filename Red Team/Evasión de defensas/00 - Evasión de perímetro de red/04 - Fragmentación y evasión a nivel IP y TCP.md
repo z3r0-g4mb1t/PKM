@@ -28,7 +28,7 @@ Las palancas para crear esa ambigüedad son la **fragmentación** (¿qué fragme
 Por qué murió, con nombre técnico: los IDS modernos hacen **reensamblado con conciencia del destino** (*target-based reassembly*). En **Suricata** el motor `defrag` y `stream` aplican una `host-os-policy` por rango de IPs: le dices que tal host es Linux, tal otro Windows, y reensambla los solapamientos **exactamente como lo haría ese sistema**. **Snort** hace lo mismo con `frag3` y sus políticas (`first`, `last`, `bsd`, `linux`, `windows`…). Cuando el IDS reensambla igual que el host, <mark style="background: #8000E1A6;">la ambigüedad que hacía posible la evasión desaparece</mark>. Y por delante, cualquier **firewall con estado** reensambla el datagrama antes de decidir, así que la firma vuelve a estar entera cuando se inspecciona.
 
 > [!warning]+ La fragmentación puede empeorar tu OPSEC
-> Un stream fragmentado en trozos de 8 bytes **no es tráfico normal**: es una anomalía en sí misma. Reglas de Suricata como las de la categoría `stream-events` disparan por *fragmentos solapados* o *tiny fragments*. Fragmentar hoy no te oculta: te **señala** ([[08 - Detección de escaneos y evasión moderna|detección moderna]]).
+> Un stream fragmentado en trozos de 8 bytes **no es tráfico normal**: es una anomalía en sí misma. Reglas de Suricata como las de la categoría `stream-events` disparan por *fragmentos solapados* o *tiny fragments*. Fragmentar hoy no te oculta: te **señala** ([[11 - Detección y evasión del escaneo|detección moderna]]).
 
 # Decoys y source spoofing: `-D` y `-S`
 

@@ -77,7 +77,7 @@ El documento enumera varios más, que conviene conocer para auditar un cliente/s
 
 # El vector `localhost`: MCP en tu propia máquina
 
-Un matiz que conecta con [[08 - MLflow, del path traversal al RCE#El MLflow de 2026: sigue igual de roto|MLflow]]: muchos servidores MCP corren en **local**, y la spec avisa de que un servidor local inseguro dejado escuchando en `localhost` es alcanzable desde el navegador vía **DNS rebinding**. Por eso la [[01 - El protocolo MCP - mensajes, transportes y ciclo de vida#`Streamable HTTP` — remoto|spec obliga]] a que el servidor valide la cabecera `Origin` (HTTP 403 si es inválida) en el transporte `Streamable HTTP`. Un servidor MCP local que no valide `Origin` es un RCE potencial desde una web maliciosa — exactamente el patrón de [[04 - DNS Rebinding para bypass de Same-Origin Policy|DNS rebinding contra la SOP]].
+Un matiz que conecta con [[08 - MLflow, del path traversal al RCE#El MLflow de 2026: sigue igual de roto|MLflow]]: muchos servidores MCP corren en **local**, y la spec avisa de que un servidor local inseguro dejado escuchando en `localhost` es alcanzable desde el navegador vía **DNS rebinding**. Por eso la [[01 - El protocolo MCP - mensajes, transportes y ciclo de vida#`Streamable HTTP` — remoto|spec obliga]] a que el servidor valide la cabecera `Origin` (HTTP 403 si es inválida) en el transporte `Streamable HTTP`. Un servidor MCP local que no valide `Origin` es un RCE potencial desde una web maliciosa — exactamente el patrón de [[03 - DNS Rebinding para bypass de Same-Origin Policy|DNS rebinding contra la SOP]].
 
 # Qué comprobar en un pentest de MCP con OAuth
 

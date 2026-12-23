@@ -2,7 +2,6 @@
 tags:
   - Active-Directory
   - Windows
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Cómo identifica Windows a cada principal (SID/RID), cómo decide qué puede hacer (token de acceso) y cómo protege cada objeto (security descriptor, DACL/ACE)"
 Fecha de actualización: 2026-11-20

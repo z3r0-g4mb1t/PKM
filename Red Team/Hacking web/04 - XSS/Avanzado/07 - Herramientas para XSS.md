@@ -160,7 +160,7 @@ Convierte media hora de recodificar a mano en dos minutos de iteración. Es la h
 
 # Lo demás, por si hace falta
 
-- **DOM Invader** (Burp): además de sinks, detecta [[08 - DOM Clobbering|clobbering]] y [[09 - Prototype Pollution hacia XSS|prototype pollution]] automáticamente, con el gadget ya identificado.
+- **DOM Invader** (Burp): además de sinks, detecta [[08 - DOM Clobbering|clobbering]] y [[09 - Prototype Pollution hacia XSS|prototype pollution]] automáticamente, con el gadget ya identificado. La [[05 - DOM Invader v3|v3 de diciembre de 2026]] añade confirmación del hallazgo (`Confirmed` / `Not confirmed` / `Cant confirm`), veredicto de CSP y Trusted Types **por sink**, escaneo de parámetros de URL carácter a carácter, y una API de comandos para orquestarla desde fuera.
 - **CSP Evaluator** y **CSPBypass**: el flujo de [[05 - Bypass de CSP]]. Primer paso ante cualquier política.
 - **Caido**: alternativa a Burp más ligera, con buen flujo de reenvío y scripting en Rust/TS. Útil cuando Burp pesa demasiado para una sesión larga.
 - **Hospedaje del stage 2**: un VPS con dominio propio es lo más controlable. Un *tunnel* (`cloudflared`, `ngrok`) sirve para una prueba rápida pero deja el nombre del servicio en los logs del cliente y a veces está bloqueado por política corporativa.

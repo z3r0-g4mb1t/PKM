@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Arsenal
 Descripción: "Entendida la carrera y cómo ganarla, faltan las herramientas para lanzarla, cómo la ve un defensor y cómo se cierra"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-21
 Nota previa: "[[02 - El single-packet attack (modernización 2023)]]"
 Nota siguiente: ""
 Area: "[[Race Conditions.base|Race Conditions]]"
@@ -54,7 +54,7 @@ El tema común (OWASP, PortSwigger): <mark style="background: #FFB86CA6;">empuja
 - **Update condicional atómico**: fusionar chequeo y escritura — `UPDATE inventory SET qty = qty - 1 WHERE id = ? AND qty > 0` comprobando las filas afectadas, en vez de `SELECT` + `UPDATE`.
 - **Locking de fila**: `SELECT ... FOR UPDATE` (o `FOR UPDATE SKIP LOCKED` para colas) serializa el acceso concurrente a la misma fila.
 - **Niveles de aislamiento** más fuertes (`REPEATABLE READ` / `SERIALIZABLE`) donde `READ COMMITTED` no baste.
-- **Claves de idempotencia** con **`UNIQUE` en BBDD** (no solo chequeo en app): intenta el `INSERT` primero y deja que la violación de constraint sea la señal ("act-first-then-check").
+- **Claves de idempotencia** con **`UNIQUE` en BBDD** (no solo chequeo en app): intenta el `INSERT` primero y deja que la violación de constraint sea la señal ("act-first-then-check"). La idempotencia tiene superficie de ataque propia —claves que elige el cliente, ámbito mal escogido, y la propia capa de deduplicación implementada de forma no atómica— desarrollada en [[06 - Idempotencia, reintentos y webhooks|idempotencia, reintentos y webhooks]].
 - **Locking optimista** (columna de versión, reintento en conflicto) cuando la contención es rara.
 - **Mutexes / locks distribuidos** (Redis/etcd) para estado fuera de BBDD — menos fiable entre instancias que la atomicidad en BBDD.
 - **Serialización por cola**: encaminar las mutaciones de un recurso por un consumidor único, con idempotencia para replays.

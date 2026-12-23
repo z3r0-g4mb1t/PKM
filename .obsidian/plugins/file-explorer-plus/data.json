@@ -267,13 +267,6 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Red Team/Pentesting/02 - Evaluación de vulnerabilidades/Evaluación de vulnerabilidades.base",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
         "pattern": "02 - Recursos/🛠️ Tools/Tools.base",
         "patternType": "STRICT"
       },
@@ -282,13 +275,6 @@
         "active": true,
         "type": "FILES",
         "pattern": "Red Team/Hacking web/02 - Reconocimiento Web/Reconocimiento Web.base",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "Red Team/Pentesting/03 - Transferencia de archivos/Transferencia de archivos.base",
         "patternType": "STRICT"
       },
       {
@@ -324,13 +310,6 @@
         "active": true,
         "type": "FILES",
         "pattern": "Plan-de-Bug-Bounty.md",
-        "patternType": "STRICT"
-      },
-      {
-        "name": "",
-        "active": true,
-        "type": "FILES",
-        "pattern": "Red Team/Pentesting/01 - Footprinting/Footprinting.base",
         "patternType": "STRICT"
       },
       {
@@ -380,6 +359,20 @@
         "active": true,
         "type": "FILES",
         "pattern": "Red Team/Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "02 - Recursos/🛠️ Tools/03 - Web/Ffuf/Ffuf.base",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Red Team/Hacking web/01 - Proxies web/Proxies web.base",
         "patternType": "STRICT"
       }
     ],

@@ -1,7 +1,6 @@
 ---
 tags:
   - Web/Red-Team
-  - Introduccion
   - NoSQLi
   - Tipo/Introduccion
 Descripción: "Las cuatro familias NoSQL, el modelo documental de MongoDB y por qué el sistema de tipos de BSON es la raíz de toda la inyección NoSQL"

@@ -5,9 +5,9 @@ tags:
   - SQLi
   - Herramientas
 Descripción: "Scanner, Intruder con Grep-Extract, Hackvertor para evadir filtros y Turbo Intruder para blind: el flujo de SQLi dentro de Burp sin salir a sqlmap"
-Fecha de actualización: 2026-12-14
+Fecha de actualización: 2026-12-21
 Nota previa: "[[Burp Suite]]"
-Nota siguiente:
+Nota siguiente: "[[02 - Bambdas - filtrar y clasificar tráfico con código]]"
 Area: "[[Burp Suite.base|Burp Suite]]"
 ---
 

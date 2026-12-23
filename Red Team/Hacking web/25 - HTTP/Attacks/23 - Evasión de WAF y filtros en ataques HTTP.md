@@ -8,7 +8,7 @@ tags:
 Descripción: "Catálogo razonado de ofuscaciones para CRLF, smuggling, caché y Host header - qué laxitud del parser explota cada una y cómo probarlas en orden"
 Fecha de actualización: 2026-12-18
 Nota previa: "[[22 - DoS de HTTP-2 - Rapid Reset, CONTINUATION Flood y MadeYouReset]]"
-Nota siguiente: ""
+Nota siguiente: "[[24 - Impacto real de una response header injection]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
 

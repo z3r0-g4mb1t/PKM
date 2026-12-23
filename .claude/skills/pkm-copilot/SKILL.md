@@ -85,9 +85,12 @@ Antes de improvisar una secuencia, mira si ya está trazada:
 
 Lo que no es «la técnica» sino «cómo se conduce el engagement» está en áreas propias, fuera del árbol temático. Grepéalas cuando la situación lo pida:
 
-- **Reportar · redactar un hallazgo · severidad/CVSS · remediación** → `Red Team/Pentesting/10 - Documentación y reporting/` (`06 - Cómo redactar un hallazgo` es la unidad de trabajo; `04`/`05`, los componentes del informe; `03`, los tipos). **Toda explotación confirmada acaba aquí**: si la situación dice «demuéstralo», «repórtalo» o pide severidad, cita esta área.
+- **Reportar · redactar un hallazgo · severidad/CVSS · remediación** → `Red Team/Pentesting/11 - Documentación y reporting/` (`06 - Cómo redactar un hallazgo` es la unidad de trabajo; `04`/`05`, los componentes del informe; `03`, los tipos). **Toda explotación confirmada acaba aquí**: si la situación dice «demuéstralo», «repórtalo» o pide severidad, cita esta área.
 - **Metodología · fases · priorización · mindset del cazador** → `Red Team/Doctrina pentesting/` y `Red Team/Pentesting/00 - Fases del Pentesting/`.
-- **Foothold que abre red interna** (lo que sigue a una SSRF, un RCE, una credencial) → `Red Team/Pentesting/`: `07 - Pivoting y túneles`, `08`/`09 - Escalada de privilegios`, `03 - Transferencia de archivos`, `04 - Shells y Payloads`.
+- **Foothold que abre red interna** (lo que sigue a una SSRF, un RCE, una credencial) → `Red Team/Pentesting/`: `08 - Pivoting y túneles`, `09`/`10 - Escalada de privilegios`, `04 - Transferencia de archivos`, `05 - Shells y Payloads`.
+- **«Tengo una red delante, ¿qué hay?»** → `Red Team/Pentesting/01 - Descubrimiento y escaneo de red/` (tool-agnostic: estados de puerto, descubrimiento sin escanear desde inventario interno, UDP, IPv6, escala, detección) y `02 - Footprinting/` (servicio por servicio, con el ataque inline en NFS, SNMP, IPMI, NoSQL y contenedores).
+- **«Tengo credenciales, ¿qué abren?»** → `Red Team/Pentesting/07 - Ataque a servicios comunes/`: `01` trae el orden de prioridad y la matriz credencial × servicio; `06 - Ataque a LDAP` es el camino al directorio; `12` dice qué telemetría deja cada método `*exec`.
+- **«El túnel no va» / varios saltos** → `Red Team/Pentesting/08 - Pivoting y túneles/`: `18` para colisiones de rangos y el runbook, `19` para MTU/MSS y rendimiento, `22` para el árbol de decisión de herramienta.
 - **OPSEC · evasión más allá de un tema concreto** → `Red Team/Evasión de defensas/`.
 - **OSINT · recon de superficie y de personas** → `Red Team/OSINT/`.
 

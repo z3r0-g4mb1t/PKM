@@ -4,7 +4,7 @@ tags:
   - Recon
   - DNS
 Descripción: "Generar los nombres que ninguna fuente pasiva conoce y resolverlos deprisa sin ahogarse en wildcards"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[01 - subfinder - enumeración pasiva de subdominios]]"
 Nota siguiente: "[[03 - asnmap y cdncheck - superficie por ASN y detección de CDN]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -98,7 +98,11 @@ $ cat dominios.txt | dnsx -silent -w jira,grafana -d -
 | `-timeout` | **3 s** | Tope por consulta. |
 | `-r`, `-resolver` | — | Lista propia. Admite **UDP, TCP, DoH y DoT**. |
 | `-rc`, `-rcode` | — | Filtrar por código: `noerror,servfail,refused`. |
-| `-trace` | — | Traza la resolución completa, salto a salto. |
+| `-trace` | — | Traza la resolución completa, salto a salto (`-trace-max-recursion` por defecto **255**). |
+| `-mh`, `-max-hosts` | *sin límite* | Tope de hosts expandidos desde **un solo** CIDR o ASN. |
+
+> [!important]+ `-mh` es el freno que evita expandir un `/8` sin querer
+> `dnsx` acepta CIDR y ASN como entrada, y los expande. <mark style="background: #FF5582A6;">Un ASN grande o un `/8` mal tecleado se convierten en millones de consultas</mark> sin que nada te avise, porque por defecto no hay tope. `-mh 65536` es un seguro barato en cualquier pipeline que acepte entrada que no has revisado a mano — y en un cron nocturno, obligatorio ([[08 - notify y automatización del pipeline]]).
 
 > [!warning]+ El rate limit desactivado por defecto es un problema real
 > Con `-t 100` y sin `-rl`, `dnsx` satura resolutores públicos, que empiezan a devolver `SERVFAIL` — y tú lo lees como "no existe". <mark style="background: #FFB8EBA6;">Es la causa habitual de que la misma lista dé resultados distintos en dos ejecuciones</mark>. Usa una lista de resolutores propia y fiable, pon `-rl` explícito, y antes de dar por muerta una lista, **repite los `SERVFAIL` con menos hilos**. Es el mismo error de medida que en [[03 - ZDNS - resolución DNS masiva|ZDNS]].
@@ -114,4 +118,4 @@ $ echo objetivo.com | dnsx -silent -a -ot '{{host}} {{a}}'
 `-asn` y `-cdn` añaden a quién pertenece la IP y si está tras una CDN — el atajo para separar infraestructura propia del cliente de la de terceros antes de escanear ([[03 - asnmap y cdncheck - superficie por ASN y detección de CDN]]). `-ot` da formato de salida a medida con plantillas.
 
 > [!info]+ Fuentes
-> READMEs de [alterx](https://github.com/projectdiscovery/alterx) y [dnsx](https://github.com/projectdiscovery/dnsx) — tipos de consulta, mecanismo y flags de filtrado de comodines (`-wd`, `-auto-wildcard`, `-wt 5`), modo de fuerza bruta con `FUZZ`, y defaults (`-t 100`, `-retry 2`, `-timeout 3s`, rate limit desactivado). Técnica relacionada en [[06 - Fuerza bruta de subdominios]].
+> READMEs de [alterx](https://github.com/projectdiscovery/alterx) y [dnsx](https://github.com/projectdiscovery/dnsx), re-verificados el **2026-12-22** (dnsx v1.3.1, 2026-08-31) — tipos de consulta, mecanismo y flags de filtrado de comodines (`-wd`, `-auto-wildcard`, `-wt 5`), modo de fuerza bruta con `FUZZ`, y defaults verbatim: `-t 100`, `-retry 2`, `-timeout 3s`, `-rl` *«disabled as default»* (valor interno `-1`), `-mh` *«maximum hosts expanded from a single CIDR or ASN (default: no limit)»*, `-trace-max-recursion 255`. <mark style="background: #FFB8EBA6;">`alterx` sigue sin *release* desde el v0.1.0 de 2025-12-11</mark>, así que su comportamiento es el menos garantizado del pipeline ([[00 - La suite ProjectDiscovery y el pipeline de recon]]). Técnica relacionada en [[06 - Fuerza bruta de subdominios]].

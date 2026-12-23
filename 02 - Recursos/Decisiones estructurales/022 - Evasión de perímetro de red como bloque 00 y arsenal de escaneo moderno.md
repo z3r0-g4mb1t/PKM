@@ -48,3 +48,6 @@ Regla de altitud: <mark>las notas de perímetro son metodología, no re-explican
 - **Firewalk deja de ser stub**: ADR 019 lo dejó sin `.base` *«por ser stub»*; ahora tiene 3 notas y `.base` Level-2. Conserva el nombre con emoji (`👣🏰`) por los backlinks, inconsistencia consciente como `🔨📦 Scapy` (ADR 017).
 - **La limitación «todo con Nmap» queda resuelta**: el vault ya distingue *velocidad* (masscan/naabu/RustScan), *precisión* (Nmap), *pasivo* (Smap/uncover/Shodan) y *evasión de perímetro* (bloque nuevo), con la matriz de decisión en `09 - Arsenal de herramientas de escaneo` y `01 - Perfilar el perímetro antes de escanear`.
 - **`CLAUDE.md`**: sección nueva para el área `Evasión de defensas` (mapeo + notas operativas) y filas de las herramientas nuevas.
+
+> [!warning]+ Parcialmente superada (2026-12-22, ADR 060)
+> Las dos notas net-new que esta decisión añadió a `Tools/Nmap/` —`08 - Detección de escaneos y evasión moderna` y `09 - Arsenal de herramientas de escaneo`— **se retiraron**: cubrían contenido de *tema*, no de herramienta, y quedaron duplicadas al crear el sub-tema `Pentesting/01 - Descubrimiento y escaneo de red` (ADR 058). Su contenido vive ahora en `11 - Detección y evasión del escaneo` y `12 - Arsenal de descubrimiento y escaneo`. El resto de la decisión (las 7 herramientas a `Tools/`, el bloque de evasión de perímetro) sigue vigente.

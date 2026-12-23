@@ -116,6 +116,6 @@ Para payloads largos en Windows, la vía práctica no es evadir el espacio cará
 
 > [!info]+ Fuentes
 > - [PayloadsAllTheThings — Bypass without space](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md#filter-bypasses) — colección de referencia de payloads sin espacios.
-> - [GTFOBins](https://gtfobins.github.io/) — qué binarios leen ficheros o dan shell, útil para elegir el comando una vez resuelto el espacio.
+> - [GTFOBins](https://gtfobins.org/) — qué binarios leen ficheros o dan shell, útil para elegir el comando una vez resuelto el espacio.
 
 El espacio era solo el primer carácter filtrado. A continuación, qué hacer cuando bloquean otros caracteres imprescindibles como `/` o `\`: [[05 - Bypass de caracteres en blacklist]].

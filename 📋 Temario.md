@@ -49,16 +49,16 @@ Foco activo. Certificación generalista.
 
 - [x] 01 · Penetration Testing Process — `Pentesting/00 - Fases del Pentesting/` (14 notas 00-13 + net-new legal/TLPT/arsenal) ✅ 2026-07-31
 - ~~02 · Getting Started~~ — se salta, contenido cubierto en otros módulos
-- [x] 03 · Network Enumeration with Nmap — `02 - Recursos/🛠️ Tools/Nmap/`
-- [x] 04 · Footprinting — `Pentesting/01 - Footprinting/`
+- [x] 03 · Network Enumeration with Nmap — `02 - Recursos/🛠️ Tools/01 - Recon y escaneo/Nmap/` + **ampliación net-new `Pentesting/01 - Descubrimiento y escaneo de red/`** (13 notas 00-12, teoría tool-agnostic: estados de puerto, escaneos exóticos/idle, UDP, fingerprinting, IPv6, CDN/cloud, detección/evasión, arsenal — ADR 058) · **pasada senior del arsenal**: las 8 notas de Nmap reescritas contra la documentación primaria y versiones re-verificadas en las 7 herramientas restantes (ADR 060) ✅ 2026-12-22
+- [x] 04 · Footprinting — `Pentesting/02 - Footprinting/` (23 notas 00-22; **ampliación senior**: net-new `20 - MSRPC y el endpoint mapper` — ADR 059) ✅ 2026-12-22
 - [x] 05 · Information Gathering – Web Edition — `Hacking web/02 - Reconocimiento Web/`
-- [x] 06 · Vulnerability Assessment — `Pentesting/02 - Evaluación de vulnerabilidades/`
-- [x] 07 · File Transfers — `Pentesting/03 - Transferencia de archivos/`
-- [x] 08 · Shells & Payloads — `Pentesting/04 - Shells y Payloads/`
+- [x] 06 · Vulnerability Assessment — `Pentesting/03 - Evaluación de vulnerabilidades/`
+- [x] 07 · File Transfers — `Pentesting/04 - Transferencia de archivos/`
+- [x] 08 · Shells & Payloads — `Pentesting/05 - Shells y Payloads/`
 - [x] 09 · Using the Metasploit Framework — `02 - Recursos/🛠️ Tools/Metasploit/`
-- [x] 10 · Password Attacks — `Pentesting/05 - Ataques a contraseñas/`
-- [x] 11 · Attacking Common Services — `Pentesting/06 - Ataque a servicios comunes/`
-- [x] 12 · Pivoting, Tunneling & Port Forwarding — `Pentesting/07 - Pivoting y túneles/`
+- [x] 10 · Password Attacks — `Pentesting/06 - Ataques a contraseñas/`
+- [x] 11 · Attacking Common Services — `Pentesting/07 - Ataque a servicios comunes/` (14 notas 00-13; **ampliación senior**: net-new `06 - Ataque a LDAP`, split MSSQL / MySQL-PostgreSQL — ADR 059) ✅ 2026-12-22
+- [x] 12 · Pivoting, Tunneling & Port Forwarding — `Pentesting/08 - Pivoting y túneles/` (23 notas 00-22; **ampliación senior**: `14`-`19` net-new — SSH avanzado, web shell, C2, cloud, encadenado, MTU/MSS) ✅ 2026-12-22
 - [x] 13 · Active Directory Enumeration & Attacks — `Red Team/Active Directory/`
 - [x] 14 · Using Web Proxies — `Hacking web/01 - Proxies web/`
 - [x] 15 · Attacking Web Applications with Ffuf — `02 - Recursos/🛠️ Tools/Ffuf/`
@@ -71,10 +71,10 @@ Foco activo. Certificación generalista.
 - [x] 22 · Command Injections — `Hacking web/06 - Command Injection/`
 - [x] 23 · Web Attacks — `Hacking web/11 - Web Attacks/`
 - [x] 24 · Attacking Common Applications — `Hacking web/19 - Common Applications/`
-- [x] 25 · Linux Privilege Escalation — `Pentesting/08 - Escalada de privilegios Linux/`
-- [x] 26 · Windows Privilege Escalation — `Pentesting/09 - Escalada de privilegios Windows/`
-- [x] 27 · Documentation & Reporting — `Pentesting/10 - Documentación y reporting/`
-- [x] 28 · Attacking Enterprise Networks — `Pentesting/11 - Ataque a redes empresariales/` (capstone) ✅ 2026-07-31
+- [x] 25 · Linux Privilege Escalation — `Pentesting/09 - Escalada de privilegios Linux/`
+- [x] 26 · Windows Privilege Escalation — `Pentesting/10 - Escalada de privilegios Windows/`
+- [x] 27 · Documentation & Reporting — `Pentesting/11 - Documentación y reporting/`
+- [x] 28 · Attacking Enterprise Networks — `Pentesting/12 - Ataque a redes empresariales/` (capstone) ✅ 2026-07-31
 
 ## COAE · AI Red Teamer
 
@@ -100,7 +100,7 @@ Foco activo. Base web pentesting.
 
 - ~~01 · Web Requests~~ — se salta
 - ~~02 · Introduction to Web Applications~~ — se salta
-- [x] 03 · Using Web Proxies — `Hacking web/01 - Proxies web/`
+- [x] 03 · Using Web Proxies — `Hacking web/01 - Proxies web/` · Burp profundizado 2026-12-21 (Repeater, Intruder y extensiones) + `Tools/Burp Suite/` a 5 notas (Bambdas, session handling, Montoya API)
 - [x] 04 · Information Gathering – Web Edition — `Hacking web/02 - Reconocimiento Web/`
 - [x] 05 · Web Fuzzing — `Hacking web/02 - Reconocimiento Web/` (notas 15-24)
 - [x] 06 · JavaScript Deobfuscation — `Hacking web/03 - JavaScript Deobfuscation/`
@@ -109,7 +109,7 @@ Foco activo. Base web pentesting.
 - [x] 09 · SQLMap Essentials — `02 - Recursos/🛠️ Tools/03 - Web/SQLMap/`
 - [x] 10 · Command Injections — `Hacking web/06 - Command Injection/`
 - [x] 11 · File Upload Attacks — `Hacking web/07 - File Upload/`
-- [x] 12 · Server-side Attacks — `Hacking web/{12 SSRF, 13 SSTI, 14 SSI, 15 XSLT}/`
+- [x] 12 · Server-side Attacks — `Hacking web/{12 SSRF, 13 SSTI, 14 SSI, 15 XSLT}/` · SSI (2→3 notas), XSLT (2→4), SSTI (7→9, motores de Node) y SSRF (8→9, del token al impacto demostrado) ampliadas a nivel senior 2026-12-21/22
 - [x] 13 · Login Brute Forcing — `Hacking web/09 - Brute Forcing/`
 - [x] 14 · Broken Authentication — `Hacking web/10 - Authentication/`
 - [x] 15 · Web Attacks — `Hacking web/11 - Web Attacks/`
@@ -118,6 +118,8 @@ Foco activo. Base web pentesting.
 - [x] 18 · API Attacks — `Hacking web/17 - API Attacks/`
 - [x] 19 · Attacking Common Applications — `Hacking web/19 - Common Applications/`
 - [x] 20 · Bug Bounty Hunting Process — `Hacking web/30 - Bug Bounty/`
+- [x] ~~Frameworks SSR modernos~~ — **net-new, sin módulo HTB**: `Hacking web/43 - Frameworks SSR modernos/` (4 notas; Server Actions, payload RSC, arsenal) ✅ 2026-12-21 · ADR 055
+- [x] ~~Supply chain web~~ — **net-new, sin módulo HTB**: `Hacking web/44 - Supply chain web/` (5 notas; dependency confusion, CI/CD, abuso de infraestructura, source maps) ✅ 2026-12-22 · ADR 056
 
 ## CWEE · Senior Web Penetration Tester
 
@@ -132,12 +134,12 @@ En pausa. Web Pentesting avanzado.
 - [x] 07 · HTTP Attacks — `Hacking web/25 - HTTP/Attacks/`
 - [x] 08 · Blind SQL Injection — `Hacking web/05 - SQL Injection/02 - Nivel avanzado/Blind/`
 - [x] 09 · Intro to Whitebox Pentesting — `Hacking web/35 - Whitebox Pentesting/` (19 notas) + `Tools/{Semgrep,CodeQL}/`
-- [x] 10 · Modern Web Exploitation Techniques — `Hacking web/28 - Modern Exploitation/`
+- [x] 10 · Modern Web Exploitation Techniques — disuelto en `Hacking web/28 - DNS Rebinding/` + `41 - Ataques de segundo orden/` + `42 - WebSockets/` (ADR 054) · WebSockets ampliado a 8 notas 2026-12-21 (auth por mensaje, socket.io/SignalR/graphql-ws, RFC 8441)
 - [x] 11 · Introduction to Deserialization Attacks — `Hacking web/36 - Deserialización/` (15 notas)
 - [x] 12 · Whitebox Attacks — `Hacking web/37 - Whitebox Attacks/` (9 notas) ✅ 2026-12-03
 - [x] 13 · Advanced SQL Injections — `Hacking web/05 - SQL Injection/02 - Nivel avanzado/Advanced/`
 - [x] 14 · Advanced Deserialization Attacks — `Hacking web/38 - Deserialización avanzada/` (18 notas, Java+.NET) ✅ 2026-12-03
-- [x] 15 · Parameter Logic Bugs — `Hacking web/39 - Lógica de negocio y Parameter Logic Bugs/` (7 notas) ✅ 2026-12-03
+- [x] 15 · Parameter Logic Bugs — `Hacking web/39 - Lógica de negocio y Parameter Logic Bugs/` (10 notas; +pagos, idempotencia y multi-tenant) ✅ 2026-12-03 · ampliado 2026-12-21
 
 ## CAPE · Active Directory Penetration Tester
 
@@ -171,7 +173,7 @@ Objetivo tras CPTS. Red Team con Cobalt Strike; AD y evasión/OPSEC con mucho pe
 - [x] Evasión y OPSEC específicos de AD (recon sigiloso, OPSEC de tickets, forjado/detección, honeytokens, credential-access OPSEC) — `Active Directory/08 - Evasión y OPSEC/` (6 notas, ADR 028)
 - [ ] Evasión de endpoint/EDR (AMSI/ETW, inyección, in-memory) — `Red Team/Evasión de defensas/` (en pausa)
 - [ ] C2 y tradecraft (Cobalt Strike, perfiles malleable, redirectores) — pendiente, área propia a decidir
-- [ ] Pivoting y túneles — `Pentesting/07 - Pivoting y túneles/` (reutilizado de CPTS)
+- [ ] Pivoting y túneles — `Pentesting/08 - Pivoting y túneles/` (reutilizado de CPTS)
 
 ## Plan de estudio
 
@@ -212,7 +214,7 @@ Estados: `[ ]` pendiente · `[/]` en progreso · `[x]` hecha · `[-]` cancelada.
 - [ ] Semana 21 · CWEE · Attacking Authentication y Advanced XSS & CSRF [[XSS Avanzado.base|XSS Avanzado]] 🛫 2027-04-26 📅 2027-05-02 🔼 [esfuerzo:: 24h]
 - [ ] Semana 22 · CWEE · HTTPS/TLS y HTTP Misconfigurations [[HTTP Misconfigurations.base|HTTP Misconfigurations]] 🛫 2027-05-03 📅 2027-05-09 🔼 [esfuerzo:: 24h]
 - [ ] Semana 23 · CWEE · HTTP Attacks + Modern Web Exploitation (1/2) [[HTTP Attacks.base|HTTP Attacks]] 🛫 2027-05-10 📅 2027-05-16 🔼 [esfuerzo:: 26h]
-- [ ] Semana 24 · CWEE · Modern Web Exploitation (2/2) + Intro to Whitebox Pentesting (1/2) [[Modern Exploitation.base|Modern Exploitation]] 🛫 2027-05-17 📅 2027-05-23 🔼 [esfuerzo:: 22h]
+- [ ] Semana 24 · CWEE · Modern Web Exploitation (2/2) + Intro to Whitebox Pentesting (1/2) [[WebSockets.base|WebSockets]] 🛫 2027-05-17 📅 2027-05-23 🔼 [esfuerzo:: 22h]
 - [ ] Semana 25 · CWEE · Intro to Whitebox Pentesting (2/2) + Whitebox Attacks [[Whitebox Pentesting.base|Whitebox Pentesting]] 🛫 2027-05-24 📅 2027-05-30 🔼 [esfuerzo:: 24h]
 - [ ] Semana 26 · CWEE · Deserialización: intro y avanzada (Java/.NET) [[Deserialización.base|Deserialización]] 🛫 2027-05-31 📅 2027-06-06 🔼 [esfuerzo:: 24h]
 - [ ] Semana 27 · CWEE · Parameter Logic Bugs [[Lógica de negocio.base|Lógica de negocio]] 🛫 2027-06-07 📅 2027-06-13 🔼 [esfuerzo:: 24h]

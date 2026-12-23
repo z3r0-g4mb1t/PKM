@@ -5,7 +5,7 @@ tags:
   - Linux
   - Tipo/Introduccion
 Descripción: "El escáner de la investigación académica y de Censys: cómo recorre todo IPv4 sin memoria usando un grupo cíclico, y por qué eso importa para tu recon pasivo"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa:
 Nota siguiente: "[[01 - Uso de ZMap - probe modules, blocklist y sharding]]"
 Area: "[[ZMap.base|ZMap]]"
@@ -15,7 +15,7 @@ Area: "[[ZMap.base|ZMap]]"
 
 En un engagement con scope de un `/24` no vas a usar ZMap. Está aquí por dos razones concretas:
 
-1. **Es la maquinaria que hay debajo de Censys** y de buena parte de la investigación pública sobre exposición en Internet. Tu recon pasivo con Shodan/Censys ([[08 - Detección de escaneos y evasión moderna|recon sin tocar el objetivo]]) consume datos que se producen así — entender cómo se generan te dice qué frescura, qué cobertura y qué sesgos tienen.
+1. **Es la maquinaria que hay debajo de Censys** y de buena parte de la investigación pública sobre exposición en Internet. Tu recon pasivo con Shodan/Censys ([[11 - Detección y evasión del escaneo|recon sin tocar el objetivo]]) consume datos que se producen así — entender cómo se generan te dice qué frescura, qué cobertura y qué sesgos tienen.
 2. **Con ZGrab2 y ZDNS forma la única cadena libre** capaz de hacer descubrimiento L4 + handshake L7 + resolución DNS a escala de millones de objetivos, que es lo que necesita un programa de *attack surface management* o una caza de bug bounty sobre un ASN entero.
 
 # Cómo recorre 4.000 millones de direcciones sin recordar nada
@@ -78,9 +78,12 @@ La documentación del proyecto resume su postura en tres reglas que valen para c
 | Un `/24` o un host | No, es matar moscas a cañonazos |
 | Enumerar versiones y vulnerabilidades | No directamente — para eso está [[02 - ZGrab2 - handshakes L7 y banners a escala\|ZGrab2]] |
 
-> [!info]+ Estado del proyecto (verificado 2026-08-04 contra la API de GitHub)
-> **ZMap 4.4.0** (mayo 2026), **ZGrab2 1.0.0** (diciembre 2025 — su primer estable tras años en pre-release) y **ZDNS 2.1.1** (mayo 2026). Los tres con commits este mismo mes. Es, con diferencia, el ecosistema de escaneo a escala mejor mantenido: frente a masscan, cuyo último *release* etiquetado es de enero de 2021.
+> [!info]+ Estado del proyecto (re-verificado 2026-12-22 contra la API de GitHub)
+> **ZMap v4.4.0** (2026-05-29), **ZGrab2 v1.0.0** (2025-12-04 — su primer estable tras años en pre-release) y **ZDNS v2.1.1** (2026-05-28). Los tres con commits este mismo mes. Es, con diferencia, el ecosistema de escaneo a escala mejor mantenido: frente a masscan, cuyo último *release* etiquetado es de enero de 2021.
 
 > [!info]+ Fuentes
 > - [ZMap Project](https://github.com/zmap/zmap): `README.md` (rendimiento, guía ética), `src/cyclic.c` (grupo cíclico, primo $2^{32}+15$, `find_primroot()`, `make_cycle()`), `conf/zmap.conf` y `conf/blocklist.conf`.
 > - Zakir Durumeric, Eric Wustrow y J. Alex Halderman — *ZMap: Fast Internet-Wide Scanning and its Security Applications*, USENIX Security 2013 (el paper original que introduce el diseño).
+
+> [!info]+ Antes de escanear Internet, decide si hace falta escanear
+> ZMap es la herramienta correcta para un estudio de superficie a escala de Internet y la equivocada para casi todo engagement con alcance definido. Si el rango es de un cliente, lo que toca es [[02 - Descubrimiento sin escanear - fuentes internas de inventario]] o un barrido acotado; la comparación por etapas está en [[12 - Arsenal de descubrimiento y escaneo]].

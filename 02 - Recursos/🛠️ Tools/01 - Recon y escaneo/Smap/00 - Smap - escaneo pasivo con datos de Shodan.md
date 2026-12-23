@@ -5,7 +5,7 @@ tags:
   - OSINT
   - Tipo/Introduccion
 Descripción: "Un Nmap que no manda paquetes: mismos flags, misma salida, pero los datos vienen de Shodan InternetDB y son gratis"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa:
 Nota siguiente: "[[01 - Límites, frescura del dato y OPSEC]]"
 Area: "[[Smap.base|Smap]]"
@@ -64,7 +64,7 @@ Anuncia **200 hosts por segundo**. No es una cifra de red sino de consultas a un
 
 # Dónde encaja
 
-```
+```text
 1. smap / uncover        ← foto pasiva. Gratis, instantánea, invisible
 2. filtrar por scope
 3. naabu / masscan       ← confirmar y ampliar (activo)
@@ -99,8 +99,11 @@ Hacen lo mismo sobre la misma fuente:
 
 Elige por dónde va a ir el resultado después: si el destino es Metasploit o un gestor de hallazgos, `Smap`; si es `httpx`/`nuclei`, `naabu -passive`.
 
-> [!info]+ Estado del proyecto (verificado 2026-08-04)
-> **v0.2.0-rc (abril de 2026)**, ~3.300 estrellas, repositorio `s0md3v/Smap`. Proyecto pequeño y de un solo autor: su supervivencia depende de que la API InternetDB siga siendo gratuita y estable. No lo pongas en el camino crítico de una automatización sin alternativa.
+> [!info]+ Estado del proyecto (re-verificado 2026-12-22)
+> **v1.0.0-beta (2026-08-15)**, ~3.300 estrellas, repositorio `s0md3v/Smap`. Proyecto pequeño y de un solo autor: su supervivencia depende de que la API InternetDB siga siendo gratuita y estable. No lo pongas en el camino crítico de una automatización sin alternativa.
 
 > [!info]+ Fuente
 > [README de Smap](https://github.com/s0md3v/Smap) — fuente de datos (InternetDB sin clave), flags aceptados e ignorados, formatos de salida, campos disponibles por formato, `--active`, `--concurrency` y las limitaciones declaradas.
+
+> [!info]+ Pasivo no es escaneo, y eso es exactamente la gracia
+> Lo que devuelve Smap no toca al objetivo, así que no aparece en ningún detector — pero tampoco es verificación. El encuadre metodológico (qué puedes afirmar con un dato pasivo y qué no) está en [[02 - Descubrimiento sin escanear - fuentes internas de inventario]], y el papel del recon pasivo dentro de la secuencia sigilosa, en [[11 - Detección y evasión del escaneo]].

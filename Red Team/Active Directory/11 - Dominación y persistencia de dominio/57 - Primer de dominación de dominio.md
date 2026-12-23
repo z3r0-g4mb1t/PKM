@@ -2,7 +2,6 @@
 tags:
   - Active-Directory
   - Windows
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Qué significa dominar el dominio: el valor de krbtgt, el espectro dominancia→persistencia, y por qué la persistencia por certificado o por krbtgt sobrevive a la remediación"
 Fecha de actualización: 2026-11-22

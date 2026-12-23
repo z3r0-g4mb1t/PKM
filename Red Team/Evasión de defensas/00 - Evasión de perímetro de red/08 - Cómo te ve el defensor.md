@@ -11,7 +11,7 @@ Nota siguiente: "[[09 - Arsenal de evasión de perímetro]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
 
-No se evade lo que no se entiende. Esta nota es la vista **desde el otro lado**: qué ve el SOC cuando cruzas su perímetro, no sección por sección —eso está en las notas de cada técnica— sino **en conjunto**. La detección del escaneo en sí, con su telemetría de red y nube, la desarrolla [[08 - Detección de escaneos y evasión moderna|la nota de Nmap]]; aquí se ensambla el cuadro completo de una operación de perímetro.
+No se evade lo que no se entiende. Esta nota es la vista **desde el otro lado**: qué ve el SOC cuando cruzas su perímetro, no sección por sección —eso está en las notas de cada técnica— sino **en conjunto**. La detección del escaneo en sí, con su telemetría de red y nube, la desarrolla [[11 - Detección y evasión del escaneo|la nota de Nmap]]; aquí se ensambla el cuadro completo de una operación de perímetro.
 
 # El defensor no ve paquetes, ve una narrativa
 
@@ -46,7 +46,7 @@ El marco que ordena todo esto es la [[01 - Frameworks de threat intelligence y l
 | --- | --- | --- |
 | Escaneo | Fan-out a muchos puertos/hosts | IDS umbral + NDR + flow logs |
 | Egress / C2 | Beacon periódico, JA4 no-navegador | NDR + proxy + JA4 |
-| Túnel DNS/ICMP | Volumen y entropía anómalos | Logs DNS + [[15 - Detección y evasión de túneles\|detección de túneles]] |
+| Túnel DNS/ICMP | Volumen y entropía anómalos | Logs DNS + [[21 - Detección y evasión de túneles\|detección de túneles]] |
 | Rotación de origen | Sube el coste de correlación... | ...pero dominio/JA4/comportamiento aún te unen |
 | Sonda a un señuelo | Un solo paquete = alerta de alta confianza | Honeypot / canary |
 
@@ -61,4 +61,4 @@ El error de encuadre más común es pensar en tiempo real. <mark style="backgrou
 > No se trata de ser invisible —no lo serás—, sino de **elegir el nivel de la pirámide en el que aceptas ser detectado** y minimizar los indicadores por encima. Antes de cada fase, pregúntate qué rastro deja y si ese rastro te ata por algo caro de cambiar. Y recuerda que en un ejercicio **anunciado** buena parte de esto se resuelve coordinando con el SOC, no escondiéndote de él ([[00 - El mindset del atacante persistente|mindset del atacante persistente]]).
 
 > [!info]+ Fuentes
-> [Pirámide del Dolor](https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html) — David J. Bianco (2013). Sensores y su colocación: [[01 - Sensores defensivos - tipos y colocación]]; cultura y límites del SOC: [[04 - Cultura del SOC, complacencia y vigilancia]] (Blue Team). Detección de escaneo con telemetría de red y nube: [[08 - Detección de escaneos y evasión moderna]] (Nmap). Marco de técnicas: MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/), [T1071](https://attack.mitre.org/techniques/T1071/), [T1572](https://attack.mitre.org/techniques/T1572/).
+> [Pirámide del Dolor](https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html) — David J. Bianco (2013). Sensores y su colocación: [[01 - Sensores defensivos - tipos y colocación]]; cultura y límites del SOC: [[04 - Cultura del SOC, complacencia y vigilancia]] (Blue Team). Detección de escaneo con telemetría de red y nube: [[11 - Detección y evasión del escaneo]] (Nmap). Marco de técnicas: MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/), [T1071](https://attack.mitre.org/techniques/T1071/), [T1572](https://attack.mitre.org/techniques/T1572/).

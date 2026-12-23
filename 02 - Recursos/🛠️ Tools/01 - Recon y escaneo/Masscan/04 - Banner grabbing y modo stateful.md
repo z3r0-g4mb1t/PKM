@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "Con --banners masscan completa el handshake y lee la respuesta, pero el kernel del propio host lo sabotea con RST si no lo evitas"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[03 - Salidas y pipeline hacia Nmap]]"
 Nota siguiente: "[[05 - Evasión de firewalls e IDS con masscan]]"
 Area: "[[Masscan.base|Masscan]]"
@@ -24,7 +24,7 @@ masscan tiene [[00 - Introducción a masscan y el escaneo stateless|pila TCP/IP 
 
 <mark style="background: #FF5582A6;">El `RST` del propio host mata la conexión antes de que masscan haya podido leer el banner</mark>. El escaneo "funciona" —los puertos salen abiertos— pero los banners vienen vacíos.
 
-```
+```text
      masscan                    kernel local                  objetivo
         │── SYN (src :61000) ───────────────────────────────────▶│
         │◀──────────────────────────── SYN/ACK ──────────────────│

@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "El binario firewalk murió en 2002: hoy la técnica se ejecuta con el NSE de Nmap, y las alternativas que quedan vivas para sondear un camino"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[00 - Firewalking - mapear ACLs con TTL]]"
 Nota siguiente: "[[02 - Límites, detección y contramedidas]]"
 Area: "[[Firewalk.base|Firewalk]]"
@@ -29,7 +29,7 @@ El clásico sondeaba con un TTL fijo. El NSE hace algo más útil: <mark style="
 
 El efecto es que no solo te dice *qué* está bloqueado, sino **en qué salto** se bloquea:
 
-```
+```text
 | firewalk:
 | HOP HOST         PROTOCOL  BLOCKED PORTS
 | 2   192.168.1.1  tcp       21-23,80
@@ -66,7 +66,12 @@ $ sudo hping3 --traceroute -S -p 80 <objetivo>
 $ sudo hping3 -S -p 80 -t 6 -c 1 <objetivo>       # TTL fijado a mano
 ```
 
-Fue durante años la navaja para construir paquetes a mano. Sigue empaquetado en Kali y funciona, pero <mark style="background: #FF5582A6;">su último *release* real es de 2005 y el repositorio (`antirez/hping`) solo recibió un *push* en julio de 2024</mark>, sin versiones. No tiene IPv6 usable. Úsalo si ya lo conoces; no lo aprendas hoy desde cero.
+Fue durante años la navaja para construir paquetes a mano. Sigue empaquetado en Kali y funciona, pero está efectivamente muerto: <mark style="background: #FF5582A6;">su último *release* es de 2005 y el **último commit del repositorio `antirez/hping` es del 26 de diciembre de 2014**</mark>, sin ninguna versión publicada desde entonces.
+
+> [!warning]+ El dato de «2024» que circula es un espejismo de la API de GitHub
+> El repositorio muestra `pushed_at: 2024-07-10`, y de ahí sale la idea de que hping sigue mantenido. Pero el último *commit* de la rama es de **2014-12-26**: ese `push` de 2024 no trajo código nuevo a la rama principal. <mark style="background: #FFB8EBA6;">`pushed_at` registra cualquier `push` al repositorio, incluidas ramas y etiquetas; no es una señal de actividad de desarrollo</mark>. Es un error de medida fácil de cometer al verificar el estado de una herramienta, y la razón de mirar siempre `/commits` y no solo los metadatos del repositorio. Ambas fechas verificadas el 2026-12-22 contra la API de GitHub.
+
+No tiene IPv6 usable. Úsalo si ya lo conoces; no lo aprendas hoy desde cero.
 
 ## `nping` — el sustituto natural
 
@@ -127,5 +132,5 @@ Cuando el ICMP está bloqueado —lo normal— un `traceroute` clásico no llega
 > El paso 3 no es opcional: el resultado del NSE es una inferencia y conviene verificar al menos los puertos que vayas a reportar.
 
 > [!info]+ Fuentes
-> - [`firewalk.nse`](https://github.com/nmap/nmap/blob/master/scripts/firewalk.nse) del repositorio de Nmap — mecanismo de decremento de TTL, argumentos y sus valores por defecto, salida de ejemplo, prerrequisitos (`--traceroute`, privilegios) y limitaciones declaradas.
-> - Estado de `hping` verificado el 2026-08-04 contra la API de GitHub (`antirez/hping`: sin *releases*, último *push* julio de 2024).
+> - [`firewalk.nse`](https://github.com/nmap/nmap/blob/master/scripts/firewalk.nse) del repositorio de Nmap, re-verificado el **2026-12-22** — mecanismo de decremento de TTL, salida de ejemplo, prerrequisitos (`--traceroute`, privilegios), limitaciones declaradas y las constantes de la tabla, leídas directamente del script: `DEFAULT_MAX_RETRIES = 2`, `DEFAULT_RECV_TIMEOUT = 20`, `DEFAULT_PROBE_TIMEOUT = 2000`, `DEFAULT_MAX_ACTIVE_PROBES = 20`, `DEFAULT_MAX_PROBED_PORTS = 10`.
+> - Estado de `hping` re-verificado el **2026-12-22** contra la API de GitHub (`antirez/hping`): sin *releases*, `pushed_at` 2024-07-10 pero **último commit 2014-12-26**.

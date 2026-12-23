@@ -3,8 +3,8 @@ tags:
   - Pentesting/Enumeracion
   - Escaneo/Redes
   - Linux
-Descripción: "ARP, ICMP, TCP con cualquier combinación de flags, UDP y descubrimiento de proxies SOCKS5 — un subcomando por técnica"
-Fecha de actualización: 2026-08-04
+Descripción: "ARP y NDP, ICMP, TCP con cualquier combinación de flags, UDP y descubrimiento de proxies SOCKS5 — un subcomando por técnica"
+Fecha de actualización: 2026-12-22
 Nota previa: "[[00 - sx - escaneo componible en Go]]"
 Nota siguiente: "[[02 - Evasión de firewalls y detección con sx]]"
 Area: "[[sx.base|sx]]"
@@ -27,6 +27,35 @@ La salida incluye el **fabricante** deducido del OUI de la MAC, que es inteligen
 
 `--exit-delay` (por defecto **300 ms**) es cuánto espera antes de salir para recoger respuestas rezagadas. En una red lenta o con muchos hosts, súbelo o perderás equipos.
 
+## `sx ndp` — lo mismo en IPv6
+
+```shell-session
+$ sudo sx ndp --json 'fe80::%en0/120' | tee neighbor.cache
+$ sudo sx ndp --json 'fe80::%en0/120' | sx tcp -p 22,443 'fe80::1%en0'
+```
+
+ARP es **solo IPv4**. El equivalente en IPv6 es el *Neighbor Discovery Protocol*, y `sx ndp` lo habla con la misma salida JSONL (`ip`, `mac`, `vendor`) y las mismas opciones `--live` y `--file`. <mark style="background: #FFB8EBA6;">La zona de interfaz se conserva en la salida</mark> (`fe80::1%en0`), así que el resultado se puede pasar tal cual a un escaneo TCP o UDP.
+
+## `sx icmp discover` — barrido rápido de vecinos IPv6
+
+```shell-session
+$ sudo sx icmp discover --iface en0 --json | tee neighbor.cache
+$ sudo sx icmp discover --iface en0 --srcip 'fe80::1234%en0'
+```
+
+Manda **un** ICMPv6 Echo Request al grupo multicast de todos los nodos del enlace (`ff02::1`) y correlaciona las respuestas, mapeando el destino multicast a su dirección Ethernet `33:33:xx:xx:xx:xx`. Es el equivalente IPv6 del *ping sweep*, en un solo paquete.
+
+> [!warning]+ Es best-effort, y el README lo dice
+> <mark style="background: #FF5582A6;">Muchos hosts y firewalls ignoran los Echo Request multicast</mark>: un resultado vacío **no** significa que el enlace esté desierto, ni revela todas las membresías multicast. Úsalo como primera pasada barata, y confirma con `sx ndp`, que pregunta host por host y no se puede ignorar sin romper la conectividad.
+
+## Acotar el alcance: `--exclude`
+
+```shell-session
+$ sudo sx arp --exclude fuera-de-scope.txt 192.168.0.1/24
+```
+
+Fichero con IPs o subredes CIDR a excluir, una por línea — el equivalente del `--excludefile` de [[01 - Sintaxis, rangos y exclusiones|masscan]]. En un engagement con scope firmado es el mismo artefacto versionado de siempre, y la razón de no volver a teclear rangos a mano nunca.
+
 > [!important]+ ARP no cruza el router
 > Solo ve tu **dominio de difusión**. Para otros segmentos hace falta estar en ellos —o pivotar hasta ellos ([[Pivoting y túneles.base|pivoting y túneles]])— y repetir. Ese es el flujo real: comprometes un host, montas el túnel, y vuelves a hacer `sx arp` desde dentro del nuevo segmento.
 
@@ -43,7 +72,10 @@ $ sudo sx tcp -a arp.cache -p 22,443 192.168.0.171
 $ cat arp.cache | sudo sx tcp --json -f ip_ports_file.jsonl
 ```
 
-Por defecto hace **SYN scan** (`sx tcp syn` es la forma explícita). La caché ARP llega por `stdin` o por `-a`; los objetivos, por argumento o por `-f` desde un JSONL.
+Por defecto hace **SYN scan** (`sx tcp syn` es la forma explícita). La caché de vecinos llega por `stdin` o por `-a`; los objetivos, por argumento o por `-f` desde un JSONL. Cada línea de ese fichero es un JSON que debe contener al menos los campos `ip` y `port`.
+
+> [!warning]+ Si pierdes paquetes, baja el ritmo antes de tocar el kernel
+> El README es explícito sobre el orden correcto: ante pérdidas, <mark style="background: #FFB8EBA6;">lo primero es `--rate` y reducir la ráfaga de envío</mark> (`-r 100000/s` o menos); ajustar los límites de socket y de buffer del sistema operativo ayuda en algunas máquinas, pero el *rate limiting* es la solución principal. Es el mismo diagnóstico que el `--ulimit` de [[01 - Configuración, rendimiento y Scripting Engine|RustScan]] visto desde el otro lado: ahí el cuello son los descriptores, aquí la cola de transmisión.
 
 ## Los escaneos de flags
 
@@ -100,6 +132,9 @@ También es un hallazgo reportable por sí mismo: un SOCKS5 sin autenticar expue
 # Flujo de referencia en red interna
 
 ```shell-session
+# 0) si la red es dual-stack, el inventario IPv6 va aparte (solo en master)
+$ sudo sx ndp 'fe80::%eth0/120' --json | tee -a arp.cache
+
 # 1) inventario L2 (y ya sabes qué fabricantes hay)
 $ sudo sx arp 192.168.0.0/24 --json | tee arp.cache
 
@@ -115,4 +150,4 @@ $ sudo nmap -sCV -iL <(cut -d: -f1 abiertos.txt | sort -u) \
 El mismo reparto de siempre: descubrir rápido, enumerar despacio y solo lo que existe ([[03 - Salidas y pipeline hacia Nmap]]).
 
 > [!info]+ Fuente
-> [README de sx](https://github.com/v-byte-cpu/sx) — subcomandos `arp`, `icmp`, `tcp` (`syn`/`fin`/`null`/`xmas`/`--flags`), `udp` y `socks`, opción `--exit-delay` (300 ms por defecto), `--live`, entrada por `-a`/`-f` y todos los ejemplos citados.
+> [README de sx](https://github.com/v-byte-cpu/sx) en `master`, consultado el 2026-12-22 — subcomandos `arp`, `ndp`, `icmp` (con `discover`), `tcp` (`syn`/`fin`/`null`/`xmas`/`--flags`), `udp` y `socks`; `--exit-delay` (**300 ms** por defecto, verbatim: *«by default `sx` waits 300 milliseconds»*), `--live`, `--exclude`, `--srcip`, entrada por `-a`/`-f` y todos los ejemplos citados. Recordatorio: el soporte IPv6 está en `master` y **no** en la release v0.6.0 ([[00 - sx - escaneo componible en Go]]).

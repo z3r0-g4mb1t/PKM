@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - XSS
 Descripción: "Por qué el mutation XSS funciona a nivel de especificación, cómo se rompen los sanitizadores de DOM y cómo se diferencia un WAF comercial"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-21
 Nota previa: "[[05 - Bypass de CSP]]"
 Nota siguiente: "[[07 - Herramientas para XSS]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
@@ -93,6 +93,38 @@ DOMPurify.sanitize(x, {RETURN_DOM_FRAGMENT: true});  // ← devolver nodos evita
 >
 > Y una tercera que ahorra trabajo: ¿devuelve un **string** (que se re-parseará) o un **nodo**? Con `RETURN_DOM_FRAGMENT` no hay segunda pasada, así que la familia mXSS completa desaparece.
 
+# `<selectedcontent>`: ejecutar un script metido por `innerHTML`
+
+Regla conocida: <mark style="background: #ADCCFFA6;">un `<script>` asignado vía `innerHTML` **no se ejecuta**</mark>. Es la base de media docena de defensas y de la intuición de "aquí no hay XSS". Masato Kinugawa publicó en noviembre de 2026 el vector que la rompe.
+
+La pieza es `<selectedcontent>`, un elemento reciente que **clona los nodos hijos de la `<option>` seleccionada** con semántica de `cloneNode(true)`. Dos condiciones tienen que darse a la vez:
+
+1. El script debe estar en el **namespace SVG** (no HTML).
+2. Debe llegar ahí **clonado** por `<selectedcontent>`, no insertado directamente.
+
+El clon crea un script nuevo que no arrastra la marca de "ya iniciado" que impide la ejecución, y con namespace SVG escapa de la comprobación que sí tenían los scripts HTML.
+
+```html
+<select><selectedcontent></selectedcontent><option><svg><script>alert(1)</script>
+```
+
+Y la variante que resuelve el reto original —XSS en `innerHTML` **sin usar `=`**—, que además no necesita etiquetas de cierre:
+
+```html
+<select><button><selectedcontent><button><option><script>alert(1)
+```
+
+<mark style="background: #FFB86CA6;">Ese vector no usa espacios, ni `/`, ni `=`</mark>, lo que lo hace útil contra filtros que se apoyan en esos caracteres. Si te sobra contenido después del payload y no quieres que pase a ser JavaScript, el envoltorio SVG lo contiene:
+
+```html
+<svg><script>alert(1)<foo>
+```
+
+> [!warning]+ El estado en Chrome es contradictorio en la propia fuente
+> El artículo dice que el payload de `innerHTML` **dejó de funcionar en Chrome 153** (el arreglo marca los scripts SVG creados vía `innerHTML` con el flag *already started*, que los scripts HTML ya tenían), y a la vez que el vector SVG independiente **funciona en Chrome 157**. <mark style="background: #FF5582A6;">Las dos afirmaciones conviven en el texto, así que el estado en Chrome hay que verificarlo en el navegador del objetivo</mark>, no darlo por cerrado en ninguno de los dos sentidos. En **Safari 27.2** —la versión más reciente que el artículo probó— funciona.
+>
+> El origen del vector es un bypass de DOMPurify de mayo de 2026 (`GHSA-87xg-pxx2-7hvx`, de Kabir Acharya), lo que lo conecta directamente con el apartado de [[#Romper `DOMPurify`|arriba]]: `<selectedcontent>` es exactamente la clase de elemento nuevo que un sanitizador con allowlist desactualizada deja pasar.
+
 # Diferenciar un WAF comercial
 
 Un WAF (Cloudflare, Akamai, Imperva, AWS WAF) combina firmas, puntuación acumulativa y a veces clasificación estadística. Pero sigue inspeccionando **bytes**, y <mark style="background: #ADCCFFA6;">su modelo del HTML nunca coincide con el del navegador</mark>. Las tres palancas:
@@ -134,3 +166,4 @@ El instrumental que automatiza todo esto cierra la parte de evasión: [[07 - Her
 > - [PortSwigger Research — Bypassing DOMPurify again with mutation XSS](https://portswigger.net/research/bypassing-dompurify-again-with-mutation-xss) (Gareth Heyes)
 > - [Kévin Mizu — Exploring the DOMPurify library: bypasses and fixes](https://mizu.re/post/exploring-the-dompurify-library-bypasses-and-fixes)
 > - [cure53/DOMPurify — opciones de configuración](https://github.com/cure53/DOMPurify#can-i-configure-dompurify) · [html5sec.org](https://html5sec.org/)
+> - [PortSwigger Research — Achieving the impossible: XSS in innerHTML without equals](https://portswigger.net/research/achieving-the-impossible-xss-in-innerhtml-without-equals) (Masato Kinugawa, 18-nov-2026) — el vector `<selectedcontent>`, las dos condiciones (namespace SVG + clonado), los payloads verbatim y las versiones de navegador. Consultado el 2026-12-21

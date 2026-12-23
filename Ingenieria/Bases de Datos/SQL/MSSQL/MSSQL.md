@@ -57,7 +57,7 @@ Funcionalidad que, mal gobernada, da RCE y movimiento lateral:
 
 # Relevancia ofensiva
 
-Un MSSQL accesible es potencialmente RCE (`xp_cmdshell`, CLR, OLE), captura de credenciales de dominio (`xp_dirtree` + relay), Kerberoasting de su cuenta de servicio, e `IMPERSONATE`/linked-server privesc. La enumeración y explotación se tratan en [[12 - MSSQL|Footprinting de MSSQL]] y [[06 - Ataque a bases de datos SQL]]; las técnicas SQL genéricas se comparten con [[00 - Introducción a SQL Injection|SQL Injection]].
+Un MSSQL accesible es potencialmente RCE (`xp_cmdshell`, CLR, OLE), captura de credenciales de dominio (`xp_dirtree` + relay), Kerberoasting de su cuenta de servicio, e `IMPERSONATE`/linked-server privesc. La enumeración y explotación se tratan en [[12 - MSSQL|Footprinting de MSSQL]] y [[07 - Ataque a MSSQL|bases de datos SQL]]; las técnicas SQL genéricas se comparten con [[00 - Introducción a SQL Injection|SQL Injection]].
 
 > [!info]+ Fuentes
 > - Documentación oficial de Microsoft sobre [TDS (MS-TDS)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-tds/) y el modelo de seguridad de SQL Server (principales, roles, securables).

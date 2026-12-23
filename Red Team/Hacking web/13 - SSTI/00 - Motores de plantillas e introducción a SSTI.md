@@ -67,7 +67,7 @@ El flujo de un ataque SSTI estructura las notas:
 1. [[01 - Identificación de SSTI|Identificación]]: confirmar la inyección y **averiguar qué motor** se usa (cada uno tiene su sintaxis).
 2. [[02 - Explotación de SSTI - Jinja2|Jinja2]] (Python) y [[03 - Explotación de SSTI - Twig|Twig]] (PHP): explotación por motor.
 3. [[04 - Evasión de filtros y sandbox en SSTI|Evasión]]: sortear sandboxes y filtros de caracteres.
-4. [[05 - Prevención de SSTI|Prevención]] y [[06 - Arsenal de herramientas SSTI|arsenal]].
+4. [[07 - Prevención de SSTI|Prevención]] y [[08 - Arsenal de herramientas SSTI|arsenal]].
 
 > [!info]+ Fuentes
 > - [OWASP WSTG — Testing for SSTI](https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server_Side_Template_Injection) · [PortSwigger — SSTI](https://portswigger.net/web-security/server-side-template-injection)

@@ -5,7 +5,7 @@ tags:
   - Linux
   - Tipo/Deteccion
 Descripción: "masscan no está diseñado para el sigilo: qué palancas tiene de verdad, cuáles no existen y por qué su paquete es trivial de fingerprintear"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[04 - Banner grabbing y modo stateful]]"
 Nota siguiente:
 Area: "[[Masscan.base|Masscan]]"
@@ -40,7 +40,7 @@ Esta es la buena, y se pierde porque la gente asocia masscan a "rápido". Recuer
 $ sudo masscan 10.0.0.0/16 -p22,80,443,445,3389,8080 --rate 500 --seed time -oB barrido.bin
 ```
 
-Un IDS que dispara con «X conexiones nuevas desde una IP a Y puertos en Z segundos» no ve el patrón, porque el patrón está diluido en el espacio en vez de concentrado en el tiempo. Lo que sí lo ve es un motor que **agregue por IP de origen a través de todos los destinos** —correlación de flujo, NDR, un SIEM con la regla bien puesta— y esa es exactamente la detección que la nota [[08 - Detección de escaneos y evasión moderna|de detección moderna]] describe como la que sobrevive.
+Un IDS que dispara con «X conexiones nuevas desde una IP a Y puertos en Z segundos» no ve el patrón, porque el patrón está diluido en el espacio en vez de concentrado en el tiempo. Lo que sí lo ve es un motor que **agregue por IP de origen a través de todos los destinos** —correlación de flujo, NDR, un SIEM con la regla bien puesta— y esa es exactamente la detección que la nota [[11 - Detección y evasión del escaneo|de detección moderna]] describe como la que sobrevive.
 
 > [!important]+ Esto invierte la intuición
 > Contra un rango grande, masscan a ritmo bajo es **más silencioso por objetivo** que Nmap, porque Nmap agota un host antes de pasar al siguiente. Contra **un solo host**, masscan es lo más ruidoso que puedes hacer: toda la aleatorización se colapsa y le mandas todo el rate a la cara. Regla: masscan para lo ancho, Nmap para lo profundo.
@@ -87,14 +87,22 @@ $ sudo masscan 10.0.0.0/16 -p443 --ttl 64 --min-packet 64 --source-port 53
 
 La plantilla del `SYN` está **cableada** en `src/templ-pkt.c`, y comparada con la de un sistema operativo real canta:
 
-| Campo | masscan (por defecto) | Linux / Windows modernos |
-| --- | --- | --- |
-| **TTL inicial** | **255** | 64 (Linux) / 128 (Windows) |
-| **Opciones TCP** | **Solo MSS 1460** | MSS + SACK-permitted + Timestamps + Window Scale + NOP |
-| **Ventana TCP** | Fija y pequeña (1024 según el comentario del código) | Grande y variable |
-| **Flag DF** | **Sin poner** | Puesto |
+| Campo | masscan (por defecto) | Byte en la plantilla | Linux / Windows modernos |
+| --- | --- | --- | --- |
+| **TTL inicial** | **255** | `\xFF` | 64 (Linux) / 128 (Windows) |
+| **Opciones TCP** | **Solo MSS 1460** | `\x02\x04\x05\xb4` | MSS + SACK-permitted + Timestamps + Window Scale + NOP |
+| **Ventana TCP** | **1025**, fija | `\x04\x01` | Grande y variable |
+| **Flag DF** | **Sin poner** | `\x00\x00` | Puesto |
+| **Longitud total IP** | 44 bytes (20 IP + 24 TCP) | `\x00\x2c` | Variable |
 
-<mark style="background: #FFB86CA6;">Un `SYN` con TTL 255, sin `DF`, con ventana 1024 y una sola opción TCP no lo genera ningún sistema operativo de escritorio o servidor</mark>. Basta mirar dos campos de la cabecera para clasificarlo como escáner, sin necesidad de contar paquetes ni esperar a que se cumpla un umbral. Es detección de **un solo paquete**, la peor clase para el atacante.
+> [!warning]+ Dos comentarios del propio código fuente son incorrectos — fíate de los bytes
+> Al leer `src/templ-pkt.c` aparecen dos discrepancias entre el comentario y el valor real, y hay que resolverlas a favor del byte porque es lo que sale por el cable:
+> - La línea de la ventana dice `/* window fixed to 1024 */` pero el valor es `"\x04\x01"`, que en orden de red es **1025**.
+> - La longitud total dice `/* total length = 40 bytes */` pero el valor es `"\x00\x2c"`, que son **44**.
+>
+> <mark style="background: #FF5582A6;">Si escribes una regla de detección, la firma es `window:1025`, no 1024</mark> — una regla copiada del comentario no casa ni un paquete. Verificado el 2026-12-22 leyendo `default_tcp_template[]` en el repositorio.
+
+<mark style="background: #FFB86CA6;">Un `SYN` con TTL 255, sin `DF`, con ventana 1025 y una sola opción TCP no lo genera ningún sistema operativo de escritorio o servidor</mark>. Basta mirar dos campos de la cabecera para clasificarlo como escáner, sin necesidad de contar paquetes ni esperar a que se cumpla un umbral. Es detección de **un solo paquete**, la peor clase para el atacante.
 
 > [!info]+ Un matiz histórico que invalida fuentes viejas
 > El artículo clásico de Michael Rash (cipherdyne, **2013**) propone detectar masscan por tener el `SYN` **sin ninguna opción TCP**. Ya no es cierto: el código actual incluye la opción MSS 1460 —el propio comentario del fuente acredita la aportación (`h/t @IvreRocks`)—. La heurística "cero opciones" produce hoy falsos negativos. Lo que sigue siendo válido es la idea de fondo: **el número y orden de las opciones TCP es un identificador de pila**, que es justo la base de los métodos de *fingerprinting* activo modernos tipo JA4TScan.
@@ -105,10 +113,11 @@ La plantilla del `SYN` está **cableada** en `src/templ-pkt.c`, y comparada con 
 - **Honeypots y canary tokens** — barrer `-p0-65535` a ciegas sobre un rango entero es la forma más rápida de pisar un puerto-trampa. Un solo paquete a un canario es una alerta de alta confianza.
 - **Logs de aplicación** — con `--banners` completas conexiones, así que apareces en el `access.log`, no solo en el IDS ([[04 - Banner grabbing y modo stateful]]).
 - **Falta de reintentos** — irónicamente, un defensor con *rate-limiting* puede **envenenar tus resultados** sin bloquearte: descarta un porcentaje de tus SYN y masscan, que no reintenta por defecto, te reporta cerrados los puertos que sí están abiertos. Es una contramedida barata y silenciosa.
+- **Y los reintentos tampoco te esconden** — al ser *stateless*, masscan **no sabe** si ya recibió respuesta, así que `--retries N` manda las N sondas extra a **todos** los objetivos, hayan contestado o no (ver [[01 - Sintaxis, rangos y exclusiones]]). Comprar precisión aquí se paga siempre en volumen, nunca selectivamente.
 
 # Regla operativa
 
-```
+```text
 ¿Rango grande y no me importa que se sepa?      → masscan a rate alto
 ¿Rango grande y quiero pasar desapercibido?     → masscan --rate bajo + --shard + --seed time
 ¿Un host y quiero sigilo?                       → NO uses masscan. Nmap -T1 o recon pasivo
@@ -118,6 +127,6 @@ La plantilla del `SYN` está **cableada** en `src/templ-pkt.c`, y comparada con 
 <mark style="background: #ADCCFFA6;">El sigilo real en 2026 no sale de un flag: sale de mandar menos paquetes y de que los que mandes se parezcan a algo legítimo</mark>. masscan puede colaborar con lo primero y no puede ayudar con lo segundo. La doctrina completa —perfilar el perímetro, egress filtering, rotación de infraestructura, low-and-slow— está en [[00 - El perímetro moderno - firewall, NGFW, IDS-IPS, NDR y WAF|el bloque de evasión de perímetro]].
 
 > [!info]+ Fuentes
-> - Código fuente de masscan, `src/templ-pkt.c` — plantilla `default_tcp_template[]` con TTL 255, opción MSS 1460 única, ventana fija y flags IP a cero; `src/main-conf.c` para `--adapter-ip` y `--source-port`.
+> - Código fuente de masscan, `src/templ-pkt.c`, leído el **2026-12-22** — plantilla `default_tcp_template[]`: `"\xFF\x06"` (TTL 255, proto TCP), `"\x00\x00"` en los flags de fragmentación (sin `DF`), `"\x04\x01"` de ventana (**1025**, pese al comentario `/* window fixed to 1024 */`), `"\x00\x2c"` de longitud total (**44**, pese al comentario `/* total length = 40 bytes */`) y la única opción `"\x02\x04\x05\xb4"` (MSS 1460) con el crédito `h/t @IvreRocks`; `src/main-conf.c` para `--adapter-ip` y `--source-port`.
 > - Michael Rash — [*TCP Options and Detection of Masscan Port Scans*](https://www.cipherdyne.org/blog/2013/09/tcp-options-and-detection-of-masscan-port-scans.html) (2013, **parcialmente obsoleto**, ver el callout).
-> - Contexto defensivo en [[08 - Detección de escaneos y evasión moderna]] (Suricata/Zeek, flow logs, GuardDuty) y MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/).
+> - Contexto defensivo en [[11 - Detección y evasión del escaneo]] (Suricata/Zeek, flow logs, GuardDuty) y MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/).

@@ -42,7 +42,7 @@ EXEC xp_cmdshell 'whoami';
 
 Lo que ejecutas ahí pasa por `cmd.exe`, con sus reglas propias y no las de `bash`: los operadores, los sustitutos del espacio y la telemetría que deja (Sysmon EID 1 con `sqlservr.exe` como padre) están en [[12 - Command injection en Windows]].
 
-<mark style="background: #FF5582A6;">Si la cuenta de servicio tiene `SeImpersonatePrivilege`</mark> (lo habitual), un ataque *Potato* escala de ahí a `SYSTEM` (ver [[04 - SeImpersonate y la familia Potato]]).
+<mark style="background: #FF5582A6;">Si la cuenta de servicio tiene `SeImpersonatePrivilege`</mark> (lo habitual), un ataque *Potato* escala de ahí a `SYSTEM` (ver [[05 - SeImpersonate y la familia Potato]]).
 
 # Suplantación: EXECUTE AS
 

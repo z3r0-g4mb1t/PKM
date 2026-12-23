@@ -5,7 +5,7 @@ tags:
   - Web/Red-Team
   - Tipo/Deteccion
 Descripción: "Los defaults de la suite son agresivos, el User-Agent aleatorio te delata más que ayuda, y los filtros te esconden que te están bloqueando"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[09 - interactsh - el canal out-of-band]]"
 Nota siguiente:
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -40,7 +40,7 @@ Este es el punto contraintuitivo y el más importante de la nota.
 
 <mark style="background: #8000E1A6;">Un sistema antibot no mira solo el `User-Agent`: mira la **huella TLS del cliente** (JA3/JA4)</mark>, que viene determinada por la librería que negocia la conexión. `httpx` usa la pila TLS de Go, cuyo JA3 no se parece al de ningún navegador. El resultado:
 
-```
+```text
 User-Agent  →  "Mozilla/5.0 (Windows NT 10.0) ... Chrome/126"
 JA3         →  huella de la librería crypto/tls de Go
                         ↑
@@ -81,8 +81,8 @@ $ naabu -l hosts.txt -s connect -proxy socks5://127.0.0.1:1080   # pivote
 
 Para el problema real de bug bounty —que te bloqueen la IP por rate-limiting— la herramienta es **Fireprox**: levanta un API Gateway de AWS que reenvía las peticiones, de forma que <mark style="background: #FFB86CA6;">cada petición sale desde una IP distinta del rango de AWS</mark>. El objetivo no puede limitar por IP porque no hay una IP que limitar. Se apunta `httpx` al endpoint generado y el rate-limiting deja de existir ([[27 - Evasión en recon y fuzzing]]).
 
-> [!warning]+ Fireprox lleva sin tocarse desde 2023
-> Verificado el 2026-08-04: último *push* en **abril de 2023**, sin *releases*. Sigue funcionando porque es un envoltorio fino sobre la API de AWS, pero es deuda: si AWS cambia el API Gateway, se rompe. Y ojo con lo obvio — **estás pagando tú** el tráfico de ese API Gateway.
+> [!warning]+ Fireprox lleva sin tocarse desde 2022
+> Verificado el 2026-12-22 contra la API de GitHub: el último commit es del **6 de septiembre de 2022** y el repositorio **no tiene ningún *release* publicado** (`/releases/latest` devuelve 404). Son <mark style="background: #FF5582A6;">más de cuatro años sin tocar</mark>. Sigue funcionando porque es un envoltorio fino sobre la API de AWS, pero es deuda pura: si AWS cambia el API Gateway, se rompe y no hay nadie al otro lado. Y ojo con lo obvio — **estás pagando tú** el tráfico de ese API Gateway.
 
 ## 3. Evitar lo que grita
 
@@ -115,7 +115,7 @@ Este merece atención propia porque produce informes falsos.
 
 # Regla operativa
 
-```
+```text
 1. Pasivo:   subfinder / uncover / naabu -passive        (invisible)
 2. Filtra:   scope + cdncheck                            (antes de tocar)
 3. Activo:   -rl bajo, -delay, -H identificativa         (visible pero educado)
@@ -126,6 +126,6 @@ Este merece atención propia porque produce informes falsos.
 <mark style="background: #ADCCFFA6;">Contra un WAF, la evasión que funciona no es disfrazarse: es pedir menos y parecer consistente</mark>. Un cliente que dice ser Go, va a 10 req/s y trae una cabecera identificativa pasa desapercibido mucho mejor que uno que finge ser Chrome a 150 req/s.
 
 > [!info]+ Fuentes
-> - READMEs de [httpx](https://github.com/projectdiscovery/httpx) (`-random-agent` y `-cdn` activos por defecto, `-tls-impersonate` experimental, `-maxhr 30`, aviso sobre flags que no deben ser default), [naabu](https://github.com/projectdiscovery/naabu), [dnsx](https://github.com/projectdiscovery/dnsx) y [tlsx](https://github.com/projectdiscovery/tlsx).
-> - [Fireprox](https://github.com/ustayready/fireprox) — rotación de IP vía AWS API Gateway (estado verificado 2026-08-04).
-> - Detección por comportamiento y huella en [[08 - Detección de escaneos y evasión moderna]] y [[27 - Evasión en recon y fuzzing]].
+> - READMEs de [httpx](https://github.com/projectdiscovery/httpx) (`-random-agent` activo por defecto, `-cdn` con el default en disputa dentro del propio README — ver [[05 - httpx - sondeo y fingerprinting HTTP a escala]] —, `-tls-impersonate` experimental, `-maxhr 30`, aviso sobre flags que no deben ser default), [naabu](https://github.com/projectdiscovery/naabu), [dnsx](https://github.com/projectdiscovery/dnsx) y [tlsx](https://github.com/projectdiscovery/tlsx). Todos re-verificados el 2026-12-22.
+> - [Fireprox](https://github.com/ustayready/fireprox) — rotación de IP vía AWS API Gateway (sin releases; último commit 2022-09-06, verificado 2026-12-22).
+> - Detección por comportamiento y huella en [[11 - Detección y evasión del escaneo]] y [[27 - Evasión en recon y fuzzing]].

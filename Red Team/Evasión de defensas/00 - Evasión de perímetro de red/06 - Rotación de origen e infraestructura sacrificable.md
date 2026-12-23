@@ -52,7 +52,7 @@ $ python fire.py --command create --url https://objetivo.com
 
 # La reputación es un activo operativo
 
-No todas las IPs pesan igual ante la *threat intel*. Una dirección **residencial sospechosa o ya catalogada** como escáner dispara solo con existir; una **IP limpia de un rango cloud reputado** pasa desapercibida. Es el matiz que hace que el hallazgo `PortProbeUnprotectedPort` de AWS GuardDuty **exija que tu IP figure como escáner conocido** para saltar ([[08 - Detección de escaneos y evasión moderna|detección en la nube]]): con infraestructura limpia, no salta.
+No todas las IPs pesan igual ante la *threat intel*. Una dirección **residencial sospechosa o ya catalogada** como escáner dispara solo con existir; una **IP limpia de un rango cloud reputado** pasa desapercibida. Es el matiz que hace que el hallazgo `PortProbeUnprotectedPort` de AWS GuardDuty **exija que tu IP figure como escáner conocido** para saltar ([[11 - Detección y evasión del escaneo|detección en la nube]]): con infraestructura limpia, no salta.
 
 Lo mismo con los **dominios**: los SWG bloquean o marcan lo recién registrado y lo sin categorizar. La contramedida es **envejecer y categorizar** el dominio antes de usarlo (registrarlo con semanas de antelación, conseguir que las categorizadoras lo clasifiquen como benigno) para que el proxy corporativo lo deje pasar. Un dominio "limpio" con su certificado válido de Let's Encrypt es infraestructura preparada, no improvisada.
 

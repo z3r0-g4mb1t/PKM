@@ -2,7 +2,6 @@
 tags:
   - Web/Red-Team
   - Deserializacion
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Qué hace exactamente serialize() y qué hace unserialize(), con la gramática del formato de PHP descodificada byte a byte y el mangling de propiedades privadas"
 Fecha de actualización: 2026-11-20

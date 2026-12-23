@@ -2,7 +2,7 @@
 tags:
   - Full-Stack
   - Desarrollo-Web
-  - Introduccion
+  - Tipo/Introduccion
 Descripción: "El desarrollo de aplicaciones web agrupa un conjunto de habilidades que se reparten en tres especialidades con nombre propio: front-end, back-end y full-stack"
 Fecha de actualización: 2026-06-22
 Nota previa: 

@@ -2,7 +2,6 @@
 tags:
   - Web/Red-Team
   - SQLi
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Dialecto de PostgreSQL, cliente psql y el cambio a enfoque white-box que define todo el módulo de SQLi avanzada"
 Fecha de actualización: 2026-12-10

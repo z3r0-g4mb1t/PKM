@@ -11,7 +11,7 @@ Nota siguiente:
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
 
-Este arsenal es para **cruzar el perímetro sin que te bloqueen ni te cacen**, no para escanear rápido. La velocidad y la profundidad —el pipeline `masscan`/`naabu` → `nmap` → `httpx`— viven en [[09 - Arsenal de herramientas de escaneo|el arsenal de escaneo]]; aquí las herramientas se ordenan por la **capa que evades**, que es como se eligen en un engagement real.
+Este arsenal es para **cruzar el perímetro sin que te bloqueen ni te cacen**, no para escanear rápido. La velocidad y la profundidad —el pipeline `masscan`/`naabu` → `nmap` → `httpx`— viven en [[12 - Arsenal de descubrimiento y escaneo|el arsenal de escaneo]]; aquí las herramientas se ordenan por la **capa que evades**, que es como se eligen en un engagement real.
 
 # 1 · Perfilar el perímetro y su política
 
@@ -41,7 +41,7 @@ Que no haya un "el origen" al que correlacionar o bloquear ([[06 - Rotación de 
 
 # 4 · Cruzar el egress: túneles
 
-Cuando la salida está filtrada, se tuneliza por lo que sí sale ([[03 - Egress filtering - por dónde se sale|egress]]). El detalle de cada uno, en el [[16 - Arsenal de herramientas de pivoting|arsenal de pivoting]]:
+Cuando la salida está filtrada, se tuneliza por lo que sí sale ([[03 - Egress filtering - por dónde se sale|egress]]). El detalle de cada uno, en el [[22 - Arsenal de herramientas de pivoting|arsenal de pivoting]]:
 
 - **[[09 - SOCKS tunneling con Chisel|Chisel]]** — SOCKS sobre HTTP/WebSocket; cruza egress que solo deja HTTP/S.
 - **[[13 - Pivoting moderno con Ligolo-ng|Ligolo-ng]]** — túnel con interfaz TUN, el estándar moderno de pivoting.
@@ -83,4 +83,4 @@ Parecerse a lo legítimo cuando el perímetro mira el contenido ([[05 - DPI, ins
 | Filtrado IPv4 | `nmap -6`, naabu `-iv 6`, dnsx | [[02 - Descubrir la política de filtrado\|02]] |
 
 > [!info]+ Fuentes
-> Rotación de IP: [fireprox](https://github.com/ustayready/fireprox) (Black Hills), [ProxyCannon-NG](https://github.com/proxycannon/proxycannon-ng), [proxychains-ng](https://github.com/rofl0r/proxychains-ng). Detección de WAF: [wafw00f](https://github.com/EnableSecurity/wafw00f). Túneles: [chisel](https://github.com/jpillora/chisel), [Ligolo-ng](https://github.com/nicocha30/ligolo-ng), [dnscat2](https://github.com/iagox86/dnscat2), [iodine](https://github.com/yarrick/iodine), [gost](https://github.com/go-gost/gost). Blending TLS: [uTLS](https://github.com/refraction-networking/utls). El arsenal de **velocidad** de escaneo (complementario a este), en [[09 - Arsenal de herramientas de escaneo]]; los túneles a fondo, en [[16 - Arsenal de herramientas de pivoting]].
+> Rotación de IP: [fireprox](https://github.com/ustayready/fireprox) (Black Hills), [ProxyCannon-NG](https://github.com/proxycannon/proxycannon-ng), [proxychains-ng](https://github.com/rofl0r/proxychains-ng). Detección de WAF: [wafw00f](https://github.com/EnableSecurity/wafw00f). Túneles: [chisel](https://github.com/jpillora/chisel), [Ligolo-ng](https://github.com/nicocha30/ligolo-ng), [dnscat2](https://github.com/iagox86/dnscat2), [iodine](https://github.com/yarrick/iodine), [gost](https://github.com/go-gost/gost). Blending TLS: [uTLS](https://github.com/refraction-networking/utls). El arsenal de **velocidad** de escaneo (complementario a este), en [[12 - Arsenal de descubrimiento y escaneo]]; los túneles a fondo, en [[22 - Arsenal de herramientas de pivoting]].

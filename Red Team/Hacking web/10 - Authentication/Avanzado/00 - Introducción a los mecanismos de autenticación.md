@@ -3,7 +3,6 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Authentication
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Broken Authentication cubrió los ataques 'básicos' a un login: fuerza bruta, bypass, sesión"
 Fecha de actualización: 2026-12-17

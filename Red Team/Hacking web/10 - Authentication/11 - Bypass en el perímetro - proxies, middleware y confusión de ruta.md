@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Authentication
 Descripción: "Cuando quien autentica y quien sirve no interpretan igual la petición: ruta sin normalizar, cabeceras de confianza falsificables y los CVE que lo demuestran"
-Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-21
 Nota previa: "[[10 - Ataques a tokens de sesión]]"
 Nota siguiente: "[[12 - Detección y telemetría en autenticación]]"
 Area: "[[Authentication.base|Authentication]]"
@@ -54,6 +54,9 @@ El proxy —o el propio framework— decide la autenticación leyendo una cabece
 | `X-Original-URL`, `X-Rewrite-URL` | Symfony, algunos ingress | Reescribe la ruta que ve el framework tras el filtro del proxy |
 | `X-Forwarded-For`, `X-Real-IP` | Allow-lists por IP | Aparentar venir de `127.0.0.1` o de la red de gestión |
 | `X-Forwarded-Host` | Generación de URLs absolutas | [[07 - Reset de contraseña vulnerable\|Envenenamiento del enlace de reset]] |
+
+> [!info]+ El `middleware` es solo una de las fronteras de estos frameworks
+> Este bypass ataca la capa que decide **si la petición llega**. Pero en los frameworks SSR modernos hay una segunda frontera, la que separa código de servidor de código de cliente, y se rompe de otra forma: las *Server Actions* son alcanzables por `POST` directo sin pasar por la interfaz, y los datos cruzan al navegador como *props*. Sub-tema propio en [[00 - Introducción a los frameworks SSR modernos|frameworks SSR modernos]].
 
 ## `CVE-2025-29927`: el caso que puso la clase en el mapa
 

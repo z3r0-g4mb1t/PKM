@@ -12,7 +12,7 @@ Area: "[[MITM de red.base|MITM de red]]"
 
 ARP y DHCP te ponen en la ruta; DNS te deja redirigir **por nombre**, que es más selectivo y mucho más silencioso. Solo desvías `api.objetivo.com` y el resto del tráfico sigue su camino normal — nadie pierde conectividad, nadie se queja, no hay ráfagas de paquetes anómalos.
 
-Esta nota cubre el DNS como **vector de redirección hacia tu proxy**. El ataque a DNS como servicio (transferencias de zona, *subdomain takeover*, enumeración) está en [[08 - Ataque a DNS]], y los fundamentos del protocolo en [[DNS]].
+Esta nota cubre el DNS como **vector de redirección hacia tu proxy**. El ataque a DNS como servicio (transferencias de zona, *subdomain takeover*, enumeración) está en [[10 - Ataque a DNS]], y los fundamentos del protocolo en [[DNS]].
 
 ## Vía 1: ser el servidor DNS del cliente
 

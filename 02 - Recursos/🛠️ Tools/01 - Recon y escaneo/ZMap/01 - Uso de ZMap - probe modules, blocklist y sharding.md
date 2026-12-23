@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "Acotar el objetivo, elegir la sonda, filtrar la salida y repartir el escaneo — la operativa real de ZMap sin fundir nada"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[00 - Introducción a ZMap y el escaneo a escala de Internet]]"
 Nota siguiente: "[[02 - ZGrab2 - handshakes L7 y banners a escala]]"
 Area: "[[ZMap.base|ZMap]]"
@@ -26,7 +26,7 @@ $ sudo zmap -p 443 -I lista_ips.txt -o resultado.csv
 | `-b`, `--blocklist-file` | Fichero de subredes **a excluir**. Por defecto `/etc/zmap/blocklist.conf`. |
 | `-I`, `--list-of-ips-file` | Lista de IPs sueltas. La documentación recomienda usarlo **solo por encima de 10 millones** de direcciones; por debajo, `-w` es más eficiente. |
 | `-p`, `--target-ports` | Puertos y rangos (`80,443,8000-8100`). `*` = todos. |
-| `-n`, `--max-targets` | Tope de objetivos a sondear. |
+| `-n`, `--max-targets` | Tope de objetivos a sondear. Acepta **número o porcentaje** (`-n 1000`, `-n 0.1%`) del espacio escaneable tras descontar el blocklist. |
 | `-N`, `--max-results` | Sale tras N resultados. |
 | `-t`, `--max-runtime` | Tope de tiempo de transmisión. |
 
@@ -50,11 +50,17 @@ $ sudo zmap -p 443 -w scope.txt -r 1000            # 1.000 paquetes/segundo
 $ sudo zmap -p 443 -w scope.txt -B 10M             # 10 Mbps (manda sobre -r)
 ```
 
-- **`-r`, `--rate`** — paquetes por segundo. <mark style="background: #FFB8EBA6;">Por defecto **10.000 pps**</mark>, cien veces el default de masscan.
+- **`-r`, `--rate`** — paquetes por segundo. <mark style="background: #FFB8EBA6;">Por defecto **10.000 pps**</mark>, cien veces el default de masscan. Combinado con `--probes`, el valor es **paquetes** por segundo, no IPs por segundo.
 - **`-B`, `--bandwidth`** — bits por segundo con sufijos `K`/`M`/`G`. **Sobrescribe** a `-r`, y suele ser la forma sensata de razonar: sabes el ancho de banda del enlace, no los pps.
 - **`-T`, `--sender-threads`** — hilos de envío; por defecto `min(4, núcleos - 1)`.
 - **`-c`, `--cooldown-time`** — segundos que sigue recibiendo tras acabar de enviar (por defecto **8**). Con RTT altos, súbelo.
-- **`-P`, `--probes`** — sondas por par IP/puerto (por defecto **1**). El equivalente a `--retries`: subirlo a 2-3 compra precisión en redes con pérdidas.
+- **`-P`, `--probes`** — sondas por par IP/puerto (por defecto **1**).
+
+> [!danger]+ `-r 0` no significa «sin ritmo»: significa **a velocidad de línea**
+> Es el footgun menos conocido de ZMap y el más caro. <mark style="background: #FF5582A6;">Poner `--rate 0` hace que escanee tan rápido como la tarjeta pueda transmitir</mark>, no que desactive la limitación en el sentido de «ir despacio». En un enlace de 10 GbE contra la red de un cliente, eso es un ataque de denegación de servicio por accidente. Si lo que quieres es acotar, usa `-B` con una cifra.
+
+> [!important]+ `--probes` y `--retries` no son lo mismo, y la man page insiste
+> Es una confusión habitual porque ambos «mandan el paquete otra vez». La distinción, verbatim: `--probes` manda N sondas **secuencialmente al mismo par IP/puerto** —«en vez de recorrer el espacio de objetivos N veces»—, mientras que `--retries` es el número de **intentos de enviar una sola sonda por la NIC de origen**. O sea: <mark style="background: #8000E1A6;">`-P` combate la pérdida **en la red**; `--retries` combate el fallo al **transmitir**</mark>. Contra un objetivo con pérdidas o *rate-limiting*, el que sube la tasa de acierto es `-P 2` o `-P 3`.
 
 # Módulos de sonda
 
@@ -137,4 +143,4 @@ Dos flags que conviene conocer porque **abortan el escaneo solos**:
 > Ancho de banda acotado, doble sonda contra falsos negativos, salida limpia y metadatos para el informe.
 
 > [!info]+ Fuente
-> `src/zmap.1` (man page oficial) y `conf/zmap.conf` del [repositorio de ZMap](https://github.com/zmap/zmap) — todos los flags, defaults (`-r 10000`, `-c 8`, `-P 1`, `-M tcp_synscan`, `-O csv`) y la obligatoriedad de `--seed` con `--shard`.
+> `src/zmap.1.ronn` (fuente de la man page oficial) y `conf/zmap.conf` del [repositorio de ZMap](https://github.com/zmap/zmap), consultados el 2026-12-22 — todos los flags y sus defaults verbatim (`-r`: *«Default: 10000 pps»* y *«Setting the rate to 0 will scan at full line rate»*; `-c`: *«default=8»*; `-P`: *«default=1»*; `-T`: *«Defaults to min(4, number of processor cores on host - 1)»*), el contraste explícito entre `--probes` y `--retries`, `-n` con porcentajes, y la línea `blocklist-file "/etc/zmap/blocklist.conf"` **activa y sin comentar** en `zmap.conf`.

@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Bug-Bounty
 Descripción: "Qué contenido web del vault estudiar primero para empezar a cazar, priorizado por lo que pagan y premian los programas en 2025-2026"
-Fecha de actualización: 2026-12-07
+Fecha de actualización: 2026-12-21
 Nota previa: "[[06 - Ejemplos de reportes (XSS, CSRF, RCE)]]"
 Nota siguiente: ""
 Area: "[[Bug Bounty.base|Bug Bounty]]"
@@ -50,8 +50,10 @@ Es la parte que sí o sí hay que dominar antes de cazar. Siete bloques, en este
 | 3 | [[Race Conditions.base\|Race Conditions]] entero, con [[02 - El single-packet attack (modernización 2023)]] | Límites, cupones y saldos; la técnica de 2023 lo volvió fiable |
 | 4 | [[Authentication.base\|Authentication]] 00-10 + [[06 - Introducción a los Host Header Attacks]] y [[08 - Password Reset Poisoning]] | Es Broken Authentication (CWES), no el Login Brute Forcing de la CPTS. Reset de contraseña, 2FA y bypass anti-fuerza-bruta acaban en *account takeover* |
 | 5 | [[07 - Introducción a OAuth 2.0]] a 10, [[16 - Ataques a OpenID Connect y OAuth moderno]] (15-16) y [[01 - Introducción a JWT]] a 05 | ATO en flujos SSO; JWT está en casi cualquier API |
-| 6 | [[SSRF.base\|SSRF]] 00-05 + [[02 - Bypasses básicos de filtros SSRF]] | Webhooks, importadores por URL y metadata cloud; la VRT da P2 a la exposición de secretos internos |
+| 6 | [[SSRF.base\|SSRF]] 00-05 + [[01 - Bypasses básicos de filtros SSRF]] | Webhooks, importadores por URL y metadata cloud; la VRT da P2 a la exposición de secretos internos |
 | 7 | [[Encadenamiento de exploits.base\|Encadenamiento de exploits]] + [[Open Redirect.base\|Open Redirect]] | Convierten P4/P5 en P1/P2: un open redirect suelto es P4; como pieza para robar un código OAuth es ATO |
+| 8 | [[Frameworks SSR modernos.base\|Frameworks SSR modernos]] entero | <mark style="background: #FF5582A6;">Superficie amplia con pocos cazadores</mark>: el recon clásico no la ve porque no hay rutas que fuzzear, y la autorización suele estar en el componente que dibuja el botón en vez de en la función que ejecuta |
+| 9 | [[Supply chain web.base\|Supply chain web]] + [[24 - Impacto real de una response header injection\|impacto de una header injection]] | Dos sitios donde el triaje medio **infravalora** el hallazgo: una dependencia sin registrar o un `\n` en una cabecera se cierran como informativos salvo que lleves la cadena hasta el impacto. Saber llevarla es lo que paga |
 
 <mark style="background: #FF5582A6;">En cuanto estén el nivel 0 y los bloques 1-3, ya se puede empezar a cazar</mark>; los bloques 4-7 se terminan en paralelo.
 
@@ -64,7 +66,7 @@ Es la parte que sí o sí hay que dominar antes de cazar. Siete bloques, en este
 | [[01 - Ataques desde la sesión de la víctima]] · [[05 - Bypass de CSP]] · [[10 - XSS en frameworks modernos]] · [[11 - HTML Injection, Content Spoofing y Dangling Markup]] | Lo que separa tu XSS del de un bot: impacto demostrado y CSP |
 | [[18 - Web Cache Deception]] + [[03 - Ataques de Web Cache Poisoning]] (00-05) | Páginas autenticadas cacheadas = robo de datos o de sesión |
 | [[Subdomain Takeover.base\|Subdomain Takeover]] entero | P3 en la VRT y escala con la automatización del recon |
-| [[08 - Second-Order IDOR (blackbox)]] · [[16 - Cross-Site WebSocket Hijacking (CSWH)]] (+ 12-13) · [[18 - Gestión de sesión y cookies modernas]] | Autorización indirecta, WebSockets y cookies `__Host-`/SameSite |
+| [[02 - Second-Order IDOR (blackbox)]] · [[04 - Cross-Site WebSocket Hijacking (CSWH)]] · [[05 - Autenticación y autorización en WebSockets]] · [[06 - Frameworks sobre WebSocket - socket.io, SignalR y graphql-ws]] · [[18 - Gestión de sesión y cookies modernas]] | Autorización indirecta, WebSockets y cookies `__Host-`/SameSite. En WS, el hallazgo vive en la autorización **por mensaje** y en el fallback HTTP del framework |
 | [[03 - Inyección directa y fuga del system prompt]] · [[05 - Inyección indirecta en RAG, email y web]] · [[01 - XSS desde la salida del modelo]] · [[05 - Agencia excesiva y funciones vulnerables]] · [[06 - Exfiltración por renderizado de markdown]] | Solo si el programa tiene funciones LLM. VRT: fuga del system prompt P2, XSS por la salida del modelo P3, fuga de PII entre tenants P1 |
 
 # 5. Nivel 3 — bajo demanda
@@ -74,7 +76,7 @@ Se estudia cuando el *fingerprint* del objetivo lo pide (la tabla «marker → t
 - [[SSTI.base|SSTI]], [[NoSQL Injection.base|NoSQL Injection]], [[Prototype Pollution.base|Prototype Pollution]] (+ `XSS/Avanzado` 08-09), [[SQLi Blind.base|SQLi Blind]] y [[SQLi Avanzado.base|SQLi Avanzado]].
 - [[PDF Injection.base|PDF Injection]]: generadores HTML→PDF como vía de SSRF/lectura de ficheros.
 - [[HTTP Attacks.base|HTTP Attacks]]: request smuggling y desyncs pagan muy bien, pero <mark style="background: #FFB8EBA6;">exigen base sólida y conviene llegar con el nivel 1 dominado</mark>; aquí también CRLF.
-- Session puzzling ([[HTTP Misconfigurations.base|HTTP Misconfigurations]] 12-17), [[HTTP Parameter Pollution.base|HTTP Parameter Pollution]], SAML ([[Authentication Avanzado.base|Authentication Avanzado]] 11-14), resto de [[Modern Exploitation.base|Modern Exploitation]] (DNS rebinding), [[JavaScript Deobfuscation.base|JavaScript Deobfuscation]] y [[Web Services.base|Web Services]] (SOAP).
+- Session puzzling ([[HTTP Misconfigurations.base|HTTP Misconfigurations]] 12-17), [[HTTP Parameter Pollution.base|HTTP Parameter Pollution]], SAML ([[Authentication Avanzado.base|Authentication Avanzado]] 11-14), [[DNS Rebinding.base|DNS Rebinding]], [[JavaScript Deobfuscation.base|JavaScript Deobfuscation]] y [[Web Services.base|Web Services]] (SOAP).
 
 # 6. Nivel 4 — aparcar
 

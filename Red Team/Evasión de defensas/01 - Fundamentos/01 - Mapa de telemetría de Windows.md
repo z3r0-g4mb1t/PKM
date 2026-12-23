@@ -54,6 +54,10 @@ Leído como atacante: cuanto **más abajo** actúas, menos sensores de userland 
 | **Scanner estático / AMSI** | Contenido de ficheros, memoria, scripts en tiempo de ejecución | [[17 - Scanners de firmas y YARA\|evasión de firmas]] · [[18 - AMSI - cómo funciona y cómo se evade\|AMSI bypass]] | Perceptual / lógico |
 | **ELAM** | Firma de drivers boot-start | [[20 - ELAM drivers\|realidad práctica]] | Perceptual |
 
+
+> [!info]+ Aplicado a la escalada de privilegios
+> La tabla de arriba es el mapa general de sensores. Para la huella concreta de cada **técnica de escalada** —qué emite un Potato, un bypass de UAC, un volcado de LSASS, un BYOVD— está [[27 - Telemetría y detección en Windows]], con las reglas escritas; y el criterio de qué se puede bajar de ese perfil durante una escalada, en [[28 - Evasión - AMSI, ejecución en memoria y huella]]. El equivalente del lado Linux: [[27 - Telemetría y detección en Linux]] y [[28 - Reducción de huella y evasión]].
+
 # La lección del *stack*: redundancia
 
 Que exista **más de una forma** de recoger un dato es lo que hace la evasión difícil. Ejemplo del libro: la creación de procesos la ven **a la vez** el driver (callback `PsSetCreateProcessNotifyRoutineEx`), un consumidor ETW del provider `Microsoft-Windows-Kernel-Process` y —en EDR básicos— el hook de `NtCreateUserProcess`. <mark style="background: #FFB86CA6;">Cegar uno solo no basta si otro recoge lo mismo</mark>. Por eso conviene saber qué sensor usa *tu* objetivo antes de elegir la técnica.

@@ -2,7 +2,7 @@
 tags:
   - Blue-Team
   - Incident-Response
-  - Introduccion
+  - Tipo/Introduccion
 Descripción: "El manejo de incidentes (IH, '*Incident Handling*') se ha convertido en una parte importante de la capacidad defensiva de una organización contra el delito cibernético"
 Fecha de actualización: 2025-07-11
 Nota previa: 

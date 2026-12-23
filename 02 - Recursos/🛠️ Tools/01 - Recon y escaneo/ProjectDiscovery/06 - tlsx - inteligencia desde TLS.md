@@ -4,7 +4,7 @@ tags:
   - Recon
   - Criptografia
 Descripción: "Los certificados regalan nombres internos, dominios hermanos y misconfiguraciones — y un CIDR entero se convierte en lista de hostnames"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[05 - httpx - sondeo y fingerprinting HTTP a escala]]"
 Nota siguiente: "[[07 - uncover - recon pasivo vía motores de búsqueda]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -36,6 +36,7 @@ Esa cadena de tres herramientas es una de las cosas más rentables de todo el re
 
 ```shell-session
 $ tlsx -l hosts.txt -expired -self-signed -mismatched -revoked -untrusted -silent
+$ tlsx -l hosts.txt -ct insecure,weak -cipher -silent
 ```
 
 | Flag | Hallazgo |
@@ -46,6 +47,9 @@ $ tlsx -l hosts.txt -expired -self-signed -mismatched -revoked -untrusted -silen
 | `-revoked` | Revocado |
 | `-untrusted` | Cadena no verificable |
 | `-wc`, `-wildcard-cert` | Certificado comodín |
+| `-ct`, `-cipher-type` | Qué cifrados enumerar: `all` (por defecto), `secure`, `insecure`, `weak` |
+
+<mark style="background: #8000E1A6;">`-ct insecure,weak` convierte a `tlsx` en un auditor de configuración TLS a escala</mark>: en vez de volcar todos los cifrados y filtrarlos tú después, devuelve directamente los hosts que negocian suites que no deberían seguir vivas. Sobre un rango entero es la forma más rápida de producir la sección de «TLS débil» de un informe con datos reproducibles.
 
 Cada uno es reportable por sí mismo, pero <mark style="background: #FFB86CA6;">lo más útil es lo que **implican**</mark>. Un certificado autofirmado o con nombre desparejado en un host público suele señalar un servicio interno expuesto por accidente — el equipo que lo montó no esperaba que se llegara desde fuera. Un comodín (`*.objetivo.com`) filtrado significa que **cualquier host que lo tenga puede suplantar a todos los demás** del dominio.
 
@@ -80,13 +84,25 @@ Esto importa más de lo que parece: la librería estándar de Go **rechaza** con
 | Flag | Por defecto |
 | --- | --- |
 | `-c`, `-concurrency` | **300** |
-| `-timeout` | segundos |
-| `-retry` | reintentos |
-| `-delay` | retardo por hilo |
+| `-timeout` | **5 s** |
+| `-retry` | **3** |
+| `-delay` | — (sin retardo) |
 | `-p`, `-port` | **443** |
+| `-iv`, `-ip-version` | **4** |
+
+> [!warning]+ `tlsx` se salta IPv6 por defecto, y es el único de la suite que lo hace
+> Mientras `naabu` trae `-ip-version ["4","6"]`, <mark style="background: #FF5582A6;">`tlsx` viene con `-iv 4`</mark>. En un objetivo *dual-stack* eso significa que los certificados servidos solo por IPv6 no aparecen, y con ellos los nombres de host que llevan dentro — justo el valor principal de la herramienta. En cuanto el cliente tenga IPv6, `-iv 4,6`.
 
 > [!warning]+ 300 hilos por defecto es mucho
 > Es un valor pensado para barrer rangos deprisa. Contra un objetivo pequeño, 300 conexiones TLS simultáneas es indistinguible de un ataque de agotamiento de recursos — <mark style="background: #FF5582A6;">el handshake TLS es caro para el servidor, mucho más que para ti</mark>. Baja `-c` y usa `-delay` en objetivos que no sean rangos grandes.
+
+## Certificate Transparency sin tocar al objetivo
+
+```shell-session
+$ tlsx -ctl -silent -san -cn
+```
+
+`-ctl` pone a `tlsx` a leer **logs de Certificate Transparency** en vez de hacer handshakes, y es el modo que arranca por defecto cuando no se le da ninguna entrada. <mark style="background: #FFB86CA6;">Es la versión pasiva de la misma pregunta</mark>: en lugar de conectarte a 256 direcciones para ver qué nombres declaran sus certificados, lees los nombres que las CA publicaron al emitirlos. Cubre lo que el modo activo no —certificados emitidos para hosts que aún no están publicados, o que están detrás de VPN— y se le escapa lo que CT no registra (autofirmados, CA internas). Los dos modos son complementarios, y el pasivo va primero ([[07 - Certificate Transparency logs]]).
 
 ## No solo el 443
 
@@ -116,4 +132,4 @@ $ tlsx -l hosts.txt -san -cn -so -serial -hash sha256 -tc -json -o tls.jsonl
 > Del nombre de la organización a un inventario web, pasando por los certificados. `anew` acumula solo lo nuevo, así que repetir el bucle hace crecer la superficie sin duplicar trabajo.
 
 > [!info]+ Fuente
-> [README de tlsx](https://github.com/projectdiscovery/tlsx) — modos de conexión (`auto`/`ctls`/`ztls`/`openssl`), sondas de certificado y de misconfiguración, JARM/JA3, `-c 300` por defecto, `-pre-handshake` y los ejemplos de encadenado. Fundamentos del protocolo en [[HTTPs-TLS.base|HTTPS y TLS]].
+> [README de tlsx](https://github.com/projectdiscovery/tlsx), re-verificado el **2026-12-22** contra `main` (v1.5.0, 2026-11-18) — modos de conexión (`-sm` por defecto `auto`), sondas de certificado y de misconfiguración, JARM/JA3, `-ctl` como modo por defecto sin entrada, y defaults verbatim: `-c 300`, `-timeout 5`, `-retry 3`, `-p 443`, `-iv 4`, `-ct all`. Fundamentos del protocolo en [[HTTPs-TLS.base|HTTPS y TLS]].

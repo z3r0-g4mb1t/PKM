@@ -3,7 +3,6 @@ tags:
   - Active-Directory
   - Windows
   - Pentesting/Enumeracion
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Active Directory (AD) es el servicio de directorio de Microsoft para redes Windows empresariales: una base de datos jerárquica y distribuida que centraliza la identidad y el…"
 Fecha de actualización: 2026-11-23

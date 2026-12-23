@@ -81,7 +81,7 @@ Para el informe, eso tiene un efecto práctico: el CWE que eliges cambia cómo s
 
 - En APIs es **`BOLA`** ([[01 - Broken Object Level Authorization (API1)|API1:2023]]), la vulnerabilidad número uno del OWASP API Top 10. Mismo bug, otro nombre.
 - En [[02 - IDOR en GraphQL|GraphQL]] aparece al resolver nodos por `id`, y el aliasing y el batching permiten pedir cientos de objetos en una sola petición —lo que además esquiva el rate limiting—.
-- El [[07 - Second-Order IDOR (whitebox)|IDOR de segundo orden]] guarda la referencia y la usa después, así que la respuesta inmediata no delata nada.
+- El [[01 - Second-Order IDOR (whitebox)|IDOR de segundo orden]] guarda la referencia y la usa después, así que la respuesta inmediata no delata nada.
 - <mark style="background: #FFB8EBA6;">Cambiar IDs secuenciales por `UUID` **no** arregla un IDOR</mark>: lo hace menos enumerable. Si el identificador se filtra —y casi siempre se filtra en algún endpoint—, sigue explotable. La defensa es la comprobación, no la opacidad del identificador.
 
 El siguiente paso es sistematizar la búsqueda: [[07 - Identificación de IDORs]].

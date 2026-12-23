@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - API
 Descripción: "Todo negocio existe para generar ingresos"
-Fecha de actualización: 2026-07-15
+Fecha de actualización: 2026-12-21
 Nota previa: "[[05 - Broken Function Level Authorization (API5)]]"
 Nota siguiente: "[[07 - Server-Side Request Forgery (API7)]]"
 Area: "[[API Attacks.base|API Attacks]]"
@@ -25,7 +25,7 @@ Si además el endpoint de compra **no** tiene rate-limiting (sufre [[04 - Unrest
 
 # El patrón general (más allá del lab)
 
-Los *sensitive business flows* son el terreno del **abuso de lógica de negocio** (sub-tema dedicado: [[00 - Introducción a la lógica de negocio|Lógica de negocio y Parameter Logic Bugs]]), muy rentable y casi invisible a los escáneres porque cada petición es "válida". Ejemplos reales de bug bounty:
+Los *sensitive business flows* son el terreno del **abuso de lógica de negocio** (sub-tema dedicado: [[00 - Introducción a la lógica de negocio|Lógica de negocio y Parameter Logic Bugs]], con tratamiento propio de la [[05 - Lógica de pagos y pasarelas|lógica de pagos]] y de la [[07 - Lógica multi-tenant y de organización|lógica multi-tenant]], que es donde más flujos sensibles viven), muy rentable y casi invisible a los escáneres porque cada petición es "válida". Ejemplos reales de bug bounty:
 
 - **Scalping / hoarding**: comprar todo el stock de un producto limitado para revender.
 - **Abuso de cupones / referidos**: crear cuentas en masa para acumular créditos de bienvenida o bonos de referido.

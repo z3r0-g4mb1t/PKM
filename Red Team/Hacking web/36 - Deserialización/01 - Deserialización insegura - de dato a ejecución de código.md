@@ -2,7 +2,7 @@
 tags:
   - Web/Red-Team
   - Deserializacion
-  - Introduccion
+  - Tipo/Introduccion
 Descripción: "Por qué deserializar datos controlados por el usuario es ejecución de código en potencia, los dos grados del ataque y dónde cae hoy en OWASP y CWE"
 Fecha de actualización: 2026-11-20
 Nota previa: "[[00 - Serialización y deserialización - el formato por dentro]]"

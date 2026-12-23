@@ -3,7 +3,6 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - XSS
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "El XSS ejecuta JavaScript arbitrario dentro del origen de la víctima, así que hereda todo lo que ese origen puede hacer — de ahí sale su impacto real"
 Fecha de actualización: 2026-12-11

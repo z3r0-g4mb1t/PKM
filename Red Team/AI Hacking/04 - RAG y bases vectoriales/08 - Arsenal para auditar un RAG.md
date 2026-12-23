@@ -28,7 +28,7 @@ Si hay acceso directo al motor —por una credencial encontrada, por un servicio
 
 <mark style="background: #FF5582A6;">La lista de colecciones o de *namespaces* es ya el hallazgo de [[06 - Aislamiento multi-tenant y fuga entre inquilinos]]: si se ven los de otros inquilinos, el aislamiento está en la capa de aplicación y no en el motor.</mark>
 
-Para el descubrimiento desde fuera, esos puertos son objetivos de enumeración normal — `nmap`, `naabu`, `httpx` con las rutas de la tabla ([[09 - Arsenal de herramientas de escaneo]]).
+Para el descubrimiento desde fuera, esos puertos son objetivos de enumeración normal — `nmap`, `naabu`, `httpx` con las rutas de la tabla ([[12 - Arsenal de descubrimiento y escaneo]]).
 
 # Capa 2 · Replicar el embedding en local
 

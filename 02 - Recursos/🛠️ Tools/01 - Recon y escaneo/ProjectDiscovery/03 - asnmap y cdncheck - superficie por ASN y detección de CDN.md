@@ -4,7 +4,7 @@ tags:
   - Recon
   - Tipo/Introduccion
 Descripción: "Saber qué rangos IP son realmente del cliente y cuáles pertenecen a una CDN — la frontera entre escanear en scope y escanear a un tercero"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[02 - alterx y dnsx - permutación y resolución masiva]]"
 Nota siguiente: "[[04 - naabu - descubrimiento de puertos]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -48,7 +48,7 @@ $ cat ips.txt | cdncheck -resp -silent
 $ cat hosts.txt | dnsx -silent -cdn
 ```
 
-`cdncheck` identifica si una IP pertenece a un CDN, un WAF o un proveedor cloud conocido, y cuál. Está integrado en el resto de la suite: `dnsx -cdn`, `httpx -cdn` (activado por defecto) y `naabu -exclude-cdn` usan el mismo motor.
+`cdncheck` identifica si una IP pertenece a un CDN, un WAF o un proveedor cloud conocido, y cuál. Está integrado en el resto de la suite: `dnsx -cdn`, `httpx -cdn` y `naabu -exclude-cdn` usan el mismo motor. <mark style="background: #FFB8EBA6;">Ojo con dar por hecho que el de `httpx` viene activado</mark>: su README se contradice sobre el default y conviene comprobarlo en tu binario ([[05 - httpx - sondeo y fingerprinting HTTP a escala]]).
 
 ## Por qué importa tanto
 

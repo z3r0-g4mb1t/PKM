@@ -2,7 +2,6 @@
 tags:
   - Active-Directory
   - Windows
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "El protocolo NTLM paso a paso: challenge-response, por qué el NT hash no viaja, por qué el NetNTLMv2 capturado no es PtH-able y cómo funciona el relay a bajo nivel"
 Fecha de actualización: 2026-12-10

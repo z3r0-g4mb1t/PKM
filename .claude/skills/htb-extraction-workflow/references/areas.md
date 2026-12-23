@@ -64,7 +64,7 @@ Enriquecimiento **auto-dirigido** (no sale de un path): HTB usa **Nmap para todo
 | Endpoint/EDR — Fundamentos, Hooking userland, Callbacks kernel | `01 - Fundamentos/` (4) · `02 - Hooking en espacio de usuario/` (3) · `03 - Callbacks de kernel/` (3) | En curso (proyecto EDR, en pausa) |
 | Endpoint/EDR — resto | `04..09` (bases Level-2 huérfanos: Minifilters, ETW, Scanners/AMSI, Tradecraft, Caso práctico, Arsenal) | Pendiente |
 
-**Herramientas net-new en `02 - Recursos/🛠️ Tools/`** (regla «tools siempre a `Tools/`», cada una su Level-2): `Masscan` (6), `RustScan` (3), `ZMap` (5, incl. ZGrab2/ZDNS), `sx` (3), `Smap` (2, pasivo vía Shodan), `ProjectDiscovery` (suite subfinder/alterx/dnsx/asnmap/cdncheck/naabu/httpx/tlsx/uncover/notify, 10 notas), `Firewalk` rehecho de stub (3). **`Nmap` ampliado** con `08 - Detección de escaneos y evasión moderna` y `09 - Arsenal de herramientas de escaneo`.
+**Herramientas net-new en `02 - Recursos/🛠️ Tools/`** (regla «tools siempre a `Tools/`», cada una su Level-2): `Masscan` (6), `RustScan` (3), `ZMap` (5, incl. ZGrab2/ZDNS), `sx` (3), `Smap` (2, pasivo vía Shodan), `ProjectDiscovery` (suite subfinder/alterx/dnsx/asnmap/cdncheck/naabu/httpx/tlsx/uncover/notify, 10 notas), `Firewalk` rehecho de stub (3). **`Nmap`**: las dos notas net-new de entonces (`08 - Detección…`, `09 - Arsenal…`) se **retiraron** en 2026-12-22 (ADR 060) por duplicarse con `Pentesting/01`; la cadena de Nmap queda en `00`-`07`.
 
 #### Evasión de perímetro / escaneo — notas operativas
 

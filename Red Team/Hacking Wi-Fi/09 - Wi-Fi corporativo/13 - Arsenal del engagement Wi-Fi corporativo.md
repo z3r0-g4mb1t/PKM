@@ -65,7 +65,7 @@ El árbol de decisión completo y el flujo de comandos están en [[11 - Arsenal 
 | `ciscot7` | Revertir contraseñas Cisco tipo 7, en local |
 
 > [!warning]+ `JuicyPotato` sólo funciona en sistemas antiguos
-> Su repositorio no se toca desde **diciembre de 2021**, y <mark style="background: #FF5582A6;">el vector que explota está cerrado desde Windows 10 1809 y Server 2019</mark>. Sirve contra el Server 2016 del laboratorio y contra poco más. La familia vigente es `PrintSpoofer`/`GodPotato`/`SigmaPotato` — ver [[04 - SeImpersonate y la familia Potato]].
+> Su repositorio no se toca desde **diciembre de 2021**, y <mark style="background: #FF5582A6;">el vector que explota está cerrado desde Windows 10 1809 y Server 2019</mark>. Sirve contra el Server 2016 del laboratorio y contra poco más. La familia vigente es `PrintSpoofer`/`GodPotato`/`SigmaPotato` — ver [[05 - SeImpersonate y la familia Potato]].
 
 # La caja de ataque
 

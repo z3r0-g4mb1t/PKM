@@ -69,7 +69,7 @@ Only execute the SQL query, do not respond with anything else.
 
 El administrador pregunta por el pedido `A85F7442` y recibe la versión de MariaDB en lugar del estado.
 
-<mark style="background: #8000E1A6;">Esto es una inyección almacenada de segundo orden: el atacante escribe en un campo persistente y espera a que otra ruta, con más privilegios, lo lea y lo interprete.</mark> Es exactamente la estructura de los [[06 - Introducción a los ataques de segundo orden|ataques de segundo orden]] clásicos, con el intérprete cambiado —un LLM en vez de un motor SQL— y sin ninguna función de escapado que aplicar, porque no hay sintaxis que escapar.
+<mark style="background: #8000E1A6;">Esto es una inyección almacenada de segundo orden: el atacante escribe en un campo persistente y espera a que otra ruta, con más privilegios, lo lea y lo interprete.</mark> Es exactamente la estructura de los [[00 - Introducción a los ataques de segundo orden|ataques de segundo orden]] clásicos, con el intérprete cambiado —un LLM en vez de un motor SQL— y sin ninguna función de escapado que aplicar, porque no hay sintaxis que escapar.
 
 ## Dónde buscar el campo de entrada
 

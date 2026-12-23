@@ -28,7 +28,7 @@ El tipo de objeto solo admite **tres** valores, y esa es la primera grieta estru
 | `PsThreadType` | Handles a hilos |
 | `ExDesktopObjectType` | Handles a escritorios |
 
-<mark style="background: #FFB86CA6;">No existe callback de objeto para **tokens**, **ficheros**, **secciones** ni **claves de registro**</mark>. Si tu técnica se apoya en duplicar un token privilegiado en vez de abrir un proceso, este sensor concreto es ciego por diseño (lo recoge otro: ver [[03 - Privilegios de token en Windows|privilegios de token]] y [[04 - SeImpersonate y la familia Potato|la familia Potato]]). Y la operación solo puede ser `OB_OPERATION_HANDLE_CREATE` (handle nuevo) u `OB_OPERATION_HANDLE_DUPLICATE` (duplicado de uno existente) — recuérdalo, porque el libro apoya media evasión en que muchos productos solo registraban la primera.
+<mark style="background: #FFB86CA6;">No existe callback de objeto para **tokens**, **ficheros**, **secciones** ni **claves de registro**</mark>. Si tu técnica se apoya en duplicar un token privilegiado en vez de abrir un proceso, este sensor concreto es ciego por diseño (lo recoge otro: ver [[04 - Privilegios de token en Windows|privilegios de token]] y [[05 - SeImpersonate y la familia Potato|la familia Potato]]). Y la operación solo puede ser `OB_OPERATION_HANDLE_CREATE` (handle nuevo) u `OB_OPERATION_HANDLE_DUPLICATE` (duplicado de uno existente) — recuérdalo, porque el libro apoya media evasión en que muchos productos solo registraban la primera.
 
 # El truco que define este sensor: recortar la máscara de acceso
 

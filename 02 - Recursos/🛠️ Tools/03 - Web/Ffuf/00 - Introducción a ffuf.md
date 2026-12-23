@@ -3,7 +3,6 @@ tags:
   - Web/Red-Team
   - Fuzzing
   - Pentesting/Enumeracion
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "ffuf (*Fuzz Faster U Fool*) es un fuzzer web escrito en Go: rápido, y sobre todo flexible"
 Fecha de actualización: 2026-07-19
@@ -11,8 +10,7 @@ Nota previa:
 Nota siguiente: "[[01 - Wordlists, keywords y modos de ffuf]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
-
-<mark style="background: #ADCCFFA6;">`ffuf` (*Fuzz Faster U Fool*) es un fuzzer web escrito en Go: rápido, y sobre todo **flexible**</mark>. La *metodología* del web fuzzing —cuándo, por qué y qué fuzzear, y cómo analizar respuestas— vive en [[15 - Introducción al web fuzzing|Reconocimiento Web]]; este sub-tema es la **referencia profunda de la herramienta**: cada modo, cada matcher/filtro, rendimiento y evasión.
+<mark style="background: #ADCCFFA6;">`ffuf` (Fuzz Faster U Fool) es un fuzzer web escrito en Go: rápido, y sobre todo flexible</mark>. La *metodología* del web fuzzing —cuándo, por qué y qué fuzzear, y cómo analizar respuestas— vive en [[15 - Introducción al web fuzzing|Reconocimiento Web]]; este sub-tema es la **referencia profunda de la herramienta**: cada modo, cada matcher/filtro, rendimiento y evasión.
 
 # La idea: la palabra `FUZZ`
 
@@ -31,8 +29,10 @@ Mover `FUZZ` de sitio es lo que hace de `ffuf` una sola herramienta para directo
 ```shell-session
 # La forma recomendada (v2, la rama actual)
 $ go install github.com/ffuf/ffuf/v2@latest
+
 # Paquete de la distro (puede ir por detrás de versión)
 $ sudo apt install ffuf
+
 # Contenedor
 $ docker run --rm -it secsi/ffuf -h        # imagen community (ffuf no publica una oficial)
 ```
@@ -58,14 +58,14 @@ login.php  [Status: 200, Size: 4096, Words: 210, Lines: 88, Duration: 51ms]
 backup     [Status: 301, Size: 0,    Words: 1,  Lines: 1,  Duration: 40ms]
 ```
 
-| Campo | Qué es | Para qué sirve |
-| --- | --- | --- |
-| `Status` | Código HTTP | Filtrar por `-mc`/`-fc` |
-| `Size` | Bytes del cuerpo | Detectar *soft-404* (todos igual tamaño) |
-| `Words` / `Lines` | Palabras / líneas | Afinar cuando el `Size` varía por poco |
-| `Duration` | Latencia | Pistas de comportamiento distinto |
+| **Campo**         | **Qué es**        | **Para qué sirve**                       |
+| ----------------- | ----------------- | ---------------------------------------- |
+| `Status`          | Código HTTP       | Filtrar por `-mc`/`-fc`                  |
+| `Size`            | Bytes del cuerpo  | Detectar *soft-404* (todos igual tamaño) |
+| `Words` / `Lines` | Palabras / líneas | Afinar cuando el `Size` varía por poco   |
+| `Duration`        | Latencia          | Pistas de comportamiento distinto        |
 
-<mark style="background: #8000E1A6;">Si cientos de resultados comparten exactamente el mismo `Size`, casi seguro son la misma página de "no encontrado"</mark> (un *soft-404*) y hay que filtrarlos — el arte que desarrolla [[05 - Matching y filtrado de resultados]].
+Si cientos de resultados comparten exactamente el mismo `Size`, casi seguro son la misma página de "no encontrado" (un *soft-404*) y hay que filtrarlos — el arte que desarrolla [[05 - Matching y filtrado de resultados]].
 
 # Flags globales útiles
 

@@ -72,7 +72,7 @@ Cuando, en un laboratorio con SSRF filtrado y un endpoint de metadata IMDSv2, co
 
 # Conexiones en el vault
 
-La base está en [[01 - Introducción a SSRF]] y el caso ciego en [[04 - Blind SSRF]]; los bypasses que sistematiza, en [[05 - Evasión de defensas SSRF]] y [[02 - Bypasses básicos de filtros SSRF]]; el rebinding, en [[03 - DNS Rebinding para bypass de filtros SSRF]] e [[01 - Introducción a DNS Rebinding]]. El arsenal del que parte, en [[07 - Arsenal de herramientas SSRF]]. El OOB correlacionado por payload es el mismo patrón de marcadores del [[03 - Rastreador de flujo de datos de caja negra]].
+La base está en [[01 - Introducción a SSRF]] y el caso ciego en [[04 - Blind SSRF]]; los bypasses que sistematiza, en [[05 - Evasión de defensas SSRF]] y [[01 - Bypasses básicos de filtros SSRF]]; el rebinding, en [[02 - DNS Rebinding para bypass de filtros SSRF]] e [[00 - Introducción a DNS Rebinding]]. El arsenal del que parte, en [[08 - Arsenal de herramientas SSRF]]. El OOB correlacionado por payload es el mismo patrón de marcadores del [[03 - Rastreador de flujo de datos de caja negra]].
 
 > [!info]+ Fuentes
 > - Orange Tsai, [*A New Era of SSRF — Exploiting URL Parsers in Trending Programming Languages*](https://www.blackhat.com/docs/us-17/thursday/us-17-Tsai-A-New-Era-Of-SSRF-Exploiting-URL-Parser-In-Trending-Programming-Languages.pdf), Black Hat USA 2017 — la base de los bypasses por confusión de parser (consultado 2026-08-04).

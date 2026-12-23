@@ -50,4 +50,4 @@ IMAP/POP3 arrastran **autenticación básica** (usuario+contraseña directos), s
 
 # Relevancia ofensiva
 
-El buzón es un tesoro: <mark style="background: #8000E1A6;">contraseñas, información interna y contexto para pivotar</mark>. Sin TLS, las credenciales se capturan pasivamente; con credenciales, se lee todo (IMAP da el histórico completo). La interacción (`openssl`/`curl`), la fuga NTLM y la fuerza bruta se tratan en [[09 - IMAP-POP3|Footprinting de IMAP/POP3]] y [[09 - Ataque a servicios de correo]].
+El buzón es un tesoro: <mark style="background: #8000E1A6;">contraseñas, información interna y contexto para pivotar</mark>. Sin TLS, las credenciales se capturan pasivamente; con credenciales, se lee todo (IMAP da el histórico completo). La interacción (`openssl`/`curl`), la fuga NTLM y la fuerza bruta se tratan en [[09 - IMAP-POP3|Footprinting de IMAP/POP3]] y [[11 - Ataque a servicios de correo]].

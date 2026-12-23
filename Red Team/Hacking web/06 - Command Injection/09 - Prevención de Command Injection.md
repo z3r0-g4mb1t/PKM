@@ -89,7 +89,7 @@ Aunque el código sea perfecto, el servidor debe limitar el daño si algo falla:
 - **PHP `disable_functions=system,exec,shell_exec,passthru,popen`**: desactiva los *sinks* peligrosos a nivel de intérprete.
 - **PHP `open_basedir='/var/www/html'`**: confina el acceso de la app a su directorio.
 - **WAF**: `mod_security` (con el [[03 - Identificación de filtros y defensas|OWASP CRS]]) más un WAF externo (Cloudflare, Imperva). Es una capa, no la defensa.
-- **Contenedores y `seccomp`/`AppArmor`** (adición moderna): aislar el proceso y restringir las syscalls que puede emitir; aunque haya RCE, el atacante queda encajonado.
+- **Contenedores y `seccomp`/`AppArmor`** (adición moderna): aislar el proceso y restringir las syscalls que puede emitir; aunque haya RCE, el atacante queda encajonado. Cuánto encajona de verdad cada política, y qué le queda al atacante por hacer dentro, en [[26 - SELinux y AppArmor como obstáculo]].
 - **Rechazar peticiones double-encoded** y caracteres no-ASCII en la URL; evitar librerías obsoletas (`PHP CGI` → Shellshock).
 
 > [!warning]+ Ninguna capa basta sola

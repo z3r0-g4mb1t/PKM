@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "Los cinco formatos de salida, por qué el binario es el que hay que usar en escaneos largos, y cómo encadenar el resultado con Nmap"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[02 - Rendimiento - rate, adaptador y transmisión]]"
 Nota siguiente: "[[04 - Banner grabbing y modo stateful]]"
 Area: "[[Masscan.base|Masscan]]"
@@ -115,7 +115,7 @@ Eso significa **exactamente** «llegó un SYN/ACK desde 10.129.2.28:443». No si
 >   sudo nmap -sCV -iL <(jq -r '.[].ip' f1.json | sort -u) \
 >     -p "$(jq -r '.[].ports[].port' f1.json | sort -un | paste -sd, -)" -oA f2
 > ```
-> Descubrir rápido, enumerar despacio y solo lo que existe. El resto del ecosistema alrededor de este flujo está en [[09 - Arsenal de herramientas de escaneo]].
+> Descubrir rápido, enumerar despacio y solo lo que existe. El resto del ecosistema alrededor de este flujo está en [[12 - Arsenal de descubrimiento y escaneo]].
 
 > [!info]+ Fuente
-> `doc/masscan.8` del [repositorio oficial](https://github.com/robertdavidgraham/masscan) — formatos de salida, `--readscan`, `--rotate` y `--append-output`.
+> `doc/masscan.8` del [repositorio oficial](https://github.com/robertdavidgraham/masscan), consultado el **2026-12-22** — formatos de salida, `--readscan`, `--rotate` y `--append-output`.

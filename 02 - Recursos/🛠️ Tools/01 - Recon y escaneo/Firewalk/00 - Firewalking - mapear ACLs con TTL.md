@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Tipo/Introduccion
 Descripción: "La técnica que interroga al firewall en vez de al host: qué deja pasar una ACL, deducido del TTL y de un ICMP Time Exceeded"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa:
 Nota siguiente: "[[01 - Implementaciones vivas del firewalking]]"
 Area: "[[Firewalk.base|Firewalk]]"
@@ -21,7 +21,7 @@ Todo se apoya en una propiedad del reenvío IP: <mark style="background: #8000E1
 
 Primero hay que saber a cuántos saltos está el dispositivo que filtra. Se hace con un `traceroute` normal hacia el objetivo: el último salto que responde antes del silencio suele ser el firewall (o el router inmediatamente anterior).
 
-```
+```text
 tú ── R1 ── R2 ── R3 ── [FIREWALL] ── R4 ── objetivo
  1     2      3     4         5         6       7
 ```
@@ -35,7 +35,7 @@ Se manda una sonda al puerto que quieres probar con **`TTL = distancia_al_firewa
 | **Permite** el puerto | El firewall reenvía. El paquete llega a `R4` con `TTL = 0` y expira ahí | <mark style="background: #FF5582A6;">**ICMP Time Exceeded desde R4**</mark> → la regla lo deja pasar |
 | **Bloquea** el puerto | El firewall lo descarta | **Silencio** → la regla lo filtra |
 
-```
+```text
   TTL=6, puerto 80  ──▶ [FIREWALL: permite 80] ──▶ R4 (TTL=0) ──▶ ICMP Time Exceeded ──▶ tú
   TTL=6, puerto 23  ──▶ [FIREWALL: deniega 23] ──✗                                        (silencio)
 ```
@@ -85,3 +85,6 @@ Usar los dos y contrastar es lo que da una imagen fiable del perímetro.
 > [!info]+ Fuentes
 > - Mike Schiffman y David Goldsmith — *Firewalk: An Active Reconnaissance Tool* (1998), técnica original y herramienta `firewalk` (Packet Factory), hoy sin mantenimiento.
 > - Implementación viva y documentada: el script NSE [`firewalk.nse`](https://github.com/nmap/nmap/blob/master/scripts/firewalk.nse) de Nmap, cuyo mecanismo se detalla en [[01 - Implementaciones vivas del firewalking]].
+
+> [!info]+ Qué pregunta responde el firewalking
+> No descubre puertos: descubre **qué deja pasar el filtro** que tienes delante, manipulando el TTL para que el paquete expire justo detrás del dispositivo. Es reconstrucción de ACL, no escaneo. Encaja en la fase de perfilado previa, antes de decidir ritmo y técnica: [[11 - Detección y evasión del escaneo]] y [[12 - Arsenal de descubrimiento y escaneo]].

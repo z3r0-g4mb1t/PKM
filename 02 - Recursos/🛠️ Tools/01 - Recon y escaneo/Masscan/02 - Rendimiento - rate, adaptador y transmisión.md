@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "Elegir el rate sin fundir la red del cliente, fijar la interfaz de salida y repartir el escaneo entre máquinas"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[01 - Sintaxis, rangos y exclusiones]]"
 Nota siguiente: "[[03 - Salidas y pipeline hacia Nmap]]"
 Area: "[[Masscan.base|Masscan]]"
@@ -86,11 +86,11 @@ Un escaneo grande se parte entre N máquinas sin coordinación ni solapamiento:
 
 ```shell-session
 # máquina 1 de 3
-$ sudo masscan 10.0.0.0/8 -p443 --shard 1/3 --seed 20260804 --rate 50000
+$ sudo masscan 10.0.0.0/8 -p443 --shard 1/3 --seed 20261222 --rate 50000
 # máquina 2 de 3
-$ sudo masscan 10.0.0.0/8 -p443 --shard 2/3 --seed 20260804 --rate 50000
+$ sudo masscan 10.0.0.0/8 -p443 --shard 2/3 --seed 20261222 --rate 50000
 # máquina 3 de 3
-$ sudo masscan 10.0.0.0/8 -p443 --shard 3/3 --seed 20260804 --rate 50000
+$ sudo masscan 10.0.0.0/8 -p443 --shard 3/3 --seed 20261222 --rate 50000
 ```
 
 Cada instancia envía **uno de cada Y paquetes**, empezando en un desplazamiento distinto. <mark style="background: #8000E1A6;">La partición es correcta solo si todas comparten el mismo `--seed`</mark>: la permutación de BlackRock depende de la semilla, así que con semillas distintas cada nodo recorre un orden diferente y aparecen huecos y duplicados.
@@ -119,4 +119,4 @@ Sirve para dos cosas opuestas y ambas útiles: <mark style="background: #FFB8EBA
 
 > [!info]+ Fuentes
 > - [Repositorio oficial de masscan](https://github.com/robertdavidgraham/masscan): `README.md` (techos de rendimiento, PF_RING, `--offline`), `doc/masscan.8` (`--shard`, `--seed`, `--rotate`).
-> - Código fuente `src/main-conf.c` — tabla de parámetros que declara `max-rate` como alias de `rate` y los alias `--source-*`; `src/main.c` — `masscan->max_rate = 100.0` y `masscan->wait = 10`.
+> - Código fuente `src/main-conf.c`, re-verificado el **2026-12-22** — tabla de parámetros que declara `{"rate", SET_rate, 0, {"max-rate",0}}` (alias exacto) y los alias `--source-*`; `src/main.c` — `masscan->max_rate = 100.0` y `masscan->wait = 10`.

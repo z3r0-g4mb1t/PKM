@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "Cómo se le dice a masscan qué escanear y —más importante en un engagement real— qué NO tocar"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[00 - Introducción a masscan y el escaneo stateless]]"
 Nota siguiente: "[[02 - Rendimiento - rate, adaptador y transmisión]]"
 Area: "[[Masscan.base|Masscan]]"
@@ -125,11 +125,16 @@ Como el recorrido es un índice cifrado y no una lista, reanudar es literalmente
 | --- | --- |
 | `--ping` | Añade sondas ICMP echo al escaneo TCP/UDP. |
 | `--open-only` | Solo reporta puertos abiertos (limpia la salida). |
-| `--retries N` | Reenvía la sonda N veces con 1 s de separación. <mark style="background: #FFB8EBA6;">No hay reintentos por defecto</mark> — de ahí los falsos negativos. |
+| `--retries N` | Reenvía la sonda N veces **a intervalos de 1 segundo**. Alias: `--retry`, `--max-retries`, `--max-retry`. <mark style="background: #FFB8EBA6;">No hay reintentos por defecto</mark> — de ahí los falsos negativos. |
 | `--wait N` | Segundos de escucha tras terminar de transmitir (por defecto **10**, fijado en `main.c`). |
 | `--ttl N` | TTL de los paquetes salientes. **255 por defecto**: viene cableado en la plantilla de paquete (`templ-pkt.c`), y `--ttl` la sobrescribe. Es un valor delator — ver [[05 - Evasión de firewalls e IDS con masscan]]. |
 | `--iflist` | Lista las interfaces que ve masscan, con su IP y router MAC. |
 | `--offline` | Hace todo el trabajo **sin transmitir**: sirve para medir el ritmo máximo real de tu máquina. |
+
+> [!important]+ Los reintentos se mandan aunque ya hayas recibido la respuesta
+> Es una consecuencia directa de no tener estado, y la man page la declara sin rodeos: *«dado que este escáner no tiene estado, los reintentos se envían independientemente de si las respuestas ya se han recibido»*. <mark style="background: #8000E1A6;">`--retries 2` no son «dos reintentos sobre lo que falló»: son exactamente tres veces el escaneo completo</mark>, y el código lo refleja ampliando el recorrido (`range += retries * range` en `main.c`). Nmap reintenta selectivamente solo lo que no contestó; masscan no puede, porque no se acuerda.
+>
+> Operativamente: el tiempo y el volumen se multiplican por `retries + 1` de forma exacta y predecible. Métele eso al cálculo `hosts × puertos ÷ rate` antes de lanzar.
 
 > [!success]+ El comando de arranque razonable
 > ```shell-session
@@ -138,4 +143,4 @@ Como el recorrido es un índice cifrado y no una lista, reanudar es literalmente
 > `--retries 2` compra precisión a cambio del triple de paquetes y sigue siendo mucho más rápido que Nmap. Es el ajuste que evita el fallo clásico descrito en [[00 - Introducción a masscan y el escaneo stateless]].
 
 > [!info]+ Fuente
-> `doc/masscan.8` y `README.md` del [repositorio oficial](https://github.com/robertdavidgraham/masscan) — sintaxis de objetivos, precedencia de las exclusiones, `paused.conf` y comportamiento de `--wait`.
+> `doc/masscan.8` y `README.md` del [repositorio oficial](https://github.com/robertdavidgraham/masscan), consultados el **2026-12-22** — sintaxis de objetivos, precedencia de las exclusiones, `paused.conf`, comportamiento de `--wait` y el texto verbatim de `--retries`: *«the number of retries to send, at 1 second intervals. Note that since this scanner is stateless, retries are sent regardless if replies have already been received»*. Los alias (`retry`, `max-retries`, `max-retry`) y la existencia de `--top-ports` y `--ping`/`--ping-sweep` están verificados en la tabla de parámetros de `src/main-conf.c`.

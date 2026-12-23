@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Logica-de-Negocio
 Descripción: "Tratar un flujo multi-paso (checkout, registro, MFA, reset) como la máquina de estados que es, y romperlo saltando, repitiendo o reordenando pasos"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-21
 Nota previa: "[[01 - Parameter tampering y mass assignment]]"
 Nota siguiente: "[[03 - Bugs numéricos, de moneda y de cantidad]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
@@ -30,6 +30,31 @@ stateDiagram-v2
     Carrito --> Confirmado: ⚡ salto directo<br/>(sin pasar por Pago)
     Confirmado --> Confirmado: ⚡ repetición<br/>(sin idempotencia)
 ```
+
+# La pregunta estructural: ¿dónde vive el estado?
+
+Antes de probar movimientos, averigua **dónde guarda la aplicación en qué paso vas**. La respuesta determina qué ataque aplica, y hay cuatro posibilidades con riesgo muy distinto:
+
+| Dónde vive el estado | Cómo se ataca |
+| - | - |
+| **Servidor, en la fila del pedido** (`status='pending'`) | Solo por salto de endpoint o carrera; es el diseño correcto |
+| **Servidor, en la sesión** (`session['step']=3`) | Salto de endpoint; y si la sesión es compartida entre flujos, [[12 - Introducción a Session Puzzling\|session puzzling]] |
+| **Cliente, firmado** (JWT o cookie con HMAC que incluye el paso) | No se puede editar... salvo que el token sea atacable ([[02 - Ataques a la verificación de firma JWT\|firma]], [[04 - Confusión de algoritmos JWT\|confusión de algoritmo]]) o que **se acepte un token de otro flujo** |
+| **Cliente, sin firmar** (`?step=3`, `stage` en `localStorage`, campo oculto) | Edición directa: el flujo no existe como control |
+
+<mark style="background: #FF5582A6;">El caso más interesante es el tercero</mark>, porque parece seguro y a menudo no lo es: un token firmado que dice "este usuario ha superado el paso 1" suele **no estar vinculado** a la acción concreta ni tener vida corta. Si el token del flujo de "cambiar email" vale en el flujo de "cambiar contraseña", la firma no te está protegiendo de nada.
+
+# El bypass de 2FA, con sus cinco variantes
+
+Merece desglose propio porque es el salto de estado con mayor severidad y menor esfuerzo, y porque hay cinco formas distintas que se prueban en minutos:
+
+1. **El endpoint posterior no re-verifica.** Tras la contraseña, navega directamente a `/dashboard`, `/account` o a cualquier endpoint de API autenticado. Si responde con datos, la sesión ya era completa y la pantalla de 2FA era decoración.
+2. **La respuesta del paso 2 se puede falsear.** El cliente llama a `/verify-2fa`, recibe `{"success":false}` y se queda en la pantalla. Cámbialo a `true` con el proxy: si el front-end es quien decide avanzar, entras ([[03 - Interceptación de respuestas|interceptación de respuestas]]).
+3. **El código no se vincula al usuario.** Pide un código para tu cuenta, y envíalo en el flujo de verificación de la **víctima** cambiando el identificador de usuario de la petición. Si el servidor valida "¿existe este código?" en vez de "¿es el código de *este* usuario?", pasa.
+4. **El código no se invalida ni se limita.** Reutilizable tras usarlo, o sin tope de intentos → fuerza bruta de 6 dígitos ([[04 - Fuerza bruta de códigos 2FA y MFA|fuerza bruta de códigos]]).
+5. **Hay una segunda puerta.** El *login* clásico exige 2FA pero el flujo de OAuth, el de la app móvil, el de "recordar este dispositivo" o un endpoint de API heredado no. <mark style="background: #FFB86CA6;">Una sola vía de autenticación sin el segundo factor anula el segundo factor para toda la cuenta</mark>.
+
+Las tres primeras son fallos de máquina de estados puros; las dos últimas se solapan con [[05 - Bypass de protecciones anti-fuerza-bruta|anti-fuerza-bruta]] y con el inventario de superficie.
 
 # Metodología: mapear antes de romper
 

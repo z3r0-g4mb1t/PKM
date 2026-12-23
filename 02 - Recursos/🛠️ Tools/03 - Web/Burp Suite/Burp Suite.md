@@ -5,7 +5,7 @@ tags:
   - Herramientas
   - Tipo/Introduccion
 Descripción: "Burp Suite (PortSwigger) es el proxy de interceptación estándar del pentest web: interceptar, repetir, fuzzear y escanear tráfico HTTP(S)"
-Fecha de actualización: 2026-11-12
+Fecha de actualización: 2026-12-21
 Nota previa:
 Nota siguiente: "[[01 - Burp Suite aplicado a SQL injection]]"
 Area: "[[Burp Suite.base|Burp Suite]]"
@@ -51,6 +51,9 @@ Al arrancar se elige tipo de proyecto (en Community, solo **temporal**) y config
 | **Inspector / Decoder** | Codificar/decodificar y editar estructuras (`base64`, URL, JWT) | [[06 - Codificación y decodificación]] |
 | **Scanner** (Pro) | DAST activo y pasivo | [[09 - Escáner de vulnerabilidades - Burp y ZAP Scanner]] |
 | **Extensiones / BApp Store** | Ampliar Burp (Autorize, Param Miner, InQL, Turbo Intruder…) | [[10 - Extensiones y BApp Store]] |
+| **Bambdas** | Filtros, columnas y acciones escritos en Java sobre el tráfico | [[02 - Bambdas - filtrar y clasificar tráfico con código]] |
+| **Sessions** (reglas, macros, cookie jar) | Mantener viva la sesión durante Intruder y Scanner | [[03 - Session handling y macros en Burp]] |
+| **Montoya API** | Escribir una extensión propia cuando ninguna pública sirve | [[04 - Extensiones propias con la Montoya API]] |
 | **Collaborator** (Pro) | Canal out-of-band para bugs ciegos (SSRF, XXE, SQLi OOB) | [[18 - Exfiltración de datos ciega (OOB)]] |
 | **Sequencer** | Analizar la entropía de tokens de sesión | [[13 - Session IDs débiles]] |
 
@@ -59,7 +62,7 @@ Al arrancar se elige tipo de proyecto (en Community, solo **temporal**) y config
 - <mark style="background: #FFB86CA6;">**Burp AI** (Pro, desde 2025)</mark>: funciones asistidas por IA —*Shadow Repeater* (muta automáticamente lo que pruebas en Repeater), *Explore Issue*, *Explainer* y reducción de falsos positivos— más una plataforma de IA que las **extensiones** pueden consumir. Gasta *AI credits* de la cuenta.
 - <mark style="background: #FFB86CA6;">**Burp AT** (*agentic AI*, beta pública para Pro)</mark>: agentes que **operan** las herramientas de Burp con el contexto del proyecto y una *skill* de pentesting, en modos **Manual / Smart / Autónomo** con aprobaciones por herramienta y **todo auditado** en el proyecto. Es el salto de "IA que asiste" a "IA que ejecuta pasos" dentro del scope que Burp impone.
 - <mark style="background: #FF5582A6;">**Servidor MCP oficial**</mark>: la extensión [`PortSwigger/mcp-server`](https://github.com/PortSwigger/mcp-server) (GPL-3, abr-2025) expone Burp a clientes **MCP** (Claude Desktop, agentes) por SSE o un *stdio proxy*; se activa en la pestaña `MCP`. Deja pilotar Proxy/Repeater/scanner desde un LLM y enlaza esta herramienta con la superficie de [[MCP.base|MCP y seguridad de agentes]] y su auditoría con [[MCP-Scan.base|mcp-scan]]. <mark style="background: #FFB86CA6;">Exponer Burp por MCP es dar a un modelo control de tu tráfico</mark> — trátalo como superficie de ataque, no solo como comodidad.
-- **Montoya API**: la API moderna de extensiones (sustituye a la legacy *Extender*/`IBurpExtender`). Las BApps nuevas se escriben contra ella — relevante al desarrollar [[12 - Herramientas para pentesting de APIs|tooling propio]].
+- **Montoya API**: la API moderna de extensiones (sustituye a la legacy *Extender*/`IBurpExtender`). Las BApps nuevas se escriben contra ella; el javadoc publicado va por **2026.7**. Esqueleto compilable y el `HttpHandler` en [[04 - Extensiones propias con la Montoya API|extensiones propias]] — relevante al desarrollar [[12 - Herramientas para pentesting de APIs|tooling propio]].
 - **HTTP/2 nativo** y soporte de WebSockets en Proxy/Repeater; el Inspector edita pseudo-headers HTTP/2 (clave para [[14 - HTTP2 Downgrading|downgrade smuggling]]).
 - **Burp Suite DAST** es el rebranding de *Burp Suite Enterprise*. El versionado es **mensual** (`AAAA.N`): para el build exacto, mira [releases](https://portswigger.net/burp/releases); la *currency* real hoy es el bloque de IA (AI / AT / MCP).
 

@@ -25,7 +25,7 @@ RDP puede negociar tres esquemas, y distinguirlos es clave al enumerar:
 <mark style="background: #FFB8EBA6;">`NLA` (*Network Level Authentication*) exige que el cliente se autentique **antes** de que el servidor cree la sesión gráfica</mark>. Se apoya en **CredSSP** (*Credential Security Support Provider*), que transporta las credenciales vía SPNEGO (NTLM/Kerberos). Dos consecuencias:
 
 - **Defensa**: sin NLA, el servidor crea la sesión (consume recursos, ejecuta código de login) antes de autenticar → es lo que hacía explotable a BlueKeep. Con NLA, el preauth queda cortado.
-- **Ataque**: NLA habilita el **Pass-the-Hash** por RDP mediante *Restricted Admin mode* (CredSSP acepta el hash sin la contraseña en claro), a costa de no enviar credenciales reutilizables al host — ver [[07 - Ataque a RDP]].
+- **Ataque**: NLA habilita el **Pass-the-Hash** por RDP mediante *Restricted Admin mode* (CredSSP acepta el hash sin la contraseña en claro), a costa de no enviar credenciales reutilizables al host — ver [[09 - Ataque a RDP]].
 
 # Exposición de credenciales
 
@@ -45,7 +45,7 @@ RDP mueve credenciales y su manejo tiene fugas clásicas:
 
 # Relevancia ofensiva
 
-RDP es objetivo de enumeración (NLA, dominio/hostname vía `rdp-ntlm-info`), *password spraying* (con cuidado del lockout), Pass-the-Hash (Restricted Admin), secuestro de sesión y CVEs sin parchear. Expuesto a Internet es un blanco número uno del *ransomware*. La enumeración se trata junto a WinRM y WMI en [[16 - Gestión remota Windows]]; el ataque en [[07 - Ataque a RDP]].
+RDP es objetivo de enumeración (NLA, dominio/hostname vía `rdp-ntlm-info`), *password spraying* (con cuidado del lockout), Pass-the-Hash (Restricted Admin), secuestro de sesión y CVEs sin parchear. Expuesto a Internet es un blanco número uno del *ransomware*. La enumeración se trata junto a WinRM y WMI en [[16 - Gestión remota Windows]]; el ataque en [[09 - Ataque a RDP]].
 
 > [!info]+ Fuentes
 > - [MS-RDPBCGR] (especificación RDP de Microsoft), [CVE-2019-0708](https://nvd.nist.gov/vuln/detail/CVE-2019-0708) (BlueKeep).

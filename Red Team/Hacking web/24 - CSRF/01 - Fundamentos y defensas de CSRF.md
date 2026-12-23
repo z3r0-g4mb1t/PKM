@@ -5,7 +5,7 @@ tags:
   - CSRF
   - Tipo/Defensa
 Descripción: "El Cross-Site Request Forgery (CSRF) fuerza al navegador de la víctima a realizar, sin que ella lo sepa, acciones en una aplicación donde está autenticada"
-Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-21
 Nota previa: "[[00 - Primitivas y entorno de explotación]]"
 Nota siguiente: "[[02 - Same-Origin Policy y CORS]]"
 Area: "[[CSRF.base|CSRF]]"
@@ -95,6 +95,8 @@ Las cuatro defensas anteriores son las de los manuales. <mark style="background:
 
 > [!important]+ La vía que atraviesa **todas** estas defensas
 > Token, `SameSite`, validación de `Origin` y cabeceras personalizadas comparten una premisa: que la petición maliciosa venga **de otro sitio**. <mark style="background: #FF5582A6;">El [[14 - Client-Side Path Traversal (CSPT)|Client-Side Path Traversal]] la rompe</mark>: si el front-end construye la ruta de sus peticiones con datos que controlas, inyectas `../` y es la **propia aplicación** la que emite la petición alterada — con su token válido, desde su propio origen y como *same-site*. Es el `CSPT2CSRF` de Doyensec, y ante él ninguna de las capas de esta nota aplica. La defensa es validar el identificador antes de meterlo en la URL, no reforzar el anti-CSRF.
+
+La otra vía que se escapa de esta lista no rompe la premisa: cambia de **canal**. El handshake de un WebSocket es una petición HTTP cross-origin como cualquier otra, pero <mark style="background: #FFB86CA6;">casi nadie le aplica el anti-CSRF de la API</mark> — y a diferencia del CSRF clásico, si prospera el atacante **lee** la respuesta, porque la SOP no gobierna los datos de una conexión `ws` ya abierta. Es el [[04 - Cross-Site WebSocket Hijacking (CSWH)|Cross-Site WebSocket Hijacking]]. Hoy el `SameSite=Lax` por defecto lo frena en la mayoría de apps, pero la regla de 2026 es tratar el handshake como un endpoint más de la API: la misma política de aislamiento, no una excepción.
 
 La recomendación defensiva es **tokens CSRF como medida primaria**, con `SameSite` y validación de cabeceras como capas de *defense-in-depth*. Para entender cómo se rompen esas capas —y por qué CORS es la pieza central— primero hay que dominar la [[02 - Same-Origin Policy y CORS|Same-Origin Policy y CORS]].
 

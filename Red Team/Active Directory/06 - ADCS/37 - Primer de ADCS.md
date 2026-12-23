@@ -2,7 +2,6 @@
 tags:
   - Active-Directory
   - Windows
-  - Introduccion
   - Tipo/Introduccion
 Descripción: Qué es AD CS, las piezas que importan al atacante (CA, plantillas, EKU, inscripción) y por qué un certificado es una credencial que sobrevive al cambio de contraseña
 Fecha de actualización: 2026-11-23

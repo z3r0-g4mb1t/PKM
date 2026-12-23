@@ -85,8 +85,11 @@ Cuando en un laboratorio de tres segmentos con doble pivote, la herramienta desc
 
 # Conexiones en el vault
 
-Los fundamentos de red que hacen posible el descubrimiento pasivo están en [[01 - Fundamentos de red del pivoting]]; el transporte sobre el que se construye, en [[13 - Pivoting moderno con Ligolo-ng]]. La cara de detección —qué enciende el sondeo activo— vive en [[15 - Detección y evasión de túneles]], y el resto del arsenal de la fase, en [[16 - Arsenal de herramientas de pivoting]]. La disciplina de fabricar la ventana de menor vigilancia para el sondeo ruidoso está en [[04 - Explotar y crear circunstancias]].
+Los fundamentos de red que hacen posible el descubrimiento pasivo están en [[01 - Fundamentos de red del pivoting]]; el transporte sobre el que se construye, en [[13 - Pivoting moderno con Ligolo-ng]]. La cara de detección —qué enciende el sondeo activo— vive en [[21 - Detección y evasión de túneles]], y el resto del arsenal de la fase, en [[22 - Arsenal de herramientas de pivoting]]. La disciplina de fabricar la ventana de menor vigilancia para el sondeo ruidoso está en [[04 - Explotar y crear circunstancias]].
 
 > [!info]+ Fuentes
 > - Nicolas Chatelain, [Ligolo-ng](https://github.com/nicocha30/ligolo-ng) — modelo de transporte `TUN` y pivoting multi-hop sobre el que se apoya el proyecto (consultado 2026-08-04).
 > - SpecterOps, [documentación de pathfinding de BloodHound](https://bloodhound.specterops.io/analyze-data/explore/search) — el precedente de grafo y cuellos de botella en el plano de identidad.
+
+> [!info]+ Los dos problemas que el cartógrafo tiene que modelar
+> Una cadena de varios saltos falla por dos cosas que no se ven en el grafo: los **rangos RFC1918 que colisionan** entre redes del cliente (y con la VPN propia), que obligan a *policy routing* o a un SOCKS por cadena, y la **MTU**, que hace que el túnel conecte y luego se cuelgue con el primer paquete grande. Ambos están desarrollados en [[18 - Encadenar pivots - doble salto y rutas múltiples]] y [[19 - MTU, MSS y el rendimiento real de un túnel]], junto con el formato de *runbook* que este proyecto debería generar.

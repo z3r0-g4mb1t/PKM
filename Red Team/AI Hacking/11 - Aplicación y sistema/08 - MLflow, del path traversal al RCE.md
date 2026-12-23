@@ -100,7 +100,7 @@ HTB se queda en 2024. La sangría continúa, y las CVEs recientes son peores por
 
 Dos patrones nuevos merecen atención porque cambian el modelo de amenaza:
 
-- **DNS rebinding contra el `localhost`** (CVE-2025-14279, CVE-2026-2611). Ya no hace falta que MLflow esté expuesto a Internet: basta con que la víctima —un ingeniero de ML con MLflow en su máquina— visite una página web maliciosa, que rebota el DNS y alcanza el `127.0.0.1:5000`. El mecanismo exacto está en [[04 - DNS Rebinding para bypass de Same-Origin Policy|DNS rebinding contra la Same-Origin Policy]]. **Todo MLflow local sin validación de `Origin` es alcanzable desde el navegador.**
+- **DNS rebinding contra el `localhost`** (CVE-2025-14279, CVE-2026-2611). Ya no hace falta que MLflow esté expuesto a Internet: basta con que la víctima —un ingeniero de ML con MLflow en su máquina— visite una página web maliciosa, que rebota el DNS y alcanza el `127.0.0.1:5000`. El mecanismo exacto está en [[03 - DNS Rebinding para bypass de Same-Origin Policy|DNS rebinding contra la Same-Origin Policy]]. **Todo MLflow local sin validación de `Origin` es alcanzable desde el navegador.**
 - **RCE directo sin autenticación** (CVE-2025-11201, CVE-2026-2033). Ya no hay que encadenar LFI con otra cosa: el traversal desemboca en ejecución de código de un salto.
 
 <mark style="background: #FF5582A6;">Encontrar cualquier MLflow por debajo de la última versión es un hallazgo crítico casi garantizado.</mark> El fingerprinting es trivial: la UI se identifica sola, y la versión sale en las cabeceras o en `/version`.

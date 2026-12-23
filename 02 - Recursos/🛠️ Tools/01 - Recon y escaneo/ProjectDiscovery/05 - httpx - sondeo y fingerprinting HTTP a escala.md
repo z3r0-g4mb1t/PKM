@@ -4,7 +4,7 @@ tags:
   - Recon
   - Web/Red-Team
 Descripción: "De una lista de hosts y puertos a un inventario web con status, título, tecnología, hash de favicon y captura de pantalla"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[04 - naabu - descubrimiento de puertos]]"
 Nota siguiente: "[[06 - tlsx - inteligencia desde TLS]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -31,7 +31,7 @@ $ cat hosts.txt | httpx -silent -sc -cl -title -server -td -ip -asn -json -o inv
 | `-td`, `-tech-detect` | Tecnologías (dataset de Wappalyzer) | Inventario para cruzar con CVEs. |
 | `-server`, `-web-server` | Cabecera `Server` | Versiones concretas. |
 | `-ip`, `-cname`, `-asn` | IP, CNAME y ASN | Separar cliente de terceros. |
-| `-cdn` | CDN/WAF detectado (**activo por defecto**) | Saber qué tienes delante. |
+| `-cdn` | CDN/WAF detectado (ver aviso abajo) | Saber qué tienes delante. |
 | `-favicon` | Hash **MMH3** del `favicon.ico` | Ver abajo — es más potente de lo que parece. |
 | `-jarm` | Huella JARM | Agrupar hosts por pila TLS. |
 | `-hash` | Hash del cuerpo (md5, mmh3, simhash, sha1/256/512) | Agrupar páginas idénticas. |
@@ -126,6 +126,15 @@ $ cat hosts.txt | httpx -silent -x all -path /admin,/.git/config
 
 `-proxy http://127.0.0.1:8080` manda todo por [[Burp Suite|Burp]] o [[ZAP.base|ZAP]], que es como se convierte un recon en un objetivo de pruebas manual ([[Proxies web.base|proxies web]]).
 
+## Excluir antes de sondear
+
+```shell-session
+$ cat hosts.txt | httpx -silent -e cdn,private-ips
+$ cat hosts.txt | httpx -silent -e 10.0.0.0/8,'(?i)\.cdn\.'
+```
+
+`-e/-exclude` descarta objetivos **antes** de tocarlos y acepta cuatro formas: las palabras clave `cdn` y `private-ips`, un CIDR, una IP suelta o una expresión regular. <mark style="background: #8000E1A6;">Es la salvaguarda de scope en el sitio correcto</mark> — filtrar después con `grep` significa que ya has mandado la petición. `private-ips` evita además el caso incómodo de un DNS interno que resuelve a RFC 1918 y acabas sondeando tu propia red.
+
 # Salida
 
 ```shell-session
@@ -139,3 +148,11 @@ $ cat hosts.txt | httpx -silent -oa -o inventario           # todos los formatos
 
 > [!info]+ Fuente
 > [README de httpx](https://github.com/projectdiscovery/httpx) — sondas, matchers/filtros/extractores, flags de headless, defaults (`-t 50`, `-rl 150`, `-timeout 10`, `-random-agent` y `-cdn` activos, `-maxhr 30`) y la advertencia del propio proyecto sobre qué flags no conviene usar por defecto (`-ports`, `-path`, `-vhost`, `-screenshot`, `-favicon`, `-http2`…). Técnica relacionada en [[09 - Fingerprinting web]].
+
+> [!warning]+ El README se contradice sobre `-cdn`: compruébalo en tu binario
+> Las dos afirmaciones conviven en el mismo fichero y son incompatibles:
+> ```text
+> | Location Header | true          | CDN            | false         |   ← tabla de sondas
+>    -cdn                     display cdn/waf in use (default true)       ← ayuda de la CLI
+> ```
+> <mark style="background: #FF5582A6;">No se puede saber por la documentación si la detección de CDN va activada</mark>, y la diferencia importa: si está activa, cada host recibe sondas adicionales que no pediste. Resuélvelo en tu instalación con `httpx -h | grep cdn` y, si vas a operar con sigilo, **pásalo explícito** (`-cdn=false`) en vez de confiar en el default. Re-verificado el 2026-12-22 contra el README de `main`: la contradicción **sigue ahí**. El resto de defaults de la tabla de arriba (`-t 50`, `-rl 150`, `-timeout 10`, `-maxhr 30`, `-random-agent` activo) sí siguen vigentes en la v1.13.x.

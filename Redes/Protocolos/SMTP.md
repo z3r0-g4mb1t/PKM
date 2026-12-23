@@ -72,7 +72,7 @@ Son registros DNS (`TXT`) que deciden si un correo "de" un dominio es legítimo.
 
 # Relevancia ofensiva
 
-SMTP filtra **usuarios válidos** (`VRFY`/`EXPN`/`RCPT TO`), un open relay o un DMARC débil habilita **phishing suplantando el dominio**, y los Exchange sin parchear dan RCE. Enumeración en [[08 - SMTP|Footprinting de SMTP]]; ataque (relay, spraying, M365, Exchange) en [[09 - Ataque a servicios de correo]].
+SMTP filtra **usuarios válidos** (`VRFY`/`EXPN`/`RCPT TO`), un open relay o un DMARC débil habilita **phishing suplantando el dominio**, y los Exchange sin parchear dan RCE. Enumeración en [[08 - SMTP|Footprinting de SMTP]]; ataque (relay, spraying, M365, Exchange) en [[11 - Ataque a servicios de correo]].
 
 > [!info]+ Fuentes
 > - [RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321) (SMTP), [RFC 7208](https://datatracker.ietf.org/doc/html/rfc7208) (SPF), [RFC 6376](https://datatracker.ietf.org/doc/html/rfc6376) (DKIM), [RFC 7489](https://datatracker.ietf.org/doc/html/rfc7489) (DMARC).

@@ -2,7 +2,6 @@
 tags:
   - Active-Directory
   - Windows
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "El mapa de todos los almacenes de secretos de Windows (SAM, LSASS, LSA secrets, NTDS.dit, DPAPI, caché) y en qué formato guardan cada cosa y qué es reutilizable"
 Fecha de actualización: 2026-11-20

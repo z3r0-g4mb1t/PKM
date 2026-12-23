@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "El batch size está atado al ulimit del sistema: el flag que más afecta al resultado no es de red, es del sistema operativo"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[00 - Introducción a RustScan]]"
 Nota siguiente: "[[02 - Precisión, evasión y detección]]"
 Area: "[[RustScan.base|RustScan]]"
@@ -19,10 +19,14 @@ Como RustScan usa sockets del sistema operativo y no paquetes crudos ([[00 - Int
 | `-a` | `--addresses` | CIDRs, IPs o hosts, separados por comas o un fichero por líneas | *obligatorio* |
 | `-p` | `--ports` | Lista de puertos: `80,443,8080` | — |
 | `-r` | `--range` | Rango `inicio-fin`: `1-65535` | — |
-| — | `--top` | Los 1.000 puertos más comunes | `false` |
-| `-b` | `--batch-size` | Puertos sondeados en paralelo | **4500** |
+| — | `--top` | Los puertos de la **lista `ports` del fichero de configuración** (ver aviso) | `false` |
+| `-b` | `--batch-size` | Puertos sondeados en paralelo | **4500** (**250** con `--proxy`) |
 | `-t` | `--timeout` | Milisegundos antes de dar un puerto por cerrado | **1500** |
 | — | `--tries` | Intentos antes de darlo por cerrado (`0` se corrige a `1`) | **1** |
+| — | `--interval` | Milisegundos de espera tras sondear cada puerto | **0** (desactivado) |
+| — | `--stop-after` | Parar al encontrar N puertos abiertos, contados sobre todas las direcciones | — |
+| — | `--closed` | Listar también los puertos que **rechazaron** la conexión | `false` |
+| — | `--proxy` | Conectar por un **SOCKS5** (`socks5://[user:pass@]host:puerto`) | — |
 | `-u` | `--ulimit` | Sube el límite de descriptores al valor indicado | — |
 | — | `--scan-order` | `serial` (ascendente) o `random` | **serial** |
 | — | `--scripts` | `none`, `default` o `custom` | **default** |
@@ -35,6 +39,14 @@ Como RustScan usa sockets del sistema operativo y no paquetes crudos ([[00 - Int
 | — | `--no-config` | Ignorar el fichero de configuración | `false` |
 | — | `--accessible` | Modo accesible: apaga lo que estorba a un lector de pantalla | `false` |
 | — | `--` | Todo lo que siga se le pasa a Nmap | — |
+
+> [!danger]+ `--top` no son «los 1.000 puertos más comunes»
+> Es la confusión más extendida sobre RustScan y produce escaneos vacíos. A diferencia del `--top-ports` de [[02 - Escaneo de puertos y hosts|Nmap]] o de `naabu`, <mark style="background: #FF5582A6;">`--top` **no** consulta ninguna lista de frecuencias: usa la lista `ports` de tu fichero de configuración</mark>. El propio código lo documenta así (*«Scan the top ports from the config file's `ports` list instead of the full range»*), y añade dos matices que importan:
+>
+> - **`--ports`/`--range` explícitos tienen precedencia**: `--top` solo rellena puertos si no nombraste ninguno.
+> - Si pones `--top` y **no hay** lista `ports` configurada, RustScan **avisa y escanea un conjunto de reserva** en lugar de fingir que está mirando los top ports.
+>
+> Traducido a la práctica: `--top` es útil solo si antes te has montado tu propia lista en `.rustscan.toml`. Si lo que querías eran los puertos estadísticamente más comunes, el flag correcto está en otra herramienta.
 
 # El problema del `ulimit`
 
@@ -53,6 +65,8 @@ $ ulimit -n 10000 && rustscan -a 10.129.2.28    # lo subes tú en la shell
 $ rustscan -a 10.129.2.28 -b 500                # bajas el lote al límite disponible
 ```
 
+`--ulimit` es **solo para sistemas tipo Unix**: en Windows el binario avisa y lo ignora, así que ahí la única palanca es `-b`.
+
 > [!warning]+ El fallo silencioso que produce falsos negativos
 > Sin `-u`, en un sistema con `ulimit -n 1024` y el lote por defecto de 4500, RustScan **no aborta**: agota descriptores y va contando como cerrados puertos que nunca llegó a probar. El resultado parece un escaneo normal, solo que incompleto. <mark style="background: #FF5582A6;">Es la causa número uno de "RustScan no encontró el puerto y Nmap sí"</mark>. Comprueba tu `ulimit -n` antes de la primera pasada y ajusta.
 
@@ -66,6 +80,19 @@ $ rustscan -a 10.129.2.28 -b 500                # bajas el lote al límite dispo
 ## `--scan-order random`
 
 Por defecto recorre los puertos en orden ascendente, que es el patrón más reconocible que existe. `--scan-order random` los baraja. No es evasión seria —el volumen y el connect completo siguen ahí ([[02 - Precisión, evasión y detección]])— pero rompe la secuencia perfecta 1,2,3… que dispara las reglas más simples.
+
+## `--interval`: el freno que sí existe
+
+```shell-session
+$ rustscan -a 10.129.2.28 -r 1-65535 -b 50 --interval 200 -g
+```
+
+Milisegundos de espera **después de sondear cada puerto**, en cada dirección. El código lo describe literalmente como *«for slow, low-noise scans»*, y con `0` (el defecto) no hay retardo. <mark style="background: #8000E1A6;">Combinado con `-b` bajo es lo más parecido a un `--scan-delay` de Nmap que tiene RustScan</mark>: `-b 50 --interval 200` deja el ritmo en unos 250 puertos por segundo en vez de miles, que es la diferencia entre disparar un umbral por host y no dispararlo. Cuesta tiempo —los 65.535 puertos pasan de segundos a varios minutos— y es el único precio real del sigilo aquí.
+
+## `--stop-after` y `--closed`
+
+- **`--stop-after N`** — termina en cuanto encuentre N puertos abiertos, contados **sobre todas las direcciones**, no por host. `--stop-after 1` es la forma rápida de contestar «¿hay algo vivo en este rango?» sin barrerlo entero.
+- **`--closed`** — lista también los puertos que **rechazaron activamente** la conexión (`RST`). Solo se imprimen: <mark style="background: #FFB8EBA6;">los scripts nunca se ejecutan contra un puerto cerrado</mark>. Es útil para distinguir «cerrado» de «filtrado», que es justo lo que RustScan no suele decirte ([[02 - Precisión, evasión y detección]]).
 
 # Fichero de configuración
 
@@ -104,4 +131,4 @@ Los scripts llevan una cabecera con etiquetas que declara a qué se aplican y c�
 > El Scripting Engine es cómodo para automatizar *tu* flujo, pero <mark style="background: #FFB8EBA6;">no hay un ecosistema de scripts comunitario que se acerque a los ~600 del [[04 - Nmap Scripting Engine (NSE)|NSE]]</mark>, ni a las plantillas de `nuclei`. Úsalo para pegar herramientas propias; para enumeración por servicio, el relevo a Nmap sigue siendo el camino.
 
 > [!info]+ Fuente
-> Código fuente `src/input.rs` del [repositorio de RustScan](https://github.com/bee-san/RustScan) — definición completa de los flags con `clap`, sus valores por defecto (`-b 4500`, `-t 1500`, `--tries 1`, `--scan-order serial`, `--scripts default`) y la ruta de búsqueda de `.rustscan.toml`.
+> Código fuente `src/input.rs` del [repositorio de RustScan](https://github.com/bee-san/RustScan), leído el **2026-12-22** — definición completa de los flags con `clap` y sus valores por defecto verbatim (`batch_size = "4500"`, `timeout = "1500"`, `tries = "1"`, `interval = "0"`, `scan_order = "serial"`, `scripts = "default"`, `scan_type = "connect"`), la constante `PROXY_BATCH_SIZE = 250`, la semántica real de `--top` (`fn apply_top_ports`, con precedencia de `--ports`/`--range` y aviso si no hay lista configurada) y la ruta de búsqueda de `.rustscan.toml`.

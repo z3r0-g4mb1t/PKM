@@ -9,7 +9,6 @@ Nota previa: "[[01 - Wordlists, keywords y modos de ffuf]]"
 Nota siguiente: "[[03 - Fuzzing de dominios con ffuf]]"
 Area: "[[Ffuf.base|Ffuf]]"
 ---
-
 El caso más común: descubrir **directorios y archivos** que la aplicación no enlaza. La mecánica en `ffuf` es directa; el arte está en las extensiones, la recursión y el filtrado.
 
 # Directorios
@@ -39,6 +38,7 @@ $ ffuf -w raft-medium-files.txt -u https://target/FUZZ \
 ```shell-session
 $ ffuf -w raft-medium-directories.txt -u https://target/FUZZ \
        -recursion -recursion-depth 2 -e .php -recursion-strategy default
+
 # -recursion-strategy: 'default' solo recursa dirs confirmados por redirect (dirigido); 'greedy' en todos los matches
 ```
 
@@ -47,7 +47,7 @@ $ ffuf -w raft-medium-directories.txt -u https://target/FUZZ \
 
 # El problema del soft-404
 
-<mark style="background: #FF5582A6;">Muchas apps devuelven `200 OK` para rutas inexistentes</mark> (una página de error "bonita"), inundando la salida de falsos positivos. Se detecta porque **todos** comparten `Size`/`Words`, y se elimina filtrando por esa métrica o con autocalibración (`-ac`) — el tema central de [[05 - Matching y filtrado de resultados]].
+<mark style="background: #FF5582A6;">Muchas apps devuelven `200 OK` para rutas inexistentes</mark> (una página de error "bonita"), inundando la salida de falsos positivos. Se detecta porque **todos** comparten `Size`/`Words`, y se elimina filtrando por esa métrica o con **autocalibración** (`-ac`) — el tema central de [[05 - Matching y filtrado de resultados]].
 
 # Receta práctica
 

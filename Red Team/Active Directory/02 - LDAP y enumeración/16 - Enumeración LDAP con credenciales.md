@@ -62,3 +62,6 @@ La enumeración manual con filtros es imprescindible para entender qué se busca
 
 > [!info]+ Fuentes
 > Lo que un usuario de dominio puede enumerar: módulo *Active Directory LDAP* de HTB Academy. Límites del servidor: [View and set LDAP policy with Ntdsutil (KB 315071)](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/view-set-ldap-policy-using-ntdsutil). Control de paginación: [MS-ADTS](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/). Herramientas modernas verificadas contra la API de GitHub (2026-11-20).
+
+> [!info]+ Del directorio como fuente al directorio como objetivo
+> Todo lo anterior **lee** el directorio. La cara ofensiva de LDAP —secretos guardados en atributos (`description`, LAPS, gMSA) y, sobre todo, el **relay NTLM contra LDAP** que escribe en el directorio (`--escalate-user`, `--delegate-access`, `--shadow-credentials`)— está en [[06 - Ataque a LDAP]], con los valores por defecto verificados de firma LDAP y *channel binding* en Windows Server 2022 frente a 2025.

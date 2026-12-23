@@ -5,9 +5,9 @@ tags:
   - Server-Side/SSRF
   - Tipo/Defensa
 Descripción: "En producción, una SSRF choca con defensas: *allowlists* de dominios, *denylists* de IPs internas y protecciones del endpoint de metadatos"
-Fecha de actualización: 2026-06-22
+Fecha de actualización: 2026-12-21
 Nota previa: "[[04 - Blind SSRF]]"
-Nota siguiente: "[[06 - Prevención de SSRF]]"
+Nota siguiente: "[[06 - De la SSRF al compromiso de la cuenta cloud]]"
 Area: "[[SSRF.base|SSRF]]"
 ---
 En producción, una SSRF choca con defensas: *allowlists* de dominios, *denylists* de IPs internas y protecciones del endpoint de metadatos. <mark style="background: #ADCCFFA6;">Casi todas validan **un string** (la URL o el host) y no la **IP final** a la que se conecta</mark> — y esa brecha entre lo que se valida y lo que se pide es la que explotamos. Esta nota recoge la evasión moderna.
@@ -31,7 +31,7 @@ Un filtro que bloquea `127.0.0.1` o `169.254.169.254` por *string* cae ante las 
 # Trucos de DNS
 
 - **Dominios que resuelven a IP interna**: servicios como `nip.io` y `sslip.io` mapean `<ip>.nip.io` → esa IP. `169.254.169.254.nip.io` pasa un filtro que solo veta IPs literales pero resuelve a la metadata.
-- **DNS rebinding**: <mark style="background: #FF5582A6;">la defensa valida el host, resuelve una IP benigna, y al hacer la petición real **re-resuelve** a la IP interna</mark>. Con un dominio propio de TTL bajo (o `0`), el primer lookup (validación) devuelve una IP pública y el segundo (petición) la interna. Es el bypass que rompe los allowlists que no fijan la IP resuelta. Se automatiza con [Singularity of Origin (NCC)](https://github.com/nccgroup/singularity).
+- **DNS rebinding**: <mark style="background: #FF5582A6;">la defensa valida el host, resuelve una IP benigna, y al hacer la petición real **re-resuelve** a la IP interna</mark>. Con un dominio propio de TTL bajo (o `0`), el primer lookup (validación) devuelve una IP pública y el segundo (petición) la interna. Es el bypass que rompe los allowlists que no fijan la IP resuelta. Tiene sub-tema propio: [[00 - Introducción a DNS Rebinding|DNS Rebinding]] desarrolla el TOCTOU del DNS, el [[02 - DNS Rebinding para bypass de filtros SSRF|montaje contra un filtro SSRF]] y el [[04 - Herramientas, detección y prevención de DNS Rebinding|estado real de las herramientas]] —incluido por qué Singularity ya no funciona contra Chrome ni Firefox actuales.
 - **Resolver propio**: un servidor DNS que controlamos para servir la respuesta que convenga en cada momento.
 
 # Confusión de parser de URL
@@ -51,7 +51,7 @@ A esto se suman el **doble URL-encoding** y la **inyección CRLF** (`%0d%0a`) pa
 
 # Bypass por redirección
 
-Si la app valida la URL inicial pero **sigue las redirecciones**, alojamos un endpoint propio que responde `302 Location: http://169.254.169.254/...`. La validación ve nuestro dominio benigno; la librería sigue el redirect hasta la IP interna. Defensa: re-validar tras cada salto o no seguir redirects ([[06 - Prevención de SSRF|prevención]]).
+Si la app valida la URL inicial pero **sigue las redirecciones**, alojamos un endpoint propio que responde `302 Location: http://169.254.169.254/...`. La validación ve nuestro dominio benigno; la librería sigue el redirect hasta la IP interna. Defensa: re-validar tras cada salto o no seguir redirects ([[07 - Prevención de SSRF|prevención]]).
 
 # Cloud metadata: el reto de `IMDSv2`
 
@@ -65,11 +65,18 @@ $ TOKEN=$(curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-me
 $ curl "http://169.254.169.254/latest/meta-data/iam/security-credentials/" -H "X-aws-ec2-metadata-token: $TOKEN"
 ```
 
-<mark style="background: #FFB86CA6;">Una SSRF que solo emite `GET` sin cabeceras personalizadas **no puede** con IMDSv2</mark> —ahí está su valor defensivo—. Se sortea solo si: (a) la SSRF controla método y cabeceras (vía `gopher://` construyendo el `PUT`, o una **inyección de cabeceras** en el cliente HTTP —p. ej. cadenas *prototype pollution* + CRLF en Axios; condicionado al stack, no trivial en Node.js estándar—), o (b) **`IMDSv1` sigue habilitado** (ambos coexisten, y muchas instancias antiguas lo mantienen → un `GET` simple basta). <mark style="background: #FFB8EBA6;">En contenedores</mark>: el *hop limit* de IMDSv2 por defecto es `1` (bloquea el acceso desde un contenedor por un salto extra), pero EKS/Docker suelen subirlo a `2`–`3`, lo que **re-habilita** el ataque desde un contenedor comprometido. Otros proveedores:
+<mark style="background: #FFB86CA6;">Una SSRF que solo emite `GET` sin cabeceras personalizadas **no puede** con IMDSv2</mark> —ahí está su valor defensivo—. Se sortea solo si: (a) la SSRF controla método y cabeceras (vía `gopher://` construyendo el `PUT`, o una **inyección de cabeceras** en el cliente HTTP —p. ej. cadenas *prototype pollution* + CRLF en Axios; condicionado al stack, no trivial en Node.js estándar—), o (b) **`IMDSv1` sigue habilitado** (ambos coexisten, y muchas instancias antiguas lo mantienen → un `GET` simple basta). <mark style="background: #FFB8EBA6;">En contenedores</mark>: AWS documenta que *"a hop limit of `1` can cause issues"* y que las AMI con `imds-support` en `v2.0` *"set `HttpPutResponseHopLimit: 2`"*; el salto extra del contenedor es lo que bloquea o habilita el acceso, así que un entorno con hop limit `2`+ **re-habilita** el ataque desde un contenedor comprometido. <mark style="background: #FFB8EBA6;">El valor por defecto no aparece en esa página de AWS</mark>: compruébalo en el objetivo con `aws ec2 describe-instances` en vez de asumirlo. Otros proveedores:
 
-- **GCP**: `http://metadata.google.internal/computeMetadata/v1/` requiere la cabecera `Metadata-Flavor: Google` → necesita inyección de cabecera (gopher/CRLF), no basta un `GET` simple.
-- **Azure**: `http://169.254.169.254/metadata/instance?api-version=...` requiere `Metadata: true`.
+- **GCP**: la ruta es `/computeMetadata/v1/` y la cabecera `Metadata-Flavor: Google` es obligatoria — *"If you don't provide this header, the metadata server denies your request."* <mark style="background: #FFB8EBA6;">Verificado el 2026-12-22: la documentación actual **no menciona ningún endpoint `v1beta1` ni ninguna ruta alcanzable sin cabecera**</mark>, y la cabecera legacy `X-Google-Metadata-Request` está marcada como *"deprecated"*. Así que un `GET` simple no llega: hace falta inyección de cabecera (gopher/CRLF). **Pero** la propia documentación da tres hosts y no uno: `metadata.google.internal` (el recomendado), `169.254.169.254`, y <mark style="background: #FF5582A6;">`metadata.goog`</mark> — más la forma IPv6 `[fd20:ce::254]` en VMs IPv6-only. Un filtro que vete los dos primeros deja pasar los otros dos.
+- **Azure**: `http://169.254.169.254/metadata/instance?api-version=...` con `Metadata: true`, y **la `api-version` es obligatoria** (*"specifying the API version in the HTTP request is mandatory"*).
 - **Otros proveedores cambian la IP**: Alibaba Cloud usa `100.100.100.200` y Oracle Cloud *Classic* `192.0.0.192` (el OCI moderno usa `169.254.169.254/opc/v2/instance/` con `Authorization: Bearer Oracle`) —si el filtro solo veta la IP estándar, las alternativas pasan—.
+
+> [!danger]+ La defensa que mata la SSRF a través de un proxy: `X-Forwarded-For`
+> <mark style="background: #FF5582A6;">Azure **y** GCP rechazan cualquier petición que lleve la cabecera `X-Forwarded-For`.</mark> Azure lo dice en dos frases verbatim —*"Must **not** contain an `X-Forwarded-For` header"* y *"Any request that doesn't meet **both** of these requirements are rejected by the service"*— y añade que *"IMDS is **not** intended to be used behind a proxy and doing so is unsupported"*. La documentación de GCP recoge la misma regla: *"Any requests that contain the header `X-Forwarded-For` are automatically rejected."*
+>
+> Consecuencia operativa que casi nadie anota: <mark style="background: #8000E1A6;">si tu primitiva de SSRF pasa por un proxy, un balanceador o un CDN que añade `X-Forwarded-For`, el endpoint de metadatos de Azure y GCP es inalcanzable</mark> por mucho que resuelvas la IP y la cabecera de autenticación. No es que el payload esté mal: es que el salto intermedio lo invalida. Antes de dar por cerrada esa vía, comprueba si la petición sale con XFF (un Collaborator como destino te lo dice en una petición).
+>
+> AWS no documenta esta restricción; su equivalente de propósito es el *hop limit*.
 
 # Bypass de WAF y esquema
 
@@ -83,4 +90,4 @@ Cuando un WAF filtra `http://` o palabras clave: cambiar a `https://`, alterar e
 > - [PayloadsAllTheThings — SSRF (bypass)](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery) · [HackTricks — SSRF URL formats](https://book.hacktricks.xyz/pentesting-web/ssrf-server-side-request-forgery/url-format-bypass)
 > - [AWS — IMDSv2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html) · [recollapse](https://github.com/0xacb/recollapse) · [Singularity of Origin](https://github.com/nccgroup/singularity)
 
-Vista la evasión, el reverso defensivo —cómo se cierra de verdad una SSRF— es la [[06 - Prevención de SSRF]].
+Vista la evasión, el reverso defensivo —cómo se cierra de verdad una SSRF— es la [[07 - Prevención de SSRF]].

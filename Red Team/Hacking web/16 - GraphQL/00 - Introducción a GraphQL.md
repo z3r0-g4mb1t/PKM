@@ -5,7 +5,7 @@ tags:
   - GraphQL
   - Tipo/Introduccion
 Descripción: "GraphQL es un lenguaje de consulta para APIs, alternativa a REST. El cliente pide exactamente los datos que necesita con una sintaxis simple, evitando el…"
-Fecha de actualización: 2026-07-15
+Fecha de actualización: 2026-12-21
 Nota previa: ""
 Nota siguiente: "[[01 - Information Disclosure]]"
 Area: "[[GraphQL.base|GraphQL]]"
@@ -81,6 +81,9 @@ GraphQL creció enormemente (Facebook, GitHub, Shopify, Twitter/X) y su modelo t
 - **Endpoint único = WAF ciego**: las reglas WAF por URL/parámetro no ven el interior de la query.
 - **Batching y aliasing**: permiten amplificar peticiones → [[04 - Denegación de servicio (DoS) y Batching|DoS]] y bypass de rate-limit/brute-force (documentado por PortSwigger).
 - Toda inyección clásica sigue viva si los resolvers construyen consultas/comandos con la entrada ([[03 - Injection Attacks|Injection]]).
+
+> [!important]+ La tercera operación: `subscription`, que no viaja por HTTP
+> GraphQL tiene tres tipos de operación raíz —`query` (leer), `mutation` (escribir) y **`subscription`** (recibir un flujo de eventos)—, pero <mark style="background: #FFB86CA6;">las suscripciones no se sirven por `POST /graphql`: van sobre **WebSocket**</mark>, normalmente con el subprotocolo `graphql-transport-ws`. Eso tiene una consecuencia ofensiva de primer orden, y es que <mark style="background: #FF5582A6;">los controles del endpoint HTTP no se aplican a ese transporte</mark>: límite de profundidad, *cost analysis*, rate limiting, *persisted queries* y hasta la desactivación de la introspección suelen vivir en el middleware del `POST`, y la ruta WebSocket entra por otro lado. Una consulta anidada que `POST /graphql` rechaza puede pasar limpia por `subscribe`. El protocolo, sus códigos de cierre y el método de prueba están en [[06 - Frameworks sobre WebSocket - socket.io, SignalR y graphql-ws|frameworks sobre WebSocket]]. Comprueba siempre si existe un endpoint `ws://…/graphql` o `/subscriptions` junto al HTTP — y, si existe, repite contra él todo lo que el HTTP te bloqueó.
 
 Este módulo (actualizado por HTB en 2024) recorre recon/introspección, IDOR, inyección, DoS/batching y mutations, y cierra con [[06 - Detección, evasión y prevención de GraphQL|detección/evasión]] y [[07 - Herramientas para GraphQL|herramientas]]. Empezamos por el reconocimiento: [[01 - Information Disclosure|Information Disclosure]].
 

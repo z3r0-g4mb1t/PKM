@@ -39,4 +39,4 @@ La raíz del bug es que etiquetas HTML del usuario llegan al motor. Dos enfoques
 > [!important]+ Recursos externos: traerlos por adelantado
 > Si la plantilla usa imágenes o CSS externos, <mark style="background: #8000E1A6;">la app debería descargarlos de antemano, guardarlos en local y reescribir el HTML para referenciar la copia local</mark>. Así se pueden aplicar reglas de firewall estrictas que bloqueen **todo** tráfico saliente del servidor de generación, eliminando la SSRF por completo. Si el usuario debe poder cargar recursos externos, usar una **allowlist** de endpoints permitidos para bloquear el acceso a la red interna.
 
-Refuerzos adicionales: ejecutar el generador en un **contenedor aislado** sin red ni ficheros sensibles montados. La misma filosofía de aislamiento que en la [[06 - Prevención de SSRF|prevención de SSRF]].
+Refuerzos adicionales: ejecutar el generador en un **contenedor aislado** sin red ni ficheros sensibles montados. La misma filosofía de aislamiento que en la [[07 - Prevención de SSRF|prevención de SSRF]].

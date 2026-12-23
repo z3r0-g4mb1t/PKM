@@ -72,12 +72,12 @@ Con acceso WinRM al servidor web, la comprobación que lo cambia todo son los pe
 C:\inetpub\wwwroot BUILTIN\Users:(OI)(CI)(F)
 ```
 
-`(F)` para `BUILTIN\Users` significa **control total para cualquier usuario del dominio**. Subir un `.aspx` da ejecución como `iis apppool\defaultapppool`, que trae `SeImpersonatePrivilege` habilitado — y ese privilegio es SYSTEM. El desarrollo está en [[04 - SeImpersonate y la familia Potato]].
+`(F)` para `BUILTIN\Users` significa **control total para cualquier usuario del dominio**. Subir un `.aspx` da ejecución como `iis apppool\defaultapppool`, que trae `SeImpersonatePrivilege` habilitado — y ese privilegio es SYSTEM. El desarrollo está en [[05 - SeImpersonate y la familia Potato]].
 
 > [!warning]+ `JuicyPotato` sólo sirve en sistemas antiguos
 > El escenario corre sobre **Server 2016 (build 14393)**, donde `JuicyPotato` funciona. <mark style="background: #FF5582A6;">A partir de Windows 10 1809 y Server 2019, Microsoft cerró el vector del CLSID de BITS</mark> y la herramienta dejó de servir; su repositorio no se toca desde diciembre de 2021.
 >
-> En un objetivo moderno, la familia vigente es **`PrintSpoofer`**, **`GodPotato`** o `SigmaPotato`, y la elección depende de la versión exacta del sistema. Usar `JuicyPotato` contra un Server 2022 es perder una tarde. La tabla de decisión está en [[04 - SeImpersonate y la familia Potato]].
+> En un objetivo moderno, la familia vigente es **`PrintSpoofer`**, **`GodPotato`** o `SigmaPotato`, y la elección depende de la versión exacta del sistema. Usar `JuicyPotato` contra un Server 2022 es perder una tarde. La tabla de decisión está en [[05 - SeImpersonate y la familia Potato]].
 
 # La cosecha en cadena
 
@@ -90,7 +90,7 @@ Desde SYSTEM, cada credencial abre exactamente un recurso más:
 | Config Cisco con contraseñas tipo 7 | Share `Configuration` | Cuenta `infra-adm` |
 | `infra-adm` | — | **Derechos de replicación → DCSync** |
 
-El patrón se repite en casi todos los engagements: <mark style="background: #FFB86CA6;">las credenciales no están en los sistemas, están en los ficheros</mark> — scripts de automatización, backups de configuración, documentación. El detalle en [[17 - Ficheros con credenciales]] y [[09 - Reconocimiento interno y pillaging de shares]].
+El patrón se repite en casi todos los engagements: <mark style="background: #FFB86CA6;">las credenciales no están en los sistemas, están en los ficheros</mark> — scripts de automatización, backups de configuración, documentación. El detalle en [[20 - Ficheros con credenciales]] y [[09 - Reconocimiento interno y pillaging de shares]].
 
 Dos apuntes concretos de este recorrido:
 

@@ -14,6 +14,9 @@ Esta familia es la de mayor impacto de todo el catálogo, y la razón es estruct
 
 Es la misma lógica que hace de [[00 - Descubrimiento y enumeración de GitLab|GitLab]] y [[00 - Descubrimiento y enumeración de Jenkins|Jenkins]] objetivos prioritarios, un paso más abajo en la cadena.
 
+> [!info]+ Esta nota ataca las **herramientas** de la cadena de suministro
+> Argo CD y Harbor son objetivos en sí: servicios con interfaz y API que se enumeran y explotan. El otro ángulo —atacar **lo que la organización consume** sin tocar ninguna de sus herramientas— está en [[00 - Introducción a la supply chain web|Supply chain web]]: resolución de paquetes, inyección en workflows y abuso de features del edge.
+
 # Argo CD
 
 <mark style="background: #ADCCFFA6;">Argo CD implementa GitOps: vigila un repositorio Git y sincroniza el estado del clúster de Kubernetes con lo que ese repositorio declara</mark>. Para hacerlo tiene credenciales de administración sobre el clúster y credenciales de lectura sobre los repositorios.

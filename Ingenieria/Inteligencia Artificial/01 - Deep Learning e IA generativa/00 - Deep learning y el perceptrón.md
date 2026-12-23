@@ -2,7 +2,6 @@
 tags:
   - IA
   - IA/Deep-Learning
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "El deep learning es el subcampo del ML que usa redes neuronales con muchas capas para aprender representaciones directamente de los datos crudos"
 Fecha de actualización: 2026-07-28

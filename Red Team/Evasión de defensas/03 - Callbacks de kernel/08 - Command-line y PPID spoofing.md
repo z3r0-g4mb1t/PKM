@@ -78,7 +78,7 @@ CreateProcessA(NULL, "notepad", NULL, NULL, FALSE,
 Basta un handle con `PROCESS_CREATE_PROCESS` (mucho menos que `PROCESS_ALL_ACCESS`, y por tanto menos llamativo para el [[10 - Object callbacks y robo de handles|object callback]]). El resultado: `notepad.exe` aparece como hijo de `vmtoolsd.exe`.
 
 > [!warning]+ No es solo evasión — también es escalada
-> <mark style="background: #FFB86CA6;">Si no aportas un token explícito, el hijo **hereda el del padre designado**</mark>. Con un handle `PROCESS_CREATE_PROCESS` sobre un proceso `SYSTEM`, obtienes un proceso `SYSTEM` sin tocar `SeDebugPrivilege` ni robar tokens a mano. Está catalogado aparte como **MITRE ATT&CK T1134.004** y encaja con [[03 - Privilegios de token en Windows]] y [[11 - Bypass de UAC]]. Elastic tiene regla específica (*Privileges Elevation via Parent Process PID Spoofing*), así que es potente pero vigilado.
+> <mark style="background: #FFB86CA6;">Si no aportas un token explícito, el hijo **hereda el del padre designado**</mark>. Con un handle `PROCESS_CREATE_PROCESS` sobre un proceso `SYSTEM`, obtienes un proceso `SYSTEM` sin tocar `SeDebugPrivilege` ni robar tokens a mano. Está catalogado aparte como **MITRE ATT&CK T1134.004** y encaja con [[04 - Privilegios de token en Windows]] y [[12 - Bypass de UAC]]. Elastic tiene regla específica (*Privileges Elevation via Parent Process PID Spoofing*), así que es potente pero vigilado.
 >
 > Gotcha operativo: el hijo se engancha a la **consola y los handles heredables del padre falso**, no a los tuyos. Redirigir *stdout* a una tubería propia deja de funcionar sin trabajo extra — motivo habitual de "mi comando no devuelve nada".
 

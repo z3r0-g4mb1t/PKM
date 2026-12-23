@@ -5,14 +5,14 @@ tags:
   - Linux
   - Tipo/Introduccion
 Descripción: "Por qué masscan barre un /8 en minutos y Nmap no: la pila TCP/IP propia, las SYN cookies y la permutación sin memoria"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa:
 Nota siguiente: "[[01 - Sintaxis, rangos y exclusiones]]"
 Area: "[[Masscan.base|Masscan]]"
 ---
 <mark style="background: #ADCCFFA6;">`masscan` es un escáner de puertos TCP asíncrono con **pila TCP/IP propia en espacio de usuario**</mark>, escrito por Robert Graham. Su autor lo resume como *«lo que nginx es a Apache»* aplicado al escaneo: la misma tarea, otro modelo de concurrencia. Anuncia hasta **25 millones de paquetes por segundo** y barrer el IPv4 público en un puerto en unos 3 minutos.
 
-Aquí importa el **porqué**, no la cifra. Entender por qué puede ir tan rápido explica también sus tres debilidades —no hace *fingerprinting*, degrada con pérdida de paquetes y es imposible de disimular— y por eso [[09 - Arsenal de herramientas de escaneo|el pipeline profesional]] lo combina con [[00 - Introducción a Nmap|Nmap]] en vez de sustituirlo.
+Aquí importa el **porqué**, no la cifra. Entender por qué puede ir tan rápido explica también sus tres debilidades —no hace *fingerprinting*, degrada con pérdida de paquetes y es imposible de disimular— y por eso [[12 - Arsenal de descubrimiento y escaneo|el pipeline profesional]] lo combina con [[00 - Introducción a Nmap|Nmap]] en vez de sustituirlo.
 
 # El cuello de botella que masscan elimina
 
@@ -70,9 +70,12 @@ masscan imita la interfaz de Nmap por comodidad, pero varios comportamientos est
 > [!warning]+ El error caro: creerse los resultados de una sola pasada
 > Sin estado no hay reintento adaptativo. En un enlace saturado o contra un objetivo con *rate-limiting* de ICMP/RST, masscan **pierde respuestas y las cuenta como puerto cerrado**. En un engagement real eso significa no ver un servicio que sí estaba. La regla es escanear dos veces con `--seed` distinto y confirmar siempre con Nmap lo que salga abierto.
 
-> [!info]+ Estado del proyecto (verificado 2026-08-04 contra la API de GitHub)
-> El **último *release* etiquetado es 1.3.2, de enero de 2021** — cinco años sin versión —, pero `master` sigue recibiendo commits (último *push*: abril de 2026) y acumula cientos por delante de esa etiqueta. <mark style="background: #FF5582A6;">El paquete `masscan` de las distros es 1.3.2 y le faltan correcciones de IPv6 y de la pila de banners</mark>: para trabajo serio, compilar de `master`. Ojo también con los binarios de terceros que aparecen al buscar "masscan Windows" — un repo huérfano es blanco de suplantación, el mismo riesgo señalado en el ecosistema Wi-Fi.
+> [!info]+ Estado del proyecto (re-verificado 2026-12-22 contra la API de GitHub)
+> El **último *release* etiquetado es 1.3.2, de enero de 2021** — cinco años sin versión —, pero `master` sigue recibiendo commits (último commit en `master`: **5 de octubre de 2026**, verificado contra la API de GitHub el 2026-12-22) y acumula cientos por delante de esa etiqueta. <mark style="background: #FF5582A6;">El paquete `masscan` de las distros es 1.3.2 y le faltan correcciones de IPv6 y de la pila de banners</mark>: para trabajo serio, compilar de `master`. Ojo también con los binarios de terceros que aparecen al buscar "masscan Windows" — un repo huérfano es blanco de suplantación, el mismo riesgo señalado en el ecosistema Wi-Fi.
 
 > [!info]+ Fuentes
 > - Robert Graham — [README y `doc/masscan.8` del repositorio oficial](https://github.com/robertdavidgraham/masscan) (arquitectura, flags fijados, límites de rendimiento, aviso «*Scanning the entire Internet is bad*»).
 > - Código fuente: `src/syn-cookie.c` (SipHash-2-4 sobre la tupla + entropía) y `src/crypto-blackrock2.c` (red de Feistel con S-boxes de DES y *cycle walking*).
+
+> [!info]+ Dónde encaja masscan en la metodología
+> masscan resuelve **una** etapa: descubrir puertos rápido sobre un rango grande. No descubre hosts mejor que `arp-scan`, no identifica servicios y no sustituye a nmap en la confirmación. La secuencia completa —y cuándo masscan es la elección equivocada— está en [[12 - Arsenal de descubrimiento y escaneo]]; el porqué de los falsos negativos a `--rate` alto, en [[08 - Escaneo a escala y el pipeline moderno]].

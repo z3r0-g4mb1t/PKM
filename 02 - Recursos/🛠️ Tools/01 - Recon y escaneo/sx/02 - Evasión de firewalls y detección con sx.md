@@ -5,7 +5,7 @@ tags:
   - Linux
   - Tipo/Deteccion
 Descripción: "FIN, NULL y Xmas se venden como escaneos sigilosos: hoy evaden el filtro estático y encienden el IDS al instante — su valor real es diagnóstico"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[01 - Tipos de escaneo con sx]]"
 Nota siguiente:
 Area: "[[sx.base|sx]]"
@@ -66,7 +66,7 @@ $ cat arp.cache | sudo sx tcp --rate 1/5s --json -p 22,80,443 192.168.0.171
 $ cat arp.cache | sudo sx tcp --rate 30/1m --json -p 1-65535 192.168.0.171
 ```
 
-<mark style="background: #FFB8EBA6;">`--rate` acepta fracciones</mark>: `1/5s` es un paquete cada cinco segundos. masscan y ZMap razonan en paquetes por segundo y su suelo práctico es 1 pps; `sx` baja de ahí sin trucos. Contra un IDS con umbral por ventana temporal, eso es la diferencia entre disparar y no disparar — y es la única técnica de la nota que **sigue funcionando contra defensas modernas** ([[08 - Detección de escaneos y evasión moderna|low-and-slow]]).
+<mark style="background: #FFB8EBA6;">`--rate` acepta fracciones</mark>: `1/5s` es un paquete cada cinco segundos. masscan y ZMap razonan en paquetes por segundo y su suelo práctico es 1 pps; `sx` baja de ahí sin trucos. Contra un IDS con umbral por ventana temporal, eso es la diferencia entre disparar y no disparar — y es la única técnica de la nota que **sigue funcionando contra defensas modernas** ([[11 - Detección y evasión del escaneo|low-and-slow]]).
 
 Un `-p 1-65535` a `1/5s` son unos 3,8 días. Ese es el precio real del sigilo, y por eso se combina con acotar puertos: los 100 que importan a `1/5s` son 8 minutos.
 
@@ -85,21 +85,25 @@ Aquí está la parte que las guías siguen contando mal.
 
 - **Firma de un solo paquete** — un segmento TCP sin ningún flag (NULL) es imposible en tráfico real. Igual el Xmas. No hace falta contar ni correlacionar.
 - **Combinaciones ilegales** — `syn,fin` es una violación de la especificación que cualquier IDS marca.
-- **ARP scan** — un barrido ARP del `/24` es ruidoso a nivel L2 y lo ven las herramientas de monitorización de red y los switches con *port security* / *dynamic ARP inspection*. En una red con NAC bien montado, es lo que dispara la cuarentena del puerto.
+- **Descubrimiento de vecinos** — un barrido ARP del `/24` es ruidoso a nivel L2 y lo ven las herramientas de monitorización de red y los switches con *port security* / *dynamic ARP inspection*. En una red con NAC bien montado, es lo que dispara la cuarentena del puerto. El equivalente IPv6 (`sx ndp`) cae bajo **RA Guard** y **ND inspection**, que es la misma familia de controles; y `sx icmp discover` manda tráfico a `ff02::1`, un destino multicast que un IDS con visibilidad L2 tiene trivialmente instrumentado.
 - **Pila propia** — al construir tramas a mano, `sx` genera paquetes cuya combinación de opciones TCP y TTL no coincide con ningún SO, igual que [[05 - Evasión de firewalls e IDS con masscan|masscan]]. No tiene perfiles de imitación como [[04 - Evasión, detección y ética del escaneo a escala|ZMap]].
 
 # Regla operativa
 
-```
+```text
 ¿Quiero saber cómo filtra este firewall?    → sx tcp --flags ack / fin   (diagnóstico)
 ¿Quiero sigilo de verdad?                   → sx tcp --rate 1/5s -p <pocos puertos>
 ¿El objetivo es Windows?                    → NO uses fin/null/xmas: mienten
 ¿Hay un IDS delante?                        → null/xmas te delatan al primer paquete
+¿Red dual-stack?                            → necesitas master, no v0.6.0 (sin IPv6)
 ```
+
+> [!important]+ El scope se pone en un fichero, también aquí
+> `--exclude` toma un fichero de IPs y subredes CIDR, una por línea ([[01 - Tipos de escaneo con sx]]). Es el mismo artefacto de engagement que `exclude.txt` en [[01 - Sintaxis, rangos y exclusiones|masscan]] o el blocklist de [[01 - Uso de ZMap - probe modules, blocklist y sharding|ZMap]]. <mark style="background: #FFB8EBA6;">Un escaneo de flags exóticos contra un tercero es peor que uno normal</mark>: además de estar fuera de scope, su firma es inequívocamente ofensiva y no admite la explicación de «estaba inventariando».
 
 <mark style="background: #FF5582A6;">La palanca de sigilo de `sx` es el ritmo, no los flags</mark>. Los flags son para aprender qué hay delante, y eso se paga con alertas — asúmelo y hazlo cuando el objetivo del sondeo lo justifique, no por costumbre.
 
 > [!info]+ Fuentes
 > - **RFC 9293** — *Transmission Control Protocol (TCP)*, agosto de 2022 (obsoleta la RFC 793): comportamiento de un puerto cerrado (`RST` en respuesta) y de uno en `LISTEN` (descarte silencioso) ante segmentos sin `SYN`/`ACK` válidos.
-> - [README de sx](https://github.com/v-byte-cpu/sx) — subcomandos `fin`/`null`/`xmas`, `--flags` y sintaxis fraccionaria de `--rate`.
+> - [README de sx](https://github.com/v-byte-cpu/sx) en `master`, consultado el 2026-12-22 — subcomandos `fin`/`null`/`xmas`, `--flags`, `--exclude` y la sintaxis fraccionaria de `--rate` (§*Rate limiting*, ejemplo verbatim `--rate 1/5s`).
 > - La desviación de la pila de Windows ante FIN/NULL/Xmas está documentada de largo en la referencia de tipos de escaneo de [nmap.org](https://nmap.org/book/scan-methods-null-fin-xmas-scan.html).

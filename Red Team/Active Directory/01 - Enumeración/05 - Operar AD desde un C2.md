@@ -40,3 +40,6 @@ El movimiento lateral desde un implante (crear un implante nuevo en otro host, o
 
 > [!info]+ Fuentes
 > [Cobalt Strike — User Guide](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/welcome_main.htm), [SpecterOps / CRTO — Red Team Ops](https://training.zeropointsecurity.co.uk/courses/red-team-ops). El modelo se generaliza a Sliver, Mythic y Havoc.
+
+> [!info]+ El pivoting que ya trae el framework
+> El mismo implante que ejecuta la enumeración puede dar SOCKS, reenvío de puertos y pivots *peer-to-peer* por *named pipe* sobre SMB, con una propiedad que ninguna herramienta de túnel iguala: **un solo canal de egress para todo el árbol de implantes**. El compromiso que impone —la latencia del `sleep`— y cómo repartir lo ruidoso frente a lo valioso, en [[16 - Pivoting desde un C2 moderno]].

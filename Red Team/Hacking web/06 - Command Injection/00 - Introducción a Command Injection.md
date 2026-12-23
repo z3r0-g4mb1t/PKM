@@ -2,7 +2,6 @@
 tags:
   - Web/Red-Team
   - Command-Injection
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Ejecución de comandos del SO desde una entrada web: los sinks por lenguaje, la distinción crítica entre invocar una shell o no, y dónde sobrevive la clase en 2026"
 Fecha de actualización: 2026-12-11

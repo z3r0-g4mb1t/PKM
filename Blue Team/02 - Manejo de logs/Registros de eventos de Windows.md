@@ -3,7 +3,7 @@ tags:
   - Blue-Team
   - Windows
   - Logs
-  - Introduccion
+  - Tipo/Introduccion
 Descripción: "Windows Event Logs son una parte intrínseca del sistema operativo Windows y almacenan registros de diferentes componentes del sistema, incluido el propio sistema, las…"
 Fecha de actualización: 2025-09-02
 Nota previa: 

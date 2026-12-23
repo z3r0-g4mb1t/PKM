@@ -102,4 +102,4 @@ En un pentest normal (no un red team ciego), **la vía más eficiente para perfi
 > El perfil del perímetro **es contenido del informe**, no solo insumo para tu siguiente comando. «El perímetro rechaza con `administratively prohibited`, revelando la existencia y ubicación de las ACLs» es un hallazgo de configuración menor pero real, y demuestra al cliente que entendiste su arquitectura ([[Documentación y reporting.base|reporting]]).
 
 > [!info]+ Fuentes
-> Técnicas de sondeo en [[07 - Evasión de firewalls, IDS e IPS]] y [[01 - Implementaciones vivas del firewalking]]; detección de WAF con `wafw00f` en [[27 - Evasión en recon y fuzzing]] y [[09 - Fingerprinting web]]; recon pasivo en [[08 - Detección de escaneos y evasión moderna]].
+> Técnicas de sondeo en [[07 - Evasión de firewalls, IDS e IPS]] y [[01 - Implementaciones vivas del firewalking]]; detección de WAF con `wafw00f` en [[27 - Evasión en recon y fuzzing]] y [[09 - Fingerprinting web]]; recon pasivo en [[11 - Detección y evasión del escaneo]].

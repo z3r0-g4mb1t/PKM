@@ -4,7 +4,7 @@ tags:
   - Recon
   - OSINT
 Descripción: "Preguntar a quince buscadores de dispositivos desde la terminal: el escaneo que otro ya hizo por ti, sin mandar un paquete"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[06 - tlsx - inteligencia desde TLS]]"
 Nota siguiente: "[[08 - notify y automatización del pipeline]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -20,7 +20,10 @@ $ uncover -q 'org:"ACME Inc."' -silent | httpx -silent | nuclei -severity critic
 
 # Los motores
 
-Integra cerca de una veintena de proveedores: **Shodan**, **Shodan-InternetDB**, **Censys**, **FOFA**, **Quake**, **Hunter**, **ZoomEye**, **Netlas**, **CriminalIP**, **BinaryEdge**, **GreyNoise**, **PublicWWW**, **HunterHow**, **Google**, **ODIN**, **Onyphe**, **Driftnet**, **DayDayMap** y **NerdyData**.
+Son **quince**, y la lista exacta sale del propio `-h` (no de los artículos, que arrastran proveedores que ya no están): `shodan`, `shodan-idb`, `fofa`, `censys`, `quake`, `hunter`, `zoomeye`, `netlas`, `criminalip`, `publicwww`, `hunterhow`, `google`, `driftnet`, `daydaymap` y `scanmalware`.
+
+> [!warning]+ La lista cambia entre versiones — compruébala
+> Varios proveedores que aparecen en guías y en versiones anteriores (**BinaryEdge**, **GreyNoise**, **Onyphe**, **ODIN**, **NerdyData**) <mark style="background: #FF5582A6;">ya no figuran en el `-e` de la v1.2.1</mark>, y `scanmalware` es nuevo. Un `-e binaryedge` sobre un binario actual no falla de forma obvia: simplemente no aporta resultados de esa fuente. Antes de montar un pipeline sobre motores concretos, `uncover -h | grep engine`. Verificado el 2026-12-22 contra el README de `main` (v1.2.1, 2026-05-20).
 
 <mark style="background: #FFB8EBA6;">Consultar varios a la vez no es redundante: cada uno escanea con su propia cadencia, su propio conjunto de puertos y su propia cobertura geográfica</mark>. FOFA y Quake tienen mucho mejor cubierta Asia; Censys destaca en TLS y certificados; PublicWWW y NerdyData indexan el **código fuente** de las páginas, que es otra cosa completamente distinta.
 
@@ -48,16 +51,20 @@ Admite **varias claves por proveedor** —las rota— y también variables de en
 
 # Flags
 
-| Flag | Uso |
-| --- | --- |
-| `-q`, `-query` | La consulta (también por `stdin` o fichero). |
-| `-e`, `-engine` | Motores a usar (por defecto **shodan**). |
-| `-f`, `-field` | Campos de salida: `ip`, `port`, `host` — **con plantilla**. |
-| `-l`, `-limit` | Resultados (por defecto **100**). |
-| `-json` | JSONL. |
-| `-o` | Fichero de salida. |
-| `-silent` | Solo resultados. |
-| `-shodan`, `-censys`, `-fofa`… | Consulta específica por motor. |
+| Flag | Por defecto | Uso |
+| --- | --- | --- |
+| `-q`, `-query` | — | La consulta (también por `stdin` o fichero). |
+| `-e`, `-engine` | **shodan** | Motores a usar. |
+| `-f`, `-field` | **`ip:port`** | Campos de salida: `ip`, `port`, `host` — **con plantilla**. |
+| `-l`, `-limit` | **100** | Resultados por motor. |
+| `-timeout` | **30 s** | Tope por petición. |
+| `-retry` | **2** | Reintentos de una petición fallida. |
+| `-json` / `-c` | — | JSONL / CSV. |
+| `-o` | — | Fichero de salida. |
+| `-silent` | — | Solo resultados. |
+| `-shodan`, `-censys`, `-fofa`… | — | Consulta específica por motor. |
+
+<mark style="background: #FFB86CA6;">El `-l 100` por defecto es la trampa silenciosa</mark>: contra una organización con miles de activos expuestos, `uncover` devuelve los cien primeros y termina sin avisar de que había más. Si el recuento sale redondo —exactamente 100, o 100 por motor— asume que estás viendo un recorte y sube el límite.
 
 ## Plantillas en `-f`
 
@@ -86,7 +93,7 @@ $ uncover -fofa 'app="Grafana"' -silent
 $ uncover -q 'org:"ACME Inc."' -e shodan,censys -l 1000 -silent -o pasivo.txt
 ```
 
-Llegas al escaneo activo **sabiendo ya** qué puertos y servicios esperar. Eso reduce el escaneo activo a confirmación dirigida en vez de barrido a ciegas, que es la mejor OPSEC disponible ([[08 - Detección de escaneos y evasión moderna]]).
+Llegas al escaneo activo **sabiendo ya** qué puertos y servicios esperar. Eso reduce el escaneo activo a confirmación dirigida en vez de barrido a ciegas, que es la mejor OPSEC disponible ([[11 - Detección y evasión del escaneo]]).
 
 ## Contraste: lo que hay y no debería
 
@@ -113,4 +120,4 @@ El mismo favicon servido desde una IP que **no** es de la CDN es, con mucha prob
 > No tocas al objetivo, pero **el proveedor sí sabe qué buscaste, cuándo y desde dónde**. En un engagement eso es normalmente irrelevante; en trabajo sensible, no lo es. Y en términos prácticos: cada consulta consume créditos de una cuenta de pago, así que `-l 1000` contra seis motores gasta dinero de verdad.
 
 > [!info]+ Fuente
-> [README de uncover](https://github.com/projectdiscovery/uncover) — lista de proveedores, formato de `provider-config.yaml`, flags, plantillas de `-f` y ejemplos de encadenado. Contexto de recon pasivo en [[08 - Detección de escaneos y evasión moderna]] y [[12 - Search Engine Discovery]].
+> [README de uncover](https://github.com/projectdiscovery/uncover), re-verificado el **2026-12-22** contra `main` (v1.2.1, 2026-05-20) — lista verbatim de motores en la ayuda de `-e` (`shodan,shodan-idb,fofa,censys,quake,hunter,zoomeye,netlas,criminalip,publicwww,hunterhow,google,driftnet,daydaymap,scanmalware`), formato de `provider-config.yaml`, defaults (`-e shodan`, `-f "ip:port"`, `-l 100`, `-timeout 30`, `-retry 2`), plantillas de `-f` y ejemplos de encadenado. Contexto de recon pasivo en [[11 - Detección y evasión del escaneo]] y [[12 - Search Engine Discovery]].

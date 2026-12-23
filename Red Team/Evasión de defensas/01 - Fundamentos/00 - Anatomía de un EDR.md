@@ -3,7 +3,6 @@ tags:
   - Evasion
   - Windows
   - EDR
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "Esta área trata de operar contra sistemas protegidos — los que encuentras en cualquier cliente real, no en el lab"
 Fecha de actualización: 2026-07-27

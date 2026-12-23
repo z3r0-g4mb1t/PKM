@@ -1,11 +1,10 @@
 ---
 tags:
   - Web/Red-Team
-  - Introduccion
   - Server-Side
   - Tipo/Introduccion
 Descripción: "Los ataques server-side apuntan a la aplicación o el servicio que corre en el servidor, a diferencia de los client-side, que se ejecutan en la máquina del cliente"
-Fecha de actualización: 2026-06-22
+Fecha de actualización: 2026-12-21
 Nota previa: ""
 Nota siguiente: "[[01 - Introducción a SSRF]]"
 Area: "[[SSRF.base|SSRF]]"
@@ -27,8 +26,8 @@ Las cuatro nacen del mismo patrón: <mark style="background: #FF5582A6;">el serv
 
 - <mark style="background: #ADCCFFA6;">**Server-Side Request Forgery (SSRF)**</mark>: la app trae recursos de una ubicación remota a partir de datos del usuario (una URL). El atacante coacciona al servidor para que haga peticiones a destinos arbitrarios —internos o externos—. Es parte del [OWASP Top 10](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/). Empezamos por aquí: [[01 - Introducción a SSRF]].
 - <mark style="background: #ADCCFFA6;">**Server-Side Template Injection (SSTI)**</mark>: los motores de plantillas generan respuestas dinámicas a partir de entrada del usuario; si esa entrada se interpreta como **código de plantilla**, se llega de la fuga de datos al compromiso total del servidor. Ver [[00 - Motores de plantillas e introducción a SSTI|SSTI]].
-- <mark style="background: #ADCCFFA6;">**Server-Side Includes (SSI) Injection**</mark>: las directivas SSI incrustadas en HTML instruyen al servidor para incluir contenido dinámico (cabeceras, pies); inyectar comandos en ellas lleva a fuga o RCE. Ver [[00 - Inyección SSI (Server-Side Includes)|SSI]].
-- <mark style="background: #ADCCFFA6;">**XSLT Server-Side Injection**</mark>: XSLT transforma documentos XML en otros formatos (HTML); manipular la transformación permite inyectar y ejecutar código en el servidor. Ver [[00 - Inyección XSLT|XSLT]].
+- <mark style="background: #ADCCFFA6;">**Server-Side Includes (SSI) Injection**</mark>: las directivas SSI incrustadas en HTML instruyen al servidor para incluir contenido dinámico (cabeceras, pies); inyectar comandos en ellas lleva a fuga o RCE. Ver [[00 - Inyección SSI (Server-Side Includes)|SSI]], y sobre todo [[01 - Explotación de SSI - oráculos, exec e include|por qué un `exec` fallido no cierra el caso]]: en nginx esa directiva ni existe.
+- <mark style="background: #ADCCFFA6;">**XSLT Server-Side Injection**</mark>: XSLT transforma documentos XML en otros formatos (HTML); manipular la transformación permite inyectar y ejecutar código en el servidor. Ver [[00 - Inyección XSLT|XSLT]]. Aquí el procesador manda más que el lenguaje — el estándar no obliga a soportar ningún esquema de URI, así que el payload sale del [[01 - Fingerprinting y capacidades del procesador XSLT|fingerprinting]], no de un cheatsheet.
 
 # Cómo se organiza este tema
 

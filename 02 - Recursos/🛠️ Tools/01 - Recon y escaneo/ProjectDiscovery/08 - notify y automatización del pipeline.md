@@ -4,7 +4,7 @@ tags:
   - Recon
   - Tipo/Arsenal
 Descripción: "Convertir el pipeline en monitorización continua: notificar solo lo nuevo, gestionar los binarios y no ahogarse en repeticiones"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[07 - uncover - recon pasivo vía motores de búsqueda]]"
 Nota siguiente: "[[09 - interactsh - el canal out-of-band]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -96,4 +96,4 @@ El gestor oficial de la suite: instala, actualiza y desinstala. Con diez binario
 > <mark style="background: #FF5582A6;">Un cron no lee el contrato</mark>. Si el scope del cliente cambia, o el programa de bug bounty retira un dominio, tu automatización sigue escaneándolo hasta que la pares. Mete el filtro de scope **dentro** del script (`grep -f scope.txt`) y revísalo cada vez que cambie el alcance. Un escaneo automatizado contra un activo retirado del scope es exactamente el tipo de incidente que termina un programa ([[01 - Reglas, legalidad y conducta]]).
 
 > [!info]+ Fuentes
-> READMEs de [notify](https://github.com/projectdiscovery/notify) (proveedores, `provider-config.yaml`, `-bulk`, `-char-limit 4000`) y [pdtm](https://github.com/projectdiscovery/pdtm). `anew`, `unfurl` y `gf` son de [tomnomnom](https://github.com/tomnomnom). Metodología de recon continuo en [[02 - Recon y herramientas para bug bounty]] y [[14 - Automatización del recon]].
+> READMEs de [notify](https://github.com/projectdiscovery/notify) (proveedores, `provider-config.yaml`, `-bulk`, `-char-limit` por defecto **4000**, verificado el 2026-12-22) y [pdtm](https://github.com/projectdiscovery/pdtm). `anew`, `unfurl` y `gf` son de [tomnomnom](https://github.com/tomnomnom). <mark style="background: #FFB8EBA6;">`notify` es la pieza más estancada de la suite</mark>: su último *release* es el v1.0.7 de **2024-11-01**, más de dos años — si tu alerta nocturna depende de él, ten un `curl` al webhook como plan B ([[00 - La suite ProjectDiscovery y el pipeline de recon]]). Metodología de recon continuo en [[02 - Recon y herramientas para bug bounty]] y [[14 - Automatización del recon]].

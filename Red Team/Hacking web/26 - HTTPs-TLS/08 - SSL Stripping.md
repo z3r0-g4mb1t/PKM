@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - TLS
 Descripción: "En lugar de romper TLS, el SSL Stripping (o *HTTP downgrade*) fuerza a la víctima a no usar HTTPS en absoluto y comunicarse por HTTP plano"
-Fecha de actualización: 2026-12-18
+Fecha de actualización: 2026-12-21
 Nota previa: "[[07 - Heartbleed]]"
 Nota siguiente: "[[09 - Primitivas criptográficas inseguras]]"
 Area: "[[HTTPs-TLS.base|HTTPs/TLS]]"
@@ -65,6 +65,32 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 > [!warning] HSTS no protege la PRIMERA visita
 > HSTS es *Trust-On-First-Use*: si el navegador **nunca** ha visitado el sitio, su primera petición puede ir por HTTP y ser strippeada. Ese hueco lo cierra la <mark style="background: #FFB8EBA6;">**HSTS preload list**</mark> ([hstspreload.org](https://hstspreload.org)): una lista **precargada en el propio navegador** (Chrome, Firefox, Safari) de dominios forzados a HTTPS desde el minuto cero, sin necesidad de visita previa. Un dominio serio debe estar en ella.
 
+
+# HTTPS-First, y la carrera que lo salta (Chrome, dic-2026)
+
+Desde **Chrome 154**, "Always Use Secure Connections" viene activado por defecto: una navegación top-level a `http://` se promueve a `https://`, y si la promoción falla el navegador **no cae de vuelta a HTTP**, muestra un aviso. Sobre el papel eso mata el stripping clásico.
+
+Gareth Heyes publicó en diciembre de 2026 una condición de carrera que lo salta sin aviso. El fallo es que <mark style="background: #FF5582A6;">dos comprobaciones de Chrome miran cosas distintas</mark>:
+
+| Comprobación | Qué consulta |
+| - | - |
+| `HttpsUpgradesInterceptor::MaybeCreateLoaderOnHstsQueryCompleted` | El *pending entry* del controlador de **la pestaña** — compartido por todos los frames |
+| `HttpsUpgradesNavigationThrottle::WillStartRequest` | El tipo de transición de **la propia navegación** |
+
+Ambas comprueban `PAGE_TRANSITION_FORWARD_BACK`, pero sobre objetos diferentes. La secuencia para explotarlo:
+
+1. **Una navegación bloqueada previa** a la URL `http://` objetivo en esa pestaña (por ejemplo con `window.open`). Chrome anota el *failed upgrade*.
+2. Un **iframe con un `history.back()` pendiente**, que deja el *pending entry* del controlador marcado como back/forward.
+3. Una **navegación normal del main frame** a esa misma URL `http://` llega al interceptor durante su búsqueda asíncrona de HSTS. El interceptor ve el *pending entry* back/forward y **se salta la promoción**; el throttle mira la navegación real, ve que no es back/forward y **la deja pasar**.
+
+<mark style="background: #8000E1A6;">Sin promoción no hay redirección fallida, y sin redirección fallida no hay aviso</mark>: la página carga por HTTP en claro, en el puerto 80, y un atacante de red vuelve a poder manipular la respuesta.
+
+La ventana temporal es cómoda: la comprobación del interceptor ocurre tras un *round trip* de Mojo por la consulta HSTS, y la navegación `back` del iframe se mantiene pendiente durante un *round trip* al servidor del atacante (~70 ms). La investigación reporta que **funcionó al primer intento**.
+
+> [!warning]+ Qué hace falta y qué no
+> La precondición es **una página que pueda abrir o controlar un contexto de navegación top-level** (un `window.open`, un popup). No hace falta MitM para provocar la carga en claro — el MitM hace falta después, para aprovecharla. <mark style="background: #FFB8EBA6;">Probado en Chrome 157</mark>. El artículo propone el arreglo (que el interceptor consulte el tipo de transición de su propia navegación, no el *pending entry* del controlador) pero **no afirma que se haya publicado**, así que hay que verificarlo contra la versión del objetivo.
+>
+> Consecuencia práctica para el pentest: **"el navegador fuerza HTTPS" ha dejado de ser una mitigación que se pueda dar por buena** sin comprobar la versión. HSTS con `preload` sigue siendo la defensa que no depende de esta lógica.
 
 # La versión web del stripping: `X-Forwarded-Proto`
 
@@ -137,3 +163,4 @@ El SSL stripping "clásico" es hoy mucho más difícil, pero no ha muerto:
 - [hstspreload.org](https://hstspreload.org/)
 - [bettercap — módulo `arp.spoof`](https://www.bettercap.org/modules/ethernet/spoofers/arp.spoof/) (el envenenamiento ARP; el *hstshijack* es un **caplet** aparte, no este módulo)
 - [RFC 7239 — Forwarded HTTP Extension](https://www.rfc-editor.org/rfc/rfc7239) — la alternativa estándar a las cabeceras `X-Forwarded-*`
+- [PortSwigger Research — Racing past HTTPS-First](https://portswigger.net/research/racing-past-https-first) (Gareth Heyes, 8-dic-2026) — la discrepancia entre el interceptor y el throttle, la secuencia de tres pasos, los ~70 ms de ventana y que Chrome 154 es cuando cambió el valor por defecto. Consultado el 2026-12-21

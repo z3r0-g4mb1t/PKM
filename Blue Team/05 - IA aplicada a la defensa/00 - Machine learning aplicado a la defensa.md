@@ -3,8 +3,8 @@ tags:
   - Blue-Team
   - IA
   - IA/Defensa
-  - Introduccion
   - Tipo/Defensa
+  - Tipo/Introduccion
 Descripción: "Tres modelos, tres problemas defensivos reales y tres tipos de dato distintos"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[05 - Métricas de evaluación de modelos]]"

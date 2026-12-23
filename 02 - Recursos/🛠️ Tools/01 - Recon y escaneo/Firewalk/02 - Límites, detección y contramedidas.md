@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Tipo/Deteccion
 Descripción: "Por qué el firewalking falla contra un perímetro moderno, dónde sigue funcionando muy bien, y cómo lo ve el defensor"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[01 - Implementaciones vivas del firewalking]]"
 Nota siguiente:
 Area: "[[Firewalk.base|Firewalk]]"
@@ -89,5 +89,5 @@ Ordenadas por eficacia real:
 
 > [!info]+ Fuentes
 > - Prerrequisitos y limitaciones declarados en [`firewalk.nse`](https://github.com/nmap/nmap/blob/master/scripts/firewalk.nse) de Nmap.
-> - Detección por comportamiento y umbral en [[08 - Detección de escaneos y evasión moderna]]; MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/).
+> - Detección por comportamiento y umbral en [[11 - Detección y evasión del escaneo]]; MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/).
 > - Doctrina de perímetro y egress filtering en [[00 - El perímetro moderno - firewall, NGFW, IDS-IPS, NDR y WAF]].

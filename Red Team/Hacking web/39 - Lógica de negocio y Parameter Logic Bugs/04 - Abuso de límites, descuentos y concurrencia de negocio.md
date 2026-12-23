@@ -4,9 +4,9 @@ tags:
   - Pentesting/Explotacion
   - Logica-de-Negocio
 Descripción: "Cupones reutilizados o apilados, límites de uso saltados y el canje único convertido en múltiple vía condiciones de carrera: donde la lógica se encuentra con la concurrencia"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-21
 Nota previa: "[[03 - Bugs numéricos, de moneda y de cantidad]]"
-Nota siguiente: "[[05 - Detección y metodología de la lógica de negocio]]"
+Nota siguiente: "[[05 - Lógica de pagos y pasarelas]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
 
@@ -23,6 +23,23 @@ El catálogo de movimientos:
 - **Límites de cuenta** sorteados creando cuentas desechables o cambiando el identificador que el límite usa como clave (email con `+alias`, mayúsculas, puntos en Gmail).
 
 <mark style="background: #FFB86CA6;">La pregunta clave siempre es: ¿cuál es la **clave** del límite y puedo variarla o resetearla?</mark>
+
+## Taxonomía de la clave, y cómo se rompe cada una
+
+Convertir esa pregunta en método es enumerar sobre qué se cuenta el límite y atacar esa dimensión:
+
+| Clave del límite | Cómo se varía |
+| - | - |
+| **Cuenta de usuario** | Registrar cuentas desechables; o la misma cuenta vista como distinta (ver abajo) |
+| **Email** | `+alias`, puntos en Gmail, mayúsculas, dominios equivalentes, Unicode con normalización distinta al comparar y al guardar |
+| **Dirección IP** | Proxy, VPN, `X-Forwarded-For` si el servidor se lo cree, rotación por API Gateway ([[07 - Defensas anti-fuerza-bruta\|fireprox y sucesores]]) |
+| **Sesión / cookie** | Nueva sesión anónima por intento |
+| **Tarjeta de pago** | Otra tarjeta, o la misma tokenizada por otra vía |
+| **Dispositivo / huella** | Limpiar `localStorage`, cambiar el *fingerprint* |
+| **Dominio de la organización** | Un subdominio, o un dominio de correo público ([[07 - Lógica multi-tenant y de organización\|multi-tenant]]) |
+| **El propio recurso** (cupón, bono) | Que no se invalide al usarlo, o que la invalidación no sea atómica |
+
+<mark style="background: #8000E1A6;">El patrón que une a todas: el límite se cuenta sobre algo que el atacante controla o puede multiplicar.</mark> Un límite solo es un límite si su clave es algo escaso y verificado — y casi nada lo es.
 
 # La condición de carrera de negocio
 

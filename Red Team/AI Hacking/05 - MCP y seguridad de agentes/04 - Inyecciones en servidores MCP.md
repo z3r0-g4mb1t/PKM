@@ -106,5 +106,5 @@ Las tres inyecciones anteriores son ejemplos; el servidor MCP puede tener cualqu
 - **Tratar todo argumento como entrada no confiable.** Es el fallo de fondo: asumir que el LLM filtra. No filtra, y además el LLM no es el único que llama. Validación y saneado en cada capacidad.
 - **Consultas parametrizadas** contra SQLi, nunca concatenación. Ver [[09 - Mitigación de SQL Injection|mitigación de SQLi]].
 - **Sin `shell` para ejecutar comandos.** Usar APIs que no invoquen un intérprete (`subprocess` con lista de argumentos, no `shell=True`), y validar contra lista blanca **exacta**, no de prefijo.
-- **Validación de URL** contra SSRF: lista blanca de destinos, bloqueo de rangos privados y de metadatos, y las [[06 - Prevención de SSRF|defensas SSRF]] completas.
+- **Validación de URL** contra SSRF: lista blanca de destinos, bloqueo de rangos privados y de metadatos, y las [[07 - Prevención de SSRF|defensas SSRF]] completas.
 - **Mínimo privilegio del proceso.** El `root` del ejemplo convirtió una inyección en compromiso total. El servidor MCP corre con el mínimo imprescindible y en `sandbox` si ejecuta código.

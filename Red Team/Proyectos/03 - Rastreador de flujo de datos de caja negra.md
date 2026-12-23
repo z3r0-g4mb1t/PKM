@@ -82,7 +82,7 @@ Cuando en un laboratorio con `IDOR` de segundo orden y `SSTI` en un PDF generado
 
 # Conexiones en el vault
 
-La teoría del ataque está en [[06 - Introducción a los ataques de segundo orden]] y sus variantes concretas en [[08 - Second-Order IDOR (blackbox)]], [[09 - Second-Order LFI]] y [[10 - Second-Order Command Injection]]; la contraparte defensiva, en [[11 - Detección, herramientas y prevención de ataques de segundo orden]]. La metodología de caza que enmarca todo esto vive en el bloque de bug bounty del área web.
+La teoría del ataque está en [[00 - Introducción a los ataques de segundo orden]] y sus variantes concretas en [[02 - Second-Order IDOR (blackbox)]], [[03 - Second-Order LFI]] y [[04 - Second-Order Command Injection]]; la contraparte defensiva, en [[05 - Detección, herramientas y prevención de ataques de segundo orden]]. La metodología de caza que enmarca todo esto vive en el bloque de bug bounty del área web.
 
 > [!info]+ Fuentes
 > - Eriksson, Pellegrino & Sabelfeld, [*Black Widow — Blackbox Data-driven Web Scanning*](https://www.cse.chalmers.se/~andrei/bw21.pdf), IEEE S&P 2021 — el modelo de *taint token* entre peticiones y por qué el orden de inyección importa.

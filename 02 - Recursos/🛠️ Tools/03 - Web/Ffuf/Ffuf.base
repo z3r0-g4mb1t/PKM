@@ -1,8 +1,7 @@
 views:
   - type: table
     name: Notas
-    filters:
-      Area == link("Ffuf.base", "Ffuf")
+    filters: Area == link("Ffuf.base", "Ffuf")
     order:
       - file.name
       - Descripción

@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Linux
 Descripción: "ZMap dice qué puertos responden; ZGrab2 negocia el protocolo y guarda la transcripción completa del handshake para analizarla offline"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[01 - Uso de ZMap - probe modules, blocklist y sharding]]"
 Nota siguiente: "[[03 - ZDNS - resolución DNS masiva]]"
 Area: "[[ZMap.base|ZMap]]"
@@ -14,7 +14,9 @@ Area: "[[ZMap.base|ZMap]]"
 
 Su rasgo diferencial frente a cualquier otro *banner grabber* es que **no resume**: guarda la **transcripción completa** del intercambio —todos los mensajes de un handshake TLS, por ejemplo— en JSON, para analizarla después. Eso convierte un escaneo en un dataset, no en una lista.
 
-# Los 31 módulos de protocolo
+# Los módulos de protocolo: 30 documentados, 44 compilados
+
+Aquí hay una trampa documental que conviene resolver antes de usar la herramienta. La tabla del README lista **30 módulos**:
 
 | | | | |
 | --- | --- | --- | --- |
@@ -27,10 +29,31 @@ Su rasgo diferencial frente a cualquier otro *banner grabber* es que **no resume
 | SMB | SMTP | SOCKS5 | SSH |
 | Telnet | TLS | | |
 
-Dos observaciones que valen para pentest real:
+Pero el árbol de código registra **44**. <mark style="background: #FF5582A6;">El README va atrasado respecto a `master`</mark>, y los 14 que faltan no son marginales:
 
-- <mark style="background: #FFB86CA6;">Están los protocolos industriales que Nmap cubre a medias</mark>: **Modbus, DNP3, BACnet, Siemens (S7) y Fox (Tridium Niagara)**. Si te toca un entorno OT/ICS, ZGrab2 identifica dispositivos que un `-sV` etiqueta como genéricos.
+| Módulo no documentado | Qué habla |
+| --- | --- |
+| `rdp` | **Escritorio remoto de Windows** (3389) |
+| `snmp` | SNMP — *community strings* y `sysDescr` |
+| `msrpc` | **Endpoint mapper de Microsoft** (135) |
+| `msmq` | Microsoft Message Queuing |
+| `drda` | DB2 / Informix (protocolo DRDA) |
+| `checkpoint` | Dispositivos Check Point |
+| `codesys2`, `codesysv3` | Runtime CODESYS (PLCs de media industria) |
+| `crimson` | Red Lion Crimson (HMI) |
+| `enip` | **EtherNet/IP** (Rockwell/Allen-Bradley) |
+| `gesrtp` | GE SRTP (PLCs GE Fanuc) |
+| `omronfins` | Omron FINS |
+| `pcworx`, `proconos` | Phoenix Contact PC WORX / ProConOS |
+
+Tres observaciones que valen para pentest real:
+
+- <mark style="background: #FFB86CA6;">La cobertura OT/ICS es la mejor de cualquier escáner libre</mark>, y es justo donde la lista del README engaña más: a los conocidos **Modbus, DNP3, BACnet, Siemens (S7) y Fox (Tridium Niagara)** hay que sumarles EtherNet/IP, CODESYS, Omron FINS, GE SRTP, PC WORX, ProConOS y Crimson. Si te toca un entorno industrial, ZGrab2 identifica familias enteras de PLC que un `-sV` etiqueta como genéricas.
+- **`msrpc` y `rdp` cambian su papel en pentest de Windows**: permiten inventariar a escala dos de los servicios más explotados de un dominio sin montar un escaneo Nmap por host ([[20 - MSRPC y el endpoint mapper]]).
 - **JARM** es un módulo propio: genera la huella JARM del servidor TLS, que sirve para agrupar infraestructura por configuración de pila TLS — la técnica que se usa para cazar servidores C2 y también para agrupar activos de un mismo cliente.
+
+> [!important]+ Cómo saber qué módulos tiene **tu** binario
+> No te fíes de la tabla del README ni de esta nota: `zgrab2 --help` lista los módulos realmente compilados en tu versión, y `zgrab2 <módulo> --help` sus opciones. Es la comprobación de treinta segundos que evita concluir que un protocolo «no está soportado» cuando lo que pasa es que la documentación no lo menciona.
 
 # Invocación
 
@@ -124,8 +147,9 @@ $ jq -r 'select(.data.tls.status=="success")
 > [!important]+ Verifica antes de reportar
 > ZGrab2 reporta lo que el servidor **dijo**, y los servidores mienten (banners falsificados, cabeceras `Server` cambiadas, honeypots que fingen ser cualquier cosa). Un hallazgo de ZGrab2 es una hipótesis; confirmarla es trabajo de [[03 - Enumeración de servicios y versiones|Nmap `-sCV`]] o de interacción manual. En un informe, la diferencia entre «el banner dice X» y «se ha verificado X» es la que separa un hallazgo de un falso positivo.
 
-> [!info]+ Estado
-> **ZGrab2 v1.0.0 (diciembre de 2025)** es su primer *release* estable tras años en pre-release, con commits en julio de 2026. Verificado el 2026-08-04 contra la API de GitHub.
+> [!info]+ Estado (re-verificado 2026-12-22 contra la API de GitHub)
+> **ZGrab2 v1.0.0 (2025-12-04)** es su primer *release* estable tras años en pre-release, y `master` sigue muy activo: último commit **2026-12-21**. Ese desarrollo continuo es exactamente de donde sale el desfase de módulos de arriba.
 
-> [!info]+ Fuente
-> [README de ZGrab2](https://github.com/zmap/zgrab2) — relación con ZMap, tabla de los 31 módulos, sintaxis del CSV de entrada, modo `multiple` con `.ini`, `--trigger` y formato JSON de salida.
+> [!info]+ Fuentes
+> - [README de ZGrab2](https://github.com/zmap/zgrab2), consultado el 2026-12-22 — relación con ZMap (*«ZMap identifica hosts que responden en L4, ZGrab hace los handshakes L7 de seguimiento»*), tabla de **30** módulos, sintaxis del CSV de entrada, modo `multiple` con `.ini`, `--trigger` y formato JSON de salida.
+> - Listado del directorio `modules/` del repositorio vía la API de GitHub (2026-12-22): **44** módulos registrados, de donde sale la tabla de los 14 no documentados.

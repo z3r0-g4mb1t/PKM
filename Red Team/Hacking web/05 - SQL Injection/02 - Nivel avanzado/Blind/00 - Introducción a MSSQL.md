@@ -2,7 +2,6 @@
 tags:
   - Web/Red-Team
   - SQLi
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "MSSQL como motor de referencia del módulo: dialecto T-SQL, stacked queries, servidores vinculados y por qué una SQLi aquí toca el dominio"
 Fecha de actualización: 2026-12-10

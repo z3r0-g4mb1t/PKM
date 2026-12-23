@@ -5,7 +5,7 @@ tags:
   - Logica-de-Negocio
   - Tipo/Introduccion
 Descripción: "Por qué los bugs de lógica de negocio son invisibles para los escáneres y cómo pensarlos como violación de invariantes que el desarrollador dio por sentadas"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-21
 Nota previa: ""
 Nota siguiente: "[[01 - Parameter tampering y mass assignment]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
@@ -31,7 +31,7 @@ Un escáner busca **patrones**: un `'` que rompe una consulta, un `<script>` que
 
 # Taxonomía operativa (lo que desarrolla este sub-tema)
 
-Agrupo los bugs de lógica en cinco familias, que son el índice de las notas siguientes:
+Agrupo los bugs de lógica en **siete familias**, que son el índice de las notas siguientes. Las cuatro primeras son las clásicas, que se dan en cualquier aplicación; las tres siguientes son las que concentran el dinero en los objetivos de 2026 —comercio electrónico y SaaS B2B— y las que el material de formación no cubre, porque los cursos enseñan aplicaciones de un solo usuario y sin pasarela de pago:
 
 | Familia | Invariante que se viola | Nota |
 | - | - | - |
@@ -39,12 +39,15 @@ Agrupo los bugs de lógica en cinco familias, que son el índice de las notas si
 | **Flujo y máquina de estados** | "los pasos ocurren en orden" | [[02 - Fallos de flujo y máquina de estados\|02]] |
 | **Numéricos, moneda y cantidad** | "los números tienen el rango/signo esperado" | [[03 - Bugs numéricos, de moneda y de cantidad\|03]] |
 | **Límites, descuentos y concurrencia** | "este recurso se consume una vez" | [[04 - Abuso de límites, descuentos y concurrencia de negocio\|04]] |
+| **Pagos y pasarelas** | "si el pedido está pagado, el dinero llegó" | [[05 - Lógica de pagos y pasarelas\|05]] |
+| **Idempotencia y reintentos** | "esta petición se procesa una sola vez" | [[06 - Idempotencia, reintentos y webhooks\|06]] |
+| **Multi-tenant y organización** | "cada cliente sólo ve y toca lo suyo" | [[07 - Lógica multi-tenant y de organización\|07]] |
 
 El [[11 - Encadenamiento de IDOR|control de acceso roto]] (IDOR, privilege escalation) es pariente cercano —también es "lógica"— pero tiene sub-tema propio; aquí nos centramos en las reglas de **negocio y parámetros**, no en la autorización por objeto.
 
 # Metodología de caza en una frase
 
-<mark style="background: #FF5582A6;">Mapea el flujo que el negocio *quiere* que sigas, y luego hazlo mal **a propósito**</mark>: salta pasos, repite acciones, manda valores imposibles (negativos, cero, enormes, del tipo equivocado), cambia campos que la interfaz no deja cambiar, y reordena las peticiones. Cada vez que el servidor **acepta** algo que un usuario honesto no podría provocar, tienes un candidato. El detalle de la metodología va en [[05 - Detección y metodología de la lógica de negocio|la nota de detección]].
+<mark style="background: #FF5582A6;">Mapea el flujo que el negocio *quiere* que sigas, y luego hazlo mal **a propósito**</mark>: salta pasos, repite acciones, manda valores imposibles (negativos, cero, enormes, del tipo equivocado), cambia campos que la interfaz no deja cambiar, y reordena las peticiones. Cada vez que el servidor **acepta** algo que un usuario honesto no podría provocar, tienes un candidato. El detalle de la metodología va en [[08 - Detección y metodología de la lógica de negocio|la nota de detección]].
 
 > [!important]+ Impacto y por qué paga
 > Los logic bugs suelen tener **impacto directo en dinero o en datos**: comprar gratis, generar saldo, saltar el pago, acceder a funciones de pago sin pagar, o tomar cuentas encadenando con otros bugs. En bug bounty están entre los mejor pagados porque son **específicos del objetivo** (no se parchean con una regla de WAF genérica) y porque demuestran impacto de negocio tangible, que es lo que mueve a un triager a subir la severidad.

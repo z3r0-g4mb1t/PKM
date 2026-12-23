@@ -50,7 +50,7 @@ Y por encima está el **NDR** (Darktrace, Vectra, ExtraHop y similares), que <ma
 
 Un objetivo en AWS/Azure/GCP genera **logs de flujo** de cada conexión por defecto. No hace falta un IDS: los metadatos ya están ahí, retenidos y consultables después del hecho. Es una diferencia importante respecto a un IDS clásico — <mark style="background: #FF5582A6;">aunque nadie mire en el momento, la evidencia queda</mark> y aparece cuando el cliente investigue.
 
-El matiz de AWS GuardDuty ya está desarrollado en [[08 - Detección de escaneos y evasión moderna]]: el hallazgo de sondeo externo **exige que tu IP figure como escáner conocido**, lo que convierte la reputación de tu infraestructura en un activo operativo ([[06 - Rotación de origen e infraestructura sacrificable]]).
+El matiz de AWS GuardDuty ya está desarrollado en [[11 - Detección y evasión del escaneo]]: el hallazgo de sondeo externo **exige que tu IP figure como escáner conocido**, lo que convierte la reputación de tu infraestructura en un activo operativo ([[06 - Rotación de origen e infraestructura sacrificable]]).
 
 # Qué funciona y qué no, resumido
 
@@ -89,4 +89,4 @@ El matiz de AWS GuardDuty ya está desarrollado en [[08 - Detección de escaneos
 > Todo lo de este bloque se hace **dentro de un scope autorizado por escrito**. Sondear el perímetro de una organización sin autorización encaja en el **art. 197 bis CP** (acceso o mantenimiento en sistemas ajenos vulnerando medidas de seguridad), y la evasión de controles agrava la lectura, porque acredita intención. En bug bounty, muchos programas prohíben explícitamente las técnicas de evasión ([[01 - Reglas, legalidad y conducta]]). Y hay un matiz de encargo: si el cliente contrata un test **no evasivo**, evadir sin permiso rompe el contrato aunque técnicamente puedas ([[12 - Niveles de evasividad y testing dirigido por amenazas (TLPT)]]).
 
 > [!info]+ Fuentes
-> Base defensiva en [[08 - Detección de escaneos y evasión moderna]] (Suricata/Zeek, flow logs, GuardDuty) y MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/) · *Network Service Discovery*. Las herramientas concretas y sus flags viven en sus notas de [[Tools.base|Tools]]; aquí solo se aplican.
+> Base defensiva en [[11 - Detección y evasión del escaneo]] (Suricata/Zeek, flow logs, GuardDuty) y MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/) · *Network Service Discovery*. Las herramientas concretas y sus flags viven en sus notas de [[Tools.base|Tools]]; aquí solo se aplican.

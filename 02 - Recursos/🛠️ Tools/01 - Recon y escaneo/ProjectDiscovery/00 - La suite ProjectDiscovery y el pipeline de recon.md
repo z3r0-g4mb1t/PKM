@@ -5,7 +5,7 @@ tags:
   - Recon
   - Tipo/Introduccion
 Descripción: "Diez binarios que hablan el mismo idioma por tuberías: el estándar de facto del recon en bug bounty y en attack surface management"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa:
 Nota siguiente: "[[01 - subfinder - enumeración pasiva de subdominios]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -26,7 +26,7 @@ $ subfinder -d objetivo.com -all -silent \
 
 Leído de arriba abajo, cada paso reduce y enriquece:
 
-```
+```text
  subfinder   ── nombres candidatos (pasivo, no toca al objetivo)
      ↓
  alterx      ── permutaciones sobre esos nombres
@@ -36,7 +36,7 @@ Leído de arriba abajo, cada paso reduce y enriquece:
  asnmap      ── ¿qué rangos IP son suyos de verdad?
  cdncheck    ── ¿cuáles están detrás de CDN/WAF?
      ↓
- naabu       ── ¿qué puertos tienen abiertos?
+ naabu       ── ¿qué puertos tienen abiertos? (y con -sV, qué servicio)
      ↓
  httpx       ── ¿qué hay en cada puerto? (status, título, tecnología)
  tlsx        ── ¿qué dicen los certificados? (→ realimenta a dnsx)
@@ -54,7 +54,7 @@ Leído de arriba abajo, cada paso reduce y enriquece:
 | `subfinder` | Subdominios pasivos | [[01 - subfinder - enumeración pasiva de subdominios]] |
 | `alterx` + `dnsx` | Permutación y resolución | [[02 - alterx y dnsx - permutación y resolución masiva]] |
 | `asnmap` + `cdncheck` | Superficie por ASN, detección de CDN | [[03 - asnmap y cdncheck - superficie por ASN y detección de CDN]] |
-| `naabu` | Puertos | [[04 - naabu - descubrimiento de puertos]] |
+| `naabu` | Puertos, UDP y versiones | [[04 - naabu - descubrimiento de puertos]] |
 | `httpx` | Sondeo HTTP | [[05 - httpx - sondeo y fingerprinting HTTP a escala]] |
 | `tlsx` | Inteligencia TLS | [[06 - tlsx - inteligencia desde TLS]] |
 | `uncover` | Recon pasivo por buscadores | [[07 - uncover - recon pasivo vía motores de búsqueda]] |
@@ -106,8 +106,26 @@ La suite es **muy** fácil de usar y por eso es fácil pasarse de la raya:
 - **Los valores por defecto son agresivos** para lo que espera un programa de bug bounty: `httpx` sale a **150 req/s** y `naabu` a **1.000 paquetes/s**. Ver [[10 - Evasión, rate-limiting y detección de la suite]].
 - **`subfinder` puede sacar hosts fuera de scope.** Un `-d empresa.com` devuelve subdominios que pueden pertenecer a terceros (SaaS, proveedores). Filtrar contra el scope **antes** de la primera fase activa no es opcional ([[00 - Programas de bug bounty y scope]]).
 
-> [!info]+ Estado del ecosistema (verificado 2026-08-04 contra la API de GitHub)
-> Es el conjunto de herramientas ofensivas más activo que existe hoy: `nuclei` v3.11.0, `httpx` v1.10.0, `subfinder` v2.14.0, `naabu` v2.6.1, `dnsx` v1.3.0, `tlsx` v1.3.0, `cdncheck` v1.2.47, `katana` v1.6.1 — todos con *releases* en 2026 y commits de esta misma semana. Frente a masscan (último *release* etiquetado: enero de 2021), la diferencia de mantenimiento es abismal.
+> [!info]+ Estado del ecosistema (verificado 2026-12-22 contra la API de GitHub)
+> El conjunto de herramientas ofensivas más activo que existe hoy — pero **no de forma uniforme**, y conviene saber cuál es cuál:
+>
+> | Herramienta | Release | Fecha |
+> | - | - | - |
+> | `httpx` | v1.13.1 | 2026-12-07 |
+> | `katana` | v1.9.0 | 2026-12-02 |
+> | `naabu` | v2.8.0 | 2026-12-02 |
+> | `tlsx` | v1.5.0 | 2026-11-18 |
+> | `cdncheck` | v1.4.0 | 2026-11-01 |
+> | `asnmap` | v1.2.0 | 2026-10-26 |
+> | `subfinder` | v2.17.0 | 2026-10-08 |
+> | `interactsh` | v1.4.1 | 2026-09-30 |
+> | `dnsx` | v1.3.1 | 2026-08-31 |
+> | `nuclei` | v3.11.1 | 2026-08-08 |
+> | `uncover` | v1.2.1 | 2026-05-20 |
+> | `alterx` | v0.1.0 | **2025-12-11** |
+> | `notify` | v1.0.7 | **2024-11-01** |
+>
+> Frente a masscan (último *release* etiquetado: enero de 2021) la diferencia de mantenimiento es abismal. Pero <mark style="background: #FF5582A6;">`alterx` y `notify` llevan más de un año y más de dos sin release respectivamente</mark>: son las dos piezas del pipeline sobre las que no conviene construir automatización crítica sin plan B.
 
 > [!info]+ Fuente
 > READMEs oficiales de cada herramienta en [github.com/projectdiscovery](https://github.com/projectdiscovery) y la [documentación de la suite](https://docs.projectdiscovery.io/).

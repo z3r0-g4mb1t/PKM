@@ -3,10 +3,9 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Proxies
-  - Introduccion
   - Tipo/Introduccion
-Descripción: "Un web proxy es una herramienta que se sitúa entre el navegador (o app móvil) y el servidor back-end para capturar, ver y manipular todo el tráfico web que pasa entre ambos — un…"
-Fecha de actualización: 2026-11-08
+Descripción: "Qué aporta un proxy de interceptación frente a un sniffer de red, y cómo se reparten el terreno Burp, ZAP, Caido y mitmproxy en 2026"
+Fecha de actualización: 2026-12-21
 Nota previa:
 Nota siguiente: "[[01 - Instalación y configuración del proxy]]"
 Area: "[[Proxies web.base|Proxies web]]"
@@ -30,26 +29,26 @@ Capturar y reenviar peticiones es lo primario, pero un proxy moderno hace mucho 
 
 HTB enseña Burp y ZAP. El profesional actual conviene que conozca las cuatro:
 
-| Herramienta | Modelo | Fuerte en |
-| - | - | - |
-| <mark style="background: #FFB86CA6;">**Burp Suite**</mark> (PortSwigger) | Community gratis · Pro de pago | El **estándar de la industria**; ecosistema de extensiones, scanner, Intruder |
-| **OWASP ZAP** | Libre y open-source | Automatización/CI-CD, sin throttling, headless |
-| **Caido** | Freemium (Rust) | UX moderna, proyectos grandes; en auge en bug bounty |
-| **mitmproxy** | Libre, CLI/TUI | Scripting en Python, tráfico móvil y no-navegador |
+| **Herramienta**           | **Modelo**                     | **Fuerte en**                                                                 |
+| ------------------------- | ------------------------------ | ----------------------------------------------------------------------------- |
+| *Burp Suite*(PortSwigger) | Community gratis · Pro de pago | El **estándar de la industria**; ecosistema de extensiones, scanner, Intruder |
+| *OWASP ZAP*               | Libre y open-source            | Automatización/CI-CD, sin throttling, headless                                |
+| *Caido*                   | Freemium (Rust)                | UX moderna, proyectos grandes; en auge en bug bounty                          |
+| *mitmproxy*               | Libre, CLI/TUI                 | Scripting en Python, tráfico móvil y no-navegador                             |
 
-<mark style="background: #8000E1A6;">`Burp Suite` es la herramienta principal y el resto del módulo gira en torno a ella</mark>, con `ZAP` como alternativa libre en paralelo (nacido en OWASP; en **2023** su equipo lo trasladó al *Software Security Project* de la Linux Foundation, y en **2024** se incorporó a Checkmarx —de ahí "ZAP by Checkmarx"—). Pero `Caido` y `mitmproxy` ganan terreno y los cubre [[13 - Flujo profesional y alternativas modernas|la nota de flujo profesional]].
+`Burp Suite` es la herramienta principal y el resto del módulo gira en torno a ella, con `ZAP` como alternativa libre en paralelo (nacido en OWASP; en **2023** su equipo lo trasladó al *Software Security Project* de la Linux Foundation, y en **2024** se incorporó a Checkmarx —de ahí "ZAP by Checkmarx"—). Pero `Caido` y `mitmproxy` ganan terreno y los cubre [[13 - Flujo profesional y alternativas modernas|la nota de flujo profesional]].
 
 # Burp: Community vs. Professional
 
 La distinción que define tu día a día:
 
-| Feature | Community (gratis) | Professional (~$499/año) |
-| - | - | - |
-| Proxy, Repeater, Decoder | ✅ | ✅ |
-| Intruder | ✅ pero **con throttling** | ✅ a velocidad completa |
-| Active Scanner | ❌ | ✅ |
-| BApp Store (extensiones) | Limitado | ✅ completo |
-| Guardar proyecto en disco | ❌ (solo temporal) | ✅ |
+| **Feature**                   | **Community (gratis)**        | **Professional (suscripción por usuario/año)** |
+| ------------------------- | ------------------------- | ------------------------------------------ |
+| Proxy, Repeater, Decoder  | ✅                         | ✅                                          |
+| Intruder                  | ✅ pero **con throttling** | ✅ a velocidad completa                     |
+| Active Scanner            | ❌                         | ✅                                          |
+| BApp Store (extensiones)  | Limitado                  | ✅ completo                                 |
+| Guardar proyecto en disco | ❌ (solo temporal)         | ✅                                          |
 
 <mark style="background: #FFB8EBA6;">La Community basta para aprender y para mucho trabajo manual</mark>, pero el throttling del Intruder y la ausencia de scanner activo empujan a Pro en engagements reales. ZAP cubre ese hueco gratis (sin throttling, scanner incluido), a cambio de una UX menos pulida.
 

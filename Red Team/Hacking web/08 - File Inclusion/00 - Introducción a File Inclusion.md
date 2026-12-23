@@ -1,7 +1,6 @@
 ---
 tags:
   - Web/Red-Team
-  - Introduccion
   - File-Inclusion
   - Tipo/Introduccion
 Descripción: "Puerta de entrada al sub-tema: qué distingue path traversal de LFI y de RFI, y por qué el factor decisivo es si la función ejecuta o solo lee"

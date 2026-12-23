@@ -4,7 +4,7 @@ tags:
   - Recon
   - DNS
 Descripción: "La única pieza del pipeline que no manda un solo paquete al objetivo: subdominios extraídos de fuentes que ya los tenían indexados"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa: "[[00 - La suite ProjectDiscovery y el pipeline de recon]]"
 Nota siguiente: "[[02 - alterx y dnsx - permutación y resolución masiva]]"
 Area: "[[ProjectDiscovery.base|ProjectDiscovery]]"
@@ -104,4 +104,4 @@ $ subfinder -d objetivo.com -all -cs -oJ -o subs.jsonl
 > <mark style="background: #FFB8EBA6;">`subfinder` devuelve todo lo que encuentra bajo el dominio, incluidos hosts de terceros</mark>: SaaS con CNAME, CDNs, proveedores de correo. Lanzar `naabu`/`httpx` contra esa lista en bruto significa escanear infraestructura de otras empresas — fuera de scope y potencialmente ilegal. El filtrado (`-m`, `grep -f scope.txt`, o [[03 - asnmap y cdncheck - superficie por ASN y detección de CDN|`asnmap`/`cdncheck`]]) va **antes** de la primera herramienta activa, siempre.
 
 > [!info]+ Fuente
-> [README de subfinder](https://github.com/projectdiscovery/subfinder) — filosofía pasiva, flags de fuente/filtro/rate-limit, rutas de `config.yaml` y `provider-config.yaml`, defaults (`-timeout 30`, `-max-time 10`, `-t 10`). Complementa la técnica de [[05 - Enumeración de subdominios]] y [[07 - Certificate Transparency logs]].
+> [README de subfinder](https://github.com/projectdiscovery/subfinder), re-verificado el **2026-12-22** contra `main` (v2.17.0, 2026-10-08) — filosofía pasiva, flags de fuente/filtro/rate-limit, rutas de `config.yaml` y `provider-config.yaml`, y defaults verbatim: `-timeout 30` (*«seconds to wait before timing out»*), `-max-time 10` (*«minutes to wait for enumeration results»*), `-t 10` (*«number of concurrent goroutines for resolving (-active only)»*, de ahí que solo aplique al modo activo). Complementa la técnica de [[05 - Enumeración de subdominios]] y [[07 - Certificate Transparency logs]].

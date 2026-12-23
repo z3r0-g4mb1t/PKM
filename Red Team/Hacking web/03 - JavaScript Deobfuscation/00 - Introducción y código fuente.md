@@ -3,7 +3,6 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - JavaScript
-  - Introduccion
   - Tipo/Introduccion
 Descripción: "La desofuscación de código es la habilidad de revertir código deliberadamente vuelto ilegible para entender qué hace"
 Fecha de actualización: 2026-06-02

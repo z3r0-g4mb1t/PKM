@@ -5,7 +5,7 @@ tags:
   - Linux
   - Tipo/Introduccion
 Descripción: "Los 65k puertos de un host en segundos y el relevo automático a Nmap — pero hace connect completo, no SYN, y eso lo cambia todo"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-22
 Nota previa:
 Nota siguiente: "[[01 - Configuración, rendimiento y Scripting Engine]]"
 Area: "[[RustScan.base|RustScan]]"
@@ -37,7 +37,7 @@ Consecuencias, en orden de importancia:
 
 | | Implicación |
 | --- | --- |
-| **No necesita `root`** | Es la única de estas herramientas que corre como usuario normal. Muy cómodo. |
+| **No necesita `root`** | Único escáner **de paquetes** del arsenal que no los pide (`naabu -s connect` también, y [[00 - Smap - escaneo pasivo con datos de Shodan\|Smap]] no manda nada). Muy cómodo. |
 | <mark style="background: #FF5582A6;">**Completa el handshake en cada puerto abierto**</mark> | Es el escaneo **más ruidoso que existe**. Cada acierto deja registro en la aplicación, no solo en el IDS. |
 | **Respeta el firewall local y el enrutado** | Sale por donde diría el sistema; no hay sorpresas de interfaz. |
 | **Sujeto a los límites del SO** | De ahí el problema del `ulimit` de [[01 - Configuración, rendimiento y Scripting Engine]]. |
@@ -55,14 +55,14 @@ $ rustscan -a 10.129.2.28 --range 1-65535 -- -sCV -oA objetivo
 
 ```shell-session
 $ rustscan -a 10.129.2.28 -- -A -sC -T4
-$ rustscan -a objetivos.txt --top -- -sV --script vuln
+$ rustscan -a objetivos.txt --top -- -sV --script vuln    # ojo: --top ≠ top-1000
 $ rustscan -a 10.129.0.0/24 -g                    # solo puertos, sin Nmap
 ```
 
 Es el mismo reparto de trabajo de [[03 - Salidas y pipeline hacia Nmap|masscan → Nmap]], empaquetado en un solo comando. `-g/--greppable` corta la parte de Nmap y escupe solo los puertos, para encadenar a mano.
 
 > [!important]+ Qué escaneo lanza Nmap después
-> RustScan invoca a Nmap con los puertos que encontró. Si no le pasas nada tras `--`, Nmap corre con sus opciones por defecto. <mark style="background: #FFB8EBA6;">Y ojo: ese Nmap **sí** hará `-sS` si tienes privilegios</mark>, así que el escaneo acaba siendo connect (RustScan) + SYN (Nmap) sobre los mismos puertos — el objetivo ve las dos cosas.
+> RustScan no se limita a pasarle los puertos: **añade siempre `-Pn -vvv -p $PORTS`** a la invocación, según documenta el propio `src/input.rs`. `-Pn` tiene sentido (RustScan ya sabe que el host responde), pero conviene saber que está ahí antes de interpretar la salida. <mark style="background: #FFB8EBA6;">Y ese Nmap **sí** hará `-sS` si tienes privilegios</mark>, así que el escaneo acaba siendo connect (RustScan) + SYN (Nmap) sobre los mismos puertos — el objetivo ve las dos cosas.
 
 # Adaptive Learning
 
@@ -77,16 +77,19 @@ Es útil y también es la razón de que <mark style="background: #FFB8EBA6;">el 
 | Un host, todos los puertos, con permiso y sin sigilo | **Sí** — es su mejor caso |
 | Laboratorio, CTF, máquina de HTB | **Sí**, es lo más cómodo que hay |
 | Rango grande (`/16`, `/8`) | No — [[00 - Introducción a masscan y el escaneo stateless\|masscan]] o [[00 - Introducción a ZMap y el escaneo a escala de Internet\|ZMap]] |
-| Sin privilegios de `root` | **Sí**, es el único que no los pide |
+| Sin privilegios de `root` | **Sí** — con `naabu -s connect` como alternativa dentro del pipeline |
 | Fase sigilosa de un engagement | **No.** Connect completo en cada puerto abierto |
 | Red con pérdidas o latencia alta | Con cuidado: sube `--timeout` y `--tries` o dará falsos negativos |
 
 > [!warning]+ Fiabilidad en redes malas
 > RustScan es conocido por dar **falsos negativos en redes inestables** — un timeout de 1.500 ms por defecto es corto para una VPN mala o un objetivo al otro lado del mundo. El escáner asume cerrado lo que no contesta a tiempo. Si el resultado te parece sospechosamente escueto, sube `-t` y `--tries` antes de concluir nada; y confirma siempre con Nmap, que aguanta mucho mejor la pérdida de paquetes ([[05 - Rendimiento y timing]]).
 
-> [!info]+ Estado del proyecto (verificado 2026-08-04)
-> **v2.4.1 (febrero de 2025)**, con commits en julio de 2026 y ~20.000 estrellas. Vivo, aunque el ritmo de *releases* es lento. El repositorio oficial es **`bee-san/RustScan`**.
+> [!info]+ Estado del proyecto (re-verificado 2026-12-22 contra la API de GitHub)
+> Último *release* **2.4.1 (2025-02-23, sin prefijo `v` en la etiqueta)**, pero `master` está muy vivo: el último commit es del **2026-12-22**, el mismo día de esta verificación, y ~20.000 estrellas. <mark style="background: #FFB8EBA6;">El desfase importa</mark>: `--proxy`, `--interval`, `--stop-after` y `--closed` están en el código y no necesariamente en el binario que instalaste con el *release* o con el paquete de tu distro ([[01 - Configuración, rendimiento y Scripting Engine]]). El repositorio oficial es **`bee-san/RustScan`**.
 
 > [!info]+ Fuentes
 > - [Repositorio de RustScan](https://github.com/bee-san/RustScan) — README (velocidad, Adaptive Learning, Scripting Engine, pipeline con Nmap).
 > - Código fuente `src/scanner/mod.rs` — `TcpStream::connect()` con timeout y `shutdown(Shutdown::Both)`: la prueba de que es un *connect scan* y no un SYN scan.
+
+> [!info]+ Un host, no un rango
+> RustScan brilla en un objetivo concreto y se degrada en redes con pérdida, porque no reintenta. Cuándo compensa frente a `nmap -sCV` directo o a un `masscan` previo, en [[12 - Arsenal de descubrimiento y escaneo]]; los estados de puerto que vas a interpretar, en [[03 - Estados de puerto y mecánica del escaneo TCP]].

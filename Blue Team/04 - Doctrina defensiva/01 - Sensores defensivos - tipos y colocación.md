@@ -1,8 +1,8 @@
 ---
 tags:
   - Blue-Team
-  - Deteccion
   - Escaneo/Redes
+  - Tipo/Deteccion
 Descripción: "Qué tipos de sensor existen, por qué colocarlos solo en el egress es un error y cómo detectar sin descifrar en la era de TLS 1.3 y ECH"
 Fecha de actualización: 2026-08-03
 Nota previa: "[[00 - Threat modeling, STRIDE y el concepto de guarding]]"
