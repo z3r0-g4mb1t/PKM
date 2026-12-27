@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Examen
 Descripción: "Cómo hacer simulacros realistas y medir con objetividad si ya estás listo para reservar el examen"
 Fecha de actualización: 2026-08-03

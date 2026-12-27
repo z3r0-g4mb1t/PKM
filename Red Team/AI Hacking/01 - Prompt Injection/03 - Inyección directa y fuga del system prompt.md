@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "La inyección directa es la que ocurre cuando el atacante controla el user prompt sin intermediarios"

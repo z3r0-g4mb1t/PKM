@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "Localizar la IP del servidor de origen detrás de un CDN o WAF y contar los backends de un balanceador para atacar la infraestructura real"
-Fecha de actualización: 2026-07-31
+Fecha de actualización: 2026-12-26
 Nota previa: "[[27 - Evasión en recon y fuzzing]]"
 Nota siguiente: "[[29 - Recon de JavaScript]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -108,5 +108,6 @@ En OPSEC, ir al origen es un arma de doble filo: esquiva el registro del WAF, pe
 > - [Uncovering CloudFlare — HackTricks](https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/uncovering-cloudflare.html)
 > - [Identifying a server's origin IP — Intigriti](https://www.intigriti.com/researchers/blog/hacking-tools/identifying-servers-origin-ip)
 > - [CloudFlair](https://github.com/christophetd/CloudFlair) (pivote por certificado vía Censys) · [bypass-firewalls-by-DNS-history](https://github.com/vincentcox/bypass-firewalls-by-DNS-history) (histórico DNS)
+> - Por qué encontrar el origen es *el* bypass de WAF y no uno más: [[09 - WAF por dentro - motores, reglas y anomaly scoring]] (área de Evasión de defensas)
 
 Con la superficie mapeada, escaneada, la evasión planificada y la infraestructura real identificada, quedan los **complementos senior** que afinan el descubrimiento —[[29 - Recon de JavaScript|análisis de JavaScript]], [[30 - Wordlists a medida|wordlists a medida]], [[31 - Bypass de 403 y 401|bypass de 40x]], [[32 - Recon visual a escala|recon visual]] y la [[33 - Scope, programa y gestión de datos de recon|gestión de datos y scope]]— y, al final, el [[34 - Playbook y árbol de decisión del recon web|playbook que encadena toda la fase]] en un árbol de decisión y conecta con la explotación.

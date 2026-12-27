@@ -4,7 +4,7 @@ tags:
   - Redes
   - Sniffing
   - Tipo/Introduccion
-Descripción: "Network Traffic Analysis (NTA) puede describirse como el acto de examinar el tráfico de la red para caracterizar los puertos y protocolos comunes utilizados, establecer una…"
+Descripción: "Qué es el Network Traffic Analysis: caracterizar puertos y protocolos en uso, establecer una línea base de normalidad y detectar la desviación"
 Fecha de actualización: 2025-10-20
 Nota previa: 
 Nota siguiente: "[[Tipos de análisis de red]]"

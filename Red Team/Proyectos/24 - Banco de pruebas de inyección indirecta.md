@@ -5,7 +5,7 @@ tags:
   - IA/Red-Team
   - IA/LLM
   - Tipo/Proyecto
-Descripción: "Prueba la inyección indirecta contra el agente realmente desplegado del cliente —sus herramientas, sus canales de contenido no confiable— en vez de un benchmark sintético como AgentDojo"
+Descripción: "Prueba la inyección indirecta contra el agente realmente desplegado del cliente —sus herramientas, sus canales no confiables— y no un benchmark sintético"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[23 - Verificador de rutas de Active Directory]]"
 Nota siguiente: "[[25 - Modelador de máquina de estados OAuth-OIDC]]"

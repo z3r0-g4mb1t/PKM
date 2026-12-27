@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Compilacion
 Descripción: "El comando go es todo el toolchain en un solo binario: compilador, gestor de dependencias, formateador, tester y analizador"

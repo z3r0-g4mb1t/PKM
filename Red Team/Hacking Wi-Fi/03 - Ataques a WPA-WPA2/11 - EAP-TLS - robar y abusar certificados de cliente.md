@@ -64,7 +64,7 @@ $ certipy find -u 'jdorian@corp.local' -p '...' -dc-ip 10.10.10.10 -vulnerable -
 $ certipy req -u 'jdorian@corp.local' -p '...' -ca 'CORP-CA' -template 'WiFiUser'
 ```
 
-<mark style="background: #FF5582A6;">Un ESC1 clásico —plantilla con `ENROLLEE_SUPPLIES_SUBJECT` y EKU de autenticación de cliente— da acceso Wi-Fi a cualquier usuario del dominio, suplantando a quien se quiera</mark>. El catálogo completo de escaladas está en [[39 - Escalada por plantillas (ESC1-ESC4)]] y [[41 - Mapeo débil y ESCs modernos (ESC9-ESC16)]]; lo que aporta esta nota es el enlace: la red inalámbrica es **un consumidor más** de la PKI del dominio, y hereda todos sus fallos.
+<mark style="background: #FF5582A6;">Un ESC1 clásico —plantilla con `ENROLLEE_SUPPLIES_SUBJECT` y EKU de autenticación de cliente— da acceso Wi-Fi a cualquier usuario del dominio, suplantando a quien se quiera</mark>. El catálogo completo de escaladas está en [[41 - Escalada por plantillas (ESC1-ESC4)]] y [[43 - Mapeo débil y ESCs modernos (ESC9-ESC17)]]; lo que aporta esta nota es el enlace: la red inalámbrica es **un consumidor más** de la PKI del dominio, y hereda todos sus fallos.
 
 El recíproco también vale, y es el que convierte un hallazgo Wi-Fi en un hallazgo crítico: si el certificado robado del host tiene además EKU de *Smart Card Logon* o de *Client Authentication* aceptada por `PKINIT`, <mark style="background: #FFB86CA6;">ese mismo fichero autentica contra Kerberos</mark>, no sólo contra el Wi-Fi. Un `.pfx` sacado de un portátil puede ser, literalmente, la cuenta de dominio:
 

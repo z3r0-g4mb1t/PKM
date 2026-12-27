@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Web
   - Fuzzing
   - Tipo/Introduccion

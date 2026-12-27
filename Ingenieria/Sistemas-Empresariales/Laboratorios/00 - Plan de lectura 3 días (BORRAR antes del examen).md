@@ -1,6 +1,5 @@
 ---
 tags:
-  - SIE
   - SIE/Temporal
 Fecha de actualización: 2026-05-31
 Nota previa: ""

@@ -3,6 +3,7 @@ tags:
   - Wi-Fi/Operativa
   - Pentesting/Reporting
   - Tipo/Introduccion
+  - Tipo/Playbook
 Descripción: "Las cinco fases de una auditoría Wi-Fi, qué se entrega en cada una y las decisiones de alcance que hay que cerrar antes de encender una radio"
 Fecha de actualización: 2026-12-16
 Nota previa: 

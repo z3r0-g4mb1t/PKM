@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Post-Explotacion
 Descripción: "Donde Hashcat despliega su potencia es en los ataques dirigidos: máscaras que explotan la estructura de las contraseñas y reglas que mutan wordlists a velocidad de GPU"
 Fecha de actualización: 2026-08-04

@@ -2,7 +2,6 @@
 tags:
   - IA/Defensa
   - IA/Agentes
-  - IA
   - Tipo/Defensa
 Descripción: "La memoria es el único sitio donde un atacante escribe y el sistema lo relee como verdad propia: política de escritura, TTL y procedencia que la compresión no borre"
 Fecha de actualización: 2026-12-09

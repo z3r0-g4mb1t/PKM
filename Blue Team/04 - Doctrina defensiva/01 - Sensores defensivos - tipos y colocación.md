@@ -30,6 +30,8 @@ Lo estándar es colocar los sensores "lo más arriba posible" —en el `egress`,
 
 # Mejores sensores, inspirados en los scouts
 
+*(Cómo se opera concretamente un IDS o un IPS sobre esos sensores —qué se bloquea y qué solo se alerta, cómo medir si el sensor ve de verdad lo que crees, y qué hacer con una alerta— está en [[IDS-IPS]].)*
+
 *Cyberjutsu* propone trasladar la lógica de los exploradores ninja:
 
 1. **Modela la red y sus rutas de ataque** antes de colocar nada: dónde entra y sale la información, qué inspecciona cada sensor, dónde hay huecos.

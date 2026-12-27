@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - IA/Multimodal
   - IA/Adversarial

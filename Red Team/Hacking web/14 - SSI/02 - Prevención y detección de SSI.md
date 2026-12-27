@@ -4,7 +4,7 @@ tags:
   - Seguridad/Prevencion-Vulnerabilidad
   - Server-Side/SSI
   - Tipo/Defensa
-Descripción: "La SSI Injection se previene como cualquier inyección —no dejar que el input del usuario forme directivas— más una capa de configuración del servidor que acota dónde y qué se…"
+Descripción: "Prevenir la SSI injection: no dejar que el input forme directivas, más la configuración del servidor que acota dónde y qué se interpreta"
 Fecha de actualización: 2026-12-21
 Nota previa: "[[01 - Explotación de SSI - oráculos, exec e include]]"
 Nota siguiente: ""

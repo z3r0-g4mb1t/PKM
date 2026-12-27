@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - XSS
 Descripción: "Los frameworks escapan por defecto, así que el XSS vive en sus escotillas, en los esquemas de URL, en el estado serializado del SSR y en la inyección de plantillas"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-24
 Nota previa: "[[09 - Prototype Pollution hacia XSS]]"
 Nota siguiente: "[[11 - HTML Injection, Content Spoofing y Dangling Markup]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
@@ -53,6 +53,15 @@ javascript:alert(document.domain)
 javascript&colon;alert(1)
 data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==
 ```
+
+> [!danger]+ `CVE-2026-154810` — el `href` que ejecuta **sin clic**, por prefetch del router
+> [`GHSA-v7pf-f7p7-pj9g`](https://github.com/advisories/GHSA-v7pf-f7p7-pj9g), **medium**, CWE-79, publicado el 2026-12-15. Afecta a Next.js `>= 16.0.0, <= 16.5.1` (parche **16.5.2**) y `>= 15.2.1, <= 15.5.29` (parche **15.5.31**).
+>
+> Rompe la suposición de la que vive el payload de arriba: aquí **no hace falta que la víctima pulse**. Si la página renderiza un `<Link>` cuyo `href` sale de entrada controlada por el atacante, <mark style="background: #FFB86CA6;">el router de cliente del App Router carga y ejecuta script del atacante en el origen de la aplicación sin ninguna interacción</mark> — el advisory dice literalmente *"A victim only needs to view the page; no click is required"*. El impacto que declara es lectura de datos autenticados, como respuestas de API respaldadas por la sesión.
+>
+> <mark style="background: #FF5582A6;">Consecuencia para el testing: un `href` reflejado deja de ser un hallazgo de baja prioridad «si consigues que pulsen»</mark>. Basta con que la página se vea, así que un `href` inyectado en un listado, un comentario o un perfil es XSS almacenado sin cadena de interacción.
+>
+> Dos matices del advisory: CORS y CSP **afectan a la explotabilidad** (no la eliminan), y en la rama 15 solo están afectadas las aplicaciones que habilitan `experimental.clientSegmentCache`. El workaround es validar todo `href` de origen externo contra las rutas propias de la aplicación.
 
 # 3. El estado serializado del SSR
 

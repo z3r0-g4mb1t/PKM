@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico de ropa y de descripción de personas (físico y carácter), clave para describir la fotografía del speaking Parte 2"
 Fecha de actualización: 2026-08-03

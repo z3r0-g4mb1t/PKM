@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Explotacion
 Descripción: "Firmar la Agent Card es MAY y verificarla es SHOULD: cómo se suplanta un agente, se colisiona un nombre y se interpone un man-in-the-middle en el descubrimiento"

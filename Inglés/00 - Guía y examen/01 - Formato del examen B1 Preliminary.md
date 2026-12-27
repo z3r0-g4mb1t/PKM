@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Examen
 Descripción: "Las cuatro pruebas del B1 Preliminary (Reading, Writing, Listening, Speaking), sus partes, tiempos y tipos de tarea"
 Fecha de actualización: 2026-08-03

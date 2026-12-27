@@ -16,10 +16,10 @@ Area: "[[impacket.base|impacket]]"
 
 | Familia | Scripts | Para qué |
 | --- | --- | --- |
-| **Ejecución** | `psexec` · `smbexec` · `wmiexec` · `atexec` · `dcomexec` | RCE remoto por distintos protocolos → [[44 - Movimiento lateral]] |
-| **Volcado** | `secretsdump` | SAM/LSA locales y **DCSync** del dominio → [[31 - DCSync]] |
-| **Kerberos** | `GetUserSPNs` · `GetNPUsers` · `getTGT` · `getST` · `ticketer` · `ticketConverter` · `raiseChild` | roasting, pedir/forjar/convertir tickets → [[26 - Kerberoasting]] · [[58 - Golden ticket]] |
-| **Relay / escritura AD** | `ntlmrelayx` · `addcomputer` · `rbcd` · `dacledit` · `owneredit` · `changepasswd` | relay y manipular objetos/ACLs → [[21 - NTLM Relay]] · [[35 - Delegación basada en recursos (RBCD)]] |
+| **Ejecución** | `psexec` · `smbexec` · `wmiexec` · `atexec` · `dcomexec` | RCE remoto por distintos protocolos → [[46 - Movimiento lateral]] |
+| **Volcado** | `secretsdump` | SAM/LSA locales y **DCSync** del dominio → [[33 - DCSync]] |
+| **Kerberos** | `GetUserSPNs` · `GetNPUsers` · `getTGT` · `getST` · `ticketer` · `ticketConverter` · `raiseChild` | roasting, pedir/forjar/convertir tickets → [[28 - Kerberoasting]] · [[60 - Golden ticket]] |
+| **Relay / escritura AD** | `ntlmrelayx` · `addcomputer` · `rbcd` · `dacledit` · `owneredit` · `changepasswd` | relay y manipular objetos/ACLs → [[23 - NTLM Relay]] · [[37 - Delegación basada en recursos (RBCD)]] |
 | **Enumeración** | `lookupsid` · `samrdump` · `GetADUsers` · `rpcdump` · `netview` | SIDs, usuarios, RPC, sesiones |
 
 # Cómo autentica
@@ -42,7 +42,7 @@ impacket no es un implante: corre en tu Linux. Para usarlo contra una red intern
 $ proxychains impacket-secretsdump -k -no-pass corp.local/user@dc01
 ```
 
-Así el tráfico de protocolo sale desde el host comprometido, no desde tu Kali. El modelo y sus límites (latencia, UDP, Kerberos vs IP) están en [[05 - Operar AD desde un C2]]; los equivalentes Beacon↔impacket, en [[44 - Movimiento lateral]].
+Así el tráfico de protocolo sale desde el host comprometido, no desde tu Kali. El modelo y sus límites (latencia, UDP, Kerberos vs IP) están en [[07 - Operar AD desde un C2]]; los equivalentes Beacon↔impacket, en [[46 - Movimiento lateral]].
 
 > [!info]+ Fuentes
 > [fortra/impacket](https://github.com/fortra/impacket), [ejemplos documentados](https://github.com/fortra/impacket/tree/master/examples). Referencia por tarea en [[01 - impacket - scripts clave por tarea]].

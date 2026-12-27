@@ -4,8 +4,7 @@ tags:
   - SIE/ERP
   - SIE/SCM
   - SIE/CRM
-  - SIE
-Descripción: "Surgen como respuesta a la fragmentación de los SI departamentales del modelo vertical: cada área tenía su propio software, con duplicación de datos y visión parcial del negocio"
+Descripción: "Las soluciones de negocio como respuesta a la fragmentación de los SI departamentales: qué problema resuelven frente al modelo vertical"
 Fecha de actualización: 2026-05-25
 Nota previa: "[[Tema 1 - Introducción a los SI Empresariales]]"
 Nota siguiente: "[[Tema 3 - Implantación de ERPs]]"
@@ -155,7 +154,7 @@ Desde la identificación de clientes potenciales hasta el servicio posventa:
 
 ### 21. CRM analítico
 
-<mark style="background: #ADCCFFA6;">Analiza la información del CRM operacional para entender el comportamiento del cliente</mark>, diseñar estrategias de marketing y predecir ventas. Usa **minería de datos** y herramientas de **BI** ([[BI]]) para segmentación, scoring, análisis de campañas y predicción de *churn*.
+<mark style="background: #ADCCFFA6;">Analiza la información del CRM operacional para entender el comportamiento del cliente</mark>, diseñar estrategias de marketing y predecir ventas. Usa **minería de datos** y herramientas de **BI** ([[Inteligencia del negocio.base|BI]]) para segmentación, scoring, análisis de campañas y predicción de *churn*.
 
 ### 22. Proveedores de CRM
 

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Cualquier API que devuelva predicciones es un oráculo de entrenamiento, y con suficientes consultas se reconstruye un modelo funcionalmente equivalente al original"

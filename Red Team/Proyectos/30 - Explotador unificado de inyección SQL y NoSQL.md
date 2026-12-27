@@ -302,7 +302,7 @@ El proyecto materializa casi todo el conocimiento de inyección del vault. La ba
 
 El lado NoSQL viene de [[01 - Introducción a la NoSQL injection]], [[02 - Detección de NoSQL injection]] (la matriz SQLi vs NoSQLi del fingerprint sale de aquí), [[03 - Bypass de autenticación]], [[05 - Extracción de datos ciega y automatización]], [[07 - Server-Side JavaScript Injection]], [[06 - Inyección en el aggregation pipeline]] y [[14 - Evasión de filtros y WAF en NoSQL]].
 
-La superficie moderna conecta con [[03 - Injection Attacks]] de GraphQL, el descubrimiento de parámetros de [[19 - Fuzzing de parámetros y valores]] y [[24 - Fuzzing de APIs]]. Los fundamentos de motor —sintaxis que alimenta el fingerprint— viven en [[Bases de Datos.base|Bases de Datos]] e [[Introducción a las bases de datos]].
+La superficie moderna conecta con [[06 - Inyecciones a través de GraphQL]] de GraphQL, el descubrimiento de parámetros de [[19 - Fuzzing de parámetros y valores]] y [[24 - Fuzzing de APIs]]. Los fundamentos de motor —sintaxis que alimenta el fingerprint— viven en [[Bases de Datos.base|Bases de Datos]] e [[Introducción a las bases de datos]].
 
 > [!info]+ Fuentes
 > - PortSwigger Web Security Academy, [SQL injection](https://portswigger.net/web-security/sql-injection) y [NoSQL injection](https://portswigger.net/web-security/nosql-injection) — detección, técnicas y la matriz SQLi/NoSQLi (consultado 2026-10-10).

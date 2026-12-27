@@ -5,7 +5,7 @@ tags:
   - IA/Red-Team
   - IA/Privacidad
   - Tipo/Proyecto
-Descripción: "Audita cuánta pertenencia filtra un modelo con ataques MIA modernos (LiRA, RMIA), reportando TPR a bajo FPR y precisión balanceada en vez de la 'ventaja' inflada por el desbalance"
+Descripción: "Audita cuánta pertenencia filtra un modelo con ataques MIA modernos (LiRA, RMIA), reportando TPR a bajo FPR en vez de la ventaja inflada por el desbalance"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[25 - Modelador de máquina de estados OAuth-OIDC]]"
 Nota siguiente: "[[27 - Cartógrafo de abuso de delegación Kerberos]]"

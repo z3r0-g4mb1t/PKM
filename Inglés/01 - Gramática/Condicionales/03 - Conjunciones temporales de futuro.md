@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "when, as soon as, until, before, after y while con valor de futuro: presente en la subordinada y will en la principal"
 Fecha de actualización: 2026-08-03

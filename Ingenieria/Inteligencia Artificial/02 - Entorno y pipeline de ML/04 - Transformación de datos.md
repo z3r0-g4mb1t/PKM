@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Pipeline
 Descripción: "La transformación cambia la representación de las features para que el modelo pueda aprovecharlas"
 Fecha de actualización: 2026-07-28

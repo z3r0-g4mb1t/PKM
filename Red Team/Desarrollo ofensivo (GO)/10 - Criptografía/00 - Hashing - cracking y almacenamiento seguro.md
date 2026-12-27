@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
   - Hashing
   - Tipo/Introduccion

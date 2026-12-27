@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Web
   - XSS
 Descripción: "XSS reflejado: tu input vuelve en la respuesta sin escapar, en un contexto donde el navegador lo ejecuta"

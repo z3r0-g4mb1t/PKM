@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico del cuerpo, la salud, los síntomas y el deporte, con las colocaciones para hablar de enfermedades y ejercicio"
 Fecha de actualización: 2026-08-03

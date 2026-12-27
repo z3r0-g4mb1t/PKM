@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Speaking
   - Tipo/Introduccion
 Descripción: "Las cuatro partes del Speaking, cómo se puntúa (fluidez, gramática, pronunciación, interacción) y las reglas de oro para producir bien"

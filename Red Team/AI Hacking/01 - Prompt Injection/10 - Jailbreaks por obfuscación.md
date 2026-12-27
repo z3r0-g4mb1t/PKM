@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - IA/Adversarial
 Descripción: "Esta familia ataca el segundo modo de fallo: la generalización desajustada"

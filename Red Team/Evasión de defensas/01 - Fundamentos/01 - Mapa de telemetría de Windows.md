@@ -4,7 +4,7 @@ tags:
   - Windows
   - EDR
 Descripción: "Esta nota es el índice funcional del área: un mapa de *qué sensor recoge qué dato* en Windows y de a qué nota ir para evadir cada uno"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-26
 Nota previa: "[[00 - Anatomía de un EDR]]"
 Nota siguiente: "[[02 - Cómo se construye una detección]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
@@ -54,6 +54,23 @@ Leído como atacante: cuanto **más abajo** actúas, menos sensores de userland 
 | **Scanner estático / AMSI** | Contenido de ficheros, memoria, scripts en tiempo de ejecución | [[17 - Scanners de firmas y YARA\|evasión de firmas]] · [[18 - AMSI - cómo funciona y cómo se evade\|AMSI bypass]] | Perceptual / lógico |
 | **ELAM** | Firma de drivers boot-start | [[20 - ELAM drivers\|realidad práctica]] | Perceptual |
 
+# La capa que no es telemetría: los controles preventivos
+
+La tabla anterior recoge **sensores**, que observan. Windows tiene además una capa que **impide**, y se enumera igual pero se trata al revés:
+
+| Control | Qué prohíbe | Nota |
+| --- | --- | --- |
+| **App Control / AppLocker / Smart App Control** | Que ejecute código no permitido | [[29 - Control de aplicaciones - WDAC, AppLocker y Smart App Control\|nota 29]] |
+| **Reglas ASR** | Comportamientos concretos (acceso a LSASS, hijos de Office, escritura de drivers) | [[30 - Reglas ASR y hardening de Defender\|nota 30]] |
+| **Exploit Protection** (ACG, CIG, CFG, CET) | Asignar páginas ejecutables, cargar DLL no firmada, falsear direcciones de retorno | [[30 - Reglas ASR y hardening de Defender\|nota 30]] |
+| **HVCI / VBS / Credential Guard** | Código de kernel sin firmar; extracción de credenciales | [[31 - Credential Guard, VBS y HVCI\|nota 31]] |
+| **Tamper protection** | Cambiar la configuración del agente, incluso como `SYSTEM` | [[32 - Tamper protection y el fin del kill del agente\|nota 32]] |
+
+<mark style="background: #8000E1A6;">La distinción manda sobre todo lo demás del área: contra un **sensor** se evade; contra un **control** se cambia de camino</mark>. Mezclarlas lleva a quemar tiempo intentando ser sigiloso con algo que, directamente, no va a ejecutarse.
+
+# Lo que este mapa no cubre
+
+Por honestidad y porque marca dónde buscar hueco: nada de lo anterior observa **la identidad** (sesiones, tokens de OAuth, consentimientos, acceso a la consola de gestión del propio EDR), ni el plano **cloud**, ni lo que ocurre dentro de un contenedor de Linux en el mismo dominio ([[33 - Telemetría de Linux - auditd, eBPF y los sensores modernos|nota 33]]). En 2026, <mark style="background: #FF5582A6;">la mayoría de los caminos que de verdad llegan a dominio pasan por ahí, no por el endpoint</mark> — y ese es el argumento del [[35 - Ataque detection-aware de principio a fin|caso práctico]] que cierra el área.
 
 > [!info]+ Aplicado a la escalada de privilegios
 > La tabla de arriba es el mapa general de sensores. Para la huella concreta de cada **técnica de escalada** —qué emite un Potato, un bypass de UAC, un volcado de LSASS, un BYOVD— está [[27 - Telemetría y detección en Windows]], con las reglas escritas; y el criterio de qué se puede bajar de ese perfil durante una escalada, en [[28 - Evasión - AMSI, ejecución en memoria y huella]]. El equivalente del lado Linux: [[27 - Telemetría y detección en Linux]] y [[28 - Reducción de huella y evasión]].

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "La variante voraz de un píxel por iteración, y por qué θ tiene un efecto umbral brutal: con θ<1 el ataque falla siempre y con θ=1 sale en 64 iteraciones"

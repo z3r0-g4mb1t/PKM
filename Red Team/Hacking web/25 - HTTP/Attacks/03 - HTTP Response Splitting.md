@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - HTTP/CRLF
-Descripción: "El HTTP Response Splitting es la variante grave de CRLF injection: cuando el servidor refleja input en una cabecera de respuesta sin sanear, inyectar \r\n rompe la cabecera…"
+Descripción: "La variante grave de CRLF injection: inyectar un salto de línea en una cabecera reflejada parte la respuesta y deja al atacante escribir la suya entera"
 Fecha de actualización: 2026-12-18
 Nota previa: "[[02 - Log Injection]]"
 Nota siguiente: "[[04 - SMTP Header Injection]]"

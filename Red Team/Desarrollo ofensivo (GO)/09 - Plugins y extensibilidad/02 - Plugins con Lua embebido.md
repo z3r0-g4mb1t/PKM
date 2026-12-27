@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Plugins
 Descripción: "El talón de Aquiles del plugin nativo es la portabilidad: no *cross-compila* y exige alinear versiones de Go y dependencias"
 Fecha de actualización: 2026-07-25

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Web/Red-Team
   - Pentesting/Explotacion
 Descripción: "Una aplicación con chatbot tiene dos superficies paralelas que hacen lo mismo por caminos distintos, y casi nunca implementan el mismo control de acceso"

@@ -5,7 +5,7 @@ tags:
   - Web/Red-Team
   - Modern-Exploitation
   - Tipo/Proyecto
-Descripción: "Siembra marcadores únicos en cada entrada y los busca por toda la superficie de salida — informes, correos, exports, otras cuentas — para cazar el second-order que los DAST no ven"
+Descripción: "Siembra marcadores únicos en cada entrada y los busca por toda la superficie de salida —informes, correos, exports, otras cuentas— para cazar el second-order"
 Fecha de actualización: 2026-08-04
 Nota previa: "[[02 - Espejo de huella del atacante]]"
 Nota siguiente: "[[04 - Planificador de spraying con modelo de bloqueo]]"

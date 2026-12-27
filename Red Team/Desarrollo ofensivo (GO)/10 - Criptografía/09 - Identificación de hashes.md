@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
   - Cracking
 Descripción: "Antes de crackear un hash tienes que saber de qué tipo es — el modo de Hashcat, la wordlist, el coste esperado dependen de ello"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
 Descripción: "Atacar MCP evita la telemetría del LLM pero deja rastro en red y en invocación de herramientas: qué ve el defensor define qué se esconde"

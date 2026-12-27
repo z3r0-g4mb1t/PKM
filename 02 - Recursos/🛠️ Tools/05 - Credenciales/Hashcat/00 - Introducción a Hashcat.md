@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Post-Explotacion
   - Tipo/Introduccion
 Descripción: "Hashcat es el *password cracker* más rápido, acelerado por GPU (OpenCL/CUDA)"

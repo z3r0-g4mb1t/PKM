@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Tipo/Defensa
 Descripción: "El estudiante aprende de etiquetas ruidosas y se despliega sin coste por consulta; la agregación confiada mejora la calidad, pero el filtro de HTB filtra información"

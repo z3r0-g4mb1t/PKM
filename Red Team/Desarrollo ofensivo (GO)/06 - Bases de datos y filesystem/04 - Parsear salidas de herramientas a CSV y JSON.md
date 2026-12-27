@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Datos
   - Pentesting/Reporting
 Descripción: "Un engagement genera montañas de salida: el XML de Nmap, el de testssl/sslscan, los resultados de tus propios escáneres"

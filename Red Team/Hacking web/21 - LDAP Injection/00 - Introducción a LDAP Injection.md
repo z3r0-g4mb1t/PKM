@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - LDAP
   - Tipo/Introduccion
-Descripción: "LDAP (Lightweight Directory Access Protocol) es el protocolo para consultar servidores de directorio como Active Directory u OpenLDAP. Muchas aplicaciones —sobre todo…"
+Descripción: "Cómo una aplicación que consulta un directorio LDAP o AD deja al atacante alterar el filtro de búsqueda, y qué se consigue con ello"
 Fecha de actualización: 2026-07-16
 Nota previa: ""
 Nota siguiente: "[[01 - Detección de LDAP Injection]]"
@@ -15,7 +15,7 @@ Area: "[[LDAP Injection.base|LDAP Injection]]"
 <mark style="background: #FFB8EBA6;">A diferencia de XPath, la LDAP injection es muy relevante en entornos empresariales</mark>: intranets, SSO, portales de RRHH y libretas de direcciones tiran de AD constantemente. Es un vector habitual tanto en pentest interno como en aplicaciones corporativas expuestas al exterior.
 
 > [!info]+ Las dos caras de LDAP en el vault
-> Esta área cubre **atacar una aplicación** que construye mal un filtro LDAP. La otra cara —usar LDAP como **herramienta de enumeración de Active Directory** desde una cuenta de dominio— vive en [[11 - LDAP en Active Directory]] (sub-tema del área AD). La sintaxis de filtros de RFC 4515 es la misma en ambas; aquí se abusa de ella por inyección, allí se usa para inventariar el directorio.
+> Esta área cubre **atacar una aplicación** que construye mal un filtro LDAP. La otra cara —usar LDAP como **herramienta de enumeración de Active Directory** desde una cuenta de dominio— vive en [[13 - LDAP en Active Directory]] (sub-tema del área AD). La sintaxis de filtros de RFC 4515 es la misma en ambas; aquí se abusa de ella por inyección, allí se usa para inventariar el directorio.
 
 # Fundamentos de LDAP
 

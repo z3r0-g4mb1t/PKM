@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "En reinforcement learning (RL) un agente aprende interactuando con un entorno: ejecuta acciones, observa las consecuencias y recibe recompensas o penalizaciones"
 Fecha de actualización: 2026-07-28

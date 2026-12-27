@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "SARSA —*State, Action, Reward, State, Action*— es un algoritmo model-free casi idéntico a 13 - Q-Learning salvo por un detalle de la regla de actualización"
 Fecha de actualización: 2026-07-28

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
   - Tipo/Introduccion
 Descripción: "Método para memorizar vocabulario B1: repaso espaciado con Anki, colocaciones en vez de palabras sueltas y la lista oficial de Cambridge"

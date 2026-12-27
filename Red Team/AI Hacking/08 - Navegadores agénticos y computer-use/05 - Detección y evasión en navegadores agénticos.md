@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Deteccion
 Descripción: "El agente navega desde el host del usuario con su sesión, así que el tráfico del ataque es indistinguible del normal: qué queda registrado y qué hay que evitar"

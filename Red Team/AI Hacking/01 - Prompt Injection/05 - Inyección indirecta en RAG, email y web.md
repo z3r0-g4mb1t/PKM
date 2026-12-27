@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "En la inyección indirecta el atacante no habla con el modelo: deja el payload en un recurso que el modelo va a leer"

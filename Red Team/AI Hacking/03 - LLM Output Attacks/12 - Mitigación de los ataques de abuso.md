@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Generativa
   - Pentesting/Reporting
   - Tipo/Defensa

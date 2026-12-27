@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - IA/Generativa
 Descripción: "Las tres familias de esta nota explotan el mismo modo de fallo: objetivos en competencia"

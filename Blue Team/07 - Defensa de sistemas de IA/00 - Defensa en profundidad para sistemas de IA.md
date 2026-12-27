@@ -1,7 +1,6 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
   - Tipo/Introduccion
 Descripción: "Las tres capas de defensa de un sistema de IA (guardrails en inferencia, entrenamiento adversarial y adversarial tuning), qué ataque cubre cada una y por qué ninguna basta sola"

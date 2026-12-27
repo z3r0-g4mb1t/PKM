@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Tipos
-Descripción: "Los slices y los maps son las dos colecciones que de verdad manejarás en tooling: listas de puertos, resultados de escaneo, hosts vistos, cabeceras HTTP. Los arrays casi nunca…"
+Descripción: "Las dos colecciones que de verdad se usan en tooling ofensivo —slices y maps— para listas de puertos, hosts vistos y cabeceras, y por qué el array casi no aparece"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[05 - Funciones]]"
 Nota siguiente: "[[07 - Strings, runes y bytes]]"

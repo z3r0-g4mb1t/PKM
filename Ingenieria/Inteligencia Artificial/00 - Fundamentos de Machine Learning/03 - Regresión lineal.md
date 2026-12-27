@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "La linear regression predice un valor continuo asumiendo una relación lineal entre las variables predictoras y el objetivo"
 Fecha de actualización: 2026-07-28

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - API
 Descripción: "Un GET suelto sirve para un script de usar y tirar"

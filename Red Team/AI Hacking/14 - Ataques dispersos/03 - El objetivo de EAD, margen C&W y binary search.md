@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "La pérdida de margen de C&W convierte 'clasifica mal' en algo diferenciable, y la búsqueda binaria sobre c descubre el umbral de vulnerabilidad de cada entrada"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Tipos
 Descripción: "En tooling de red y criptografía vives entre tres tipos: string, []byte y rune"

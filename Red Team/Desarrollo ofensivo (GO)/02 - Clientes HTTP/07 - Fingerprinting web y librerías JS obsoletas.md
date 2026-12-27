@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - Recon
 Descripción: "Antes de atacar, identificas qué corre el objetivo: servidor, framework y —clave para bug bounty— las librerías JavaScript que arrastra"

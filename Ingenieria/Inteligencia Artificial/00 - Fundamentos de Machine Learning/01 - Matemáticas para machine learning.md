@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "Nota de referencia: no hay que memorizarla, sí volver a ella cuando aparezca una notación desconocida"
 Fecha de actualización: 2026-07-28

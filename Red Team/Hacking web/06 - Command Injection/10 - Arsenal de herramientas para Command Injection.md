@@ -5,8 +5,6 @@ tags:
   - Pentesting/Explotacion
 Descripción: "El set profesional por fases —mapeo, explotación con commix, evasión, shell y evidencia— con los flags que de verdad se usan"
 Fecha de actualización: 2026-12-11
-Descripción: "El módulo enseña a entender la command injection a bajo nivel —imprescindible para reconocerla y exprimirla—"
-Fecha de actualización: 2026-06-13
 Nota previa: "[[09 - Prevención de Command Injection]]"
 Nota siguiente: "[[11 - Argument injection]]"
 Area: "[[Command Injection.base|Command Injection]]"

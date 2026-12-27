@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
   - Tipo/Introduccion
 Descripción: "Inteligencia Artificial (IA), Machine Learning (ML) y Deep Learning (DL) no son sinónimos: son tres círculos concéntricos, cada uno subconjunto del anterior"

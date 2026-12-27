@@ -95,7 +95,9 @@ flowchart LR
 
 <mark style="background: #FFB8EBA6;">La quinta fila sorprende a menudo</mark>: `PATCH` y `PUT` suelen estar implementados por funciones distintas, escritas en momentos distintos, y solo una recibió la comprobación.
 
-El encadenamiento que convierte estos cinco fallos en un takeover completo está en [[11 - Encadenamiento de IDOR]].
+El encadenamiento que convierte estos cinco fallos en un takeover completo está en [[11 - Encadenamiento de IDOR]], y el tratamiento de estos mismos fallos desde el lado API —dónde se esconde el identificador más allá de la URL, qué IDs son realmente impredecibles y por dónde se filtran los que no puedes adivinar— en [[01 - Broken Object Level Authorization (API1)]].
+
+Cuando el objetivo no es una API REST sino una gRPC, el identificador viaja dentro de un mensaje binario que ningún WAF inspecciona: [[14 - Ataques a gRPC, grpc-web y el puente HTTP]].
 
 > [!info]+ Fuentes de referencia
 > - [OWASP API Security Top 10 — API1:2023 BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) · [API3:2023 BOPLA](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/) · [API5:2023 BFLA](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)

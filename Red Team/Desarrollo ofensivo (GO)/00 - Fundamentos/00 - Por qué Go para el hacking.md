@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Tipo/Introduccion
 Descripción: "Go es el lenguaje que vas a aprender para construir tu propio arsenal ofensivo"

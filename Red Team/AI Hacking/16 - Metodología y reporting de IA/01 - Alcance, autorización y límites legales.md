@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Reporting
 Descripción: "Lo que un alcance de pentest estándar no cubre cuando el objetivo es un agente: acciones sobre terceros, datos personales extraídos y estado que persiste"
 Fecha de actualización: 2026-12-09

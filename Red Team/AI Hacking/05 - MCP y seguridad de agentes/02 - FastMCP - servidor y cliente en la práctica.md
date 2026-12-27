@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "Montar un servidor y un cliente MCP con fastmcp para entender por dentro cómo se exponen y se consumen las capacidades, y tener un cliente propio con el que auditar"

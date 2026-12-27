@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - HTTP
   - Tipo/Introduccion

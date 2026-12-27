@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Reporting
 Descripción: "Reentrenar con la misma arquitectura e hiperparámetros que la línea base y medir contra el test limpio, porque cualquier cambio invalida"

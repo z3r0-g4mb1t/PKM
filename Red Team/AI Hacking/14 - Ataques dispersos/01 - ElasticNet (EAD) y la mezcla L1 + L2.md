@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "EAD combina L1 (ceros exactos) con L2 (gradientes estables) y usa β para moverse entre dispersión extrema y suavidad distribuida"

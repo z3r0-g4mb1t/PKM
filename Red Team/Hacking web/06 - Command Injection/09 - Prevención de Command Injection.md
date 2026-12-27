@@ -5,7 +5,6 @@ tags:
   - Command-Injection
 Descripción: "La única defensa sólida es no invocar la shell — con la excepción de Windows, donde el paso de argumentos como array tampoco basta (BatBadBut)"
 Fecha de actualización: 2026-12-11
-Fecha de actualización: 2026-06-13
 Nota previa: "[[08 - Herramientas de evasión y ofuscación]]"
 Nota siguiente: "[[10 - Arsenal de herramientas para Command Injection]]"
 Area: "[[Command Injection.base|Command Injection]]"

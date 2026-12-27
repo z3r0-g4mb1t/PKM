@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
   - Cracking
 Descripción: "El one-time pad es el único cifrado matemáticamente irrompible — con clave aleatoria, tan larga como el mensaje y usada una sola vez"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Tipos
 Descripción: "Go es de tipado estático: el tipo de cada variable se conoce en compilación y no cambia en runtime"

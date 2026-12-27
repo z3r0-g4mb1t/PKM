@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
   - Cracking
 Descripción: "Un generador congruencial lineal (LCG) produce 'aleatoriedad' con X_{n+1} = (a·X_n + c) mod m"

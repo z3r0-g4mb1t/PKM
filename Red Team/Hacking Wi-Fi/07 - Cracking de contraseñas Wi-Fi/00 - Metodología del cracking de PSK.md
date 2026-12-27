@@ -3,6 +3,7 @@ tags:
   - Wi-Fi/WPA
   - Tipo/Introduccion
   - Pentesting/Explotacion
+  - Tipo/Playbook
 Descripción: "Qué se puede crackear y qué no según el protocolo de la red, dónde se decide el éxito antes de lanzar hashcat, y por qué PMF marca la frontera del método clásico"
 Fecha de actualización: 2026-12-16
 Nota previa: 

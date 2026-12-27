@@ -1,10 +1,9 @@
 ---
 tags:
-  - Go
   - Go/Datos
   - Bases-de-Datos
   - Tipo/Introduccion
-Descripción: "Dejamos los protocolos de red para el saqueo de datos (*pillaging*): una fase menos vistosa que la explotación, pero crítica — las credenciales que encuentras en una BBDD abren…"
+Descripción: "Saqueo de datos con database/sql: conectarse a la BBDD comprometida y extraer las credenciales que abren el siguiente sistema"
 Fecha de actualización: 2026-07-24
 Nota previa: 
 Nota siguiente: "[[01 - MongoDB con el driver oficial]]"

@@ -3,7 +3,7 @@ tags:
   - Proyectos
   - Python
   - Web/Red-Team
-  - SSTI
+  - Server-Side/SSTI
   - Tipo/Proyecto
 Descripción: "Introspecciona en vivo el SandboxedEnvironment de Jinja2 real del objetivo para derivar el escape que funciona contra esa configuración, en vez de probar la lista fija de tplmap"
 Fecha de actualización: 2026-09-21

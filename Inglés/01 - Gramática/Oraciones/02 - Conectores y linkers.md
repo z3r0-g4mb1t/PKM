@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Conectores para el writing: adición, contraste, causa, consecuencia y propósito, con la diferencia entre because, so, although y despite"
 Fecha de actualización: 2026-08-03

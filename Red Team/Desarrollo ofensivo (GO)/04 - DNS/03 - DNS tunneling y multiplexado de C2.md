@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/DNS
   - C2
 Descripción: "El clímax del bloque de red: usar DNS como canal de C2 y exfiltración para salir de una red restringida"

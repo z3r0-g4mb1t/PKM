@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Tipo/Defensa
 Descripción: "PATE da privacidad por separación arquitectónica: el modelo desplegado nunca toca los datos sensibles, solo etiquetas votadas con ruido por profesores disjuntos"

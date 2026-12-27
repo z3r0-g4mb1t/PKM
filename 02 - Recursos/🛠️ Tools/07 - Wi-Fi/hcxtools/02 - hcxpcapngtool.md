@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
 Descripción: "El conversor a formato 22000 y, sobre todo, el informe que dice qué calidad tiene la captura antes de gastar una hora de GPU"
 Fecha de actualización: 2026-08-04
 Nota previa: "[[01 - hcxdumptool]]"

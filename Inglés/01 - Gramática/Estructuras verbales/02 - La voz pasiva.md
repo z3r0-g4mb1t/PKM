@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "La voz pasiva (be + participio) en los tiempos del B1, cuándo usarla y el complemento agente con by"
 Fecha de actualización: 2026-08-03

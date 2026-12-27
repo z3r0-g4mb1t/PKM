@@ -88,6 +88,7 @@ Ambas técnicas son casos de un principio más amplio — la **cache key injecti
 | Separador de parámetros | `;` en Bottle/Ruby, `&` estándar |
 | **Precedencia** de duplicados | PHP/Bottle toman el **último**; otros el **primero** → base de la [HTTP Parameter Pollution](https://owasp.org/www-community/attacks/HTTP_Parameter_Pollution) |
 | Normalización de la ruta | La caché decodifica/normaliza `%2F`, mayúsculas o el puerto distinto que el servidor |
+| **Clave del framework, no de la caché** | El *batcher* de Next.js agrupa respuestas por una clave que **ignora los parámetros de URL**: dos peticiones distintas comparten respuesta → [[03 - Envenenamiento de caché en el Pages Router de Next.js]] |
 
 > [!important] Web Cache Entanglement (Kettle, 2020)
 > James Kettle llevó esto al extremo en *Web Cache Entanglement*: cuando la caché **normaliza** la key (decodifica caracteres, quita parámetros, reordena) de forma distinta al servidor, aparecen la **cache key injection**, el **internal cache poisoning** y el envenenamiento de recursos "estáticos". La caza consiste en encontrar dónde caché y servidor **discrepan** en interpretar la misma petición. Es la referencia moderna imprescindible de este vector.

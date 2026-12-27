@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Funciones comunicativas con modales: pedir y dar permiso, hacer peticiones y ofrecimientos, y el registro formal frente al informal"
 Fecha de actualización: 2026-08-03

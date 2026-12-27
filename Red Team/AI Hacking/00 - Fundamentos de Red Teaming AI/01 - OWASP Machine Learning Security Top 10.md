@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting
 Descripción: "El OWASP Machine Learning Security Top 10 cataloga los diez riesgos principales de los sistemas basados en ML clásico — clasificadores, detectores, modelos predictivos"

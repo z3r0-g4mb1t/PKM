@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Qué verbos rigen gerundio y cuáles infinitivo, los que admiten ambos y los que cambian de significado (stop, remember, try)"
 Fecha de actualización: 2026-08-03

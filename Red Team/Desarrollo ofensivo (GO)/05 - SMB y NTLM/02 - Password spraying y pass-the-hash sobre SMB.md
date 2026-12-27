@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/SMB
   - Active-Directory
-Descripción: "Autenticarse contra SMB es la base de dos ataques clásicos de Active Directory: el password spraying (probar una contraseña contra muchos usuarios) y el pass-the-hash…"
+Descripción: "Implementar sobre SMB los dos ataques clásicos de AD: rociar una contraseña contra muchos usuarios, y autenticarse con el hash NTLM sin tener la contraseña"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[01 - Codificación binaria a medida - reflection y struct tags]]"
 Nota siguiente: "[[03 - NTLM - cálculo y cracking del hash]]"

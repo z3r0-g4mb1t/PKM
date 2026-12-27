@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - IA/Generativa
 Descripción: "Un jailbreak es el objetivo de saltarse las restricciones impuestas a un LLM; la prompt injection es el medio más habitual para conseguirlo"

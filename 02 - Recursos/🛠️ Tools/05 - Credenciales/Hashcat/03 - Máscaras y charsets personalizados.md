@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Post-Explotacion
 Descripción: "La tabla completa de charsets, los cuatro conjuntos propios, los ficheros .hcchr y .hcmask, y el techo de --increment que sorprende a todo el mundo"
 Fecha de actualización: 2026-08-04

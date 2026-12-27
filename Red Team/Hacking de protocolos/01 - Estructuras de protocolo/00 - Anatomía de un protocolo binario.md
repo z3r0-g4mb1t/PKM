@@ -4,7 +4,7 @@ tags:
   - Redes
   - Pentesting/Enumeracion
   - Tipo/Introduccion
-Descripción: "Los tipos básicos que aparecen en todo protocolo binario — enteros con y sin signo, varints, flotantes, flags, endianness, fechas y direcciones — y el fallo que esconde cada uno"
+Descripción: "Los tipos básicos de todo protocolo binario —enteros, varints, flotantes, flags, endianness, fechas y direcciones— y el fallo que esconde cada uno"
 Fecha de actualización: 2026-08-03
 Nota previa: 
 Nota siguiente: "[[01 - Datos de longitud variable]]"

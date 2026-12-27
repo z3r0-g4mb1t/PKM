@@ -4,7 +4,7 @@ tags:
   - Python
   - Evasion
   - Tipo/Proyecto
-Descripción: "Antes de ejecutar, traduce tu plan de ataque (técnicas ATT&CK) a las reglas Sigma públicas que lo encenderían y estima qué telemetría dejas, para elegir la variante más silenciosa"
+Descripción: "Traduce el plan de ataque (técnicas ATT&CK) a las reglas Sigma públicas que lo encenderían y estima la telemetría, para elegir la variante más silenciosa"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[20 - Diferenciador de autorización multi-identidad]]"
 Nota siguiente: "[[22 - Envenenador de caché por confusión de clave]]"
@@ -123,7 +123,7 @@ No ejecuta técnicas ni las evade activamente — planifica. No es un C2 ni un l
 
 # Conexiones en el vault
 
-Es la materialización operativa de la [[01 - Frameworks de threat intelligence y la Pyramid of Pain]] y del [[00 - El mindset del atacante persistente]]: subir por la pirámide exige saber qué comportamiento se observa. Enlaza fuerte con [[08 - Cómo te ve el defensor]] (la óptica del defensor en el perímetro) y con [[02 - Cómo se construye una detección]] y [[01 - Mapa de telemetría de Windows]] del bloque EDR. En AD, complementa a [[64 - Detección y evasión en AD]]. Desde la óptica azul, dialoga con [[01 - Sensores defensivos - tipos y colocación]].
+Es la materialización operativa de la [[01 - Frameworks de threat intelligence y la Pyramid of Pain]] y del [[00 - El mindset del atacante persistente]]: subir por la pirámide exige saber qué comportamiento se observa. Enlaza fuerte con [[08 - Cómo te ve el defensor]] (la óptica del defensor en el perímetro) y con [[02 - Cómo se construye una detección]] y [[01 - Mapa de telemetría de Windows]] del bloque EDR. En AD, complementa a [[66 - Detección y evasión en AD]]. Desde la óptica azul, dialoga con [[01 - Sensores defensivos - tipos y colocación]].
 
 > [!info]+ Fuentes
 > - SigmaHQ, [pySigma](https://github.com/SigmaHQ/pySigma) y [sigma-cli](https://github.com/SigmaHQ/sigma-cli) — parseo y conversión de reglas (consultado 2026-09-21).

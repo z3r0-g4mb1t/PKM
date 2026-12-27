@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Explotacion
 Descripción: "RFC 8693 lo dice sin ambigüedad: el consumidor del token solo mira al actor actual y los anteriores son informativos — la cadena de delegación no es un control de acceso"
@@ -71,7 +70,7 @@ La recomendación defendible, con lo que hay hoy: **token por tarea, con alcance
 
 # El puente con identidad corporativa
 
-Si el sistema agéntico vive dentro de una organización con Entra ID o equivalente, los agentes tienen identidades reales —*service principals*, *managed identities*, cuentas de servicio— y todo lo del área de AD aplica tal cual: [[72 - Identidad híbrida - el puente on-prem y la nube|el puente de identidad híbrida]], el abuso de permisos de aplicación, el consentimiento. <mark style="background: #8000E1A6;">Un agente con una identidad sobre-privilegiada en el tenant es un hallazgo de AD, no de IA, y se explota con las herramientas de AD</mark> — que es también la mejor noticia del tema, porque ahí el *tradecraft* está maduro.
+Si el sistema agéntico vive dentro de una organización con Entra ID o equivalente, los agentes tienen identidades reales —*service principals*, *managed identities*, cuentas de servicio— y todo lo del área de AD aplica tal cual: [[74 - Identidad híbrida - el puente on-prem y la nube|el puente de identidad híbrida]], el abuso de permisos de aplicación, el consentimiento. <mark style="background: #8000E1A6;">Un agente con una identidad sobre-privilegiada en el tenant es un hallazgo de AD, no de IA, y se explota con las herramientas de AD</mark> — que es también la mejor noticia del tema, porque ahí el *tradecraft* está maduro.
 
 ## Fuentes
 

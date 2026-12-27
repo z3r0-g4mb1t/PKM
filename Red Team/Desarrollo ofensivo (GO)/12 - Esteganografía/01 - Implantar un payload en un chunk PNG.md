@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Esteganografia
   - Pentesting/Post-Explotacion
 Descripción: "Sabiendo leer los chunks (00 - El formato PNG - leer chunks), el siguiente paso es escribir el tuyo"

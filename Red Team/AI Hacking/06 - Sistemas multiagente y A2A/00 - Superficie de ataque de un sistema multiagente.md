@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - IA/Agentes
   - Pentesting/Enumeracion
@@ -21,7 +20,7 @@ Area: "[[Multiagente.base|Multiagente]]"
 
 **2 · El principal original se pierde.** Un usuario pide algo al agente A, que delega en B, que delega en C. Cuando C invoca una herramienta, ¿con la autoridad de quién actúa? La respuesta por defecto —y la del protocolo A2A, ver [[02 - Identidad y delegación entre agentes]]— es que la identidad del usuario original **no viaja**. C ve a B, y nada más.
 
-**3 · La confianza es transitiva por omisión.** A confía en B porque el desarrollador los conectó. B confía en C por la misma razón. Nadie decidió que A confía en C, y sin embargo lo hace. Es el fallo de clase de las relaciones de confianza de dominio, trasplantado ([[54 - Primer de trusts de dominio|trusts]]).
+**3 · La confianza es transitiva por omisión.** A confía en B porque el desarrollador los conectó. B confía en C por la misma razón. Nadie decidió que A confía en C, y sin embargo lo hace. Es el fallo de clase de las relaciones de confianza de dominio, trasplantado ([[56 - Primer de trusts de dominio|trusts]]).
 
 **4 · El objetivo deja de ser el modelo.** Lo que se ataca es el **plan**, la **cola de tareas**, el **registro de agentes** y la **memoria compartida**. Un guardrail de entrada/salida sobre el agente de cara al usuario no ve nada de eso.
 

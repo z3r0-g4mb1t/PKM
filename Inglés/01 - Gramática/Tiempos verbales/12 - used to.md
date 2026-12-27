@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "used to para hábitos y estados pasados que ya no ocurren, su contraste con would y past simple, y la confusión con be/get used to"
 Fecha de actualización: 2026-08-03

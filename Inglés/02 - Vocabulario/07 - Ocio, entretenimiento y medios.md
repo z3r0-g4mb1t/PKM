@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico de tiempo libre, cine, música, lectura y medios, con los verbos de aficiones y las colocaciones de entretenimiento"
 Fecha de actualización: 2026-08-03

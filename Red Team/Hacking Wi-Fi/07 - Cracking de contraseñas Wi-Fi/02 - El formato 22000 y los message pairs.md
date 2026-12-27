@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/WPA
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Explotacion
 Descripción: "Qué dice exactamente cada campo de una línea hc22000, cómo leer el byte de message pair y por qué un par marcado como challenge puede darte una contraseña que la red rechaza"
 Fecha de actualización: 2026-12-16

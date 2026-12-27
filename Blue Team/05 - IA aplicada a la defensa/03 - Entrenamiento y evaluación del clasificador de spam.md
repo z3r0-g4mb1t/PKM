@@ -1,9 +1,8 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
-Descripción: "Pipeline encadena vectorización y clasificación en un único objeto, garantizando que la misma transformación se aplique siempre antes del modelo — y, crucialmente, que dentro de…"
+Descripción: "Entrenar y evaluar el clasificador sin engañarse: el Pipeline que encadena vectorización y modelo, y por qué evita la fuga de datos en la validación cruzada"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[02 - Preprocesamiento de texto y extracción de features]]"
 Nota siguiente: "[[04 - Detección de anomalías de red con Random Forest]]"

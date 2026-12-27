@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
 Descripción: "El cifrado asimétrico resuelve el talón de Aquiles del simétrico —distribuir la clave— usando dos claves matemáticamente relacionadas: una pública y una privada"
 Fecha de actualización: 2026-07-25

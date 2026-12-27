@@ -3,7 +3,7 @@ tags:
   - Redes
   - Protocolos
   - Pentesting/Explotacion
-Descripción: Escribir una clase Packet propia para que Scapy entienda, construya y fuzzee un protocolo binario que no está en su catálogo
+Descripción: "Escribir una clase Packet propia para que Scapy entienda, construya y fuzzee un protocolo binario que no está en su catálogo"
 Fecha de actualización: 2026-08-03
 Nota previa: "[[00 - Introducción a Scapy]]"
 Nota siguiente:

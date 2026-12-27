@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Tipo/Introduccion
 Descripción: "Qué hace cada binario de hcxdumptool y hcxtools, el flujo canónico de captura a hash y por qué sustituyó a media suite Aircrack-ng"
 Fecha de actualización: 2026-12-16

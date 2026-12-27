@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/DNS
   - Pentesting/Enumeracion
 Descripción: "La utilidad estrella del capítulo: adivinar los subdominios de un objetivo a partir de un diccionario"

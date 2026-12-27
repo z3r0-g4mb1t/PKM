@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Pipeline
 Descripción: "La calidad del dataset marca el techo de lo que un modelo puede llegar a hacer"
 Fecha de actualización: 2026-07-28

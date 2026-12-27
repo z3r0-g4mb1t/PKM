@@ -42,6 +42,13 @@ views:
 
 Vistas extra por tag o sub-carpeta solo si aportan (`Reconocimiento Web.base` filtra por `Recon`/`Fuzzing`; `Common Applications.base` agrupa por aplicación).
 
+> [!info]+ Excepción: índice por carpeta en vez de por `Area` (2026-12-26)
+> Cuando las notas de la carpeta **no pueden llevar un `Area` real**, el Level 2 filtra por `file.folder.startsWith(...)` o `file.inFolder(...)` en lugar de `Area == link(...)`. Solo dos casos y no se amplía sin motivo:
+> - **`02 - Recursos/Templates/Plantillas.base`** — una plantilla lleva `Area: ""` como hueco a rellenar; con un `Area` real se colaría en el índice del sub-tema que copie.
+> - **`02 - Recursos/Lenguajes/Lenguajes.base`** — material suelto sin frontmatter, repartido en `Bash/` y `Python/`; agrupa por una fórmula de lenguaje derivada de la carpeta.
+>
+> Coste conocido: el índice vuelve a depender de la ubicación física, así que **un movimiento de carpeta rompe el filtro** (es justo lo que `Area == link()` evita). Si la carpeta se reorganiza, hay que reescribir el literal.
+
 ### Level 1 — plantilla canónica
 
 ```yaml
@@ -92,6 +99,7 @@ Un renombrado de carpeta toca cuatro capas y **solo una se arregla sola**. Recet
 1. **Renombrar con la API de Obsidian, no con `mv`/`git mv`**: `app.fileManager.renameFile(carpeta, rutaNueva)` vía `obsidian eval`. Es lo que hace la app desde el explorador — mantiene coherente el `metadataCache`, reescribe `workspace.json` y notifica a los plugins (`obsidian-icon-folder` y `file-explorer-plus` reasignaron sus rutas solos). Con `mv` te quedas con la caché y los plugins apuntando a rutas muertas.
 2. **Obsidian NO actualiza los literales de texto**: los filtros de los `.base` (`startsWith`, `inFolder`, `containsAny`, regex de profundidad) y el código `dataviewjs` de la Home (`AREAS`, `RAICES`) son cadenas, no enlaces. Se reescriben a mano — es la parte que de verdad rompe.
 3. **Los plugins que guardan estado en memoria pisan lo que edites en disco.** `file-explorer-plus` reescribió su `data.json` y revirtió el cambio; hay que ir por su API (`plugin.settings` + `plugin.saveSettings()`), igual que con `appearance.json`.
-4. **Después**: tirar la caché de Dataview (arriba) y verificar. Lo mínimo: recuento de ficheros por carpeta contra la línea base tomada *antes*, `getFirstLinkpathDest` sobre todos los wikilinks y sobre `Nota previa`/`Nota siguiente`/`Area`, y **comparación de hash contra `HEAD`** (`git ls-tree -r HEAD` + `git hash-object`) para probar que nada se ha perdido ni alterado por el camino.
+4. ⚠️ **`obsidian eval` ejecuta el código DOS VECES por invocación** (verificado en ADR 064, renumerado del área AD). Una regla numérica del tipo `n → n+2` se aplica **dos veces** y desplaza de más, dejando números duplicados dentro de una misma carpeta. Usar siempre un **mapa explícito nombre-origen → nombre-destino**, que al repetirse no encuentra el origen y es inofensivo. Y la llamada puede **cortarse a la mitad sin devolver error** (en ADR 064 hizo 70 de 78 renombrados y no imprimió nada): **verificar el estado en disco**, nunca fiarse del valor de retorno ni del silencio.
+5. **Después**: tirar la caché de Dataview (arriba) y verificar. Lo mínimo: recuento de ficheros por carpeta contra la línea base tomada *antes*, `getFirstLinkpathDest` sobre todos los wikilinks y sobre `Nota previa`/`Nota siguiente`/`Area`, y **comparación de hash contra `HEAD`** (`git ls-tree -r HEAD` + `git hash-object`) para probar que nada se ha perdido ni alterado por el camino.
 
 **Sustituir rutas con emoji: construir el patrón por punto de código**, no pegando el emoji en el script (`[string]::new([char[]]@(0xD83D,0xDD34,0x2694,0xFE0F))`). Y **anclar las sustituciones de numeración al título completo** de la carpeta (`005 - Ataques a contraseñas`, no `005 - `): hay carpetas homónimas en número entre áreas distintas.

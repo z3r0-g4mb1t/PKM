@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Sintaxis
 Descripción: "Go tiene menos estructuras de control que casi cualquier otro lenguaje moderno: if, switch, for y defer"

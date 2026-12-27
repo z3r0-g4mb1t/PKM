@@ -5,7 +5,7 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "Qué hay realmente entre tú y el objetivo en 2026, qué ve cada capa y por qué la evasión clásica dejó de funcionar"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-26
 Nota previa:
 Nota siguiente: "[[01 - Perfilar el perímetro antes de escanear]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
@@ -80,7 +80,9 @@ El matiz de AWS GuardDuty ya está desarrollado en [[11 - Detección y evasión 
 6. **[[06 - Rotación de origen e infraestructura sacrificable]]** — OPSEC de la infraestructura desde la que operas.
 7. **[[07 - Low-and-slow y evasión de umbrales]]** — la única técnica que sigue derrotando a un IDS bien afinado.
 8. **[[08 - Cómo te ve el defensor]]** — la vista desde el otro lado.
-9. **[[09 - Arsenal de evasión de perímetro]]** — el set de herramientas actual.
+9. **[[09 - WAF por dentro - motores, reglas y anomaly scoring]]** — cómo decide un WAF que te bloquea, y el umbral numérico que casi nadie explica.
+10. **[[10 - IDS, IPS y NDR por dentro - Suricata, Snort y Zeek]]** — anatomía de una regla y por qué la normalización de flujo mató las evasiones clásicas.
+11. **[[11 - Arsenal de evasión de perímetro]]** — el set de herramientas actual.
 
 > [!important]+ Esto no sustituye a la evasión de endpoint
 > Atravesar el perímetro te deja **delante** del EDR, no detrás de él. Los dos problemas se resuelven con técnicas y herramientas distintas, y la cadena de ataque necesita las dos: perímetro para llegar, [[00 - Anatomía de un EDR|endpoint]] para ejecutar y persistir.

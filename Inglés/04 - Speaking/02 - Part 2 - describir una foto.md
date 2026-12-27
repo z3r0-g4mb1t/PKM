@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Speaking
 Descripción: "La Parte 2 del Speaking: describir una foto durante un minuto con lenguaje de ubicación, present continuous y especulación"
 Fecha de actualización: 2026-08-03

@@ -193,6 +193,9 @@ $ echo "mi-app-prod-default-rtdb.firebaseio.com" | httpx -path "/.json" -mc 200 
 
 <mark style="background: #8000E1A6;">App Check es la medida que cambia el juego</mark>: ata las peticiones a una app verificada (Play Integrity, DeviceCheck, reCAPTCHA Enterprise), así que un `curl` con la `apiKey` deja de valer aunque las reglas sean laxas. No sustituye a unas reglas correctas, pero convierte el barrido masivo en algo mucho menos productivo.
 
+> [!info]+ El mismo patrón, con GraphQL delante
+> Firebase no es el único *backend-as-a-service* que mueve toda la autorización a un fichero de reglas. Hasura genera la API GraphQL desde Postgres y decide los permisos con metadatos; Supabase hace lo propio con RLS y una clave `anon` pública. <mark style="background: #FFB8EBA6;">La regla "basta con estar autenticado" falla igual en los tres</mark>, y los endpoints de administración (`/v1/metadata`, `/v2/query` con `run_sql`, `/v1alpha1/pg_dump`) convierten un admin secret filtrado en compromiso total de la base de datos: [[10 - Hasura y el GraphQL gestionado]].
+
 El último tramo del recorrido cubre tres motores donde la inyección vuelve a parecerse a la SQLi clásica: [[13 - DynamoDB, Cassandra (CQL) y Neo4j (Cypher)]].
 
 > [!info]+ Fuentes

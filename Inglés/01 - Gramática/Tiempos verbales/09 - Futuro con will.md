@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "will para predicciones, decisiones espontáneas, promesas y ofrecimientos; su contraste con going to y los casos con first conditional y time clauses"
 Fecha de actualización: 2026-08-03

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Examen
   - Tipo/Introduccion
 Descripción: "Puerta de entrada al área de inglés: cómo está organizada, qué examen prepara y con qué método sacarle partido"

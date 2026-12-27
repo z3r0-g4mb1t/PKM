@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "El function calling permite que el modelo invoque funciones predefinidas con argumentos derivados del prompt del usuario"

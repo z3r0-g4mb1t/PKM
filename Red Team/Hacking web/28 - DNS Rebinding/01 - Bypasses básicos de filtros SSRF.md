@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Modern-Exploitation
-Descripción: Antes del DNS rebinding, estos son los bypasses básicos de filtros SSRF — la primera línea de ataque, y el contexto que hace necesario el rebinding cuando fallan
+Descripción: "Antes del DNS rebinding, estos son los bypasses básicos de filtros SSRF — la primera línea de ataque, y el contexto que hace necesario el rebinding cuando fallan"
 Fecha de actualización: 2026-07-15
 Nota previa: "[[00 - Introducción a DNS Rebinding]]"
 Nota siguiente: "[[02 - DNS Rebinding para bypass de filtros SSRF]]"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El present simple para rutinas, hechos y verdades generales: estructura, la -s de tercera persona, excepciones, trampas de examen y fallos típicos"
 Fecha de actualización: 2026-08-03

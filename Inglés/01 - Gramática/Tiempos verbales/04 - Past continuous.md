@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El past continuous para acciones en curso, interrupciones y el fondo de una narración, con while/when y las restricciones de uso"
 Fecha de actualización: 2026-08-03

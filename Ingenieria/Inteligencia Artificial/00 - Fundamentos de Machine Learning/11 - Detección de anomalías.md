@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
   - Pentesting/Enumeracion
   - Tipo/Deteccion

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Generativa
   - Pentesting/Reporting
 Descripción: "Un abuse attack usa un LLM como herramienta para producir contenido dañino a escala"

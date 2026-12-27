@@ -9,7 +9,6 @@ Nota previa: "[[00 - Introducción al brute forcing]]"
 Nota siguiente: "[[02 - Generación de wordlists]]"
 Area: "[[Brute Forcing.base|Brute Forcing]]"
 ---
-
 La [[00 - Introducción al brute forcing|taxonomía conceptual]] se traduce en tres técnicas que de verdad usas contra un login: **diccionario** (el caballo de batalla), **híbrido** (diccionario mutado) y **máscara** (brute force acotado a un patrón). La fuerza bruta exhaustiva pura queda relegada a keyspaces diminutos.
 
 # Diccionario: la técnica de cabecera
@@ -18,7 +17,7 @@ La [[00 - Introducción al brute forcing|taxonomía conceptual]] se traduce en t
 
 Wordlists de referencia para login web (vienen en Kali/Parrot o se sacan de [SecLists](https://github.com/danielmiessler/SecLists)):
 
-| Wordlist                                    | Contenido                                   | Uso                                      |
+| **Wordlist**                                    | **Contenido**                                   | **Uso**                                      |
 | ------------------------------------------- | ------------------------------------------- | ---------------------------------------- |
 | `rockyou.txt`                               | ~14M de contraseñas de la brecha de RockYou | El diccionario por defecto               |
 | `2023-200_most_used_passwords.txt`          | Top 200 reutilizadas                        | Primer barrido rápido y sigiloso         |
@@ -64,7 +63,7 @@ for pin in range(10000):
         break
 ```
 
-<mark style="background: #FFB8EBA6;">El mismo principio sostiene el [[04 - Fuerza bruta de códigos 2FA y MFA|brute force de códigos 2FA]]</mark>: 6 dígitos son solo un millón de combinaciones, crackeables en minutos **si** no hay rate limiting. La defensa aquí nunca es la longitud, sino el límite de intentos.
+El mismo principio sostiene el [[04 - Fuerza bruta de códigos 2FA y MFA|brute force de códigos 2FA]]: 6 dígitos son solo un millón de combinaciones, crackeables en minutos **si** no hay rate limiting. La <mark style="background: #FF5582A6;">defensa aquí nunca es la longitud, sino el límite de intentos</mark>.
 
 # Híbrido: diccionario + mutación
 
@@ -80,33 +79,35 @@ $ grep -E '^.{8,}$' darkweb2017_top-10000.txt | grep -E '[A-Z]' | grep -E '[a-z]
 $ wc -l policy.txt
 89 policy.txt
 ```
+
 Cada `grep` encadenado exige una condición de la política: `^.{8,}$` descarta lo que mide menos de 8 caracteres, y `[A-Z]`/`[a-z]`/`[0-9]` exigen al menos una mayúscula, una minúscula y un dígito. <mark style="background: #FF5582A6;">De 10.000 a 89 candidatas</mark>: un ataque mucho más rápido y enfocado, porque todo lo que no cumple la política no puede ser la contraseña.
 
-**La forma moderna — reglas de mutación.** Encadenar `grep` filtra, pero no **genera** variantes nuevas. Para eso, el estándar son las reglas de `hashcat`/`John`, que mutan cada palabra (capitalizar, añadir años, `leet`...) y se pueden volcar a stdout para alimentar a un cracker `online` como [[03 - Hydra|Hydra]] o [[05 - ffuf y Burp Intruder para login|ffuf]]:
+**La forma moderna — reglas de mutación.** Encadenar `grep` filtra, pero no **genera** variantes nuevas. Para eso, el estándar son las reglas de `hashcat`/`John`, que <mark style="background: #ADCCFFA6;">mutan cada palabra</mark> (capitalizar, añadir años, `leet`...) y se pueden volcar a stdout para alimentar a un cracker `online` como [[03 - Hydra|Hydra]] o [[05 - ffuf y Burp Intruder para login|ffuf]]:
 
 ```shell-session
 $ hashcat --stdout rockyou.txt -r /usr/share/hashcat/rules/best64.rule > mutated.txt
+
 $ john --wordlist=base.txt --rules=Jumbo --stdout > mutated.txt
 ```
 
 > [!important]+ Genera offline, lanza online
-> Las reglas de `hashcat`/`John` se diseñaron para crackeo offline, pero `--stdout` las convierte en un **generador de wordlists**. Mutas en local a toda velocidad y luego lanzas la lista resultante —ya acotada— contra el login. Mezclar ambos mundos es el flujo profesional para el brute force web dirigido.
+> Las reglas de `hashcat`/`John` se diseñaron para crackeo offline, pero `--stdout` las convierte en un **generador de wordlists**. <mark style="background: #FFB8EBA6;">Mutas en local a toda velocidad y luego lanzas la lista resultante —ya acotada—</mark> contra el login. <mark style="background: #ADCCFFA6;">Mezclar ambos mundos es el flujo profesional para el brute force web dirigido</mark>.
 
 # Máscara: brute force con plantilla
 
 Cuando conoces el **formato** exacto (p. ej. "Nombre + 2 dígitos" o el patrón corporativo `Empresa@NN`), un `mask attack` recorre solo ese molde en lugar de todo el charset. La notación de `hashcat` define cada posición:
 
-| Token | Significado |
-| - | - |
+| **Token**       | **Significado**           |
+| ----------- | --------------------- |
 | `?l` / `?u` | minúscula / mayúscula |
-| `?d` / `?s` | dígito / símbolo |
-| `?a` | todos los imprimibles |
+| `?d` / `?s` | dígito / símbolo      |
+| `?a`        | todos los imprimibles |
 
 ```shell-session
 $ hashcat -a 3 -1 ?u?l 'Company?1?l?l?d?d?d' --stdout > masked.txt
 ```
 
-<mark style="background: #8000E1A6;">La máscara es brute force "con plantilla"</mark>: conocer la política convierte un espacio inabordable en uno recorrible. Generación de patrones y wordlists a medida con `crunch`, `CeWL` y compañía, en [[02 - Generación de wordlists]].
+<mark style="background: #FFB86CA6;">La máscara es brute force "con plantilla"</mark>: conocer la política convierte un espacio inabordable en uno recorrible. Generación de patrones y wordlists a medida con `crunch`, `CeWL` y compañía, en [[02 - Generación de wordlists]].
 
 > [!info]+ Fuentes
 > - [SecLists — Passwords](https://github.com/danielmiessler/SecLists/tree/master/Passwords) (wordlists)

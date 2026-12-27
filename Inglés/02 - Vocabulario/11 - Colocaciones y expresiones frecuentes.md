@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Colocaciones frecuentes con make, do, have, take y get, y expresiones fijas que suben la naturalidad en writing y speaking"
 Fecha de actualización: 2026-08-03

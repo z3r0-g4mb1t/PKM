@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Reporting
 Descripción: "Por qué un hallazgo escrito como riesgo de IA se archiva y el mismo hallazgo escrito como clase conocida se arregla, y qué recomendaciones no proponer nunca"
 Fecha de actualización: 2026-12-09

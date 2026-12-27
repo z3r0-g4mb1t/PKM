@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El present perfect continuous para enfatizar la duración de algo que sigue o acaba de terminar, y su contraste con el perfect simple"
 Fecha de actualización: 2026-08-03

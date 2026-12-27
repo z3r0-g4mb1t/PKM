@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Arsenal
   - Tipo/Arsenal
 Descripción: "Referencia transversal: las librerías con las que se construye tooling ofensivo en Go, mapeadas a la tarea que resuelven y con su estado en 2026"

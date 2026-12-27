@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Superlativos con -est y most, el uso obligatorio de the, irregulares y estructuras como one of the + superlativo + plural"
 Fecha de actualización: 2026-08-03

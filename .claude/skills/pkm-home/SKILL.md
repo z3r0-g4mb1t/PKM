@@ -13,7 +13,7 @@ description: Use when editing the vault dashboard (🏡 Home.md), the study trac
 
 | Archivo | Contenido |
 | - | - |
-| `🏡 Home.md` | 2 bloques `dataviewjs` (hero + áreas + certis + qué toca · buscador + ejes + mantenimiento) y HTML estático para el pie |
+| `🏡 Home.md` | **3** bloques `dataviewjs` — ① hero + áreas + certis + qué toca + plan de estudio · ② buscador + ejes + actividad y mantenimiento · ③ proyectos ofensivos — y HTML estático para «Accesos rápidos» y el pie |
 | `📋 Temario.md` | **Fuente única del progreso**: los módulos de cada certificación y los bloques de estudio, como casillas |
 | `.obsidian/snippets/home-dashboard.css` | Todo el estilo, *scoped* bajo `.home` (llega por `cssclasses: [home]`). Ninguna regla escapa a otras notas |
 | `.obsidian/appearance.json` | Solo `enabledCssSnippets: ["home-dashboard"]` |
@@ -94,7 +94,10 @@ Alimenta el panel de planificación de la Home. Una tarea por línea, editable d
 > [!warning]+ Doble anotación al cerrar un módulo
 > Las **tablas de path** (`htb-extraction-workflow/references/mapeo-paths.md`) y el **temario** cuentan cosas distintas y hay que tocar las dos: las tablas guardan el **mapeo y el detalle** (módulo → carpeta, cuántas notas, qué se modernizó, erratas de HTB); el temario guarda solo el **estado** para la Home. Al completar un módulo: `Estado` en la tabla **y** casilla en el temario.
 
-**Dependencia**: Dataview con **JavaScript habilitado** (`enableDataviewJs`, `enableInlineDataviewJs` en `.obsidian/plugins/dataview/data.json`). Es el único punto del vault que depende de ejecutar JS. Ambos bloques van con `try/catch` y fallback: si Dataview falla, la home degrada a hero estático en lugar de romperse.
+**Dependencia**: Dataview con **JavaScript habilitado** (`enableDataviewJs`, `enableInlineDataviewJs` en `.obsidian/plugins/dataview/data.json`). Es el único punto del vault que depende de ejecutar JS. Los tres bloques van con `try/catch` y fallback: si Dataview falla, la home degrada a hero estático en lugar de romperse.
+
+> [!warning]+ Cada bloque es un ámbito aparte, y eso se paga
+> Los bloques `dataviewjs` no comparten *scope*, así que `esc()` está **copiado tres veces** y cada bloque reimplementa sus utilidades. Es deuda aceptada a propósito (decisión del 2026-12-26): centralizarlas en `dv.view("scripts/…")` obligaría a meter una carpeta de JS dentro del vault y a excluirla de ~290 `.base` y del buscador, y la ganancia es solo de higiene. **Al tocar una utilidad duplicada, cambiarla en los tres sitios.**
 
 **Doble tema**: los colores se declaran como variables en `.theme-light .home` (Soft Paper) y `.theme-dark .home` (AnuPpuccin / Catppuccin Mocha); el resto del CSS es agnóstico. Al tocar el snippet, **verificar siempre en los dos modos**.
 

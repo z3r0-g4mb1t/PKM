@@ -2,7 +2,7 @@
 tags:
   - Proyectos
   - Python
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Tipo/Proyecto
 Descripción: "Decide qué ataque de cracking lanzar dado un presupuesto de horas, modelando keyspace × velocidad × probabilidad de acierto en vez de tirar rockyou y esperar"
 Fecha de actualización: 2026-09-21

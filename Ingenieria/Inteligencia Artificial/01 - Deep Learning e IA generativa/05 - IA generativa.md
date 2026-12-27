@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Generativa
 Descripción: "Un modelo generativo aprende la distribución de los datos de entrenamiento y sabe producir muestras nuevas que provienen de esa misma distribución"
 Fecha de actualización: 2026-07-28

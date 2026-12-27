@@ -1,7 +1,7 @@
 ---
 tags:
-  - "#Ingenieria"
-  - "#Datos"
+  - Ingenieria
+  - Datos
   - Tipo/Introduccion
 Descripción: "El dato se gestiona para maximizar su valor"
 Fecha de actualización: 2025-09-24

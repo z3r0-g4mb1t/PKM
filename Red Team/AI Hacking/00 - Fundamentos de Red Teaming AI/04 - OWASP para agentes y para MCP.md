@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting
 Descripción: "Las dos listas que de verdad aplican a un objetivo agéntico: el Top 10 for Agentic Applications 2026 y el MCP Top 10, con lo que añaden sobre la lista de LLM"

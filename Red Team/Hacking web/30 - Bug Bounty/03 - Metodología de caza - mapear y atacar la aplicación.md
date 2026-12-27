@@ -3,6 +3,7 @@ tags:
   - Web/Red-Team
   - Bug-Bounty
   - Pentesting/Enumeracion
+  - Tipo/Playbook
 Descripción: "El recon (02 - Recon y herramientas para bug bounty) te da la superficie; encontrar bugs es lo que haces encima de ella"
 Fecha de actualización: 2026-07-27
 Nota previa: "[[02 - Recon y herramientas para bug bounty]]"

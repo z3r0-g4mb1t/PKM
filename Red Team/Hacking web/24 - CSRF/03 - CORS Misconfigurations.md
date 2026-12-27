@@ -126,6 +126,8 @@ La detección manual en Repeater es fiable, pero a escala conviene automatizar: 
 
 Si la misconfiguración permite leer respuestas autenticadas, podemos ir más allá de exfiltrar datos: leer un token CSRF válido y usarlo para completar un ataque CSRF que la protección por tokens debería haber impedido — [[04 - Bypass de tokens CSRF vía CORS]].
 
+Sobre una API **GraphQL** el impacto se multiplica: un solo origen reflejado permite pedir, en una única operación, exactamente los campos que el atacante elija de todo lo que la víctima pueda ver. Y el endpoint suele aceptar además content-types "simples" que convierten el CSRF en ejecución de mutations sin preflight — [[09 - CSRF y confusión de content-type en GraphQL]].
+
 > [!info]+ Fuentes de referencia
 > - [Chrome for Developers — Local Network Access](https://developer.chrome.com/blog/local-network-access) y [PNA preflights](https://developer.chrome.com/blog/private-network-access-preflight)
 > - [PortSwigger — CORS misconfigurations](https://portswigger.net/web-security/cors)

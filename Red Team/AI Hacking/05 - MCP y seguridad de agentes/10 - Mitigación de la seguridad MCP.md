@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Reporting
   - Tipo/Defensa
 Descripción: "La defensa de MCP se reparte entre quien implementa un servidor y quien conecta un cliente a servidores de terceros, y ambos lados tienen requisitos concretos de la spec oficial"

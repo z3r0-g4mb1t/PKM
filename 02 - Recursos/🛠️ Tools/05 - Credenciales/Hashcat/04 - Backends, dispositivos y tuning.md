@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Post-Explotacion
 Descripción: "Elegir dispositivo y perfil de carga con criterio: qué mide realmente -w, cuándo -O recorta la contraseña y qué opciones se citan mal en los cursos"
 Fecha de actualización: 2026-12-16

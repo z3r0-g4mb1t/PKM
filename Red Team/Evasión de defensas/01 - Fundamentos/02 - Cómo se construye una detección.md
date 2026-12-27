@@ -5,7 +5,7 @@ tags:
   - EDR
   - Tipo/Deteccion
 Descripción: "Para evadir con criterio hay que pensar como el ingeniero de detección que hay al otro lado"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-26
 Nota previa: "[[01 - Mapa de telemetría de Windows]]"
 Nota siguiente: "[[03 - Tipos de bypass y la cadena de evasión]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
@@ -57,7 +57,7 @@ network where event.type == "start" and network.direction == "outgoing" and
  not process.name in ("chrome.exe","msedge.exe","firefox.exe", ...)
 ```
 
-Aunque renombres la herramienta, <mark style="background: #FFB86CA6;">hablar por el puerto 88 desde un proceso que no es `lsass.exe` sigue disparando</mark>. Pero fíjate en la **lista de exenciones**: si renombras tu binario a `opera.exe` (que está exento) *y* cambias los argumentos, evades ambas. Cada exención que un ingeniero añade para bajar falsos positivos es un [[03 - Tipos de bypass y la cadena de evasión|logical bypass]] regalado. [[26 - Kerberoasting|Ver el ataque en detalle]].
+Aunque renombres la herramienta, <mark style="background: #FFB86CA6;">hablar por el puerto 88 desde un proceso que no es `lsass.exe` sigue disparando</mark>. Pero fíjate en la **lista de exenciones**: si renombras tu binario a `opera.exe` (que está exento) *y* cambias los argumentos, evades ambas. Cada exención que un ingeniero añade para bajar falsos positivos es un [[03 - Tipos de bypass y la cadena de evasión|logical bypass]] regalado. [[28 - Kerberoasting|Ver el ataque en detalle]].
 
 # La pirámide del dolor
 
@@ -80,6 +80,18 @@ Cambiar un hash o una IP no te cuesta nada (base de las detecciones frágiles); 
 - **En el backend**: soporta un set enorme de reglas pero introduce **delay** en la respuesta — y depende del canal agente→servidor, que es atacable.
 
 Esa asimetría explica por qué muchas alertas *no* bloquean: disparan y esperan intervención humana. Si el alert salta a las 3 AM de un sábado, tienes ventana. Aun así, contra un SOC maduro, **cualquier** detección es cara: una vez te ven, te cazan.
+
+# De la regla al veredicto: la agregación
+
+Una regla por sí sola casi nunca genera una alerta de severidad alta. <mark style="background: #ADCCFFA6;">Los EDR modernos **agregan**: cada señal débil suma a una puntuación de riesgo por proceso, por host y por usuario, dentro de una ventana temporal</mark>, y la alerta se dispara cuando la suma cruza un umbral. Es el mismo modelo que el *anomaly scoring* del [[09 - WAF por dentro - motores, reglas y anomaly scoring|CRS en el mundo web]], aplicado al endpoint.
+
+Entender esto cambia tres cosas de tu forma de operar:
+
+1. **Ninguna acción individual te quema; la acumulación sí.** Un proceso con memoria no respaldada *y* una pila rara *y* una conexión a un dominio sin categoría es una alerta. Cada una por separado, probablemente no.
+2. <mark style="background: #FFB86CA6;">**El tiempo recicla el estado.**</mark> Las ventanas de correlación son finitas. Esperar entre acciones caras no es cobardía: es la única técnica que no cuesta nada y que funciona contra todos los productos. Es el fundamento del presupuesto de riesgo de la [[03 - Tipos de bypass y la cadena de evasión|nota siguiente]].
+3. **El proceso es la unidad de puntuación.** Acumular huella en un proceso y seguir trabajando ahí es peor que repartirla — y es precisamente el coste que se paga al ejecutar todo *in-process* con [[25 - Inyección moderna y EDR blinding|BOF]].
+
+También explica por qué la respuesta no es binaria: antes de bloquear, muchos productos suben el nivel de instrumentación de ese proceso (más sensores, muestreo de memoria, envío de la pila al backend). <mark style="background: #FF5582A6;">Que no te hayan bloqueado no significa que no te estén mirando más de cerca</mark>.
 
 > [!info]+ Detection-as-code moderno
 > Hoy la detección se versiona como código: **Sigma** (formato agnóstico), las [reglas de Elastic](https://github.com/elastic/detection-rules), mapeadas a **[MITRE ATT&CK](https://attack.mitre.org)**. Para validar coberturas (y para tu propio lab) están **Atomic Red Team** y el **MITRE ATT&CK Evaluations** — la mejor referencia pública de qué detecta cada EDR comercial. Consúltalos para saber a qué te enfrentas antes de un engagement.

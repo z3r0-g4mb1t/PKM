@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "En supervised learning cada ejemplo de entrenamiento viene con su respuesta correcta"
 Fecha de actualización: 2026-07-28

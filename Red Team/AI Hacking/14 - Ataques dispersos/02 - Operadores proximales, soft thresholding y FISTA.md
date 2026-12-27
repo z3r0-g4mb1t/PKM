@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "La maquinaria que hace que L1 produzca ceros exactos sin gradiente: el operador proximal, su forma cerrada para L1 (soft thresholding) y la aceleración de Nesterov que da FISTA"

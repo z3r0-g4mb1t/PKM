@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "picklescan detecta ficheros pickle de Python que realizan acciones sospechosas"

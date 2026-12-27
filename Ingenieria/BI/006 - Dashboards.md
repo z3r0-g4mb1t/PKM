@@ -1,9 +1,9 @@
 ---
 tags:
   - Ingenieria
-  - Análisis/Datos
-  - Visualización/Datos
-Descripción: "Una visualización de datos es una representación visual deseada con el propósito de transmitir el significado de los datos y las percepciones que se han podido obtener del…"
+  - Analisis/Datos
+  - Visualizacion/Datos
+Descripción: "Qué hace que un dashboard transmita el significado de los datos: principios de visualización, elección del gráfico y errores que distorsionan la lectura"
 Fecha de actualización: 2026-01-12
 Nota previa: "[[005 - Análisis de datos]]"
 Nota siguiente:

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Reporting
 Descripción: "Envenenar fracciones crecientes del entrenamiento y medir siempre contra el test limpio: cómo se cuantifica el daño del label flipping"

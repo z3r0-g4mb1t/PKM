@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Writing
 Descripción: "Cómo escribir el artículo de la Parte 2: enganchar al lector, estructura en párrafos, tono neutro y frases útiles, con modelo"
 Fecha de actualización: 2026-08-03

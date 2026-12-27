@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Server-Side/SSRF
-Descripción: "Confirmada la SSRF y mapeada la red interna, el objetivo es aumentar el impacto: alcanzar endpoints que solo escuchan en local, leer ficheros del servidor y —el salto…"
+Descripción: "Subir el impacto de una SSRF confirmada: alcanzar servicios que solo escuchan en local, leer ficheros del servidor y saltar al endpoint de metadatos cloud"
 Fecha de actualización: 2026-12-17
 Nota previa: "[[02 - Identificación de SSRF]]"
 Nota siguiente: "[[04 - Blind SSRF]]"
@@ -177,6 +177,6 @@ gopher://127.0.0.1:25/_MAIL%20FROM:attacker%40academy.htb%0ARCPT%20To:victim%40a
 > - [HackTricks — SSRF (gopher, schemes)](https://book.hacktricks.xyz/pentesting-web/ssrf-server-side-request-forgery) · [PayloadsAllTheThings — SSRF](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery)
 
 > [!important]+ SSRF vía API — el bug de más rendimiento en bug bounty
-> Las APIs son el hábitat natural del SSRF: parámetros que aceptan URLs — `url`, `callback`, `webhook`, `redirect_uri`, `image_url`, `dest`, `feed` — dejan apuntar el servidor a `169.254.169.254` (metadata cloud) o a hosts internos. <mark style="background: #FFB86CA6;">Ojo al encoding</mark>: si `?id=http://...` devuelve "parámetro inválido", prueba a **Base64-encodear** la URL — muchos backends la esperan en un formato concreto. CVEs recientes del patrón: **CVE-2024-52588** (webhooks de Strapi), **CVE-2024-5526** (Grafana OnCall). Fuente: [YesWeHack — SSRF guide](https://www.yeswehack.com/learn-bug-bounty/server-side-request-forgery-ssrf). El caso web-service equivalente es el [[04 - Ataques a xmlrpc.php|pingback de WordPress]]. Y el SSRF *con credenciales* más rentable de todos: el **proxy de data source de Grafana**, que habla con el origen usando las credenciales guardadas ([[01 - Observabilidad - Grafana, Kibana, Zabbix y Nagios|observabilidad]]).
+> Las APIs son el hábitat natural del SSRF: parámetros que aceptan URLs — `url`, `callback`, `webhook`, `redirect_uri`, `image_url`, `dest`, `feed` — dejan apuntar el servidor a `169.254.169.254` (metadata cloud) o a hosts internos. <mark style="background: #FFB86CA6;">Ojo al encoding</mark>: si `?id=http://...` devuelve "parámetro inválido", prueba a **Base64-encodear** la URL — muchos backends la esperan en un formato concreto. CVEs recientes del patrón: **CVE-2024-52588** (webhooks de Strapi), **CVE-2024-5526** (Grafana OnCall). Fuente: [YesWeHack — SSRF guide](https://www.yeswehack.com/learn-bug-bounty/server-side-request-forgery-ssrf). El caso web-service equivalente es el [[05 - Ataques a xmlrpc.php|pingback de WordPress]]. Y el SSRF *con credenciales* más rentable de todos: el **proxy de data source de Grafana**, que habla con el origen usando las credenciales guardadas ([[01 - Observabilidad - Grafana, Kibana, Zabbix y Nagios|observabilidad]]).
 
 Todo lo anterior asume que **vemos la respuesta**. Cuando no es así, entramos en el terreno restringido pero explotable de la [[04 - Blind SSRF]].

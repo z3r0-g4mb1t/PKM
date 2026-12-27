@@ -1,10 +1,9 @@
 ---
 tags:
-  - Go
   - Go/SMB
   - SMB
   - Tipo/Introduccion
-Descripción: "SMB es el protocolo más útil en post-explotación Windows: comparte archivos e impresoras, pero sobre todo permite comunicación entre procesos por named pipes, que es como PsExec…"
+Descripción: "Hablar SMB desde Go con go-smb2: comparticiones y, sobre todo, named pipes, el canal por el que funciona PsExec y media post-explotación en Windows"
 Fecha de actualización: 2026-07-24
 Nota previa: 
 Nota siguiente: "[[01 - Codificación binaria a medida - reflection y struct tags]]"

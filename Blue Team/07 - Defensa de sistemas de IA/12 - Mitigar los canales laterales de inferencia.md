@@ -2,7 +2,6 @@
 tags:
   - IA/Defensa
   - IA/LLM
-  - IA
   - Tipo/Defensa
 Descripción: "Las dos mitigaciones intuitivas del canal de streaming están publicadas como insuficientes, y la caché de prompts filtra entre usuarios sin posición de red privilegiada"
 Fecha de actualización: 2026-12-09

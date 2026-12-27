@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - LDAP
   - Tipo/Defensa
-Descripción: "La LDAP injection es más rara que la SQLi, así que hay mucha menos concienciación — potencialmente existe en cualquier aplicación con integración LDAP/AD. La buena noticia: las…"
+Descripción: "Cómo se previene la LDAP injection —escapado por contexto y bind parametrizado— y por qué la baja concienciación la deja viva en cualquier app con AD"
 Fecha de actualización: 2026-07-16
 Nota previa: "[[05 - Arsenal de herramientas LDAP]]"
 Nota siguiente: ""

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Tipo/Defensa
 Descripción: "Los tres mecanismos de DP-SGD (recorte por muestra, ruido gaussiano y contabilidad), su implementación con Opacus y las capas que rompen el entrenamiento"

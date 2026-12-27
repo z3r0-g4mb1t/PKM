@@ -132,7 +132,7 @@ Presentable cuando: sobre una API de laboratorio multi-tenant, descubre los IDs 
 
 # Conexiones en el vault
 
-Es la industrialización de [[07 - Identificación de IDORs]], [[08 - Enumeración masiva de IDOR]] y [[11 - Encadenamiento de IDOR]], y del BOLA de API en [[01 - Broken Object Level Authorization (API1)]] y [[03 - Broken Object Property Level Authorization (API3)]]. El caso GraphQL conecta con [[02 - IDOR en GraphQL]]; el second-order (IDs que solo emergen tras un flujo) con [[02 - Second-Order IDOR (blackbox)]]. La predicción de referencias codificadas se apoya en el proyecto vecino [[19 - Auditor de predicción de tokens de sesión]] y en [[09 - Bypass de referencias codificadas]].
+Es la industrialización de [[07 - Identificación de IDORs]], [[08 - Enumeración masiva de IDOR]] y [[11 - Encadenamiento de IDOR]], y del BOLA de API en [[01 - Broken Object Level Authorization (API1)]] y [[03 - Broken Object Property Level Authorization (API3)]]. El caso GraphQL conecta con [[05 - BOLA e IDOR en GraphQL]]; el second-order (IDs que solo emergen tras un flujo) con [[02 - Second-Order IDOR (blackbox)]]. La predicción de referencias codificadas se apoya en el proyecto vecino [[19 - Auditor de predicción de tokens de sesión]] y en [[09 - Bypass de referencias codificadas]].
 
 > [!info]+ Fuentes
 > - OWASP, [API Security Top 10 2023 — API1:2023 BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) — definición y metodología de prueba (consultado 2026-09-21).

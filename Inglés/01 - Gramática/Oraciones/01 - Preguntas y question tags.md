@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Formar preguntas (sí/no, con wh-, de sujeto) y las question tags para confirmar, con su regla de polaridad invertida"
 Fecha de actualización: 2026-08-03

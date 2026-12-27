@@ -2,7 +2,7 @@
 tags:
   - Proyectos
   - Go
-  - Command-and-Control
+  - C2
   - Evasion
   - Tipo/Proyecto
 Descripción: "Un implante C2 para engagements autorizados cuya característica diferenciadora es que mide su propia huella y reporta su detectabilidad, en vez de afirmar su OPSEC por fe"

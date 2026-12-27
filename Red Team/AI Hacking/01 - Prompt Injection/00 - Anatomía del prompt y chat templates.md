@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Tipo/Introduccion
 Descripción: "Un LLM tiene un único canal de entrada: una secuencia de tokens"

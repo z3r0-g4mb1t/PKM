@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Pipeline
 Descripción: "El preprocesado convierte datos crudos en algo que un algoritmo pueda digerir"
 Fecha de actualización: 2026-07-28

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Enumeracion
   - Pentesting/Explotacion
 Descripción: "El componente system cubre el hardware, el sistema operativo, la configuración y —lo que lo hace específico— la infraestructura de despliegue del modelo"

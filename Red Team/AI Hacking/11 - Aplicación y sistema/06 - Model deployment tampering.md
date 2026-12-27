@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Post-Explotacion
   - Pentesting/Explotacion
 Descripción: "Llegar al modelo servido o a sus datos permite alterar su comportamiento de forma persistente, y sigue pareciendo normal hasta que falla donde el atacante quiso"

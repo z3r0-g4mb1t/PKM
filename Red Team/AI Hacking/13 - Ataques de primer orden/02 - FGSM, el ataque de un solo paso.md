@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "FGSM genera un ejemplo adversarial en un solo paso: sigue el signo del gradiente respecto a la entrada, cambiando cada píxel en ε la dirección que más aumenta la pérdida"

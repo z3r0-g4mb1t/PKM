@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Modern-Exploitation
-Descripción: "El segundo uso del rebinding es en el navegador de la víctima: saltarse la Same-Origin Policy para acceder y exfiltrar datos de aplicaciones internas (detrás de NAT/firewall)…"
+Descripción: "Usar el rebinding en el navegador de la víctima para saltarse la Same-Origin Policy y leer aplicaciones internas detrás de NAT o firewall"
 Fecha de actualización: 2026-07-15
 Nota previa: "[[02 - DNS Rebinding para bypass de filtros SSRF]]"
 Nota siguiente: "[[04 - Herramientas, detección y prevención de DNS Rebinding]]"

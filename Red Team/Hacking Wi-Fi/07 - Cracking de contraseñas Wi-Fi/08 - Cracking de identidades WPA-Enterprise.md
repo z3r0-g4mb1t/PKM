@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/Enterprise
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Explotacion
 Descripción: "Qué credenciales deja escapar cada método EAP, por qué la identidad externa anónima invalida media técnica, y cómo se craquea un reto MSCHAPv2 offline"
 Fecha de actualización: 2026-08-04

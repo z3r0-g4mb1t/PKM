@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Datos
-Descripción: "Un pentester escribe código que habla con APIs y protocolos constantemente: consultar Shodan, pilotar el RPC de Metasploit, parsear la respuesta de un servicio, mover mensajes…"
+Descripción: "Serializar y parsear en Go para hablar con APIs y protocolos: structs con tags, marshal y unmarshal, y qué hacer cuando la respuesta no tiene forma fija"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[11 - Manejo de errores]]"
 Nota siguiente: "[[13 - Goroutines, channels y concurrencia]]"

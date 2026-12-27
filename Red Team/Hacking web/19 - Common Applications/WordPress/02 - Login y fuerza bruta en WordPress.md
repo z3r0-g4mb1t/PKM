@@ -70,7 +70,7 @@ $ wpscan --password-attack xmlrpc -t 20 -U admin,david -P passwords.txt --url ht
 ```
 
 > [!warning]+ `system.multicall`: fuerza bruta amplificada
-> El verdadero motivo por el que `xmlrpc` sigue importando es el método **`system.multicall`**: empaqueta **cientos de llamadas `wp.getUsersBlogs` en una sola petición HTTP**. <mark style="background: #FFB86CA6;">Un request = cientos de intentos de contraseña</mark>, lo que multiplica la velocidad y **evade** las defensas que cuentan *requests* (fail2ban, rate-limit por IP, límites de intentos de login). Por eso el *hardening* moderno bloquea `system.multicall` o desactiva `xmlrpc.php` entero ([[05 - Detección y evasión en WordPress]]). Su superficie completa como web service — pingback SSRF, XSPA, IP disclosure — está en [[04 - Ataques a xmlrpc.php]].
+> El verdadero motivo por el que `xmlrpc` sigue importando es el método **`system.multicall`**: empaqueta **cientos de llamadas `wp.getUsersBlogs` en una sola petición HTTP**. <mark style="background: #FFB86CA6;">Un request = cientos de intentos de contraseña</mark>, lo que multiplica la velocidad y **evade** las defensas que cuentan *requests* (fail2ban, rate-limit por IP, límites de intentos de login). Por eso el *hardening* moderno bloquea `system.multicall` o desactiva `xmlrpc.php` entero ([[05 - Detección y evasión en WordPress]]). Su superficie completa como web service — pingback SSRF, XSPA, IP disclosure — está en [[05 - Ataques a xmlrpc.php]].
 
 # Application Passwords — el vector moderno
 

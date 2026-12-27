@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Sintaxis
 Descripción: "Las funciones en Go son valores de primera clase: las asignas a variables, las pasas como argumento y las devuelves desde otras funciones"

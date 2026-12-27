@@ -2,13 +2,13 @@
 
 Leer la sección del área antes de ampliarla o reorganizarla.
 
-#### Estructura del área Active Directory (actualizada 2026-11-23, ADR 030)
+#### Estructura del área Active Directory (actualizada 2026-12-26, ADR 064)
 
-El área `Red Team/Active Directory/` quedó con **15 Level-2 y 79 notas** (secuencia global 00-78), tras **cuatro** renumerados ya **ejecutados** (los dos primeros y el cuarto vía API `app.fileManager.renameFile`; el tercero, ADR 029, vía **PowerShell con Obsidian cerrado**). El de ADR 030 se hizo con Obsidian **abierto** vía un script `obsidian eval` que recorre la cadena `prev`/`next` en memoria y renombra en orden de lectura: `renameFile` reescribe los wikilinks vault-wide **incluido el frontmatter `prev`/`next`** (su única carencia son los links dentro de bloques de código, inexistentes entre notas AD). Verificado: 0 wikilinks rotos, cadena 00→71 íntegra.
+El área `Red Team/Active Directory/` tiene **16 Level-2 y 81 notas** (secuencia global **00-80**) tras el renumerado `+2` de ADR 064, que insertó `01 - Descriptores de seguridad de objetos de AD` y `05 - El PAC por dentro` en los fundamentos. Antes de eso quedó con 15 Level-2 y 79 notas (00-78), tras **cuatro** renumerados ya **ejecutados** (los dos primeros y el cuarto vía API `app.fileManager.renameFile`; el tercero, ADR 029, vía **PowerShell con Obsidian cerrado**). El de ADR 030 se hizo con Obsidian **abierto** vía un script `obsidian eval` que recorre la cadena `prev`/`next` en memoria y renombra en orden de lectura: `renameFile` reescribe los wikilinks vault-wide **incluido el frontmatter `prev`/`next`** (su única carencia son los links dentro de bloques de código — **sí los hay**: ADR 064 encontró 6 colgando en `Tools/`, `Evasión de defensas` y dentro del área). Verificado tras ADR 064: 0 wikilinks rotos y cadena **00→80** recorrida entera sin ciclos ni huérfanas.
 
 | Folder | Sub-tema | Notas | Origen |
 | - | - | - | - |
-| `00 - Fundamentos de AD` | Fundamentos AD.base | 00-03 | **net-new** (ADR 028): modelo de identidad, dónde viven las credenciales, NTLM, Kerberos |
+| `00 - Fundamentos de AD` | Fundamentos AD.base | 00-05 | **net-new** (ADR 028), ampliado en **ADR 064**: modelo de identidad, **descriptores de seguridad de objetos de AD** (net-new), dónde viven las credenciales, NTLM, Kerberos, **el PAC** (net-new) |
 | `01 - Enumeración` | AD Enumeración.base | 04-10 | CPTS #13 + **`05 - Operar AD desde un C2` net-new** (ADR 030, puente CRTO Beacon↔impacket) |
 | `02 - LDAP y enumeración` | AD LDAP.base | 11-18 | CAPE #2 |
 | `03 - Ataques de credenciales` | AD Ataques de credenciales.base | 19-27 | CPTS #13 + AS-REP (ADR 029) + **`20 - Coerción de autenticación` y `21 - NTLM Relay` net-new** (ADR 030) |

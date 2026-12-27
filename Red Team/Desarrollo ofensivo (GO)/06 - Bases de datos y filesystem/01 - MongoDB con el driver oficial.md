@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Datos
   - MongoDB
 Descripción: "MongoDB es la base NoSQL que más te vas a encontrar"

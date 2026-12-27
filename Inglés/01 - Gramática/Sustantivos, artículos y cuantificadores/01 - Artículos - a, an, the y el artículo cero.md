@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El uso de a/an, the y el artículo cero: primera vs segunda mención, genéricos sin artículo y expresiones fijas"
 Fecha de actualización: 2026-08-03

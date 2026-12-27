@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
   - Web/Red-Team
 Descripción: "Un servidor MCP guarda credenciales de los sistemas que integra y las filtra en errores y logs; su control de acceso es el del servicio de detrás"

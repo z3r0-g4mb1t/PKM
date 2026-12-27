@@ -113,35 +113,35 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Ingenieria/♾️ Full-Stack/MongoDB/MongoDB.base",
+        "pattern": "Ingenieria/Full-Stack/MongoDB/MongoDB.base",
         "patternType": "STRICT"
       },
       {
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Ingenieria/♾️ Full-Stack/Full-Stack.base",
+        "pattern": "Ingenieria/Full-Stack/Full-Stack.base",
         "patternType": "STRICT"
       },
       {
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Ingenieria/♾️ Full-Stack/Node.js/Node.js.base",
+        "pattern": "Ingenieria/Full-Stack/Node.js/Node.js.base",
         "patternType": "STRICT"
       },
       {
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Ingenieria/♾️ Full-Stack/React.js/React.js.base",
+        "pattern": "Ingenieria/Full-Stack/React.js/React.js.base",
         "patternType": "STRICT"
       },
       {
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Ingenieria/♾️ Full-Stack/Express.js/Express.js.base",
+        "pattern": "Ingenieria/Full-Stack/Express.js/Express.js.base",
         "patternType": "STRICT"
       },
       {
@@ -169,7 +169,7 @@
         "name": "",
         "active": true,
         "type": "FILES",
-        "pattern": "Ingenieria/♾️ Full-Stack/Fundamentos/Fundamentos.base",
+        "pattern": "Ingenieria/Full-Stack/Fundamentos/Fundamentos.base",
         "patternType": "STRICT"
       },
       {

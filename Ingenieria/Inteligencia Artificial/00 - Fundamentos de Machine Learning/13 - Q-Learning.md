@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "Q-learning aprende, para cada par estado-acción, cuánta recompensa acumulada cabe esperar si se toma esa acción y después se sigue la política óptima"
 Fecha de actualización: 2026-07-28

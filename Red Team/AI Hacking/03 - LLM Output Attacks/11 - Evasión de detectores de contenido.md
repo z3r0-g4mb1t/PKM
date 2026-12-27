@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Post-Explotacion
 Descripción: "Generar el contenido es la mitad del problema para un adversario; la otra es que no lo detecten al distribuirlo"

@@ -42,7 +42,7 @@ Esta es la idea que hay que interiorizar. <mark style="background: #ADCCFFA6;">C
 
 <mark style="background: #8000E1A6;">Esto significa que la latencia de cada acción la marca el intervalo de *check-in*</mark>: si el implante llama a casa cada 60 segundos, tu `whoami` tarda hasta un minuto en responder. Es una renuncia deliberada a la inmediatez a cambio de **sigilo**: un canal que habla poco y a intervalos irregulares se parece a tráfico legítimo; uno constante grita "shell interactiva". Ese compromiso —asíncrono vs. interactivo— es el eje de [[01 - Beacon vs sesión interactiva]], y la elección del canal por el que viaja el check-in, el de [[02 - Canales y protocolos de C2]].
 
-El encuadre operativo de cómo se traslada esto a un pentest de Active Directory —por qué no lanzas `impacket` desde Kali sino desde el implante— está en [[05 - Operar AD desde un C2]].
+El encuadre operativo de cómo se traslada esto a un pentest de Active Directory —por qué no lanzas `impacket` desde Kali sino desde el implante— está en [[07 - Operar AD desde un C2]].
 
 # Dónde encaja en el engagement
 

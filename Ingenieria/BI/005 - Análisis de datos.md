@@ -1,7 +1,7 @@
 ---
 tags:
   - Datos
-  - Análisis/Datos
+  - Analisis/Datos
   - Ingenieria
 Descripción: "El análisis de datos es la ciencia de examinar conjuntos de datos para obtener conclusiones, identificar tendencias y mejorar la toma de decisiones"
 Fecha de actualización: 2025-12-04

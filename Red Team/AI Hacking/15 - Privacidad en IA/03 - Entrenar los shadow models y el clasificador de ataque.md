@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Pentesting/Explotacion
 Descripción: "El pipeline sombra paso a paso y por qué la configuración del módulo se rompe sola: modelos sombra regularizados no imitan a un objetivo sobreajustado a propósito"

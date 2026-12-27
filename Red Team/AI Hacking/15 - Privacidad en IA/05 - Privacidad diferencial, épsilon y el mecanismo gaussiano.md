@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Tipo/Defensa
 Descripción: "Qué garantiza (ε,δ)-DP, qué NO garantiza, y las tres preguntas ante cualquier afirmación de privacidad diferencial: unidad de privacidad, delta y composición"

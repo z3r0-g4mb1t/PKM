@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/RAG
   - Tipo/Arsenal
 Descripción: "El set para auditar RAG: clientes de base vectorial, replicación local del embedding, inversión con vec2text y el banco de pruebas que hay que construir uno mismo"

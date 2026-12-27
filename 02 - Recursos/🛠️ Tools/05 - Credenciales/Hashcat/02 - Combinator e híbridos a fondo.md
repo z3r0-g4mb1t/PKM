@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Post-Explotacion
 Descripción: "Los modos -a 1, -a 6 y -a 7, y las dos opciones que los hacen realmente útiles: las reglas por lado -j y -k que casi nadie usa"
 Fecha de actualización: 2026-08-04

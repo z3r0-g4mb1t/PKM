@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/LLM
   - IA/Generativa
 Descripción: "Un Large Language Model es un transformer de solo decoder, entrenado sobre volúmenes masivos de texto, que genera texto prediciendo el siguiente token una y otra vez"

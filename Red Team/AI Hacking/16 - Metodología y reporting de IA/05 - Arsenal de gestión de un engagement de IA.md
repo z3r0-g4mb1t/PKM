@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Arsenal
 Descripción: "Lo que hace falta para llevar un engagement de IA sin perder trazabilidad: inventario de artefactos plantados, repetibilidad y un entregable que sobreviva al informe"

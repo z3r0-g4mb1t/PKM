@@ -22,3 +22,6 @@ Construir el copiloto operativo como **skill de Claude Code** (`pkm-copilot`) qu
 - Cierra el bucle de calidad: cuando una técnica aplica y **no hay nota**, la skill lo marca como «candidato a nota» en vez de improvisar → alimenta `htb-extraction-workflow` / `pkm-research`.
 - `CLAUDE.md` gana una fila en «Dónde está el detalle»; la skill `pkm-home` apunta aquí para la pregunta «¿qué pruebo?».
 - Si el piloto de metadatos se ejecuta más adelante, será decisión propia con su ADR y tocará `CLAUDE.md` + `pkm-note-format`.
+
+> [!important]+ Matiz medido después (2026-12-24)
+> La premisa «`Descripción` es un índice semántico ya mantenido» era optimista: al auditar el vault aparecieron **65 descripciones cortadas a media frase**, **50 por encima de los 182 caracteres** y un patrón frecuente de descripción que es *la primera frase del cuerpo* en vez de *qué resuelve la nota*. Se arreglaron las 111 en el trabajo del ADR `063`, que además concluye que el cuello de botella de la v1 no era el índice sino la **falta de interpretación de la evidencia**. La decisión de fondo de este ADR —skill de búsqueda, no metadatos— se mantiene; el piloto `Requiere`/`Obtiene` queda descartado también por ese motivo. Ver `063 - Copiloto v2 - interpretación de evidencia y procedimiento de operación`.

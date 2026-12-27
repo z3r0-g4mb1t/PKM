@@ -26,7 +26,6 @@ Area: "[[Wireshark.base|Wireshark]]"
 - Capacidades de descifrado para IPsec, ISAKMP, Kerberos, SNMPv3, SSL/TLS, [[03 - Cifrado y descifrado WEP paso a paso|WEP]] y WPA/WPA2 — configurable en *Preferences ▸ Protocols ▸ IEEE 802.11*, ver [[05 - Airdecap-ng]]
 - Muchos muchos más...
 
----
 
 # Requisitos de uso
 ## Windows
@@ -45,7 +44,6 @@ Area: "[[Wireshark.base|Wireshark]]"
 - Los paquetes binarios están disponibles para la mayoría de las distribuciones de Unix y Linux.
 - Para validar si el paquete existe en un host, se puede utilizar el siguiente comando: `which wireshark`
 
----
 
 # TShark vs. Wireshark (Terminal vs. GUI)
 Ambas opciones tienen sus méritos. **TShark** es una herramienta de terminal basada en Wireshark. TShark comparte muchas de las mismas características que se incluyen en Wireshark e incluso comparte sintaxis y opciones. 
@@ -109,7 +107,6 @@ Capturing on 'eth0'
    13 0.397331368 140.82.113.4 → 172.16.146.2 TLSv1.3 145 Application Data 
 ```
 
----
 
 # GUI de Wireshark
 Analicemos esta vista de la GUI de Wireshark.
@@ -141,7 +138,6 @@ El siguiente gif mostrará los pasos.
 > [!danger]+
 > Cada vez que cambiemos las opciones de captura, Wireshark reiniciará el seguimiento. Wireshark tiene opciones de filtro de captura y visualización que se pueden utilizar.
 
----
 
 ## Procesamiento y filtrado previo y posterior a la captura
 Al capturar tráfico con Wireshark, tenemos varias opciones sobre cómo y cuándo filtramos el tráfico. Esto se logra utilizando filtros de captura y visualización. El primero se inicia antes de que comience la captura y el segundo durante o después de que se complete la captura.

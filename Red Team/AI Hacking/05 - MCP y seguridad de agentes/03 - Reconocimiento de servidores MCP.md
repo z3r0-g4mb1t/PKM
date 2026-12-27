@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "Antes de explotar un servidor MCP hay que inventariar qué expone: prompts, resources y tools, con sus parámetros y descripciones, que es donde vive toda la superficie"

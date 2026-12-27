@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Redes
   - Escaneo/Redes
 Descripción: "El escáner concurrente de 01 - Escáner TCP - de secuencial a concurrente tiene un punto ciego: contra objetivos con protección anti-SYN-flood, todos los puertos parecen abiertos"

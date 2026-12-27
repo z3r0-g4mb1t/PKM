@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting
 Descripción: "El Secure AI Framework (SAIF) de Google cubre la seguridad del pipeline completo de IA, de la recolección de datos al despliegue del modelo"
 Fecha de actualización: 2026-07-28

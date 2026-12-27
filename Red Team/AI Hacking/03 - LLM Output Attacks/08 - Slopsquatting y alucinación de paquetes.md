@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Los LLM inventan nombres de paquetes; el atacante registra ese nombre y el siguiente desarrollador que lo instale ejecuta su código"

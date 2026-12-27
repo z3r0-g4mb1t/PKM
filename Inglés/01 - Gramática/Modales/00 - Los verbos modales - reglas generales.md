@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
   - Tipo/Introduccion
 Descripción: "Qué son los verbos modales y las reglas comunes: sin -s, + infinitivo sin to, sin do, sin infinitivo ni participio propios y con verbos sustitutos"

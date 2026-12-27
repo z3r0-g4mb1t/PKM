@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/WPA
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Explotacion
 Descripción: "Qué herramienta usar para crackear una PSK y cuál está muerta: modos de hashcat vigentes y obsoletos, dónde gana aircrack-ng, dónde John, y por qué cowpatty ya no cuenta"
 Fecha de actualización: 2026-12-16

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "MCP viaja sobre JSON-RPC por stdio o HTTP; entender sus mensajes y su ciclo de vida es lo que permite hablar con un servidor a mano y auditarlo sin cliente"

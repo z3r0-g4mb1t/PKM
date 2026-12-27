@@ -5,7 +5,7 @@ tags:
   - Web/Red-Team
   - Authentication
   - Tipo/Proyecto
-Descripción: "Va más allá de medir entropía como Burp Sequencer: recupera el estado del PRNG débil (MT19937, LCG, time-seeded) tras un token y predice el siguiente para demostrar el account takeover"
+Descripción: "Más allá de medir entropía: recupera el estado del PRNG débil (MT19937, LCG, time-seeded) tras un token y predice el siguiente para demostrar el ATO"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[18 - Constructor de escapes de plantillas]]"
 Nota siguiente: "[[20 - Diferenciador de autorización multi-identidad]]"

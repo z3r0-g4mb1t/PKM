@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/DNS
   - DNS
-Descripción: "Del cliente al servidor: escribir tu propio servidor DNS. Es la base de varias técnicas ofensivas — spoofing (responder mentiras a las consultas), rogue access points con portal…"
+Descripción: "Escribir el servidor DNS propio, base de varias técnicas ofensivas: spoofing de respuestas, rogue AP con portal cautivo y exfiltración por DNS"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[01 - Enumeración concurrente de subdominios]]"
 Nota siguiente: "[[03 - DNS tunneling y multiplexado de C2]]"

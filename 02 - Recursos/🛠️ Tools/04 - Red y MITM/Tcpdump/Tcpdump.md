@@ -17,7 +17,6 @@ No requiere GUI y se puede utilizar a través de cualquier terminal o conexión 
 > [!todo]
 > Debido al acceso directo al hardware, necesitamos privilegios de `root` o del `administrator` para ejecutar esta herramienta. 
 
----
 
 # Capturas de tráfico con Tcpdump
 A continuación se muestra una tabla de parámetros Tcpdump básicos que podemos usar para modificar cómo se ejecutan nuestras capturas. Estos parámetros se pueden encadenar para crear cómo se nos muestra la salida de la herramienta en `STDOUT` y qué se guarda en el archivo de captura. Esta no es una lista exhaustiva y hay muchas más que podemos utilizar, pero estas son las más comunes y valiosas. Después, se muestran algunos ejemplos de ejecución de algunos comandos.
@@ -116,7 +115,6 @@ tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 
 > Al incluir el `-X`, ahora podemos ver el paquete un poco más claro. Obtenemos una salida ASCII a la derecha para interpretar cualquier cosa en texto claro que corresponda a la salida hexadecimal de la izquierda.
 > También podemos notar que tenemos información sobre las opciones del encabezado IP, como tiempo de vida, desplazamiento y otros indicadores, y más detalles sobre los protocolos de la capa superior, gracias a incluir mas verbosidad con `-v`
 
----
 
 # Interpretar salida de Tcpdump
 Al observar la salida de `tcpdump`, puede resultar un poco abrumadora. La imagen y la tabla de a continuación definirán cada campo.

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Arsenal
 Descripción: "a2a-inspector para el protocolo, AgentDojo e Inspect para medir, y el grafo de confianza que hay que dibujar a mano porque ninguna herramienta lo hace"

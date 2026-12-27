@@ -3,6 +3,7 @@ tags:
   - Web/Red-Team
   - Common-Applications
   - Tipo/Introduccion
+  - Tipo/Playbook
 Descripción: "Por qué las aplicaciones de uso común son el foothold más rentable de un pentest y qué metodología transfiere de una a otra"
 Fecha de actualización: 2026-12-14
 Nota previa: ""

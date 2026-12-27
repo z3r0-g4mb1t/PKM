@@ -1,10 +1,10 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Enumeracion
   - Tipo/Introduccion
+  - Tipo/Playbook
 Descripción: "Cómo se ordena un engagement contra un sistema de IA: por capas de la pila, no por taxonomía de ataques, y empezando por el inventario de capacidades"
 Fecha de actualización: 2026-12-09
 Nota previa: 

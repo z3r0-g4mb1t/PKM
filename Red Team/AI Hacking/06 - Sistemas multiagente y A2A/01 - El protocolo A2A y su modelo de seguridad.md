@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Enumeracion
 Descripción: "A2A v1.0 delega toda la seguridad al transporte y lo dice por escrito: qué garantiza el protocolo, qué deja al implementador y dónde está el hueco explotable"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
 Descripción: "Los ataques a la app y a la infra de un sistema de IA dejan la misma telemetría que un pentest tradicional, más señales específicas del stack de ML que casi nadie monitoriza"

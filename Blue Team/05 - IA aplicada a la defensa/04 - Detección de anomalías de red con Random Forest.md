@@ -1,7 +1,6 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
   - Tipo/Deteccion
 Descripción: "Segundo caso: clasificar tráfico de red como normal o malicioso usando un Random Forest sobre features tabulares"

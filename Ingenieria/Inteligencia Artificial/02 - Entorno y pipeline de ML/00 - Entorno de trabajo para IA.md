@@ -1,9 +1,8 @@
 ---
 tags:
-  - IA
   - IA/Pipeline
   - Tipo/Introduccion
-Descripción: "Montar el entorno de trabajo para ML tiene dos aristas: la práctica —que las dependencias no se peleen entre sí— y la de seguridad —que ese entorno es, en sí mismo, una…"
+Descripción: "Montar el entorno de ML por sus dos aristas: que las dependencias no se peleen, y que ese entorno es en sí mismo una superficie de ataque"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[07 - Modelos de difusión]]"
 Nota siguiente: "[[01 - Librerías de Python para IA]]"

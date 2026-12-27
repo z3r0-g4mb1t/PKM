@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Arsenal
   - Evasion
   - OPSEC

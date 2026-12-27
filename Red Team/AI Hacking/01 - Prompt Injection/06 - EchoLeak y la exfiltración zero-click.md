@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "La explotación sin ninguna interacción de la víctima: el atacante deja el payload, la víctima trabaja normal y los datos salen solos"

@@ -1,7 +1,6 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
 Descripción: "Dos ausencias notables frente al clasificador de spam: aquí no hay búsqueda de hiperparámetros —se usan los valores por defecto— y no se trata el desbalance de clases"
 Fecha de actualización: 2026-07-28

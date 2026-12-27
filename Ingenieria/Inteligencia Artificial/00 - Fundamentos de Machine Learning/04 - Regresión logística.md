@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "Pese al nombre, la logistic regression es un algoritmo de clasificación, no de regresión"
 Fecha de actualización: 2026-07-28

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
   - Tipo/Introduccion
 Descripción: "Comparativos de superioridad, igualdad e inferioridad: -er vs more, irregulares, than y as...as, con las reglas de escritura"

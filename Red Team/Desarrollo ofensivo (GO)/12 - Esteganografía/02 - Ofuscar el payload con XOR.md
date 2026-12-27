@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Esteganografia
   - Evasion
 Descripción: "El payload implantado en 01 - Implantar un payload en un chunk PNG va en claro: cualquiera que extraiga el chunk lo lee"

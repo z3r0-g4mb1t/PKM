@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
   - Tipo/Introduccion
 Descripción: "El zero conditional para verdades generales y automatismos (if + presente, presente), y cuándo if equivale a when"

@@ -3,38 +3,58 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - API
-Descripción: "BOPLA (Broken Object Property Level Authorization) agrupa dos subclases que atacan las propiedades de un objeto, no el objeto entero"
-Fecha de actualización: 2026-07-15
+Descripción: "Las dos caras del binding automático: la respuesta que devuelve el modelo entero y el PATCH que lo acepta entero, con las técnicas para descubrir propiedades ocultas"
+Fecha de actualización: 2026-12-23
 Nota previa: "[[02 - Broken Authentication (API2)]]"
 Nota siguiente: "[[04 - Unrestricted Resource Consumption (API4)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
 
-`BOPLA` (Broken Object Property Level Authorization) agrupa dos subclases que atacan las **propiedades** de un objeto, no el objeto entero:
+`BOPLA` (Broken Object Property Level Authorization) ataca las **propiedades** de un objeto, no el objeto entero. Agrupa dos subclases que son la misma causa vista desde los dos lados:
 
-- <mark style="background: #ADCCFFA6;">**Excessive Data Exposure**</mark>: la API devuelve propiedades sensibles que el usuario no debería ver.
-- <mark style="background: #ADCCFFA6;">**Mass Assignment**</mark>: la API permite **modificar** propiedades fuera del alcance autorizado.
+- <mark style="background: #ADCCFFA6;">**Excessive Data Exposure**</mark> (`CWE-213`): la respuesta devuelve propiedades que el usuario no debería ver.
+- <mark style="background: #ADCCFFA6;">**Mass Assignment**</mark> (`CWE-915`): la petición permite **modificar** propiedades fuera del alcance autorizado.
 
-Es la versión "a nivel de propiedad" del control de acceso roto, y ambas subclases nacen de la misma causa: <mark style="background: #FFB86CA6;">exponer el modelo de dominio completo en vez de un DTO acotado</mark>.
+La causa común: <mark style="background: #FFB86CA6;">exponer el modelo de dominio completo en vez de un DTO acotado</mark>, en la serialización (salida) y en el *binding* (entrada).
 
-# Excessive Data Exposure (CWE-213)
+# Por qué pasa: el binding automático
 
-Como customer, tenemos los roles `Suppliers_Get`/`Suppliers_GetAll`. Es normal que un marketplace deje ver datos de suppliers. Pero `GET /api/v1/suppliers` devuelve, además de `id`, `companyID` y `name`, los campos `email` y `phoneNumber`:
+Ningún desarrollador escribe `usuario.rol = peticion.rol`. Lo que escribe es una línea que el framework expande:
+
+| Framework | La línea que lo causa | Lo correcto |
+| - | - | - |
+| ASP.NET Core | `[FromBody] SupplierCompany model` sobre la entidad de dominio | Un DTO con solo los campos editables |
+| Rails | `User.update(params[:user])` | `params.require(:user).permit(:name, :email)` |
+| Django REST | `fields = '__all__'` | Lista explícita de `fields` |
+| Spring | `@ModelAttribute User user` | `@JsonIgnore` / DTO dedicado |
+| Mongoose / Express | `Object.assign(doc, req.body)` | *Pick* explícito de claves |
+
+En todos los casos, <mark style="background: #8000E1A6;">el framework hace lo razonable: mapear el JSON al objeto</mark>. El fallo es usar la entidad de dominio como contrato de la API.
+
+# Excessive Data Exposure
+
+Como customer con los roles `Suppliers_Get`/`Suppliers_GetAll`, es normal poder ver datos de suppliers. Pero `GET /api/v1/suppliers` devuelve, además de `id`, `companyID` y `name`, los campos `email` y `phoneNumber`:
 
 ```json
-{
-  "id": "...", "companyID": "...", "name": "ACME Corp",
-  "email": "sales@acme.htb", "phoneNumber": "+34..."
-}
+{ "id": "...", "companyID": "...", "name": "ACME Corp",
+  "email": "sales@acme.htb", "phoneNumber": "+34..." }
 ```
 
-<mark style="background: #FF5582A6;">Esos campos sensibles no deberían llegar al customer</mark>: con ellos puede contactar al supplier directamente y comprar fuera del marketplace (a precio con descuento), saltándose la comisión. Impacto económico directo para el negocio.
+<mark style="background: #FF5582A6;">Esos campos no deberían llegar al customer</mark>: con ellos contacta al supplier directamente y compra fuera del marketplace, saltándose la comisión. El impacto no es "fuga de datos": es **pérdida de ingresos**, y así es como hay que escribirlo en el informe.
 
-**Prevención**: el endpoint debe devolver un `DTO` (Data Transfer Object) con **solo** los campos pensados para el customer, no el modelo entero que usa la base de datos.
+## Dónde mirar
 
-# Mass Assignment (CWE-915)
+El patrón general es que **el front filtra y la API no**. Qué revisar en cada respuesta:
 
-Como supplier con rol `SupplierCompanies_Update`, consultamos nuestra empresa con `GET /api/v1/supplier-companies/current-user` y vemos el campo `isExemptedFromMarketplaceFee: 0` (pagamos comisión). El `PATCH /api/v1/supplier-companies` permite enviar ese campo:
+- Campos que la UI **no pinta en ninguna parte**: compara la respuesta con la pantalla.
+- Nombres sospechosos: `email`, `phone`, `passwordHash`, `salt`, `ssn`, `dob`, `internalNotes`, `createdBy`, `ipAddress`, `stripeCustomerId`, `*Token`, `*Secret`.
+- **Flags booleanos** (`isVerified`, `isInternal`, `hasPaid`): además de filtrar, te dicen qué campos existen para el mass assignment.
+- **Clientes distintos devuelven cosas distintas**: la app móvil y el panel de administración suelen llamar a los mismos endpoints con más privilegio y <mark style="background: #FFB8EBA6;">reciben más campos</mark>. Compara las tres respuestas.
+- **Parámetros de expansión**: `?include=owner`, `$expand=` (OData), `?fields=*`. Pedir más de lo que la UI pide es gratis.
+
+# Mass Assignment
+
+Como supplier con rol `SupplierCompanies_Update`, `GET /api/v1/supplier-companies/current-user` muestra el campo `isExemptedFromMarketplaceFee: 0`. Y el `PATCH` lo acepta:
 
 ```http
 PATCH /api/v1/supplier-companies HTTP/1.1
@@ -44,22 +64,55 @@ Content-Type: application/json
 { "isExemptedFromMarketplaceFee": 1 }
 ```
 
-Éxito. Al reconsultar, `isExemptedFromMarketplaceFee` es `1`: <mark style="background: #8000E1A6;">nos hemos eximido de la comisión que paga nuestra empresa por cada venta</mark>. El endpoint deja actualizar un campo que el supplier no debería tocar.
+Al reconsultar, vale `1`: <mark style="background: #8000E1A6;">la empresa deja de pagar la comisión de cada venta</mark>. Impacto económico directo y cuantificable — otra vez, eso es lo que hay que escribir, no "se puede modificar un campo".
 
-> [!important]+ Mass assignment: el mismo bug que en la web
-> Esto es exactamente lo que explotamos en [[11 - Encadenamiento de IDOR|el IDOR de Web Attacks]] al ponernos `role: web_admin`. El patrón: la API vincula automáticamente los campos del JSON al objeto del modelo (`model binding`), incluidos los que no salen en el formulario. <mark style="background: #FFB8EBA6;">Prueba siempre a enviar campos "extra"</mark> (`isAdmin`, `role`, `verified`, `balance`, `price`, `discount`) y compara la respuesta del `GET` con lo que el `PATCH`/`POST` acepta.
+## Las técnicas para encontrar las propiedades aceptadas
 
-**Prevención**: un `DTO` de entrada dedicado que incluya **solo** los campos que el usuario puede modificar. Nunca hacer binding directo del request al modelo de dominio.
+**1. Devolver el objeto entero.** La más efectiva y la menos usada: coge la respuesta completa del `GET`, cámbiale **un** campo sospechoso y mándala como `PATCH`/`PUT`. El binding acepta lo que reconoce e ignora el resto. Una petición y pruebas todo el modelo a la vez; si el campo cambia, ya sabes cuál era.
 
-# Cómo cazarlo
+```shell-session
+$ curl -s -H "Authorization: Bearer $JWT" https://target/api/v1/supplier-companies/current-user \
+  | jq '.supplierCompany | .isExemptedFromMarketplaceFee = 1' > body.json
+$ curl -s -X PATCH -H "Authorization: Bearer $JWT" -H 'Content-Type: application/json' \
+    --data @body.json https://target/api/v1/supplier-companies
+```
 
-1. Para **Excessive Data Exposure**: inspecciona cada respuesta buscando campos que no se usan en el front (`email`, `hash`, `ssn`, `internalNotes`, flags booleanos). La API a menudo devuelve más de lo que la UI muestra — el front filtra, la API no.
-2. Para **Mass Assignment**: enumera los campos de un objeto con un `GET`, y en el `PUT`/`PATCH`/`POST` **añade** los campos sensibles que viste. Herramientas como el *Param Miner* de Burp o `Arjun` ayudan a descubrir propiedades ocultas aceptadas.
+**2. El error locuaz.** Muchos frameworks responden `422` o `400` **enumerando** los campos que no reconocen, o quejándose del tipo de uno que sí: ambas respuestas confirman qué acepta. Mándale un campo basura y lee la queja.
+
+**3. El esquema, si existe.** El OpenAPI del endpoint de escritura lista las propiedades; compáralo con el del endpoint de lectura. <mark style="background: #FF5582A6;">La diferencia entre lo documentado y lo aceptado es el hallazgo</mark>: los frameworks aceptan lo que el modelo tenga, lo documente el esquema o no.
+
+**4. Descubrimiento de parámetros**: *Param Miner* (Burp) y `Arjun` prueban miles de nombres y detectan cuáles alteran la respuesta.
+
+**5. Los nombres de siempre**, cuando no hay nada mejor: `role`, `roles`, `isAdmin`, `is_staff`, `admin`, `permissions`, `verified`, `emailVerified`, `balance`, `credit`, `price`, `discount`, `quantity`, `status`, `tenantId`, `organizationId`, `ownerId`, `userId`, `createdAt`.
+
+## Mass assignment anidado y por tipo
+
+Dos variantes que el control del primer nivel no cubre:
+
+```json
+{ "name": "ACME", "owner": { "id": 1, "role": "admin" } }
+```
+
+Si el ORM persiste la relación en cascada (`include`, `nested attributes`, `save(cascade)`), el campo privilegiado entra por el objeto hijo aunque el padre esté filtrado.
+
+Y el **type juggling** sobre la propiedad: `"isAdmin": "false"` (una cadena no vacía es *truthy* en JS y PHP), `"isAdmin": 1`, `"role": ["user","admin"]`, `"price": -10`, `"price": 0.001`. Si el campo no está filtrado pero sí validado, el tipo es el siguiente vector.
+
+> [!important]+ Cómo distinguirlo de un BOLA
+> Si modificas **tu** objeto pero un campo que no te corresponde → BOPLA/mass assignment. Si modificas el objeto de **otro** → [[01 - Broken Object Level Authorization (API1)|BOLA]]. Y si las dos cosas a la vez, se reporta como **cadena**, porque la severidad es mucho mayor: cambiar el `role` de otra cuenta no es lo mismo que cambiar el tuyo. En GraphQL este bug es especialmente visible porque la introspección publica los `inputFields` aceptados ([[08 - Mutations y escalada de privilegios]]).
+
+# Prevención
+
+- **DTO de entrada y de salida**, distintos y explícitos. Nunca el modelo de dominio como contrato.
+- **Allowlist en el binding** (`permit`, lista de `fields`, `[Bind]`), jamás denylist: un campo nuevo en el modelo entra solo en la denylist que nadie actualizó.
+- **Los campos de privilegio se fijan en el servidor**: `role`, `balance`, `verified`, `price` se calculan o se leen de la sesión, no del cuerpo.
+- **Tests de serialización** en CI: por cada endpoint, un test que afirme el conjunto **exacto** de campos devueltos. Es lo que impide que un campo nuevo del modelo se filtre en el siguiente despliegue.
+- **Rechazar propiedades desconocidas** (`additionalProperties: false` en el esquema) en vez de ignorarlas en silencio: convierte el mass assignment en un `400`.
 
 Siguiente: [[04 - Unrestricted Resource Consumption (API4)|Unrestricted Resource Consumption]].
 
-## Referencias
+## Fuentes
 
-- OWASP — [API3:2023 BOPLA](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/)
+- OWASP — [API3:2023 BOPLA](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/) · [Mass Assignment Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html)
 - MITRE — [CWE-213](https://cwe.mitre.org/data/definitions/213.html) · [CWE-915](https://cwe.mitre.org/data/definitions/915.html)
-- HTB Academy — *API Attacks* (base, 2024)
+- [Arjun](https://github.com/s0md3v/Arjun) · Burp — *Param Miner*
+- HTB Academy — *API Attacks* (borrador de partida, 2024)

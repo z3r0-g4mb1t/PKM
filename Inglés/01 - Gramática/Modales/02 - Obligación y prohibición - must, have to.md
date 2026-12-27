@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Obligación con must y have to, prohibición con mustn't frente a ausencia de obligación con don't have to/needn't, y sus tiempos"
 Fecha de actualización: 2026-08-03

@@ -1,9 +1,8 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
-Descripción: "El filtrado de spam es el caso de uso más antiguo del ML en seguridad y sigue siendo el mejor punto de entrada: el problema está bien definido, hay datos etiquetados disponibles…"
+Descripción: "El caso de entrada al ML en seguridad: por qué el filtrado de spam es el mejor primer problema —bien definido y con datos etiquetados— y cómo lo resuelve Naive Bayes"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[00 - Machine learning aplicado a la defensa]]"
 Nota siguiente: "[[02 - Preprocesamiento de texto y extracción de features]]"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/DNS
   - DNS
   - Tipo/Introduccion

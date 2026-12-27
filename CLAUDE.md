@@ -43,15 +43,29 @@ El progreso vivo está en `📋 Temario.md` y en la memoria. Acrónimos verifica
 - **Densidad orientativa**: conceptuales ~1000–1500 palabras de teoría; operativas, menos. El mínimo es solo referencia (nunca rellenar); el máximo importa más: si se dispara, **dividir**.
 - **Voz profesional, no académica**: frases cortas, ejemplos concretos, advertencias accionables.
 
-## Estándares de calidad — los 3 ejes (todo el vault)
+## Estándares de calidad (todo el vault)
 
 Para **todo** contenido net-new. Las fuentes de HTB (sobre todo red/infra, AI y Wi-Fi) están desfasadas y traen erratas: son **borrador de partida**.
 
-1. **Investigar y profundizar siempre** (estado del arte actual, fuentes primarias): modernizar y señalar lo obsoleto, nunca traducir a ciegas. Mecánica → skill `pkm-research`.
-2. **Detección y evasión**, más a fondo que la fuente: telemetría que deja el atacante y cómo se evade hoy. Por defecto **nota dedicada**; si HTB ya lo cubre, respetar su formato y modernizar.
-3. **Arsenal de herramientas**: set profesional actual con el *cómo* (comando, cuándo usar cada una). Misma regla de forma que el eje 2.
+### Regla transversal: investigar y profundizar siempre
 
-Además: **fuentes citadas por-claim** y **gráficos** (tablas, Mermaid, `.canvas`) antes que párrafos densos; verificar que las imágenes renderizan.
+Estado del arte actual y fuentes primarias: modernizar y señalar lo obsoleto, nunca traducir a ciegas. **Fuentes citadas por-claim** (formato pendiente de decidir, ver § Deuda abierta). Aplica a toda nota, por eso **no es un eje ni lleva tag**. Mecánica → skill `pkm-research`.
+
+Además: **gráficos** (tablas, Mermaid, `.canvas`) antes que párrafos densos; verificar que las imágenes renderizan.
+
+### Los 5 ejes — las vistas transversales del vault (ADR 067)
+
+Son los tags `Tipo/*`, las fichas de `## Ejes` del Temario y las tarjetas de la Home: **las tres fuentes dicen lo mismo**. Por defecto cada eje es una **nota dedicada** por sub-tema; si HTB ya lo cubre, respetar su formato y modernizar.
+
+| Eje | Tag | Qué va ahí |
+| - | - | - |
+| Detección y evasión | `Tipo/Deteccion` | telemetría que deja el atacante y cómo se evade hoy |
+| Arsenal | `Tipo/Arsenal` | set profesional actual con el *cómo*: comando y cuándo usar cada una |
+| Defensa y mitigación | `Tipo/Defensa` | cómo se previene y se endurece |
+| Playbook | `Tipo/Playbook` | el procedimiento de principio a fin del sub-tema: línea principal, ramas y criterio de decisión. Es lo que consume `pkm-copilot` en modo atasco |
+| Puertas de entrada | `Tipo/Introduccion` | la nota por la que se empieza el sub-tema |
+
+`Tipo/Proyecto` **no es un eje**: marca la nota-artefacto de portfolio y tiene su propia sección en la Home.
 
 ### Regla de verificación (la que más errores ha cazado)
 
@@ -66,14 +80,22 @@ Además: **fuentes citadas por-claim** y **gráficos** (tablas, Mermaid, `.canva
 📋 Temario.md   fuente única del progreso
 02 - Recursos/  Biblioteca, Lenguajes, Templates, 🛠️ Tools, Decisiones estructurales
 03 - Archivos/  imágenes y adjuntos
-04 - PENDIENTES/ inbox por vaciar
 Ingenieria/     fundamentos: software, BBDD, cripto, IA (sin tilde en disco)
-Red Team/       Hacking web, Pentesting, Active Directory, AI Hacking, Evasión de defensas, Desarrollo ofensivo, Hacking Wi-Fi, Doctrina pentesting, Hacking de protocolos, OSINT
+Red Team/       Hacking web, Pentesting, Active Directory, AI Hacking, Evasión de defensas,
+                Desarrollo ofensivo (GO), Hacking Wi-Fi, Doctrina pentesting,
+                Hacking de protocolos, OSINT, Command and Control (C2), Proyectos
 Blue Team/      SOC, malware, IA para defender (05) y defender la IA (07)
 Redes/          fundamentos de redes y protocolos
 ```
 
-Cada área raíz tiene su `.base` Level 0.
+Cada área raíz tiene su `.base` Level 0. **El inbox vive en la raíz del vault**, como notas sueltas (`REVISAR ENLACES.md`, `IAs para hacking.md`, `Lugares donde aprender.md`): no hay carpeta `04 - PENDIENTES/`.
+
+**Áreas temporales, deliberadamente fuera de la Home** — no son deuda, no hay que reportarlas:
+
+| Carpeta | Qué es | Trato |
+| - | - | - |
+| `Inglés/` | material de estudio B1 autocontenido (ADR 020), con su Level 0 propio | no entra en `AREAS`/`RAICES` de la Home ni en el Temario |
+| `Optimizaciones/` | ajustes de Windows/Arch/juegos, ajeno al PKM | se queda donde está; excluida de los paneles de la Home |
 
 ## Dónde ubicar contenido
 
@@ -93,7 +115,7 @@ tags:
   - <área>              # Web/Red-Team, Pentesting, Active-Directory…
   - <fase>              # Pentesting/Enumeracion, /Explotacion…
   - <tema>              # XSS, Pivoting…
-  - <Tipo/…>            # solo la excepción: Introduccion, Deteccion, Defensa, Arsenal
+  - <Tipo/…>            # solo la excepción: Introduccion, Deteccion, Defensa, Arsenal, Playbook
 Descripción: "Qué resuelve la nota, en una frase de ≤180 caracteres sin punto final"
 Fecha de actualización: YYYY-MM-DD
 Nota previa: "[[Nombre]]"
@@ -102,7 +124,7 @@ Area: "[[XSS.base|XSS]]"   # .base Level 2, con alias, nunca Level 1
 ---
 ```
 
-- Un solo `---` de cierre, sin separador extra (ADR 037).
+- Un solo `---` de cierre del frontmatter, sin la segunda regla horizontal debajo (ADR 037). <mark>La ADR 037 **solo** cubre ese doble `---` pegado al frontmatter</mark>, no las reglas horizontales dentro del cuerpo, que no tienen convención decidida (ver § Deuda abierta).
 - Tags: reutilizar; kebab-case con iniciales en mayúscula, sin espacios; gana la variante jerárquica; no padre e hijo a la vez. Familias: `IA/…`, `Wi-Fi/…`, `OSINT/…`.
 - Marcas `<mark style="background: COLOR;">` con significado fijo: azul `#ADCCFFA6` definición · rosa `#FFB8EBA6` matiz · naranja `#FFB86CA6` impacto · morado `#8000E1A6` consecuencia · coral `#FF5582A6` hallazgo accionable o crítico.
 - Bloques de código siempre con lenguaje. Callouts de Obsidian para avisos. Sin `:` en nombres de fichero.
@@ -134,7 +156,7 @@ Referencias en `.claude/skills/htb-extraction-workflow/references/` (leer la que
 
 - **Skills de Obsidian primero** (`obsidian:*`) antes de crear notas o investigar. La CLI `obsidian` (`C:\Users\z3r0\AppData\Local\Programs\Obsidian\obsidian`) requiere la app abierta; tras editar por fuera, `obsidian command id="app:reload"` antes de validar.
 - **Git**: no hacer commits salvo petición explícita (Obsidian Git commitea solo). No tocar `.obsidian/` salvo que se pida; excepción: `snippets/home-dashboard.css`.
-- **No tocar** `TFG/`; `Blue Team/` solo si la tarea lo requiere; `Redes/` se puede leer y enlazar, modificar solo si se pide.
+- **No tocar** `Inglés/` ni `Optimizaciones/` (áreas temporales); `Blue Team/` solo si la tarea lo requiere; `Redes/` se puede leer y enlazar, modificar solo si se pide.
 - Antes de enlazar, comprobar el nombre exacto (los wikilinks rotos son silenciosos). **Nunca enlazar a una carpeta**: al pulsarlo se crea una nota vacía; enlazar a un `.base` o nota. Tras escribir en lote, verificar que ningún enlace quede roto.
 - Escribir enlaces salientes no es integrar: añadir también **enlaces entrantes** desde notas existentes.
 - Antes de crear un tag, buscar variantes.
@@ -144,12 +166,13 @@ Referencias en `.claude/skills/htb-extraction-workflow/references/` (leer la que
 - `Grep` **no es fiable con emoji**: usar `grep -rn` de bash, y contrastar si un `Grep` devuelve cero inesperado.
 - El clasificador de auto-mode a veces bloquea `Bash` benigno por el contexto ofensivo: preferir `Grep`/`Glob`/`Read`/`Edit` y, si no, comandos atómicos sin bucles ni pipes.
 - Tras **ejecutar una decisión estructural**, registrar un ADR en `02 - Recursos/Decisiones estructurales/NNN - <título>.md` (contexto → decisión → alternativas → consecuencias; sin Zettelkasten ni `Area`).
-- **Copiloto de auditoría** (`pkm-copilot`): la vía de uso del PKM *durante* un engagement, no para estudiar. Recupera por el campo `Descripción` + las áreas transversales (reporting en `Pentesting/11`, pivoting, OPSEC, OSINT). Es una herramienta **viva**: al añadir un área o un playbook nuevo al vault, reflejarlo en el mapa de su `SKILL.md`. Guía de uso y ejemplos en `02 - Recursos/Copiloto de auditoría - guía de uso.md`.
+- **Copiloto de auditoría** (`pkm-copilot`): la vía de uso del PKM *durante* un engagement, no para estudiar. Dos modos: `superficie` («¿qué pruebo aquí?») y `atasco` («probé X e Y, obtuve Z»), que es el que importa — lee la evidencia antes de buscar y responde con un procedimiento, no con un catálogo de notas. Recupera por el campo `Descripción` + las áreas transversales (reporting en `Pentesting/11`, pivoting, OPSEC, OSINT, arsenal). Es una herramienta **viva**: al añadir un área o un playbook nuevo al vault, reflejarlo en `.claude/skills/pkm-copilot/references/mapa-del-vault.md`. Guía de uso y ejemplos en `02 - Recursos/Copiloto de auditoría - guía de uso.md`.
 
 ## Deuda abierta
 
-- AI Hacking: 57 notas de julio sin ninguna fuente (otras 74 citan inline pero sin sección `## Fuentes`). No bumpear su fecha hasta revisarlas.
+- **Formato de citación inconsistente** (medido 2026-12-26 sobre las 1.976 notas con `Area`): **197 (10 %)** usan la sección `## Fuentes`, **1.485 (75 %)** citan inline sin ella y **464 (23 %)** no citan nada. ⚠️ **Tensión sin resolver**: la regla transversal de arriba pide «fuentes por-claim», pero la ADR 063 decidió que *la ausencia de `## Fuentes` no es señal de calidad* porque buena parte del vault es síntesis propia. Hay que decidir si la sección es obligatoria, recomendada o irrelevante — hoy las dos reglas se contradicen. El lote de AI Hacking de julio no bumpea fecha hasta revisarlo.
+- **Proyecto C2 a medio escribir** (deliberado, no reportar como roto): **9** wikilinks fantasma (medido 2026-12-26, no 2 como decía esta entrada). Siete salen de `Tools/11 - C2 y post-explotación/Sliver/01` y `/02`, y dos más de `C2/00 - Fundamentos de C2/`: `03 - Generación de implantes - beacons vs sessions`, `05 - Diseño de infraestructura por capas`, `06 - Redirectores HTTP y DNS`, `08 - Listeners, jobs y staging`, `10 - Interacción - sessions y beacons`, `13 - Ejecución de comandos y OPSEC de shell`, `16 - La Armory - aliases, extensiones y BOFs`, `22 - Detección y evasión de Sliver`, `23 - Automatización - gRPC y sliver-script`. Siguen en pie los dos `.base` Level 2 prematuros y vacíos, `C2/01 - Infraestructura de C2/` y `C2/02 - Detección y caza de C2/`. Al reanudar: escribir las notas o retirar carpeta y `.base` juntos. La numeración de los fantasmas (`03`, `05`, `06`, `08`, `10`, `13`, `16`, `22`, `23`) revela que el set de Sliver se planificó con ~24 notas y solo se escribieron tres. **Uno de los nueve rompe la cadena Zettelkasten, no solo un enlace del cuerpo**: `Tools/11 - C2 y post-explotación/Sliver/02 - La consola de Sliver` tiene `Nota siguiente` apuntando a `03 - Generación de implantes - beacons vs sessions`, que no existe — la cola del set queda sin cerrar.
+- **Reglas horizontales `---` en el cuerpo: sin convención** (medido 2026-12-26). **56 notas** usan `---` como separador dentro del cuerpo, hasta 14 en una sola (`Blue Team/00/Etapas/1️⃣ Etapa de preparación`). Se concentran en `Ingenieria/` (~28, apuntes académicos) y `Desarrollo ofensivo (GO)` (14); el área AD y los sets de `Tools/` tienen cero. ⚠️ **La ADR 037 no decide esto**: su alcance es el doble `---` pegado al frontmatter, y leerla como prohibición general del separador fue un error de esta sesión. Hay dos usos distintos que quizá merezcan trato distinto: el `---` **antes de un encabezado** (redundante, el encabezado ya separa) y el `---` **antes de un párrafo de cierre sin encabezado** (hace un trabajo real). Decidir si se normaliza, y en tal caso cuál de los dos. Cuatro notas de `Tools/` (`Tcpdump` ×2, `Wireshark` ×2) se normalizaron en esta sesión bajo la lectura equivocada: el cambio es defendible por sí mismo (sus diez separadores precedían todos a un encabezado) pero **no estaba mandatado**; copias de los originales en el scratchpad por si se quiere revertir.
 - El tag paraguas `IA` está en las ~200 notas del área junto a `IA/*`; unificar es decisión estructural.
-- Proyecto EDR (`Evasión de defensas/01-09`) en pausa: `.base` huérfanos y nota fantasma deliberada.
 - OSINT: pendiente auditoría formal, entrada en el Temario y valorar mover sus frameworks a `Tools/`.
 - AIVSS: el fallo del calculador (no pasa de ~1,06/10) está sin reportar a OWASP (`AI Hacking/16/03`).

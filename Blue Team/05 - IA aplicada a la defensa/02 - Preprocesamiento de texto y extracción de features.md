@@ -1,7 +1,6 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
 Descripción: "Un modelo no procesa texto: procesa vectores de números"
 Fecha de actualización: 2026-07-28

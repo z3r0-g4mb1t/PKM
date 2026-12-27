@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "En vez de un paso grande, I-FGSM da muchos pequeños reevaluando el gradiente y proyectando al presupuesto: mismo ε, mucha más efectividad, y es la base de PGD"

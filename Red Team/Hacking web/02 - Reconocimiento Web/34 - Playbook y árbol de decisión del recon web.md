@@ -5,6 +5,7 @@ tags:
   - Recon
   - Fuzzing
   - Tipo/Introduccion
+  - Tipo/Playbook
 Descripción: "Mapa operativo de toda la fase de recon web: qué hacer siempre y, según lo que obtengas, por dónde seguir — un árbol de decisión enlazado para usar ante un objetivo real"
 Fecha de actualización: 2026-12-08
 Nota previa: "[[33 - Scope, programa y gestión de datos de recon]]"

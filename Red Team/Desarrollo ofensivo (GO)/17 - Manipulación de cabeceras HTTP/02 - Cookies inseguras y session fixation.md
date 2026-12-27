@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/Web
   - Cookies
-Descripción: "Una cookie de sesión mal marcada es un token robable: sin HttpOnly la roba un XSS, sin Secure viaja en claro, sin SameSite habilita CSRF. Y si la app no rota el ID de sesión al…"
+Descripción: "Qué expone cada flag ausente de una cookie de sesión —HttpOnly, Secure, SameSite— y cómo la falta de rotación del ID al autenticar habilita session fixation"
 Fecha de actualización: 2026-07-26
 Nota previa: "[[01 - Auditoría de cabeceras de seguridad y clickjacking]]"
 Nota siguiente: "[[03 - Spoofing de User-Agent y sitios alternativos]]"

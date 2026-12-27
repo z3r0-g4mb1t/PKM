@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Modern-Exploitation
-Descripción: Cuando los bypasses básicos fallan porque el filtro resuelve el dominio y comprueba la IP, el DNS rebinding lo derrota explotando que el servidor resuelve el DNS dos veces
+Descripción: "Cuando los bypasses básicos fallan porque el filtro resuelve el dominio y comprueba la IP, el DNS rebinding lo derrota explotando que el servidor resuelve el DNS dos veces"
 Fecha de actualización: 2026-07-15
 Nota previa: "[[01 - Bypasses básicos de filtros SSRF]]"
 Nota siguiente: "[[03 - DNS Rebinding para bypass de Same-Origin Policy]]"

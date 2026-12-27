@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "El ASCII smuggling explota la brecha entre lo que un humano ve renderizado y lo que el tokenizador del modelo recibe"

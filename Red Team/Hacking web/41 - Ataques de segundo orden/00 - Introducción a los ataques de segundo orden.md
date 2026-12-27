@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Modern-Exploitation
   - Tipo/Introduccion
-Descripción: Una vulnerabilidad de segundo orden ocurre cuando el input malicioso no dispara el fallo en el punto de entrada, sino después, cuando la app lo almacena y lo procesa en otro sitio
+Descripción: "Una vulnerabilidad de segundo orden ocurre cuando el input malicioso no dispara el fallo en el punto de entrada, sino después, cuando la app lo almacena y lo procesa en otro sitio"
 Fecha de actualización: 2026-07-15
 Nota previa: ""
 Nota siguiente: "[[01 - Second-Order IDOR (whitebox)]]"

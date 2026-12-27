@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Server-Side/SSTI
   - Tipo/Arsenal
-Descripción: Herramientas para automatizar la detección y explotación de SSTI. La identificación del motor y la explotación con filtros/sandbox siguen siendo trabajo manual (las herramientas…
+Descripción: "Las herramientas que automatizan detección y explotación de SSTI, y qué sigue siendo manual: identificar el motor y sortear filtros y sandbox"
 Fecha de actualización: 2026-06-22
 Nota previa: "[[07 - Prevención de SSTI]]"
 Nota siguiente: ""

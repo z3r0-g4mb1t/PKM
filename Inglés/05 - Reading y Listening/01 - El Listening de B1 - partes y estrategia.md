@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Listening
 Descripción: "Las 4 partes del Listening, cómo aprovechar la doble escucha y la estrategia contra los distractores y la ortografía en los huecos"
 Fecha de actualización: 2026-08-03

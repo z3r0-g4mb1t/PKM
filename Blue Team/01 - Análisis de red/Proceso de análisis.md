@@ -3,7 +3,7 @@ tags:
   - Blue-Team
   - Redes
   - Sniffing
-Descripción: "El Proceso de análisis es un proceso dinámico que puede cambiar dependiendo de las herramientas que tengamos a mano, los permisos que nos otorgue la organización y la…"
+Descripción: "El proceso de análisis de red paso a paso y de qué depende: herramientas disponibles, permisos que da la organización y alcance acordado"
 Fecha de actualización: 2025-08-27
 Nota previa: "[[Tipos de análisis de red]]"
 Nota siguiente: 

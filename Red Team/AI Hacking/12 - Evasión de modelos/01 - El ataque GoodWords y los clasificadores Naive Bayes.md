@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "GoodWords evade un filtro Naive Bayes añadiendo palabras legítimas al spam: la independencia asumida suma la evidencia, y basta acumular bastante para invertir la decisión"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Reporting
 Descripción: "Escanear a mano sirve para un engagement"
 Fecha de actualización: 2026-07-28

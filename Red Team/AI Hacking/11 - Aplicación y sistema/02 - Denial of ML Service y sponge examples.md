@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Un modelo no consume recursos constantes: hay entradas del mismo tamaño que cuestan mil veces más de procesar, y eso convierte la inferencia en un vector de DoS"

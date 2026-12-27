@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Modern-Exploitation
   - IDOR
-Descripción: Primer caso práctico de segundo orden, desde whitebox (tenemos el código)
+Descripción: "Primer caso práctico de segundo orden, desde whitebox (tenemos el código)"
 Fecha de actualización: 2026-07-15
 Nota previa: "[[00 - Introducción a los ataques de segundo orden]]"
 Nota siguiente: "[[02 - Second-Order IDOR (blackbox)]]"

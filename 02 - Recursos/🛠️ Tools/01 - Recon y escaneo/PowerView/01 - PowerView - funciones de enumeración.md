@@ -24,8 +24,8 @@ Get-DomainGroup '*admin*'; Get-DomainGroupMember 'Domain Admins' -Recurse
 # Objetivos de credenciales (alto valor)
 
 ```powershell
-Get-DomainUser -SPN -Properties samaccountname,serviceprincipalname    # kerberoasteables → [[26 - Kerberoasting]]
-Get-DomainUser -PreauthNotRequired                                     # AS-REP roasteables → [[27 - AS-REP Roasting]]
+Get-DomainUser -SPN -Properties samaccountname,serviceprincipalname    # kerberoasteables → [[28 - Kerberoasting]]
+Get-DomainUser -PreauthNotRequired                                     # AS-REP roasteables → [[29 - AS-REP Roasting]]
 Get-DomainUser -LDAPFilter '(userAccountControl:1.2.840.113556.1.4.803:=1048576)'   # unconstrained delegation
 Get-DomainComputer -TrustedToAuth                                      # constrained delegation
 ```
@@ -37,7 +37,7 @@ Find-InterestingDomainAcl -ResolveGUIDs | ?{ $_.IdentityReferenceName -notmatch 
 Get-DomainObjectAcl -Identity 'TARGET' -ResolveGUIDs | ?{ $_.ActiveDirectoryRights -match 'GenericAll|WriteDacl|WriteOwner' }
 ```
 
-<mark style="background: #FF5582A6;">`Find-InterestingDomainAcl -ResolveGUIDs` es la función estrella</mark>: lista qué principal tiene derechos peligrosos sobre qué objeto — la materia prima de [[30 - Tácticas de abuso de ACLs]] (lo que BloodHound pinta como aristas ACL).
+<mark style="background: #FF5582A6;">`Find-InterestingDomainAcl -ResolveGUIDs` es la función estrella</mark>: lista qué principal tiene derechos peligrosos sobre qué objeto — la materia prima de [[32 - Tácticas de abuso de ACLs]] (lo que BloodHound pinta como aristas ACL).
 
 # Trusts
 
@@ -67,6 +67,6 @@ Set-DomainObject TARGET$ -Set @{'msds-allowedtoactonbehalfofotheridentity'=...} 
 ```
 
 > [!warning]+ Huella
-> Las lecturas masivas de PowerView (sobre todo `Get-DomainUser`/`Get-DomainObjectAcl` sin filtro) son el recon LDAP que MDI y el evento `1644` detectan. Filtra por lo que buscas, no barras; y las funciones de escritura dejan `5136`. Detección/evasión en [[17 - Detección y evasión de la enumeración LDAP]] y [[64 - Detección y evasión en AD]].
+> Las lecturas masivas de PowerView (sobre todo `Get-DomainUser`/`Get-DomainObjectAcl` sin filtro) son el recon LDAP que MDI y el evento `1644` detectan. Filtra por lo que buscas, no barras; y las funciones de escritura dejan `5136`. Detección/evasión en [[19 - Detección y evasión de la enumeración LDAP]] y [[66 - Detección y evasión en AD]].
 >
 > Fuentes: [HarmJ0y — PowerView cheat sheet](https://gist.github.com/HarmJ0y/184f9822b195c52dd50c379ed3117993), [PowerSploit/Recon](https://github.com/PowerShellMafia/PowerSploit/tree/master/Recon). Estado y alternativas en [[00 - PowerView - qué es y su estado hoy]].

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
   - Web/Red-Team
 Descripción: "El servicio del stack de ML que más veces aparece expuesto sin autenticación, con un historial de path traversal a lectura arbitraria y a RCE"

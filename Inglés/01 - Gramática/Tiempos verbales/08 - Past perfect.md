@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El past perfect (el pasado antes del pasado) para ordenar dos acciones pasadas, en estilo indirecto y en el tercer condicional"
 Fecha de actualización: 2026-08-03

@@ -1,10 +1,10 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Explotacion
   - Tipo/Introduccion
+  - Tipo/Playbook
 Descripción: "La síntesis operativa del área: el árbol de decisión desde el reconocimiento hasta el impacto, enlazando cada rama a donde vive el detalle"
 Fecha de actualización: 2026-12-09
 Nota previa: 

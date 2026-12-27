@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Tipo/Defensa
 Descripción: "Los números del compromiso sobre CIFAR-10 y por qué medir una defensa con un ataque débil no prueba nada: el valor de DP-SGD es la garantía, no la ventaja medida"

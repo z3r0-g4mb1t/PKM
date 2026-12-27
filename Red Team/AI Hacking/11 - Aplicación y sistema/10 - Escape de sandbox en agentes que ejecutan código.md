@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Post-Explotacion
 Descripción: "Cuatro CVEs de 2026 contra Claude Code, Cursor y CrewAI muestran que no se rompe el sandbox: se escribe un fichero que un proceso de confianza ejecutará fuera"

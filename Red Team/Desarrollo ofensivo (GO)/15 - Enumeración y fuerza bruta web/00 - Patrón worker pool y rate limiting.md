@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Web
   - Concurrencia
   - Tipo/Introduccion

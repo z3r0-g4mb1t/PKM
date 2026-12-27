@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - HTTP
-Descripción: "Un middleware es una función que envuelve un handler para ejecutar lógica en cada petición: logging, autenticación, cabeceras de seguridad y —en ofensiva— filtrar quién recibe…"
+Descripción: "El patrón de envoltura de handlers en Go: logging, autenticación y cabeceras en cada petición, y en ofensiva filtrar quién recibe el payload"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[00 - Servidor HTTP con net-http]]"
 Nota siguiente: "[[02 - Plantillas HTML y credential harvesting]]"

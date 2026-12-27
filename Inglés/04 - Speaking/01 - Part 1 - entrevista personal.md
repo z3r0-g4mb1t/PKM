@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Speaking
 Descripción: "La Parte 1 del Speaking: preguntas personales típicas y cómo extender las respuestas con razones y ejemplos"
 Fecha de actualización: 2026-08-03

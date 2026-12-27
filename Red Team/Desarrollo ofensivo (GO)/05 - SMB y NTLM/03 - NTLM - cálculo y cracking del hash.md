@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/SMB
   - Cracking
-Descripción: "Los dos ataques anteriores giran en torno al hash NTLM. Esta última nota cierra el círculo: de dónde sale ese hash, por qué a veces necesitas la contraseña en claro (y no solo…"
+Descripción: "De dónde sale el hash NTLM, cómo se calcula en Go y por qué a veces hace falta la contraseña en claro y no basta con el hash"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[02 - Password spraying y pass-the-hash sobre SMB]]"
 Nota siguiente: 

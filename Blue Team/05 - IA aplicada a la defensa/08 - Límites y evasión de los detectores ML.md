@@ -1,7 +1,6 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
   - IA/Adversarial
 Descripción: "En un ataque adversarial clásico sobre imágenes, el atacante perturba directamente el vector de entrada — cualquier combinación de valores de píxel es una imagen válida"

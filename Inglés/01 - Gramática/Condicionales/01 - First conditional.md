@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El first conditional para posibilidades reales de futuro (if + presente, will + base), con unless, as long as e in case"
 Fecha de actualización: 2026-08-03

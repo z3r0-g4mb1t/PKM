@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Con acceso al modelo, las good words no se adivinan: se leen directamente de las probabilidades aprendidas, y 20 palabras bastan para evadir el 100% de un filtro de spam real"

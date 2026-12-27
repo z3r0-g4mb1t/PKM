@@ -3,8 +3,7 @@ tags:
   - SIE/Laboratorio
   - SIE/Examen
   - SIE/Modulos
-  - SIE
-Descripción: "La mejor forma de comprobar que dominas el patrón del examen es resolver otro enunciado nuevo de la misma dificultad que la Filmoteca, sin copiar y sin mirar la solución hasta…"
+Descripción: "Enunciado nuevo con la dificultad del examen para resolver sin mirar la solución, y su resolución comentada para contrastar después"
 Fecha de actualización: 2026-05-30
 Nota previa: "[[20 - Estrategia de examen y autoevaluación]]"
 Nota siguiente: "[[22 - Cheatsheet de examen (chuleta operativa)]]"

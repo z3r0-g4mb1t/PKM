@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "DeepFool no fija un presupuesto: busca la perturbación mínima proyectando la entrada sobre la frontera más cercana, lo que lo convierte en un instrumento de medida de robustez"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting
   - Tipo/Arsenal
 Descripción: "El set para auditar MCP: un cliente propio para explotación directa, escáneres de servidores, gateways de runtime y las herramientas web de siempre para las inyecciones"

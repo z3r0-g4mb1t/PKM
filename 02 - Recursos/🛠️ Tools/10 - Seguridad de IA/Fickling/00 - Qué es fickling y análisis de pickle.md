@@ -2,7 +2,6 @@
 tags:
   - IA/Red-Team
   - Pentesting/Explotacion
-  - IA
   - Tipo/Introduccion
 Descripción: "fickling es un descompilador, analizador estático y reescritor de bytecode para serializaciones pickle de Python"
 Fecha de actualización: 2026-07-28

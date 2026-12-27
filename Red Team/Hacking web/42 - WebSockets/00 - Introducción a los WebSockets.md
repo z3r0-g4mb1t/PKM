@@ -5,7 +5,7 @@ tags:
   - Modern-Exploitation
   - WebSockets
   - Tipo/Introduccion
-Descripción: Handshake, cabeceras y modelo de conexión de los WebSockets, y por qué salir del ciclo petición/respuesta deja ciegas a las defensas HTTP
+Descripción: "Handshake, cabeceras y modelo de conexión de los WebSockets, y por qué salir del ciclo petición/respuesta deja ciegas a las defensas HTTP"
 Fecha de actualización: 2026-12-21
 Nota previa: ""
 Nota siguiente: "[[01 - Análisis de WebSockets en Burp]]"

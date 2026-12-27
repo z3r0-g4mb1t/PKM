@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "El clean label attack no toca ninguna etiqueta: modifica las características de unas pocas muestras de entrenamiento de forma que la etiqueta original siga siendo plausible"

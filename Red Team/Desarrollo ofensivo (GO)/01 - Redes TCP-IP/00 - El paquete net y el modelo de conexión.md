@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Redes
   - TCP
   - Tipo/Introduccion

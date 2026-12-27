@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
 Descripción: "Un hash prueba integridad, pero no quién generó el mensaje"
 Fecha de actualización: 2026-07-25

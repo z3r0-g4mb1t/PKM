@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
   - IA/LLM
 Descripción: "Todo lo anterior en esta carpeta produce predicciones erróneas"

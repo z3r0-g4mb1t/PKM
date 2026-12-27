@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/WPA
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Explotacion
 Descripción: "Por qué el mínimo de 8 caracteres de WPA2 cambia la distribución respecto a una contraseña de web o de dominio, y qué keyspaces son alcanzables de verdad"
 Fecha de actualización: 2026-08-04

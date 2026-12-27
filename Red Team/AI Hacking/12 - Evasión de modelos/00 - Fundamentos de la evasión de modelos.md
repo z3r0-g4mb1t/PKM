@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Tipo/Introduccion
 Descripción: "La evasión manipula la entrada en tiempo de inferencia para que un modelo ya entrenado dé una salida incorrecta, sin tocar sus parámetros ni su entrenamiento"

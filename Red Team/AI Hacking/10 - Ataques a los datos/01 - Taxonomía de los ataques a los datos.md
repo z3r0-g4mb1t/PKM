@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Los ataques a los datos corrompen el sistema atacando aquello de lo que el modelo aprende, o el artefacto donde se guarda"

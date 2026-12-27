@@ -1,8 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
-  - Pentesting
   - Pentesting/Reporting
 Descripción: "Las dos taxonomías que dan vocabulario común con el cliente: ATLAS para tácticas y técnicas, NIST AI 100-2 como referencia técnica"
 Fecha de actualización: 2026-07-28

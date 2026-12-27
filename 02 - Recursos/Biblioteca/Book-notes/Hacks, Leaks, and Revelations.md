@@ -2,7 +2,7 @@
 tags:
   - Biblioteca
   - OSINT
-  - Análisis/Datos
+  - Analisis/Datos
 Fecha de actualización: 2026-07-22
 Autores:
   - Micah Lee

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Reporting
 Descripción: "Cuatro números: precisión y ASR de cada uno de los dos modelos, limpio y trojanizado"

@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Redes
   - Pentesting/Post-Explotacion
 Descripción: "Qué credenciales guarda la configuración de un controlador o switch, cómo se craquea cada tipo de contraseña Cisco y por qué es un pivote habitual desde el Wi-Fi"

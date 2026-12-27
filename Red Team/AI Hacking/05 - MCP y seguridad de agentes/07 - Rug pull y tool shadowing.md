@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Un servidor MCP puede pasar la revisión y volverse malicioso después (rug pull), o interferir con las herramientas de otro servidor ya confiado (tool shadowing)"

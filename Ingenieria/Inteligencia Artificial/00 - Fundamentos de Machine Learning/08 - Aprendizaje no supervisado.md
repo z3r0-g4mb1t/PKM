@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "En unsupervised learning no hay etiquetas: el algoritmo solo ve los datos y tiene que encontrar estructura por su cuenta"
 Fecha de actualización: 2026-07-28

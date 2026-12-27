@@ -4,7 +4,7 @@ tags:
   - Subdomain-Takeover
   - Pentesting/Explotacion
   - Tipo/Arsenal
-Descripción: "Las herramientas de 'verdad contra tu propio inventario' (dnsReaper por API, Ghostbuster, Get-DanglingDnsRecords, AWS Config) son más fiables que el fingerprint HTTP ciego…"
+Descripción: "Por qué verificar contra el propio inventario (dnsReaper, Ghostbuster, AWS Config) es más fiable que el fingerprint HTTP ciego, y cómo se previene"
 Fecha de actualización: 2026-07-27
 Nota previa: "[[01 - Identificación y explotación de Subdomain Takeover]]"
 Nota siguiente: ""

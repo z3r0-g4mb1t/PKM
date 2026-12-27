@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/WPA
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Explotacion
 Descripción: "Por qué las tablas precomputadas de PMK ya casi nunca compensan, qué hace hashcat que las vuelve redundantes y los tres casos donde todavía tienen sentido"
 Fecha de actualización: 2026-08-04

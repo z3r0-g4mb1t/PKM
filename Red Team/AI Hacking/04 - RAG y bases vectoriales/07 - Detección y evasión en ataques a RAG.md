@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/RAG
   - Tipo/Deteccion
 Descripción: "El rastro de un ataque a RAG no está en los logs del LLM: está en la ingesta, en el historial del documento y en el patrón de consultas que nadie correlaciona"

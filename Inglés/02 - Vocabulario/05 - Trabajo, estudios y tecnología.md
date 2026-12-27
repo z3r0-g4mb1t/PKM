@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico de trabajo, profesiones, estudios y tecnología, con las colocaciones de empleo y los verbos de internet y dispositivos"
 Fecha de actualización: 2026-08-03

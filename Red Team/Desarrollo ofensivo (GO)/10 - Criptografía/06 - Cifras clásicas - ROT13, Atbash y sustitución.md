@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
   - Cracking
 Descripción: "Cripto clásica: cifras monoalfabéticas que no protegen nada pero aparecen en CTFs, retos, malware simple y ofuscación casera"

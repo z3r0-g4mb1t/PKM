@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "La diferencia bored/boring (-ed = cómo me siento, -ing = qué lo causa) y el orden de varios adjetivos antes del sustantivo"
 Fecha de actualización: 2026-08-03

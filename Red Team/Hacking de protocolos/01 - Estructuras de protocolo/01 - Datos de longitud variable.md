@@ -4,7 +4,7 @@ tags:
   - Redes
   - Corrupcion-Memoria
   - Pentesting/Enumeracion
-Descripción: "Las cuatro formas de delimitar un dato de tamaño desconocido —terminado, prefijado, implícito y rellenado— y el fallo característico de cada una, con CVE-2026-55200 de ejemplo"
+Descripción: "Las cuatro formas de delimitar un dato de tamaño desconocido —terminado, prefijado, implícito y rellenado— y el fallo característico de cada una"
 Fecha de actualización: 2026-08-03
 Nota previa: "[[00 - Anatomía de un protocolo binario]]"
 Nota siguiente: "[[02 - El patrón TLV, multiplexación y fragmentación]]"

@@ -2,7 +2,7 @@
 tags:
   - Pentesting/Explotacion
   - Metasploit
-Descripción: "Plugins y mixins suenan parecido pero son cosas distintas y para públicos distintos: los plugins extienden la consola para el usuario; los mixins reutilizan código para el…"
+Descripción: "Plugins frente a mixins: los primeros extienden la consola para el usuario, los segundos reutilizan código para quien escribe módulos"
 Fecha de actualización: 2026-07-18
 Nota previa: "[[06 - Bases de datos y workspaces]]"
 Nota siguiente: "[[08 - Sesiones y Jobs]]"

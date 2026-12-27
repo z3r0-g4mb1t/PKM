@@ -11,7 +11,7 @@ views:
     filters:
       and:
         - file.ext == "base"
-        - file.folder.startsWith("Red Team/Desarrollo ofensivo")
+        - file.folder.startsWith("Red Team/Desarrollo ofensivo (GO)")
         - file.name != "Desarrollo ofensivo.base"
     order:
       - formula.sub-tema

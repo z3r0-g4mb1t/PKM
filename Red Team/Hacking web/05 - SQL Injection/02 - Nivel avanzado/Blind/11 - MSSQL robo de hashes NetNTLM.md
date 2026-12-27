@@ -55,7 +55,7 @@ Si la cuenta usa una contraseña débil, se rompe offline con hashcat (modo **56
 $ hashcat -m 5600 'jason::SQL01:bd7f162c...' /usr/share/wordlists/rockyou.txt
 ```
 
-<mark style="background: #FFB86CA6;">Las cuentas de servicio de SQL suelen tener contraseñas reutilizadas o débiles, configuradas hace años y nunca rotadas</mark> — exactamente el perfil que cae en un diccionario. Si la cuenta de servicio es además una cuenta gestionada (`gMSA`) o tiene SPN, entras en territorio de [[26 - Kerberoasting|Kerberoasting]], que es un ataque distinto sobre la misma cuenta.
+<mark style="background: #FFB86CA6;">Las cuentas de servicio de SQL suelen tener contraseñas reutilizadas o débiles, configuradas hace años y nunca rotadas</mark> — exactamente el perfil que cae en un diccionario. Si la cuenta de servicio es además una cuenta gestionada (`gMSA`) o tiene SPN, entras en territorio de [[28 - Kerberoasting|Kerberoasting]], que es un ataque distinto sobre la misma cuenta.
 
 # Vía 2: NTLM relay (cuando la contraseña es fuerte)
 
@@ -69,13 +69,13 @@ $ sudo ntlmrelayx.py -t mssql://sql02 -q "SELECT system_user"
 <mark style="background: #FF5582A6;">La condición que lo hace posible —o lo bloquea— es el *signing*</mark>: el relay a SMB exige que el destino **no** fuerce SMB signing; el relay a LDAP exige que no haya *channel binding* (mitigado por `LdapEnforceChannelBinding`). Objetivos clásicos: otro MSSQL donde la cuenta sea `sysadmin`, o LDAP para añadirte permisos en el dominio. Coerción + relay es una de las cadenas más potentes en redes Windows.
 
 > [!important]+
-> Esta técnica es la misma familia que la **coerción de autenticación** en pentesting de Active Directory (PetitPotam, PrinterBug, [[20 - Coerción de autenticación|coerción]]): <mark style="background: #8000E1A6;">una SQLi se convierte así en un punto de entrada al dominio</mark>. Si la cuenta de servicio de MSSQL es privilegiada (algo demasiado frecuente), el hash crackeado o el relay dan acceso lateral o incluso a un controlador de dominio. El detalle del ataque vive en el área de [[Active Directory.base|Active Directory]]; aquí solo importa que la SQLi es el disparador.
+> Esta técnica es la misma familia que la **coerción de autenticación** en pentesting de Active Directory (PetitPotam, PrinterBug, [[22 - Coerción de autenticación|coerción]]): <mark style="background: #8000E1A6;">una SQLi se convierte así en un punto de entrada al dominio</mark>. Si la cuenta de servicio de MSSQL es privilegiada (algo demasiado frecuente), el hash crackeado o el relay dan acceso lateral o incluso a un controlador de dominio. El detalle del ataque vive en el área de [[Active Directory.base|Active Directory]]; aquí solo importa que la SQLi es el disparador.
 
 > [!warning]+
 > Como `xp_dirtree` apunta a una IP/host, esta técnica **solo funciona si hay conectividad SMB saliente** (puerto 445) desde el servidor hasta nosotros —habitual en una red interna durante un pentest, raro desde Internet, donde 445 suele estar filtrado por el perímetro—. Variante para redes donde 445 sale pero no llega a ti: forzar la autenticación a WebDAV (puerto 80/443) con una ruta `\\10.10.15.2@80\x`, si el servicio WebClient está activo.
 
 > [!danger]+ Telemetría
-> Una autenticación saliente desde la cuenta de servicio de SQL hacia un host arbitrario es una anomalía de manual: queda un **evento 4624/4648** en el objetivo relay y, si el Blue Team tiene reglas sobre SQL Server originando SMB, salta. Responder y `ntlmrelayx` son herramientas ruidosas por diseño. Ver [[14 - Defensa contra Blind SQL Injection]] y la [[70 - OPSEC de credential access|OPSEC de credential access]] en AD.
+> Una autenticación saliente desde la cuenta de servicio de SQL hacia un host arbitrario es una anomalía de manual: queda un **evento 4624/4648** en el objetivo relay y, si el Blue Team tiene reglas sobre SQL Server originando SMB, salta. Responder y `ntlmrelayx` son herramientas ruidosas por diseño. Ver [[14 - Defensa contra Blind SQL Injection]] y la [[72 - OPSEC de credential access|OPSEC de credential access]] en AD.
 
 Volviendo a la extracción de datos del propio servidor, MSSQL ofrece otra vía para leer ficheros arbitrarios del sistema: [[12 - MSSQL lectura de archivos]].
 

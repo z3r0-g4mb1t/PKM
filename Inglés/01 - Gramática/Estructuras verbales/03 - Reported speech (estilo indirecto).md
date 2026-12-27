@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El estilo indirecto: el salto de tiempos verbales, los cambios de pronombres y de expresiones de tiempo, y say vs tell"
 Fecha de actualización: 2026-08-03

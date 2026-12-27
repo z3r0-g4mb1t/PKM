@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Modern-Exploitation
-Descripción: "Último caso de segundo orden, y el más engañoso: una command injection donde el punto obvio está bien filtrado, pero un proceso en background (logging) que el atacante ni ve…"
+Descripción: "El caso más engañoso del segundo orden: el punto obvio está filtrado, pero un proceso en background que el atacante no ve ejecuta el valor ya guardado"
 Fecha de actualización: 2026-07-15
 Nota previa: "[[03 - Second-Order LFI]]"
 Nota siguiente: "[[05 - Detección, herramientas y prevención de ataques de segundo orden]]"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Expresar habilidad en presente, pasado y futuro con can, could y be able to, con could vs was able to y managed to"
 Fecha de actualización: 2026-08-03

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Concurrencia
 Descripción: "La concurrencia es la razón principal por la que Go domina el tooling de red: un escáner de miles de puertos cabe en veinte líneas"

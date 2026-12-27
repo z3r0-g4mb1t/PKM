@@ -11,7 +11,8 @@ formulas:
                   if(file.folder.contains("/08 - Reversing y binario"), "08 · Reversing y binario",
                     if(file.folder.contains("/09 - SAST"), "09 · SAST",
                       if(file.folder.contains("/10 - Seguridad de IA"), "10 · Seguridad de IA",
-                    "· Sin clasificar"))))))))))
+                        if(file.folder.contains("/11 - C2 y post-explotación"), "11 · C2 y post-explotación",
+                    "· Sin clasificar")))))))))))
 properties:
   formula.herramienta:
     displayName: Herramienta

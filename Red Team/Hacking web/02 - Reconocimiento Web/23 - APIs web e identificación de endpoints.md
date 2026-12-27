@@ -19,8 +19,11 @@ Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
 | `REST` | Stateless, recursos por URL, métodos HTTP (`GET`/`POST`/`PUT`/`DELETE`) para CRUD, datos en JSON/XML | `GET /users/123` |
 | `SOAP` | Protocolo formal basado en XML, mensajes en sobres `SOAP`, interfaz definida por `WSDL` | `<soapenv:Envelope>...</soapenv:Envelope>` |
 | `GraphQL` | Un único endpoint, lenguaje de consulta flexible; el cliente pide exactamente los campos que necesita | `query { user(id:123){ name email } }` |
+| `gRPC` | Protocol Buffers sobre HTTP/2, contrato en `.proto`, cuerpo **binario** | `POST /paquete.Servicio/Metodo` |
 
-`REST` domina por su simplicidad; `SOAP` persiste en entornos *enterprise*; `GraphQL` crece en apps modernas por evitar el *over-fetching*.
+`REST` domina por su simplicidad; `SOAP` persiste en entornos *enterprise*; `GraphQL` crece en apps modernas por evitar el *over-fetching*. `gRPC` es el estándar de facto **entre** microservicios, y por eso aparece en pentests internos y en backends de apps móviles más que de cara a internet: su reconocimiento no se parece en nada al de una API REST, porque el contrato se recupera por reflexión o desde el cliente — [[13 - gRPC - fundamentos, transporte y enumeración]].
+
+Qué modelo de identidad y qué superficie trae cada estilo, en [[00 - Introducción a las API Attacks]].
 
 # API vs servidor web (por qué cambia el fuzzing)
 
@@ -68,7 +71,7 @@ mutation { createPost(title: "X", body: "...") { id title } }
 ```
 
 > [!important]+ Introspección: GraphQL se autodescribe
-> La función más explotable de GraphQL es la **introspección**: <mark style="background: #FF5582A6;">una query especial al endpoint devuelve el esquema completo</mark> —todos los tipos, campos, queries y mutations disponibles—. Si la introspección está habilitada (por defecto en desarrollo y en bastantes despliegues mal configurados; los frameworks modernos como Apollo v3+ la desactivan en producción — pruébala siempre, pero no la des por hecha), tienes el mapa entero de la API sin documentación. Herramientas como `InQL` y `graphql-voyager` la visualizan; `graphw00f` identifica **qué motor** GraphQL corre por detrás (Apollo, Hasura, Graphene…), y `clairvoyance` reconstruye el esquema incluso con la introspección **deshabilitada**. Es la base del pentest de [[00 - Introducción a GraphQL|GraphQL]].
+> La función más explotable de GraphQL es la **introspección**: <mark style="background: #FF5582A6;">una query especial al endpoint devuelve el esquema completo</mark> —todos los tipos, campos, queries y mutations disponibles—. Apollo Server no la desactiva por versión sino por entorno: su opción `introspection` vale `true` *salvo* que `NODE_ENV` esté puesto a `production`, así que un contenedor sin esa variable la deja abierta. Pruébala siempre. Herramientas como `InQL` y `graphql-voyager` la visualizan; `graphw00f` identifica **qué motor** corre por detrás (Apollo, Hasura, Graphene…), y `clairvoyance` reconstruye el esquema incluso **deshabilitada** — igual que `_service { sdl }` en un subgrafo federado, que responde aunque la introspección esté cerrada. El recorrido completo: [[00 - Introducción a GraphQL|GraphQL]], su [[01 - GraphQL sobre HTTP - transporte y oráculo de respuestas|capa de transporte]], la [[02 - Introspección y fuga de esquema|introspección]] y las vías para [[03 - Reconstruir el esquema sin introspección|reconstruir el esquema sin ella]].
 
 # Métodos de descubrimiento
 

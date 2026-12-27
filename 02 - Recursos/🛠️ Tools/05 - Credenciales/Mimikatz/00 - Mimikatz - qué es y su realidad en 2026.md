@@ -32,9 +32,9 @@ Mimikatz se organiza en módulos `módulo::comando`:
 - **LSA Protection (PPL)** impide abrir `lsass` aunque seas SYSTEM, salvo que lo desactives con un driver.
 - El **EDR** engancha `OpenProcess`/`MiniDumpWriteDump` contra `lsass` y alerta.
 
-<mark style="background: #FFB86CA6;">La práctica moderna es trocear el trabajo</mark>: volcar LSASS de forma sigilosa (`nanodump`, un BOF que evita la API ruidosa) y **parsear el minidump offline** con `pypykatz` en tu máquina; o usar reimplementaciones en C#/BOF (`SharpKatz`, `sharpsecdump`) desde el C2. `Invoke-Mimikatz` (PowerShell) está muerto por firmas. Qué comando hace qué sigue siendo esta nota; *cómo* ejecutarlo sin arder es [[70 - OPSEC de credential access]] y [[05 - Operar AD desde un C2]].
+<mark style="background: #FFB86CA6;">La práctica moderna es trocear el trabajo</mark>: volcar LSASS de forma sigilosa (`nanodump`, un BOF que evita la API ruidosa) y **parsear el minidump offline** con `pypykatz` en tu máquina; o usar reimplementaciones en C#/BOF (`SharpKatz`, `sharpsecdump`) desde el C2. `Invoke-Mimikatz` (PowerShell) está muerto por firmas. Qué comando hace qué sigue siendo esta nota; *cómo* ejecutarlo sin arder es [[72 - OPSEC de credential access]] y [[07 - Operar AD desde un C2]].
 
 > [!warning]+ Dónde encaja en el vault
-> DCSync → [[31 - DCSync]]; robo de credenciales de LSASS y PtH → [[01 - Dónde viven las credenciales en Windows]]; golden ticket → [[58 - Golden ticket]]; backup key de DPAPI de dominio → [[45 - LAPS y DPAPI de dominio]].
+> DCSync → [[33 - DCSync]]; robo de credenciales de LSASS y PtH → [[02 - Dónde viven las credenciales en Windows]]; golden ticket → [[60 - Golden ticket]]; backup key de DPAPI de dominio → [[47 - LAPS y DPAPI de dominio]].
 >
 > Fuentes: [gentilkiwi/mimikatz](https://github.com/gentilkiwi/mimikatz), [adsecurity.org — Unofficial Mimikatz Guide](https://adsecurity.org/?page_id=1821). Comandos en [[01 - Módulos clave de Mimikatz]].

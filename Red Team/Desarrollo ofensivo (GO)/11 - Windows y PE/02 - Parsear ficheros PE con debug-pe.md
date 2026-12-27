@@ -1,8 +1,7 @@
 ---
 tags:
-  - Go
   - Go/Windows
-  - Reverse-Engineering
+  - Reversing
 Descripción: "El PE (*Portable Executable*) es el formato de los .exe, .dll y object files de Windows"
 Fecha de actualización: 2026-07-25
 Nota previa: "[[01 - Process injection clásica]]"

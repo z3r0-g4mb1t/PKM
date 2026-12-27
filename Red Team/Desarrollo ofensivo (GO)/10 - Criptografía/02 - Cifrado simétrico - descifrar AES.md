@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
 Descripción: "El cifrado simétrico usa la misma clave para cifrar y descifrar"
 Fecha de actualización: 2026-07-25

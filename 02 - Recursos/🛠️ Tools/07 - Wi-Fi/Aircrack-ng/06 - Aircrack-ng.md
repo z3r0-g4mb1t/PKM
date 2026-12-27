@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Explotacion
 Descripción: "Recuperar claves WEP con PTW y WPA/WPA2 por diccionario, y por qué conviene delegar el cracking WPA a hashcat"
 Fecha de actualización: 2026-08-04

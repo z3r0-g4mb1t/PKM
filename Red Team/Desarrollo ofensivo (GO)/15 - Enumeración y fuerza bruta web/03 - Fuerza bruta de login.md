@@ -1,8 +1,7 @@
 ---
 tags:
-  - Go
   - Go/Web
-  - Brute-Force
+  - Brute-Forcing
 Descripción: "Con usuarios válidos en mano, atacas la contraseña"
 Fecha de actualización: 2026-07-26
 Nota previa: "[[02 - Enumeración de usuarios]]"

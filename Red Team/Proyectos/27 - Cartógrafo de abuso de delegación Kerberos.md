@@ -4,7 +4,7 @@ tags:
   - Python
   - Active-Directory
   - Tipo/Proyecto
-Descripción: "Enumera las tres delegaciones Kerberos (unconstrained, constrained, RBCD) y traza las cadenas de abuso completas —incluida la coerción necesaria— que BloodHound modela de forma incompleta"
+Descripción: "Enumera las tres delegaciones Kerberos (unconstrained, constrained, RBCD) y traza las cadenas de abuso completas, coerción incluida, que BloodHound modela mal"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[26 - Auditor de inferencia de pertenencia]]"
 Nota siguiente: "[[28 - Diferenciador de parseo WAF ↔ aplicación]]"
@@ -126,7 +126,7 @@ Presentable cuando: sobre un laboratorio de AD con las tres delegaciones configu
 
 # Conexiones en el vault
 
-Profundiza en [[26 - Kerberoasting]] y en el [[46 - El problema Double Hop de Kerberos]] (la delegación es la otra cara de la moneda), y en las [[47 - Vulnerabilidades bleeding-edge]] y [[48 - Configuraciones erróneas varias]] donde vive RBCD. La suplantación por ticket enlaza con [[16 - Pass the Ticket (PtT)]] y [[07 - Autenticación de Windows - NTLM y Kerberos]]; el destino final, con [[31 - DCSync]] y [[43 - Acceso privilegiado]]. La coerción y su ruido, con [[19 - Envenenamiento LLMNR y NBT-NS]] (familia de coerción/relay) y [[64 - Detección y evasión en AD]]. Se apoya en el [[23 - Verificador de rutas de Active Directory]] para descartar cadenas mitigadas.
+Profundiza en [[28 - Kerberoasting]] y en el [[48 - El problema Double Hop de Kerberos]] (la delegación es la otra cara de la moneda), y en las [[49 - Vulnerabilidades bleeding-edge]] y [[50 - Configuraciones erróneas varias]] donde vive RBCD. La suplantación por ticket enlaza con [[16 - Pass the Ticket (PtT)]] y [[07 - Autenticación de Windows - NTLM y Kerberos]]; el destino final, con [[33 - DCSync]] y [[45 - Acceso privilegiado]]. La coerción y su ruido, con [[21 - Envenenamiento LLMNR y NBT-NS]] (familia de coerción/relay) y [[66 - Detección y evasión en AD]]. Se apoya en el [[23 - Verificador de rutas de Active Directory]] para descartar cadenas mitigadas.
 
 > [!info]+ Fuentes
 > - The Hacker Recipes, [Kerberos delegations](https://www.thehacker.recipes/ad/movement/kerberos/delegations) — taxonomía de los tres tipos y sus abusos (consultado 2026-09-21).

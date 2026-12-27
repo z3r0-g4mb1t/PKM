@@ -47,6 +47,7 @@ Conocido el parámetro, fuzzeas su **valor** para encontrar IDs válidos, ficher
 ```shell-session
 # Descubrir IDs válidos (base de IDOR)
 $ ffuf -w ids.txt -u "https://target/api/invoice?id=FUZZ" -mc 200 -fs 0
+
 # Fuzzear un valor de fichero (base de LFI/path traversal)
 $ ffuf -w /usr/share/seclists/Fuzzing/LFI/LFI-Jhaddix.txt \
        -u "https://target/?page=FUZZ" -mr "root:x:"

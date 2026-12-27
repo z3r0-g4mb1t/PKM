@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/C2
   - Pentesting/Post-Explotacion
   - Evasion

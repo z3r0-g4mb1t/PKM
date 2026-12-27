@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
 Descripción: "RC2 es un cifrado de bloque de Rivest (1987) con clave de 40 bits — débil por diseño (el gobierno de EE. UU. exigió que fuese rompible por fuerza bruta)"
 Fecha de actualización: 2026-07-25

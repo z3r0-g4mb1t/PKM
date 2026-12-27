@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Esteganografia
   - Tipo/Introduccion
 Descripción: "Esteganografía es ocultar datos dentro de otros datos —una imagen, por ejemplo— para extraerlos más tarde"

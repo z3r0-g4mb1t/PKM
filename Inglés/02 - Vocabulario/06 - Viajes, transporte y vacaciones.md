@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico de viajes, medios de transporte, aeropuerto y alojamiento, con los verbos y colocaciones típicos de las vacaciones"
 Fecha de actualización: 2026-08-03

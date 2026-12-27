@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Post-Explotacion
   - Tipo/Arsenal
 Descripción: "Qué GPU alquilar en 2026 y por qué la receta clásica de Tesla K80 ya no existe, más el problema contractual de sacar hashes del cliente"

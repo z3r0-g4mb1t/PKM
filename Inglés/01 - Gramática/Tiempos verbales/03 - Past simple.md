@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El past simple para acciones acabadas: was/were, regulares e irregulares, pronunciación de -ed, excepciones y trampas de examen"
 Fecha de actualización: 2026-08-03

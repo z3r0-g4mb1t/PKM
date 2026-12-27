@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - IA/Adversarial
 Descripción: "Los ataques multi-turno reparten la petición prohibida a lo largo de varios mensajes, de forma que ningún mensaje individual sea rechazable"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Tipo/Introduccion
 Descripción: "El texto que genera un LLM es dato no confiable, y hay que tratarlo exactamente igual que la entrada de un usuario: validar, sanear y escapar antes de consumirlo"

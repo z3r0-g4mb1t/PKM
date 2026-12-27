@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "El JSMA canónico modifica pares y aplica las restricciones de signo sobre la suma, admitiendo combinaciones que ningún píxel pasaría solo: 90% con 42,8 píxeles"

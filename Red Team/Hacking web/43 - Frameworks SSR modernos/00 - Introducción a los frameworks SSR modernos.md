@@ -34,6 +34,7 @@ De ahí salen las dos familias de fallo de esta clase:
 | Dirección del error | Qué pasa |
 | - | - |
 | **Código de servidor tratado como si fuera privado** | Se expone una función que escribe en BBDD como un endpoint invocable sin pasar por la UI → [[01 - Server Actions como endpoints públicos\|Server Actions]] |
+| **Cabeceras internas del framework aceptadas desde fuera** | El framework habla con su propia capa de routing por cabeceras que nunca filtró en la petición del usuario, y eso reescribe el contrato de caché → [[03 - Envenenamiento de caché en el Pages Router de Next.js\|Envenenamiento de caché en el Pages Router]] |
 | **Datos de servidor que cruzan al cliente** | El objeto completo del usuario (con `passwordHash`, `stripeCustomerId`, `internalNotes`) viaja serializado al navegador porque se pasó como *prop* a un componente de cliente → [[02 - Fuga de datos en el payload RSC\|payload RSC]] |
 
 # Por qué el recon clásico no lo ve
@@ -48,7 +49,7 @@ Tres razones, y conviene tenerlas claras porque explican qué hay que hacer en s
 
 # El método: el bundle es la especificación
 
-La metodología se invierte respecto al recon clásico. En lugar de sondear el servidor para descubrir qué acepta, <mark style="background: #FFB8EBA6;">se lee el cliente para saber qué pedir</mark> — es el mismo giro que con [[06 - Frameworks sobre WebSocket - socket.io, SignalR y graphql-ws|los frameworks sobre WebSocket]] y con las [[01 - Information Disclosure|APIs GraphQL]]: el cliente lleva encima el contrato.
+La metodología se invierte respecto al recon clásico. En lugar de sondear el servidor para descubrir qué acepta, <mark style="background: #FFB8EBA6;">se lee el cliente para saber qué pedir</mark> — es el mismo giro que con [[06 - Frameworks sobre WebSocket - socket.io, SignalR y graphql-ws|los frameworks sobre WebSocket]] y con las [[02 - Introspección y fuga de esquema|APIs GraphQL]]: el cliente lleva encima el contrato.
 
 Los pasos, en orden de rentabilidad:
 

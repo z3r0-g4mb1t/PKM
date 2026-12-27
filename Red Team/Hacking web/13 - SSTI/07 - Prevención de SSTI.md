@@ -4,7 +4,7 @@ tags:
   - Seguridad/Prevencion-Vulnerabilidad
   - Server-Side/SSTI
   - Tipo/Defensa
-Descripción: "La prevención de la SSTI parte de una regla simple, derivada de su causa raíz: la entrada del usuario nunca debe llegar al parámetro de plantilla de la función de render —solo a…"
+Descripción: "La regla que previene la SSTI —el input nunca al parámetro de plantilla, solo al contexto de datos— y qué añade por encima el sandbox del motor"
 Fecha de actualización: 2026-06-22
 Nota previa: "[[06 - Explotación de SSTI en motores de Node]]"
 Nota siguiente: "[[08 - Arsenal de herramientas SSTI]]"

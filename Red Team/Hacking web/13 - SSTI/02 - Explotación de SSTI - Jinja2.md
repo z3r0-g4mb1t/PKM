@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Server-Side/SSTI
-Descripción: "Confirmado que el motor es Jinja2 —el de Flask, y opcional en Django (que además trae su motor nativo, mucho más restringido y sin esta cadena de gadgets)—, la explotación…"
+Descripción: "La cadena de explotación en Jinja2 una vez confirmado el motor: de la expresión a la lectura de ficheros y la ejecución, con los gadgets que la sostienen"
 Fecha de actualización: 2026-06-22
 Nota previa: "[[01 - Identificación de SSTI]]"
 Nota siguiente: "[[03 - Explotación de SSTI - Twig]]"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Cuándo el present continuous y el present simple expresan futuro (citas acordadas vs horarios), y el mapa completo de los cuatro futuros"
 Fecha de actualización: 2026-08-03

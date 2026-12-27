@@ -28,18 +28,18 @@ En un pentest clásico corre en disco (`.\Rubeus.exe`). En Red Team <mark style=
 beacon> execute-assembly C:\tools\Rubeus.exe kerberoast /nowrap
 ```
 
-Rubeus es un binario de GhostPack muy firmado por AV/EDR: su nombre, sus *strings* y el patrón de `execute-assembly` (un `.NET` cargado en un proceso que no debería tenerlo) son señales conocidas. En real se usa ofuscado/recompilado y en un proceso de sacrificio. El modelo de operación desde C2 está en [[05 - Operar AD desde un C2]]; la OPSEC de Kerberos (etypes, ráfagas, `4769`) en [[68 - OPSEC de Kerberos]].
+Rubeus es un binario de GhostPack muy firmado por AV/EDR: su nombre, sus *strings* y el patrón de `execute-assembly` (un `.NET` cargado en un proceso que no debería tenerlo) son señales conocidas. En real se usa ofuscado/recompilado y en un proceso de sacrificio. El modelo de operación desde C2 está en [[07 - Operar AD desde un C2]]; la OPSEC de Kerberos (etypes, ráfagas, `4769`) en [[70 - OPSEC de Kerberos]].
 
 # Qué cubre, y dónde se explota cada cosa
 
 | Familia | Para qué | Técnica del vault |
 | --- | --- | --- |
-| `kerberoast` / `asreproast` | sacar material crackeable offline | [[26 - Kerberoasting]] · [[27 - AS-REP Roasting]] |
-| `asktgt` / `asktgs` / `ptt` | PtH→TGT, pedir tickets, inyectarlos | [[46 - El problema Double Hop de Kerberos]] |
-| `s4u` | delegación constrained y RBCD | [[34 - Delegación restringida (constrained)]] · [[35 - Delegación basada en recursos (RBCD)]] |
-| `tgtdeleg` | extraer un TGT usable sin elevación | [[33 - Delegación sin restricciones (unconstrained)]] |
-| `golden` / `diamond` | forjar tickets | [[58 - Golden ticket]] · [[69 - Forjado de tickets y su detección]] |
-| `monitor` / `dump` / `harvest` | cosechar tickets de la memoria | [[33 - Delegación sin restricciones (unconstrained)]] |
+| `kerberoast` / `asreproast` | sacar material crackeable offline | [[28 - Kerberoasting]] · [[29 - AS-REP Roasting]] |
+| `asktgt` / `asktgs` / `ptt` | PtH→TGT, pedir tickets, inyectarlos | [[48 - El problema Double Hop de Kerberos]] |
+| `s4u` | delegación constrained y RBCD | [[36 - Delegación restringida (constrained)]] · [[37 - Delegación basada en recursos (RBCD)]] |
+| `tgtdeleg` | extraer un TGT usable sin elevación | [[35 - Delegación sin restricciones (unconstrained)]] |
+| `golden` / `diamond` | forjar tickets | [[60 - Golden ticket]] · [[71 - Forjado de tickets y su detección]] |
+| `monitor` / `dump` / `harvest` | cosechar tickets de la memoria | [[35 - Delegación sin restricciones (unconstrained)]] |
 
 > [!info]+ Fuentes
-> [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus), [docs de comandos (SpecterOps)](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx). El uso concreto de cada familia, en [[01 - Referencia de comandos de Rubeus]]. Base de Kerberos en [[03 - Kerberos por dentro]].
+> [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus), [docs de comandos (SpecterOps)](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx). El uso concreto de cada familia, en [[01 - Referencia de comandos de Rubeus]]. Base de Kerberos en [[04 - Kerberos por dentro]].

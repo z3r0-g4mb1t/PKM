@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/Datos
   - Pentesting/Post-Explotacion
-Descripción: "El último tool del capítulo saquea el disco: recorre un árbol de directorios buscando ficheros jugosos — claves SSH, .env, bases de KeePass, credenciales de cloud, ficheros de…"
+Descripción: "Recorrer el árbol de directorios buscando ficheros jugosos —claves SSH, .env, bases KeePass, credenciales cloud— y cómo se decide qué es jugoso"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[02 - Data mining - buscar datos jugosos]]"
 Nota siguiente: "[[04 - Parsear salidas de herramientas a CSV y JSON]]"

@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Recon
-Descripción: "El fingerprinting extrae los detalles técnicos de las tecnologías que sostienen un sitio web: servidor, sistema operativo, lenguaje, framework, CMS, WAF. Igual que una huella…"
+Descripción: "Extraer la pila técnica del sitio —servidor, SO, lenguaje, framework, CMS, WAF— porque cada dato acota qué ataques tienen sentido"
 Fecha de actualización: 2026-12-03
 Nota previa: "[[08 - Virtual Hosts]]"
 Nota siguiente: "[[10 - Crawling web]]"

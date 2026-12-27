@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
   - Tipo/Defensa
 Descripción: "MCP delega la autenticación en OAuth, y el documento oficial de seguridad enumera confused deputy, token passthrough, SSRF y otros ataques que HTB no cubre en absoluto"

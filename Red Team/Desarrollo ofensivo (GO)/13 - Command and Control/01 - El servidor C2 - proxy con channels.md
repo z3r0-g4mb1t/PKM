@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/C2
   - Pentesting/Post-Explotacion
-Descripción: "El servidor es la pieza más compleja: implementa ambos servicios de la API (Implant y Admin) y hace de intermediario, enrutando comandos del operador al implante y las…"
+Descripción: "La pieza central del C2: el servidor que implementa las APIs de implante y operador y enruta comandos y respuestas entre ambos con channels"
 Fecha de actualización: 2026-07-25
 Nota previa: "[[00 - Diseñar la API C2 con gRPC y Protobuf]]"
 Nota siguiente: "[[02 - Implante, admin y endurecer el RAT]]"

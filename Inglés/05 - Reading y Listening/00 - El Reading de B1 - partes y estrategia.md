@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Reading
   - Tipo/Introduccion
 Descripción: "Las 6 partes del Reading, qué mide cada una y la estrategia (skimming, scanning, partes de gramática) para puntuar alto"

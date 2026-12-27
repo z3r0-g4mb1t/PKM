@@ -6,7 +6,7 @@ tags:
 Descripción: "Referencia de comandos de Rubeus por familia: roasting, asktgt/asktgs/ptt, s4u (constrained y RBCD), tgtdeleg, forjado y cosecha"
 Fecha de actualización: 2026-11-23
 Nota previa: "[[00 - Rubeus - qué es y cómo opera]]"
-Nota siguiente: ""
+Nota siguiente: "[[02 - El flag _opsec de Rubeus y la huella de las peticiones]]"
 Area: "[[Rubeus.base|Rubeus]]"
 ---
 
@@ -21,7 +21,7 @@ Referencia operativa. El *porqué* de cada técnica está en su nota del área A
 .\Rubeus.exe asreproast /nowrap /format:hashcat            # cuentas con DONT_REQ_PREAUTH
 ```
 
-<mark style="background: #FFB8EBA6;">`/rc4opsec` y `/aes` controlan el etype pedido</mark>: pedir RC4 contra un dominio AES genera el `4769` con `0x17` que delata el roast ([[68 - OPSEC de Kerberos]]).
+<mark style="background: #FFB8EBA6;">`/rc4opsec` y `/aes` controlan el etype pedido</mark>: pedir RC4 contra un dominio AES genera el `4769` con `0x17` que delata el roast ([[70 - OPSEC de Kerberos]]).
 
 # Pedir y usar tickets: asktgt / asktgs / ptt
 
@@ -44,7 +44,7 @@ Referencia operativa. El *porqué* de cada técnica está en su nota del área A
 .\Rubeus.exe s4u /user:WEB01$ /rc4:<hash> /impersonateuser:Administrator /msdsspn:cifs/DC01 /altservice:ldap,host /ptt
 ```
 
-Para RBCD, primero controlas una cuenta de máquina con un SPN (o la creas), escribes `msDS-AllowedToActOnBehalfOfOtherIdentity` sobre el objetivo, y luego el mismo `s4u`. Mecánica en [[35 - Delegación basada en recursos (RBCD)]].
+Para RBCD, primero controlas una cuenta de máquina con un SPN (o la creas), escribes `msDS-AllowedToActOnBehalfOfOtherIdentity` sobre el objetivo, y luego el mismo `s4u`. Mecánica en [[37 - Delegación basada en recursos (RBCD)]].
 
 # tgtdeleg: un TGT usable sin elevación
 
@@ -52,7 +52,7 @@ Para RBCD, primero controlas una cuenta de máquina con un SPN (o la creas), esc
 .\Rubeus.exe tgtdeleg /nowrap      # abusa del truco GSS-API para extraer un TGT reutilizable de la sesión
 ```
 
-<mark style="background: #8000E1A6;">No necesita admin</mark>: engaña al SSPI para obtener un TGT delegable del usuario actual. Es la pieza del ataque de unconstrained delegation ([[33 - Delegación sin restricciones (unconstrained)]]) y una forma limpia de llevarte un TGT para pivotar.
+<mark style="background: #8000E1A6;">No necesita admin</mark>: engaña al SSPI para obtener un TGT delegable del usuario actual. Es la pieza del ataque de unconstrained delegation ([[35 - Delegación sin restricciones (unconstrained)]]) y una forma limpia de llevarte un TGT para pivotar.
 
 # Forjado y cosecha
 
@@ -64,7 +64,7 @@ Para RBCD, primero controlas una cuenta de máquina con un SPN (o la creas), esc
 ```
 
 > [!warning]+ Golden/diamond piden la clave de krbtgt
-> `golden` y `diamond` necesitan la clave de `krbtgt` (vía DCSync, [[31 - DCSync]]). Prefiere **`diamond`** a `golden`: parte de un TGT legítimo (hay `AS-REQ` real) y evade la heurística "TGT sin AS-REQ" — comparativa en [[69 - Forjado de tickets y su detección]].
+> `golden` y `diamond` necesitan la clave de `krbtgt` (vía DCSync, [[33 - DCSync]]). Prefiere **`diamond`** a `golden`: parte de un TGT legítimo (hay `AS-REQ` real) y evade la heurística "TGT sin AS-REQ" — comparativa en [[71 - Forjado de tickets y su detección]].
 
 > [!info]+ Fuentes
 > [Rubeus — command reference (SpecterOps)](https://docs.specterops.io/ghostpack-docs/Rubeus-mdx), [GhostPack/Rubeus README](https://github.com/GhostPack/Rubeus). Qué es y cómo se lanza, en [[00 - Rubeus - qué es y cómo opera]].

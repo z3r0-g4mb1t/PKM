@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Speaking
 Descripción: "Repertorio de frases hechas por función para el speaking: opinar, acordar, sugerir, ganar tiempo y pedir repetición"
 Fecha de actualización: 2026-08-03

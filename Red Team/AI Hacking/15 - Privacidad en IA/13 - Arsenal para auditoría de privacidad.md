@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Tipo/Arsenal
 Descripción: "Las herramientas para medir fuga de pertenencia y verificar garantías DP: ART para los ataques, ML Privacy Meter para auditar, Opacus y TF Privacy del lado defensivo"

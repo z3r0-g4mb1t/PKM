@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Writing
 Descripción: "Cómo escribir el email de la Parte 1: cubrir las 4 notas, el registro informal, la estructura y frases hechas, con un modelo comentado"
 Fecha de actualización: 2026-08-03

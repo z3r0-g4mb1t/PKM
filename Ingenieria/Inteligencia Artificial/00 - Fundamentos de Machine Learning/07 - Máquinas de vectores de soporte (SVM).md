@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "Una Support Vector Machine busca el hiperplano que separa las clases dejando el mayor margen posible a ambos lados"
 Fecha de actualización: 2026-07-28

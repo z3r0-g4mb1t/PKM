@@ -106,7 +106,7 @@ Para **endpoints de lote y GraphQL** el barrido es distinto y mucho más eficien
 { "ids": [1,2,3,4,5,6,7,8,9,10] }
 ```
 
-<mark style="background: #8000E1A6;">Eso además esquiva el rate limiting por completo</mark>, porque es una sola petición. En GraphQL, el aliasing logra lo mismo pidiendo el mismo campo muchas veces con alias distintos; está en [[02 - IDOR en GraphQL]].
+<mark style="background: #8000E1A6;">Eso además esquiva el rate limiting por completo</mark>, porque es una sola petición. En GraphQL, el aliasing logra lo mismo pidiendo el mismo campo muchas veces con alias distintos; está en [[05 - BOLA e IDOR en GraphQL]].
 
 # Dónde parar
 

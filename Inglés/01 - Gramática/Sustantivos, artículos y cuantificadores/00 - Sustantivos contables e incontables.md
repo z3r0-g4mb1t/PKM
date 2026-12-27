@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
   - Tipo/Introduccion
 Descripción: "Contables vs incontables: cómo se comportan con el verbo, los artículos y los cuantificadores, y los incontables que despistan"

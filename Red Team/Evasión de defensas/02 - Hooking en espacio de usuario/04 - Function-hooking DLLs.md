@@ -4,9 +4,9 @@ tags:
   - Windows
   - EDR
   - Hooking
-Descripción: "El sensor históricamente más desplegado de un EDR es una DLL de hooking: una librería que el producto inyecta en tu proceso y que intercepta (*hook*) las llamadas a APIs…"
-Fecha de actualización: 2026-07-28
-Nota previa: "[[03 - Tipos de bypass y la cadena de evasión]]"
+Descripción: "El sensor más desplegado de un EDR: la DLL que el producto inyecta en el proceso para interceptar llamadas a la API, cómo se detecta y qué ve realmente"
+Fecha de actualización: 2026-12-26
+Nota previa: "[[04 - Enumerar las defensas del objetivo]]"
 Nota siguiente: "[[05 - Unhooking y remapping de ntdll]]"
 Area: "[[Hooking userland.base|Hooking userland]]"
 ---

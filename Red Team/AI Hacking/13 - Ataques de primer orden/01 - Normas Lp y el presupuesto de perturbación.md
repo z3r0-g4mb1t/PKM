@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Las normas Lp son la regla con la que se mide una perturbación adversarial, y cada elección (L0, L1, L2, L∞) define un tipo de ataque distinto con su propio compromiso"

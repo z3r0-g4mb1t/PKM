@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Tipo/Introduccion
 Descripción: "MCP estandariza cómo un LLM habla con herramientas y datos externos, y al hacerlo crea un servicio de red con superficie propia que se puede atacar sin tocar el modelo"

@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/WPA
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Enumeracion
 Descripción: "Cómo construir el diccionario desde lo que la propia red emite —ESSID, probe requests, información de dispositivo— además de la jerga del cliente"
 Fecha de actualización: 2026-08-04

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
   - Tipo/Introduccion
 Descripción: "Cuándo usar gerundio (-ing) y cuándo infinitivo (to): sujeto, tras preposición, tras adjetivo y para expresar finalidad"

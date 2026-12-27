@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Writing
   - Tipo/Introduccion
 Descripción: "Las dos partes del Writing (email y artículo/historia), los cuatro criterios de corrección y la estrategia para no perder puntos"

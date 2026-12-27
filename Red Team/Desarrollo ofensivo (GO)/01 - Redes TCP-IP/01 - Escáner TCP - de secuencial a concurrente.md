@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Redes
   - Escaneo/Redes
 Descripción: "El primer tool real: un escáner de puertos"

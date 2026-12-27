@@ -4,7 +4,7 @@ tags:
   - SQLi
   - Pentesting/Explotacion
 Descripción: "Cómo decide un WAF y cómo se evade: filtro de app vs perímetro, paranoia levels del CRS, encoding, HPP, confusión de Content-Type y escribir un tamper"
-Fecha de actualización: 2026-12-10
+Fecha de actualización: 2026-12-26
 Nota previa: "[[01 - Oráculos no convencionales]]"
 Nota siguiente: "[[03 - Detección y telemetría de SQL injection]]"
 Area: "[[SQLi Evasión y arsenal.base|SQLi Evasión y arsenal]]"
@@ -107,7 +107,7 @@ $ sqlmap -u "https://target/?id=1" --tamper=space2comment,charencode,between --r
 > [!danger]+
 > Evadir el WAF no es gratis: <mark style="background: #FF5582A6;">cada payload bloqueado queda registrado</mark>, y una ráfaga de 403 es exactamente lo que dispara la revisión del Blue Team y el bloqueo por IP. En un engagement real, afina el payload con pocas peticiones y, si tienes el código, desarróllalo en local. La huella que dejas y cómo reducirla están en [[03 - Detección y telemetría de SQL injection]].
 
-Evadir es la cara ofensiva; la defensiva —qué telemetría dejas y cómo la lee el equipo azul— es la nota siguiente: [[03 - Detección y telemetría de SQL injection]].
+Evadir es la cara ofensiva; la defensiva —qué telemetría dejas y cómo la lee el equipo azul— es la nota siguiente: [[03 - Detección y telemetría de SQL injection]]. El **motor** que hay detrás de todo esto (modelo de seguridad negativa, cadena de transformaciones, aritmética del *anomaly scoring* y las tres grietas estructurales del modelo) está desarrollado en [[09 - WAF por dentro - motores, reglas y anomaly scoring]].
 
 > [!info]+ Fuentes
 > - [OWASP CRS — Paranoia levels](https://coreruleset.org/docs/concepts/paranoia_levels/) y [sandbox con `x-crs-paranoia-level`](https://coreruleset.org/docs/development/sandbox/) · [regla 942100 / libinjection](https://github.com/coreruleset/coreruleset/blob/main/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf)

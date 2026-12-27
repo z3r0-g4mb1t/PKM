@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "K-means reparte un dataset en K grupos disjuntos minimizando la varianza dentro de cada grupo"
 Fecha de actualización: 2026-07-28

@@ -103,6 +103,23 @@ views:
       note.Descripción: 460
       note.Area: 220
   - type: table
+    name: Playbooks
+    filters:
+      and:
+        - file.inFolder("Red Team")
+        - file.hasTag("Tipo/Playbook")
+    order:
+      - file.name
+      - Descripción
+      - Area
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 340
+      note.Descripción: 460
+      note.Area: 220
+  - type: table
     name: Puertas de entrada
     filters:
       and:

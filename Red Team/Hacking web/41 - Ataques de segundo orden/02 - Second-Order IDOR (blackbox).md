@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Modern-Exploitation
   - IDOR
-Descripción: El mismo IDOR de segundo orden, pero sin código fuente
+Descripción: "El mismo IDOR de segundo orden, pero sin código fuente"
 Fecha de actualización: 2026-07-15
 Nota previa: "[[01 - Second-Order IDOR (whitebox)]]"
 Nota siguiente: "[[03 - Second-Order LFI]]"

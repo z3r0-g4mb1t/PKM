@@ -5,7 +5,7 @@ tags:
   - Web/Red-Team
   - Evasion
   - Tipo/Proyecto
-Descripción: "Fuzzea las discrepancias de parseo entre el WAF y la aplicación (transformaciones Unicode best-fit, estructura de content-type, codificaciones) para derivar bypasses durables de ese despliegue concreto"
+Descripción: "Fuzzea las discrepancias de parseo entre WAF y aplicación (Unicode best-fit, content-type, codificaciones) para derivar bypasses durables de ese despliegue"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[27 - Cartógrafo de abuso de delegación Kerberos]]"
 Nota siguiente: "[[29 - Cazador de cadenas de gadgets pickle]]"

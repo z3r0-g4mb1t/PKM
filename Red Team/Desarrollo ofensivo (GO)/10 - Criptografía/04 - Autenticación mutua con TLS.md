@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Cripto
   - TLS
 Descripción: "En el TLS normal solo el cliente verifica al servidor"

@@ -92,6 +92,8 @@ Para referencias codificadas o hasheadas: [CyberChef](https://gchq.github.io/Cyb
 > 4. **Impacto**: `ffuf` o Intruder con *Grep-Extract*, parando en cuanto esté demostrado.
 > 5. **Informe** de la cadena completa, no del eslabón: [[11 - Encadenamiento de IDOR|leak → privesc → ATO]].
 
+Sobre una API con decenas de operaciones y varios roles, este flujo se queda corto: Autorize solo reproduce lo que navegas, así que hay que construir la **matriz identidad × operación × objeto** antes de probar nada, y rellenarla con un script sobre la especificación — [[11 - Autorización a escala - la matriz rol x endpoint]].
+
 El último sub-tema es [[14 - Introducción a XXE|XXE Injection]], que ataca el motor XML del back-end.
 
 > [!info]+ Fuentes de referencia

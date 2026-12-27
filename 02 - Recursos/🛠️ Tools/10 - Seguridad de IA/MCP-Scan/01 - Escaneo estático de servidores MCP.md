@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Enumeracion
 Descripción: "El modo scan de mcp-scan analiza las definiciones de herramientas de los servidores configurados y verifica cada una contra su motor de detección, sin ejecutar los ataques"
 Fecha de actualización: 2026-07-29

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Recursos
   - Tipo/Arsenal
 Descripción: "Webs y apps gratuitas para complementar el estudio con ejercicios y exámenes de ejemplo: oficiales de Cambridge, gramática, práctica e IA"

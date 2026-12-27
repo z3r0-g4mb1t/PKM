@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Pentesting/Explotacion
 Descripción: "El MIA explota la diferencia de comportamiento entre datos vistos y no vistos; qué la amplifica: capacidad, tamaño del dataset, regularización y muestras atípicas"

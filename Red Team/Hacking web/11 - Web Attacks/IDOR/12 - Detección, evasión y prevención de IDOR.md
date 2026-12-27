@@ -5,7 +5,6 @@ tags:
   - IDOR
 Descripción: "Cazar IDOR con el método de dos cuentas, las ocho técnicas que resucitan uno bloqueado, y la señal que de verdad delata una enumeración"
 Fecha de actualización: 2026-12-11
-Fecha de actualización: 2026-07-15
 Nota previa: "[[11b - Aislamiento multi-tenant e IDOR en SaaS]]"
 Nota siguiente: "[[13 - Herramientas para IDOR]]"
 Area: "[[IDOR.base|IDOR]]"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "El Principal Component Analysis reduce el número de dimensiones de un dataset proyectándolo sobre las direcciones que concentran más varianza"
 Fecha de actualización: 2026-07-28

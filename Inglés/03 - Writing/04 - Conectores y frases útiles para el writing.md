@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Writing
 Descripción: "Repertorio de conectores y frases hechas para writing organizados por función: apertura, opinión, contraste, ejemplos, secuencia y cierre"
 Fecha de actualización: 2026-08-03

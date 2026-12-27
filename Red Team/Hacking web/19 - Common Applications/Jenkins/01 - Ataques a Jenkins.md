@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Jenkins
   - Pentesting/Explotacion
-Descripción: "Con acceso a Jenkins (credenciales débiles o sin auth), la Script Console es una victoria casi inmediata: ejecuta Groovy arbitrario en el runtime del controlador, y Jenkins…"
+Descripción: "De acceso a Jenkins a ejecución: la Script Console corre Groovy arbitrario en el controlador, y qué más abre un Jenkins mal protegido"
 Fecha de actualización: 2026-12-14
 Nota previa: "[[00 - Descubrimiento y enumeración de Jenkins]]"
 Nota siguiente: "[[02 - Detección y evasión en Jenkins]]"

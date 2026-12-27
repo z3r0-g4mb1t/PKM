@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Web
   - Evasion
 Descripción: "El servidor te sirve contenido distinto según quién dices ser: el User-Agent decide móvil vs escritorio vs bot, y cabeceras como X-Forwarded-For deciden si te ve como interno"

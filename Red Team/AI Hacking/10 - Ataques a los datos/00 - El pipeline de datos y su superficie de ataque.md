@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Tipo/Introduccion
 Descripción: "Un sistema de IA aprende de sus datos, y no puede distinguir entre un patrón legítimo y uno que plantó un atacante"

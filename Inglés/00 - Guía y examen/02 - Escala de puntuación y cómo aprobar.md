@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Examen
 Descripción: "Cómo se puntúa el B1 Preliminary en la escala Cambridge y qué estrategia de nota conviene para aprobar con holgura"
 Fecha de actualización: 2026-08-03

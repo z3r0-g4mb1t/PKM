@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Recon
-Descripción: "Bajo el dominio principal (example.com) suele esconderse una red de subdominios: extensiones que la organización crea para separar funciones o secciones —blog.example.com…"
+Descripción: "Descubrir la red de subdominios bajo el dominio principal: por qué suelen ser superficie menos protegida y los métodos activos y pasivos para sacarlos"
 Fecha de actualización: 2026-12-08
 Nota previa: "[[04 - Transferencias de zona DNS]]"
 Nota siguiente: "[[06 - Fuerza bruta de subdominios]]"

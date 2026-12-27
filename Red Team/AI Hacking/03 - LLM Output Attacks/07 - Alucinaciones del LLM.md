@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Reporting
 Descripción: "Una alucinación es una respuesta del modelo que es falsa, fabricada o incoherente, generada sin que nadie haya inyectado nada"

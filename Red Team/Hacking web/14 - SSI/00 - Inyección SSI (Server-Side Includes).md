@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Server-Side/SSI
   - Tipo/Introduccion
-Descripción: Los Server-Side Includes (SSI) son una tecnología que generan contenido dinámico en páginas HTML mediante directivas que el servidor interpreta antes de servir la página
+Descripción: "Los Server-Side Includes (SSI) son una tecnología que generan contenido dinámico en páginas HTML mediante directivas que el servidor interpreta antes de servir la página"
 Fecha de actualización: 2026-12-21
 Nota previa: 
 Nota siguiente: "[[01 - Explotación de SSI - oráculos, exec e include]]"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Web/Red-Team
   - Pentesting/Explotacion
 Descripción: "El componente de aplicación es el que más se parece a un sistema tradicional, y es donde un pentester con oficio web tiene ventaja inmediata"

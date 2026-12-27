@@ -12,7 +12,6 @@ Area: "[[Tcpdump.base|Tcpdump]]"
 ---
 [[Tcpdump]] proporciona una forma sólida y eficiente de analizar los datos incluidos en nuestras capturas mediante filtros de paquetes.
 
----
 
 # Opciones de filtrado y sintaxis avanzada
 El uso de opciones de filtrado más avanzadas nos permitirá reducir el trafico del [[Análisis del tráfico de red]] que se imprime o se envía al archivo. Al reducir la cantidad de información que capturamos y escribimos en el disco, podemos ayudar a reducir el espacio necesario para escribir el archivo y ayudar al búfer a procesar los datos más rápido durante el [[Proceso de análisis]]. 
@@ -279,7 +278,6 @@ $ sudo tcpdump -r sus.pcap not icmp
 14:54:16.670559 IP 172.16.146.2.55592 > ec2-52-211-164-46.eu-west-1.compute.amazonaws.com.https: Flags [.], ack 34, win 501, options [nop,nop,TS val 713253120 ecr 12294021], length 0
 ```
 
----
 
 # Consejos y trucos de interpretación
 Usando el parámetro `-S`, se mostrarán números de secuencia absolutos, que pueden ser extremadamente largos. Normalmente, tcpdump muestra números de secuencia relativos, que son más fáciles de rastrear y leer. Sin embargo, si buscamos estos valores en otra herramienta o registro, solo encontraremos el paquete en función de números de secuencia absolutos.
@@ -333,7 +331,6 @@ listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
 > [!check]
 > Nuestros resultados incluyen solo paquetes con *TCP* `SYN` bandera establecida a partir de lo que vemos arriba.
 
----
 
 # Enlaces RFC de los protocolos
 

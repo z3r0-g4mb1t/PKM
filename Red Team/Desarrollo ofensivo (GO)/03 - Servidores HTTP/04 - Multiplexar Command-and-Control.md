@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - C2
-Descripción: "El último tema del capítulo monta infraestructura de Command and Control (C2): un servidor que multiplexa varias conexiones de mando y control hacia distintos *listeners* de…"
+Descripción: "Montar un servidor que multiplexa varias conexiones de mando y control hacia distintos listeners, la pieza base de una infraestructura de C2 propia"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[03 - Keylogging con WebSockets]]"
 Nota siguiente: 

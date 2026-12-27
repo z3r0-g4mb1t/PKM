@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Tipos
 Descripción: "Una interfaz define un comportamiento —un conjunto de métodos— sin decir quién lo implementa"

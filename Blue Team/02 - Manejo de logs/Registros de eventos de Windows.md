@@ -4,7 +4,7 @@ tags:
   - Windows
   - Logs
   - Tipo/Introduccion
-Descripción: "Windows Event Logs son una parte intrínseca del sistema operativo Windows y almacenan registros de diferentes componentes del sistema, incluido el propio sistema, las…"
+Descripción: "Qué son los Windows Event Logs, qué componentes registran y cómo se consultan: la fuente primaria de evidencia en cualquier investigación sobre Windows"
 Fecha de actualización: 2025-09-02
 Nota previa: 
 Nota siguiente: "[[Seguimiento de eventos para Windows]]"

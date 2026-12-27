@@ -1,7 +1,6 @@
 ---
 tags:
   - Blue-Team
-  - IA
   - IA/Defensa
   - Tipo/Defensa
   - Tipo/Introduccion

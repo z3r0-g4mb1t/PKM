@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "El label flipping invierte la etiqueta de una fracción de las muestras de entrenamiento, dejando las características intactas"

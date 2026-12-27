@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Web
   - Fuzzing
 Descripción: "El crawler solo ve lo enlazado. Lo jugoso suele estar sin enlazar: paneles de admin, backups (.bak, .zip, .old), .git/, ficheros de config, endpoints olvidados"

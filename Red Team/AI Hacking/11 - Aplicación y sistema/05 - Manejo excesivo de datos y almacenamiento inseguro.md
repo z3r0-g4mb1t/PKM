@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Post-Explotacion
 Descripción: "El registro de conversaciones con un LLM es la joya que nadie clasificó: acumula PII, credenciales y datos regulados en una tabla que se trató como si fuera un log de acceso"

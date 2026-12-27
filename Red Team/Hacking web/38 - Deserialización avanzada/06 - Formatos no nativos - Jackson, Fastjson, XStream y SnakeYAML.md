@@ -2,7 +2,7 @@
 tags:
   - Web/Red-Team
   - Deserializacion
-Descripción: "Deserialización insegura sin ObjectInputStream: cómo el type handling polimórfico de Jackson, Fastjson, XStream y SnakeYAML deja al atacante elegir la clase, y por qué JEP 290 no lo cubre"
+Descripción: "Deserialización insegura sin ObjectInputStream: cómo el type handling polimórfico de Jackson, Fastjson, XStream y SnakeYAML deja elegir la clase al atacante"
 Fecha de actualización: 2026-12-03
 Nota previa: "[[05 - JNDI injection y la familia Log4Shell]]"
 Nota siguiente: "[[07 - ysoserial y GadgetProbe por dentro]]"

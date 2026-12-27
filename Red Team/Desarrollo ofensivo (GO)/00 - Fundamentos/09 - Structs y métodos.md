@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Tipos
 Descripción: "Un struct es un tipo compuesto que agrupa campos"

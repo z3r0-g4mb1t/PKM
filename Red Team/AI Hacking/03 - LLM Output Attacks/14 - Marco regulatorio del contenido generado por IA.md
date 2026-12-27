@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Reporting
 Descripción: "Cuando una recomendación técnica coincide con una obligación legal con multa, deja de ser opinión del auditor: cómo usarlo en el informe"
 Fecha de actualización: 2026-07-28

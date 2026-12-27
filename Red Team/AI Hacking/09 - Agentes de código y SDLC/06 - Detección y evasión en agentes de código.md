@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Deteccion
 Descripción: "El diff es el log, y el que casi nadie lee: qué queda registrado cuando un agente comete en nombre del desarrollador y cómo se evade la revisión"

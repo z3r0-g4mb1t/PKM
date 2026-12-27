@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Deep-Learning
 Descripción: "Un Multi-Layer Perceptron (MLP) apila varias capas de neuronas con activaciones no lineales, superando así el límite del perceptrón simple"
 Fecha de actualización: 2026-07-28

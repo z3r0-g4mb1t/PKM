@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "mcp-scan es el escáner de seguridad de referencia para MCP: analiza servidores en busca de tool poisoning, rug pulls y shadowing, y hace de proxy con guardrails en runtime"

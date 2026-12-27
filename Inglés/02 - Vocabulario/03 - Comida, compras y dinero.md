@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico de comida, restaurantes, compras y dinero, con los verbos de cocina, los envases y las colocaciones de pago"
 Fecha de actualización: 2026-08-03

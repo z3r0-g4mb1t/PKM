@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Tipo/Arsenal
 Descripción: "Filtrar el fichero de hashes por alcance y calidad, generar candidatas desde el propio hash y verificar una PSK sin conectarse a la red"
 Fecha de actualización: 2026-12-16

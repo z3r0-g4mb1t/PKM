@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Arsenal
 Descripción: "git, grep y Semgrep hacen casi todo el trabajo: el arsenal de este tema es el de AppSec, más un repositorio cebo construido a medida"

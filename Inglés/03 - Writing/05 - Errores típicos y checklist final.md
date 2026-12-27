@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Writing
 Descripción: "Los fallos que más bajan nota en el Writing y una checklist de revisión de dos minutos para aplicar antes de entregar"
 Fecha de actualización: 2026-08-03

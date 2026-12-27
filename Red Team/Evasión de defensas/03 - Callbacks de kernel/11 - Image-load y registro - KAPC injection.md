@@ -5,7 +5,7 @@ tags:
   - EDR
   - Kernel
 Descripción: "Cómo el driver del EDR mete su DLL de hooking en tu proceso vía KAPC, y los huecos que el coste de rendimiento abre en los callbacks de registro"
-Fecha de actualización: 2026-11-20
+Fecha de actualización: 2026-12-26
 Nota previa: "[[10 - Object callbacks y robo de handles]]"
 Nota siguiente: "[[12 - Minifilter drivers de filesystem]]"
 Area: "[[Callbacks de kernel.base|Callbacks de kernel]]"
@@ -39,7 +39,7 @@ El callback recibe la ruta completa de la imagen y un puntero a `IMAGE_INFO`. Tr
 > [!important]+ La imagen ya está mapeada cuando llega la notificación
 > Si pones un breakpoint en `nt!PsCallImageNotifyRoutines` y miras los VAD del proceso, la DLL aparece ya como `Mapped`. <mark style="background: #8000E1A6;">Eso significa que el código está en el espacio de direcciones y listo para ejecutarse, pero el *loader* aún tiene pendiente resolver dependencias y llamar a `DllMain`</mark>. Es exactamente el hueco que usa el EDR en modo prevención para bloquear una DLL antes de que corra… y es el mismo hueco en el que se apoya el `KAPC injection` de abajo.
 
-El uso de detección más citado: correlacionar la carga de **`clr.dll`** con atributos de la cabecera PE del proceso anfitrión. Un proceso que no es .NET y de pronto carga el *Common Language Runtime* está casi con certeza ejecutando un ensamblado en memoria — el patrón de `execute-assembly` ([[26 - Ejecución in-process de .NET y CLR|nota 28]]).
+El uso de detección más citado: correlacionar la carga de **`clr.dll`** con atributos de la cabecera PE del proceso anfitrión. Un proceso que no es .NET y de pronto carga el *Common Language Runtime* está casi con certeza ejecutando un ensamblado en memoria — el patrón de `execute-assembly` ([[26 - Ejecución in-process de .NET y CLR|nota 26]]).
 
 ## Y la respuesta estratégica: no cargar nada en el host
 
@@ -130,6 +130,6 @@ El mapa de por qué le importa al EDR:
 - **El KAPC injection pierde centralidad.** Existe para meter la DLL de hooking, y el hooking de userland ya no es la columna vertebral de los productos punteros ([[04 - Function-hooking DLLs|nota 04]]). Defender for Endpoint apenas inyecta; CrowdStrike, SentinelOne y Cortex se sostienen en driver + [[16 - EtwTi y Protected Processes|ETW-TI]]. Sigue importando saber que existe, porque explica por qué `blockdlls` funciona contra unos productos y no contra otros.
 - **Telemetría redundante de registro por ETW.** Además del callback `Cm*`, el provider **`Microsoft-Windows-Kernel-Registry`** entrega eventos de registro sin coste de driver, y `Sysmon` expone los EID **12** (creación/borrado de clave), **13** (`SetValue`) y **14** (renombrado). Un hueco en el callback del EDR no garantiza silencio si el entorno tiene Sysmon o reenvía ese provider ([[14 - Event Tracing for Windows|nota 14]]).
 - **Image-load: `Sysmon` EID 7** es la materialización pública de `IMAGE_INFO`, incluidos firma y nivel de firma. Es la fuente que caza la doble carga de `ntdll` del [[05 - Unhooking y remapping de ntdll|unhooking]].
-- **El ataque directo al driver se trata aparte.** El libro cierra el capítulo con el *callback entry overwrite* (localizar el array de callbacks y sobrescribir el primer byte de la rutina con un `RETN`, `0xC3`, como hace `mimidrv`). Eso exige driver propio o escritura arbitraria en kernel, depende de offsets por build, y HVCI le ha subido el precio: va completo en [[23 - BYOVD y kill del EDR|la nota 22]].
+- **El ataque directo al driver se trata aparte.** El libro cierra el capítulo con el *callback entry overwrite* (localizar el array de callbacks y sobrescribir el primer byte de la rutina con un `RETN`, `0xC3`, como hace `mimidrv`). Eso exige driver propio o escritura arbitraria en kernel, depende de offsets por build, y HVCI le ha subido el precio: va completo en [[23 - BYOVD y kill del EDR|la nota 23]].
 
 Fuentes: Matt Hand, *Evading EDR* cap. 5 · [Microsoft — `PsSetLoadImageNotifyRoutine`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-pssetloadimagenotifyroutine) · [Microsoft — `IMAGE_INFO`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/ns-ntddk-_image_info) · [Microsoft — `CmRegisterCallbackEx`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-cmregistercallbackex) y [`REG_NOTIFY_CLASS`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/ne-wdm-_reg_notify_class) · [Microsoft — mitigation policies en `UpdateProcThreadAttribute`](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute) · [Adam Chester — Protecting Your Malware with blockdlls and ACG](https://blog.xpnsec.com/protecting-your-malware/) · [gentilkiwi/mimikatz — mimidrv](https://github.com/gentilkiwi/mimikatz).

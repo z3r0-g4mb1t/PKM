@@ -152,11 +152,11 @@ Ampliación auto-dirigida. Pentesting a fondo de Active Directory.
 - [ ] 05 · Windows Lateral Movement — `Red Team/Active Directory/` (tentativo)
 - [ ] 06 · Using CrackMapExec — `Tools/NetExec/` (CME→NetExec)
 - [ ] 07 · Kerberos Attacks — `Red Team/Active Directory/` (tentativo)
-- [ ] 08 · DACL Attacks I — `Red Team/Active Directory/03 - Abuso de ACLs/`
-- [ ] 09 · DACL Attacks II — `Red Team/Active Directory/03 - Abuso de ACLs/`
+- [ ] 08 · DACL Attacks I — `Red Team/Active Directory/04 - Abuso de ACLs/`
+- [ ] 09 · DACL Attacks II — `Red Team/Active Directory/04 - Abuso de ACLs/`
 - [ ] 10 · NTLM Relay Attacks — `Red Team/Active Directory/` (tentativo)
 - [ ] 11 · ADCS Attacks — `Red Team/Active Directory/` + `Tools/Certipy`
-- [ ] 12 · Active Directory Trust Attacks — `Red Team/Active Directory/05 - Trusts de dominio/`
+- [ ] 12 · Active Directory Trust Attacks — `Red Team/Active Directory/10 - Trusts de dominio/`
 - [ ] 13 · Intro to C2 Operations with Sliver — `Red Team/` + `Tools/Sliver`
 - [ ] 14 · Introduction to Windows Evasion Techniques — `Red Team/Evasión de defensas/`
 - [ ] 15 · MSSQL, Exchange, and SCCM Attacks — `Red Team/Active Directory/` (tentativo)
@@ -170,8 +170,8 @@ Objetivo tras CPTS. Red Team con Cobalt Strike; AD y evasión/OPSEC con mucho pe
 - [x] Robo de credenciales (SAM, LSASS, DCSync, DPAPI) — `Active Directory/04` + `Pentesting/05`
 - [x] Movimiento lateral y escalada (RDP/WinRM/MSSQL, ACLs, Kerberos) — `Active Directory/03-05`
 - [x] Trusts y dominio total — `Active Directory/06`
-- [x] Evasión y OPSEC específicos de AD (recon sigiloso, OPSEC de tickets, forjado/detección, honeytokens, credential-access OPSEC) — `Active Directory/08 - Evasión y OPSEC/` (6 notas, ADR 028)
-- [ ] Evasión de endpoint/EDR (AMSI/ETW, inyección, in-memory) — `Red Team/Evasión de defensas/` (en pausa)
+- [x] Evasión y OPSEC específicos de AD (recon sigiloso, OPSEC de tickets, forjado/detección, honeytokens, credential-access OPSEC) — `Active Directory/13 - Evasión y OPSEC/` (6 notas, ADR 028)
+- [x] Evasión de endpoint/EDR (hooking, callbacks de kernel, minifilters/WFP, ETW y ETW-TI, AMSI/ELAM, tradecraft moderno, guardrails de ejecución, defensas preventivas de Windows, eBPF en Linux, caso práctico y arsenal) — `Red Team/Evasión de defensas/01-11` (37 notas, ADR 065)
 - [ ] C2 y tradecraft (Cobalt Strike, perfiles malleable, redirectores) — pendiente, área propia a decidir
 - [ ] Pivoting y túneles — `Pentesting/08 - Pivoting y túneles/` (reutilizado de CPTS)
 
@@ -194,7 +194,7 @@ Estados: `[ ]` pendiente · `[/]` en progreso · `[x]` hecha · `[-]` cancelada.
 - [ ] Semana 1 · CPTS · Recon: Footprinting, Vulnerability Assessment e Information Gathering web [[Footprinting.base|Footprinting]] 🛫 2026-12-07 📅 2026-12-13 🔼 [esfuerzo:: 26h]
 - [ ] Semana 2 · CPTS · Foothold: File Transfers, Shells & Payloads y servicios comunes [[Shells y Payloads.base|Shells y Payloads]] 🛫 2026-12-14 📅 2026-12-20 🔼 [esfuerzo:: 27h]
 - [/] Semana 3 · CPTS · Credenciales: Password Attacks y Login Brute Forcing (Navidad) [[Ataques a contraseñas.base|Ataques a contraseñas]] 🛫 2026-12-21 📅 2026-12-27 🔼 [esfuerzo:: 30h]
-- [/] Semana 4 · CPTS · Web I: Proxies, Ffuf, SQLi y SQLMap (Año Nuevo) [[SQL Injection.base|SQL Injection]] 🛫 2026-12-28 📅 2027-01-03 🔼 [esfuerzo:: 25h]
+- [x] Semana 4 · CPTS · Web I: Proxies, Ffuf, SQLi y SQLMap (Año Nuevo) [[SQL Injection.base|SQL Injection]] 🛫 2026-12-28 📅 2027-01-03 🔼 [esfuerzo:: 25h] ✅ 2026-12-25
 - [/] Semana 5 · CPTS · Web II: XSS, File Inclusion, File Upload y Command Injection [[File Inclusion.base|File Inclusion]] 🛫 2027-01-04 📅 2027-01-10 🔼 [esfuerzo:: 28h]
 - [/] Semana 6 · CPTS · Web III: Web Attacks y Common Applications (1/2) [[Web Attacks.base|Web Attacks]] 🛫 2027-01-11 📅 2027-01-17 🔼 [esfuerzo:: 28h]
 - [ ] Semana 7 · CPTS · Common Applications (2/2) y escalada Linux [[Common Applications.base|Common Applications]] 🛫 2027-01-18 📅 2027-01-24 🔼 [esfuerzo:: 28h]
@@ -266,7 +266,8 @@ Los ejes transversales que muestra `🏡 Home` bajo «Los ejes del vault». Sale
 
 Un `Tipo/` que **no** esté listado aquí igual aparece en la Home — con su nombre crudo y sin criterio — así que esta sección es para ponerle nombre bonito y explicación, no para darlo de alta.
 
-- Tipo/Arsenal · Arsenal · green · El set de herramientas actual de cada tema, con el comando de ejemplo y cuándo usar cada una.
 - Tipo/Deteccion · Detección y evasión · red · Qué telemetría deja la técnica y cómo se evade hoy: timing, fragmentación, living-off-the-land.
+- Tipo/Arsenal · Arsenal · green · El set de herramientas actual de cada tema, con el comando de ejemplo y cuándo usar cada una.
+- Tipo/Playbook · Playbook · amber · El procedimiento de principio a fin del sub-tema: línea principal, ramas con su disparador y criterio de abandono. Es lo que lee el copiloto cuando estás atascado.
 - Tipo/Defensa · Defensa y mitigación · blue · Cómo se previene y se endurece: la contraparte defensiva de cada ataque.
 - Tipo/Introduccion · Puertas de entrada · violet · La nota por la que se empieza cada sub-tema. Útil para retomar un área que tienes fría.

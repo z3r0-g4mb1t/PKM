@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Demostración práctica de ML01 (manipulación de la entrada) y ML02 (envenenamiento de datos) sobre el clasificador de spam de 01 - Clasificación de spam con Naive Bayes"

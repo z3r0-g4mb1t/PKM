@@ -1,0 +1,28 @@
+formulas:
+  lenguaje: 'file.folder.replace("02 - Recursos/Lenguajes/", "").split("/")[0]'
+properties:
+  formula.lenguaje:
+    displayName: Lenguaje
+  file.folder:
+    displayName: Ubicación
+views:
+  - type: table
+    name: Notas
+    filters:
+      and:
+        - file.folder.startsWith("02 - Recursos/Lenguajes")
+        - file.ext == "md"
+    groupBy:
+      property: formula.lenguaje
+      direction: ASC
+    order:
+      - file.name
+      - file.folder
+      - Fecha de actualización
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 380
+      file.folder: 340
+      note.Fecha de actualización: 150

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "El reconocimiento de una aplicación LLM busca entender la superficie de ataque y las restricciones operativas antes de tocar ningún safeguard"

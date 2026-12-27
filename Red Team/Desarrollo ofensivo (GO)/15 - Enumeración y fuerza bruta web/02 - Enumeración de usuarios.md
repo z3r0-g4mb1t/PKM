@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Web
   - Pentesting/Enumeracion
 Descripción: "Antes de forzar contraseñas, reduces el espacio: averiguas qué usuarios existen"

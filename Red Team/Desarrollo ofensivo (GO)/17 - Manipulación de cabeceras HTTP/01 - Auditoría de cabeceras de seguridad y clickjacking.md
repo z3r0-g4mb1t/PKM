@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Web
   - HTTP
 Descripción: "Las cabeceras de respuesta que faltan son hallazgos"

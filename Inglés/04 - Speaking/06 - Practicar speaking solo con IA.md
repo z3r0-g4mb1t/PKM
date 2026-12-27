@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Speaking
   - Ingles/Recursos
 Descripción: "Cómo entrenar el speaking sin profesor usando IA: Speak & Improve, ChatGPT/Claude por voz con prompt de examinador, ELSA y shadowing"

@@ -1,3 +1,13 @@
+---
+tags:
+  - Ingenieria
+  - Analisis/Datos
+Descripción: "Cargar un CSV en Power BI y limpiarlo en Power Query controlando la codificación y los pasos automáticos que falsean los tipos de dato"
+Fecha de actualización: 2026-12-24
+Nota previa: ""
+Nota siguiente: ""
+---
+
 # Explicación técnica rápida (por qué)
 
 - Power Query intenta **detectar automáticamente** tipos (fecha, número, texto). Eso a veces falla: interpreta valores numéricos como texto si hay espacios invisibles o caracteres extra, o interpreta fechas en un formato distinto al del CSV.

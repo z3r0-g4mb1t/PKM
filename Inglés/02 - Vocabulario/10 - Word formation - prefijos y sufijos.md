@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Formar palabras con prefijos y sufijos para la Parte 5-6 del reading: negativos (un-, im-) y sufijos de nombre, adjetivo y adverbio"
 Fecha de actualización: 2026-08-03

@@ -4,63 +4,105 @@ tags:
   - Pentesting/Explotacion
   - API
   - Tipo/Introduccion
-Descripción: "Las API (Application Programming Interfaces) son las reglas y protocolos que dictan cómo se comunican dos sistemas"
-Fecha de actualización: 2026-07-15
+Descripción: "Por qué una API se rompe de forma distinta a una web, qué modelo de identidad trae cada estilo y por qué las tres vulnerabilidades de autorización dominan el catálogo"
+Fecha de actualización: 2026-12-23
 Nota previa: ""
 Nota siguiente: "[[01 - Broken Object Level Authorization (API1)]]"
 Area: "[[API Attacks.base|API Attacks]]"
 ---
 
-Las <mark style="background: #ADCCFFA6;">`API` (Application Programming Interfaces) son las reglas y protocolos que dictan cómo se comunican dos sistemas</mark>. Las web API son el pegamento de casi toda arquitectura moderna (móvil, SPA, microservicios, integraciones B2B) y, por su ubicuidad y su exposición directa de datos y funciones, una <mark style="background: #FFB86CA6;">superficie de ataque enorme</mark>. Este módulo recorre el `OWASP API Security Top 10 (2023)` sobre una API `REST` real.
+Una <mark style="background: #ADCCFFA6;">`API` es el contrato por el que dos sistemas intercambian datos y funciones</mark>. En una arquitectura de 2026 eso no es un componente más: **es la aplicación**. El front web, la app móvil, el panel de administración y las integraciones B2B son clientes distintos de la misma API, y <mark style="background: #FFB86CA6;">todos ellos están bajo control del atacante</mark>.
 
-# Estilos de API
+Esa es la diferencia estructural con el pentest web clásico, y la que explica el catálogo entero de vulnerabilidades:
 
-| Estilo | Características | Nota ofensiva |
-| - | - | - |
-| **REST** | El más común. Cliente-servidor, **stateless**, métodos HTTP (`GET`/`POST`/`PUT`/`DELETE`), respuestas `JSON`/`XML` | Foco de este módulo |
-| **SOAP** | Basado en `XML`, muy estandarizado (seguridad, transacciones) | Módulo propio: [[00 - Introducción a Web Services y APIs\|Web Services]]; superficie de [[14 - Introducción a XXE\|XXE]] |
-| **GraphQL** | Endpoint único, query tipada; el cliente pide **exactamente** los campos que necesita | Módulo propio: [[00 - Introducción a GraphQL\|Attacking GraphQL]] |
-| **gRPC** | `Protocol Buffers`, alto rendimiento, microservicios | Requiere proto/reflection para atacar |
+| Web clásica | API |
+| - | - |
+| La UI acota lo que el usuario puede pedir | No hay UI: el cliente construye la petición que quiera |
+| El servidor renderiza y decide qué mostrar | El servidor devuelve objetos; **el cliente decide qué pinta** |
+| La superficie se descubre navegando | La superficie se descubre leyendo el contrato o adivinando |
+| Una sesión con estado en el servidor | *Stateless*: <mark style="background: #8000E1A6;">cada petición lleva su identidad y debe autorizarse por sí sola</mark> |
 
-El módulo ataca una API **REST**, pero <mark style="background: #FFB8EBA6;">las mismas vulnerabilidades aparecen en los demás estilos</mark> — la lógica de autorización rota no depende del transporte.
+La tercera fila es de donde sale el *excessive data exposure* (el front filtra, la API no). La cuarta es de donde sale todo lo demás: si cada petición tiene que autorizarse por separado, basta con que a una se le olvide.
 
-# OWASP API Security Top 10 (2023)
+# Los estilos de API, y qué cambia en cada uno
 
-La taxonomía de referencia para pentest de APIs. Cada riesgo se explota en su nota:
+No es taxonomía: cada estilo trae su propio modelo de identidad y su propia superficie.
+
+**REST** es el dominante. Recursos identificados por URL, operaciones por verbo HTTP, respuestas JSON. Para el atacante, tres consecuencias: el **identificador del objeto está en la URL** (lo que hace el BOLA trivial de probar), el **verbo es parte del control de acceso** (y por tanto del bypass: [[04 - Detección, evasión y prevención de Verb Tampering|verb tampering]]), y <mark style="background: #FFB8EBA6;">no existe una especificación que obligue a nada</mark> — "REST" describe un estilo, así que cada API inventa sus convenciones y sus fallos.
+
+**GraphQL** mueve todo a un endpoint y un verbo: el control por URL deja de discriminar y la autorización baja a nivel de campo. Tiene área propia ([[00 - Introducción a GraphQL]]).
+
+**gRPC** usa Protocol Buffers sobre HTTP/2. El cuerpo es binario, así que la mitad de las herramientas web no lo entienden, y la autorización es por **método** (`/paquete.Servicio/Metodo`). Dos notas propias: [[13 - gRPC - fundamentos, transporte y enumeración]] y [[14 - Ataques a gRPC, grpc-web y el puente HTTP]].
+
+**SOAP** es XML con contrato formal (`WSDL`). *Legacy* no significa muerto: significa poco auditado, y arrastra toda la superficie de parsers XML ([[00 - Introducción a Web Services y APIs]]).
+
+**WebSocket y SSE** son el transporte de lo que se actualiza en vivo. Lo relevante: <mark style="background: #FF5582A6;">el handshake WebSocket no está sujeto a la Same-Origin Policy</mark> y los controles del canal HTTP no se aplican ahí ([[00 - Introducción a los WebSockets]]).
+
+**Webhooks** invierten la dirección: es la API del cliente la que recibe. Eso cambia el modelo de confianza entero y es lo que trata [[10 - Unsafe Consumption of APIs (API10)]].
+
+# Cómo viaja la identidad (y qué implica para el test)
+
+Antes de buscar fallos de autorización hay que saber **qué** autoriza cada petición. Esto decide qué clases de bug son siquiera posibles:
+
+| Mecanismo | Implicación para el test |
+| - | - |
+| **Cookie de sesión** | Única combinación que habilita [[01 - Fundamentos y defensas de CSRF\|CSRF]]. El navegador la adjunta sola |
+| **`Authorization: Bearer <JWT>`** | Sin CSRF. Pero el token es **autocontenido**: hay que atacarlo ([[01 - Introducción a JWT\|JWT]]) y comprobar qué *claims* usa el backend para autorizar |
+| **API key** en cabecera | Estática, de larga vida y a menudo **en el bundle del cliente**. Comprueba su *scope*: muchas no tienen ninguno |
+| **OAuth 2.0 / OIDC** | La superficie es el flujo, no el token ([[16 - Ataques a OpenID Connect y OAuth moderno]]). Revisa `scope`: `read:own` vs `read:all` |
+| **mTLS** | Poco común de cara a internet; habitual entre servicios. Si llegas al canal interno, suele no haber nada más |
+
+El trabajo de reconocimiento más rentable de todos es **decodificar el token y mapear sus claims contra el comportamiento**: si el backend autoriza por `role` del JWT, el ataque es forjar el token; si autoriza consultando la base de datos por `sub`, el ataque es el BOLA. <mark style="background: #8000E1A6;">Son dos pentests distintos y la pista está en el token</mark>.
+
+# OWASP API Security Top 10
+
+Es la taxonomía de referencia, y conviene fijar su estado con fecha porque se confunde constantemente con la lista web: <mark style="background: #FFB8EBA6;">la edición vigente del **API** Security Top 10 es la de **2023**</mark> — verificado el 2026-12-23 contra el proyecto de OWASP, que no ha publicado edición 2025 ni 2026. Lo que sí se publicó en noviembre de 2025 es el **OWASP Top 10 (web) 2025**, que es otra lista y no sustituye a esta.
 
 | Riesgo | Qué es |
 | - | - |
-| [[01 - Broken Object Level Authorization (API1)\|API1 · BOLA]] | Acceder a objetos de otros usuarios (es el [[06 - Introducción a IDOR\|IDOR]] de las APIs) |
-| [[02 - Broken Authentication (API2)\|API2 · Broken Authentication]] | Bypass o debilidad de los mecanismos de autenticación |
-| [[03 - Broken Object Property Level Authorization (API3)\|API3 · BOPLA]] | Leer/modificar propiedades de objeto que no deberías (mass assignment + excessive data exposure) |
-| [[04 - Unrestricted Resource Consumption (API4)\|API4 · Resource Consumption]] | Sin límites de recursos → DoS y coste económico |
-| [[05 - Broken Function Level Authorization (API5)\|API5 · BFLA]] | Invocar funciones/roles que no te corresponden |
-| [[06 - Unrestricted Access to Sensitive Business Flows (API6)\|API6 · Business Flows]] | Abusar de flujos de negocio (comprar todo el stock, spam) |
-| [[07 - Server-Side Request Forgery (API7)\|API7 · SSRF]] | La API pide URLs sin validar → [[00 - Introducción a los ataques server-side\|SSRF]] |
-| [[08 - Security Misconfiguration (API8)\|API8 · Misconfiguration]] | Errores de configuración, incluidas inyecciones |
-| [[09 - Improper Inventory Management (API9)\|API9 · Inventory]] | Versiones/entornos viejos y no documentados expuestos |
-| [[10 - Unsafe Consumption of APIs (API10)\|API10 · Unsafe Consumption]] | Confiar ciegamente en APIs de terceros que consumimos |
+| [[01 - Broken Object Level Authorization (API1)\|API1 · BOLA]] | Acceder a objetos de otros usuarios (el [[06 - Introducción a IDOR\|IDOR]] de las APIs) |
+| [[02 - Broken Authentication (API2)\|API2 · Broken Authentication]] | Bypass o debilidad de la autenticación |
+| [[03 - Broken Object Property Level Authorization (API3)\|API3 · BOPLA]] | Leer o modificar propiedades que no te corresponden |
+| [[04 - Unrestricted Resource Consumption (API4)\|API4 · Resource Consumption]] | Sin límites → DoS y coste económico |
+| [[05 - Broken Function Level Authorization (API5)\|API5 · BFLA]] | Invocar funciones que no te corresponden |
+| [[06 - Unrestricted Access to Sensitive Business Flows (API6)\|API6 · Business Flows]] | Automatizar un flujo legítimo hasta dañar el negocio |
+| [[07 - Server-Side Request Forgery (API7)\|API7 · SSRF]] | La API pide URLs sin validar |
+| [[08 - Security Misconfiguration (API8)\|API8 · Misconfiguration]] | Configuración, cabeceras, CORS, *request smuggling* |
+| [[09 - Improper Inventory Management (API9)\|API9 · Inventory]] | Versiones y entornos viejos expuestos |
+| [[10 - Unsafe Consumption of APIs (API10)\|API10 · Unsafe Consumption]] | Confiar en las APIs que consumes |
 
-> [!important]+ BOLA, BFLA y BOPLA dominan
-> Las tres vulnerabilidades de **autorización** (API1 BOLA, API5 BFLA, API3 BOPLA) son, con diferencia, las más frecuentes y rentables en bug bounty de APIs. Si vienes de [[06 - Introducción a IDOR|IDOR]], BOLA es literalmente lo mismo a nivel de objeto, y BFLA su versión a nivel de función. Domínalas antes que el resto.
+> [!important]+ Tres de las diez son el 80 % de los hallazgos
+> **API1 (BOLA)**, **API5 (BFLA)** y **API3 (BOPLA)** son fallos de autorización, y son los que de verdad pagan en bug bounty. La razón es estructural, no estadística: <mark style="background: #FF5582A6;">la autorización es lo único que ningún escáner puede comprobar por ti</mark>, porque requiere saber **quién debería** poder hacer qué, y eso no está en ninguna especificación. El resto del catálogo —inyección, misconfiguración, límites— lo detecta una herramienta. La autorización no.
+>
+> La forma sistemática de atacarlas no es endpoint por endpoint: es construir la **matriz rol × endpoint × objeto** y buscar las desviaciones. Eso es [[11 - Autorización a escala - la matriz rol x endpoint]].
 
-# El laboratorio: Inlanefreight E-Commerce Marketplace
+# El laboratorio de referencia
 
-Una API REST **multi-tenant** con control de acceso `RBAC`. Detalles operativos que usaremos en todas las notas:
+Las notas de explotación usan el *Inlanefreight E-Commerce Marketplace* de HTB: una API REST multi-tenant con `RBAC`. Cuatro detalles que se repiten en todas:
 
-- <mark style="background: #FFB86CA6;">Autenticación por `JWT`</mark>: te logueas en un endpoint de sign-in y usas el token como `Authorization: Bearer <JWT>`.
-- **Swagger UI** en la ruta `/swagger` (añádela tras el puerto del target): documenta los 60+ endpoints y permite invocarlos. Es el mapa de la superficie.
-- **Roles = nombres de endpoint**: el rol `Suppliers_GetAll` autoriza el endpoint `/api/v1/suppliers`. Esta convención facilita razonar sobre qué "debería" poder hacer cada usuario — y detectar cuándo puede hacer más.
-- **Dos tenants**: cuentas `@pentestercompany.com` = suppliers; `@hackthebox.com` = customers. La segregación entre tenants es justo lo que romperemos.
+- **`JWT`** obtenido en el endpoint de sign-in y enviado como `Authorization: Bearer <JWT>`.
+- **Swagger UI** en `/swagger`: documenta más de 60 endpoints y los invoca. Es el mapa de la superficie.
+- **Roles con el nombre del endpoint**: el rol `Suppliers_GetAll` autoriza `/api/v1/suppliers`. Esa convención hace trivial razonar sobre qué *debería* poder hacer cada usuario — y detectar cuándo puede más.
+- **Dos tenants**: `@pentestercompany.com` (suppliers) y `@hackthebox.com` (customers). Romper esa segregación es el objetivo.
 
-> [!info]+ Pentest de API ≠ pentest web clásico
-> No hay UI que navegar: el trabajo empieza por **descubrir la superficie** (Swagger/OpenAPI, `/api-docs`, colecciones de Postman, JS del front) y por **entender el modelo de autorización** (roles, tenants, claims del JWT). Herramientas como Postman, `ffuf`, `kiterunner` y Burp reemplazan al navegador. Todo esto se detalla en [[11 - Detección y evasión en APIs|Detección]] y [[12 - Herramientas para pentesting de APIs|Herramientas]].
+# El flujo de un pentest de API
 
-Empezamos por la reina de las vulnerabilidades de API: [[01 - Broken Object Level Authorization (API1)|BOLA]].
+```mermaid
+flowchart LR
+    A["1 · Superficie<br>docs, tráfico, bundle,<br>fuerza bruta, histórico"] --> B["2 · Identidad<br>claims, roles, tenants,<br>scopes"]
+    B --> C["3 · Autorización<br>BOLA · BFLA · BOPLA<br>(el grueso)"]
+    C --> D["4 · Inyección y<br>misconfiguración"]
+    D --> E["5 · Límites y<br>lógica de negocio"]
+    E --> F["6 · Informe:<br>riesgo OWASP + CWE"]
+```
 
-## Referencias
+Las dos primeras fases están tratadas a fondo en el área de reconocimiento, y no las repito aquí: el **descubrimiento de endpoints** en [[23 - APIs web e identificación de endpoints]] y el **fuzzing con el oráculo de códigos de estado y el *method override*** en [[24 - Fuzzing de APIs]]. Lo que esta área cubre es de la fase 3 en adelante, más el perímetro que las envuelve ([[12 - API gateways, BFF y el perímetro de la API]]) y lo que el defensor ve mientras tanto ([[15 - Detección y evasión en APIs]]).
 
-- OWASP — [API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
-- OWASP — [API Security Project](https://owasp.org/www-project-api-security/)
-- Corey Ball — *Hacking APIs* (No Starch Press, referencia moderna del área)
-- HTB Academy — *API Attacks* (base de estas notas, 2024)
+Empezamos por la reina: [[01 - Broken Object Level Authorization (API1)|BOLA]].
+
+## Fuentes
+
+- OWASP — [API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) y [API Security Project](https://owasp.org/www-project-api-security/): edición vigente verificada el 2026-12-23 · [OWASP Top 10 (web) 2025](https://owasp.org/Top10/) como lista distinta
+- OWASP — [WSTG — API Testing](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/)
+- Corey Ball — *Hacking APIs* (No Starch Press)
+- HTB Academy — *API Attacks* (borrador de partida, 2024)

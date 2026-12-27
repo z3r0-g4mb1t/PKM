@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "El componente model abarca todo lo directamente ligado al modelo: sus pesos y sesgos, su arquitectura y su proceso de entrenamiento"

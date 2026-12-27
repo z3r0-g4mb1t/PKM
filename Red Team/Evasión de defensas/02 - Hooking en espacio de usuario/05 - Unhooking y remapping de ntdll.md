@@ -4,7 +4,7 @@ tags:
   - Windows
   - EDR
   - Hooking
-Descripción: "Si el hook es un parche de bytes en la copia de ntdll.dll que vive en tu proceso, la respuesta obvia es deshacerlo: unhooking consiste en sobrescribir la sección .text de la…"
+Descripción: "Deshacer los hooks de userland sobrescribiendo la sección .text de ntdll con una copia limpia, de dónde se saca esa copia y qué ruido hace cada variante"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[04 - Function-hooking DLLs]]"
 Nota siguiente: "[[06 - Syscalls directos e indirectos]]"

@@ -2,7 +2,6 @@
 tags:
   - IA/Red-Team
   - Pentesting/Explotacion
-  - IA
 Descripción: "fickling no solo lee pickle: lo reescribe"
 Fecha de actualización: 2026-07-28
 Nota previa: "[[00 - Qué es fickling y análisis de pickle]]"

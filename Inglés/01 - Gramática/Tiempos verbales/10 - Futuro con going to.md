@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "be going to para planes e intenciones previas y para predicciones con evidencia presente, y cómo se reparte el terreno con will y el present continuous"
 Fecha de actualización: 2026-08-03

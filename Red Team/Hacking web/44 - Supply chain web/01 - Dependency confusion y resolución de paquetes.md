@@ -67,7 +67,7 @@ Y una nota de las docs de `.npmrc` que importa para entender por qué el token v
 
 La parte reportable se hace entera sin tocar ningún registro:
 
-1. **Conseguir la lista de dependencias.** No hace falta acceso al repo: salen del bundle publicado. Un `package.json` filtrado, un `/_next/static/chunks/` con los nombres de módulos, o un source map con `sources` ([[29 - Recon de JavaScript]] y [[03 - Metodología y arsenal para frameworks SSR]]).
+1. **Conseguir la lista de dependencias.** No hace falta acceso al repo: salen del bundle publicado. Un `package.json` filtrado, un `/_next/static/chunks/` con los nombres de módulos, o un source map con `sources` ([[29 - Recon de JavaScript]] y [[04 - Metodología y arsenal para frameworks SSR]]).
 2. **Separar las que no tienen scope** — son las candidatas.
 3. **Comprobar cuáles no existen en el registro público**: una petición `GET https://registry.npmjs.org/<nombre>` que devuelva `404` significa que el nombre está libre.
 4. **Buscar la configuración**: si encuentras un `.npmrc` publicado (pasa más de lo que parece) o un lockfile, ya sabes a qué registro resuelve cada cosa.

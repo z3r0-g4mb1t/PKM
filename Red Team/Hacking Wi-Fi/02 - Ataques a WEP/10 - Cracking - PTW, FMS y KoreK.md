@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/WEP
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Explotacion
 Descripción: "Los tres métodos estadísticos de recuperación de clave, cuántos IVs necesita cada uno y el ataque por diccionario cuando no hay suficientes"
 Fecha de actualización: 2026-08-01

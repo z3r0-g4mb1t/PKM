@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "Un decision tree predice encadenando preguntas binarias sobre las features hasta llegar a una hoja con la respuesta"
 Fecha de actualización: 2026-07-28

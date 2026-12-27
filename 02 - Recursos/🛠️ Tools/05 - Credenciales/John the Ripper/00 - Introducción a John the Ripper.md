@@ -1,6 +1,6 @@
 ---
 tags:
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Post-Explotacion
   - Tipo/Introduccion
 Descripción: "John the Ripper (JtR) es un *password cracker* open source de Openwall, orientado a CPU (con soporte OpenCL para GPU), multiplataforma y con soporte para cientos de tipos de hash"

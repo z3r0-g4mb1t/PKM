@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Bug-Bounty
   - Tipo/Introduccion
-Descripción: "Un programa de bug bounty (o *Vulnerability Rewards Program*, VRP) es testing de seguridad continuo y proactivo que complementa las auditorías internas y los pentests puntuales…"
+Descripción: "Qué es un programa de bug bounty frente a un pentest puntual, y cómo se lee un scope: qué entra, qué está excluido y qué cuenta como válido"
 Fecha de actualización: 2026-07-17
 Nota previa: ""
 Nota siguiente: "[[01 - Reglas, legalidad y conducta]]"

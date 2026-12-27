@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Cuándo usar cada uno de los dos ataques clásicos y qué se usa realmente hoy: Sparse-RS, σ-zero, SparseFool y la evidencia de que la robustez L∞ no cubre L1 ni L0"

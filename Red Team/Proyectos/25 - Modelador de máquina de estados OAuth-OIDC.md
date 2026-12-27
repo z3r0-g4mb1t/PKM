@@ -6,7 +6,7 @@ tags:
   - OAuth
   - Authentication
   - Tipo/Proyecto
-Descripción: "Modela un flujo OAuth 2.0/OIDC real como máquina de estados y prueba sistemáticamente cada transición insegura —redirect_uri laxo, state/nonce ausente, PKCE downgrade, mix-up, code injection—"
+Descripción: "Modela un flujo OAuth 2.0/OIDC real como máquina de estados y prueba cada transición insegura: redirect_uri laxo, state o nonce ausente, PKCE downgrade, mix-up"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[24 - Banco de pruebas de inyección indirecta]]"
 Nota siguiente: "[[26 - Auditor de inferencia de pertenencia]]"

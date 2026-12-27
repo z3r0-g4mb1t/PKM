@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El second conditional para situaciones hipotéticas o improbables (if + pasado, would + base), If I were you y un apunte del third conditional"
 Fecha de actualización: 2026-08-03

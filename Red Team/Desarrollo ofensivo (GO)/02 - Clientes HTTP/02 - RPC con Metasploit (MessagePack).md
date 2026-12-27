@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - API
 Descripción: "Metasploit expone una API RPC para pilotarlo en remoto: listar sesiones Meterpreter, lanzar módulos, gestionar el workspace"

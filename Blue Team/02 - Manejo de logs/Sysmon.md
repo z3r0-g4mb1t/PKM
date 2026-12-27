@@ -3,7 +3,7 @@ tags:
   - Blue-Team
   - Windows
   - Logs
-Descripción: "System Monitor (Sysmon)es un servicio del sistema Windows y un controlador de dispositivo que permanece residente durante los reinicios del sistema para monitorear y registrar…"
+Descripción: "Qué aporta Sysmon sobre el log nativo: servicio y driver que registran creación de procesos, conexiones de red y cambios de fichero con detalle forense"
 Fecha de actualización: 2025-07-18
 Nota previa: "[[Seguimiento de eventos para Windows]]"
 Nota siguiente: 

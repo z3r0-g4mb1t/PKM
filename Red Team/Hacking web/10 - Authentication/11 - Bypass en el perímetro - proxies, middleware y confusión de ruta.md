@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Authentication
 Descripción: "Cuando quien autentica y quien sirve no interpretan igual la petición: ruta sin normalizar, cabeceras de confianza falsificables y los CVE que lo demuestran"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-24
 Nota previa: "[[10 - Ataques a tokens de sesión]]"
 Nota siguiente: "[[12 - Detección y telemetría en autenticación]]"
 Area: "[[Authentication.base|Authentication]]"
@@ -66,6 +66,11 @@ El proxy —o el propio framework— decide la autenticación leyendo una cabece
 
 Es decir: <mark style="background: #8000E1A6;">cualquier aplicación Next.js que ponga su control de acceso en `middleware.ts` —el patrón que la propia documentación recomienda— quedó sin control de acceso</mark> con una cabecera. Parcheado en `15.2.3`, `14.2.25`, `13.5.9` y `12.3.5`; los despliegues en Vercel estaban protegidos automáticamente, y la mitigación sin parche es impedir que la cabecera `x-middleware-subrequest` llegue desde fuera.
 
+> [!danger]+ Está en el catálogo KEV de CISA — explotación activa confirmada
+> CISA lo añadió a *Known Exploited Vulnerabilities* el **2026-12-16**, bajo la directiva [BOD 26-04](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk), con fecha límite de remediación el **2026-12-19**: <mark style="background: #FF5582A6;">tres días</mark>, de los más agresivos del catálogo. `knownRansomwareCampaignUse` figura como *Unknown*.
+>
+> Dos consecuencias operativas. En **reporting**, deja de ser un hallazgo teórico: la severidad se argumenta con explotación confirmada en la vida real, no solo con el CVSS. Y en un engagement contra una entidad federal estadounidense, la ventana de parcheo obligatoria ya venció — encontrarlo abierto es además un incumplimiento, lo que sube la prioridad de la remediación en el informe.
+
 La prueba, en una petición:
 
 ```http
@@ -73,6 +78,30 @@ GET /admin/dashboard HTTP/1.1
 Host: target.htb
 x-middleware-subrequest: middleware
 ```
+
+## `CVE-2026-154809`: el mismo guardián, roto por un parámetro duplicado
+
+[`GHSA-v3w4-h9c5-whmh`](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh), **medium**, CVSS 4.0 de **6.9** (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N`), publicado el 2026-12-15. Afecta a `>= 16.0.0, <= 16.5.1` (parche **16.5.2**) y a `>= 15.5.0, <= 15.5.29` (parche **15.5.31**).
+
+Dieciocho meses después de `CVE-2025-29927`, la misma capa cae por otra vía — y esta vez no por una cabecera interna, sino por **HTTP Parameter Pollution**. El advisory lo describe así: una aplicación que aplica autorización en el `proxy` mediante **matchers condicionales por query** queda sin ella ante peticiones que *"repeat the same query parameter with different values"*.
+
+<mark style="background: #ADCCFFA6;">La precondición exacta es una discrepancia de precedencia</mark>: hace falta un matcher con condiciones de query **y** un destino que lea un valor **distinto** del parámetro repetido que el que evaluó el matcher. El guardián comprueba una ocurrencia; el destino usa otra.
+
+```http
+GET /admin?role=user&role=admin HTTP/1.1
+Host: target.htb
+```
+
+Es la misma primitiva de precedencia de duplicados que alimenta el [[04 - Técnicas avanzadas de Cache Poisoning|cache poisoning por parameter cloaking]], aplicada aquí contra la capa de autorización en vez de contra la clave de caché. <mark style="background: #FF5582A6;">Si el objetivo mete autorización en matchers por query, prueba siempre el parámetro duplicado en los dos órdenes</mark> — el que decide es cuál de las dos ocurrencias lee cada capa.
+
+El advisory también marca quién **no** está afectado, y es la pista de la defensa: *"Applications that enforce authorization in the destination are not affected."*
+
+> [!danger]+ `middleware` ya no se llama `middleware`
+> La documentación oficial declara que <mark style="background: #8000E1A6;">*"the `middleware` file convention is deprecated and has been renamed to `proxy`"*</mark>. En un objetivo sobre Next.js 16 el fichero a buscar es **`proxy.ts`**, no `middleware.ts`, y los advisories ya escriben «middleware (proxy)».
+>
+> Más relevante para el pentest: la guía reversa el patrón que `CVE-2025-29927` rompió. Ahora dice literalmente *"Always verify authentication and authorization inside each Server Function rather than relying on Proxy alone"*, avisando de que un cambio de matcher o mover una Server Function de ruta **puede quitar la cobertura del proxy en silencio**. Y la guía de *data security* clasifica `proxy.ts` y `route.ts` como ficheros que *"have a lot of power"* y pide auditarlos aparte.
+>
+> Traducido a recon: <mark style="background: #FFB86CA6;">el control de acceso declarado en el perímetro es, por diseño del framework, un control que puede no cubrir todas las rutas</mark>. Enumerar qué rutas quedan fuera del matcher es tan productivo como buscar el bypass.
 
 ## `CVE-2026-76835`: el *default* que anula el parche anterior
 
@@ -124,6 +153,8 @@ La interpretación es lo que distingue este contexto del recon genérico: <mark 
 | Pruebas de integración que envíen las variantes de la matriz contra la pila completa | Regresiones |
 
 La última fila de la tabla es la única defensa estructural: <mark style="background: #FF5582A6;">mientras la autorización viva **solo** en el perímetro, cualquier discrepancia de interpretación la anula</mark>. El perímetro es una capa de reducción de superficie, no el control de acceso. Es el mismo principio que el [[17 - Prevención de NoSQL injection#5 · Mínimo privilegio: la capa que contiene el daño|mínimo privilegio en la base de datos]]: la capa que contiene el daño es la que está más cerca del dato.
+
+Aplicado a una API, donde el borde es un `API gateway` que además **le cuenta al servicio quién es el usuario** por cabecera, la clase crece: a la confusión de ruta se le suma la inyección de esas cabeceras de confianza y el acceso directo al origen — [[12 - API gateways, BFF y el perímetro de la API]].
 
 Qué rastro deja todo esto y cómo se busca del lado defensor: [[12 - Detección y telemetría en autenticación]].
 

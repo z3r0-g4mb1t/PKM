@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Modern-Exploitation
   - Tipo/Introduccion
-Descripción: El DNS Rebinding abusa de que el atacante controla su propia zona DNS para cambiar la IP que resuelve un dominio entre dos peticiones
+Descripción: "El DNS Rebinding abusa de que el atacante controla su propia zona DNS para cambiar la IP que resuelve un dominio entre dos peticiones"
 Fecha de actualización: 2026-12-21
 Nota previa: ""
 Nota siguiente: "[[01 - Bypasses básicos de filtros SSRF]]"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Herramientas
 Descripción: "*Black Hat Go* monta el entorno con GOROOT, GOPATH y un *workspace* de tres carpetas (bin, pkg, src)"

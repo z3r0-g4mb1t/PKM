@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Pentesting/Enumeracion
 Descripción: "La única técnica clásica que sigue derrotando a un IDS bien afinado — bajar por debajo del umbral que dispara la alerta, y por qué no basta contra un NDR"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-26
 Nota previa: "[[06 - Rotación de origen e infraestructura sacrificable]]"
 Nota siguiente: "[[08 - Cómo te ve el defensor]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
@@ -61,6 +61,25 @@ El *beaconing* de un C2 es un detector de umbral al revés: el SOC busca **regul
 
 > [!warning]+ El coste es tiempo, y el tiempo tiene dueño
 > El *low-and-slow* cambia sigilo por horas o días. En un red team con sigilo como objetivo, es la inversión correcta. En un **pentest anunciado con plazo**, escanear a `-T0` es malgastar el presupuesto del cliente en un sigilo que nadie te ha pedido: si el ejercicio no es evasivo, escanea a ritmo normal y dedica el tiempo a explotar ([[08 - Cómo te ve el defensor|elige el nivel de evasividad que toca]]).
+
+# La sintaxis exacta del umbral que estás evadiendo
+
+Conviene leer la mecánica concreta, porque los números no son arbitrarios: están escritos en la regla, y a veces son públicos.
+
+```text
+threshold: type <limit|threshold|both>, track <by_src|by_dst|by_rule|by_both>, count <N>, seconds <S>;
+detection_filter: track by_src, count <N>, seconds <S>;
+```
+
+| Palabra clave | Qué hace | Qué significa para ti |
+| --- | --- | --- |
+| `type limit` | Alerta como mucho N veces en S segundos, **pero sigue detectando** | No te libras: se registra, solo se agrupa |
+| `type threshold` | Alerta **solo** al llegar a N en S segundos | <mark style="background: #FFB86CA6;">Por debajo de N no hay alerta: ahí vive el *low-and-slow*</mark> |
+| `type both` | Combina ambas | |
+| `detection_filter` | Ignora las primeras N-1 ocurrencias y alerta de la N en adelante | Igual que `threshold` pero desde el lado de la regla |
+| `track by_src` | Cuenta **por IP de origen** | <mark style="background: #8000E1A6;">Es la razón de ser de la [[06 - Rotación de origen e infraestructura sacrificable\|rotación de origen]]</mark>: N conexiones desde 10 IPs son N/10 por contador |
+
+La consecuencia práctica, en una línea: <mark style="background: #FF5582A6;">hay **dos palancas** para quedarse bajo el umbral —esperar más (bajar la tasa) y repartir el origen (dividir el contador)— y se combinan multiplicativamente</mark>. Una sonda cada 15 segundos desde 8 orígenes rotados equivale, para un contador `by_src`, a una sonda cada dos minutos. La anatomía completa de la regla donde viven estas palabras clave está en [[10 - IDS, IPS y NDR por dentro - Suricata, Snort y Zeek|la nota 10]].
 
 > [!info]+ Fuentes
 > Detección por umbral: [`threshold`/`detection_filter` de Suricata](https://docs.suricata.io/en/latest/rules/thresholding.html), el inspector [`port_scan` de Snort 3](https://docs.snort.org/) y la [detección de escaneo de Zeek](https://docs.zeek.org/). Tácticas de evasión por tasa: secybr, [*Evasion Tactics for Scanning Targets*](https://secybr.com/posts/evasion-tactics-for-scanning-targets/). Marco: MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/). Palancas de timing en [[05 - Rendimiento y timing]]; la vista defensiva completa, en [[08 - Cómo te ve el defensor]].

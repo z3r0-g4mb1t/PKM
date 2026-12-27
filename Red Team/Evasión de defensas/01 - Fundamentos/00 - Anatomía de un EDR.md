@@ -5,7 +5,7 @@ tags:
   - EDR
   - Tipo/Introduccion
 Descripción: "Esta área trata de operar contra sistemas protegidos — los que encuentras en cualquier cliente real, no en el lab"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-26
 Nota previa: ""
 Nota siguiente: "[[01 - Mapa de telemetría de Windows]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
@@ -87,4 +87,22 @@ El libro describe el *hooking* de userland como pieza central del nivel básico.
 > [!important]+ La consecuencia operativa
 > <mark style="background: #FFB86CA6;">No existe "la evasión de EDR"</mark>. Cada sensor se evade a su manera y ningún producto usa el mismo conjunto. Una técnica que ciega el hooking de userland es inútil contra un EDR que recoge lo mismo por ETW-TI o por su driver. Evadir es un ejercicio **por-sensor y por-producto**: hay que saber *quién* recoge *qué* dato — el mapa de la nota siguiente.
 
-Fuentes: Matt Hand, *Evading EDR* cap. 1 · [Elastic detection-rules](https://github.com/elastic/detection-rules) · [MITRE ATT&CK](https://attack.mitre.org) · [Microsoft Defender for Endpoint docs](https://learn.microsoft.com/en-us/defender-endpoint/).
+# Lo que viene: Windows Endpoint Security Platform
+
+El cambio estructural con más consecuencias del área, y no aparece en ninguna fuente anterior a 2026. Tras el incidente global de CrowdStrike de julio de 2024, Microsoft arrancó un programa para **sacar a los antivirus del kernel**: la **Windows Endpoint Security Platform (WESP)** ofrece a los vendors un conjunto de APIs en **modo usuario** con las que construir el agente sin cargar un driver propio.
+
+| Hito | Fecha |
+| --- | --- |
+| Disponible desde la actualización no-crítica para Windows 11 25H2 / 26H2 | 28 de octubre de 2026 |
+| Anuncio de disponibilidad general (Ignite) | 17 de noviembre de 2026 |
+| Primeros productos (Bitdefender Free, Sophos Endpoint) | Q4 2026 |
+| ESET | Febrero de 2027 |
+| Defender sobre WESP (vista previa) | Q1 2027 |
+
+Tres matices que importan más que las fechas:
+
+- <mark style="background: #FFB8EBA6;">**No hay plazo de migración obligatorio.**</mark> Es una plataforma alternativa, no un cierre del kernel. Los drivers de los agentes actuales siguen funcionando, y van a seguir funcionando durante años.
+- **El kernel no desaparece debajo.** Elastic Security Labs analizó la plataforma y encontró que <mark style="background: #FF5582A6;">sigue habiendo un driver de kernel por debajo</mark>: lo que cambia es quién lo escribe (Microsoft) y qué superficie expone (APIs estables, no código del vendor en anillo 0).
+- **Para un operador, la pregunta cambia de sitio.** Si el agente deja de tener driver propio, desaparecen las vías de [[23 - BYOVD y kill del EDR|ataque al driver del vendor]] y de localización del callback, pero aparecen unas APIs documentadas y unos canales de telemetría comunes — es decir, un objetivo **más homogéneo y mejor documentado**. Si ese intercambio favorece al atacante o al defensor es todavía una pregunta abierta, y es de las pocas del área que merece la pena seguir de cerca.
+
+Fuentes: Matt Hand, *Evading EDR* cap. 1 · [Elastic detection-rules](https://github.com/elastic/detection-rules) · [MITRE ATT&CK](https://attack.mitre.org) · [Microsoft Defender for Endpoint docs](https://learn.microsoft.com/en-us/defender-endpoint/) · [Microsoft — *Windows Endpoint Security Platform*](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-endpoint-security-platform-general-availability/4475516) · [Elastic Security Labs — análisis de la plataforma](https://www.elastic.co/security-labs).

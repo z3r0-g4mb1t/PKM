@@ -4,7 +4,7 @@ tags:
   - Python
   - Active-Directory
   - Tipo/Proyecto
-Descripción: "Reevalúa cada arista de un grafo de BloodHound calculando el acceso efectivo real (deny ACE en orden canónico, herencia deshabilitada) para podar las rutas de ataque que son falsos positivos"
+Descripción: "Reevalúa cada arista de un grafo de BloodHound con el acceso efectivo real (deny ACE en orden canónico, herencia deshabilitada) para podar falsos positivos"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[22 - Envenenador de caché por confusión de clave]]"
 Nota siguiente: "[[24 - Banco de pruebas de inyección indirecta]]"
@@ -125,7 +125,7 @@ Presentable cuando: dado un export de BloodHound de un laboratorio de AD con una
 
 # Conexiones en el vault
 
-Es la capa de precisión sobre todo el sub-tema de ACLs: [[28 - Primer de abuso de ACLs]], [[29 - Enumeración de ACLs]], [[30 - Tácticas de abuso de ACLs]] y [[31 - DCSync]] (la ruta estrella que más duele verificar mal). Se apoya en la enumeración con credenciales de [[09 - Enumeración con credenciales]] y en el arsenal de [[65 - Arsenal de herramientas AD]]. El ruido de la recolección LDAP conecta con [[64 - Detección y evasión en AD]]. Complementa —no repite— al [[06 - Cartógrafo de pivoting y alcanzabilidad]] del catálogo de Go (aquel mapea red; este, permisos) y al [[05 - Detector de señuelos defensivos en Active Directory]] (aquel detecta honeytokens; este, falsos positivos de ruta).
+Es la capa de precisión sobre todo el sub-tema de ACLs: [[30 - Primer de abuso de ACLs]], [[31 - Enumeración de ACLs]], [[32 - Tácticas de abuso de ACLs]] y [[33 - DCSync]] (la ruta estrella que más duele verificar mal). Se apoya en la enumeración con credenciales de [[11 - Enumeración con credenciales]] y en el arsenal de [[67 - Arsenal de herramientas AD]]. El ruido de la recolección LDAP conecta con [[66 - Detección y evasión en AD]]. Complementa —no repite— al [[06 - Cartógrafo de pivoting y alcanzabilidad]] del catálogo de Go (aquel mapea red; este, permisos) y al [[05 - Detector de señuelos defensivos en Active Directory]] (aquel detecta honeytokens; este, falsos positivos de ruta).
 
 > [!info]+ Fuentes
 > - SpecterOps / BloodHound, [issue #392 — BHCE does not honor on-premise AD deny ACLs](https://github.com/SpecterOps/BloodHound/issues/392) — la limitación, reconocida por los propios autores (consultado 2026-09-21).

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Reporting
 Descripción: "CVSS no sabe expresar un hallazgo agéntico y AIVSS intenta cubrirlo, pero su calculador de referencia no puede pasar de 1,06 sobre 10"

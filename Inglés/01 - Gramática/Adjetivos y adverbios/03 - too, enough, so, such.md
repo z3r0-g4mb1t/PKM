@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Intensificadores y su estructura: too (demasiado), enough (suficiente), so y such (tan/tanto) con la diferencia clave so + adj / such + nombre"
 Fecha de actualización: 2026-08-03

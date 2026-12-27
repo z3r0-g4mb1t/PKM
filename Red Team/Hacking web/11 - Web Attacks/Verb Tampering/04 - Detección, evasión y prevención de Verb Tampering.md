@@ -5,7 +5,6 @@ tags:
   - Verb-Tampering
 Descripción: "Encontrar verb tampering de forma sistemática, confirmar qué cabecera de override respeta el objetivo, y el rastro que deja cada variante"
 Fecha de actualización: 2026-12-17
-Fecha de actualización: 2026-12-17
 Nota previa: "[[03 - Bypass de filtros de seguridad]]"
 Nota siguiente: "[[05 - Herramientas para HTTP Verb Tampering]]"
 Area: "[[Verb Tampering.base|Verb Tampering]]"

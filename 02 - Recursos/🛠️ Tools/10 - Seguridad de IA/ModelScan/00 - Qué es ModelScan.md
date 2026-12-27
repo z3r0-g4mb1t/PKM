@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "ModelScan escanea ficheros de modelo buscando código inseguro, sin cargarlos"

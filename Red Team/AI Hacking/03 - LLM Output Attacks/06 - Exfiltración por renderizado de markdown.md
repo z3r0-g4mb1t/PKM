@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "La exfiltración por renderizado es, con diferencia, la vulnerabilidad de salida más común en despliegues reales de LLM, y la que produce los CVE críticos de 2025-2026"

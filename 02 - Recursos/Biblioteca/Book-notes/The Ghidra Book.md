@@ -1,7 +1,7 @@
 ---
 tags:
   - Biblioteca
-  - Reverse-Engineering
+  - Reversing
   - Herramientas
 Fecha de actualización: 2026-07-22
 Autores:

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Palabras que se confunden entre sí y falsos amigos español-inglés que hacen caer en el examen, reunidos en un solo sitio"
 Fecha de actualización: 2026-08-03

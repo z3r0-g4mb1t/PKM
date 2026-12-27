@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - Recon
 Descripción: "Para mapear un objetivo necesitas descubrir sus URLs, formularios y parámetros — la superficie de entrada"

@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Errores
-Descripción: "Go no tiene try/catch. Un error es solo un valor —un tipo con el método Error() string (nota 10 - Interfaces)— que las funciones devuelven como último resultado y que compruebas…"
+Descripción: "Go no tiene try/catch: el error es un valor que la función devuelve y hay que comprobar, con el patrón de envoltura y comparación que impone ese modelo"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[10 - Interfaces]]"
 Nota siguiente: "[[12 - JSON, XML y datos estructurados]]"

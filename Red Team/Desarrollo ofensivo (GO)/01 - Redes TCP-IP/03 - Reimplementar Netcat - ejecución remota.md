@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Redes
   - Shells
 Descripción: "El clímax del capítulo: en vez de reenviar tráfico a otro host, redirigir la entrada y salida de un programa sobre la conexión"

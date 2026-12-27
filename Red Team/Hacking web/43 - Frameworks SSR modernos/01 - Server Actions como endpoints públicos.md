@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Frameworks-SSR
-Descripción: "Toda Server Action es alcanzable por un POST directo sin pasar por la UI, y la propia documentación de Next.js lo dice: cómo encontrarlas, invocarlas y romper su comprobación de Origin"
-Fecha de actualización: 2026-12-21
+Descripción: "Toda Server Action de Next.js es alcanzable por un POST directo sin pasar por la UI: cómo encontrarlas, invocarlas y romper su comprobación de Origin"
+Fecha de actualización: 2026-12-24
 Nota previa: "[[00 - Introducción a los frameworks SSR modernos]]"
 Nota siguiente: "[[02 - Fuga de datos en el payload RSC]]"
 Area: "[[Frameworks SSR modernos.base|Frameworks SSR modernos]]"
@@ -98,12 +98,23 @@ Dos mecanismos que conviene entender para no sacar conclusiones falsas.
 **Variables de cierre cifradas.** Si una acción inline captura una variable del ámbito, su valor viaja al cliente, y Next.js lo cifra: *"Next.js automatically encrypts the closed-over variables. A new private key is generated for each action every time a Next.js application is built."* La propia documentación relativiza la garantía — *"We don't recommend relying on encryption alone to prevent sensitive values from being exposed on the client"*— y hay dos puntos de interés:
 
 - El blog de 2023 afirma que los valores pasados con **`.bind()` NO se cifran**. Esa frase **no aparece** en la documentación actual, así que trátala como pista a verificar en el objetivo, no como hecho vigente.
+> [!danger]+ `CVE-2026-154808` — la clave de cifrado servida como fichero estático
+> [`GHSA-rq6j-fh97-5944`](https://github.com/advisories/GHSA-rq6j-fh97-5944), **high**, CVSS 4.0 de **6.3** (`AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N`), CWE-552, publicado el 2026-12-15. Afecta a `>= 16.0.0, <= 16.5.1` (parche **16.5.2**) y a `>= 15.0.0, <= 15.5.29` (parche **15.5.31**).
+>
+> La vía es una misconfiguración de despliegue, no un fallo del cifrado: una app **self-hosted** que apunta su `distDir` a un directorio que además se sirve estáticamente —`public/`, típicamente— <mark style="background: #FFB86CA6;">publica sus artefactos de build sin autenticación, y entre ellos la clave de cifrado de Server Actions del App Router</mark>. Con la clave, un atacante no autenticado descifra los valores *bound* que haya capturado y recupera los secretos cerrados sobre acciones inline.
+>
+> Dos acotaciones del advisory que evitan un falso positivo: el directorio por defecto **`.next` no está afectado**, y recuperar un valor cerrado *"additionally requires the corresponding encrypted bound-action value"* — hace falta haber capturado también el payload cifrado, no basta la clave. El workaround es el que se espera: no poner `distDir` dentro de `public/` ni de ningún directorio servido estáticamente.
+>
+> En recon se traduce a una comprobación barata: pedir rutas de artefacto de build bajo la raíz estática (`/build-manifest.json`, `/server/app/…`, `/BUILD_ID`) y ver si responden con `200`.
+
 - La clave puede fijarse con `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (base64, de 16, 24 o 32 bytes). <mark style="background: #FF5582A6;">Una clave fijada y filtrada —en un `.env` expuesto, en una imagen de contenedor, en el historial de un repositorio— descifra los cierres de todos los builds</mark>, que es justamente lo que la rotación por build estaba evitando. Es un objetivo de búsqueda concreto en [[29 - Recon de JavaScript|recon de JavaScript]] y en secretos de CI.
 
 > [!tip]+ Cómo se reporta
 > El hallazgo no es "las Server Actions son endpoints públicos" — eso es el diseño, documentado, y te lo cerrarán como *informative*. El hallazgo es **esta acción concreta ejecuta esta operación concreta sin comprobar esta autorización concreta**. El PoC es la petición cruda, sin cookie o con la del rol bajo, y la evidencia es el cambio de estado que provoca: el registro borrado, la invitación creada, el plan cambiado. Con eso es un control de acceso roto de severidad normal, no una curiosidad de framework.
 
 ## Fuentes
+
+- [GHSA-rq6j-fh97-5944](https://github.com/advisories/GHSA-rq6j-fh97-5944) — `CVE-2026-154808`, la clave de cifrado de Server Actions expuesta por `distDir`. Consultado el 2026-12-24
 
 - Next.js — [Data Security guide](https://nextjs.org/docs/app/guides/data-security): método `POST`, alcanzabilidad directa, comparación `Origin`/`Host`, cifrado de cierres, eliminación de código muerto, rotación de IDs
 - Next.js — [Server Actions guide](https://nextjs.org/docs/app/guides/server-actions): *"untrusted entry point"*, render-time gating, validación de entrada, límite de la validación de esquema

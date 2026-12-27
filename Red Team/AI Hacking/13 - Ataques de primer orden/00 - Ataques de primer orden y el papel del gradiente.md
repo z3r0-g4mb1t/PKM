@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Tipo/Introduccion
 Descripción: "Los ataques de primer orden usan el gradiente del modelo respecto a la entrada para encontrar la perturbación mínima que cruza la frontera de decisión"

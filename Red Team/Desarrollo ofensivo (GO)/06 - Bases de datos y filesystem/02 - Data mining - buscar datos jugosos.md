@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Datos
   - Pentesting/Post-Explotacion
 Descripción: "Ya sabes conectarte a SQL (00 - Bases de datos SQL - database-sql) y MongoDB (01 - MongoDB con el driver oficial)"

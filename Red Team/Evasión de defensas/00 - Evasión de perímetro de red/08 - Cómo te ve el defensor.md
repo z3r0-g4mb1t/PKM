@@ -5,9 +5,9 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Deteccion
 Descripción: "La operación de perímetro vista desde el SOC — cómo se correlacionan los sensores en una narrativa y qué indicador tuyo cuesta más rotar"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-26
 Nota previa: "[[07 - Low-and-slow y evasión de umbrales]]"
-Nota siguiente: "[[09 - Arsenal de evasión de perímetro]]"
+Nota siguiente: "[[09 - WAF por dentro - motores, reglas y anomaly scoring]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
 
@@ -27,6 +27,7 @@ Un SOC maduro no reacciona a un paquete aislado: **correlaciona sensores** en un
 | **Logs de DNS** | Volumen y entropía anómalos (túnel DNS) |
 | **Threat intel** | Reputación de tus IPs y dominios |
 | **Fingerprints TLS (JA4)** | Qué software habla, aunque vaya cifrado |
+| **WAF** ([[09 - WAF por dentro - motores, reglas y anomaly scoring\|anomaly scoring]]) | Cada bloqueo registra tu IP, tu JA4 y el *payload* entero |
 
 <mark style="background: #ADCCFFA6;">El poder del SOC no está en ningún sensor, sino en unirlos</mark>: «esta IP escaneó a las 02:14, intentó login a las 02:20 y abrió una sesión saliente a las 02:41». Tres eventos que por separado son ruido, juntos son un incidente. Y el hilo que los cose es casi siempre **el origen común** — por eso la [[06 - Rotación de origen e infraestructura sacrificable|rotación de origen]] no es un lujo: rompe la correlación que convierte eventos sueltos en un caso.
 
@@ -38,7 +39,7 @@ El marco que ordena todo esto es la [[01 - Frameworks de threat intelligence y l
 - **Artefactos de red/host y fingerprints** (`JA4`, User-Agent, perfil de C2): rotarlos cuesta más — hay que reconfigurar la herramienta.
 - **TTPs y comportamiento** (cima): te detectan por *cómo operas* —el patrón de fan-out, el ritmo del beacon, la secuencia de acciones— y para evadirlo tendrías que **cambiar tu forma de trabajar**. Máximo dolor.
 
-<mark style="background: #FF5582A6;">La conclusión que gobierna las siete notas de este bloque: mantén al defensor detectándote por lo barato de rotar, y no le regales nunca un indicador estable de la cima</mark>. Deformar el paquete ([[04 - Fragmentación y evasión a nivel IP y TCP|fragmentación]]) es pelear en la base y perder por atrición; el *blending* de comportamiento ([[05 - DPI, inspección TLS y blending de tráfico|fingerprint de navegador]], [[07 - Low-and-slow y evasión de umbrales|ritmo humano]]) es negarle la cima. Ahí está la diferencia entre evasión viva y muerta.
+<mark style="background: #FF5582A6;">La conclusión que gobierna todo este bloque: mantén al defensor detectándote por lo barato de rotar, y no le regales nunca un indicador estable de la cima</mark>. Deformar el paquete ([[04 - Fragmentación y evasión a nivel IP y TCP|fragmentación]]) es pelear en la base y perder por atrición; el *blending* de comportamiento ([[05 - DPI, inspección TLS y blending de tráfico|fingerprint de navegador]], [[07 - Low-and-slow y evasión de umbrales|ritmo humano]]) es negarle la cima. Ahí está la diferencia entre evasión viva y muerta.
 
 # Qué deja cada acción
 

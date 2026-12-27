@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - Recon
 Descripción: "El HTML que sirve el objetivo filtra inteligencia"

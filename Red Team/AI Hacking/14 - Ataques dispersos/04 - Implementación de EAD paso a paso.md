@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "La iteración FISTA completa y los dos bucles anidados de EAD, con los detalles de PyTorch que rompen el ataque en silencio si se hacen mal"

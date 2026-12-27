@@ -62,6 +62,14 @@ Reglas en `zettelkasten-linking` SKILL.
 Word count excluyendo callouts, código, enlaces, sintaxis Obsidian.
 
 ### 4. Taxonomía de tags
+
+> [!warning]+ No auditar etiquetas con un parser propio de frontmatter (2026-12-26)
+> Dos trampas que ya han producido informes falsos:
+> - **`tags:` y `Autores:` se confunden.** Un regex que recoja «los guiones del frontmatter» mete los autores de las fichas de Biblioteca en el inventario de etiquetas — así aparecieron 35 «tags con espacios» que no existían. Hay que capturar **solo los guiones contiguos inmediatamente debajo de `tags:`**.
+> - **`file.tags` de Dataview expande los segmentos padre**: para `#IA/LLM` devuelve también `#IA`, así que toda etiqueta jerárquica parece un conflicto padre+hijo (1.838 falsos positivos en el panel de la Home). Usar **`file.etags`**.
+>
+> La fuente de verdad es Obsidian: `obsidian eval code="Object.keys(app.metadataCache.getTags())"` y `file.etags`. Contrastar siempre contra ella antes de reportar.
+
 Inventario de todos los tags del vault. Detectar:
 - **Casi-duplicados**: `SQLi`, `SQL-Injection`, `SQLInjection`, `sqli` → consolidar.
 - **Tags huérfanos**: usados una sola vez en todo el vault → ¿realmente útil?
@@ -119,6 +127,19 @@ $ obsidian dev:errors                               # errores de fórmula tras r
 - **Crítico**: rompe la navegación (wikilink roto a nota muy enlazada, cadena Zettelkasten rota, frontmatter ausente).
 - **Moderado**: causa fricción notable (tags casi-duplicados que dividen un tema, notas underweight/overweight, MOC obsoleta).
 - **Oportunidad**: mejoraría la coherencia pero el vault funciona sin tocarlo (carpetas con <3 notas, tags huérfanos).
+
+## Lo que ya vigila la Home (no hace falta scriptearlo)
+
+Desde 2026-12-26 la sección **«Integridad de la estructura»** de `🏡 Home` lleva dos paneles en vivo que cubren parte de estos checks. Mirarlos **antes** de montar scripts:
+
+| Panel | Cubre | Checks de arriba |
+| - | - | - |
+| Jerarquía de MOCs | `.base` Level 2 sin ninguna nota, y carpetas con notas fuera de todo índice | 6 y 9 (parcial) |
+| Higiene de etiquetas | padre+hijo en la misma nota, etiquetas con espacio / `#` / tilde, etiquetas de un solo uso | 4 (parcial) |
+
+Y las tarjetas de **«Los ejes del vault»** miden la cobertura de cada `Tipo/*` sobre los 274 sub-temas, con la lista de los que faltan: eso cubre el eje 2 y 3 de `CLAUDE.md` sin consulta extra.
+
+El **«Radar de deuda»** excluye a propósito las notas exentas de `Area` (ADR, plantillas, raíz del vault) y las áreas temporales `Inglés/` y `Optimizaciones/`: si un informe las reporta como deuda, el informe está mal.
 
 ## Después del informe
 

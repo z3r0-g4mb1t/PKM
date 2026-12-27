@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Speaking
 Descripción: "La Parte 4 del Speaking: dar opiniones y hablar de experiencias sobre el tema de la Parte 3, conectando ideas con razones"
 Fecha de actualización: 2026-08-03

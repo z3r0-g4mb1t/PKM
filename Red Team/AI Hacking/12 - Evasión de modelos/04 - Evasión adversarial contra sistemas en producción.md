@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Evasion
   - Pentesting/Explotacion
 Descripción: "Lo que cambia entre el laboratorio y un objetivo real: sin gradientes, con preprocesado por medio, con rate-limiting y sin saber qué modelo hay detrás"

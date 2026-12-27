@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Deep-Learning
 Descripción: "Las Recurrent Neural Networks (RNN) procesan datos secuenciales manteniendo un estado oculto que actúa como memoria de lo ya visto"
 Fecha de actualización: 2026-07-28

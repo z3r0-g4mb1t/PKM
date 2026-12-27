@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "El ataque no se implementa modificando ficheros de imagen en disco: se implementa envolviendo el Dataset de PyTorch"

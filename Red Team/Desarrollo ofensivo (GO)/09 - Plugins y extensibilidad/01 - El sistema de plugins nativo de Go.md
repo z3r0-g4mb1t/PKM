@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Plugins
 Descripción: "El contrato de interfaz de 00 - Interfaces como contrato de plugins ya te da extensibilidad compilando todo junto"
 Fecha de actualización: 2026-07-25

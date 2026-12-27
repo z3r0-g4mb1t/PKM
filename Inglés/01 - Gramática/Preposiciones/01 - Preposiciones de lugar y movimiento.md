@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "at, in y on para el lugar, las preposiciones de movimiento (to, into, onto, through) y las combinaciones fijas frecuentes"
 Fecha de actualización: 2026-08-03

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Tipo/Deteccion
 Descripción: "El MIA es casi indetectable porque sus consultas son indistinguibles del tráfico legítimo; qué señales quedan y qué defensas de salida aguantan o se evaden"

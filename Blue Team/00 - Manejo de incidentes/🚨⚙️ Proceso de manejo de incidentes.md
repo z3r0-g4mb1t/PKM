@@ -2,7 +2,7 @@
 tags:
   - Blue-Team
   - Incident-Response
-Descripción: "Ahora que estamos familiarizados con la cadena de muerte cibernética y sus etapas, podemos predecir/anticipar mejor los próximos pasos en un ataque y también sugerir medidas…"
+Descripción: "Las etapas del proceso de manejo de incidentes y cómo se encadenan con la cyber kill chain para anticipar el siguiente movimiento del atacante"
 Fecha de actualización: 2025-07-12
 Nota previa: "[[📍 Introducción]]"
 Nota siguiente: "[[1️⃣ Etapa de preparación]]"

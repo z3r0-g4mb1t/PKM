@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "La mayoría de los hallazgos críticos de un engagement de IA no están en el modelo, sino en la aplicación que lo envuelve y en la infraestructura que lo sirve"

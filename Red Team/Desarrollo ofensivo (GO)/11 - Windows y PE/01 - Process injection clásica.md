@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Windows
   - Pentesting/Post-Explotacion
   - Evasion

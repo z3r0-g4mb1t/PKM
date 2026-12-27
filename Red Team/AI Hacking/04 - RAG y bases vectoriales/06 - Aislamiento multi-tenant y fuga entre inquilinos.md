@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/RAG
   - Pentesting/Explotacion
 Descripción: "Un índice compartido entre clientes o departamentos: por qué el post-filtrado destroza el recall y abre un canal, y qué filtra un codebook entrenado sobre varios inquilinos"

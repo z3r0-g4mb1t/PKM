@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/Web
-  - Path-Traversal
-Descripción: "Un parámetro que nombra un fichero (?page=home.php, ?file=report.pdf) puede permitir salir del directorio con ../ y leer ficheros arbitrarios: /etc/passwd, config con…"
+  - File-Inclusion
+Descripción: "Escanear parámetros que nombran un fichero (?page=, ?file=) buscando salida de directorio con ../ para leer ficheros arbitrarios del servidor"
 Fecha de actualización: 2026-07-26
 Nota previa: "[[00 - Motor de fuzzing web]]"
 Nota siguiente: "[[02 - Escáner de XSS reflejado]]"

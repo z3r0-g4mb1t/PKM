@@ -60,7 +60,7 @@ Y para volcarlos todos conservando el nombre, emparejando los dos arrays por ín
 $ jq -r 'range(0; (.sources|length)) as $i | "\($i)\t\(.sources[$i])"' app.js.map
 ```
 
-El mismo patrón que se usa en [[03 - Metodología y arsenal para frameworks SSR|los frameworks SSR]], donde el bundle es a menudo la única vía al código.
+El mismo patrón que se usa en [[04 - Metodología y arsenal para frameworks SSR|los frameworks SSR]], donde el bundle es a menudo la única vía al código.
 
 > [!important]+ La spec no advierte de nada
 > Verificado el 2026-12-21: <mark style="background: #FFB8EBA6;">ni el draft ECMA-426 ni la entrada de MDN contienen ninguna advertencia de seguridad</mark> sobre publicar `sourcesContent`. No es un descuido: desde el punto de vista del estándar, servir el fuente original es la función del campo. El hallazgo no es "el formato es inseguro" sino "este despliegue publica su código fuente", y así hay que reportarlo — igual que el resto de este sub-tema.

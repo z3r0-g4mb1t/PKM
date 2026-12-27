@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - Recon
 Descripción: "Cuando el scope tiene cientos de hosts, no los abres uno a uno en el navegador: los capturas en lote y los trias visualmente"

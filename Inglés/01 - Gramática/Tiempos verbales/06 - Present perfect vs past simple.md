@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El contraste que más puntúa: tiempo terminado (past simple) frente a tiempo abierto o conectado con el presente (present perfect), con sus marcadores"
 Fecha de actualización: 2026-08-03

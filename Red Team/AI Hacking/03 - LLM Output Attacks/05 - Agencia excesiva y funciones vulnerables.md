@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Las dos superficies que quedan aunque el function calling esté bien implementado: qué funciones alcanza el modelo y qué hace cada una"

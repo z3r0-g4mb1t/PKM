@@ -5,7 +5,7 @@ tags:
   - Windows
   - Evasion
   - Tipo/Proyecto
-Descripción: "Mide qué ve el EDR —hooks de userland, callbacks de kernel, providers ETW— y produce un mapa de visibilidad sin desactivar nada; el análogo de sistema del espejo de huella de red"
+Descripción: "Mide qué ve el EDR —hooks de userland, callbacks de kernel, providers ETW— y produce un mapa de visibilidad sin desactivar nada"
 Fecha de actualización: 2026-08-04
 Nota previa: "[[10 - Cazador de SSRF moderno]]"
 Nota siguiente: "[[12 - Fuzzer adversarial de clasificadores]]"

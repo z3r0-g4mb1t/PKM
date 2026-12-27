@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting
   - Tipo/Introduccion
 Descripción: "Qué cambia respecto al red team clásico: los fallos no están en el código sino en las propiedades del modelo, y no hay parche"

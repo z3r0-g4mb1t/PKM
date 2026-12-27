@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - Scraping
 Descripción: "Cuando el servicio no tiene API, extraes los datos del HTML: *scraping*"

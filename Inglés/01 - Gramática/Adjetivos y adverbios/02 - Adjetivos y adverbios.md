@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Diferencia entre adjetivo y adverbio, formación del adverbio en -ly, irregulares (good/well, fast, hard) y adverbios de frecuencia"
 Fecha de actualización: 2026-08-03

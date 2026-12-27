@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Cuando el modelo puede actuar, el impacto deja de ser lo que dice y pasa a ser lo que hace — y basta con que alguien controle una cadena de texto que él vaya a leer"

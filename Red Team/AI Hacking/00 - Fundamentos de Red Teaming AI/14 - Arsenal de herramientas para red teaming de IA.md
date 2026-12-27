@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting
   - Tipo/Arsenal
 Descripción: "El ecosistema se ha consolidado en cuatro proyectos"

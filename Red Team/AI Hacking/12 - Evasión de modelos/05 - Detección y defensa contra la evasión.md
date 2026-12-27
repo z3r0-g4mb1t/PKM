@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Tipo/Defensa
 Descripción: "Contra la evasión no hay parche perfecto: el entrenamiento adversarial cuesta precisión, la robustez certificada solo cubre un radio, y ninguna defensa se hereda entre normas"

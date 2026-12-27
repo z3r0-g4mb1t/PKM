@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - IA/Supply-Chain
   - Pentesting/Post-Explotacion

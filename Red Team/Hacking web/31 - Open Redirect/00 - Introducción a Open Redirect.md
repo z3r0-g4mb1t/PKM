@@ -4,7 +4,7 @@ tags:
   - Open-Redirect
   - Pentesting/Explotacion
   - Tipo/Introduccion
-Descripción: "Un *open redirect* ocurre cuando una aplicación redirige el navegador a una URL controlada por el atacante, porque confía en un valor de entrada (normalmente un parámetro) sin…"
+Descripción: "Cuándo una redirección es vulnerable: la aplicación confía en un valor de entrada para decidir a dónde manda el navegador, y a qué encadena eso"
 Fecha de actualización: 2026-07-27
 Nota previa: ""
 Nota siguiente: "[[01 - Bypasses de validación y chaining de Open Redirect]]"

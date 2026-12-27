@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - Phishing
-Descripción: "Generar HTML dinámico de forma segura (html/template) y aplicarlo al ataque estrella del capítulo: el credential harvesting — clonar una página de login, servírsela a la víctima…"
+Descripción: "Generar HTML dinámico con html/template y aplicarlo al credential harvesting: clonar un login, servirlo a la víctima y capturar lo que teclea"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[01 - Middleware - el patrón de envoltura]]"
 Nota siguiente: "[[03 - Keylogging con WebSockets]]"

@@ -4,7 +4,7 @@ tags:
   - Subdomain-Takeover
   - Pentesting/Explotacion
   - Tipo/Introduccion
-Descripción: "Un *subdomain takeover* ocurre cuando un atacante reclama un subdominio de un sitio legítimo — y a partir de ahí sirve su propio contenido o intercepta tráfico desde un dominio…"
+Descripción: "Cómo se reclama un subdominio ajeno: un registro DNS que apunta a un recurso ya liberado, y qué permite servir contenido desde un dominio legítimo"
 Fecha de actualización: 2026-07-27
 Nota previa: ""
 Nota siguiente: "[[01 - Identificación y explotación de Subdomain Takeover]]"

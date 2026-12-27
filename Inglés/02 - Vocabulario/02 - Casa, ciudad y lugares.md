@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico de la vivienda, los muebles, los tipos de casa y los lugares de la ciudad, con colocaciones y preposiciones típicas"
 Fecha de actualización: 2026-08-03

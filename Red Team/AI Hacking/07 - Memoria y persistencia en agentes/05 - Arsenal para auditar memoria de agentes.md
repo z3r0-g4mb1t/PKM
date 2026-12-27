@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Arsenal
 Descripción: "MemoryDojo como banco, el código de los papers como implementación de referencia, y el triage del almacén que se hace con jq porque nadie ha escrito la herramienta"

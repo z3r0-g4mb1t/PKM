@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Modern-Exploitation
-Descripción: El LFI normal es fácil de detectar (../)
+Descripción: "El LFI normal es fácil de detectar (../)"
 Fecha de actualización: 2026-07-15
 Nota previa: "[[02 - Second-Order IDOR (blackbox)]]"
 Nota siguiente: "[[04 - Second-Order Command Injection]]"

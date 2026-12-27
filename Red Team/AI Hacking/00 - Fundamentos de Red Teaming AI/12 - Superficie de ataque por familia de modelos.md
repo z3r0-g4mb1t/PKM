@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Enumeracion
 Descripción: "Determina si aplican los ataques de gradiente, que son los baratos"

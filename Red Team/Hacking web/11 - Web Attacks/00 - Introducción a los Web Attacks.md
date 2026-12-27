@@ -2,7 +2,6 @@
 tags:
   - Web/Red-Team
   - Pentesting/Explotacion
-  - Web-Attacks
   - Tipo/Introduccion
 Descripción: "Las tres clases de fallo en que el servidor delega al cliente una decisión que debía tomar él: el método, el objeto o lo que el parser va a buscar"
 Fecha de actualización: 2026-12-21
@@ -72,7 +71,7 @@ Durante el [[00 - Reconocimiento web|reconocimiento]], estas señales deciden a 
 
 # Encaje con el resto del área
 
-IDOR reaparece en [[01 - Broken Object Level Authorization (API1)|API Attacks]] como `BOLA`, en [[02 - IDOR en GraphQL|GraphQL]] y en segundo orden en [[01 - Second-Order IDOR (whitebox)|ataques de segundo orden]]. XXE comparte motor con [[00 - Inyección XSLT|XSLT injection]] y encadena de forma natural con [[00 - Introducción a los ataques server-side|SSRF]] —ahora en la misma categoría OWASP—. Verb Tampering es primo de los [[06 - Introducción a HTTP Request Smuggling|desync attacks]] (ambos explotan que dos componentes interpretan la misma petición de forma distinta) y se usa a menudo como llave para habilitar otra inyección saltándose el filtro que la bloqueaba, incluida la [[00 - Introducción a Command Injection|command injection]].
+IDOR reaparece en [[01 - Broken Object Level Authorization (API1)|API Attacks]] como `BOLA`, en [[05 - BOLA e IDOR en GraphQL|GraphQL]] y en segundo orden en [[01 - Second-Order IDOR (whitebox)|ataques de segundo orden]]. XXE comparte motor con [[00 - Inyección XSLT|XSLT injection]] y encadena de forma natural con [[00 - Introducción a los ataques server-side|SSRF]] —ahora en la misma categoría OWASP—. Verb Tampering es primo de los [[06 - Introducción a HTTP Request Smuggling|desync attacks]] (ambos explotan que dos componentes interpretan la misma petición de forma distinta) y se usa a menudo como llave para habilitar otra inyección saltándose el filtro que la bloqueaba, incluida la [[00 - Introducción a Command Injection|command injection]].
 
 Los tres sub-temas siguen el mismo esquema: **detectar → explotar → detección y evasión → herramientas → prevenir**.
 

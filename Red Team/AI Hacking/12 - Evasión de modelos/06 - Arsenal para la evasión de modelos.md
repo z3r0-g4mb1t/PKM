@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Tipo/Arsenal
 Descripción: "El set para generar y evaluar ejemplos adversariales: ART de referencia, TorchAttacks para dispersos, TextAttack para NLP, AutoAttack como vara, y σ-zero / Sparse-RS para L0"

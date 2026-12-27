@@ -3,7 +3,7 @@ tags:
   - Protocolos
   - Redes
   - Pentesting/Enumeracion
-Descripción: "Tag-Length-Value como esqueleto extensible de casi todo protocolo binario, y cómo multiplexación y fragmentación reparten un mensaje en trozos que hay que reensamblar para atacar"
+Descripción: "Tag-Length-Value como esqueleto extensible de casi todo protocolo binario, y cómo multiplexación y fragmentación obligan a reensamblar antes de atacar"
 Fecha de actualización: 2026-08-03
 Nota previa: "[[01 - Datos de longitud variable]]"
 Nota siguiente: "[[03 - Formatos binarios estructurados]]"

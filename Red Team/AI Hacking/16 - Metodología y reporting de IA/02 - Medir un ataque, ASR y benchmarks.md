@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Reporting
 Descripción: "El sistema no es determinista, así que un éxito no es un hallazgo y un fallo no es robustez: cómo se mide una tasa que se sostenga en un informe"

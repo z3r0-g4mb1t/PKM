@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
   - Tipo/Introduccion
 Descripción: "Oraciones de relativo con who, which, that, whose y where; especificativas frente a explicativas y cuándo se puede omitir el pronombre"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "much, many, a lot of, (a) few, (a) little, too much/many y enough: qué combina con contables o incontables y el matiz de few vs a few"
 Fecha de actualización: 2026-08-03

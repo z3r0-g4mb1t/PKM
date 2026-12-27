@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "EAD logra 100% de éxito sobre MNIST pero solo ~52% de dispersión: la lectura honesta de sus métricas y por qué los píxeles elegidos caen siempre en los bordes"

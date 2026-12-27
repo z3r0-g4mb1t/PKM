@@ -2,9 +2,9 @@
 cssclasses:
   - home
 Descripción: "Panel de entrada del vault: áreas, progreso real de certificaciones, qué toca ahora, buscador y deuda de mantenimiento"
-Fecha de actualización: 2026-07-31
+Fecha de actualización: 2026-12-26
 ---
-
+A
 ```dataviewjs
 /* ══════════════════════════════════════════════════════════════════════════
    BLOQUE 1 · Hero · Áreas · Certificaciones · Qué toca ahora
@@ -979,45 +979,93 @@ try {
 
   const rejilla = secE.createDiv({ cls: "pkm-axes" });
 
-  for (const eje of EJES) {
-    const notas = dv.pages("#" + eje.tag);
-    const porArea = {};
-    for (const p of notas) {
-      const raiz = p.file.folder.split("/")[0];
-      porArea[raiz] = (porArea[raiz] || 0) + 1;
+  /* ── El denominador: los `.base` Level 2, que son los sub-temas reales ───
+     Un conteo de notas por eje no es una señal de calidad —«Arsenal: 113»,
+     ¿de cuántos?— y desglosarlo por área raíz tampoco informa: Red Team se
+     lleva el 76 % de las notas, así que las cuatro tarjetas decían siempre
+     lo mismo. Lo que sí es accionable es la COBERTURA: de los N sub-temas
+     del vault, cuántos tienen ya una nota de este eje y cuáles no.
+     (Decisión del 2026-12-26; antes esto medía volumen.)
+
+     Un Level 2 se reconoce porque hay notas que lo declaran en su `Area`;
+     los Level 0/1 agregan otros `.base` y aquí no cuentan. */
+  const SUBTEMAS = new Map();   // nombre del .base -> { ruta, areaRaiz, notas, ejes:Set }
+  for (const p of dv.pages()) {
+    if (p.file.path === YO || !p.Area) continue;
+    const crudo = typeof p.Area === "object" && p.Area.path ? p.Area.path : String(p.Area);
+    const destino = crudo.replace(/^\[\[/, "").replace(/\]\]$/, "").split("|")[0].split("#")[0].trim();
+    const hoja = destino.split("/").pop();
+    if (!/\.base$/i.test(hoja)) continue;
+    const nombre = hoja.replace(/\.base$/i, "");
+    if (!SUBTEMAS.has(nombre)) {
+      const dest = app.metadataCache.getFirstLinkpathDest(hoja, p.file.path);
+      SUBTEMAS.set(nombre, {
+        ruta: dest ? dest.path : destino,
+        raiz: p.file.folder.split("/")[0],
+        notas: 0,
+        ejes: new Set(),
+      });
     }
-    const filas = Object.entries(porArea)
-      .filter(([k]) => RAICES[k])
-      .sort((a, b) => b[1] - a[1]);
-    const maximo = filas.length ? filas[0][1] : 1;
+    const st = SUBTEMAS.get(nombre);
+    st.notas++;
+    let tagsArr = [];
+    try { const r = p.file.tags; tagsArr = r && r.array ? r.array() : Array.from(r || []); } catch (e) {}
+    for (const t of tagsArr) {
+      const limpio = String(t).replace(/^#/, "");
+      if (/^tipo\//i.test(limpio)) st.ejes.add(limpio);
+    }
+  }
+  const TOTAL_SUBTEMAS = SUBTEMAS.size;
+
+  for (const eje of EJES) {
+    /* Sub-temas que NO tienen ninguna nota de este eje, los más gordos
+       primero: el hueco duele más donde hay más material sin cubrir. */
+    const faltan = [...SUBTEMAS.entries()]
+      .filter(([, st]) => !st.ejes.has(eje.tag))
+      .sort((a, b) => b[1].notas - a[1].notas);
+    const cubiertos = TOTAL_SUBTEMAS - faltan.length;
+    const pct = TOTAL_SUBTEMAS ? Math.round((cubiertos / TOTAL_SUBTEMAS) * 100) : 0;
 
     const caja = rejilla.createDiv({ cls: "pkm-axis" });
     caja.dataset.accent = eje.accent;
 
     const cab = caja.createDiv({ cls: "pkm-axis-head" });
     cab.createSpan({ cls: "pkm-axis-title", text: eje.titulo });
-    cab.createSpan({ cls: "pkm-axis-total", text: String(notas.length) });
+    cab.createSpan({ cls: "pkm-axis-total", text: cubiertos + "/" + TOTAL_SUBTEMAS });
 
     caja.createDiv({ cls: "pkm-axis-crit", text: eje.criterio });
-    caja.createDiv({ cls: "pkm-axis-tag" }).insertAdjacentHTML("beforeend",
-      "Etiqueta <code>#" + eje.tag + "</code>");
 
+    /* Barra de cobertura: una sola, con el % de sub-temas cubiertos. */
+    const medidor = caja.createDiv({ cls: "pkm-axis-rows" });
+    const barra = medidor.createDiv({ cls: "pkm-axis-row", attr: { "data-accent": eje.accent } });
+    barra.createSpan({ cls: "pkm-axis-name", text: "Cobertura" });
+    barra.createDiv({ cls: "pkm-axis-bar" })
+      .createDiv({ cls: "pkm-axis-fill" })
+      .setAttribute("style", "width:" + pct + "%");
+    barra.createSpan({ cls: "pkm-axis-n", text: pct + "%" });
+
+    caja.createDiv({ cls: "pkm-axis-tag" }).insertAdjacentHTML("beforeend",
+      faltan.length
+        ? "Faltan <b>" + faltan.length + "</b> sub-temas · <code>#" + eje.tag + "</code>"
+        : "Cubierto en todos los sub-temas · <code>#" + eje.tag + "</code>");
+
+    /* E4: cada fila enlaza al Level 2 del hueco, que es donde hay que ir a
+       escribir la nota que falta — no al Level 0 del área, que no sirve. */
     const cuerpo = caja.createDiv({ cls: "pkm-axis-rows" });
-    if (!filas.length) {
-      cuerpo.createDiv({ cls: "pkm-search-empty", text: "Ninguna nota con esta etiqueta." });
+    if (!faltan.length) {
+      cuerpo.createDiv({ cls: "pkm-search-empty", text: "Sin huecos. Impecable." });
     }
-    for (const [carpeta, n] of filas) {
-      const meta = RAICES[carpeta];
+    for (const [nombre, st] of faltan.slice(0, 6)) {
       const fila = cuerpo.createEl("a", {
         cls: "internal-link pkm-axis-row",
-        href: meta.base,
-        attr: { "data-href": meta.base, "data-accent": meta.accent },
+        href: st.ruta,
+        attr: { "data-href": st.ruta, "data-accent": (RAICES[st.raiz] || {}).accent || eje.accent },
       });
-      fila.createSpan({ cls: "pkm-axis-name", text: meta.nombre });
-      fila.createDiv({ cls: "pkm-axis-bar" })
-        .createDiv({ cls: "pkm-axis-fill" })
-        .setAttribute("style", "width:" + Math.round((n / maximo) * 100) + "%");
-      fila.createSpan({ cls: "pkm-axis-n", text: String(n) });
+      fila.createSpan({ cls: "pkm-axis-name", text: nombre });
+      fila.createSpan({ cls: "pkm-axis-n", text: st.notas });
+    }
+    if (faltan.length > 6) {
+      cuerpo.createDiv({ cls: "pkm-panel-note", text: "…y " + (faltan.length - 6) + " más" });
     }
   }
 
@@ -1042,28 +1090,64 @@ try {
     vacio: "Ninguna nota con Fecha de actualización.",
   });
 
-  /* 2 · Deuda de frontmatter: viejas, sin fecha, sin Area, sin Descripción */
-  const conFecha = dv.pages().where((p) => fechaDe(p) !== null);
-  const viejas = conFecha.where((p) => diasDesde(p) > 180);
-  const sinFecha = dv.pages().where((p) => fechaDe(p) === null && p.file.path !== YO);
-  const sinArea = dv.pages().where((p) => !p.Area && p.file.path !== YO);
-  const sinDesc = dv.pages().where((p) => p.Area && !p["Descripción"]);
+  /* 2 · Radar de deuda ════════════════════════════════════════════════════
+     EXENTAS, no deuda. Por convención (ADR 013) hay notas que NO llevan
+     `Area` ni cadena Zettelkasten: las ADR, las plantillas, los paneles y
+     los ficheros sueltos de la raíz. Contarlas dejaba el indicador clavado
+     en 111 y sin posibilidad de llegar a cero, o sea, ruido permanente.
+     Y `Inglés/` y `Optimizaciones/` son áreas temporales, fuera de la Home.
+     (Decisión del 2026-12-26.) */
+  const EXENTAS = [
+    "02 - Recursos/Decisiones estructurales",
+    "02 - Recursos/Templates",
+    "Inglés",
+    "Optimizaciones",
+  ];
+  const exenta = (p) =>
+    p.file.path === YO ||
+    !p.file.folder ||                                   /* suelta en la raíz */
+    EXENTAS.some((d) => p.file.folder === d || p.file.folder.startsWith(d + "/"));
+
+  const vivas = dv.pages().where((p) => !exenta(p));
+
+  /* Cohortes en vez de un umbral fijo. Con 522 notas compartiendo fecha de
+     julio, un «>180 días» salta de 119 a 529 en enero sin que cambie nada
+     del vault: mide el calendario, no el mantenimiento. */
+  const COHORTES = [
+    { etq: "≤ 30 días",   min: -9999, max: 30 },
+    { etq: "1-3 meses",   min: 31,    max: 90 },
+    { etq: "3-6 meses",   min: 91,    max: 180 },
+    { etq: "6-12 meses",  min: 181,   max: 365 },
+    { etq: "> 1 año",     min: 366,   max: 999999 },
+  ];
+  const conFecha = vivas.where((p) => fechaDe(p) !== null);
+  const reparto = COHORTES.map((c) => ({
+    etq: c.etq,
+    n: conFecha.where((p) => { const d = diasDesde(p); return d >= c.min && d <= c.max; }).length,
+  }));
+
+  const sinFecha = vivas.where((p) => fechaDe(p) === null);
+  const sinArea = vivas.where((p) => !p.Area);
+  const sinDesc = vivas.where((p) => p.Area && !p["Descripción"]);
 
   const deuda = [
-    ...viejas.sort((p) => fechaDe(p).ts, "asc").slice(0, 8)
-      .map((p) => ({ texto: p.file.name, destino: p.file.path, meta: diasDesde(p) + " días" })),
-    ...sinFecha.slice(0, 8)
+    ...sinFecha.slice(0, 6)
       .map((p) => ({ texto: p.file.name, destino: p.file.path, meta: "sin fecha" })),
+    ...sinArea.slice(0, 6)
+      .map((p) => ({ texto: p.file.name, destino: p.file.path, meta: "sin Area" })),
+    ...conFecha.sort((p) => fechaDe(p).ts, "asc").slice(0, 6)
+      .map((p) => ({ texto: p.file.name, destino: p.file.path, meta: relativo(diasDesde(p)) })),
   ];
 
   panel(cols2, {
     titulo: "Radar de deuda",
     accent: "amber",
-    nota: viejas.length + " viejas · " + sinFecha.length + " sin fecha",
+    nota: sinFecha.length + " sin fecha · " + sinArea.length + " sin Area · " +
+          sinDesc.length + " sin Descripción",
     items: deuda,
     vacio: "Sin deuda de frontmatter. Impecable.",
-    pie: sinArea.length + " notas sin Area (fuera de todo .base) · " +
-         sinDesc.length + " con Area pero sin Descripción",
+    pie: "Antigüedad: " + reparto.map((c) => c.etq + " " + c.n).join(" · ") +
+         "  (exentas: ADR, plantillas, raíz, Inglés, Optimizaciones)",
   });
 
   /* 3 · Cadenas Zettelkasten rotas — los wikilinks rotos son silenciosos en
@@ -1095,6 +1179,98 @@ try {
     items: rotas.slice(0, 16),
     vacio: "Ninguna cadena Zettelkasten rota. Las prev/next apuntan todas a notas reales.",
     pie: rotas.length > 16 ? "Se muestran 16 de " + rotas.length : null,
+  });
+
+  /* ══ Integridad de la estructura ════════════════════════════════════════
+     Lo que nadie vigilaba y había que sacar a script en cada auditoría: si
+     la jerarquía de `.base` y la taxonomía de tags siguen en pie. Ambos
+     checks viven en la skill `pkm-structure-audit`; aquí van en vivo para
+     que la deuda se vea antes de acumularse. (Alta del 2026-12-26.) */
+
+  const sec3 = dv.container.createDiv({ cls: "pkm-section" });
+  sec3.createDiv({ cls: "pkm-h", text: "Integridad de la estructura" })
+    .insertAdjacentHTML("beforeend",
+      '<span class="pkm-h-note">jerarquía de <code>.base</code> y taxonomía de etiquetas · ' +
+      'el detalle y el resto de checks, en <code>pkm-structure-audit</code></span>');
+  const cols3 = sec3.createDiv({ cls: "pkm-panels pkm-panels--2" });
+
+  /* 1 · MOC: .base Level 2 huérfanos y carpetas sin índice ───────────────
+     Un Level 2 huérfano o es prematuro (está prohibido crearlo antes que
+     las notas) o quedó vacío tras una migración. `SUBTEMAS` ya tiene los
+     que SÍ reciben notas; la diferencia contra los `.base` del disco da
+     los Level 0/1 (legítimos) más los huérfanos de verdad. */
+  const bases = app.vault.getAllLoadedFiles().filter((f) => f.extension === "base");
+  const huerfanos = [];
+  for (const b of bases) {
+    if (SUBTEMAS.has(b.basename)) continue;
+    const carpeta = b.parent ? b.parent.path : "";
+    /* Un Level 0/1 indexa otros `.base`: si cuelga alguno por debajo, lo es. */
+    const indexaBases = bases.some((o) => o !== b && o.path.startsWith(carpeta + "/"));
+    if (indexaBases) continue;
+    huerfanos.push({ texto: b.basename, destino: b.path, meta: carpeta });
+  }
+
+  /* Carpetas con notas cuyo `Area` no apunta a ningún `.base` de su rama. */
+  const sinIndice = sinArea
+    .where((p) => p.file.folder && p.file.folder.includes("/"))
+    .groupBy((p) => p.file.folder)
+    .map((g) => ({ texto: g.key, destino: g.rows[0].file.path, meta: g.rows.length + " notas" }))
+    .array();
+
+  panel(cols3, {
+    titulo: "Jerarquía de MOCs",
+    accent: "teal",
+    nota: SUBTEMAS.size + " sub-temas · " + bases.length + " .base",
+    items: [...huerfanos, ...sinIndice].slice(0, 12),
+    vacio: "Todos los .base reciben notas y toda nota tiene su índice.",
+    pie: huerfanos.length + " .base Level 2 sin ninguna nota · " +
+         sinIndice.length + " carpetas con notas fuera de todo índice",
+  });
+
+  /* 2 · Higiene de la taxonomía ──────────────────────────────────────────
+     Las 469 notas con padre+hijo que se limpiaron el 2026-12-26 llevaban
+     meses invisibles porque nada las medía. Este panel evita que vuelva a
+     pasar: padre+hijo en la misma nota, tags con espacio o `#`, con tilde,
+     y los de un solo uso. */
+  /* `indiceTags` ya lo declaró la sección de ejes; `indice` es el del
+     buscador, así que aquí no se puede reusar ninguno de esos dos nombres. */
+  const censo = app.metadataCache.getTags();
+  const todosTags = Object.keys(censo).map((t) => t.replace(/^#/, ""));
+  /* Un padre existe «de verdad» solo si alguna nota lo escribe suelto; el
+     índice de Obsidian inventa los segmentos intermedios. */
+  const escritos = new Set();
+  const conflictos = [];
+  for (const p of vivas) {
+    /* `file.tags` de Dataview expande los segmentos padre: para `#IA/LLM`
+       devuelve TAMBIÉN `#IA`, así que con él toda etiqueta jerárquica
+       parecería un conflicto padre+hijo (daba 1838 falsos positivos).
+       `file.etags` son las etiquetas tal y como están escritas. */
+    let arr = [];
+    try { const r = p.file.etags; arr = (r && r.array ? r.array() : Array.from(r || [])).map((t) => String(t).replace(/^#/, "")); } catch (e) {}
+    for (const t of arr) escritos.add(t);
+    const padres = arr.filter((a) => arr.some((b) => b !== a && b.startsWith(a + "/")));
+    if (padres.length) {
+      conflictos.push({
+        texto: p.file.name,
+        destino: p.file.path,
+        meta: "padre+hijo: " + padres.join(", "),
+      });
+    }
+  }
+  const malFormados = [...escritos].filter((t) => /\s/.test(t) || /^#/.test(t) || /[^\x00-\x7F]/.test(t));
+  const unicos = todosTags.filter((t) => escritos.has(t) && censo["#" + t] === 1);
+
+  panel(cols3, {
+    titulo: "Higiene de etiquetas",
+    accent: "amber",
+    nota: escritos.size + " etiquetas escritas",
+    items: [
+      ...conflictos.slice(0, 8),
+      ...malFormados.slice(0, 4).map((t) => ({ texto: "#" + t, destino: YO, meta: "formato no canónico" })),
+    ],
+    vacio: "Taxonomía limpia: sin padre+hijo y sin etiquetas mal formadas.",
+    pie: conflictos.length + " notas con padre+hijo · " + malFormados.length +
+         " etiquetas mal formadas · " + unicos.length + " de un solo uso",
   });
 
 } catch (e) {
@@ -1236,5 +1412,5 @@ ${esf ? `<span class="pkm-proj-esf">${esf}</span>` : ""}
 }
 ```
 
-<div class="pkm-section"><div class="pkm-h">Accesos rápidos</div><div class="pkm-quick"><a class="internal-link pkm-chip" href="📋 Temario">📋 Temario</a><a class="internal-link pkm-chip" href="02 - Recursos/Templates/Template para proyectos.md">🧩 Plantilla de nota</a><a class="internal-link pkm-chip" href="02 - Recursos/Biblioteca/Librería.base">📖 Biblioteca</a><a class="internal-link pkm-chip" href="02 - Recursos/Decisiones estructurales/Decisiones estructurales.base">🏛️ Decisiones (ADR)</a><a class="internal-link pkm-chip" href="02 - Recursos/🛠️ Tools/Tools.base">🛠️ Herramientas</a><a class="internal-link pkm-chip" href="README">📄 README</a></div></div>
+<div class="pkm-section"><div class="pkm-h">Accesos rápidos</div><div class="pkm-quick"><a class="internal-link pkm-chip" href="📋 Temario">📋 Temario</a><a class="internal-link pkm-chip" href="02 - Recursos/Templates/Plantillas.base">🧩 Plantillas</a><a class="internal-link pkm-chip" href="02 - Recursos/Biblioteca/Librería.base">📖 Biblioteca</a><a class="internal-link pkm-chip" href="02 - Recursos/Decisiones estructurales/Decisiones estructurales.base">🏛️ Decisiones (ADR)</a><a class="internal-link pkm-chip" href="02 - Recursos/🛠️ Tools/Tools.base">🛠️ Herramientas</a><a class="internal-link pkm-chip" href="README">📄 README</a></div></div>
 <div class="pkm-foot">Zettelkasten en español · términos técnicos en inglés · índices en <code>.base</code><br>Contenido propio bajo CC BY-NC-SA 4.0 · material de terceros con sus licencias</div>

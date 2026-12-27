@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
   - Tipo/Introduccion
 Descripción: "at, in y on para el tiempo, más otras preposiciones (for, since, during, by, until, ago) y las expresiones sin preposición"

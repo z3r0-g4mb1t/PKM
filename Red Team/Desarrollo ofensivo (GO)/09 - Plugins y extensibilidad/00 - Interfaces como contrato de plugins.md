@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Plugins
   - Tipo/Introduccion
 Descripción: "Muchas herramientas de seguridad se construyen como frameworks: un núcleo estable y una capa de plugins que crece sin reescribir el core"

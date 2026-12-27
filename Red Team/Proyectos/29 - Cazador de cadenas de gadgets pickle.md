@@ -5,7 +5,7 @@ tags:
   - IA/Red-Team
   - Whitebox
   - Tipo/Proyecto
-Descripción: "Busca cadenas de gadgets alcanzables para pickle deserialization en el árbol de dependencias real del objetivo mediante análisis estático, descubriendo primitivas que los scanners de firma no ven"
+Descripción: "Busca por análisis estático cadenas de gadgets pickle alcanzables en el árbol de dependencias real del objetivo, que los scanners de firma no ven"
 Fecha de actualización: 2026-09-21
 Nota previa: "[[28 - Diferenciador de parseo WAF ↔ aplicación]]"
 Nota siguiente: "[[30 - Explotador unificado de inyección SQL y NoSQL]]"

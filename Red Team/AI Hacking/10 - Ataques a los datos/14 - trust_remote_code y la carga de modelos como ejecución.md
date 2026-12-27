@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Supply-Chain
   - Pentesting/Explotacion
 Descripción: "Cargar un modelo del Hub puede ejecutar su código: cómo resuelve transformers trust_remote_code, el prompt de 15 segundos y por qué el pickle ya no es el problema principal"

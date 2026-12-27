@@ -2,7 +2,6 @@
 tags:
   - IA/Defensa
   - IA/RAG
-  - IA
   - Tipo/Defensa
 Descripción: "El corpus es la superficie y el guardrail no la cubre: procedencia por fragmento, permisos espejo en el momento de recuperar y presupuesto de confianza"
 Fecha de actualización: 2026-12-09

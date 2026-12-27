@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Speaking
 Descripción: "La Parte 3 del Speaking: discutir opciones con tu pareja y llegar a una decisión, con el lenguaje de sugerir, acordar y ceder turno"
 Fecha de actualización: 2026-08-03

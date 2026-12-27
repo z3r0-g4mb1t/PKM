@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Machine-Learning
 Descripción: "Naive Bayes es un clasificador probabilístico basado en el teorema de Bayes que asume que todas las features son independientes entre sí dada la clase"
 Fecha de actualización: 2026-07-28

@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Pentesting/Enumeracion
 Descripción: "Averiguar qué dispositivo tienes delante antes de mandar el primer paquete ruidoso — y hacerlo con el tráfico que menos cuesta"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-26
 Nota previa: "[[00 - El perímetro moderno - firewall, NGFW, IDS-IPS, NDR y WAF]]"
 Nota siguiente: "[[02 - Descubrir la política de filtrado]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
@@ -37,7 +37,7 @@ $ curl -sI https://objetivo.com | grep -iE 'server|cf-ray|x-akamai|x-sucuri|x-cd
 $ echo objetivo.com | httpx -silent -cdn -title -sc
 ```
 
-`wafw00f` identifica el producto mandando peticiones benignas y comparando la respuesta contra una base de firmas. Es **poco intrusivo** y muy informativo: saber que enfrente hay Cloudflare, Akamai o AWS WAF determina qué evasión tiene sentido intentar y cuál es perder el tiempo ([[27 - Evasión en recon y fuzzing]]).
+`wafw00f` identifica el producto mandando peticiones benignas y comparando la respuesta contra una base de firmas. Es **poco intrusivo** y muy informativo: saber que enfrente hay Cloudflare, Akamai o AWS WAF determina qué evasión tiene sentido intentar y cuál es perder el tiempo ([[27 - Evasión en recon y fuzzing]]). Qué hay dentro de ese producto —modelo de reglas, umbral de bloqueo y las tres grietas estructurales— en [[09 - WAF por dentro - motores, reglas y anomaly scoring|la nota 09]]; de ahí sale la decisión de si atacar el WAF o buscar el origen.
 
 Las cabeceras también hablan solas: `cf-ray` es Cloudflare, `x-akamai-*` es Akamai, `x-sucuri-id` es Sucuri.
 
@@ -90,12 +90,12 @@ En un pentest normal (no un red team ciego), **la vía más eficiente para perfi
 
 # La decisión que sale de todo esto
 
-```
-¿Hay WAF/CDN?          → busca el origen real; no aporrees el WAF
-¿IPS en bloqueo?       → low-and-slow, orígenes rotados, nada de -A ni scripts vuln
-¿Solo firewall estático? → tienes margen; el sondeo de flags aún dice cosas
-¿Drop silencioso total? → perímetro cuidado; asume que también hay logging serio
-¿Dual-stack?           → prueba IPv6, casi siempre está peor filtrado
+```text
+¿Hay WAF/CDN?             → busca el origen real; no aporrees el WAF
+¿IPS en bloqueo?          → low-and-slow, orígenes rotados, nada de -A ni scripts vuln
+¿Solo firewall estático?  → tienes margen; el sondeo de flags aún dice cosas
+¿Drop silencioso total?   → perímetro cuidado; asume que también hay logging serio
+¿Dual-stack?              → prueba IPv6, casi siempre está peor filtrado
 ```
 
 > [!important]+ Regístralo, no solo lo uses

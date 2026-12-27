@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
   - Web/Red-Team
 Descripción: "Un servidor MCP es un servicio que trata parámetros de red: si no los sanea, tiene SQLi, command injection y SSRF como cualquier API — y se explotan a mano, sin LLM"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Arsenal
 Descripción: "La herramienta es un servidor web y una página de canarios: el arsenal de pentest web aplica entero, y lo que falta es el banco de payloads por canal"

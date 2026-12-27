@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Pipeline
 Descripción: "Las métricas cuantifican la relación entre lo que el modelo predice y la verdad conocida"
 Fecha de actualización: 2026-07-28

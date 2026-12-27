@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
 Descripción: "MCP pasó de curiosidad a más de 40 CVEs en el primer trimestre de 2026; los casos reales muestran qué clases de fallo se explotan de verdad y contra qué productos"
 Fecha de actualización: 2026-07-29

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Arsenal
   - Herramientas
 Descripción: "La otra cara del arsenal: no las librerías para construir, sino las herramientas ya hechas"

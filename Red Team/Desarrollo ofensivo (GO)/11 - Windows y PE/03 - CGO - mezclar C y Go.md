@@ -1,8 +1,7 @@
 ---
 tags:
-  - Go
   - Go/Windows
-Descripción: "CGO es el puente entre Go y C. En Windows lo necesitas para tres cosas: usar una librería que solo existe en C, llamar a la Windows API vía C, y —la más relevante para tooling—…"
+Descripción: "El puente entre Go y C en Windows: usar librerías que solo existen en C, llamar a la Windows API y compilar Go como DLL para tooling"
 Fecha de actualización: 2026-07-25
 Nota previa: "[[02 - Parsear ficheros PE con debug-pe]]"
 Nota siguiente: ""

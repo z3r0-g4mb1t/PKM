@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting
   - Tipo/Arsenal
 Descripción: "El set para auditar la app y la infra de un despliegue de IA: escaneo del stack de MLOps, análisis de artefactos y explotación de la capa de aplicación"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "JSMA ataca L0 de frente: construye el Jacobiano completo entrada-salida y puntúa cada feature por cuánto sube la clase objetivo mientras hunde a las competidoras"

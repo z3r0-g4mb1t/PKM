@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting
 Descripción: "La lista de referencia de la industria para clasificar hallazgos sobre aplicaciones LLM, en su edición 2026, con el mapeo desde la numeración 2025 que aún circula"

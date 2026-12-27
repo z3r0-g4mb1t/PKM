@@ -1,8 +1,7 @@
 ---
 tags:
-  - Go
   - Go/Redes
-  - Proxy
+  - Proxies
 Descripción: "Del lado cliente (net.Dial) al lado servidor: un proxy TCP que relaya tráfico entre dos conexiones"
 Fecha de actualización: 2026-07-24
 Nota previa: "[[01 - Escáner TCP - de secuencial a concurrente]]"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
   - Pentesting/Post-Explotacion
 Descripción: "Las piezas están: pickle como vector de ejecución y los LSB de los tensores como medio de transporte"

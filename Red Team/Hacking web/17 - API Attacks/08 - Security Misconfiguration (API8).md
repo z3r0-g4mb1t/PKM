@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - API
-Descripción: "Las APIs sufren las mismas malas configuraciones que las apps web clásicas"
-Fecha de actualización: 2026-12-17
+Descripción: "La categoría paraguas: SQLi en el path, CORS reflejado, parsers discrepantes en la cadena HTTP y el backend-as-a-service que no necesita explotación"
+Fecha de actualización: 2026-12-23
 Nota previa: "[[07 - Server-Side Request Forgery (API7)]]"
 Nota siguiente: "[[09 - Improper Inventory Management (API9)]]"
 Area: "[[API Attacks.base|API Attacks]]"
@@ -32,6 +32,11 @@ GET /api/v1/products/laptop' OR 1=1 -- /count   (los espacios van URL-encodeados
 > [!warning]+ Los WAF/ORM no siempre están donde crees
 > En APIs modernas es común que el front esté protegido por un ORM pero un endpoint suelto construya SQL a mano. La inyección se cuela por **paths, cabeceras, y campos JSON anidados** que el WAF inspecciona peor que un `?param=`. Prueba la comilla en **todos** los puntos de entrada, no solo en la query string.
 
+Dos matices que importan cuando el punto de inyección está en el **path**, como aquí:
+
+- **La codificación juega en tu contra y a tu favor.** El espacio y la comilla hay que URL-encodearlos (`%20`, `%27`), y la barra (`/`) rompe la ruta: `%2f` a veces la reconstruye y a veces el framework la rechaza antes de llegar al código. Si el payload necesita una barra (`UNION SELECT ... FROM`, comentarios `/* */`), prueba alternativas: `--` en vez de `/* */`, y `%0a` como separador.
+- **El WAF ve menos.** Las reglas gestionadas de un WAF inspeccionan la query string y el cuerpo con mucha más profundidad que los segmentos de ruta, donde el riesgo de falso positivo es alto. Por eso un payload idéntico pasa en `/products/{Name}/count` y se bloquea en `/products?name=`.
+
 # Cabeceras de seguridad y CORS
 
 Otra faceta de la misma categoría: la API omite o configura mal las **cabeceras de seguridad HTTP**. El caso más crítico es una política `CORS` permisiva:
@@ -55,6 +60,20 @@ El fallo explotable es <mark style="background: #FFB86CA6;">**reflejar** el `Ori
 - **Métodos HTTP innecesarios** habilitados ([[04 - Detección, evasión y prevención de Verb Tampering|verb tampering]]).
 - **Credenciales/tokens por defecto**, CORS mal configurado, TLS débil, ausencia de `HSTS`/`CSP`/`X-Content-Type-Options`.
 
+Las sondas concretas, por orden de rentabilidad en un test real:
+
+| Sonda | Qué revela |
+| - | - |
+| `OPTIONS` sobre cada ruta | Cabecera `Allow` con los métodos reales, a menudo más de los documentados |
+| `GET /actuator/env`, `/actuator/heapdump`, `/metrics`, `/debug/pprof` | <mark style="background: #FF5582A6;">Variables de entorno con secretos y volcados de memoria</mark>. En Spring Boot, `heapdump` es un compromiso completo |
+| Cambiar `Accept` a `application/xml` o `text/xml` | Si el framework negocia el formato, abre la superficie de [[14 - Introducción a XXE\|XXE]] en una API "solo JSON" |
+| Cambiar `Content-Type` a `application/x-www-form-urlencoded` en un endpoint JSON | Si lo acepta, se vuelve alcanzable por [[01 - Fundamentos y defensas de CSRF\|CSRF]] sin preflight |
+| Un cuerpo con campos duplicados (`{"a":1,"a":2}`) | Parsers distintos eligen valores distintos: base de los bypasses de validación en cadenas gateway→servicio |
+| `/swagger`, `/openapi.json`, `/api-docs`, `/graphql`, `/.well-known/` | La documentación en producción es el mapa completo |
+| Sin TLS en el puerto interno | El gateway habla `https` y el servicio `http` en claro (`CWE-319`) |
+
+Un apartado propio merece la **consola de gestión** del propio API gateway o del BaaS: Kong Admin API en el `:8001`, el panel de Hasura, el dashboard de Apigee. Están pensados para red interna, y cuando se exponen, no hace falta explotar nada ([[12 - API gateways, BFF y el perímetro de la API]]).
+
 Y el criterio oficial de OWASP para marcar la categoría, que no coincide con lo que el lab enseña — <mark style="background: #FFB8EBA6;">`CWE-89` (SQL Injection) **no** está entre los CWE de API8</mark>; es solo cómo se materializa en el laboratorio de HTB:
 
 | CWE de `API8:2023` | Qué cubre |
@@ -69,15 +88,7 @@ Y el criterio oficial de OWASP para marcar la categoría, que no coincide con lo
 
 `CWE-444` es el que más se escapa en un test de API: OWASP incluye explícitamente las **discrepancias en cómo procesan las peticiones los servidores de la cadena HTTP** dentro de esta categoría. Si la API está detrás de un balanceador, un CDN y un gateway, hay tres parsers distintos — [[06 - Introducción a HTTP Request Smuggling|smuggling]].
 
-# Prevención
-
-- **Consultas parametrizadas** u `ORM` para toda entrada en SQL; validación como refuerzo, nunca como única defensa.
-- **Cabeceras seguras** siguiendo [OWASP Secure Headers](https://owasp.org/www-project-secure-headers/); `CORS` restrictivo (allowlist de orígenes, nunca `*` con credenciales).
-- Deshabilitar debug/introspección y errores verbosos en producción; hardening de la plataforma.
-
-Siguiente: [[09 - Improper Inventory Management (API9)|Improper Inventory Management]].
-
-## Backend-as-a-Service: la misconfiguración que no necesita explotación
+# Backend-as-a-Service: la misconfiguración que no necesita explotación
 
 El caso extremo de API8 es el *backend-as-a-service*, donde **no hay backend propio**: el cliente habla directamente con la base de datos y toda la autorización vive en un fichero de reglas. Una regla mal escrita no es un bug explotable, es la base entera expuesta a internet con un `curl`.
 
@@ -85,9 +96,21 @@ El caso extremo de API8 es el *backend-as-a-service*, donde **no hay backend pro
 $ curl -s 'https://mi-app-prod-default-rtdb.firebaseio.com/.json?shallow=true'
 ```
 
-<mark style="background: #FF5582A6;">Y la regla "segura" que más se repite, `if request.auth != null`, no protege nada</mark> si el proyecto permite registro anónimo: el atacante se fabrica su propio token con la clave de API pública. El procedimiento completo —localizar la configuración en el bundle, auditar las reglas, abusar del registro y la escalada por escritura sin validación de campos— en [[12 - Firebase y Firestore]].
+<mark style="background: #FF5582A6;">Y la regla "segura" que más se repite, `if request.auth != null`, no protege nada</mark> si el proyecto permite registro anónimo: el atacante se fabrica su propio token con la clave de API pública. El procedimiento completo —localizar la configuración en el bundle, auditar las reglas, abusar del registro y la escalada por escritura sin validación de campos— en [[12 - Firebase y Firestore]]. El equivalente con GraphQL delante, en [[10 - Hasura y el GraphQL gestionado]].
 
-## Referencias
+# Prevención
+
+- **Consultas parametrizadas** u `ORM` para toda entrada en SQL, incluidos los segmentos de ruta; la validación es refuerzo, nunca la única defensa.
+- **Cabeceras seguras** siguiendo [OWASP Secure Headers](https://owasp.org/www-project-secure-headers/); `CORS` con **allowlist estricta** de orígenes, nunca reflejando el `Origin` recibido.
+- **Deshabilitar en producción** debug, introspección, documentación interactiva, `/actuator` y errores verbosos. Un `heapdump` accesible invalida cualquier otro control.
+- **Un solo parser en la cadena**: alinear las versiones de HTTP y la normalización entre CDN, balanceador, gateway y servicio, o aceptar que hay que probar el smuggling en cada despliegue.
+- **TLS también en el tramo interno** entre gateway y servicio.
+- **Plano de gestión en red privada** (consolas de gateway, BaaS y bases de datos), con autenticación propia y nunca con las credenciales por defecto.
+- **Endurecimiento como código**: la configuración segura se verifica en CI, no se revisa a mano tras cada despliegue.
+
+Siguiente: [[09 - Improper Inventory Management (API9)|Improper Inventory Management]].
+
+## Fuentes
 
 - OWASP — [API8:2023 Security Misconfiguration](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
 - OWASP — [Secure Headers Project](https://owasp.org/www-project-secure-headers/)

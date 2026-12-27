@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El present perfect para conectar pasado y presente: experiencias, resultados y duración con for/since/just/yet, been vs gone y trampas de examen"
 Fecha de actualización: 2026-08-03

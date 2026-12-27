@@ -1,7 +1,7 @@
 ---
 tags:
   - Wi-Fi/WPA
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Pentesting/Enumeracion
 Descripción: "Identificar al fabricante correctamente con los tres registros del IEEE y atacar el keyspace acotado que genera su firmware en vez de un diccionario ciego"
 Fecha de actualización: 2026-08-04

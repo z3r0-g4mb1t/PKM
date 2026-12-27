@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "some vs any y los compuestos something/anywhere/nobody: afirmativa, negativa, preguntas y los ofrecimientos con some"
 Fecha de actualización: 2026-08-03

@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Deep-Learning
 Descripción: "Las Convolutional Neural Networks (CNN) están diseñadas para datos con estructura de rejilla, típicamente imágenes"
 Fecha de actualización: 2026-07-28

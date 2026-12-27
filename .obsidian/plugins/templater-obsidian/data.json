@@ -1,23 +1,31 @@
-{
-  "data_version": 2,
-  "command_timeout": 5,
-  "templates_folder": "02 - Recursos/Templates",
-  "templates_pairs": [],
-  "trigger_on_file_creation_mode": "folder",
-  "auto_jump_to_cursor": false,
-  "jump_to_cursor_after_file_name": false,
-  "shell_path": "",
-  "user_scripts_folder": "",
-  "folder_templates": [],
-  "file_templates": [],
-  "syntax_highlighting": true,
-  "syntax_highlighting_mobile": true,
-  "enabled_templates_hotkeys": [
-    "02 - Recursos/Templates/Template para proyectos.md"
-  ],
-  "startup_templates": [
-    "02 - Recursos/Templates/Template para proyectos.md"
-  ],
-  "intellisense_render": "1",
-  "ignore_folders_on_creation": []
+﻿{
+    "data_version":  2,
+    "command_timeout":  5,
+    "templates_folder":  "02 - Recursos/Templates",
+    "templates_pairs":  [
+
+                        ],
+    "trigger_on_file_creation_mode":  "folder",
+    "auto_jump_to_cursor":  false,
+    "jump_to_cursor_after_file_name":  false,
+    "shell_path":  "",
+    "user_scripts_folder":  "",
+    "folder_templates":  [
+
+                         ],
+    "file_templates":  [
+
+                       ],
+    "syntax_highlighting":  true,
+    "syntax_highlighting_mobile":  true,
+    "enabled_templates_hotkeys":  [
+                                      "02 - Recursos/Templates/Nota de conocimiento.md"
+                                  ],
+    "startup_templates":  [
+
+                          ],
+    "intellisense_render":  "1",
+    "ignore_folders_on_creation":  [
+
+                                   ]
 }

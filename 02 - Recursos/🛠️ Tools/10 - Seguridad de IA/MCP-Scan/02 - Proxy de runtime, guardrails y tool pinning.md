@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Post-Explotacion
   - Tipo/Defensa
 Descripción: "El modo proxy se interpone en el tráfico MCP en vivo para registrar invocaciones, aplicar guardrails y fijar hashes que detectan rug pulls"

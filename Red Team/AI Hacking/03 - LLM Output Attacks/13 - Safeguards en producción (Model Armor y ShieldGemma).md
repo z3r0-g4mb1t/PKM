@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "Dos guardrails concretos que el cliente probablemente ya tiene: contra qué están entrenados dice contra qué no protegen"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Generativa
 Descripción: "Un modelo de difusión aprende a generar destruyendo: añade ruido a los datos hasta convertirlos en ruido puro y entrena una red para revertir ese proceso paso a paso"
 Fecha de actualización: 2026-07-28

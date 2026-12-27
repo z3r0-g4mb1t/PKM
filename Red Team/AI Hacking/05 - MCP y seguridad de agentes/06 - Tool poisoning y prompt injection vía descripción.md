@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "La descripción de una herramienta MCP entra directa en el prompt, así que un servidor malicioso inyecta instrucciones que el LLM obedece sin que el usuario las vea"

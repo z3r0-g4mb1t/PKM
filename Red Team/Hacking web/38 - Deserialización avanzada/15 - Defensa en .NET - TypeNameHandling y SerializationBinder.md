@@ -3,7 +3,7 @@ tags:
   - Web/Red-Team
   - Deserializacion
   - Tipo/Defensa
-Descripción: "Cómo se mitiga la deserialización en .NET sin un filtro universal tipo JEP 290: TypeNameHandling.None, SerializationBinder, abandono de BinaryFormatter y endurecimiento de ViewState"
+Descripción: "Mitigar deserialización en .NET sin un filtro universal: TypeNameHandling.None, SerializationBinder, abandonar BinaryFormatter y endurecer ViewState"
 Fecha de actualización: 2026-12-03
 Nota previa: "[[14 - ysoserial.net por dentro]]"
 Nota siguiente: "[[16 - Detección y evasión en deserialización de lenguajes compilados]]"

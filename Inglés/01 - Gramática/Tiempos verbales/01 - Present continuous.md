@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "El present continuous para acciones en curso, situaciones temporales y planes futuros, con la regla de los stative verbs y sus excepciones"
 Fecha de actualización: 2026-08-03

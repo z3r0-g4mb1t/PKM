@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/Fundamentos
   - Tipos
 Descripción: "Un puntero guarda la dirección de memoria donde vive un valor, en lugar del valor en sí"

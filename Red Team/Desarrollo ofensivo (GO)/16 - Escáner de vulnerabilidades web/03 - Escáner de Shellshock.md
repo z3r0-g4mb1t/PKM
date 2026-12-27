@@ -1,9 +1,8 @@
 ---
 tags:
-  - Go
   - Go/Web
   - Shellshock
-Descripción: "Shellshock (CVE-2014-6271): los scripts CGI vuelcan las cabeceras HTTP como variables de entorno para bash, y una cabecera con una definición de función maliciosa () { :;}…"
+Descripción: "Detectar Shellshock (CVE-2014-6271): los CGI vuelcan cabeceras HTTP a variables de entorno de bash y una definición de función maliciosa ejecuta comandos"
 Fecha de actualización: 2026-07-26
 Nota previa: "[[02 - Escáner de XSS reflejado]]"
 Nota siguiente: 

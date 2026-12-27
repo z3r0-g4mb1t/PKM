@@ -1,6 +1,5 @@
 ---
 tags:
-  - IA
   - IA/Deep-Learning
   - IA/LLM
 Descripción: "El transformer sustituye la recurrencia por un mecanismo de atención que relaciona directamente cada elemento de la secuencia con todos los demás, en paralelo"

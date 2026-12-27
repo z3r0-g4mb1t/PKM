@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Contraste present simple vs continuous: permanente/habitual frente a temporal/en curso, con el papel decisivo de los stative verbs"
 Fecha de actualización: 2026-08-03

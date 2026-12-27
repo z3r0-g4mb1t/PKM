@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Generativa
   - Pentesting/Enumeracion
 Descripción: "Las dos propiedades que condicionan el ataque: son cajas negras aunque se conozca el modelo, y dependen de datos que nadie controla del todo"

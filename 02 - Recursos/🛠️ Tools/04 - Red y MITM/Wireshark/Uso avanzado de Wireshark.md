@@ -55,7 +55,6 @@ Otra forma interesante de obtener datos del archivo `pcap` proviene de [[📂�
     - Si filtramos una conversación y la utilizamos `ftp-data`, podemos <mark style="background: #FFB8EBA6;">capturar cualquier cosa enviada durante la conversación</mark>. Podemos<mark style="background: #8000E1A6;"> reconstruir cualquier cosa transferida colocando los datos sin procesar nuevamente en un nuevo archivo</mark> y nombrándolos apropiadamente.
 ![Captura de Wireshark que muestra la transferencia de datos FTP entre las IP 172.16.146.2 y 172.16.146.1, incluida la recuperación de los archivos 'secrets.txt' y 'Shield-prototype-plans'.](03 - Archivos/Images/Wireshark/ftp-data.png)
 
----
 
 Dado que `FTP` utiliza `TCP` como mecanismo de transporte, podemos utilizar el `follow tcp stream` <mark style="background: #ADCCFFA6;">para agrupar cualquier conversación que deseemos explorar.</mark> Los pasos básicos para analizar datos `FTP` de un `pcap` son los siguientes:
 1. Identificar cualquier tráfico **FTP** **utilizando filtro de visualización** `ftp`.
@@ -63,7 +62,6 @@ Dado que `FTP` utiliza `TCP` como mecanismo de transporte, podemos utilizar el 
 3. Elegir un archivo y luego filtrar por `ftp-data`. **Seleccionar un paquete que corresponda con el archivo de interés y seguir el flujo TCP** que se correlaciona con él.
 4. Una vez hecho esto, cambiar "`Show and save data as`" a "`Raw`" y **guardar el contenido como el nombre del archivo original**.
 5. <mark style="background: #FF5582A6;">Validar la extracción</mark> comprobando el tipo de archivo.
----
 
 ## Cuando Wireshark no conoce el protocolo
 

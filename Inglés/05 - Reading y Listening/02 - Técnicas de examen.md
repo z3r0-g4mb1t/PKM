@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Examen
 Descripción: "Técnicas transversales para el día del examen: gestión del tiempo, hoja de respuestas, adivinar con criterio y control de los nervios"
 Fecha de actualización: 2026-08-03

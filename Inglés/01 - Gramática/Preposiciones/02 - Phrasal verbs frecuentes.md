@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Qué son los phrasal verbs, la diferencia entre separables e inseparables y una lista de los más frecuentes en el B1 con ejemplos"
 Fecha de actualización: 2026-08-03

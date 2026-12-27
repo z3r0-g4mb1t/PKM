@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico de familia, relaciones, etapas de la vida y personalidad, con los verbos y colocaciones clave del tema"
 Fecha de actualización: 2026-08-03

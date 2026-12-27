@@ -40,7 +40,7 @@ Distinguir `139` de `445` es lo primero al enumerar, porque indica la antigüeda
 Entender la secuencia explica dónde se ataca cada fase:
 
 1. **Negotiate** — cliente y servidor acuerdan el dialecto más alto común. Aquí se decide si habrá firma y cifrado.
-2. **Session Setup** — **autenticación**. Es el punto crítico: se usa **NTLM** o **Kerberos** (ver [[02 - NTLM por dentro]] y [[03 - Kerberos por dentro]]). Una *null session* es un Session Setup con usuario y contraseña vacíos.
+2. **Session Setup** — **autenticación**. Es el punto crítico: se usa **NTLM** o **Kerberos** (ver [[03 - NTLM por dentro]] y [[04 - Kerberos por dentro]]). Una *null session* es un Session Setup con usuario y contraseña vacíos.
 3. **Tree Connect** — el cliente se conecta a un **recurso compartido** concreto (`\\host\share`). "Tree" = el árbol de ese share.
 4. **Operaciones** — abrir/leer/escribir ficheros, listar directorios, o —vía `IPC$`— **llamar a funciones remotas** (MS-RPC).
 

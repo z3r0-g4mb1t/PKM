@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Pentesting/Explotacion
 Descripción: "El truco de Shokri: si no puedes observar la pertenencia en el modelo objetivo, fabrica modelos propios donde sí la conoces y entrena un clasificador que reconozca la firma"

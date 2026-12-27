@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/RAG
   - IA/Privacidad
   - Pentesting/Post-Explotacion

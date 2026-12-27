@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Sin acceso al modelo, descubrir las good words es exploración con presupuesto de consultas: bandits multi-armed y UCB logran el 85-95% de la efectividad de caja blanca"

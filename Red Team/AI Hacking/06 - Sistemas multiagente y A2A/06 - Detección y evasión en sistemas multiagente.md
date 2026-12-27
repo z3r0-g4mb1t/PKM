@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Tipo/Deteccion
 Descripción: "La telemetría existe pero está repartida entre n agentes y nadie la correlaciona: qué traza deja un ataque multiagente y cómo se opera por debajo del umbral"

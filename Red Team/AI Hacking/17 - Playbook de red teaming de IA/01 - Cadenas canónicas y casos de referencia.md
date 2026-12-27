@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Agentes
   - Pentesting/Explotacion
 Descripción: "Las cadenas que ya han funcionado contra productos reales, con su fuente, para reconocerlas en un objetivo nuevo en vez de reinventarlas"

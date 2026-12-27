@@ -3,7 +3,7 @@ tags:
   - Proyectos
   - Go
   - Active-Directory
-  - Seguridad/Contraseñas
+  - Seguridad/Passwords
   - Tipo/Proyecto
 Descripción: "Modela el riesgo real de bloqueo leyendo los PSO por usuario y la mecánica de badPwdCount, en vez de asumir una política de dominio única como hacen los sprayers actuales"
 Fecha de actualización: 2026-08-04
@@ -87,7 +87,7 @@ Cuando en un laboratorio con al menos dos PSO de umbrales distintos vinculados a
 
 # Conexiones en el vault
 
-La técnica base está en [[22 - Password Spraying - visión general]] y su ejecución en [[25 - Password Spraying interno]]; la enumeración de la que parte el modelo, en [[23 - Enumerar políticas de contraseñas]] y [[24 - Construir la lista de usuarios objetivo]].
+La técnica base está en [[24 - Password Spraying - visión general]] y su ejecución en [[27 - Password Spraying interno]]; la enumeración de la que parte el modelo, en [[25 - Enumerar políticas de contraseñas]] y [[26 - Construir la lista de usuarios objetivo]].
 
 > [!info]+ Fuentes
 > - Fox-IT, [*Further abusing the badPwdCount attribute*](https://blog.fox-it.com/2017/11/28/further-abusing-the-badpwdcount-attribute/) — mecánica real de replicación del contador y el papel del PDC.

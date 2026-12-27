@@ -4,7 +4,7 @@ formulas:
     if(file.folder.startsWith("02 - Recursos/🛠️ Tools"), "1 · Herramientas",
       if(file.folder.startsWith("02 - Recursos/Biblioteca"), "2 · Biblioteca",
         if(file.folder.startsWith("02 - Recursos/Lenguajes"), "3 · Lenguajes",
-          if(file.folder.startsWith("02 - Recursos/Decisiones"), "4 · Decisiones estructurales",
+          if(file.folder.startsWith("02 - Recursos/Decisiones estructurales"), "4 · Decisiones estructurales",
             if(file.folder.startsWith("02 - Recursos/Templates"), "5 · Plantillas", "· Otros")))))
 properties:
   formula.índice:

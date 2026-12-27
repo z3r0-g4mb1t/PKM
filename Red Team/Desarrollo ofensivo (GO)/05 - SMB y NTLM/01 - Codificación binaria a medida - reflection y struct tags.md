@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/SMB
   - Encoding
 Descripción: "La técnica más reutilizable del capítulo: codificar y decodificar un protocolo binario a medida en Go"

@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Adversarial
   - Pentesting/Explotacion
 Descripción: "Un trojan —o backdoor— esconde lógica maliciosa dentro de un modelo por lo demás perfectamente funcional"

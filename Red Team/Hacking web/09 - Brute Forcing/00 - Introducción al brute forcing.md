@@ -10,27 +10,26 @@ Nota previa:
 Nota siguiente: "[[01 - Tipos de ataque - diccionario, híbrido y máscara]]"
 Area: "[[Brute Forcing.base|Brute Forcing]]"
 ---
-
-<mark style="background: #ADCCFFA6;">El `brute forcing` es probar credenciales o claves de forma sistemática hasta dar con la correcta.</mark> Es la última herramienta del cinturón: ruidosa, lenta y dependiente de la fuerza de la contraseña objetivo. Pero cuando el resto de vías falla —no hay vulnerabilidad conocida, el phishing no entra, no hay reutilización de credenciales evidente— sigue siendo el camino que abre la puerta. Esta nota fija el marco conceptual; las siguientes lo ejecutan con `Hydra`, `Medusa` y wordlists.
+<mark style="background: #ADCCFFA6;">El `brute forcing` es probar credenciales o claves de forma sistemática hasta dar con la correcta.</mark> Es la última herramienta del cinturón: <mark style="background: #FFB8EBA6;">ruidosa, lenta y dependiente de la fuerza de la contraseña objetivo</mark>. Pero cuando el resto de vías falla —no hay vulnerabilidad conocida, el phishing no entra, no hay reutilización de credenciales evidente— sigue siendo el camino que abre la puerta. Esta nota fija el marco conceptual; las siguientes lo ejecutan con `Hydra`, `Medusa` y wordlists.
 
 # Online vs. offline: la distinción que lo cambia todo
 
 HTB mezcla en una sola tabla técnicas que viven en mundos opuestos. La primera pregunta ante cualquier escenario de fuerza bruta es **dónde** se prueba la credencial:
 
-| | `Online` | `Offline` |
-| - | - | - |
-| Contra qué | Un servicio vivo (login web, SSH, RDP, API) | Un hash que ya has capturado |
-| Velocidad | Decenas–miles de intentos/seg, limitada por red y servidor | Miles de millones/seg, limitada solo por hardware y algoritmo |
-| Lo frena | Rate limiting, lockout, CAPTCHA, MFA, WAF | La dureza del hash (`bcrypt`/`argon2` vs `MD5`/`NTLM`) |
-| Herramientas | `Hydra`, `Medusa`, `ffuf`, `patator` | `hashcat`, `John the Ripper` |
-| Ruido | Altísimo: cada intento es una petición logueada | Cero: ocurre en tu máquina |
+|                | `Online`                                                                                    | `Offline`                                                              |
+| -------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| *Contra qué*   | Un servicio vivo (login web, SSH, RDP, API)                                                 | Un hash que ya has capturado                                           |
+| *Velocidad*    | Decenas–miles de intentos/seg, limitada por red y servidor                                  | Miles de millones/seg, limitada solo por hardware y algoritmo          |
+| *Lo frena*     | Rate limiting, lockout, CAPTCHA, MFA, WAF                                                   | La dureza del hash (`bcrypt`/`argon2` vs `MD5`/`NTLM`)                 |
+| *Herramientas* | `Hydra`, `Medusa`, `ffuf`, `patator`                                                        | `hashcat`, `John the Ripper`                                           |
+| *Ruido*        | <mark style="background: #FF5582A6;">Altísimo</mark>: cada intento es una petición logueada | <mark style="background: #FF5582A6;">Cero</mark>: ocurre en tu máquina |
 
-<mark style="background: #8000E1A6;">Este módulo trata el ataque `online` contra logins web.</mark> Es el más limitado de los dos: contra un único usuario, las defensas modernas (lockout tras N fallos, MFA) hacen que probar millones de contraseñas sea inviable. Por eso el atacante real no fuerza bruta "a lo bestia" un solo usuario, sino que <mark style="background: #FFB8EBA6;">juega con el ángulo: pocas contraseñas contra muchos usuarios (`password spraying`), o credenciales filtradas reutilizadas (`credential stuffing`)</mark>. El crackeo offline de hashes pertenece a post-explotación y se cubre con [[00 - Introducción a Hashcat|hashcat]] aparte.
+Este módulo <mark style="background: #FF5582A6;">trata el ataque `online` contra logins web</mark>.Es el más limitado de los dos: contra un único usuario, las defensas modernas (lockout tras N fallos, MFA) hacen que probar millones de contraseñas sea inviable. Por eso el atacante real no fuerza bruta "a lo bestia" un solo usuario, sino que <mark style="background: #FFB8EBA6;">juega con el ángulo: pocas contraseñas contra muchos usuarios (`password spraying`), o credenciales filtradas reutilizadas (`credential stuffing`)</mark>. El crackeo offline de hashes pertenece a post-explotación y se cubre con [[00 - Introducción a Hashcat|hashcat]] aparte.
 
 # Taxonomía de ataques
 ![[taxonomia_brute_force.png]]
 
-| Método                | En qué consiste                                                                                                                                                                                                 | Cuándo usarlo                                               |
+| **Método**                | **En qué consiste**                                                                                                                                                                                                 | **Cuándo usarlo**                                               |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `Simple brute force`  | Recorre todo el espacio de un charset y longitud dados                                                                                                                                                          | No hay info previa y sobran recursos (casi siempre offline) |
 | `Dictionary attack`   | Prueba una lista precompilada ([RockYou](https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/rockyou-75.txt), [SecLists](https://github.com/danielmiessler/SecLists/tree/master)) | Se sospecha una contraseña común o débil — el caso base     |
@@ -66,14 +65,14 @@ La guía vigente **NIST SP 800-63B Rev. 4** rompió con el dogma clásico de "co
 - **Sin expiración periódica** salvo evidencia de compromiso.
 - Cribado contra listas de contraseñas filtradas (`Have I Been Pwned`) y MFA recomendado.
 
-<mark style="background: #8000E1A6;">Esto reconfigura el objetivo del atacante</mark>: si la organización aplica NIST, las contraseñas serán largas pero **memorizables** (passphrases) y, sobre todo, los controles de cribado y MFA pesan más que la longitud. La superficie real pasa de "adivinar la contraseña" a "esquivar el rate limiting" ([[07 - Defensas anti-fuerza-bruta]]) sin [[08 - Detección y evasión del brute forcing|disparar la detección]], encontrar cuentas sin MFA, o explotar lógica rota en el reset de contraseña. Donde NIST **no** se aplica —paneles internos, IoT, apps legacy— la fuerza bruta clásica sigue muy viva.
+<mark style="background: #FFB8EBA6;">Esto reconfigura el objetivo del atacante</mark>: si la organización aplica *NIST*, las contraseñas serán largas pero **memorizables** (*passphrases*) y, sobre todo, los controles de cribado y MFA pesan más que la longitud. La superficie real pasa de "adivinar la contraseña" a "esquivar el rate limiting" ([[07 - Defensas anti-fuerza-bruta]]) sin [[08 - Detección y evasión del brute forcing|disparar la detección]], encontrar cuentas sin MFA, o explotar lógica rota en el reset de contraseña. Donde NIST **no** se aplica —paneles internos, IoT, apps legacy— la fuerza bruta clásica sigue muy viva.
 
 # Cuándo recurrir a la fuerza bruta en un engagement
 
-No es la primera carta. Tiene sentido cuando:
+<mark style="background: #FF5582A6;">No es la primera carta</mark>. Tiene sentido cuando:
 
 - <mark style="background: #FFB8EBA6;">Se han agotado otras vías</mark> (no hay CVE, ni reutilización obvia, ni misconfiguración).
-- La política de contraseñas es laxa o inexistente — paneles administrativos, dispositivos de red, servicios internos.
+- La <mark style="background: #ADCCFFA6;">política de contraseñas es laxa o inexistente</mark> — paneles administrativos, dispositivos de red, servicios internos.
 - Hay un objetivo concreto: una cuenta privilegiada, un endpoint de API, un panel olvidado.
 - Antes de tocar la contraseña, hay un username que enumerar ([[01 - Enumeración de usuarios]]): conocer el usuario es la mitad del trabajo, y las credenciales por defecto ([[06 - Credenciales por defecto]]) muchas veces lo resuelven sin forzar nada.
 

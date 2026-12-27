@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/LLM
   - Tipo/Defensa
 Descripción: "Las únicas defensas con datos que respalden una reducción seria del riesgo: las que operan sobre los pesos del modelo o sobre la arquitectura del sistema"

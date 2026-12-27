@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - Pentesting/Explotacion
   - Pentesting/Enumeracion
 Descripción: "Casi nunca se ataca el modelo: se ataca el software que lo rodea, un stack de MLOps joven, escrito para redes de confianza y con CVEs explotables sin autenticación"

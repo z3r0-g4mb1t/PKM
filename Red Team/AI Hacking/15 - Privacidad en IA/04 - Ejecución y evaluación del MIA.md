@@ -1,7 +1,6 @@
 ---
 tags:
   - IA/Red-Team
-  - IA
   - IA/Privacidad
   - Pentesting/Explotacion
 Descripción: "El 69% de acierto que reporta HTB no es un 19% de ventaja: con un desbalance 2:1 la línea base trivial ya acierta el 66,7%, y la ventaja real es de 5 puntos"

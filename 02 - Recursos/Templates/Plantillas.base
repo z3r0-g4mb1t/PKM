@@ -1,0 +1,23 @@
+formulas:
+  plantilla: 'file.name.replace(".md", "")'
+properties:
+  formula.plantilla:
+    displayName: Plantilla
+views:
+  - type: table
+    name: Plantillas
+    filters:
+      and:
+        - file.inFolder("02 - Recursos/Templates")
+        - file.ext == "md"
+    order:
+      - file.name
+      - file.tags
+      - Fecha de actualización
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 380
+      file.tags: 300
+      note.Fecha de actualización: 150

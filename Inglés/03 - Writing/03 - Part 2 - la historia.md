@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Writing
 Descripción: "Cómo escribir la historia de la Parte 2: continuar la frase dada, dominar los tiempos del pasado y los conectores de secuencia, con modelo"
 Fecha de actualización: 2026-08-03

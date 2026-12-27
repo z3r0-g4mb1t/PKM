@@ -5,7 +5,7 @@ tags:
   - EDR
   - Kernel
 Descripción: "El sensor que decide si consigues leer la memoria de lsass.exe, y por qué hoy la respuesta es no pedir el handle que espera"
-Fecha de actualización: 2026-11-20
+Fecha de actualización: 2026-12-26
 Nota previa: "[[09 - Manipulación de la imagen de proceso]]"
 Nota siguiente: "[[11 - Image-load y registro - KAPC injection]]"
 Area: "[[Callbacks de kernel.base|Callbacks de kernel]]"
@@ -95,13 +95,13 @@ Ataca el *timing*. En *«Fast and Furious: Outrunning Windows Kernel Notificatio
 
 El terreno se ha movido en la dirección contraria a estas dos técnicas:
 
-- **Defender bloquea el acceso a LSASS por defecto.** La regla ASR `9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2` (*Block credential stealing from the Windows local security authority subsystem*) pasó de *Not Configured* a **Block por defecto** en 2022. No es un object callback, es una capa aparte que deniega antes — y se enumera desde el endpoint ([[29 - Reglas ASR y hardening de Defender|nota 26]]).
-- **LSASS como PPL y Credential Guard.** Con `RunAsPPL` o Credential Guard activos, el problema ya no es la máscara: es que el proceso está en otro nivel de protección o las credenciales no están ahí ([[30 - Credential Guard, VBS y HVCI|nota 27]]).
+- **La regla ASR de LSASS deniega antes de que el object callback entre en juego.** `9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2` (*Block credential stealing from the Windows local security authority subsystem*) bloquea el **acceso a la memoria** de `lsass.exe`, no la ejecución de tu herramienta, y Microsoft la documenta como **redundante si `RunAsPPL` está activo** — por eso aparece desactivada en entornos que sí protegen LSASS. No es un object callback: es una capa aparte, y se enumera desde el endpoint ([[30 - Reglas ASR y hardening de Defender|nota 30]]).
+- **LSASS como PPL y Credential Guard.** Con `RunAsPPL` o Credential Guard activos, el problema ya no es la máscara: es que el proceso está en otro nivel de protección o las credenciales no están ahí ([[31 - Credential Guard, VBS y HVCI|nota 31]]).
 - **El tradecraft se movió a no pedir el handle que esperan.** Las tres premisas se esquivan mejor pidiendo una máscara **que al EDR no le parece peligrosa** y derivando la lectura a otro objeto:
   - **Fork / clonado** — `PROCESS_CREATE_PROCESS` + `NtCreateProcessEx` genera un clon de LSASS; el volcado se hace sobre el clon, no sobre el original.
   - **Snapshot** — `PssCaptureSnapshot` captura el espacio de direcciones con `PROCESS_QUERY_INFORMATION` + `PROCESS_VM_READ` sobre un objeto *snapshot* intermedio.
   - **`SilentProcessExit`** — se configura la clave de `Image File Execution Options` para que **`WerFault.exe`** (proceso de confianza, con derecho legítimo a tocar LSASS) genere el dump por ti.
   - `nanodump` ([fortra/nanodump](https://github.com/fortra/nanodump)) implementa estas variantes como BOF (`--fork`, `--snapshot`, `--duplicate`, `--silent-process-exit`, `--shtinkering`) y escribe el dump con firma inválida para que no lo reconozcan como minidump.
-- **Y la respuesta estratégica: no tocar LSASS.** [[31 - DCSync|DCSync]], [[26 - Kerberoasting|Kerberoasting]], [[10 - Ataque a Credential Manager y DPAPI|DPAPI]] o [[08 - Ataque a SAM, SYSTEM y SECURITY|SAM/SYSTEM]] consiguen material de credenciales **sin generar un solo evento de handle a `lsass.exe`**. Es un [[03 - Tipos de bypass y la cadena de evasión|bypass perceptual]] frente a uno lógico, y por eso envejece mejor.
+- **Y la respuesta estratégica: no tocar LSASS.** [[33 - DCSync|DCSync]], [[28 - Kerberoasting|Kerberoasting]], [[10 - Ataque a Credential Manager y DPAPI|DPAPI]] o [[08 - Ataque a SAM, SYSTEM y SECURITY|SAM/SYSTEM]] consiguen material de credenciales **sin generar un solo evento de handle a `lsass.exe`**. Es un [[03 - Tipos de bypass y la cadena de evasión|bypass perceptual]] frente a uno lógico, y por eso envejece mejor.
 
 Fuentes: Matt Hand, *Evading EDR* cap. 4 · [Microsoft — `ObRegisterCallbacks`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-obregistercallbacks) y [`OB_PRE_CREATE_HANDLE_INFORMATION`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/ns-wdm-_ob_pre_create_handle_information) · [Ciholas et al., *Fast and Furious* (DIMVA 2020)](https://eprints.lancs.ac.uk/144565/1/dimva20_paper37_accepted.pdf) · [Microsoft — Attack surface reduction rules reference](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference) · [fortra/nanodump](https://github.com/fortra/nanodump).

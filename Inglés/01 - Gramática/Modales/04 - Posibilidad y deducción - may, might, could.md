@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Gramatica
 Descripción: "Posibilidad presente y futura con may, might y could, y deducción lógica con must y can't, incluida la deducción sobre el pasado"
 Fecha de actualización: 2026-08-03

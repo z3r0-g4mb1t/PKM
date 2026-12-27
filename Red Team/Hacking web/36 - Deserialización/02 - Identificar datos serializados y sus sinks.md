@@ -54,6 +54,8 @@ Con el código delante, el reconocimiento es un `grep` por el nombre del `sink`.
 
 <mark style="background: #FFB86CA6;">El `sink` más peligroso es siempre el que no se parece a uno</mark>: el `phar://` de PHP (una operación de ficheros que deserializa), el `TypeNameHandling` de Json.NET (un parser de JSON que instancia clases arbitrarias), o el `readObject` escondido en una librería de terceros que se invoca al parsear un formato aparentemente inocuo.
 
+Y el escenario en el que el sink lo pone el **framework de comunicaciones**, no el código de la aplicación: un servicio SOAP sobre WCF configurado con `NetDataContractSerializer` deserializa antes de que corra una sola línea propia, con el tipo CLR viajando dentro del mensaje. Cómo se reconoce el binding y qué más trae ese stack, en [[06 - El SOAP vivo de 2026 - WCF, ASMX y la traducción a REST]].
+
 ## El detalle de cada lenguaje que cambia la explotación
 
 - **PHP** — `unserialize($x)` es un `sink`; `unserialize($x, ['allowed_classes' => false])` no lo es (desde 7.0). `json_decode` nunca es un `sink` porque no instancia clases del proyecto.

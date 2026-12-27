@@ -1,6 +1,5 @@
 ---
 tags:
-  - Go
   - Go/HTTP
   - WebSockets
 Descripción: "La variante en tiempo real del credential harvester: en vez de esperar al submit del formulario, capturas cada tecla según se pulsa"

@@ -1,6 +1,5 @@
 ---
 tags:
-  - Ingles
   - Ingles/Vocabulario
 Descripción: "Léxico del tiempo atmosférico, la naturaleza, los animales y el medio ambiente, con las colocaciones climáticas y ecológicas"
 Fecha de actualización: 2026-08-03
