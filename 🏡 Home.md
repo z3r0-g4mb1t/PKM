@@ -2173,6 +2173,10 @@ try {
   const langOf = (p) => {
     let arr = [];
     try { const raw = p.file.tags; arr = (raw && raw.array ? raw.array() : Array.from(raw || [])).map((t) => String(t).toLowerCase()); } catch (e) {}
+    // El tramo de hardware se comprueba PRIMERO: sus notas llevan además Go o
+    // Python, y el botón «Hardware» tiene que enseñarlos solo a ellos. Así los
+    // cuatro cubos son disjuntos y las cuentas de la cabecera suman.
+    if (arr.includes("#hardware")) return "hardware";
     if (arr.includes("#python")) return "python";
     if (arr.includes("#go")) return "go";
     return "otro";
@@ -2186,6 +2190,7 @@ try {
   const baseHref = "Red Team/Proyectos/Proyectos ofensivos.base";
   const nGo = proyectos.filter((p) => langOf(p) === "go").length;
   const nPy = proyectos.filter((p) => langOf(p) === "python").length;
+  const nHw = proyectos.filter((p) => langOf(p) === "hardware").length;
   const cuentaEstado = (k) => proyectos.filter((p) => claseEstado(p.Estado) === k).length;
   const porNivel = [1, 2, 3, 4, 5].map((d) => proyectos.filter((p) => Number(p.Dificultad) === d).length);
   const maxNivel = Math.max(1, ...porNivel);
@@ -2199,9 +2204,9 @@ try {
   const btn = cab.createEl("button", { cls: "pkm-fold-btn pkm-fold-btn--sec", attr: { type: "button", "aria-expanded": String(abierto), "aria-controls": UID + "-proj" } });
   btn.innerHTML = CHEVRON + '<span class="pkm-sh-t">Proyectos ofensivos</span>';
   cab.insertAdjacentHTML("beforeend",
-    `<span class="pkm-sh-i" role="img" tabindex="0" aria-label="${esc("El catálogo de proyectos de Red Team/Proyectos con Dificultad, de más simple a capstone. El histograma reparte los proyectos por dificultad (1 verde a 5 violeta). Plegado por defecto: es consulta, no algo de cada día. Los botones filtran por lenguaje.")}">${INFO}</span>`);
+    `<span class="pkm-sh-i" role="img" tabindex="0" aria-label="${esc("El catálogo de proyectos de Red Team/Proyectos con Dificultad, de más simple a capstone. El histograma reparte los proyectos por dificultad (1 verde a 5 violeta). Plegado por defecto: es consulta, no algo de cada día. Los botones filtran por lenguaje, y «Hardware» aísla el tramo de proyectos con placa — esas notas llevan además su lenguaje, pero cuentan como hardware para que los cuatro botones sean disjuntos.")}">${INFO}</span>`);
   cab.insertAdjacentHTML("beforeend",
-    `<span class="pkm-sh-n">${proyectos.length} proyectos · ${nGo} en Go · ${nPy} en Python · ` +
+    `<span class="pkm-sh-n">${proyectos.length} proyectos · ${nGo} en Go · ${nPy} en Python · ${nHw} de hardware · ` +
     `${cuentaEstado("idea")} en idea · ${cuentaEstado("curso")} en curso · ${cuentaEstado("hecho")} terminados</span>` +
     `<span class="pkm-proj-hist" aria-label="Proyectos por dificultad, de 1 a 5">${porNivel.map((n, i) =>
       `<i data-dif="${i + 1}" style="height:${Math.max(8, (n / maxNivel) * 100)}%" aria-label="Dificultad ${i + 1}: ${n}"></i>`).join("")}</span>` +
@@ -2244,8 +2249,12 @@ try {
       });
       sessionStorage.setItem("pkm-home:lang", f);
     };
-    [["all", "Todos", proyectos.length], ["go", "Go", nGo], ["python", "Python", nPy]].forEach(([f, etq, n]) => {
-      const b = barra.createEl("button", { cls: "pkm-langbtn", attr: { type: "button", "aria-label": `Mostrar ${f === "all" ? "todos los proyectos" : "los proyectos en " + etq} (${n})` } });
+    const rotuloFiltro = (f, etq) =>
+      f === "all" ? "todos los proyectos"
+      : f === "hardware" ? "solo los proyectos de hardware, los que necesitan una placa"
+      : "los proyectos en " + etq;
+    [["all", "Todos", proyectos.length], ["go", "Go", nGo], ["python", "Python", nPy], ["hardware", "Hardware", nHw]].forEach(([f, etq, n]) => {
+      const b = barra.createEl("button", { cls: "pkm-langbtn", attr: { type: "button", "aria-label": `Mostrar ${rotuloFiltro(f, etq)} (${n})` } });
       b.dataset.lang = f;
       b.insertAdjacentHTML("beforeend", `${esc(etq)}<span class="pkm-langbtn-n">${n}</span>`);
       b.addEventListener("click", () => aplicar(f));

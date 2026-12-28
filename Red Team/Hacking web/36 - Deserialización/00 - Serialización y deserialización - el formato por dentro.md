@@ -9,7 +9,6 @@ Nota previa: ""
 Nota siguiente: "[[01 - Deserialización insegura - de dato a ejecución de código]]"
 Area: "[[Deserialización.base|Deserialización]]"
 ---
-
 <mark style="background: #ADCCFFA6;">Serializar es convertir un objeto que vive en memoria en una secuencia de bytes que se puede guardar o transmitir; deserializar es reconstruir ese objeto a partir de los bytes</mark>. La operación existe porque la memoria de un proceso no es portable: un objeto PHP es un conjunto de punteros, tablas hash y referencias a clases que solo tienen sentido dentro de ese intérprete, en esa ejecución. Para que el objeto sobreviva a un `redirect`, viaje en una cookie o se guarde en Redis hay que aplanarlo.
 
 La asimetría entre las dos mitades es la raíz de todo el tema, y conviene fijarla antes de ver un solo `payload`:
@@ -23,15 +22,15 @@ Por eso el bug no se arregla validando la entrada. Cuando el dato llega al deser
 
 No es un detalle de implementación exótico. Es infraestructura cotidiana:
 
-| Uso | Ejemplo concreto |
-| --- | --- |
-| Sesiones | El `session handler` de PHP serializa `$_SESSION` en disco o en Redis |
-| Cookies y tokens | Cookie de autenticación que lleva el objeto `Session` dentro |
-| Caché | Objetos de dominio guardados en Memcached o Redis |
-| Colas de trabajo | Jobs de Laravel, Celery o Sidekiq que viajan como objetos serializados |
-| Import/export | Funciones de «exportar configuración» o «guardar partida» |
-| RPC e IPC | Java RMI, .NET Remoting, protocolos binarios propietarios |
-| Modelos de ML | Checkpoints de PyTorch y `joblib`, que son `pickle` por dentro (ver [[11 - Pickle y la deserialización insegura de modelos]]) |
+| **Uso**          | **Ejemplo concreto**                                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| *Sesiones*         | El `session handler` de PHP serializa `$_SESSION` en disco o en Redis                                                         |
+| *Cookies y tokens* | Cookie de autenticación que lleva el objeto `Session` dentro                                                                  |
+| *Caché*            | Objetos de dominio guardados en Memcached o Redis                                                                             |
+| *Colas de trabajo* | Jobs de Laravel, Celery o Sidekiq que viajan como objetos serializados                                                        |
+| *Import/export*    | Funciones de «exportar configuración» o «guardar partida»                                                                     |
+| *RPC e IPC*        | Java RMI, .NET Remoting, protocolos binarios propietarios                                                                     |
+| *Modelos de ML*    | Checkpoints de PyTorch y `joblib`, que son `pickle` por dentro (ver [[11 - Pickle y la deserialización insegura de modelos]]) |
 
 <mark style="background: #FFB8EBA6;">Las funciones de importar/exportar y las de «guardar progreso» son el candidato más rentable en una auditoría web</mark>: casi siempre están construidas sobre el serializador nativo, casi nunca tienen firma ni validación, y por diseño aceptan un blob opaco que el usuario sube.
 
@@ -49,18 +48,18 @@ a:3:{i:0;s:3:"HTB";i:1;i:123;i:2;d:7.77;}
 
 La gramática son pares `tipo:valor` separados por `;`:
 
-| Marca | Tipo | Forma |
-| --- | --- | --- |
-| `N` | `null` | `N;` |
-| `b` | booleano | `b:1;` |
-| `i` | entero | `i:123;` |
-| `d` | `double` | `d:7.77;` |
-| `s` | cadena | `s:<longitud>:"<contenido>";` |
-| `a` | array | `a:<nº elementos>:{<clave><valor>...}` |
-| `O` | objeto | `O:<longitud>:"<Clase>":<nº props>:{<nombre><valor>...}` |
-| `C` | objeto con `Serializable` | `C:<len>:"<Clase>":<len datos>:{<datos>}` |
-| `E` | caso de `enum` (PHP 8.1+) | `E:<len>:"Clase:CASO";` |
-| `R` / `r` | referencia | `R:<nº>;` |
+| **Marca**     | **Tipo**                      | **Forma**                                                    |
+| --------- | ------------------------- | -------------------------------------------------------- |
+| `N`       | `null`                    | `N;`                                                     |
+| `b`       | booleano                  | `b:1;`                                                   |
+| `i`       | entero                    | `i:123;`                                                 |
+| `d`       | `double`                  | `d:7.77;`                                                |
+| `s`       | cadena                    | `s:<longitud>:"<contenido>";`                            |
+| `a`       | array                     | `a:<nº elementos>:{<clave><valor>...}`                   |
+| `O`       | objeto                    | `O:<longitud>:"<Clase>":<nº props>:{<nombre><valor>...}` |
+| `C`       | objeto con `Serializable` | `C:<len>:"<Clase>":<len datos>:{<datos>}`                |
+| `E`       | caso de `enum` (PHP 8.1+) | `E:<len>:"Clase:CASO";`                                  |
+| `R` / `r` | referencia                | `R:<nº>;`                                                |
 
 Leído sobre el ejemplo anterior:
 
@@ -89,11 +88,11 @@ La lectura ingenua es que la propiedad se llama `App\Helpers\UserSettingsName`. 
 
 <mark style="background: #ADCCFFA6;">PHP codifica la visibilidad de las propiedades en el propio nombre serializado, intercalando bytes `NUL` (`\x00`) que no se imprimen</mark>:
 
-| Visibilidad | Nombre serializado | Longitud |
-| --- | --- | --- |
-| `public` | `Name` | 4 |
-| `protected` | `\0*\0Name` | 1 + 1 + 1 + 4 = 7 |
-| `private` | `\0App\Helpers\UserSettings\0Name` | 1 + 24 + 1 + 4 = **30** |
+| **Visibilidad** | **Nombre serializado**                 | **Longitud**                |
+| ----------- | ---------------------------------- | ----------------------- |
+| `public`    | `Name`                             | 4                       |
+| `protected` | `\0*\0Name`                        | 1 + 1 + 1 + 4 = 7       |
+| `private`   | `\0App\Helpers\UserSettings\0Name` | 1 + 24 + 1 + 4 = **30** |
 
 Los 30 bytes cuadran exactamente. Lo mismo con el resto: `Email` → 1+24+1+5 = 31, `Password` → 34, `ProfilePic` → 36, que es lo que muestra la salida real.
 
@@ -104,14 +103,14 @@ Esto tiene dos consecuencias prácticas:
 
 # Otros lenguajes, el mismo problema
 
-| Lenguaje | Mecanismo nativo | Formato | Legible |
-| --- | --- | --- | --- |
-| PHP | `serialize` / `unserialize` | Texto delimitado | Sí |
-| Python | `pickle` | `bytecode` de una máquina de pila | No, pero se desensambla |
-| Java | `ObjectOutputStream` / `readObject` | Binario con cabecera `AC ED 00 05` | No |
-| .NET | `BinaryFormatter` (eliminado en versiones modernas) | Binario | No |
-| Ruby | `Marshal.dump` / `Marshal.load` | Binario con cabecera `04 08` | No |
-| Multiplataforma | YAML, XML con tipos, JSON «enriquecido» | Texto | Sí |
+| **Lenguaje**          | **Mecanismo nativo**                                    | **Formato**                            | **Legible**                 |
+| ----------------- | --------------------------------------------------- | ---------------------------------- | ----------------------- |
+| *PHP*             | `serialize` / `unserialize`                         | Texto delimitado                   | Sí                      |
+| *Python*          | `pickle`                                            | `bytecode` de una máquina de pila  | No, pero se desensambla |
+| *Java*            | `ObjectOutputStream` / `readObject`                 | Binario con cabecera `AC ED 00 05` | No                      |
+| *.NET*            | `BinaryFormatter` (eliminado en versiones modernas) | Binario                            | No                      |
+| *Ruby*            | `Marshal.dump` / `Marshal.load`                     | Binario con cabecera `04 08`       | No                      |
+| *Multiplataforma* | YAML, XML con tipos, JSON «enriquecido»             | Texto                              | Sí                      |
 
 Que un formato sea legible **no lo hace más seguro**, y que sea binario no lo hace más difícil de explotar: `pickle` es ilegible a simple vista y a la vez el caso más trivial de convertir en ejecución de código, porque su formato *es* un lenguaje de programación (ver [[08 - Python - pickle y su máquina virtual]]). La propiedad que importa no es el formato sino **si el deserializador instancia clases arbitrarias**.
 

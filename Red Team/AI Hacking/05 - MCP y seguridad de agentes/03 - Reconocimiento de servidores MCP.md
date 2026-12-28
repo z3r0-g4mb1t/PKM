@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "Antes de explotar un servidor MCP hay que inventariar qué expone: prompts, resources y tools, con sus parámetros y descripciones, que es donde vive toda la superficie"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2026-12-28
 Nota previa: "[[02 - FastMCP - servidor y cliente en la práctica]]"
 Nota siguiente: "[[04 - Inyecciones en servidores MCP]]"
 Area: "[[MCP.base|MCP]]"
@@ -97,3 +97,6 @@ Un servidor MCP remoto es también un **servicio de red HTTP**, y aplica el reco
 > <mark style="background: #FF5582A6;">Un servidor MCP que responde a `tools/list` sin autenticación desde una red no confiable ya es reportable</mark>, antes de explotar nada. Significa que cualquiera puede enumerar sus capacidades y llamarlas directamente, saltándose por completo la supuesta protección del LLM. Es el equivalente MCP de una API interna expuesta sin auth, y es sorprendentemente común porque el desarrollador asume que "solo el cliente LLM se conecta aquí".
 
 Con el inventario en la mano y sabiendo qué sugiere cada elemento, se pasa a la explotación: [[04 - Inyecciones en servidores MCP]].
+
+> [!example]+ Proyecto del catálogo
+> El [[08 - Escáner de seguridad de servidores MCP]] convierte este reconocimiento en auditoría determinista y offline contra la spec vigente, con *pinning* de baseline para detectar el rug-pull entre ejecuciones.

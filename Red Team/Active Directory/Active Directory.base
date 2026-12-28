@@ -20,5 +20,5 @@ views:
       - property: file.folder
         direction: ASC
     columnSize:
-      formula.sub-tema: 320
+      formula.sub-tema: 600
       file.folder: 420

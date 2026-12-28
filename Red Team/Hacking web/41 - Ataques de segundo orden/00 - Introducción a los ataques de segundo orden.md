@@ -5,7 +5,7 @@ tags:
   - Modern-Exploitation
   - Tipo/Introduccion
 Descripción: "Una vulnerabilidad de segundo orden ocurre cuando el input malicioso no dispara el fallo en el punto de entrada, sino después, cuando la app lo almacena y lo procesa en otro sitio"
-Fecha de actualización: 2026-07-15
+Fecha de actualización: 2026-12-28
 Nota previa: ""
 Nota siguiente: "[[01 - Second-Order IDOR (whitebox)]]"
 Area: "[[Ataques de segundo orden.base|Ataques de segundo orden]]"
@@ -61,3 +61,6 @@ Empezamos con el caso más didáctico: el [[01 - Second-Order IDOR (whitebox)|Se
 - PortSwigger — [Second-order / stored vulnerabilities](https://portswigger.net/web-security)
 - HTB Academy — *Advanced SQL Injections* (segundo orden SQLi) y *Web Attacks* (IDOR)
 - HTB Academy — *Modern Web Exploitation Techniques* (base, 2023)
+
+> [!example]+ Proyecto del catálogo
+> Lo difícil del segundo orden no es explotarlo, es encontrarlo: el [[03 - Rastreador de flujo de datos de caja negra]] siembra marcadores únicos en cada entrada y los rastrea por toda la superficie de salida — informes, correos, exports, otras cuentas.

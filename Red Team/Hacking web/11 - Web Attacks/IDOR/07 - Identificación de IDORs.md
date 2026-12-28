@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - IDOR
 Descripción: "El mapa de superficie donde se esconden hoy, el método del diff entre dos cuentas, y de dónde se cosechan los UUID que hacen reportable el hallazgo"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-28
 Nota previa: "[[06 - Introducción a IDOR]]"
 Nota siguiente: "[[08 - Enumeración masiva de IDOR]]"
 Area: "[[IDOR.base|IDOR]]"
@@ -117,6 +117,9 @@ data: { filename: CryptoJS.MD5('file_1.pdf').toString() }
 La forma profesional del diff entre cuentas es automatizarlo: **Autorize** y **Auth Analyzer** (extensiones de Burp) repiten cada petición que haces con la cookie de otro usuario y marcan si el control de acceso falló. Navegas una vez como administrador y la extensión comprueba, petición a petición, si el usuario raso puede hacer lo mismo. Detalle en [[13 - Herramientas para IDOR]].
 
 Localizada la referencia, toca convertirla en impacto: [[08 - Enumeración masiva de IDOR]].
+
+> [!example]+ Proyecto del catálogo
+> El [[21 - Diferenciador de autorización multi-identidad]] automatiza esta identificación sin necesitar un OpenAPI: conduce la aplicación bajo varias identidades a la vez, siembra y rastrea los IDs de objeto que cada una crea, y replaya cruzado.
 
 > [!info]+ Fuentes de referencia
 > - [PortSwigger — Finding and exploiting IDORs](https://portswigger.net/web-security/access-control/idor)

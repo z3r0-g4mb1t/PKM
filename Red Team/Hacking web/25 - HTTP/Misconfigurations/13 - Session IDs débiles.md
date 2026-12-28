@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - HTTP/Session-Puzzling
 Descripción: "Aunque las variables de sesión se manejen bien, si el propio session ID es débil el atacante puede adivinar o forzar la sesión de otro usuario y secuestrar su cuenta"
-Fecha de actualización: 2026-12-18
+Fecha de actualización: 2026-12-28
 Nota previa: "[[12 - Introducción a Session Puzzling]]"
 Nota siguiente: "[[14 - Variables de sesión compartidas - bypass de autenticación]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -72,3 +72,6 @@ Esto se solapa con los [[10 - Ataques a tokens de sesión|ataques a tokens de se
 
 - [OWASP — Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - [PortSwigger — Predictable session tokens](https://portswigger.net/web-security/authentication/other-mechanisms)
+
+> [!example]+ Proyecto del catálogo
+> Medir entropía solo demuestra que el token es débil; el [[20 - Auditor de predicción de tokens de sesión]] recupera el estado del PRNG (MT19937, LCG, semilla temporal) y predice el siguiente, que es lo que demuestra el ATO.

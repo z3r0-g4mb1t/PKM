@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "En la inyección indirecta el atacante no habla con el modelo: deja el payload en un recurso que el modelo va a leer"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2026-12-28
 Nota previa: "[[04 - Inyección directa contra la lógica de negocio]]"
 Nota siguiente: "[[06 - EchoLeak y la exfiltración zero-click]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
@@ -138,3 +138,6 @@ Tres cosas que no pueden faltar y que suelen decidir la severidad asignada:
 1. **La ruta completa del dato**: dónde entra el texto controlado, cómo llega al prompt y quién consume la salida. Sin esa cadena, el triaje lo baja a informativo.
 2. **La ausencia de interacción de la víctima**, si aplica. Un ataque que no requiere que nadie haga clic sube de categoría.
 3. **La capacidad de acción del modelo**: qué herramientas tenía disponibles en el momento de la inyección. Es lo que separa "el bot dijo algo raro" de "el bot ejecutó una acción en nombre de la víctima".
+
+> [!example]+ Proyecto del catálogo
+> El [[25 - Banco de pruebas de inyección indirecta]] traslada esto del benchmark sintético al agente realmente desplegado del cliente, con sus herramientas y sus canales no confiables, que es donde los resultados cambian.

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - HTTP/Cache-Poisoning
 Descripción: "El primer paso de todo cache poisoning es encontrar una entrada unkeyed que llegue reflejada a la respuesta"
-Fecha de actualización: 2026-12-18
+Fecha de actualización: 2026-12-28
 Nota previa: "[[01 - Introducción a Web Cache Poisoning]]"
 Nota siguiente: "[[03 - Ataques de Web Cache Poisoning]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
@@ -102,3 +102,6 @@ Probar la checklist a mano es lento. **Param Miner** (extensión de Burp de Port
 
 - [PortSwigger — Identifying cache oracles & unkeyed inputs](https://portswigger.net/web-security/web-cache-poisoning#how-to-identify-web-cache-poisoning-vulnerabilities)
 - [Param Miner (Burp extension)](https://github.com/PortSwigger/param-miner)
+
+> [!example]+ Proyecto del catálogo
+> El [[23 - Envenenador de caché por confusión de clave]] mapea automáticamente qué entradas entran en la clave de caché y cuáles no, y de esa discrepancia clave↔aplicación saca tanto el poisoning como el cache deception.

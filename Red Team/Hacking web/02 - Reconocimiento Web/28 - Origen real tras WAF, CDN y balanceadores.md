@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "Localizar la IP del servidor de origen detrás de un CDN o WAF y contar los backends de un balanceador para atacar la infraestructura real"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-28
 Nota previa: "[[27 - Evasión en recon y fuzzing]]"
 Nota siguiente: "[[29 - Recon de JavaScript]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -103,6 +103,9 @@ Además, tras blindar el origen hay que **rotar su IP**: si la antigua está en 
 > <mark style="background: #FF5582A6;">La IP del origen puede pertenecer a un *hosting* compartido o a un tercero</mark>, y atacarla directamente te saca del alcance autorizado — con las consecuencias legales del caso. Comprueba el `whois` y el ASN del candidato y contrástalo con el alcance del engagement o del programa **antes** de lanzar nada contra él.
 
 En OPSEC, ir al origen es un arma de doble filo: esquiva el registro del WAF, pero <mark style="background: #FFB8EBA6;">el propio servidor registra peticiones desde una IP externa con una cabecera `Host` que no cuadra con su tráfico normal</mark> —que siempre llega del CDN—. En un cliente con detección madura, eso es una anomalía trivial de alertar.
+
+> [!example]+ Proyecto del catálogo
+> Cuando no hay origen que alcanzar, queda el parseo: el [[29 - Diferenciador de parseo WAF ↔ aplicación]] fuzzea las discrepancias entre el WAF y la aplicación (Unicode best-fit, content-type, codificaciones) para derivar bypasses durables de ese despliegue concreto.
 
 > [!info]+ Fuentes
 > - [Uncovering CloudFlare — HackTricks](https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/uncovering-cloudflare.html)

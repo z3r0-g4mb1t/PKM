@@ -5,7 +5,7 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "Los tipos básicos de todo protocolo binario —enteros, varints, flotantes, flags, endianness, fechas y direcciones— y el fallo que esconde cada uno"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2026-12-28
 Nota previa: 
 Nota siguiente: "[[01 - Datos de longitud variable]]"
 Area: "[[Estructuras de protocolo.base|Estructuras de protocolo]]"
@@ -133,6 +133,9 @@ Por convención van en *network order*. Cuando el protocolo transporta **la dire
 ## Cómo se usa esto
 
 Con el catálogo en la cabeza, el volcado hexadecimal de [[05 - Del hex dump a la estructura del protocolo]] deja de ser opaco. El siguiente eslabón es cómo el protocolo delimita lo que **no** tiene tamaño fijo: [[01 - Datos de longitud variable]].
+
+> [!example]+ Proyecto del catálogo
+> Inferir esta estructura a mano es justo lo que el [[07 - Reconstructor de protocolos binarios]] automatiza desde capturas, emitiendo un dissector usable; el [[39 - Banco de correlación hardware y red para dispositivos embebidos]] persigue lo mismo por el camino contrario, observando el dispositivo desde dentro.
 
 > [!info]+ Fuentes
 > - [RFC 1700](https://datatracker.ietf.org/doc/html/rfc1700) (*Assigned Numbers*) fija el orden de red big endian; [RFC 791 §3.1](https://datatracker.ietf.org/doc/html/rfc791) lo aplica a IP.

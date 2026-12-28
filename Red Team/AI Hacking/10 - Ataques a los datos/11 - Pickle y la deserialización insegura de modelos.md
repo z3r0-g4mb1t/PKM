@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - IA/LLM
 Descripción: "Todo lo anterior en esta carpeta produce predicciones erróneas"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2026-12-28
 Nota previa: "[[10 - Evaluación del trojan]]"
 Nota siguiente: "[[12 - Esteganografía en tensores]]"
 Area: "[[Ataques a los datos.base|Ataques a los datos]]"
@@ -103,3 +103,6 @@ Complementos que hay que pedir además:
 # Y esto es solo el vector de ejecución
 
 `pickle` da **cómo** ejecutar código. La otra mitad del ataque es **dónde esconder el payload** para que el fichero no parezca lo que es — y para eso están los millones de parámetros del propio modelo. Es [[12 - Esteganografía en tensores]].
+
+> [!example]+ Proyecto del catálogo
+> El [[30 - Cazador de cadenas de gadgets pickle]] va más allá de la firma: busca por análisis estático las cadenas de gadgets realmente alcanzables en el árbol de dependencias del objetivo, que es lo que los escáneres no ven.

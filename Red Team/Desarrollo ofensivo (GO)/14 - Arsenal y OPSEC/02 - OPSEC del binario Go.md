@@ -4,7 +4,7 @@ tags:
   - Evasion
   - OPSEC
 Descripción: "El binario estático que hace a Go cómodo para tooling tiene una contrapartida: es grande y deja una huella muy reconocible"
-Fecha de actualización: 2026-07-25
+Fecha de actualización: 2026-12-28
 Nota previa: "[[01 - Herramientas del ecosistema Go ofensivo]]"
 Nota siguiente: ""
 Area: "[[Arsenal y OPSEC.base|Arsenal y OPSEC]]"
@@ -57,3 +57,6 @@ $ garble -literals -tiny build -o tool implant.go
 Con esto cierras el proyecto de Go ofensivo: de los fundamentos del lenguaje a un C2 completo, con las herramientas para construir, las que ya existen, y la conciencia de la huella que todo ello deja. El siguiente paso ya no es leer — es escribir tu propia tool para un problema que ninguna resuelve.
 
 Ese siguiente paso está catalogado: el tramo Go de [[Proyectos ofensivos.base|Proyectos ofensivos]] son diecisiete problemas sin herramienta que los resuelva, y el contrato de ingeniería que comparten —stack, arquitectura, huella y entregable de portfolio— vive en el [[35 - Estándar de ingeniería del catálogo Go]], que da por sentado lo que explica esta nota.
+
+> [!example]+ Proyecto del catálogo
+> El [[15 - Implante C2 con OPSEC medible]] aplica esta disciplina a un implante cuya característica diferenciadora es que **mide** su propia huella en vez de afirmar su OPSEC por fe; el [[40 - Drop box con plano de control fuera de banda]] es el chasis físico que lo transporta y lo administra sin pasar por la red víctima.

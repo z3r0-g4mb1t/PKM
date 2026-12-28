@@ -6,7 +6,7 @@ tags:
   - OAuth
   - Tipo/Defensa
 Descripción: "Más allá de los fallos en el flujo mismo, OAuth se rompe encadenado con otras vulnerabilidades"
-Fecha de actualización: 2026-06-23
+Fecha de actualización: 2026-12-28
 Nota previa: "[[09 - Protección CSRF deficiente en OAuth]]"
 Nota siguiente: "[[11 - Introducción a SAML]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -70,6 +70,9 @@ OAuth se audita sobre todo **a mano** con [[02 - Interceptación de peticiones|B
 | **Burp Suite** | Interceptar y manipular cada salto del flujo; el grueso del trabajo |
 | **EsPReSSO** ([repo](https://github.com/portswigger/espresso)) | Extensión de Burp para SSO (OAuth/OpenID/SAML): detecta y edita los mensajes del flujo |
 | **Burp Collaborator** / **interactsh** | Recibir el código/token desviado por `redirect_uri` |
+
+> [!example]+ Proyecto del catálogo
+> El [[26 - Modelador de máquina de estados OAuth-OIDC]] convierte este catálogo en un modelo: cada transición insegura —`redirect_uri` laxo, `state` o `nonce` ausente, downgrade de PKCE, device code, mix-up— se prueba como arista de la máquina de estados real.
 
 > [!info]+ Fuentes
 > - [PortSwigger — OAuth additional vulnerabilities](https://portswigger.net/web-security/oauth)

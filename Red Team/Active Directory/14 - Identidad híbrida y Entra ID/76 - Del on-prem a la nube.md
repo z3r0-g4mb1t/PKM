@@ -4,7 +4,7 @@ tags:
   - Entra-ID
   - Pentesting/Post-Explotacion
 Descripción: "Ya eres DA y quieres el tenant: silver ticket de Seamless SSO con AZUREADSSOACC$, abuso de la cuenta de sync y el salto a un usuario Global Admin sincronizado"
-Fecha de actualización: 2026-11-23
+Fecha de actualización: 2026-12-28
 Nota previa: "[[75 - Entra Connect y la sincronización de identidades]]"
 Nota siguiente: "[[77 - El Primary Refresh Token]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
@@ -47,3 +47,6 @@ Si hay AD FS, el **Golden SAML** de [[75 - Entra Connect y la sincronización de
 > El *sign-in* resultante aparece en los logs de Entra, pero con señales sutiles que lo delatan: un inicio de sesión desde una IP/dispositivo que no cuadra, o un token de Seamless SSO para un usuario que no debería. La rotación de `AZUREADSSOACC$` (equiparable a rotar krbtgt) y tratar la cuenta de sync como privilegiada son las defensas. La telemetría híbrida está en [[79 - Detección y OPSEC en identidad híbrida]].
 >
 > Fuentes: [AADInternals — Kerberos/Seamless SSO](https://aadinternals.com/post/on-prem_admin/), [Horizon3 — On-prem misconfig to Entra tenant compromise](https://horizon3.ai/attack-research/n0-attack-paths/on-prem-misconfigurations-lead-to-entra-tenant-compromise/), [dirkjanm — Azure AD connect for red teamers](https://dirkjanm.io/).
+
+> [!example]+ Proyecto del catálogo
+> El [[31 - Inferencia de Conditional Access en Entra ID]] reconstruye desde fuera qué políticas protegen el tenant, usando los códigos AADSTS como oráculo y sin credenciales de administrador.

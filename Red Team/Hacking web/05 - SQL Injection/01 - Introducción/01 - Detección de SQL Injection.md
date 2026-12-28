@@ -5,7 +5,7 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Deteccion
 Descripción: "Metodología de descubrimiento: dónde buscar el sink, cómo determinar el contexto de inyección y cómo distinguir una señal real del ruido del WAF"
-Fecha de actualización: 2026-12-10
+Fecha de actualización: 2026-12-28
 Nota previa: "[[00 - Introducción a SQL Injection]]"
 Nota siguiente: "[[02 - Subvertir la lógica de consulta]]"
 Area: "[[SQL Injection.base|SQL Injection]]"
@@ -172,6 +172,9 @@ Con un punto de inyección confirmado y el contexto claro, el primer uso prácti
 
 > [!important]+ SQLi en APIs y web services
 > Las APIs sufren [[SQLi Blind.base|SQLi]] igual que un formulario; cambia el **envoltorio** (JSON, XML, SOAP), no el *sink*. Ventaja para el atacante: el **WSDL/OpenAPI** entrega los nombres y tipos de parámetro exactos a atacar, y los errores de API (un `<soap:Fault>` verboso, un *stack trace* JSON) suelen filtrar más que una web. Caso real: [SQLi en un WSDL del DoD (HackerOne #390359)](https://hackerone.com/reports/390359). Fuzzea **todo** parámetro identificado, incluso los que no parecen tocar la base de datos. Detalle en [[12 - SQLi en APIs, JSON y GraphQL]].
+
+> [!example]+ Proyecto del catálogo
+> El [[16 - Explotador unificado de inyección SQL y NoSQL]] hace esta detección sobre toda la superficie HTTP a la vez y fingerprintea el datastore de cada sink antes de decidir si lo que toca es SQL o NoSQL.
 
 > [!info]+ Fuentes
 > - [sqlmap — Usage wiki](https://github.com/sqlmapproject/sqlmap/wiki/Usage) (semántica exacta de `--level` por cabecera y de `--risk`) y `lib/controller/checks.py` del repo, donde `if boundary.level > conf.level: continue` y `if test.risk > conf.risk` confirman el filtrado de boundaries y payloads

@@ -5,7 +5,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
 Descripción: "Qué telemetría deja cada ataque AD (MDI, EDR, eventos de Windows) y cómo reducir la huella: la contraparte de detección de toda el área"
-Fecha de actualización: 2026-11-23
+Fecha de actualización: 2026-12-28
 Nota previa: "[[65 - Auditoría avanzada en AD]]"
 Nota siguiente: "[[67 - Arsenal de herramientas AD]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
@@ -85,3 +85,6 @@ Cada técnica del área tiene su ID de ATT&CK (v17); mapearla es lo que conviert
 
 > [!warning]+ El contexto manda
 > Varias técnicas (DCSync, Golden Ticket) no tienen evasión real de la telemetría: en un entorno con MDI se detectan sí o sí. La decisión es entonces *cuándo* y *desde dónde* ejecutarlas, asumiendo el ruido. En un Red Team con objetivo de sigilo eso cambia el plan; en un pentest con ventana acordada, se documenta y se sigue.
+
+> [!example]+ Proyecto del catálogo
+> La literatura defensiva de despliegue de señuelos se puede leer al revés: el [[05 - Detector de señuelos defensivos en Active Directory]] la convierte en heurísticas ofensivas para puntuar qué objetos del dominio huelen a honeytoken **antes** de tocarlos.

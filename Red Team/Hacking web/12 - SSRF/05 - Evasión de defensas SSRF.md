@@ -5,7 +5,7 @@ tags:
   - Server-Side/SSRF
   - Tipo/Defensa
 Descripción: "En producción, una SSRF choca con defensas: *allowlists* de dominios, *denylists* de IPs internas y protecciones del endpoint de metadatos"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-28
 Nota previa: "[[04 - Blind SSRF]]"
 Nota siguiente: "[[06 - De la SSRF al compromiso de la cuenta cloud]]"
 Area: "[[SSRF.base|SSRF]]"
@@ -84,6 +84,9 @@ Cuando un WAF filtra `http://` o palabras clave: cambiar a `https://`, alterar e
 
 > [!warning]+ La evasión no crea la vulnerabilidad
 > Estas técnicas sortean **filtros**; si el servidor no hace la petición o no hay destino interno alcanzable, no hay nada que evadir. Y el rate-limiting aplica: mide el ritmo.
+
+> [!example]+ Proyecto del catálogo
+> Elegir el bypass de una lista fija es lo que falla contra un filtro concreto: el [[10 - Cazador de SSRF moderno]] razona primero sobre la primitiva que controlas —método, cabeceras, esquema— y de ahí deriva tanto el bypass como el objetivo de metadata cloud.
 
 > [!info]+ Fuentes
 > - [Orange Tsai — A New Era of SSRF (BH 2017)](https://www.blackhat.com/docs/us-17/thursday/us-17-Tsai-A-New-Era-Of-SSRF-Exploiting-URL-Parser-In-Trending-Programming-Languages.pdf) · [PortSwigger — SSRF filter bypass](https://portswigger.net/web-security/ssrf)

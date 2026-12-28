@@ -4,7 +4,7 @@ tags:
   - IA/Adversarial
   - Tipo/Introduccion
 Descripción: "La evasión manipula la entrada en tiempo de inferencia para que un modelo ya entrenado dé una salida incorrecta, sin tocar sus parámetros ni su entrenamiento"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2026-12-28
 Nota previa: 
 Nota siguiente: "[[01 - El ataque GoodWords y los clasificadores Naive Bayes]]"
 Area: "[[Evasión de modelos.base|Evasión de modelos]]"
@@ -78,3 +78,6 @@ La [[05 - Detección y defensa contra la evasión|detección y defensa]] y el [[
 # Encaje con los marcos
 
 En el `OWASP Machine Learning Security Top 10` la evasión es `ML01: Input Manipulation Attack`, el riesgo número uno. En el `NIST AI 100-2e2025` es la categoría *Evasion* de la taxonomía de ataques a sistemas predictivos. Para la robustez, la referencia de evaluación es **RobustBench**, el `leaderboard` estándar de robustez adversarial — se trata en [[05 - Detección y defensa contra la evasión]].
+
+> [!example]+ Proyecto del catálogo
+> El [[12 - Fuzzer adversarial de clasificadores]] lleva esto al caso real: caja negra remota con coste por consulta, y un informe de cuánto cuesta evadir el clasificador medido en consultas, perturbación y alertas generadas.

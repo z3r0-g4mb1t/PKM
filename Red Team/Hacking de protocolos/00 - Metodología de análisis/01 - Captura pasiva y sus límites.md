@@ -4,7 +4,7 @@ tags:
   - Redes
   - Pentesting/Enumeracion
 Descripción: "Sniffing sin tocar la comunicación: dónde pinchar, filtros BPF para no ahogarte y en qué cuatro escenarios la captura pasiva deja de servir"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2026-12-28
 Nota previa: "[[00 - Modelo de análisis de protocolos de red]]"
 Nota siguiente: "[[02 - Aislar el tráfico de una aplicación con trazado de syscalls]]"
 Area: "[[Análisis de protocolos.base|Análisis de protocolos]]"
@@ -78,6 +78,9 @@ $ xxd -p -r salida.hex > salida.bin
 Antes de complicarse: la pasiva es la única técnica que **no rompe nada**. En un entorno industrial, médico o de producción crítica esa propiedad no es una comodidad, es un requisito de alcance. Un TAP pasivo en un OT no altera el temporizado del bus; un proxy interpuesto sí puede.
 
 También es la vía para el **inventario inicial**: qué habla con qué, en qué puertos, con qué volumen y en qué momentos. Eso alimenta el reconocimiento de [[00 - Principios y metodología de enumeración]] y decide dónde merece la pena invertir en captura activa.
+
+> [!example]+ Proyecto del catálogo
+> El límite 3 —«demasiado bajo nivel», correlacionar acción con bytes es lento— tiene una salida que no pasa por romper nada: el [[39 - Banco de correlación hardware y red para dispositivos embebidos]] pone el tráfico, la consola UART y el bus SPI del dispositivo en un **reloj común**, de modo que qué rutina produjo qué paquete se lee en la línea de tiempo en vez de deducirse del desensamblado.
 
 > [!info]+ Fuentes
 > - Guía de referencia de filtros de captura: [Wireshark — CaptureFilters](https://wiki.wireshark.org/CaptureFilters) y `man 7 pcap-filter` para la sintaxis BPF completa.

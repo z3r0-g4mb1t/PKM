@@ -4,7 +4,7 @@ tags:
   - OSINT
   - Pentesting/Enumeracion
 Descripción: "Huella de elementos de información, números de secuencia y ataques de temporización: cómo se reidentifica un dispositivo cuya MAC cambia en cada sondeo"
-Fecha de actualización: 2026-12-16
+Fecha de actualización: 2026-12-28
 Nota previa: "[[00 - Qué revela un dispositivo sin conectarse a nada]]"
 Nota siguiente: "[[02 - Geolocalizar un BSSID y a quien lo lleva encima]]"
 Area: "[[Rastreo inalámbrico.base|Rastreo inalámbrico]]"
@@ -124,6 +124,9 @@ La MAC por red de iOS 14+ y Android 10+ merece un matiz: es **estable para ese S
 
 > [!danger]+ Esto genera datos personales
 > Una tabla de "dispositivo, huella, horario, posición" es un fichero de datos personales aunque no contenga nombres. Tratarlo exige base legal y acotar el alcance → [[03 - Arsenal, legalidad y detección del rastreo]].
+
+> [!example]+ Proyecto del catálogo
+> Nada del instrumental de esa tabla **reidentifica**: te da las tramas con la aleatorización intacta. El [[38 - Reidentificador de dispositivos bajo MAC aleatorizada]] cierra ese hueco con la familia de características que esta nota no cubre —máquinas de estado sobre tramas de gestión, el estado del arte de 2025-26— y con el presupuesto de privacidad del aviso de arriba implementado en el esquema, no prometido.
 
 > [!info]+ Fuentes de esta nota
 > El método de agrupar probe requests por huella de elementos de información y distinguir dispositivos dentro de cada grupo, su combinación con números de secuencia incrementales para formar un algoritmo de rastreo sin identificadores únicos, y la existencia de dos ataques que revelan la MAC real pese a la aleatorización, de *"Why MAC Address Randomization is not Enough: An Analysis of Wi-Fi Network Discovery Mechanisms"* (Mathy Vanhoef, Célestin Matte y Frank Piessens, [11th ACM AsiaCCS, 2016](https://papers.mathyvanhoef.com/asiaccs2016.pdf)). Los ataques de temporización, de *"Defeating MAC Address Randomization Through Timing Attacks"* ([ACM WiSec 2016](https://papers.mathyvanhoef.com/wisec2016.pdf)). Los campos `wlan.seq`, `wlan.tag.number` y `wlan.tagged.all` se verificaron en la [Display Filter Reference de `wlan`](https://www.wireshark.org/docs/dfref/w/wlan.html). El comportamiento de MAC por red de iOS 14+ y Android 10+ es el documentado por Apple y Google en sus notas de privacidad de Wi-Fi.

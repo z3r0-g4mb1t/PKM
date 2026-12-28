@@ -197,7 +197,7 @@ Estados: `[ ]` pendiente · `[/]` en progreso · `[x]` hecha · `[-]` cancelada.
 > El botón **«+ Nueva tarea»** de la Home añade una plantilla al final de esta sección y abre esta nota para que la rellenes.
 
 - [ ] Semana 1 · CPTS · Recon: Footprinting, Vulnerability Assessment e Information Gathering web [[Footprinting.base|Footprinting]] 🛫 2026-12-07 📅 2026-12-13 🔼 [esfuerzo:: 26h]
-- [ ] Semana 2 · CPTS · Foothold: File Transfers, Shells & Payloads y servicios comunes [[Shells y Payloads.base|Shells y Payloads]] 🛫 2026-12-14 📅 2026-12-20 🔼 [esfuerzo:: 27h]
+- [/] Semana 2 · CPTS · Foothold: File Transfers, Shells & Payloads y servicios comunes [[Shells y Payloads.base|Shells y Payloads]] 🛫 2026-12-14 📅 2026-12-20 🔼 [esfuerzo:: 27h]
 - [/] Semana 3 · CPTS · Credenciales: Password Attacks y Login Brute Forcing (Navidad) [[Ataques a contraseñas.base|Ataques a contraseñas]] 🛫 2026-12-21 📅 2026-12-27 🔼 [esfuerzo:: 30h]
 - [/] Semana 4 · CPTS · Web I: Proxies, Ffuf, SQLi y SQLMap (Año Nuevo) [[SQL Injection.base|SQL Injection]] 🛫 2026-12-28 📅 2027-01-03 🔼 [esfuerzo:: 25h]
 - [ ] Semana 5 · CPTS · Web II: XSS, File Inclusion, File Upload y Command Injection [[File Inclusion.base|File Inclusion]] 🛫 2027-01-04 📅 2027-01-10 🔼 [esfuerzo:: 28h]
@@ -234,7 +234,7 @@ Horas oficiales de HTB por módulo (entre paréntesis, su id en la API). Las par
 | 1 | 7-13 dic | Footprinting (112) 16 · Vulnerability Assessment (108) 2 · Information Gathering – Web Edition (144) 8 | 26 |
 | 2 | 14-20 dic | File Transfers (24) 3 · Shells & Payloads (115) 16 · Attacking Common Services (116) 8 | 27 |
 | 3 | 21-27 dic | Password Attacks (147) 24 · ✅ Login Brute Forcing (57) 6 | 30 |
-| 4 | 28 dic-3 ene | Using Web Proxies (110) 8 · Attacking Web Applications with Ffuf (54) 5 · SQL Injection Fundamentals (33) 8 · SQLMap Essentials (58) 4 | 25 |
+| 4 | 28 dic-3 ene | ✅ Using Web Proxies (110) 8 · ✅ Attacking Web Applications with Ffuf (54) 5 · SQL Injection Fundamentals (33) 8 · SQLMap Essentials (58) 4 | 25 |
 | 5 | 4-10 ene | Cross-Site Scripting (103) 6 · File Inclusion (23) 8 · File Upload Attacks (136) 8 · Command Injections (109) 6 | 28 |
 | 6 | 11-17 ene | Web Attacks (134) 16 · Attacking Common Applications (113) 1/2 — *Setting the Stage → Servlet Containers*, 12/33 secc. — 12 | 28 |
 | 7 | 18-24 ene | Attacking Common Applications (113) 2/2 — *Infrastructure Monitoring → Skills Assessments*, 21/33 — 20 · Linux Privilege Escalation (51) 8 | 28 |

@@ -5,7 +5,7 @@ tags:
   - EDR
   - Tipo/Deteccion
 Descripción: "Para evadir con criterio hay que pensar como el ingeniero de detección que hay al otro lado"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-28
 Nota previa: "[[01 - Mapa de telemetría de Windows]]"
 Nota siguiente: "[[03 - Tipos de bypass y la cadena de evasión]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
@@ -97,3 +97,6 @@ También explica por qué la respuesta no es binaria: antes de bloquear, muchos 
 > Hoy la detección se versiona como código: **Sigma** (formato agnóstico), las [reglas de Elastic](https://github.com/elastic/detection-rules), mapeadas a **[MITRE ATT&CK](https://attack.mitre.org)**. Para validar coberturas (y para tu propio lab) están **Atomic Red Team** y el **MITRE ATT&CK Evaluations** — la mejor referencia pública de qué detecta cada EDR comercial. Consúltalos para saber a qué te enfrentas antes de un engagement.
 
 Fuentes: Matt Hand, *Evading EDR* cap. 1 · [Elastic detection-rules](https://github.com/elastic/detection-rules) · [Pyramid of Pain — D. Bianco](https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html) · [Sigma](https://github.com/SigmaHQ/sigma) · [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team).
+
+> [!example]+ Proyecto del catálogo
+> Una detección bien construida puede no llegar nunca al SIEM: el [[33 - Medidor de cobertura de telemetría en la nube]] mide, acción por acción, qué eventos del plano de control llegan de verdad y con cuánto retraso, en vez de confiar en la media documentada.

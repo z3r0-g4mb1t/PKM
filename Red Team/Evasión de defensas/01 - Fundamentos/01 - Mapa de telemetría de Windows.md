@@ -4,7 +4,7 @@ tags:
   - Windows
   - EDR
 Descripción: "Esta nota es el índice funcional del área: un mapa de *qué sensor recoge qué dato* en Windows y de a qué nota ir para evadir cada uno"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-28
 Nota previa: "[[00 - Anatomía de un EDR]]"
 Nota siguiente: "[[02 - Cómo se construye una detección]]"
 Area: "[[Fundamentos de evasión.base|Fundamentos de evasión]]"
@@ -86,3 +86,6 @@ Que exista **más de una forma** de recoger un dato es lo que hace la evasión d
 > Para saber qué disparas, monta un lab con **Sysmon** ([config de SwiftOnSecurity](https://github.com/SwiftOnSecurity/sysmon-config)) + los canales de PowerShell/Windows, o usa **SilkETW/SealighterTI** para volcar providers ETW/ETW-TI. Correlaciona con las [reglas de Elastic](https://github.com/elastic/detection-rules) y [Sigma](https://github.com/SigmaHQ/sigma). Medir tu propia huella es la mitad del trabajo — y es lo que entregas al cliente en el informe.
 
 Fuentes: Matt Hand, *Evading EDR* cap. 1 · [MITRE ATT&CK Data Sources](https://attack.mitre.org/datasources/) · [Elastic detection-rules](https://github.com/elastic/detection-rules) · Sysmon / SilkETW.
+
+> [!example]+ Proyecto del catálogo
+> El [[11 - Auditor de visibilidad de EDR]] es este mapa hecho instrumento: enumera qué fuentes están activas de verdad en un host concreto —hooks de user-land, callbacks de kernel, ETW-Ti, registros WESP, programas eBPF— sin desactivar ninguna.

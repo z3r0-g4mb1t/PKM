@@ -4,7 +4,7 @@ tags:
   - Escaneo/Redes
   - Pentesting/Post-Explotacion
 Descripción: "El lado del perímetro que casi nadie prueba y el que decide si tu shell, tu C2 y tus túneles van a funcionar"
-Fecha de actualización: 2026-08-04
+Fecha de actualización: 2026-12-28
 Nota previa: "[[02 - Descubrir la política de filtrado]]"
 Nota siguiente: "[[04 - Fragmentación y evasión a nivel IP y TCP]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
@@ -81,6 +81,9 @@ Merece decirlo aquí porque cambia la prioridad: el punto de salida es **donde e
 
 > [!important]+ Regístralo: el egress permisivo es un hallazgo
 > Un perímetro que deja salir por cualquier puerto es una **debilidad reportable**, no solo tu comodidad. Formúlalo por su impacto: *«El filtrado de salida permite conexiones a Internet por cualquier puerto TCP desde el segmento de servidores, habilitando canales de C2 y exfiltración arbitrarios; se recomienda restringir el egress a los destinos y puertos estrictamente necesarios y forzar el resto a través de un proxy inspeccionado.»* Es de los hallazgos con mejor relación impacto/coste de remediación ([[06 - Cómo redactar un hallazgo|cómo redactar un hallazgo]]).
+
+> [!example]+ Proyecto del catálogo
+> Si el egress es la casa del defensor, la respuesta arquitectónica no es un túnel mejor: es **no pasar por ahí**. El [[40 - Drop box con plano de control fuera de banda]] administra el implante por LTE y deja su interfaz interna en pasiva por defecto, de modo que la lista blanca de salida, la inspección TLS y el análisis de *beaconing* no se evaden — se esquivan.
 
 > [!warning]+ Lo legal, otra vez
 > Probar el egress implica **sacar datos** de la red del cliente hacia infraestructura tuya. Aunque sean datos de prueba, en un engagement hay que tenerlo autorizado por escrito y acotado en el RoE ([[04 - Pre-engagement II - RoE y kick-off|RoE]]); en bug bounty, la exfiltración suele estar explícitamente prohibida ([[01 - Reglas, legalidad y conducta|reglas y conducta]]).

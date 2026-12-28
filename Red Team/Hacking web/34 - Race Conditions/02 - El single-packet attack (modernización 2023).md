@@ -4,7 +4,7 @@ tags:
   - Race-Condition
   - Pentesting/Explotacion
 Descripción: "Ganar una race condition remota es un problema de sincronización: las peticiones tienen que llegar al servidor dentro de una ventana que suele ser de menos de un milisegundo"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-28
 Nota previa: "[[01 - Explotación clásica de Race Conditions]]"
 Nota siguiente: "[[03 - Detección, prevención y arsenal de Race Conditions]]"
 Area: "[[Race Conditions.base|Race Conditions]]"
@@ -50,3 +50,6 @@ Como todas las peticiones se completan en **ese** paquete, el orden y el timing 
 - **HTTP/3** (2026): dos técnicas de agrupación que **superan** al single-packet attack — el *single datagram attack* y la orquestación server-side vía *blocked streams* de QPACK, donde <mark style="background: #FF5582A6;">es el propio servidor quien agrupa y libera las peticiones por ti</mark>. Son las que alcanzan ventanas demasiado estrechas para HTTP/2: [[05 - Race conditions sobre HTTP-3]].
 
 La herramienta que implementa todo esto (Turbo Intruder, Burp Repeater paralelo), cómo lo detecta un defensor y cómo se previene, en la [[03 - Detección, prevención y arsenal de Race Conditions|nota siguiente]].
+
+> [!example]+ Proyecto del catálogo
+> El [[13 - Explotador de condiciones de carrera]] saca esta técnica de Burp a un CLI en Go y le antepone lo que falta: la detección sistemática de la ventana explotable, antes de dispararla a ciegas.

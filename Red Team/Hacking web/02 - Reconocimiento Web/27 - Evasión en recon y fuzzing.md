@@ -5,7 +5,7 @@ tags:
   - Recon
   - Fuzzing
 Descripción: "Evasión de volumen y huella, no de payload: ritmo, jitter, rotación de origen y el User-Agent que te delata antes del primer hallazgo"
-Fecha de actualización: 2026-12-15
+Fecha de actualización: 2026-12-28
 Nota previa: "[[26 - Escaneo dirigido con nuclei]]"
 Nota siguiente: "[[28 - Origen real tras WAF, CDN y balanceadores]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -74,6 +74,9 @@ $ ffuf -u https://target.htb/FUZZ -w wordlist.txt -H "User-Agent: Mozilla/5.0 (W
 
 > [!warning]+ Las reglas del programa mandan sobre el sigilo
 > En bug bounty, evadir el rate-limit puede **violar las normas del programa** y costarte la recompensa o el acceso. <mark style="background: #FF5582A6;">Muchos programas piden explícitamente respetar los límites y no usar escaneo agresivo</mark>. La evasión de volumen es para pentest autorizado con objetivo de cobertura, o cuando el programa lo permite. Si las reglas exigen prudencia, baja el ritmo y acepta que el recon tarde más — un baneo te deja sin objetivo, y saltarte las reglas, sin pago.
+
+> [!example]+ Proyecto del catálogo
+> La huella que esta nota enseña a esconder es la que cualquier herramienta propia hereda de su cliente HTTP: el [[34 - Estándar de ingeniería del catálogo Python]] fija qué se hace con ella en el tramo Python del catálogo, y el [[35 - Estándar de ingeniería del catálogo Go]] la variante doble (runtime y TLS) que deja un binario Go.
 
 > [!info]+ Fuentes y herramientas
 > - [wafw00f](https://github.com/EnableSecurity/wafw00f) · [fireprox](https://github.com/ustayready/fireprox) (AWS API Gateway; abandonado desde 2023) · [OmniProx](https://github.com/ZephrFish/OmniProx) (multi-cloud) · [axiom](https://github.com/pry0cc/axiom)

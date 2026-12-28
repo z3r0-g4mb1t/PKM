@@ -4,7 +4,7 @@ tags:
   - SQLi
   - Pentesting/Explotacion
 Descripción: "El mismo oráculo midiendo el tiempo de respuesta en lugar del contenido, y el compromiso que impone elegir el DELAY"
-Fecha de actualización: 2026-12-10
+Fecha de actualización: 2026-12-28
 Nota previa: "[[06 - Identificar SQLi basada en tiempo]]"
 Nota siguiente: "[[08 - Extracción de datos time-based]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
@@ -124,6 +124,9 @@ print(ts)   # ~[5.1, 5.2, 5.1, 5.2] -> se pueden paralelizar 4
 > El `ELSE pg_sleep(0)` de PostgreSQL no es redundante: los dos brazos del `CASE` deben devolver el mismo tipo, y `pg_sleep` devuelve `void`.
 
 Con el oráculo temporal validado, la extracción usa exactamente los [[05 - Optimización de la extracción|algoritmos optimizados]] —aquí no son un lujo sino una necesidad, porque cada petición cuesta segundos—: [[08 - Extracción de datos time-based]].
+
+> [!example]+ Proyecto del catálogo
+> Un oráculo temporal ruidoso es una decisión estadística, no una comparación: el [[18 - Discriminador de oráculos temporales]] lo resuelve con tests de hipótesis y anula el jitter de red con single-packet attack y TCP timestamps.
 
 > [!info]+ Fuentes
 > - [PortSwigger — Blind SQLi with time delays](https://portswigger.net/web-security/sql-injection/blind#exploiting-blind-sql-injection-by-triggering-time-delays) (patrón de retardo condicional por motor)

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Server-Side/SSTI
 Descripción: "Gadgets cortos en vez de la cadena de libro, mover los tokens prohibidos a request, y los CVE que han roto el sandbox de Jinja2 y de Twig"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-28
 Nota previa: "[[03 - Explotación de SSTI - Twig]]"
 Nota siguiente: "[[05 - SSTI en motores de JavaScript y .NET]]"
 Area: "[[SSTI.base|SSTI]]"
@@ -106,6 +106,9 @@ La `SandboxPolicy` de Twig limita tags/filtros/funciones permitidos. Vías de ev
 # Evasión de WAF
 
 Ofuscar el payload SSTI: espacios/saltos, **comentarios de plantilla** (`{# #}` en Jinja), concatenación de strings (`~`), y encoding según el contexto. La lógica es la de cualquier [[12 - Evasión de WAF y restricciones del servidor|evasión de WAF]].
+
+> [!example]+ Proyecto del catálogo
+> La lista fija de escapes de `tplmap` falla contra una configuración concreta: el [[19 - Constructor de escapes de plantillas]] introspecciona en vivo el `SandboxedEnvironment` real del objetivo y deriva el escape que funciona **ahí**.
 
 > [!info]+ Fuentes
 > - [PayloadsAllTheThings — SSTI (bypass)](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Server%20Side%20Template%20Injection/README.md) · [HackTricks — Jinja2 bypass](https://book.hacktricks.xyz/pentesting-web/ssti-server-side-template-injection/jinja2-ssti)

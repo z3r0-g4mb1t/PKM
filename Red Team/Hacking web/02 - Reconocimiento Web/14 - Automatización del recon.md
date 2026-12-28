@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Recon
 Descripción: "El recon manual funciona, pero es lento y propenso a errores"
-Fecha de actualización: 2026-12-03
+Fecha de actualización: 2026-12-28
 Nota previa: "[[13 - Web Archives]]"
 Nota siguiente: "[[15 - Introducción al web fuzzing]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -81,3 +81,6 @@ Reconoces aquí, encadenadas, técnicas de notas anteriores: [[01 - WHOIS|WHOIS]
 > <mark style="background: #8000E1A6;">Las herramientas encuentran lo evidente a gran escala; los bugs jugosos suelen requerir análisis manual</mark>. No confíes ciegamente en la salida automatizada: genera falsos positivos, pierde lógica de negocio y no entiende el contexto. Úsala para acotar la superficie y priorizar, luego profundiza a mano sobre lo prometedor.
 
 Hasta aquí el reconocimiento "clásico": mapear lo que el objetivo expone. El siguiente nivel es **forzar** al servidor a revelar lo que **no** enlaza —directorios, parámetros, vhosts y endpoints ocultos— mediante fuzzing. Es la evolución natural del recon activo, y arranca en [[15 - Introducción al web fuzzing]].
+
+> [!example]+ Proyecto del catálogo
+> Automatizar el recon genera el problema siguiente: demasiada superficie para el tiempo que hay. El [[09 - Priorizador de superficie de ataque]] la ordena por frescura y anomalía, para atacar lo que el defensor todavía no ha endurecido.

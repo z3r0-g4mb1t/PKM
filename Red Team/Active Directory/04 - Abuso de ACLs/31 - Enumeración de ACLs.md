@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Enumeracion
 Descripción: "Enumerar ACLs es buscar, entre miles de ACE, los pocos que te dan ventaja — y saber leer el que encuentras antes de actuar sobre él"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-28
 Nota previa: "[[30 - Primer de abuso de ACLs]]"
 Nota siguiente: "[[32 - Tácticas de abuso de ACLs]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
@@ -90,6 +90,9 @@ BloodHound dice lo que **había** en el momento de la colección ([[01 - Recolec
 
 > [!info]+ Leer ACLs es casi invisible; el riesgo es el volumen
 > Consultar `nTSecurityDescriptor` es una lectura LDAP más: no genera `4662` salvo que la SACL del objeto lo audite, y no es el caso por defecto. <mark style="background: #FFB8EBA6;">Lo que delata no es leer una ACL, es leerlas todas</mark> — un `Find-InterestingDomainAcl` es un barrido del dominio entero y encaja en el patrón de reconocimiento LDAP masivo que marca `Microsoft Defender for Identity`. Pide descriptores de objetos concretos. El matiz de los `SD_FLAGS` al pedir solo la DACL y no la SACL está en [[19 - Detección y evasión de la enumeración LDAP]].
+
+> [!example]+ Proyecto del catálogo
+> Una arista enumerada no es una arista explotable: el [[24 - Verificador de rutas de Active Directory]] reevalúa cada una con el acceso efectivo real —deny ACE en orden canónico, herencia deshabilitada— para podar los falsos positivos del grafo.
 
 > [!info]+ Fuentes
 > Comandos y opciones de `bloodyAD` (`get writable`, `get object --resolve-sd --transitive`) citados de su [User Guide](https://github.com/CravateRouge/bloodyAD/wiki/User-Guide), consultado el 2026-12-26. `dacledit.py` está mergeado en el repositorio principal de [Impacket](https://github.com/fortra/impacket/tree/master/examples), junto a `owneredit.py` y `rbcd.py`. Campos de la ACE conforme a [Microsoft — Access Control Lists](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists). La lectura operativa de `IsInherited` es elaboración propia.

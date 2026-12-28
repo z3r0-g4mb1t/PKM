@@ -6,7 +6,7 @@ tags:
 Descripción: "El contrato común del tramo Go del catálogo: qué problemas merecen Go y no Python, el stack, el tiempo virtualizado como herramienta de test, y la huella doble que deja un binario Go en 2026"
 Fecha de actualización: 2026-12-28
 Nota previa: "[[34 - Estándar de ingeniería del catálogo Python]]"
-Nota siguiente: ""
+Nota siguiente: "[[36 - Perfilador pasivo de puerto de acceso]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Referencia
 Esfuerzo: —

@@ -5,7 +5,7 @@
       "value": "🏡 Home.md",
       "kind": "File",
       "openOnStartup": true,
-      "openMode": "Replace all open notes",
+      "openMode": "Keep open notes",
       "manualOpenMode": "Keep open notes",
       "view": "Reading view",
       "revertView": true,

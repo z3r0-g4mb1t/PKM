@@ -4,7 +4,7 @@ tags:
   - Windows
   - Tipo/Introduccion
 Descripción: "Qué es la delegación de Kerberos, por qué existe, los tres tipos (unconstrained, constrained, RBCD) y las extensiones S4U2Self/S4U2Proxy que todas abusan"
-Fecha de actualización: 2026-11-22
+Fecha de actualización: 2026-12-28
 Nota previa: "[[33 - DCSync]]"
 Nota siguiente: "[[35 - Delegación sin restricciones (unconstrained)]]"
 Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
@@ -79,3 +79,6 @@ Y `BloodHound` dibuja las aristas <mark style="background: #FF5582A6;">`AllowedT
 
 > [!warning]+ Todo esto vive del PAC y del TGT
 > Por qué un TGT cacheado permite suplantar, y por qué un ticket forjado por S4U lleva el PAC del usuario suplantado, solo tiene sentido con el flujo de tickets y el **PAC** de [[04 - Kerberos por dentro]]. Si la delegación te suena a recetas, vuelve ahí primero.
+
+> [!example]+ Proyecto del catálogo
+> El [[28 - Cartógrafo de abuso de delegación Kerberos]] enumera las tres variantes a la vez y traza las cadenas de abuso completas, coerción incluida, que BloodHound modela mal.

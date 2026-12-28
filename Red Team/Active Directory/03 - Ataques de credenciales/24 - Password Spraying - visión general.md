@@ -4,7 +4,7 @@ tags:
   - Windows
   - Pentesting/Explotacion
 Descripción: "Una contraseña contra muchos usuarios: cómo cuenta AD los fallos de verdad, por qué repartir entre DC no te da más intentos y las dos cuentas que no se bloquean nunca"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-28
 Nota previa: "[[23 - NTLM Relay]]"
 Nota siguiente: "[[25 - Enumerar políticas de contraseñas]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
@@ -91,6 +91,9 @@ El filtro que más candidatas descarta es la **longitud mínima**, no la complej
 > Y una guía de Microsoft que es, leída al revés, información para el atacante: recomienda que el umbral de AD DS sea «at least two or three times greater than the Microsoft Entra lockout threshold». <mark style="background: #8000E1A6;">En un entorno híbrido bien configurado, Entra bloquea **antes** que el AD on-prem</mark>, así que el endpoint cloud es el límite real aunque la política de dominio diga otra cosa.
 >
 > La práctica actual sigue siendo muy lento y rotando IP de origen (p. ej. `fireprox`). No extrapoles los tiempos del lab —sin propagación ni rate-limiting real— a un objetivo real.
+
+> [!example]+ Proyecto del catálogo
+> El umbral seguro de spraying no es un número fijo: el [[04 - Planificador de spraying con modelo de bloqueo]] lo calcula leyendo los PSO por usuario y la mecánica de `badPwdCount`, y lo cruza con el riesgo de detección, que empuja en sentido contrario.
 
 > [!info]+ Fuentes
 > Replicación y reinicio del contador: [esquema de AD — `badPwdCount`](https://learn.microsoft.com/windows/win32/adschema/a-badpwdcount). Reenvío al emulador de PDC y procesamiento del bloqueo: [MS-ADTS § 6.1.5.4 — PDC Emulator FSMO Role](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/f96ff8ec-c660-4d6c-924f-c0dbbcac1527). Exención del Administrator integrado, valores por defecto y baselines: [Account lockout threshold](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/account-lockout-threshold) y [Account lockout duration](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/account-lockout-duration). Smart Lockout: [Microsoft Entra smart lockout](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout). Todo consultado el 2026-12-26.

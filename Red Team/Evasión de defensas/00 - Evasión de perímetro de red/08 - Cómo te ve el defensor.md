@@ -5,7 +5,7 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Deteccion
 Descripción: "La operación de perímetro vista desde el SOC — cómo se correlacionan los sensores en una narrativa y qué indicador tuyo cuesta más rotar"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-28
 Nota previa: "[[07 - Low-and-slow y evasión de umbrales]]"
 Nota siguiente: "[[09 - WAF por dentro - motores, reglas y anomaly scoring]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
@@ -60,6 +60,9 @@ El error de encuadre más común es pensar en tiempo real. <mark style="backgrou
 
 > [!important]+ Qué hacer con esto
 > No se trata de ser invisible —no lo serás—, sino de **elegir el nivel de la pirámide en el que aceptas ser detectado** y minimizar los indicadores por encima. Antes de cada fase, pregúntate qué rastro deja y si ese rastro te ata por algo caro de cambiar. Y recuerda que en un ejercicio **anunciado** buena parte de esto se resuelve coordinando con el SOC, no escondiéndote de él ([[00 - El mindset del atacante persistente|mindset del atacante persistente]]).
+
+> [!example]+ Proyecto del catálogo
+> Esta nota describe la foto que el defensor tiene de ti; el [[02 - Espejo de huella del atacante]] la mide desde tu lado, cruzando capas (JA4, JA4H, HTTP/2, temporización) para cazar las incoherencias que te delatan aunque hayas suplantado el fingerprint TLS.
 
 > [!info]+ Fuentes
 > [Pirámide del Dolor](https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html) — David J. Bianco (2013). Sensores y su colocación: [[01 - Sensores defensivos - tipos y colocación]]; cultura y límites del SOC: [[04 - Cultura del SOC, complacencia y vigilancia]] (Blue Team). Detección de escaneo con telemetría de red y nube: [[11 - Detección y evasión del escaneo]] (Nmap). Marco de técnicas: MITRE ATT&CK [T1046](https://attack.mitre.org/techniques/T1046/), [T1071](https://attack.mitre.org/techniques/T1071/), [T1572](https://attack.mitre.org/techniques/T1572/).

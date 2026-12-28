@@ -2838,7 +2838,8 @@ body .home [data-dif="5"] { --dif: var(--pkm-violet); }
   font-variant-numeric: tabular-nums;
 }
 .home .pkm-projs[data-filter="go"] .pkm-proj:not([data-lang="go"]),
-.home .pkm-projs[data-filter="python"] .pkm-proj:not([data-lang="python"]) {
+.home .pkm-projs[data-filter="python"] .pkm-proj:not([data-lang="python"]),
+.home .pkm-projs[data-filter="hardware"] .pkm-proj:not([data-lang="hardware"]) {
   display: none;
 }
 

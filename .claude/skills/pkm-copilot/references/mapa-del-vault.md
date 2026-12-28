@@ -81,7 +81,8 @@ Esto es lo que más se pierde cuando solo se grepea la carpeta del bug.
 | **OPSEC · evasión de EDR/AV** | `Red Team/Evasión de defensas/` | `00` perímetro (WAF, IDS/IPS/NDR), `01/04` inventario de defensas, `05` ETW/ETW-TI, `06` AMSI, `07` tradecraft moderno, `08` defensas preventivas, `09` Linux/eBPF, `11` arsenal |
 | **C2 e infraestructura** | `Red Team/Command and Control (C2)/` | `01` infraestructura, `02` detección y caza (útil para predecir qué ve el defensor) |
 | **OSINT** | `Red Team/OSINT/` | `01` OPSEC y atribución gestionada, `06` infraestructura y dominios, `07` brechas y credenciales, `12` arsenal |
-| **Tooling propio / automatizar** | `Red Team/Proyectos/` | 19 diseños de herramienta: guardián de alcance, priorizador de superficie, cartógrafo de pivoting, cazador de SSRF, explotador de condiciones de carrera… |
+| **Tooling propio / automatizar** | `Red Team/Proyectos/` | 40 diseños de herramienta: guardián de alcance, priorizador de superficie, cartógrafo de pivoting, cazador de SSRF, explotador de condiciones de carrera… Tres tramos, con su estándar de ingeniería cada uno: Go (`00`-`16`, estándar en `35`), Python (`17`-`33`, estándar en `34`) y **hardware** (`36`-`41`, tag `Hardware`, con la lista de materiales dentro de cada nota) |
+| **Presencia física y borde de red** | `Red Team/Proyectos/36`-`41` | Para el engagement con acceso físico: `36` régimen 802.1X de una boca sin transmitir, `37` notario de evidencia en hardware, `38` reidentificación de dispositivos bajo MAC aleatoria, `39` correlación hardware↔red en embebidos, `40` drop box con control fuera de banda, `41` tasa de tailgating con denominador |
 
 ## Árbol de áreas ofensivas
 

@@ -4,7 +4,7 @@ tags:
   - IA/Privacidad
   - Pentesting/Explotacion
 Descripción: "El 69% de acierto que reporta HTB no es un 19% de ventaja: con un desbalance 2:1 la línea base trivial ya acierta el 66,7%, y la ventaja real es de 5 puntos"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2026-12-28
 Nota previa: "[[03 - Entrenar los shadow models y el clasificador de ataque]]"
 Nota siguiente: "[[05 - Privacidad diferencial, épsilon y el mecanismo gaussiano]]"
 Area: "[[Privacidad en IA.base|Privacidad en IA]]"
@@ -116,3 +116,6 @@ En un engagement, el entregable no es un porcentaje de acierto:
 | Si existe garantía DP declarada y si se ha **verificado** | Aceptar la afirmación del cliente |
 
 Y la conclusión operativa que sí sostiene este experimento: un modelo entrenado sin regularización, sin early stopping, sobre un dataset de decenas de miles de registros personales, **filtra pertenencia de forma medible**. La defensa no consiste en afinar la regularización —eso reduce la señal, no la elimina— sino en una garantía formal: [[05 - Privacidad diferencial, épsilon y el mecanismo gaussiano|privacidad diferencial]].
+
+> [!example]+ Proyecto del catálogo
+> El [[27 - Auditor de inferencia de pertenencia]] empaqueta esta evaluación con los ataques modernos (LiRA, RMIA) y un baseline ciego de control, y reporta TPR a bajo FPR en vez de la ventaja inflada que sale sin ese control.

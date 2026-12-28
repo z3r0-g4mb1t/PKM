@@ -1,3 +1,4 @@
+filters: file.inFolder("Red Team/Proyectos")
 formulas:
   nivel: if(!file.hasProperty("Dificultad"), "—", if(Dificultad >= 5, "⬛⬛⬛⬛⬛", if(Dificultad == 4, "⬛⬛⬛⬛", if(Dificultad == 3, "⬛⬛⬛", if(Dificultad == 2, "⬛⬛", "⬛")))))
   días: if(file.hasProperty("Fecha de actualización"), (now() - note["Fecha de actualización"]).days.round(0), "")
@@ -12,6 +13,8 @@ properties:
     displayName: Dificultad
   note.Esfuerzo:
     displayName: Esfuerzo
+  note.Coste:
+    displayName: Coste
 views:
   - type: table
     name: Ruta
@@ -37,6 +40,7 @@ views:
       and:
         - Area == link("Proyectos ofensivos.base", "Proyectos ofensivos")
         - file.hasTag("Go")
+        - '!file.hasTag("Hardware")'
     order:
       - file.name
       - Estado
@@ -58,6 +62,7 @@ views:
       and:
         - Area == link("Proyectos ofensivos.base", "Proyectos ofensivos")
         - file.hasTag("Python")
+        - '!file.hasTag("Hardware")'
     order:
       - file.name
       - Estado
@@ -73,6 +78,29 @@ views:
       formula.nivel: 120
       note.Esfuerzo: 130
       note.Descripción: 520
+  - type: table
+    name: Ruta hardware
+    filters:
+      and:
+        - Area == link("Proyectos ofensivos.base", "Proyectos ofensivos")
+        - file.hasTag("Hardware")
+    order:
+      - file.name
+      - Estado
+      - formula.nivel
+      - Esfuerzo
+      - Coste
+      - Descripción
+    sort:
+      - property: Dificultad
+        direction: ASC
+    columnSize:
+      file.name: 380
+      note.Estado: 110
+      formula.nivel: 120
+      note.Esfuerzo: 130
+      note.Coste: 90
+      note.Descripción: 440
   - type: table
     name: Por estado
     filters: Area == link("Proyectos ofensivos.base", "Proyectos ofensivos")
