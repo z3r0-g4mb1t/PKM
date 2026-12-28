@@ -101,9 +101,9 @@ Get-WinEvent -Path .\trace.etl -FilterHashtable @{ProviderName='Microsoft-Window
 ---
 
 # 6. Enlaces y profundizaciones
-- **ZK Deep‑dives**
-    - [[20250723‑1x2y Proveedores ETW avanzados]]
-    - [[20250724‑3z4w Uso de Get-WinEvent y herramientas GUI]]
+- **Profundizaciones** (el lado ofensivo de ETW)
+    - [[15 - Evasión de ETW]] — las cinco familias de evasión, desde el parche de `EtwEventWrite` hasta tocar la sesión del vendor, y qué delata cada una
+    - [[16 - EtwTi y Protected Processes]] — el provider de Threat Intelligence, que emite desde el kernel con la pila de llamadas, y la barrera PPL que impide leerlo
 - **Proyectos relacionados**
     - `1_Projects/Sysmon-Deploy/README.md`
     - `1_Projects/ETW-Capture-Lab/README.md`

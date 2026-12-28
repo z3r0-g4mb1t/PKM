@@ -374,6 +374,13 @@
         "type": "FILES",
         "pattern": "Red Team/Hacking web/01 - Proxies web/Proxies web.base",
         "patternType": "STRICT"
+      },
+      {
+        "name": "",
+        "active": true,
+        "type": "FILES",
+        "pattern": "Red Team/Hacking web/10 - Authentication/Authentication.base",
+        "patternType": "STRICT"
       }
     ],
     "frontMatter": [

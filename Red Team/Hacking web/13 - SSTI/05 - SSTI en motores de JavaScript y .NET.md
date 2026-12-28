@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Server-Side/SSTI
 Descripción: "Identificar Handlebars, EJS, Nunjucks, Pug y Razor, y la pregunta previa a todo - si el proyecto considera la ejecución desde plantilla un bug o una feature"
-Fecha de actualización: 2026-12-22
+Fecha de actualización: 2026-12-27
 Nota previa: "[[04 - Evasión de filtros y sandbox en SSTI]]"
 Nota siguiente: "[[06 - Explotación de SSTI en motores de Node]]"
 Area: "[[SSTI.base|SSTI]]"
@@ -46,6 +46,16 @@ El árbol de `{{7*7}}` de la [[01 - Identificación de SSTI|nota de identificaci
 | **EJS** | `<%= %>` | No reacciona; el delimitador es otro |
 | **Pug** | `#{ }` | No reacciona con llaves dobles |
 
+La batería completa, para lanzarla de una vez en el mismo campo y comparar qué sobrevive:
+
+```text
+{{7*7}}          → 49 en Nunjucks · sin efecto en Handlebars (no hay operadores)
+{{this}}         → objeto de contexto en Handlebars; error o vacío en Nunjucks
+<%= 7*7 %>       → 49 en EJS
+#{7*7}           → 49 en Pug
+@(7*7)           → 49 en Razor (.NET)
+```
+
 <mark style="background: #FFB8EBA6;">La segunda fila es la discriminación clave</mark>: si el delimitador `{{ }}` se procesa —desaparece de la salida, o produce un error de plantilla— pero `{{7*7}}` **no** devuelve `49`, Handlebars es el candidato principal. Y eso cambia el ataque entero: no buscas un payload de plantilla, buscas una opción de configuración.
 
 Lo que sostiene esa fila, con precisión: la gramática documentada de Handlebars solo admite **rutas, llamadas a helpers, subexpresiones entre paréntesis y literales** —*"numbers, strings, `true`, `false`, `null` and `undefined`"`*—, y la documentación lista explícitamente el `*` entre los caracteres que un identificador **no puede contener**. No hay sintaxis de operadores en ningún punto.
@@ -54,7 +64,7 @@ Lo que sostiene esa fila, con precisión: la gramática documentada de Handlebar
 > Es tentador describir Handlebars como *logic-less* —se repite por todas partes—, pero <mark style="background: #FFB8EBA6;">su página principal no usa ese término</mark>: se describe como *"Minimal templating on steroids"*. Y en ninguna parte afirma explícitamente "no evalúa aritmética". La conclusión se deriva de la gramática, no de una frase. Verificado el 2026-12-22.
 
 > [!important]+ Confirma el motor antes de elegir el camino
-> Esta tabla describe el comportamiento que se deriva del diseño de cada motor; no son mediciones propias contra cada versión. <mark style="background: #FF5582A6;">Confírmalo en el objetivo</mark> con un error de plantilla, una cabecera `X-Powered-By`, o el `package.json` / el bundle del front ([[29 - Recon de JavaScript]]).
+> Las tablas y la batería de sondas de arriba describen el comportamiento que **se deriva del diseño documentado** de cada motor; no son mediciones propias contra cada versión. <mark style="background: #FF5582A6;">Confírmalo en el objetivo</mark> con un error de plantilla, una cabecera `X-Powered-By`, o el `package.json` / el bundle del front ([[29 - Recon de JavaScript]]).
 >
 > Equivocarse de motor cuesta aquí más que entre Jinja2 y Twig, porque las vías no se parecen en nada: **payload de plantilla** en Nunjucks y Pug, **configuración** en Handlebars, y **parameter pollution** en EJS. Las tres, en [[06 - Explotación de SSTI en motores de Node|la nota siguiente]].
 

@@ -5,7 +5,7 @@ tags:
   - Seguridad/Passwords
   - Tipo/Proyecto
 Descripción: "Decide qué ataque de cracking lanzar dado un presupuesto de horas, modelando keyspace × velocidad × probabilidad de acierto en vez de tirar rockyou y esperar"
-Fecha de actualización: 2026-09-21
+Fecha de actualización: 2026-12-27
 Nota previa: "[[15 - Implante C2 con OPSEC medible]]"
 Nota siguiente: "[[17 - Discriminador de oráculos temporales]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
@@ -17,7 +17,9 @@ Lenguaje: Python
 
 **Nombre propuesto**: `crackbudget`
 
-Abre el catálogo de Python. Es el proyecto más sencillo de los diez y, como el `scopeguard` en el catálogo de Go, el que más veces te va a ahorrar horas muertas: el cracking se hace casi siempre a ojo —`hashcat -m 22000 hash rockyou.txt`, esperar, probar `best64`, esperar más— cuando es un problema de **asignación de recursos** que se puede planificar con aritmética antes de tocar la GPU.
+Abre el tramo Python del catálogo (notas 16 a 33). Es el proyecto más sencillo de los catorce y, como el `scopeguard` en el tramo de Go, el que más veces te va a ahorrar horas muertas: el cracking se hace casi siempre a ojo —`hashcat -m 22000 hash rockyou.txt`, esperar, probar `best64`, esperar más— cuando es un problema de **asignación de recursos** que se puede planificar con aritmética antes de tocar la GPU.
+
+El estándar de ingeniería, stack y disciplina de portfolio comunes a todo el tramo están en [[34 - Estándar de ingeniería del catálogo Python]].
 
 # El problema que resuelve
 
@@ -64,9 +66,34 @@ Una herramienta CLI + librería con tres piezas:
 
 El hueco real: **planificación de campaña**, no generación ni cracking. Nadie lo cubre.
 
+# Lo que cambió con hashcat 7
+
+La versión **7.0.0** (agosto de 2025) y la 7.1 no son un incremento menor: son un refactor de más de 900.000 líneas que toca justo lo que este proyecto modela.
+
+| Cambio | Qué implica para `crackbudget` |
+| - | - |
+| **Assimilation Bridge** | CPU, FPGA e intérpretes embebidos entran en el pipeline de cracking junto a la GPU. El modelo de rendimiento deja de ser «una cifra por GPU»: pasa a ser **heterogéneo por dispositivo** |
+| **Python Bridge Plugin** (y Rust en 7.1) | Se puede añadir un modo de hash escribiendo la lógica en Python, **sin compilar un kernel**. Cambia la relación del proyecto con hashcat: ya no es solo un planificador externo |
+| Autotune y gestión de memoria reescritos, fuera el tope de 4 GB | Los benchmarks anteriores a la 7.0 **no son comparables**. Un perfil de rendimiento tiene que llevar la versión de hashcat con la que se midió |
+| 58 tipos de hash nuevos y 20 extractores | El comparador de modos tiene más terreno, y más modos raros — que es justo donde la intuición del operador falla |
+| Soporte Docker oficial | El laboratorio reproducible del proyecto deja de ser un problema |
+
+> [!important]+ El Python Bridge reabre el alcance, no lo rompe
+> La nota mantenía «no envuelve a hashcat para ejecutarlo». Sigue siendo cierto para el **núcleo** (el planificador no lanza cracks), pero el bridge abre una integración legítima y barata: exponer el modelo de *yield* como plugin Python para que hashcat consulte el presupuesto. Es trabajo de la fase 4, no del primer entregable, y es exactamente el tipo de integración que hace que un proyecto se use en vez de admirarse.
+
+# Lo que la defensa de 2026 te va a romper
+
+El cracking es offline, así que aquí no hay WAF ni EDR. La defensa que degrada este proyecto es **la política de contraseñas moderna**, y es más efectiva que cualquier control técnico.
+
+- **NIST SP 800-63B-4 es final desde julio de 2025** y sustituye a la versión de marzo de 2020. Prohíbe las reglas de composición obligatorias y exige soportar contraseñas largas (hasta 64 caracteres). <mark style="background: #8000E1A6;">Eso invierte el supuesto sobre el que se construyen las máscaras</mark>: la complejidad obligatoria era lo que concentraba a los usuarios en patrones predecibles (`Empresa2026!`), y el modelo de keyspace podado por política se apoyaba en ella. Una organización que ha migrado a la rev 4 produce contraseñas más largas y menos patronizadas — el ataque de máscara pierde su mejor aliado.
+- **El cribado contra corpus de brechas**, donde se aplica, mata la fase de diccionario entera: si la política rechaza toda contraseña que esté en una lista de filtraciones, `rockyou` tiene *yield* cero por construcción. El modelo tiene que poder representar esa poda, o el plan empieza con un paso inútil.
+- **Argon2id como defecto** en los frameworks modernos es el final del camino: su coste es configurable en memoria además de en tiempo, lo que arruina la ventaja de la GPU (el paralelismo masivo no compra nada si cada intento necesita cientos de MB).
+
+La consecuencia de diseño: <mark style="background: #FF5582A6;">el modelo de *yield* tiene que tomar la política como entrada de primera clase, no como un ajuste opcional</mark>. Sin ella, el plan está calibrado contra una población de contraseñas que en un cliente maduro ya no existe. Y el propio hecho de poder decir «con vuestra política, ningún ataque dentro del presupuesto supera el 4 % de cobertura» es un entregable de valor para el cliente: la planificación también sirve para **certificar que la contraseña está bien defendida**.
+
 # Por qué Python
 
-Es un problema de modelado numérico y datos, el terreno natural de Python: `numpy`/`pandas` para la aritmética de keyspace y las curvas de éxito, `matplotlib` para las gráficas coste-beneficio del informe, y parseo trivial de la salida de `hashcat -b`. En Go escribirías a mano lo que aquí es una línea de `pandas`, y el output visual (curvas de cobertura) es donde Python brilla y Go sufre.
+Es un problema de modelado numérico y datos, el terreno natural de Python: `numpy`/`pandas` para la aritmética de keyspace y las curvas de éxito, `matplotlib` para las gráficas coste-beneficio del informe, y parseo trivial de la salida de `hashcat -b`. En Go escribirías a mano lo que aquí es una línea de `pandas`, y el output visual (curvas de cobertura) es donde Python brilla y Go sufre. Con el Python Bridge de hashcat 7, además, el lenguaje pasa a ser el camino de integración, no solo el de análisis.
 
 # Arquitectura
 
@@ -77,20 +104,39 @@ flowchart LR
   CLI["CLI (Typer)"] --> P["Planner<br/>coste marginal"]
   KS["KeyspaceModel"] --> P
   YM["YieldModel<br/>curvas de éxito"] --> P
-  HW["PerfProfile"] --> P
-  P --> R["Plan + ETA"]
+  HW["PerfProfile<br/>(por dispositivo)"] --> P
+  POL["PolicyModel<br/>(NIST 800-63B-4)"] --> YM
+  P --> R["Plan + ETA + cobertura"]
   R --> REP["Informe (matplotlib)"]
   subgraph Adaptadores
-    HB["parser hashcat -b"] --> HW
+    HB["parser hashcat -b<br/>(+ versión)"] --> HW
     DS["loader de datasets"] --> YM
   end
 ```
 
 - **Dominio** (`keyspace`, `yield`, `planner`): funciones puras, sin efectos. `KeyspaceModel` y `YieldModel` son estrategias intercambiables (un ataque diccionario, uno por máscara, uno híbrido implementan la misma interfaz `Attack`).
-- **Adaptadores**: `PerfProfile` (parsea `hashcat -b` o una tabla calibrada), `DatasetLoader` (curvas de éxito). Aislados tras interfaces → mockeables en test.
+- **Adaptadores**: `PerfProfile` (parsea `hashcat -b` o una tabla calibrada, **anotando la versión**), `DatasetLoader` (curvas de éxito). Aislados tras interfaces → mockeables en test.
 - **Presentación**: CLI y generador de informe. Nunca contienen lógica de decisión.
 
-Decisión de ingeniería clave: el *coste marginal* se calcula con **programación dinámica** sobre la secuencia de ataques (cada paso descuenta los hashes ya recuperados por los anteriores), no ataque a ataque de forma independiente — es lo que evita recomendar dos ataques que cubren lo mismo.
+## El algoritmo que lo hace no-trivial
+
+El *coste marginal* no se calcula ataque a ataque de forma independiente: cada paso **descuenta los hashes que los pasos anteriores ya recuperaron**. Esto es lo que evita recomendar dos ataques que cubren lo mismo, y es donde está la ingeniería del proyecto.
+
+```mermaid
+flowchart TB
+  S0["Estado: 0 recuperados<br/>0 h gastadas"] --> E{"Para cada ataque<br/>candidato"}
+  E --> C["coste = keyspace / velocidad"]
+  E --> Y["yield marginal =<br/>cobertura(ataque) − solapamiento<br/>con lo ya recuperado"]
+  C --> R["ratio = yield marginal / coste"]
+  Y --> R
+  R --> PICK["Elegir el de ratio máximo<br/>que quepa en el presupuesto"]
+  PICK --> S1["Estado: n recuperados<br/>h gastadas"]
+  S1 --> STOP{"¿Queda presupuesto<br/>y ratio > umbral?"}
+  STOP -->|sí| E
+  STOP -->|no| OUT["Plan final<br/>+ punto de corte justificado"]
+```
+
+<mark style="background: #FFB8EBA6;">El solapamiento es la parte difícil y la que nadie modela</mark>: `best64` sobre `rockyou` y `OneRule` sobre `rockyou` comparten buena parte de su cobertura. Tratarlos como independientes sobreestima el plan de forma optimista; es el error que convierte una estimación en un adorno. La aproximación honesta de la fase 3 es modelar el solapamiento por familias de reglas con un coeficiente calibrado por los post-mortem, y **declarar el supuesto en la salida**.
 
 # Stack de implementación (Python)
 
@@ -101,15 +147,16 @@ Decisión de ingeniería clave: el *coste marginal* se calcula con **programaci�
 | CLI | `Typer` | Subcomandos tipados, `--help` autogenerado y testeable con `CliRunner` sin lanzar procesos | `argparse` (boilerplate), `click` (menos integración con tipos) |
 | Gráficas | `matplotlib` | Exporta PNG/SVG estático para el informe, sin servidor | `plotly` — interactividad que un informe offline no usa |
 | Test | `pytest` + `Hypothesis` | *Property-based*: verificar invariantes del keyspace (monotonía respecto a longitud, cota superior) con casos generados, no tres ejemplos | Solo unit tests — no cubre el espacio |
+| Laboratorio | `hashcat` 7.x en Docker | El soporte Docker oficial de la 7.0 hace el benchmark y la validación reproducibles en cualquier máquina | Depender de la GPU del autor — nadie reproduce la cifra |
 
-> **Transversal a todo el catálogo**: `uv` para entorno y lock reproducibles, `ruff` (lint+formato), `mypy --strict`, y distribución como herramienta aislada con `uv tool`/`pipx`. Salida legible con `rich`, logs estructurados (JSON) con `structlog` para dejar evidencia.
+> **Transversal**: `uv`, `ruff`, `mypy --strict`, `rich`/`structlog`, distribución con `uv tool`/`pipx`. Desarrollado en [[34 - Estándar de ingeniería del catálogo Python]].
 
 # Plan de implementación por fases
 
-1. **Walking skeleton (semana 1)**: CLI mínima que, para un solo modo y un solo ataque diccionario, calcula keyspace → ETA con un `PerfProfile` hardcodeado. Atraviesa las tres capas de punta a punta; nada de yield todavía.
-2. **Modelo de rendimiento real**: adaptador que parsea `hashcat -b`; añadir máscaras, reglas (conteo real de `.rule`) e híbridos al `KeyspaceModel`.
-3. **Modelo de yield y coste marginal**: cargar curvas de éxito, implementar la programación dinámica del plan escalonado. Aquí aparece el valor diferenciador.
-4. **Comparador de modos + informe**: la vista multi-modo, la poda por política de contraseñas, y el export gráfico. Post-mortem de recalibración como cierre.
+1. **Walking skeleton (semana 1)**: CLI mínima que, para un solo modo y un solo ataque diccionario, calcula keyspace → ETA con un `PerfProfile` hardcodeado. Atraviesa las tres capas de punta a punta; nada de yield todavía. El laboratorio Docker se monta **aquí**, no al final.
+2. **Modelo de rendimiento real**: adaptador que parsea `hashcat -b` anotando versión y dispositivo; añadir máscaras, reglas (conteo real de `.rule`) e híbridos al `KeyspaceModel`.
+3. **Modelo de yield, solapamiento y coste marginal**: cargar curvas de éxito, implementar la programación dinámica del plan escalonado con descuento de solapamiento, y el `PolicyModel`. Aquí aparece el valor diferenciador.
+4. **Comparador de modos + informe (+ plugin del bridge)**: la vista multi-modo, la poda por política, el export gráfico, el post-mortem de recalibración y, si da tiempo, el plugin del Python Bridge.
 
 # Cosas a tener en cuenta
 
@@ -121,19 +168,33 @@ Decisión de ingeniería clave: el *coste marginal* se calcula con **programaci�
 - **No hardcodear catálogos de nube.** Precios e instancias GPU caducan (la receta de HTB con `8× Tesla K80` en GCP es literalmente irreproducible desde 2024). Si se estima coste cloud, que sea con datos consultados en el momento.
 - **Sal e iteraciones.** En `-m 22000` la sal es el ESSID y hashcat la amortiza; en bcrypt cada hash tiene su sal y su coste. El modelo tiene que distinguir hashes con sal única de los que la comparten.
 
+# Dónde se tuerce
+
+- **Convertirse en un wrapper de hashcat.** La tentación de «ya que planifico, lo lanzo» es la que mata el proyecto: pasa de tener una idea propia a ser una capa fina sobre una herramienta excelente. El núcleo no ejecuta nada.
+- **Coleccionar curvas de éxito en vez de modelar el solapamiento.** Añadir el décimo dataset es cómodo; modelar que dos ataques cubren lo mismo es incómodo y es donde está el valor. La fase 3 primero.
+- **Prometer precisión que el dominio no tiene.** Un plan que dice «recuperarás 47 contraseñas» se desmiente en la primera ejecución y se lleva por delante la credibilidad de la herramienta entera. Rangos, siempre.
+
 # Fuera de alcance
 
-No crackea nada — no envuelve a hashcat para ejecutarlo, solo planifica. No genera wordlists ni reglas (eso ya lo hacen PCFG/OMEN/maskprocessor). Mantener ese límite es lo que lo hace terminable en una o dos semanas y evita reimplementar medio ecosistema.
+No crackea nada — el núcleo no envuelve a hashcat para ejecutarlo, solo planifica (el plugin del bridge es integración opcional, no el producto). No genera wordlists ni reglas (eso ya lo hacen PCFG/OMEN/maskprocessor). Mantener ese límite es lo que lo hace terminable en una o dos semanas y evita reimplementar medio ecosistema.
 
-# Criterio de terminado
+# El entregable
 
-Presentable en el portfolio cuando: dado un `-m`, un recuento de hashes y un presupuesto de horas, emite un plan escalonado con ETA y cobertura esperada por paso; compara al menos tres modos dejando claro cuál es tratable; y un post-mortem sobre un crack real recalibra la curva y mejora la siguiente estimación.
+**Criterio de terminado.** Dado un `-m`, un recuento de hashes y un presupuesto de horas, emite un plan escalonado con ETA y cobertura esperada por paso; compara al menos tres modos dejando claro cuál es tratable; y un post-mortem sobre un crack real recalibra la curva y mejora la siguiente estimación.
+
+**La métrica de impacto.** Error absoluto medio entre la cobertura predicha y la obtenida, medido sobre al menos cinco cracks reales de corpus públicos. <mark style="background: #FF5582A6;">La cifra que se enseña es «predice la cobertura con ±N puntos»</mark>, no «calcula keyspaces». Métrica secundaria y más vendible: horas de GPU ahorradas frente a la secuencia ingenua `rockyou → best64 → máscara`, sobre el mismo corpus y el mismo presupuesto.
+
+**El laboratorio.** `hashcat` 7.x en Docker (soporte oficial desde la 7.0) con un corpus de hashes derivado de una brecha pública conocida, para la que la cobertura real es verificable. Dos perfiles de hardware en el repo —uno rápido, uno lento— para que la comparativa de modos se reproduzca sin GPU.
+
+**La demo.** Treinta segundos: el mismo volcado de 5.000 hashes NTLM y 5.000 bcrypt, el mismo presupuesto de 12 horas, y los dos planes lado a lado. El contraste —«en NTLM llegas hasta la máscara de 8; en bcrypt no terminas ni el diccionario»— cuenta la tesis del proyecto sin una línea de explicación. El README abre con el error que corrige: *el cracking se planifica con aritmética, no con intuición*.
 
 # Conexiones en el vault
 
-El modelo de ataques sale directamente de [[00 - Introducción a los ataques a contraseñas]] y de [[03 - Wordlists y reglas personalizadas]]; el detalle de modos, máscaras y benchmark vive en el arsenal de [[00 - Introducción a Hashcat]], [[03 - Máscaras y charsets personalizados]] y [[04 - Backends, dispositivos y tuning]]. Alimenta la fase de [[11 - Ataque a Active Directory y NTDS.dit]] (qué hacer con el volcado) y complementa al planificador [[04 - Planificador de spraying con modelo de bloqueo]] del catálogo de Go: aquel modela el riesgo de bloqueo *online*, este el presupuesto de cracking *offline*.
+El modelo de ataques sale directamente de [[00 - Introducción a los ataques a contraseñas]] y de [[03 - Wordlists y reglas personalizadas]]; el detalle de modos, máscaras y benchmark vive en el arsenal de [[00 - Introducción a Hashcat]], [[03 - Máscaras y charsets personalizados]] y [[04 - Backends, dispositivos y tuning]]. Alimenta la fase de [[11 - Ataque a Active Directory y NTDS.dit]] (qué hacer con el volcado) y complementa al planificador [[04 - Planificador de spraying con modelo de bloqueo]] del tramo de Go: aquel modela el riesgo de bloqueo *online*, este el presupuesto de cracking *offline*. El estándar común del tramo Python, en [[34 - Estándar de ingeniería del catálogo Python]].
 
 > [!info]+ Fuentes
-> - hashcat wiki, [mask_attack](https://hashcat.net/wiki/doku.php?id=mask_attack) — cálculo de keyspace de máscaras (consultado 2026-09-21).
-> - Synacktiv, [Unleash the dino: time-based strategies to improve password cracking](https://www.synacktiv.com/en/publications/unleash-the-dino-time-based-strategies-to-improve-password-cracking) — la estrategia fast-to-thorough como método (2026).
+> - hashcat, [v7.0.0 release thread](https://hashcat.net/forum/thread-13330.html) y [v7.1.0](https://hashcat.net/forum/thread-13353.html) — Assimilation Bridge, Python/Rust Bridge Plugin, autotune y memoria reescritos (consultado 2026-12-27).
+> - hashcat wiki, [mask_attack](https://hashcat.net/wiki/doku.php?id=mask_attack) — cálculo de keyspace de máscaras.
+> - NIST, [SP 800-63B-4 — Digital Identity Guidelines: Authentication and Authenticator Management](https://csrc.nist.gov/pubs/sp/800/63/B/4/final) (final, julio de 2025) — retirada de las reglas de composición obligatorias; sustituye a la edición de 2020.
+> - Synacktiv, [Unleash the dino: time-based strategies to improve password cracking](https://www.synacktiv.com/en/publications/unleash-the-dino-time-based-strategies-to-improve-password-cracking) — la estrategia fast-to-thorough como método.
 > - Weir, Aggarwal et al., *Password Cracking Using Probabilistic Context-Free Grammars* (IEEE S&P) — base teórica de las curvas de éxito.

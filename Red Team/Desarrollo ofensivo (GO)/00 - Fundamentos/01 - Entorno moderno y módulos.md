@@ -98,7 +98,7 @@ $ go install github.com/ffuf/ffuf/v2@latest
 $ go install github.com/projectdiscovery/httpx/cmd/httpx@latest
 ```
 
-El binario cae en `$GOPATH/bin`. Así montas buena parte de tu arsenal (ver [[00 - Arsenal Go ofensivo]]) sin `git clone` ni `make`. El `@latest`/`@v3.x.x` fija exactamente qué versión compilas — reproducible y auditable.
+El binario cae en `$GOPATH/bin`. Así montas buena parte de tu arsenal (ver [[01 - Herramientas del ecosistema Go ofensivo]]) sin `git clone` ni `make`. El `@latest`/`@v3.x.x` fija exactamente qué versión compilas — reproducible y auditable.
 
 Para **fijar las herramientas que usa tu propio proyecto** (linters, `govulncheck`), Go 1.24+ usa directivas `tool` en el `go.mod` en vez del viejo truco `tools.go`:
 
@@ -123,4 +123,4 @@ nuclei: go1.26
         ...
 ```
 
-Para un implante eso es un regalo al equipo azul: revela tu estructura de proyecto y tu toolchain. Se recorta en compilación (`-trimpath`, `-buildvcs=false`, `-ldflags "-s -w"`), tema que se trata a fondo en [[01 - OPSEC y detección de binarios Go]]. De momento, quédate con que **el entorno moderno también deja rastro** y que el siguiente paso es dominar el toolchain de compilación: [[02 - Toolchain y compilación]].
+Para un implante eso es un regalo al equipo azul: revela tu estructura de proyecto y tu toolchain. Se recorta en compilación (`-trimpath`, `-buildvcs=false`, `-ldflags "-s -w"`), tema que se trata a fondo en [[02 - OPSEC del binario Go]]. De momento, quédate con que **el entorno moderno también deja rastro** y que el siguiente paso es dominar el toolchain de compilación: [[02 - Toolchain y compilación]].

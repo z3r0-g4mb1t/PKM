@@ -49,7 +49,10 @@ El núcleo del método: cada señal que ves en el historial del proxy apunta a u
 | Parámetro reflejado en la respuesta | [[00 - Introducción a XSS\|XSS]] · [[01 - Introducción a CRLF Injection\|CRLF]] |
 | Parámetro con URL de destino / redirección | [[00 - Introducción a Open Redirect\|Open redirect]] · [[00 - Introducción a los ataques server-side\|SSRF]] |
 | Webhook / integración / "fetch de una URL" | [[00 - Introducción a los ataques server-side\|SSRF]] |
-| Comilla, bracket o `;` cambian la respuesta | [[00 - Introducción a SQL Injection\|SQLi]] |
+| Comilla, bracket o `;` cambian la respuesta | [[00 - Introducción a SQL Injection\|SQLi]] — y antes de asumirlo, descartar [[00 - Introducción a XPath Injection\|XPath]] y [[00 - Introducción a LDAP Injection\|LDAP]], que responden igual a una comilla |
+| La app te devuelve un **PDF, factura o informe** con datos tuyos | <mark style="background: #FFB86CA6;">[[07 - Playbook de PDF Injection\|PDF Injection]]</mark> — superficie casi virgen: SSRF y LFI desde el renderizador, y la clase B aunque la librería no acepte HTML |
+| Llega un **email de notificación** con texto que tú pusiste | [[10 - Playbook de SSTI\|SSTI]] por el canal de salida — es el patrón del reporte de Uber (.000) |
+| Login contra directorio corporativo, o buscador de empleados | [[08 - Playbook de LDAP Injection\|LDAP Injection]] |
 | Upload de fichero o manipulación de imagen | [[00 - Introducción a los File Upload Attacks\|File upload]] · [[00 - Introducción a Command Injection\|RCE]] |
 | Suplantación de usuario / datos privados en la respuesta | Info disclosure ([[06 - Introducción a IDOR\|IDOR]]) |
 | Versión de software expuesta (PHP, nginx, framework) | CVE sin parchear ([[09 - Fingerprinting web\|fingerprint]]) |

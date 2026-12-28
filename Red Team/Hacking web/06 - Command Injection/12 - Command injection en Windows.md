@@ -6,7 +6,7 @@ tags:
 Descripción: "Windows no tiene execve con array: CreateProcess recibe una cadena única, y esa asimetría rompe la defensa que en Linux funciona"
 Fecha de actualización: 2026-12-11
 Nota previa: "[[11 - Argument injection]]"
-Nota siguiente:
+Nota siguiente: "[[13 - Telemetría y caza en Linux]]"
 Area: "[[Command Injection.base|Command Injection]]"
 ---
 Todo el sub-tema se ha escrito pensando en Linux, y la mayoría del material público hace lo mismo. Windows merece nota aparte porque <mark style="background: #FF5582A6;">la causa raíz es distinta a nivel de sistema operativo</mark>, no solo la sintaxis: la defensa que en Linux cierra el agujero —pasar los argumentos como array— en Windows es estructuralmente imposible.

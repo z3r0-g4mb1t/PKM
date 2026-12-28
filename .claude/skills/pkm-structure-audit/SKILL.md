@@ -130,16 +130,20 @@ $ obsidian dev:errors                               # errores de fórmula tras r
 
 ## Lo que ya vigila la Home (no hace falta scriptearlo)
 
-Desde 2026-12-26 la sección **«Integridad de la estructura»** de `🏡 Home` lleva dos paneles en vivo que cubren parte de estos checks. Mirarlos **antes** de montar scripts:
+Desde el rediseño del 2026-12-27 (ADR 075), la sección **«Salud del vault»** de `🏡 Home` reúne en vivo parte de estos checks: diez indicadores, y al pulsar uno se abre su lista con cómo se arregla. Mirarlos **antes** de montar scripts:
 
-| Panel | Cubre | Checks de arriba |
+| Indicador | Cubre | Checks de arriba |
 | - | - | - |
-| Jerarquía de MOCs | `.base` Level 2 sin ninguna nota, y carpetas con notas fuera de todo índice | 6 y 9 (parcial) |
-| Higiene de etiquetas | padre+hijo en la misma nota, etiquetas con espacio / `#` / tilde, etiquetas de un solo uso | 4 (parcial) |
+| Cadenas rotas | `Nota previa` / `Nota siguiente` que apuntan a una nota que no existe | 2 (parcial) |
+| Enlaces rotos | wikilinks del cuerpo sin destino (`metadataCache.unresolvedLinks`), sin las notas exentas ni la Home | 1 |
+| Rutas del temario | rutas entre backticks de las líneas de módulo de `📋 Temario.md` que ya no existen como carpeta | — (nuevo) |
+| Sin fecha · Sin Area · Sin Descripción | frontmatter incompleto | 7 (parcial) |
+| `.base` sin notas · Carpetas sin índice | `.base` Level 2 vacíos, y carpetas con notas fuera de todo índice | 6 y 9 (parcial) |
+| Padre + hijo · Etiquetas mal formadas | padre e hijo en la misma nota; etiquetas con espacio, `#` o tilde (las de un solo uso van en la cabecera) | 4 (parcial) |
 
-Y las tarjetas de **«Los ejes del vault»** miden la cobertura de cada `Tipo/*` sobre los 274 sub-temas, con la lista de los que faltan: eso cubre el eje 2 y 3 de `CLAUDE.md` sin consulta extra.
+La **matriz «Cobertura de los ejes»** mide cada `Tipo/*` sobre los sub-temas de `Red Team/` (sin `Proyectos/`), `Blue Team/` y `Redes/`: **173** el 2026-12-27, no los 274 de antes, que incluían Tools, Ingeniería, Recursos e Inglés. Cada celda lista los sub-temas que faltan, así que cubre los ejes sin consulta extra. Un hueco fuera de ese ámbito no es deuda de ejes.
 
-El **«Radar de deuda»** excluye a propósito las notas exentas de `Area` (ADR, plantillas, raíz del vault) y las áreas temporales `Inglés/` y `Optimizaciones/`: si un informe las reporta como deuda, el informe está mal.
+Las comprobaciones excluyen a propósito las notas exentas de `Area` (ADR, plantillas, raíz del vault) y las áreas temporales `Inglés/` y `Optimizaciones/`: si un informe las reporta como deuda, el informe está mal. La deuda declarada en `📋 Temario.md § Deuda conocida` (hoy, el proyecto C2 y el set de Sliver) sale **agrupada como «conocida», con su motivo,** y no cuenta como aviso. Es la fuente única: si se salda una deuda, se borra su línea allí.
 
 ## Después del informe
 

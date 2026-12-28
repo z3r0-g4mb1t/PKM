@@ -5,7 +5,7 @@ tags:
   - Tipo/Introduccion
 Descripción: "Ejecución de comandos del SO desde una entrada web: los sinks por lenguaje, la distinción crítica entre invocar una shell o no, y dónde sobrevive la clase en 2026"
 Fecha de actualización: 2026-12-11
-Nota previa:
+Nota previa: ""
 Nota siguiente: "[[01 - Detección de Command Injection]]"
 Area: "[[Command Injection.base|Command Injection]]"
 ---

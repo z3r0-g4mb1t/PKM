@@ -7,7 +7,7 @@ tags:
   - Tipo/Introduccion
   - Tipo/Playbook
 Descripción: "Mapa operativo de toda la fase de recon web: qué hacer siempre y, según lo que obtengas, por dónde seguir — un árbol de decisión enlazado para usar ante un objetivo real"
-Fecha de actualización: 2026-12-08
+Fecha de actualización: 2026-12-27
 Nota previa: "[[33 - Scope, programa y gestión de datos de recon]]"
 Nota siguiente: "[[35 - Telemetría del recon - qué ve el defensor]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -159,7 +159,13 @@ El recon no es un fin: convierte un objetivo opaco en un **mapa de endpoints y p
 | `id`/objeto en URL o API (`/users/123`) | [[00 - Introducción a los Web Attacks\|IDOR]] · [[00 - Introducción a las API Attacks\|BOLA]] |
 | Parámetro con ruta de fichero | [[00 - Introducción a File Inclusion\|LFI/RFI]] |
 | Parámetro con URL / función que sale a la red | [[00 - Introducción a los ataques server-side\|SSRF]] |
-| Parámetro que llega a un comando del sistema | [[00 - Introducción a Command Injection\|Command Injection]] |
+| Parámetro que llega a un comando del sistema | [[00 - Introducción a Command Injection\|Command Injection]] · [[14 - Playbook de Command Injection\|playbook]] |
+| Aritmética que se evalúa (`{{7*7}}`→`49`) | [[00 - Motores de plantillas e introducción a SSTI\|SSTI]] · [[10 - Playbook de SSTI\|playbook]] |
+| Backend XML, error de parser XPath, login contra un `.xml` | [[00 - Introducción a XPath Injection\|XPath Injection]] · [[10 - Playbook de XPath Injection\|playbook]] |
+| Login o buscador contra un directorio (AD, OpenLDAP) | [[00 - Introducción a LDAP Injection\|LDAP Injection]] · [[08 - Playbook de LDAP Injection\|playbook]] |
+| La app **genera un PDF** con datos que tú controlas | [[00 - Introducción a HTML injection en generadores de PDF\|PDF Injection]] · [[07 - Playbook de PDF Injection\|playbook]] |
+| Extensión `.shtml`/`.shtm`/`.stm`, o Apache con `XBitHack` | [[00 - Inyección SSI (Server-Side Includes)\|SSI]] · [[03 - Playbook de SSI Injection\|playbook]] |
+| Transformación o export XML (`.xsl`, `?format=xml`) | [[00 - Inyección XSLT\|XSLT]] · [[04 - Playbook de XSLT Injection\|playbook]] |
 | Subida de ficheros | [[00 - Introducción a los File Upload Attacks\|File Upload]] |
 | Login / reset / JWT / OAuth | [[00 - Introducción a la autenticación\|Autenticación]] |
 | `redirect`/`url`/`next` | [[00 - Introducción a Open Redirect\|Open Redirect]] |

@@ -1,5 +1,5 @@
 formulas:
-  nivel: if(Dificultad >= 5, "⬛⬛⬛⬛⬛", if(Dificultad == 4, "⬛⬛⬛⬛", if(Dificultad == 3, "⬛⬛⬛", if(Dificultad == 2, "⬛⬛", "⬛"))))
+  nivel: if(!file.hasProperty("Dificultad"), "—", if(Dificultad >= 5, "⬛⬛⬛⬛⬛", if(Dificultad == 4, "⬛⬛⬛⬛", if(Dificultad == 3, "⬛⬛⬛", if(Dificultad == 2, "⬛⬛", "⬛")))))
   días: if(file.hasProperty("Fecha de actualización"), (now() - note["Fecha de actualización"]).days.round(0), "")
 properties:
   formula.nivel:
@@ -112,6 +112,7 @@ views:
         - Area == link("Proyectos ofensivos.base", "Proyectos ofensivos")
         - Estado != "Terminado"
         - Estado != "Descartado"
+        - Estado != "Referencia"
     order:
       - file.name
       - Estado

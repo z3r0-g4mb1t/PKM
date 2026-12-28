@@ -119,4 +119,4 @@ Equivale al `SELECT name, email` de SQL (frente al `SELECT *`, que sería un `fi
 > Create = `insertOne`/`insertMany` · Read = `find`/`findOne` · Update = `updateOne`/`updateMany`/`replaceOne` (con `$set`) · Delete = `deleteOne`/`deleteMany`. Un filtro es un objeto `{ campo: valor }` o `{ campo: { $op: valor } }`. Operadores de comparación con prefijo `$`: `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$nin`, `$ne`…
 
 > [!info]+ De la shell al ODM
-> En la aplicación MERN no se usa la shell directamente: [[04-Mongoose y el patrón ODM en Express|mongoose]] envuelve estas operaciones en métodos sobre modelos (`Model.find()`, `Model.create()`…) y añade esquema y validación. Ver también [[💽🧬 Modelos en Mongoose]] y [[📶📡 Conexión con MongoDB]].
+> En la aplicación MERN no se usa la shell directamente: [[04-Mongoose y el patrón ODM en Express|mongoose]] envuelve estas operaciones en métodos sobre modelos (`Model.find()`, `Model.create()`…) y añade esquema y validación. Cada operación de esta nota tiene su método equivalente en [[04-Mongoose y el patrón ODM en Express#Métodos del modelo (las operaciones CRUD)|los métodos del modelo]].

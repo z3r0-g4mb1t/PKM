@@ -9,7 +9,7 @@ tags:
 Descripción: "Herramienta única que mapea toda la superficie HTTP, fingerprintea el datastore de cada sink y explota inyección SQL y NoSQL con detección, evasión y extracción propias"
 Fecha de actualización: 2026-10-10
 Nota previa: "[[29 - Cazador de cadenas de gadgets pickle]]"
-Nota siguiente: ""
+Nota siguiente: "[[31 - Inferencia de Conditional Access en Entra ID]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 5

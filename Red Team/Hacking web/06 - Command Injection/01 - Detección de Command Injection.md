@@ -3,7 +3,6 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Command-Injection
-  - Tipo/Deteccion
 Descripción: "Metodología para confirmar una inyección cuando no ves la salida: oráculos de respuesta, exfiltración por DNS con sus límites reales y el caso de segundo orden"
 Fecha de actualización: 2026-12-11
 Nota previa: "[[00 - Introducción a Command Injection]]"

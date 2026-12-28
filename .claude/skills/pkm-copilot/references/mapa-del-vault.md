@@ -31,9 +31,26 @@ Ya hay secuencias trazadas. Si la situación encaja en una, se cita y se adapta 
 > [!important]+ El tag `Tipo/Playbook` es el atajo (alta: ADR 067, 2026-12-26)
 > Una nota `Tipo/Playbook` da la **línea principal ordenada**, las **ramas con su disparador** («si la respuesta es X → ir a Y») y el **criterio de abandono** del sub-tema. Consultarlo **antes** de reconstruir un procedimiento a mano desde notas atómicas.
 >
-> **Cobertura real: 10 de 274 sub-temas.** Es un eje joven, así que la ausencia de nota `Tipo/Playbook` **no significa que no haya procedimiento** — significa que todavía está repartido por las notas del sub-tema y hay que componerlo. No reportarlo como hueco de contenido.
+> **Cobertura real: 17 de 274 sub-temas.** Es un eje joven, así que la ausencia de nota `Tipo/Playbook` **no significa que no haya procedimiento** — significa que todavía está repartido por las notas del sub-tema y hay que componerlo. No reportarlo como hueco de contenido.
 >
-> Hoy lo llevan: metodologías de Wi-Fi (pentest, cracking de PSK, engagement), AI Hacking (engagement y playbook de red teaming), recon web (`02/34`), footprinting (`Pentesting/02/00`), servicios comunes (`Pentesting/07/01`), Common Applications (`19/00`) y bug bounty (`30/03`). **Falta taguear** `Active Directory/15 - Playbook/80`.
+> Hoy lo llevan: metodologías de Wi-Fi (pentest, cracking de PSK, engagement), AI Hacking (engagement y playbook de red teaming), recon web (`02/34`), footprinting (`Pentesting/02/00`), servicios comunes (`Pentesting/07/01`), Common Applications (`19/00`), bug bounty (`30/03`) y **las siete clases de inyección** del bloque de abajo. **Falta taguear** `Active Directory/15 - Playbook/80`.
+
+> [!success]+ El bloque de inyección tiene playbook completo (alta: 2026-12-27)
+> Las siete clases de inyección no-SQL tienen playbook **y** nota de telemetría defensiva. Es el bloque con mejor cobertura de ejes del vault, y la primera parada en modo atasco cuando el bug es de inyección:
+>
+> | Clase | Playbook | Telemetría |
+> | - | - | - |
+> | Command Injection | `06 - Command Injection/14` | `06/13` (Linux) + `06/12` (Windows) |
+> | SSTI | `13 - SSTI/10` | `13 - SSTI/09` |
+> | SSI | `14 - SSI/03` | `14 - SSI/02` |
+> | XSLT | `15 - XSLT/04` | `15 - XSLT/03` |
+> | LDAP Injection | `21 - LDAP Injection/08` | `21/07` |
+> | XPath Injection | `22 - XPath Injection/10` | `22/09` |
+> | PDF Injection | `23 - PDF Injection/07` | `23/06` |
+>
+> La clase **B** de PDF (inyección en el *formato*, no en el HTML) vive en `23 - PDF Injection/03` y es la que casi nadie prueba: aplica aunque la app use una librería «segura» que no acepte HTML.
+>
+> **Lo que más rinde de ese bloque en modo atasco**: cada playbook empieza por *identificar el motor/procesador* antes de elegir `payload`, porque en XPath, XSLT, SSTI y PDF la mitad de los `payloads` publicados no existen en el motor que hay delante. Si el usuario dice «probé el payload de X y no funciona», esa es la primera hipótesis, no «hay un filtro».
 
 - **Recon web** → `Red Team/Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md` + `Mapa de decisión del recon web.canvas` (misma carpeta).
 - **Encadenar bugs** → `Red Team/Hacking web/40 - Encadenamiento de exploits/`: `00 - Anatomía de una cadena de explotación`, `01 - Catálogo de cadenas canónicas`, `02 - Del primitivo al impacto demostrable`.
@@ -42,6 +59,7 @@ Ya hay secuencias trazadas. Si la situación encaja en una, se cita y se adapta 
 - **Servicios comunes** → `Red Team/Pentesting/07 - Ataque a servicios comunes/01 - Metodología de ataque a servicios comunes.md` (orden de prioridad + matriz credencial × servicio).
 - **Aplicaciones conocidas** → `Red Team/Hacking web/19 - Common Applications/00 - Introducción y metodología.md` (+ su `Catálogo/`).
 - **De la web al RCE en red interna** → `Red Team/Pentesting/12 - Ataque a redes empresariales/05 - De la web al RCE - cadenas de explotación.md` (seis cadenas completas).
+- **Inyección no-SQL (las 7 clases)** → ver el bloque `Tipo/Playbook` de arriba. Entrada rápida por síntoma: backend XML → `22 - XPath Injection/10`; directorio/login LDAP → `21/08`; la app genera un PDF → `23/07` (y si la librería no acepta HTML, `23/03`); `{{7*7}}` da `49` → `13 - SSTI/10`; `.shtml` → `14 - SSI/03`; transformación XML → `15 - XSLT/04`; comando del SO → `06/14`.
 - **Detección de bug por clase**: casi todo sub-tema tiene su nota de descubrimiento (`04 - XSS/05 - Descubrimiento de XSS`, `05 - SQL Injection/01 - Introducción/01 - Detección de SQL Injection`, `06 - Command Injection/01 - Detección`, `23 - PDF Injection/01 - Detección y fingerprinting`). Es el punto de entrada correcto cuando la superficie está identificada pero el bug no.
 
 ## Áreas transversales (lo que NO vive bajo el tema del bug)

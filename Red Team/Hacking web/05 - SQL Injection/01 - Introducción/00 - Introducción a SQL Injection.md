@@ -4,7 +4,7 @@ tags:
   - SQLi
   - Tipo/Introduccion
 Descripción: "La SQL injection es la explotación de una consulta que mezcla código y datos en una misma cadena, y de un parser que no sabe distinguirlos"
-Fecha de actualización: 2026-12-10
+Fecha de actualización: 2026-12-27
 Nota previa:
 Nota siguiente: "[[01 - Detección de SQL Injection]]"
 Area: "[[SQL Injection.base|SQL Injection]]"
@@ -102,6 +102,19 @@ No es una contradicción: <mark style="background: #FFB86CA6;">miden cosas disti
 - **Código legacy y dispositivos embebidos** (routers, NAS, cámaras, paneles internos), donde nunca llegó el framework que parametriza.
 
 El impacto justifica el esfuerzo: <mark style="background: #FFB86CA6;">lectura y modificación de datos arbitrarios, bypass de autenticación, y —según privilegios— lectura/escritura de ficheros y ejecución de comandos en el host del DBMS</mark>. El siguiente paso es saber **detectarla** de forma metódica: [[01 - Detección de SQL Injection]].
+
+> [!important]+ SQL no es la única inyección del backend
+> `A05 Injection` del OWASP Top 10 cubre **toda** la familia, y en un objetivo real el almacén no siempre es relacional. El método es el mismo —entrada que cruza de dato a sintaxis— y cambian el lenguaje y el repertorio:
+>
+> | Si el backend es… | La clase es | Diferencia clave con SQLi |
+> | - | - | - |
+> | Un documento XML | [[00 - Introducción a XPath Injection\|XPath Injection]] | No hay `UNION` ni comentarios; el `' or '1'='1` sí funciona |
+> | Un directorio (AD, OpenLDAP) | [[00 - Introducción a LDAP Injection\|LDAP Injection]] | Notación prefija, y **dos** superficies: filtro y DN |
+> | MongoDB, CouchDB, Redis | [[01 - Introducción a la NoSQL injection\|NoSQL Injection]] | Operadores (``, ``) en vez de sintaxis de cadena |
+> | Un motor de plantillas | [[00 - Motores de plantillas e introducción a SSTI\|SSTI]] | <mark style="background: #FFB86CA6;">Es clase RCE, no clase lectura-de-datos</mark> |
+> | Una transformación XML | [[00 - Inyección XSLT\|XSLT]] | El payload depende del **procesador**, no del lenguaje |
+>
+> Conviene saberlo al detectar: un `'` que rompe la respuesta no implica SQLi. El [[08 - Playbook de LDAP Injection\|playbook de LDAP]] y el [[10 - Playbook de XPath Injection\|de XPath]] empiezan justo por distinguir cuál de las tres tienes delante.
 
 > [!info]+ Variante moderna — `text-to-SQL`
 > Cuando un LLM traduce lenguaje natural a SQL, el atacante no controla un valor dentro de la consulta: controla **la consulta entera**. Las sentencias preparadas dejan de aplicar, porque <mark style="background: #FF5582A6;">no hay plan fijo del que separar los datos</mark> — la defensa se desplaza a los privilegios de la cuenta y a una capa de autorización por fila. Ver [[02 - SQL injection a través del LLM]].

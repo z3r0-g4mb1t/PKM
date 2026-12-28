@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Explotacion
   - Server-Side/SSTI
-Descripción: "Los payloads 'de libro' (self.__init__.__globals__...) son verbosos y están llenos de guiones bajos y keywords que cualquier filtro bloquea"
-Fecha de actualización: 2026-06-22
+Descripción: "Gadgets cortos en vez de la cadena de libro, mover los tokens prohibidos a request, y los CVE que han roto el sandbox de Jinja2 y de Twig"
+Fecha de actualización: 2026-12-27
 Nota previa: "[[03 - Explotación de SSTI - Twig]]"
 Nota siguiente: "[[05 - SSTI en motores de JavaScript y .NET]]"
 Area: "[[SSTI.base|SSTI]]"
@@ -35,9 +35,10 @@ La técnica madre: <mark style="background: #FF5582A6;">no escribir el string pr
 - **Sin guion bajo `_`** ni keywords: pasar el atributo por parámetro con el filtro `|attr`:
 
 ```jinja2
-{{ ()|attr(request.args.cls)|attr(request.args.glob) }}
+{{ lipsum|attr(request.args.g)|attr(request.args.gi)(request.args.o)|attr(request.args.p)(request.args.c)|attr(request.args.r)() }}
 ```
-con `?cls=__class__&glob=__globals__`. Los `__class__`/`__globals__` viajan en la query, no en la plantilla.
+
+con `?g=__globals__&gi=__getitem__&o=os&p=popen&c=id&r=read`. <mark style="background: #FFB8EBA6;">Ni un solo guion bajo, ni un punto, ni una comilla en el cuerpo del payload</mark>: todo viaja en la query, que el filtro de plantilla no inspecciona. La clave es encadenar `|attr` con `__getitem__` para indexar sin corchetes ni puntos.
 
 - **Sin punto `.`**: usar notación `[]` y `|attr`:
 
@@ -53,10 +54,22 @@ con `?cls=__class__&glob=__globals__`. Los `__class__`/`__globals__` viajan en l
 
 # Escapar del `SandboxedEnvironment` de Jinja2
 
-El `SandboxedEnvironment` bloquea el acceso a atributos "inseguros" (los que empiezan por `_`). Pero **se ha escapado repetidamente** a través del método `str.format`, que la sandbox no interceptaba bien:
+> [!important]+ Primero: comprueba si hay sandbox siquiera
+> `SandboxedEnvironment` **no es el modo por defecto**. Hay que instanciarlo a propósito (`from jinja2.sandbox import SandboxedEnvironment`), y <mark style="background: #FF5582A6;">la inmensa mayoría de las apps Flask usan el `Environment` normal</mark>, que no bloquea nada. El síntoma que los distingue, con el mensaje literal de `jinja2/sandbox.py`:
+>
+> ```text
+> con sandbox:  access to attribute '__class__' of 'str' object is unsafe.
+> sin sandbox:  <class 'str'>
+> ```
+>
+> Matiz que se pasa por alto: `unsafe_undefined()` **no lanza la excepción al acceder**, devuelve un `Undefined` con `exc=SecurityError`. El `SecurityError` salta cuando *usas* el valor. Por eso un `{{ "".__class__ }}` a secas puede renderizar vacío y parecer un filtro, cuando es el sandbox. Haz esta prueba antes de buscar un CVE de escape — nueve de cada diez veces no hay sandbox que escapar.
 
-- **`CVE-2024-56326`** (Jinja2 < 3.1.5): guardar una referencia a `str.format` y pasarla a un filtro elude la intercepción de la sandbox. **Requiere** que la app tenga un *filtro custom* que invoque el callable recibido —ningún filtro built-in lo dispara—.
-- **`CVE-2025-27516`** (Jinja2 < 3.1.6): `{{ ''|attr('format') }}` obtiene la referencia al método `format` saltándose la validación de atributos del entorno.
+El `SandboxedEnvironment` bloquea el acceso a atributos "inseguros" (los que empiezan por `_`). Pero **se ha escapado repetidamente** a través del método `str.format`, que el sandbox no interceptaba bien:
+
+| CVE | Corregido en | CVSS (NVD) | Mecanismo y condición |
+| - | - | - | - |
+| `CVE-2024-56326` | **3.1.5** | 7.8 · *High* | Guardar una referencia a `str.format` y pasarla a un filtro elude la intercepción del sandbox. <mark style="background: #FFB8EBA6;">**Requiere** que la app tenga un *filtro custom* que invoque el callable que recibe</mark> — ningún filtro built-in lo dispara, por eso el CNA lo puntuó 5.4 y NVD 7.8 |
+| `CVE-2025-27516` | **3.1.6** | 8.8 · *High* | `{{ ""|attr("format") }}` obtiene la referencia al método `format` saltándose la validación de atributos del entorno. Sin condiciones extra: por eso puntúa más alto |
 
 <mark style="background: #FFB86CA6;">Comprueba siempre la versión</mark> —`{{ lipsum.__globals__["jinja2"].__version__ }}`—: por debajo de **3.1.6**, el sandbox es explotable con payloads relativamente simples. Trátalo como barrera dura pero **no infranqueable**.
 
@@ -66,7 +79,19 @@ La `SandboxPolicy` de Twig limita tags/filtros/funciones permitidos. Vías de ev
 
 - **Filtros permitidos con callback**: `filter`, `map`, `reduce` aceptan una función PHP → `{{ ['id']|map('system') }}` ejecuta aunque `system` no esté en la whitelist. Funciona con el sandbox **no** global; bajo `SandboxPolicy` global, `filter`/`map`/`reduce` ya exigen un `Closure` (no un string-callback), **con independencia de `CVE-2022-23614`** — ese CVE parcheó el filtro `sort`, que era la excepción que no lo validaba (*"disallow non-closures in the `sort` filter when the sandbox is enabled"*).
 - **`_self.env`** (Twig **1.x**): `{{ _self.env.registerUndefinedFilterCallback("system") }}{{ _self.env.getFilter("id") }}`.
-- **CVEs de escape del sandbox**: `CVE-2024-45411` (incluir una plantilla precargada fuera del contexto sandbox → **RCE**); `CVE-2026-46635` (el filtro `column` lee propiedades fuera de la allowlist → **fuga de datos**; GitHub la valora *Low*, aunque el CVSS 3.1 de NVD la sube a *Medium*; no RCE; fix en Twig **3.26.0**); y su follow-up `CVE-2026-48808` (bypass residual del parche anterior, solo bajo sandboxing vía `SourcePolicyInterface`; CVSS 3.1 = 7.5 *High*; fix en Twig **3.27.0**). El sandbox de Twig, como el de Jinja2, ha caído varias veces — comprueba la versión.
+- **CVEs de escape del sandbox**, todos verificados contra NVD el 2026-12-27:
+
+| CVE | Corregido en | CVSS (NVD) | Qué consigue |
+| - | - | - | - |
+| `CVE-2022-23614` | 2.14.11 · 3.3.8 | hasta 9.8 · *Critical* | El filtro `sort` era el único que no validaba el callback bajo sandbox → **RCE** |
+| `CVE-2024-45411` | 1.44.8 · 2.16.1 · **3.14.0** | 8.6 · *High* | Incluir una plantilla precargada fuera del contexto sandbox → **RCE** |
+| `CVE-2026-46635` | **3.26.0** | 5.3 · *Medium* | El filtro `column` lee propiedades fuera de la allowlist → **fuga de datos**, no RCE |
+| `CVE-2026-48808` | **3.27.0** | 7.5 · *High* | Bypass residual del parche anterior; solo bajo sandboxing vía `SourcePolicyInterface` |
+
+<mark style="background: #FFB86CA6;">El sandbox de Twig ha caído cuatro veces en cuatro años</mark>, igual que el de Jinja2. Trátalo como una barrera que sube el coste, no como un muro: lo primero es siempre la versión.
+
+> [!warning]+ El reloj corre en contra del payload de callback
+> `checkArrow` marca tres épocas (detalle y código en [[03 - Explotación de SSTI - Twig|la nota 03]]): hasta 3.14 el *string-callback* pasa sin más fuera del sandbox; desde **3.15** emite un *deprecation* que puede quedar en el log de la app; y en **Twig 4.0** los filtros tipan el parámetro como `\Closure`, así que `'system'` ni se acepta. Twig 4.0.0-BETA3 es del 2026-12-21: en objetivos actualizados de 2027 en adelante, esta vía deja de existir y hay que ir al wrapper del CMS o a un CVE de escape.
 
 # Otros motores (referencia rápida)
 

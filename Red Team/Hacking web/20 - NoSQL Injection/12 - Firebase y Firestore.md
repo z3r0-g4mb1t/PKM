@@ -80,7 +80,7 @@ Firestore no tiene el atajo `.json`; se habla con su API REST:
 $ curl -s "https://firestore.googleapis.com/v1/projects/mi-app-prod/databases/(default)/documents/users?key=AIzaSy..."
 ```
 
-El nombre de la colección hay que conocerlo o adivinarlo (`users`, `profiles`, `orders`, `messages`, `config`, `admins`) — normalmente sale del propio bundle de JavaScript, que contiene las llamadas `collection("…")` de la aplicación. Una pasada de `grep -oE 'collection\(["'\'']([a-zA-Z_]+)' sobre el bundle da la lista completa en segundos.
+El nombre de la colección hay que conocerlo o adivinarlo (`users`, `profiles`, `orders`, `messages`, `config`, `admins`) — normalmente sale del propio bundle de JavaScript, que contiene las llamadas `collection("…")` de la aplicación. Una pasada de `grep -oE 'collection\(["'\'']([a-zA-Z_]+)'` sobre el bundle da la lista completa en segundos.
 
 # Paso 3: abusar del registro anónimo
 

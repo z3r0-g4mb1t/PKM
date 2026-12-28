@@ -35,7 +35,7 @@ Lo estándar es colocar los sensores "lo más arriba posible" —en el `egress`,
 *Cyberjutsu* propone trasladar la lógica de los exploradores ninja:
 
 1. **Modela la red y sus rutas de ataque** antes de colocar nada: dónde entra y sale la información, qué inspecciona cada sensor, dónde hay huecos.
-2. **Valida con red/pentest**: contrata un equipo que intente infiltrarse y comprueba qué vieron los sensores antes, durante y después. Un enfoque *purple team* (azul observando al rojo en tiempo real) es especialmente revelador.
+2. **Valida con red/pentest**: contrata un equipo que intente infiltrarse y comprueba qué vieron los sensores antes, durante y después. Un enfoque *purple team* (azul observando al rojo en tiempo real) es especialmente revelador. En el plano de control de la nube esa validación es medible acción por acción —qué llega al SIEM y con cuánto retraso real, no el documentado—: [[33 - Medidor de cobertura de telemetría en la nube]].
 3. **Sensores "de olfato" y "de oído"**: monitorizar señales indirectas — por ejemplo, el consumo de CPU o de energía de un sistema para detectar un `cryptominer` cuyo uso no correlaciona con la actividad del usuario.
 4. **Sensores pasivos como trampa**: interfaces que nunca deberían usarse configuradas para alertar si se activan — el equivalente digital de la <mark style="background: #8000E1A6;">arena rastrillada que revela las pisadas del intruso</mark>, ideal para detectar movimiento lateral donde no debería haberlo.
 5. **Sensores `togiki`**: en cooperación con el ISP, colocar detección **fuera** del propio límite de red para ver lo que los sensores internos no captan.

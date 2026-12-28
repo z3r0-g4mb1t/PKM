@@ -3,7 +3,6 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Command-Injection
-  - Tipo/Defensa
 Descripción: "Reconocimiento previo a la evasión: distinguir blacklist de app, allowlist y WAF, y aislar qué carácter dispara el bloqueo con el mínimo de peticiones"
 Fecha de actualización: 2026-12-11
 Nota previa: "[[02 - Operadores de inyección de comandos]]"

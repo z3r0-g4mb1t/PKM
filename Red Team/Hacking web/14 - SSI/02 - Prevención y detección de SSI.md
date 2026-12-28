@@ -7,7 +7,7 @@ tags:
 Descripción: "Prevenir la SSI injection: no dejar que el input forme directivas, más la configuración del servidor que acota dónde y qué se interpreta"
 Fecha de actualización: 2026-12-21
 Nota previa: "[[01 - Explotación de SSI - oráculos, exec e include]]"
-Nota siguiente: ""
+Nota siguiente: "[[03 - Playbook de SSI Injection]]"
 Area: "[[SSI.base|SSI]]"
 ---
 

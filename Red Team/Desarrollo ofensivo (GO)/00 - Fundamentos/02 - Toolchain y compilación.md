@@ -82,7 +82,7 @@ $ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build \
 ```
 
 > [!important]+ Esto es higiene, no evasión
-> Un binario Go sigue siendo grande y muy *fingerprintable* aunque lo strippes: el `Go build ID`, la `moduledata` y las cadenas del runtime dejan firma que YARA y EDR reconocen. El recorte y ofuscación de verdad (`garble` para símbolos y strings; por qué **no** usar UPX) es el tema de [[01 - OPSEC y detección de binarios Go]]. Aquí solo dejas de sangrar información gratis.
+> Un binario Go sigue siendo grande y muy *fingerprintable* aunque lo strippes: el `Go build ID`, la `moduledata` y las cadenas del runtime dejan firma que YARA y EDR reconocen. El recorte y ofuscación de verdad (`garble` para símbolos y strings; por qué **no** usar UPX) es el tema de [[02 - OPSEC del binario Go]]. Aquí solo dejas de sangrar información gratis.
 
 ## Linting moderno: `golint` ha muerto
 

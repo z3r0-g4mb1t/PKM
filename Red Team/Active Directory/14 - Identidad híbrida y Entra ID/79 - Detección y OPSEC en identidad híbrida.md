@@ -39,7 +39,7 @@ El puente híbrido está instrumentado a **ambos lados**, y la telemetría cloud
 - **Servidor de Connect como Tier 0**: sin admins de estación, sin navegación, parcheo prioritario. Es el *single point of pwn* del híbrido.
 - **gMSA para la sincronización** y **rotación periódica de `AZUREADSSOACC$`** (es el "krbtgt de la nube": si no se rota, el silver ticket es eterno).
 - **Token Protection + claves ligadas a TPM**: rompen el pass-the-PRT.
-- **CAE** (revocación casi en tiempo real) y **Conditional Access** estricto (bloquear *legacy auth*, exigir dispositivo conforme).
+- **CAE** (revocación casi en tiempo real) y **Conditional Access** estricto (bloquear *legacy auth*, exigir dispositivo conforme). Y validarlo **desde fuera**, no solo en el portal: el *What If* de Entra no modela las dependencias de servicio, así que la postura real se comprueba sondeando — ver [[31 - Inferencia de Conditional Access en Entra ID]].
 - **PHS sobre PTA/AD FS**: reduce la superficie on-prem (sin agente que parasitar, sin cert de firma que robar), y Golden SAML desaparece al retirar AD FS.
 - **Separar las identidades privilegiadas**: que una cuenta on-prem **no** sea Global Admin, y que los GA sean *cloud-only* — rompe el salto "admin sincronizado".
 

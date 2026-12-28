@@ -7,7 +7,7 @@ tags:
 Descripción: "Parametrizar en vez de concatenar es el arreglo; el resto es contención — con las tres preferencias de libxslt que casi nadie pone completas"
 Fecha de actualización: 2026-12-21
 Nota previa: "[[02 - Explotación de XSLT - lectura, SSRF y RCE]]"
-Nota siguiente: ""
+Nota siguiente: "[[04 - Playbook de XSLT Injection]]"
 Area: "[[XSLT.base|XSLT]]"
 ---
 

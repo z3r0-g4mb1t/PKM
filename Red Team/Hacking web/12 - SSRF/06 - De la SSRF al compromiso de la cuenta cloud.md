@@ -95,6 +95,7 @@ El reporte mínimo defendible lleva: **la petición SSRF que lo provoca**, la re
 > - **Las credenciales se redactan** en el reporte, y se avisa al cliente de que **las rote** — porque han salido del perímetro y han pasado por tu máquina.
 > - **Cada llamada deja rastro en CloudTrail** con tu IP de origen y el `userIdentity` del rol asumido. Eso es bueno (el cliente puede auditar lo que hiciste) y obliga a que lo que hagas sea defendible una por una.
 > - **No se asumen otros roles** (`sts assume-role`) sin autorización: es movimiento lateral dentro de la cuenta, otra categoría de alcance.
+> - **El impacto se determina por etapas, no enumerando a lo bruto.** Pasar de «la credencial es válida» a una severidad defendible con el mínimo de llamadas es un procedimiento con su propio diseño: [[32 - Triaje de radio de impacto de credenciales filtradas]].
 
 ## Fuentes
 

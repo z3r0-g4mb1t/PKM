@@ -3,6 +3,8 @@ tags:
   - Web/Red-Team
   - Pentesting/Enumeracion
   - Pentesting/Explotacion
+  - Command-Injection
+  - Tipo/Arsenal
 Descripción: "El set profesional por fases —mapeo, explotación con commix, evasión, shell y evidencia— con los flags que de verdad se usan"
 Fecha de actualización: 2026-12-11
 Nota previa: "[[09 - Prevención de Command Injection]]"
@@ -40,6 +42,8 @@ $ nuclei -u https://target.htb -tags cmdi,injection
 
 <mark style="background: #ADCCFFA6;">`commix` (COMMand Injection eXploiter) es la herramienta de referencia</mark>, lo que `sqlmap` es a la SQLi. <mark style="background: #FFB86CA6;">Automatiza la detección y la explotación</mark>: prueba operadores, confirma la inyección (incluida la ciega por tiempo) y abre un pseudo-terminal sobre el objetivo. HTB apenas lo nombra; en bug bounty es de lo primero que sacas tras confirmar el vector a mano.
 
+Tiene set propio en el arsenal del vault: [[00 - Introducción a commix|qué técnicas implementa y qué rompió la v4.2]], [[01 - Detección y explotación con commix|los flags que de verdad se usan]] y [[02 - commix en bug bounty - OPSEC y criterio|cuándo no lanzarlo]].
+
 ```shell-session
 $ commix --url="https://target.htb/ping.php" --data="ip=127.0.0.1"
 ```
@@ -62,7 +66,7 @@ Banderas que de verdad se usan:
 
 Cuando hay filtro o WAF, las técnicas manuales de las notas [[04 - Bypass de filtros de espacios|04]]–[[07 - Ofuscación avanzada de comandos|07]] se automatizan:
 
-- **`commix --tamper`**: módulos como `space2ifs`, `space2tab`, `space2htab`, `dollarat`, `uninitializedvariable` — el análogo a los *tamper scripts* de sqlmap. Encadenables.
+- **`commix --tamper`**: el análogo a los *tamper scripts* de sqlmap, encadenables y aplicados en orden determinista. <mark style="background: #FF5582A6;">El catálogo se consulta con `commix --list-tampers`, no en un cheatsheet</mark>: la release **v4.2 "Talos"** (dic-2026) renombró, cambió y eliminó opciones de la CLI, así que las listas de nombres publicadas antes de esa fecha pueden no corresponder a tu instalación. Los que la wiki documenta hoy incluyen `space2ifs`, `randomcase`, `dashlesstest`, `phphexname`, `phpconcat` y `phpregreplace`. Detalle en [[01 - Detección y explotación con commix|la nota de la herramienta]].
 - **Bashfuscator** / **Invoke-Obfuscation**: generadores de payload ofuscado ([[08 - Herramientas de evasión y ofuscación|nota 08]]).
 - **wafw00f**: identifica el WAF para elegir el repertorio de bypass correcto.
 
@@ -70,7 +74,8 @@ Cuando hay filtro o WAF, las técnicas manuales de las notas [[04 - Bypass de fi
 > Al contrario que el arsenal de [[15 - Arsenal de herramientas para File Inclusion|File Inclusion]] (lleno de herramientas muertas), aquí el set está mayormente vivo: <mark style="background: #ADCCFFA6;">`commix` sigue activo</mark> (commits en 2026) y todo el stack de ProjectDiscovery (`ffuf`, `nuclei`, `interactsh`) es de lo más mantenido del ecosistema. Los dos rezagados son de ofuscación: `Bashfuscator` e `Invoke-Obfuscation`/`Invoke-DOSfuscation` (Daniel Bohannon) llevan años sin commits, pero la técnica sigue siendo válida y no hay reemplazo directo — úsalos sabiendo que son estáticos.
 
 ```shell-session
-$ commix --url="https://target.htb/ping.php" --data="ip=127.0.0.1" --tamper=space2ifs,uninitializedvariable
+$ commix --list-tampers
+$ commix -r req.txt -p ip --tamper=space2ifs,randomcase
 ```
 
 # 4. Reverse shells y post-explotación
