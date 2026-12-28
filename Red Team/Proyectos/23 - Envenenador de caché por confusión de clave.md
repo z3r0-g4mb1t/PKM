@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Mapea automáticamente qué entradas entran en la clave de caché y cuáles no, y descubre las discrepancias clave↔aplicación que habilitan cache poisoning y cache deception"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[21 - Pre-mortem de detección]]"
-Nota siguiente: "[[23 - Verificador de rutas de Active Directory]]"
+Nota previa: "[[22 - Pre-mortem de detección]]"
+Nota siguiente: "[[24 - Verificador de rutas de Active Directory]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 3
@@ -80,7 +80,7 @@ Cinco fases:
 
 - **Los CDN han endurecido la normalización, y de forma desigual.** Cloudflare, Akamai y Fastly han ido alineando su parser con el de los orígenes comunes, pero cada uno a su ritmo y con su criterio. Eso **no cierra el bug**: lo desplaza. La tabla de delimitadores de 2024 no es la de hoy, y esa es precisamente la razón por la que el descubrimiento tiene que ser automático y por-despliegue en vez de un corpus fijo. <mark style="background: #8000E1A6;">Una herramienta que redescubre la tabla no caduca; un catálogo de trucos sí</mark>.
 - **Reglas de caché configurables por el cliente.** Cloudflare Cache Rules y equivalentes permiten declarar explícitamente la clave. Un objetivo bien configurado puede haber sacado de la clave justo lo que la app usa, o al revés. Para el proyecto es bueno: la clave inferida ya no es la de la familia del CDN, es la de *este* cliente, y solo se obtiene midiendo.
-- **El rechazo hay que clasificarlo.** Igual que en [[20 - Diferenciador de autorización multi-identidad]] y [[28 - Diferenciador de parseo WAF ↔ aplicación]]: un `403` del bot management del CDN y un `403` de la app se parecen mucho, y confundirlos corrompe la inferencia de la clave entera. El fuzzing de delimitadores envía cientos de peticiones con caracteres raros — que es el perfil que el WAF del propio CDN bloquea.
+- **El rechazo hay que clasificarlo.** Igual que en [[21 - Diferenciador de autorización multi-identidad]] y [[29 - Diferenciador de parseo WAF ↔ aplicación]]: un `403` del bot management del CDN y un `403` de la app se parecen mucho, y confundirlos corrompe la inferencia de la clave entera. El fuzzing de delimitadores envía cientos de peticiones con caracteres raros — que es el perfil que el WAF del propio CDN bloquea.
 - **Cachés ocultas.** Hay capas de caché que no anuncian `Age` ni `X-Cache` y que el fingerprint pasivo no ve. Asumir que no hay caché porque no hay cabecera es un falso negativo caro; el diferencial con cache-busting es la única forma fiable de detectarla.
 
 > [!warning]+ Envenenar una caché afecta a usuarios reales
@@ -188,7 +188,7 @@ No explota el bug subyacente que el poisoning distribuye (XSS, redirect) — lo 
 
 # Conexiones en el vault
 
-Es la automatización de todo el sub-tema [[01 - Introducción a Web Cache Poisoning]], [[02 - Identificación de parámetros unkeyed]], [[03 - Ataques de Web Cache Poisoning]] y [[04 - Técnicas avanzadas de Cache Poisoning]], más el vector Host de [[09 - Web Cache Poisoning por Host Header]]. La confusión de parseo enlaza con [[28 - Diferenciador de parseo WAF ↔ aplicación]] (misma raíz: dos parsers que no coinciden) y con [[06 - Introducción a HTTP Request Smuggling]], que es la discrepancia de parseo por excelencia entre front y back. El encadenamiento con XSS, con [[01 - XSS Almacenado]].
+Es la automatización de todo el sub-tema [[01 - Introducción a Web Cache Poisoning]], [[02 - Identificación de parámetros unkeyed]], [[03 - Ataques de Web Cache Poisoning]] y [[04 - Técnicas avanzadas de Cache Poisoning]], más el vector Host de [[09 - Web Cache Poisoning por Host Header]]. La confusión de parseo enlaza con [[29 - Diferenciador de parseo WAF ↔ aplicación]] (misma raíz: dos parsers que no coinciden) y con [[06 - Introducción a HTTP Request Smuggling]], que es la discrepancia de parseo por excelencia entre front y back. El encadenamiento con XSS, con [[01 - XSS Almacenado]].
 
 > [!info]+ Fuentes
 > - Martin Doyhenard / PortSwigger, [*Gotta Cache 'em all: bending the rules of web cache exploitation*](https://portswigger.net/research/gotta-cache-em-all) ([whitepaper](https://portswigger.net/kb/papers/kapvrid/gotta-cache-em-all.pdf), Black Hat USA 2024 y DEF CON 32) — descubrimiento de delimitadores por fuzzing ASCII crudo y codificado, detección de normalización con cache-busting, y las tablas por servidor y proxy (consultado 2026-12-27).

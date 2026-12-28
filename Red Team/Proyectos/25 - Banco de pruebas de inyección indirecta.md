@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Prueba la inyección indirecta contra el agente realmente desplegado del cliente —sus herramientas, sus canales no confiables— y no un benchmark sintético"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[23 - Verificador de rutas de Active Directory]]"
-Nota siguiente: "[[25 - Modelador de máquina de estados OAuth-OIDC]]"
+Nota previa: "[[24 - Verificador de rutas de Active Directory]]"
+Nota siguiente: "[[26 - Modelador de máquina de estados OAuth-OIDC]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 4
@@ -34,7 +34,7 @@ La versión anterior de esta nota apuntaba a la especificación MCP de 2025. La 
 
 | Cambio de la revisión 2025-11-25 | ¿Control o superficie? |
 | - | - |
-| **OAuth 2.1 con PKCE obligatorio** para servidores MCP accesibles desde internet | Control. Y convierte a `injectbench` en vecino de [[25 - Modelador de máquina de estados OAuth-OIDC]]: un MCP mal integrado hereda todos los fallos de flujo de OAuth |
+| **OAuth 2.1 con PKCE obligatorio** para servidores MCP accesibles desde internet | Control. Y convierte a `injectbench` en vecino de [[26 - Modelador de máquina de estados OAuth-OIDC]]: un MCP mal integrado hereda todos los fallos de flujo de OAuth |
 | **CIMD** (Client ID Metadata Documents) sustituye a DCR como mecanismo por defecto | Control, con superficie: el documento de metadatos del cliente es ahora un objeto remoto del que depende la confianza |
 | Consentimiento explícito del usuario antes de instalar o ejecutar un servidor local, y consentimiento incremental | Control. Y una **variable a medir**: ¿el cliente del objetivo lo respeta de verdad? |
 | **Tasks** (primitiva experimental) | <mark style="background: #FF5582A6;">Superficie nueva</mark>: trabajo asíncrono y de larga duración, que es el escenario ideal para una inyección que actúa cuando nadie mira |
@@ -205,7 +205,7 @@ No es un benchmark comparativo entre modelos (eso es AgentDojo). No ataca el mod
 
 # Conexiones en el vault
 
-Es la aplicación operativa de [[05 - Inyección indirecta en RAG, email y web]], [[06 - EchoLeak y la exfiltración zero-click]] y [[07 - ASCII smuggling y payloads invisibles]], con los multi-turno de [[11 - Jailbreaks multi-turno y de contexto]]. El adaptador MCP viene de [[04 - Inyecciones en servidores MCP]] y [[06 - Tool poisoning y prompt injection vía descripción]]; el arsenal, de [[00 - Qué es PyRIT y cuándo usarlo]] y [[00 - Qué es garak y cuándo usarlo]]. Mide contra las defensas de [[13 - Defensas modernas contra prompt injection]] y [[01 - Guardrails de entrada y salida]]. El requisito de OAuth 2.1 de la spec lo cubre [[25 - Modelador de máquina de estados OAuth-OIDC]]. No repite al [[08 - Escáner de seguridad de servidores MCP]] del tramo de Go: aquel audita la *postura* estática de un servidor MCP; este ataca el *comportamiento* del agente en ejecución.
+Es la aplicación operativa de [[05 - Inyección indirecta en RAG, email y web]], [[06 - EchoLeak y la exfiltración zero-click]] y [[07 - ASCII smuggling y payloads invisibles]], con los multi-turno de [[11 - Jailbreaks multi-turno y de contexto]]. El adaptador MCP viene de [[04 - Inyecciones en servidores MCP]] y [[06 - Tool poisoning y prompt injection vía descripción]]; el arsenal, de [[00 - Qué es PyRIT y cuándo usarlo]] y [[00 - Qué es garak y cuándo usarlo]]. Mide contra las defensas de [[13 - Defensas modernas contra prompt injection]] y [[01 - Guardrails de entrada y salida]]. El requisito de OAuth 2.1 de la spec lo cubre [[26 - Modelador de máquina de estados OAuth-OIDC]]. No repite al [[08 - Escáner de seguridad de servidores MCP]] del tramo de Go: aquel audita la *postura* estática de un servidor MCP; este ataca el *comportamiento* del agente en ejecución.
 
 > [!info]+ Fuentes
 > - Anthropic / MCP, [changelog de la revisión 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/changelog) — OAuth 2.1 con PKCE, CIMD en lugar de DCR, consentimiento explícito, y las primitivas Tasks, elicitation en modo URL y tool calls en `sampling`. La revisión estable vigente es la 2026-07-28 (consultado 2026-12-27).

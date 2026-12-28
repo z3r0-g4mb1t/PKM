@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Audita cuánta pertenencia filtra un modelo con ataques MIA modernos (LiRA, RMIA) y un baseline ciego de control, reportando TPR a bajo FPR en vez de una ventaja inflada"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[25 - Modelador de máquina de estados OAuth-OIDC]]"
-Nota siguiente: "[[27 - Cartógrafo de abuso de delegación Kerberos]]"
+Nota previa: "[[26 - Modelador de máquina de estados OAuth-OIDC]]"
+Nota siguiente: "[[28 - Cartógrafo de abuso de delegación Kerberos]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 4

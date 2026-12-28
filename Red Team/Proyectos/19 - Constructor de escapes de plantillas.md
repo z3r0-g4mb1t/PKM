@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Introspecciona en vivo el SandboxedEnvironment de Jinja2 real del objetivo para derivar el escape que funciona contra esa configuración, en vez de probar la lista fija de tplmap"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[17 - Discriminador de oráculos temporales]]"
-Nota siguiente: "[[19 - Auditor de predicción de tokens de sesión]]"
+Nota previa: "[[18 - Discriminador de oráculos temporales]]"
+Nota siguiente: "[[20 - Auditor de predicción de tokens de sesión]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 2
@@ -93,7 +93,7 @@ El hueco: pasar de "lista de payloads" a "resolver el sandbox de este objetivo c
 # Lo que la defensa de 2026 te va a romper
 
 - **El sandbox parcheado reduce el corpus público, y eso sube el valor del proyecto.** Con la 3.1.6+, los tres escapes históricos están cerrados. Un `tplmap` contra un objetivo actualizado falla en todo. Pero el objetivo de hoy también ha añadido filtros propios, y ahí no ha mirado nadie: el territorio se ha desplazado de «gadget público» a «gadget de esta aplicación», que es exactamente donde `sandbreak` opera.
-- **WAF sobre la sintaxis de plantilla.** `{{`, `}}`, `__`, y cada vez más `attr` y `format` como palabras, están firmados en los rulesets comerciales. El camino hallado offline puede ser inviable por el transporte. La generación de variantes evasivas deja de ser funcionalidad secundaria: es lo que hace entregable el resultado. Enlaza directo con [[28 - Diferenciador de parseo WAF ↔ aplicación]], que es la herramienta hermana para ese problema.
+- **WAF sobre la sintaxis de plantilla.** `{{`, `}}`, `__`, y cada vez más `attr` y `format` como palabras, están firmados en los rulesets comerciales. El camino hallado offline puede ser inviable por el transporte. La generación de variantes evasivas deja de ser funcionalidad secundaria: es lo que hace entregable el resultado. Enlaza directo con [[29 - Diferenciador de parseo WAF ↔ aplicación]], que es la herramienta hermana para ese problema.
 - **Subclases con deny-list son la norma en código maduro.** Y una deny-list es exactamente lo que un buscador de caminos derrota: enumera lo prohibido, deja todo lo demás. El modo whitebox contra la subclase real del cliente es el caso de uso más rentable y el más fácil de vender en un informe.
 - **Hay escapes que no pasan por el grafo de objetos.** OSV publicó en julio de 2026 una entrada (`PYSEC-2026-1472`) sobre un fallo del compilador de plantillas donde un **nombre de fichero** malicioso lleva a ejecución de Python arbitraria *sin necesidad de romper el sandbox*. <mark style="background: #FFB8EBA6;">El modelo de alcanzabilidad no ve esa clase de fallo</mark>, y conviene decirlo en el informe: «no hay camino en el grafo» no es «no hay RCE». Las versiones que esa entrada declara afectadas y corregidas no cuadran con el hilo de la 3.1.6, así que hay que comprobarlas en el repositorio de Pallets antes de citarlas.
 
@@ -216,7 +216,7 @@ No detecta el SSTI (eso es la fase previa, cubierta por fuzzing/`{{7*7}}`). No c
 
 # Conexiones en el vault
 
-El fundamento de la técnica está en [[00 - Motores de plantillas e introducción a SSTI]], [[02 - Explotación de SSTI - Jinja2]] y sobre todo [[04 - Evasión de filtros y sandbox en SSTI]], que este proyecto automatiza y lleva al caso de config no estándar. La primitiva final (RCE) conecta con [[00 - Introducción a los ataques server-side]] y con el whitebox de revisión de código. Las variantes evasivas se apoyan en [[08 - Arsenal de herramientas SSTI]] y, para el problema del WAF, en el proyecto hermano [[28 - Diferenciador de parseo WAF ↔ aplicación]].
+El fundamento de la técnica está en [[00 - Motores de plantillas e introducción a SSTI]], [[02 - Explotación de SSTI - Jinja2]] y sobre todo [[04 - Evasión de filtros y sandbox en SSTI]], que este proyecto automatiza y lleva al caso de config no estándar. La primitiva final (RCE) conecta con [[00 - Introducción a los ataques server-side]] y con el whitebox de revisión de código. Las variantes evasivas se apoyan en [[08 - Arsenal de herramientas SSTI]] y, para el problema del WAF, en el proyecto hermano [[29 - Diferenciador de parseo WAF ↔ aplicación]].
 
 > [!info]+ Fuentes
 > - GitHub Advisory, [GHSA-cpwx-vrp4-4pq7 — Jinja2 sandbox breakout through attr filter selecting format method](https://github.com/advisories/GHSA-cpwx-vrp4-4pq7) (CVE-2025-27516, corregido en 3.1.6, 2025-03-05) — el escape por filtro y su parche (consultado 2026-12-27).

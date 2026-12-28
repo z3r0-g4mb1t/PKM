@@ -6,8 +6,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Traduce el plan de ataque (técnicas ATT&CK) a las reglas y correlaciones Sigma que lo encenderían y estima la telemetría, para elegir la variante más silenciosa"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[20 - Diferenciador de autorización multi-identidad]]"
-Nota siguiente: "[[22 - Envenenador de caché por confusión de clave]]"
+Nota previa: "[[21 - Diferenciador de autorización multi-identidad]]"
+Nota siguiente: "[[23 - Envenenador de caché por confusión de clave]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 3

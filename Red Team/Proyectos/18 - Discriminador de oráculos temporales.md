@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Convierte un oráculo booleano ciego y ruidoso en una decisión estadística fiable: mide con tests de hipótesis y usa single-packet attack y TCP timestamps para anular el jitter de red"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[16 - Planificador de presupuesto de cracking]]"
-Nota siguiente: "[[18 - Constructor de escapes de plantillas]]"
+Nota previa: "[[17 - Planificador de presupuesto de cracking]]"
+Nota siguiente: "[[19 - Constructor de escapes de plantillas]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 3

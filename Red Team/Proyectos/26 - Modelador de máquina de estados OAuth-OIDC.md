@@ -8,8 +8,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Modela un flujo OAuth 2.0/OIDC real como máquina de estados y prueba cada transición insegura: redirect_uri laxo, state o nonce ausente, PKCE downgrade, device code, mix-up"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[24 - Banco de pruebas de inyección indirecta]]"
-Nota siguiente: "[[26 - Auditor de inferencia de pertenencia]]"
+Nota previa: "[[25 - Banco de pruebas de inyección indirecta]]"
+Nota siguiente: "[[27 - Auditor de inferencia de pertenencia]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 4
@@ -210,7 +210,7 @@ No ataca la criptografía del `id_token` más allá de las confusiones de firma 
 
 # Conexiones en el vault
 
-Es la industrialización del sub-tema OAuth: [[07 - Introducción a OAuth 2.0]], [[08 - Robo de tokens de acceso OAuth]], [[09 - Protección CSRF deficiente en OAuth]] (el caso `state`) y [[10 - Vulnerabilidades adicionales y prevención OAuth]]. La validación del `id_token` conecta con la familia JWT ([[02 - Ataques a la verificación de firma JWT]], [[04 - Confusión de algoritmos JWT]]); el encadenamiento por `redirect_uri`, con [[00 - Introducción a Open Redirect]]. El clasificador de tres estados comparte oráculo con [[31 - Inferencia de Conditional Access en Entra ID]], y el requisito de OAuth 2.1 de la spec MCP lo trae [[24 - Banco de pruebas de inyección indirecta]]. Comparte espíritu con [[19 - Auditor de predicción de tokens de sesión]]: romper garantías de autenticación asumidas.
+Es la industrialización del sub-tema OAuth: [[07 - Introducción a OAuth 2.0]], [[08 - Robo de tokens de acceso OAuth]], [[09 - Protección CSRF deficiente en OAuth]] (el caso `state`) y [[10 - Vulnerabilidades adicionales y prevención OAuth]]. La validación del `id_token` conecta con la familia JWT ([[02 - Ataques a la verificación de firma JWT]], [[04 - Confusión de algoritmos JWT]]); el encadenamiento por `redirect_uri`, con [[00 - Introducción a Open Redirect]]. El clasificador de tres estados comparte oráculo con [[31 - Inferencia de Conditional Access en Entra ID]], y el requisito de OAuth 2.1 de la spec MCP lo trae [[25 - Banco de pruebas de inyección indirecta]]. Comparte espíritu con [[20 - Auditor de predicción de tokens de sesión]]: romper garantías de autenticación asumidas.
 
 > [!info]+ Fuentes
 > - IETF, [RFC 9700 / BCP 240 — Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700.html) (enero de 2025) — el catálogo autoritativo de invariantes; actualiza los RFC 6749, 6750 y 6819 y deprecia modos inseguros (consultado 2026-12-27).

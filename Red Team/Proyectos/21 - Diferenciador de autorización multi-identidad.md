@@ -8,8 +8,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Conduce una app bajo varias identidades a la vez, siembra y rastrea los IDs de objeto que cada una crea, y replaya cross-identidad para cazar BOLA/IDOR sin necesitar OpenAPI"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[19 - Auditor de predicción de tokens de sesión]]"
-Nota siguiente: "[[21 - Pre-mortem de detección]]"
+Nota previa: "[[20 - Auditor de predicción de tokens de sesión]]"
+Nota siguiente: "[[22 - Pre-mortem de detección]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 3
@@ -67,7 +67,7 @@ Cuatro piezas:
 # Funcionalidades secundarias
 
 - **GraphQL nativo**: los IDs viajan en variables y en el cuerpo de queries/mutations; el mismo grafo de procedencia aplica, y GraphQL es terreno fértil de IDOR.
-- **Mutación de referencias codificadas**: si el ID va en base64/hash/UUID, intentar decodificar y predecir vecinos (reutiliza el trabajo de [[19 - Auditor de predicción de tokens de sesión]]).
+- **Mutación de referencias codificadas**: si el ID va en base64/hash/UUID, intentar decodificar y predecir vecinos (reutiliza el trabajo de [[20 - Auditor de predicción de tokens de sesión]]).
 - **Modo pasivo-primero**: aprender el grafo sin atacar, y solo lanzar el diferencial cuando el operador lo autoriza — reduce ruido y riesgo.
 - **Informe con matriz de acceso**: tabla identidad × objeto × verbo con el veredicto, directamente pegable al reporte.
 
@@ -82,7 +82,7 @@ Cuatro piezas:
 Este es el proyecto del catálogo al que más le afecta la defensa moderna, porque su patrón de tráfico *es* el patrón que los controles buscan.
 
 - **N sesiones concurrentes es la firma del bot.** Varias cuentas autenticándose desde la misma IP, con la **misma huella TLS**, pidiendo los mismos endpoints en el mismo orden: no hace falta un modelo de ML para eso. <mark style="background: #FFB86CA6;">El fallo que arruina el resultado es silencioso</mark>: el servidor empieza a devolver 403 por throttling y el clasificador los lee como «autorización correcta». El informe sale limpio y la app era vulnerable.
-- **La contramedida de diseño es clasificar el rechazo, no solo contarlo.** Igual que el doble oráculo de [[28 - Diferenciador de parseo WAF ↔ aplicación]], hay que distinguir tres cosas que parecen la misma: `403` de autorización, `403` del WAF/bot management, y `429` de rate limit. Un control que no separa esos tres casos produce falsos negativos sistemáticos. Y una canary request con la identidad del dueño legítimo, intercalada periódicamente, detecta cuándo el objetivo ha empezado a estrangular la sesión.
+- **La contramedida de diseño es clasificar el rechazo, no solo contarlo.** Igual que el doble oráculo de [[29 - Diferenciador de parseo WAF ↔ aplicación]], hay que distinguir tres cosas que parecen la misma: `403` de autorización, `403` del WAF/bot management, y `429` de rate limit. Un control que no separa esos tres casos produce falsos negativos sistemáticos. Y una canary request con la identidad del dueño legítimo, intercalada periódicamente, detecta cuándo el objetivo ha empezado a estrangular la sesión.
 - **La autorización se está centralizando.** OpenFGA, Cedar, SpiceDB y los motores estilo Zanzibar mueven la decisión de autorización de «un `if` en cada handler» a «una política y unas tuplas de relación». <mark style="background: #8000E1A6;">Eso cambia la clase de bug, no su existencia</mark>: desaparece el *olvidé la comprobación* en un endpoint suelto y aparece la *relación mal modelada*, que falla de forma uniforme en todos los endpoints a la vez. Para `authdiff` es buena noticia —un solo hallazgo prueba un fallo sistémico— pero cambia el informe: ya no se reporta «este endpoint», se reporta «esta relación».
 - **Defensas en runtime tipo BolaZ** empiezan a aparecer: si el objetivo restringe los resource ID que una API consumidora acepta a un intervalo inferido, el replay cross-identidad rebota por construcción. Distinguir eso de una autorización correcta es, otra vez, clasificar el rechazo.
 
@@ -190,7 +190,7 @@ No descubre endpoints por fuzzing (eso es recon, cubierto por ffuf/nuclei) — p
 
 # Conexiones en el vault
 
-Es la industrialización de [[07 - Identificación de IDORs]], [[08 - Enumeración masiva de IDOR]] y [[11 - Encadenamiento de IDOR]], y del BOLA de API en [[01 - Broken Object Level Authorization (API1)]] y [[03 - Broken Object Property Level Authorization (API3)]]. El caso GraphQL conecta con [[05 - BOLA e IDOR en GraphQL]]; el second-order (IDs que solo emergen tras un flujo) con [[02 - Second-Order IDOR (blackbox)]]. La predicción de referencias codificadas se apoya en [[19 - Auditor de predicción de tokens de sesión]] y en [[09 - Bypass de referencias codificadas]]; la clasificación del rechazo, en el doble oráculo de [[28 - Diferenciador de parseo WAF ↔ aplicación]].
+Es la industrialización de [[07 - Identificación de IDORs]], [[08 - Enumeración masiva de IDOR]] y [[11 - Encadenamiento de IDOR]], y del BOLA de API en [[01 - Broken Object Level Authorization (API1)]] y [[03 - Broken Object Property Level Authorization (API3)]]. El caso GraphQL conecta con [[05 - BOLA e IDOR en GraphQL]]; el second-order (IDs que solo emergen tras un flujo) con [[02 - Second-Order IDOR (blackbox)]]. La predicción de referencias codificadas se apoya en [[20 - Auditor de predicción de tokens de sesión]] y en [[09 - Bypass de referencias codificadas]]; la clasificación del rechazo, en el doble oráculo de [[29 - Diferenciador de parseo WAF ↔ aplicación]].
 
 > [!info]+ Fuentes
 > - OWASP, [API Security Top 10 2023 — API1:2023 BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) — definición y metodología; sigue siendo la edición vigente (consultado 2026-12-27).

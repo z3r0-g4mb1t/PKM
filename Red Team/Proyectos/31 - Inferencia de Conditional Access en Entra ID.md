@@ -7,7 +7,7 @@ tags:
   - Tipo/Proyecto
 Descripción: "Infiere desde fuera qué políticas de Conditional Access protegen un tenant de Entra ID, usando los códigos AADSTS como oráculo y sin credenciales de administrador"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[30 - Explotador unificado de inyección SQL y NoSQL]]"
+Nota previa: "[[30 - Cazador de cadenas de gadgets pickle]]"
 Nota siguiente: "[[32 - Triaje de radio de impacto de credenciales filtradas]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
@@ -68,7 +68,7 @@ Tres piezas:
 - **Modo defensivo / validación de postura**: darle la vuelta y usarlo como el *What If* que Microsoft no da completo — comprobar desde fuera que las políticas se comportan como el administrador cree, dependencias de servicio incluidas.
 - **Detección de huecos de cobertura**: el hallazgo clásico de M365 es la política que cubre Exchange y Teams pero olvida un recurso o un cliente de primera parte concreto. La matriz lo encuentra por construcción.
 - **Diff temporal**: reejecutar tras un cambio de políticas y ver qué se abrió o se cerró. Para purple y para retests.
-- **Integración con el modelador OAuth**: compartir el clasificador de tres estados con [[25 - Modelador de máquina de estados OAuth-OIDC]], donde el problema es el inverso (distinguir «el cliente está bien implementado» de «CA lo cortó»).
+- **Integración con el modelador OAuth**: compartir el clasificador de tres estados con [[26 - Modelador de máquina de estados OAuth-OIDC]], donde el problema es el inverso (distinguir «el cliente está bien implementado» de «CA lo cortó»).
 
 # Casos de uso y actores
 
@@ -154,7 +154,7 @@ sequenceDiagram
 
 <mark style="background: #FFB8EBA6;">La propagación es lo que hace viable el proyecto</mark>: una respuesta bien elegida descarta un bloque entero de celdas porque las políticas de CA tienen estructura (se aplican por grupos de aplicaciones y de condiciones, no celda a celda). Un barrido ingenuo gasta cien sondas para aprender lo que un planificador aprende con quince.
 
-Decisión de ingeniería: el modelo de políticas es **explícitamente probabilístico**. Cada celda lleva un estado (`permitido`, `bloqueado`, `requiere control X`, `indeterminado`) y una confianza, y el informe nunca colapsa un `indeterminado` a una afirmación. Es la misma disciplina que la guardia metodológica de [[26 - Auditor de inferencia de pertenencia]]: negarse a afirmar más de lo que los datos sostienen.
+Decisión de ingeniería: el modelo de políticas es **explícitamente probabilístico**. Cada celda lleva un estado (`permitido`, `bloqueado`, `requiere control X`, `indeterminado`) y una confianza, y el informe nunca colapsa un `indeterminado` a una afirmación. Es la misma disciplina que la guardia metodológica de [[27 - Auditor de inferencia de pertenencia]]: negarse a afirmar más de lo que los datos sostienen.
 
 # Stack de implementación (Python)
 
@@ -205,7 +205,7 @@ No es una herramienta de *password spraying* ni itera contraseñas: usa una cred
 
 # Conexiones en el vault
 
-Es la pieza de nube del catálogo y se apoya en el sub-tema de identidad híbrida: [[74 - Identidad híbrida - el puente on-prem y la nube]], [[76 - Del on-prem a la nube]], [[77 - El Primary Refresh Token]] (el destino de la cadena de device code que motiva parte de la matriz) y [[79 - Detección y OPSEC en identidad híbrida]], que es la contraparte defensiva directa. Comparte el clasificador de estados y el territorio de flujos OAuth con [[25 - Modelador de máquina de estados OAuth-OIDC]]; la disciplina de no afirmar más de lo que los datos sostienen, con [[26 - Auditor de inferencia de pertenencia]]; y el presupuesto de ruido como requisito de diseño, con [[21 - Pre-mortem de detección]]. El recon previo del tenant conecta con [[02 - Recursos cloud]] y [[25 - Cloud asset recon]].
+Es la pieza de nube del catálogo y se apoya en el sub-tema de identidad híbrida: [[74 - Identidad híbrida - el puente on-prem y la nube]], [[76 - Del on-prem a la nube]], [[77 - El Primary Refresh Token]] (el destino de la cadena de device code que motiva parte de la matriz) y [[79 - Detección y OPSEC en identidad híbrida]], que es la contraparte defensiva directa. Comparte el clasificador de estados y el territorio de flujos OAuth con [[26 - Modelador de máquina de estados OAuth-OIDC]]; la disciplina de no afirmar más de lo que los datos sostienen, con [[27 - Auditor de inferencia de pertenencia]]; y el presupuesto de ruido como requisito de diseño, con [[22 - Pre-mortem de detección]]. El recon previo del tenant conecta con [[02 - Recursos cloud]] y [[25 - Cloud asset recon]].
 
 > [!info]+ Fuentes
 > - Microsoft Learn, [Microsoft Entra authentication and authorization error codes](https://learn.microsoft.com/entra/identity-platform/reference-error-codes) — la referencia autoritativa de los códigos AADSTS que forman el oráculo (consultado 2026-12-27).

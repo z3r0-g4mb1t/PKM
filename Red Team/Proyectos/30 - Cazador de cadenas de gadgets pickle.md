@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Busca por análisis estático cadenas de gadgets pickle alcanzables en el árbol de dependencias real del objetivo, que los scanners de firma no ven"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[28 - Diferenciador de parseo WAF ↔ aplicación]]"
-Nota siguiente: "[[30 - Explotador unificado de inyección SQL y NoSQL]]"
+Nota previa: "[[29 - Diferenciador de parseo WAF ↔ aplicación]]"
+Nota siguiente: "[[31 - Inferencia de Conditional Access en Entra ID]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 5
@@ -244,7 +244,7 @@ No entrena ni manipula modelos (no es envenenamiento de datos). No es un scanner
 
 # Conexiones en el vault
 
-Es la profundización ofensiva de [[11 - Pickle y la deserialización insegura de modelos]] y enlaza con [[12 - Esteganografía en tensores]] (ocultar la carga donde el scanner no mira) y [[00 - El pipeline de datos y su superficie de ataque]]. El arsenal defensivo que evalúa vive en [[00 - Qué es fickling y análisis de pickle]], [[01 - Uso ofensivo y defensivo de fickling]] y [[00 - Qué es ModelScan]]. El análisis estático de código conecta con el whitebox del vault (Semgrep/CodeQL) y con el espíritu del [[07 - Reconstructor de protocolos binarios]] del catálogo de Go (entender una estructura para explotarla). La disciplina de divulgación, con [[01 - Reglas, legalidad y conducta]]; la de reportar cobertura en vez de fingir exhaustividad, con [[23 - Verificador de rutas de Active Directory]].
+Es la profundización ofensiva de [[11 - Pickle y la deserialización insegura de modelos]] y enlaza con [[12 - Esteganografía en tensores]] (ocultar la carga donde el scanner no mira) y [[00 - El pipeline de datos y su superficie de ataque]]. El arsenal defensivo que evalúa vive en [[00 - Qué es fickling y análisis de pickle]], [[01 - Uso ofensivo y defensivo de fickling]] y [[00 - Qué es ModelScan]]. El análisis estático de código conecta con el whitebox del vault (Semgrep/CodeQL) y con el espíritu del [[07 - Reconstructor de protocolos binarios]] del catálogo de Go (entender una estructura para explotarla). La disciplina de divulgación, con [[01 - Reglas, legalidad y conducta]]; la de reportar cobertura en vez de fingir exhaustividad, con [[24 - Verificador de rutas de Active Directory]].
 
 > [!info]+ Fuentes
 > - Ian Haken, [*Automated Discovery of Deserialization Gadget Chains*](https://i.blackhat.com/us-18/Thu-August-9/us-18-Haken-Automated-Discovery-of-Deserialization-Gadget-Chains.pdf) (Black Hat US 2018) — el precedente conceptual en Java.

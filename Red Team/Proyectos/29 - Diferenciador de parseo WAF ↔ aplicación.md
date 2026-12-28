@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Fuzzea las discrepancias de parseo entre WAF y aplicación (Unicode best-fit, content-type, codificaciones) para derivar bypasses durables de ese despliegue"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[27 - Cartógrafo de abuso de delegación Kerberos]]"
-Nota siguiente: "[[29 - Cazador de cadenas de gadgets pickle]]"
+Nota previa: "[[28 - Cartógrafo de abuso de delegación Kerberos]]"
+Nota siguiente: "[[30 - Cazador de cadenas de gadgets pickle]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 5
@@ -211,7 +211,7 @@ No es un escáner de vulnerabilidades (no busca el SQLi/XSS: recibe un payload q
 
 # Conexiones en el vault
 
-Comparte raíz con el proyecto [[22 - Envenenador de caché por confusión de clave]] (dos parsers que no coinciden) y con [[06 - Introducción a HTTP Request Smuggling]] (la discrepancia de parseo por excelencia entre front y back). La evasión de WAF y el fingerprint conectan con [[27 - Evasión en recon y fuzzing]] y [[28 - Origen real tras WAF, CDN y balanceadores]]; el corpus de codificaciones, con [[05 - Bypass de caracteres comunes]] de SQLi avanzado. La doctrina de "deformar el paquete está muerto, parecerse a lo normal sobrevive" viene de [[08 - Cómo te ve el defensor]], y la capa de huella de cliente está desarrollada en [[34 - Estándar de ingeniería del catálogo Python]].
+Comparte raíz con el proyecto [[23 - Envenenador de caché por confusión de clave]] (dos parsers que no coinciden) y con [[06 - Introducción a HTTP Request Smuggling]] (la discrepancia de parseo por excelencia entre front y back). La evasión de WAF y el fingerprint conectan con [[27 - Evasión en recon y fuzzing]] y [[28 - Origen real tras WAF, CDN y balanceadores]]; el corpus de codificaciones, con [[05 - Bypass de caracteres comunes]] de SQLi avanzado. La doctrina de "deformar el paquete está muerto, parecerse a lo normal sobrevive" viene de [[08 - Cómo te ve el defensor]], y la capa de huella de cliente está desarrollada en [[34 - Estándar de ingeniería del catálogo Python]].
 
 > [!info]+ Fuentes
 > - Orange Tsai & splitline (DEVCORE), [WorstFit: Unveiling Hidden Transformers in Windows ANSI](https://devco.re/blog/2025/01/09/worstfit-unveiling-hidden-transformers-in-windows-ansi/) (Black Hat EU 2024) — best-fit mapping.

@@ -6,8 +6,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Reevalúa cada arista de un grafo de BloodHound con el acceso efectivo real (deny ACE en orden canónico, herencia deshabilitada) para podar falsos positivos"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[22 - Envenenador de caché por confusión de clave]]"
-Nota siguiente: "[[24 - Banco de pruebas de inyección indirecta]]"
+Nota previa: "[[23 - Envenenador de caché por confusión de clave]]"
+Nota siguiente: "[[25 - Banco de pruebas de inyección indirecta]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 4
@@ -192,7 +192,7 @@ No recolecta el grafo desde cero (usa la salida de SharpHound/BloodHound.py/SOAP
 
 # Conexiones en el vault
 
-Es la capa de precisión sobre todo el sub-tema de ACLs: [[30 - Primer de abuso de ACLs]], [[31 - Enumeración de ACLs]], [[32 - Tácticas de abuso de ACLs]] y [[33 - DCSync]] (la ruta estrella que más duele verificar mal). Se apoya en la enumeración con credenciales de [[11 - Enumeración con credenciales]] y en el arsenal de [[67 - Arsenal de herramientas AD]]. El ruido de la recolección y la vía ADWS conectan con [[66 - Detección y evasión en AD]]. Complementa —no repite— al [[06 - Cartógrafo de pivoting y alcanzabilidad]] del tramo de Go (aquel mapea red; este, permisos), al [[05 - Detector de señuelos defensivos en Active Directory]] (aquel detecta honeytokens; este, falsos positivos de ruta) y al [[27 - Cartógrafo de abuso de delegación Kerberos]], con el que comparte formato de grafo.
+Es la capa de precisión sobre todo el sub-tema de ACLs: [[30 - Primer de abuso de ACLs]], [[31 - Enumeración de ACLs]], [[32 - Tácticas de abuso de ACLs]] y [[33 - DCSync]] (la ruta estrella que más duele verificar mal). Se apoya en la enumeración con credenciales de [[11 - Enumeración con credenciales]] y en el arsenal de [[67 - Arsenal de herramientas AD]]. El ruido de la recolección y la vía ADWS conectan con [[66 - Detección y evasión en AD]]. Complementa —no repite— al [[06 - Cartógrafo de pivoting y alcanzabilidad]] del tramo de Go (aquel mapea red; este, permisos), al [[05 - Detector de señuelos defensivos en Active Directory]] (aquel detecta honeytokens; este, falsos positivos de ruta) y al [[28 - Cartógrafo de abuso de delegación Kerberos]], con el que comparte formato de grafo.
 
 > [!info]+ Fuentes
 > - SpecterOps / BloodHound, [issue #392 — BHCE does not honor on-premise AD deny ACLs](https://github.com/SpecterOps/BloodHound/issues/392) — la limitación, reconocida por los propios autores (consultado 2026-12-27).

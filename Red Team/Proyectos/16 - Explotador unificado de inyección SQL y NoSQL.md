@@ -8,8 +8,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Herramienta única que mapea toda la superficie HTTP, fingerprintea el datastore de cada sink y explota inyección SQL y NoSQL con detección, evasión y extracción propias"
 Fecha de actualización: 2026-10-10
-Nota previa: "[[29 - Cazador de cadenas de gadgets pickle]]"
-Nota siguiente: "[[31 - Inferencia de Conditional Access en Entra ID]]"
+Nota previa: "[[15 - Implante C2 con OPSEC medible]]"
+Nota siguiente: "[[17 - Planificador de presupuesto de cracking]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 5

@@ -7,8 +7,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Más allá de medir entropía: recupera el estado del PRNG débil (MT19937, LCG, time-seeded) tras un token y predice el siguiente para demostrar el ATO"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[18 - Constructor de escapes de plantillas]]"
-Nota siguiente: "[[20 - Diferenciador de autorización multi-identidad]]"
+Nota previa: "[[19 - Constructor de escapes de plantillas]]"
+Nota siguiente: "[[21 - Diferenciador de autorización multi-identidad]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 3
@@ -200,7 +200,7 @@ Decisión de ingeniería: `coste_en_muestras()` es parte de la interfaz del solv
 - **Coleccionar solvers.** Añadir el sexto generador es cómodo y no mueve la aguja: el cuello de botella es la recolección, no la cobertura de PRNGs. Dos solvers bien integrados con un buen estimador valen más que seis sueltos.
 - **Probarlo solo contra un servicio sin rate limit.** Es el laboratorio cómodo que esconde el problema real. El lab tiene que tener límite configurable desde la fase 1, o el estimador de presupuesto nunca se escribe.
 - **Reimplementar `randcrack`.** La matemática del twister está resuelta y tiene esquinas sutiles. Extender, no reescribir.
-- **Olvidar que el validador toca cuentas reales.** La fase 4 genera el enlace de reset de alguien. Cuentas de prueba propias, alcance firmado, y confirmación explícita antes de validar — igual que el dry-run de [[20 - Diferenciador de autorización multi-identidad]].
+- **Olvidar que el validador toca cuentas reales.** La fase 4 genera el enlace de reset de alguien. Cuentas de prueba propias, alcance firmado, y confirmación explícita antes de validar — igual que el dry-run de [[21 - Diferenciador de autorización multi-identidad]].
 
 # Fuera de alcance
 
@@ -218,7 +218,7 @@ No ataca CSPRNGs ni criptografía real (no es un side-channel de claves). No cub
 
 # Conexiones en el vault
 
-Es la automatización profunda de [[10 - Ataques a tokens de sesión]] y de [[13 - Session IDs débiles]] (session puzzling). El veredicto de generador débil conecta con [[07 - Reset de contraseña vulnerable]] (predecir el token de reset es el vector estrella) y con la familia JWT de [[03 - Ataque al secreto de firma JWT]] (mismo espíritu: romper la aleatoriedad o el secreto asumido). La restricción de alcance la impone [[00 - Guardián de alcance para engagements]]; la predicción de referencias codificadas la reutiliza [[20 - Diferenciador de autorización multi-identidad]].
+Es la automatización profunda de [[10 - Ataques a tokens de sesión]] y de [[13 - Session IDs débiles]] (session puzzling). El veredicto de generador débil conecta con [[07 - Reset de contraseña vulnerable]] (predecir el token de reset es el vector estrella) y con la familia JWT de [[03 - Ataque al secreto de firma JWT]] (mismo espíritu: romper la aleatoriedad o el secreto asumido). La restricción de alcance la impone [[00 - Guardián de alcance para engagements]]; la predicción de referencias codificadas la reutiliza [[21 - Diferenciador de autorización multi-identidad]].
 
 > [!info]+ Fuentes
 > - PortSwigger, [Analyzing session token generation](https://portswigger.net/burp/documentation/desktop/testing-workflow/vulnerabilities/session-management/analyzing-session-token-generation) — qué mide (y qué no) el análisis de entropía (consultado 2026-12-27).

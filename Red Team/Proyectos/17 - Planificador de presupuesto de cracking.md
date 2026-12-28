@@ -6,8 +6,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Decide qué ataque de cracking lanzar dado un presupuesto de horas, modelando keyspace × velocidad × probabilidad de acierto en vez de tirar rockyou y esperar"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[15 - Implante C2 con OPSEC medible]]"
-Nota siguiente: "[[17 - Discriminador de oráculos temporales]]"
+Nota previa: "[[16 - Explotador unificado de inyección SQL y NoSQL]]"
+Nota siguiente: "[[18 - Discriminador de oráculos temporales]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 1
@@ -17,7 +17,7 @@ Lenguaje: Python
 
 **Nombre propuesto**: `crackbudget`
 
-Abre el tramo Python del catálogo (notas 16 a 33). Es el proyecto más sencillo de los catorce y, como el `scopeguard` en el tramo de Go, el que más veces te va a ahorrar horas muertas: el cracking se hace casi siempre a ojo —`hashcat -m 22000 hash rockyou.txt`, esperar, probar `best64`, esperar más— cuando es un problema de **asignación de recursos** que se puede planificar con aritmética antes de tocar la GPU.
+Abre el tramo Python del catálogo (notas 17 a 33, más el estándar de ingeniería de la 34). Es el proyecto más sencillo de los diecisiete y, como el `scopeguard` en el tramo de Go, el que más veces te va a ahorrar horas muertas: el cracking se hace casi siempre a ojo —`hashcat -m 22000 hash rockyou.txt`, esperar, probar `best64`, esperar más— cuando es un problema de **asignación de recursos** que se puede planificar con aritmética antes de tocar la GPU.
 
 El estándar de ingeniería, stack y disciplina de portfolio comunes a todo el tramo están en [[34 - Estándar de ingeniería del catálogo Python]].
 

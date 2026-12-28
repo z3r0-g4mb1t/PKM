@@ -6,8 +6,8 @@ tags:
   - Tipo/Proyecto
 Descripción: "Enumera las tres delegaciones Kerberos (unconstrained, constrained, RBCD) y traza las cadenas de abuso completas, coerción incluida, que BloodHound modela mal"
 Fecha de actualización: 2026-12-27
-Nota previa: "[[26 - Auditor de inferencia de pertenencia]]"
-Nota siguiente: "[[28 - Diferenciador de parseo WAF ↔ aplicación]]"
+Nota previa: "[[27 - Auditor de inferencia de pertenencia]]"
+Nota siguiente: "[[29 - Diferenciador de parseo WAF ↔ aplicación]]"
 Area: "[[Proyectos ofensivos.base|Proyectos ofensivos]]"
 Estado: Idea
 Dificultad: 4
@@ -65,7 +65,7 @@ Que esté parcheado no lo saca del proyecto, y conviene entender por qué:
 - **Unconstrained + coerción de DC**: el camino clásico "coacciona al DC hacia una máquina con unconstrained → captura su TGT → DCSync", modelado explícitamente.
 - **Constrained con protocol transition (S4U2Self)**: distinguir la delegación con `TRUSTED_TO_AUTH_FOR_DELEGATION` (peligrosa: suplanta a cualquiera) de la que exige un ticket reenviable.
 - **Verificación de mitigaciones**: marcar cuentas `Protected Users` o con `Account is sensitive and cannot be delegated`, que rompen la cadena — evita perseguir fantasmas (enlaza con el verificador de rutas AD).
-- **Export a BloodHound vía OpenGraph**: desde la v8.0 (agosto de 2025) hay tipos de nodo y arista propios por API (`/api/v2/custom-nodes`, `/api/v2/extensions-edges`) con carga JSON y `source_kind`. Las cadenas de delegación dejan de ser un apéndice del informe y pasan a ser navegables en el grafo del cliente. El detalle de la integración y sus límites está en [[23 - Verificador de rutas de Active Directory]], con el que `delegmap` comparte formato.
+- **Export a BloodHound vía OpenGraph**: desde la v8.0 (agosto de 2025) hay tipos de nodo y arista propios por API (`/api/v2/custom-nodes`, `/api/v2/extensions-edges`) con carga JSON y `source_kind`. Las cadenas de delegación dejan de ser un apéndice del informe y pasan a ser navegables en el grafo del cliente. El detalle de la integración y sus límites está en [[24 - Verificador de rutas de Active Directory]], con el que `delegmap` comparte formato.
 
 # Casos de uso y actores
 
@@ -142,7 +142,7 @@ sequenceDiagram
 
 <mark style="background: #FFB86CA6;">Tres precondiciones independientes, y la cadena se rompe si falla cualquiera.</mark> Esa es la razón de ser del proyecto: BloodHound dibuja la arista de delegación y deja las otras dos a la cabeza del operador. Y es también por qué la salida más útil no es «hay cadena / no hay cadena», sino **qué precondición falta** — porque dos de las tres se pueden conseguir.
 
-Decisión de ingeniería: el grafo comparte formato con el [[23 - Verificador de rutas de Active Directory]] para que la verificación de mitigaciones (Protected Users, `sensitive`) pode cadenas muertas; y cada arista lleva su **comando de referencia y su ruido estimado**, de modo que la salida es un playbook, no una orden automática.
+Decisión de ingeniería: el grafo comparte formato con el [[24 - Verificador de rutas de Active Directory]] para que la verificación de mitigaciones (Protected Users, `sensitive`) pode cadenas muertas; y cada arista lleva su **comando de referencia y su ruido estimado**, de modo que la salida es un playbook, no una orden automática.
 
 # Stack de implementación (Python)
 
@@ -199,7 +199,7 @@ No ejecuta la coerción ni el abuso end-to-end automáticamente (da el mapa y lo
 
 # Conexiones en el vault
 
-Profundiza en [[28 - Kerberoasting]] y en el [[48 - El problema Double Hop de Kerberos]] (la delegación es la otra cara de la moneda), y en las [[49 - Vulnerabilidades bleeding-edge]] y [[50 - Configuraciones erróneas varias]] donde vive RBCD. La suplantación por ticket enlaza con [[16 - Pass the Ticket (PtT)]] y [[07 - Autenticación de Windows - NTLM y Kerberos]]; el destino final, con [[33 - DCSync]] y [[45 - Acceso privilegiado]]. La coerción y su ruido, con [[21 - Envenenamiento LLMNR y NBT-NS]] (familia de coerción/relay) y [[66 - Detección y evasión en AD]]. Comparte recolección por ADWS, formato de grafo y export OpenGraph con el [[23 - Verificador de rutas de Active Directory]], que además poda sus cadenas mitigadas.
+Profundiza en [[28 - Kerberoasting]] y en el [[48 - El problema Double Hop de Kerberos]] (la delegación es la otra cara de la moneda), y en las [[49 - Vulnerabilidades bleeding-edge]] y [[50 - Configuraciones erróneas varias]] donde vive RBCD. La suplantación por ticket enlaza con [[16 - Pass the Ticket (PtT)]] y [[07 - Autenticación de Windows - NTLM y Kerberos]]; el destino final, con [[33 - DCSync]] y [[45 - Acceso privilegiado]]. La coerción y su ruido, con [[21 - Envenenamiento LLMNR y NBT-NS]] (familia de coerción/relay) y [[66 - Detección y evasión en AD]]. Comparte recolección por ADWS, formato de grafo y export OpenGraph con el [[24 - Verificador de rutas de Active Directory]], que además poda sus cadenas mitigadas.
 
 > [!info]+ Fuentes
 > - The Hacker Recipes, [Kerberos delegations](https://www.thehacker.recipes/ad/movement/kerberos/delegations) — taxonomía de los tres tipos y sus abusos.
