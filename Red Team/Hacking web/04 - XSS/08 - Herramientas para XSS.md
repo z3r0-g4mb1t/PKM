@@ -5,7 +5,7 @@ tags:
   - XSS
   - Tipo/Arsenal
 Descripción: "El pipeline de hunting de XSS a escala: qué hace cada herramienta, con qué flags, qué devuelve y dónde falla"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-29
 Nota previa: "[[07 - Evasión y ofuscación de XSS]]"
 Nota siguiente: "[[09 - Defacing]]"
 Area: "[[XSS.base|XSS]]"
@@ -165,3 +165,6 @@ Con la vulnerabilidad confirmada, pasamos a explotarla. El primer ataque, el má
 > - [gau](https://github.com/lc/gau) · [katana](https://github.com/projectdiscovery/katana) · [Arjun](https://github.com/s0md3v/Arjun) · [x8](https://github.com/Sh1Yo/x8) · [httpx](https://github.com/projectdiscovery/httpx)
 > - [kxss](https://github.com/tomnomnom/hacks/tree/master/kxss) · [Gxss](https://github.com/KathanP19/Gxss) · [qsreplace](https://github.com/tomnomnom/qsreplace)
 > - [Hackvertor](https://github.com/hackvertor/hackvertor) · [Eval Villain](https://github.com/doyensec/eval_villain) · [Param Miner](https://github.com/PortSwigger/param-miner)
+
+> [!info]+ El procedimiento completo
+> El **orden** en que se usan estas herramientas, y en qué punto cada una deja de aportar, está en [[14 - Playbook de XSS]].

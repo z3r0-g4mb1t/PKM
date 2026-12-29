@@ -10,7 +10,7 @@ Nota siguiente: "[[12 - Arsenal de herramientas para MCP]]"
 Area: "[[MCP.base|MCP]]"
 ---
 
-<mark style="background: #ADCCFFA6;">Atacar un servidor MCP directamente tiene una ventaja de sigilo enorme: se salta toda la telemetría del LLM.</mark> Ningún log de `prompts`, ningún guardrail de entrada, ninguna detección de `jailbreak` — porque no hay modelo de por medio. A cambio, deja rastro en dos capas que casi nadie de IA vigila: la red y la invocación de herramientas. Conocer qué ve el defensor es lo que define qué esconde el atacante. Complementa la [[11 - Detección y evasión en aplicación y sistema|detección de la capa de aplicación]] y la [[13 - Detección y evasión en sistemas de IA|del modelo]].
+<mark style="background: #ADCCFFA6;">Atacar un servidor MCP directamente tiene una ventaja de sigilo enorme: se salta toda la telemetría del LLM.</mark> Ningún log de `prompts`, ningún guardrail de entrada, ninguna detección de `jailbreak` — porque no hay modelo de por medio. A cambio, deja rastro en dos capas que casi nadie de IA vigila: la red y la invocación de herramientas. Conocer qué ve el defensor es lo que define qué esconde el atacante. Complementa la [[12 - Detección y evasión en aplicación y sistema|detección de la capa de aplicación]] y la [[13 - Detección y evasión en sistemas de IA|del modelo]].
 
 # Qué telemetría deja cada camino
 

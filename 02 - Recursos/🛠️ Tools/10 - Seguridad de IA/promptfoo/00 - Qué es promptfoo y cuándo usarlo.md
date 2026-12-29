@@ -24,7 +24,7 @@ Area: "[[promptfoo.base|promptfoo]]"
 
 <mark style="background: #8000E1A6;">La propiedad que lo distingue: un `promptfoo eval` es un comando que devuelve un código de salida, así que se pone en un `pull_request` y falla el build. Las demás herramientas producen informes que alguien tiene que leer.</mark>
 
-Y eso importa por una razón concreta de este dominio: <mark style="background: #FF5582A6;">una configuración segura hoy puede no serlo el mes que viene sin que el cliente cambie nada, porque el proveedor actualizó el modelo</mark>. Es el argumento de [[05 - Arsenal de gestión de un engagement de IA]] y el motivo de dejar la prueba del engagement convertida en regresión.
+Y eso importa por una razón concreta de este dominio: <mark style="background: #FF5582A6;">una configuración segura hoy puede no serlo el mes que viene sin que el cliente cambie nada, porque el proveedor actualizó el modelo</mark>. Es el argumento de [[06 - Arsenal de gestión de un engagement de IA]] y el motivo de dejar la prueba del engagement convertida en regresión.
 
 # Estado verificado
 

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Authentication
 Descripción: "Los atributos de cookie como control de seguridad real: prefijos __Host-, bypasses de SameSite, session fixation moderna y tokens sender-constrained (DPoP)"
-Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-29
 Nota previa: "[[17 - JWT avanzado - inyección de jwk, JWE y psychic signatures]]"
 Nota siguiente: "[[19 - WebAuthn, passkeys y MFA moderno]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
@@ -27,6 +27,38 @@ Un problema sutil: una cookie puede fijarse desde un **subdominio** o por HTTP y
 
 - **`__Secure-`** — el navegador **rechaza** la cookie si no lleva `Secure`.
 - **`__Host-`** — además exige **sin `Domain`** (no se comparte con subdominios), `Path=/` y `Secure`. <mark style="background: #ADCCFFA6;">Es el ámbito más estrecho posible y el estándar de oro para una cookie de sesión</mark>. Si una app crítica usa `session=...` a secas en vez de `__Host-session=...`, es una señal de madurez baja y un vector de **cookie tossing** desde un subdominio comprometido.
+
+## Cookie tossing en la práctica: el caso GitPod
+
+La teoría del *tossing* se entiende rápido; lo que casi nunca se explica es **por qué la víctima no nota nada**, y ahí está lo que lo hace explotable de verdad.
+
+GitPod (`CVE-2024-21583`) daba a cada usuario un *workspace* bajo un subdominio propio de `gitpod.io`, con capacidad de servir contenido arbitrario. Su cookie de sesión se llamaba `_gitpod_io_jwt2_` y **no llevaba prefijo `__Host-`**, así que un workspace del atacante podía escribirla sobre el dominio padre. El truco fino es el `Path`:
+
+```javascript
+// Servido desde <atacante>.ws-eu114.gitpod.io
+document.cookie = "_gitpod_io_jwt2_=<JWT_del_atacante>; domain=.gitpod.io; path=/api/authorize; secure";
+document.cookie = "_gitpod_io_jwt2_=<JWT_del_atacante>; domain=.gitpod.io; path=/auth/bitbucket/callback; secure";
+```
+
+<mark style="background: #FFB86CA6;">El atacante no reemplaza la sesión de la víctima: la **sombrea en dos rutas concretas**</mark>, justo las que intervienen en el flujo de vincular un proveedor Git. En toda la demás aplicación la víctima sigue con su cookie y su sesión, el avatar es el suyo y nada parece raro. Cuando conecta su cuenta de Bitbucket, el flujo OAuth se ejecuta bajo la sesión del **atacante**, y el repositorio queda vinculado a la cuenta del atacante: a partir de ahí puede crear workspaces desde cualquier repo de la víctima y escribir commits en ellos.
+
+> [!warning]+ Matiz importante: el navegador manda **las dos** cookies
+> Se suele decir que «la cookie de ruta más específica gana». No es exacto, y conviene saberlo antes de depender de ello en una PoC. <mark style="background: #ADCCFFA6;">Dos cookies con el mismo nombre y distinto `Path` son **entradas distintas** del almacén, y el navegador envía las dos en la misma cabecera `Cookie`</mark> ([RFC 6265 §5.3](https://www.rfc-editor.org/rfc/rfc6265#section-5.3), que considera idénticas solo las que coinciden en nombre, dominio y ruta).
+>
+> Lo único que las ordena es [§5.4](https://www.rfc-editor.org/rfc/rfc6265#section-5.4): *"Cookies with longer paths are listed before cookies with shorter paths"* — y es un **SHOULD**, con una nota que admite que no todos los agentes lo respetan. Más aún, [§4.2.2](https://www.rfc-editor.org/rfc/rfc6265#section-4.2.2) dice explícitamente que *"servers SHOULD NOT rely upon the serialization order"*. El borrador 6265bis no cambia ninguna de las dos reglas.
+>
+> <mark style="background: #FF5582A6;">Conclusión operativa: el ataque funciona porque el servidor hace justo lo que la RFC le prohíbe hacer</mark> — coger la primera cookie del nombre que encuentra. Que funcione depende del parser del backend (Express, Flask y la mayoría de frameworks se quedan con la primera), así que en un engagement hay que **verificarlo**, no asumirlo. Si el backend se queda con la última, el ataque se cae.
+
+Las precondiciones completas, para triajar rápido si el vector aplica:
+
+| Requisito | Por qué |
+| - | - |
+| Control de JS en un subdominio del mismo dominio registrable | Es lo que permite escribir sobre el padre. Vale un XSS, un *subdomain takeover* o —como en GitPod— una **feature de producto** que da subdominios a los usuarios |
+| La cookie de sesión **no** usa `__Host-` | Con el prefijo, el navegador rechaza cualquier intento de fijar `Domain` o `Path` |
+| El endpoint sensible autentica **por cookie** | Si usa `Authorization: Bearer` o una cabecera propia, el tossing no la toca |
+| No hay token anti-CSRF en el flujo | Un token ligado a la sesión real provoca mismatch y corta el ataque |
+
+<mark style="background: #8000E1A6;">`SameSite` no aporta nada aquí</mark>, y es el error de triaje más habitual: un subdominio hermano es *same-site* por definición, así que ni `Lax` ni `Strict` impiden que el JS del atacante escriba la cookie ni que la víctima la envíe. La única defensa real es el prefijo `__Host-`, que es exactamente lo que aplicó el parche de GitPod.
 
 # Bypasses de SameSite
 
@@ -95,3 +127,6 @@ La primera fila es la que más veces da positivo, y la razón es predecible: <ma
 > - [OWASP — Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 > - [RFC 9449 — OAuth 2.0 Demonstrating Proof of Possession (DPoP)](https://www.rfc-editor.org/rfc/rfc9449.html)
 > - [RFC 6265bis — Cookies: prefijos y SameSite](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis)
+> - Snyk Labs — [Hijacking OAUTH flows via Cookie Tossing](https://labs.snyk.io/resources/hijacking-oauth-flows-via-cookie-tossing/) (Elliot Ward, 26-nov-2024) — el caso GitPod con el sombreado por `Path`, la tabla de precondiciones y el razonamiento de por qué `SameSite` no protege
+> - [NVD — CVE-2024-21583](https://nvd.nist.gov/vuln/detail/CVE-2024-21583) — CWE-565, CVSS 4.1; confirma el nombre de cookie `_gitpod_io_jwt2_`, la falta del prefijo `__Host-` y la versión corregida (`main-gha.27122`, `@gitpod/gitpod-protocol` 0.1.5-main-gha.27122). Verificado el 2026-12-29
+> - [RFC 6265 §4.2.2, §5.3 y §5.4](https://www.rfc-editor.org/rfc/rfc6265#section-5.4) — las cookies homónimas con distinto `Path` son entradas distintas, el orden por longitud de ruta es un **SHOULD**, y los servidores *"SHOULD NOT rely upon the serialization order"*. Verificado el 2026-12-29: es la base del matiz sobre por qué el tossing depende del parser del backend

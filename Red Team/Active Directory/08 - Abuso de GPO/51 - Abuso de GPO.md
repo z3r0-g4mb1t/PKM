@@ -6,7 +6,7 @@ tags:
   - Pentesting/Post-Explotacion
 Descripción: "Abusar de permisos de escritura sobre una GPO (o del derecho a enlazarla) para ejecutar código, añadir admins locales o escalar sobre todos los equipos que la aplican"
 Fecha de actualización: 2026-12-26
-Nota previa: "[[50 - Configuraciones erróneas varias]]"
+Nota previa: "[[50b - Playbook de escalada y movimiento lateral]]"
 Nota siguiente: "[[52 - Detección y OPSEC de GPO]]"
 Area: "[[AD Abuso de GPO.base|Abuso de GPO]]"
 ---

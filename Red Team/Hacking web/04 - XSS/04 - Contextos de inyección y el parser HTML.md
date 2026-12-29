@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - XSS
 Descripción: "Dónde aterriza tu entrada decide qué payload ejecuta: los estados del tokenizador HTML y cómo se escapa de cada uno"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-29
 Nota previa: "[[03 - XSS basado en DOM]]"
 Nota siguiente: "[[05 - Descubrimiento de XSS]]"
 Area: "[[XSS.base|XSS]]"
@@ -67,6 +67,35 @@ El error simétrico es creer que `&quot;` cierra un atributo. No lo hace: el tok
 ```
 
 <mark style="background: #8000E1A6;">Para escapar de un atributo hace falta una comilla **cruda**</mark>; si la aplicación codifica `"` a `&quot;` en la salida, ese contexto está cerrado y toca buscar otro. Lo mismo con `<`: `&lt;script&gt;` nunca crea una etiqueta en ningún estado — produce el *texto* `<script>`.
+
+# Las tres capas de decodificación
+
+La asimetría de arriba es un caso particular de algo más general, y entenderlo completo es lo que separa probar payloads de construirlos. <mark style="background: #ADCCFFA6;">El navegador no decodifica una vez: decodifica en tres pasadas sucesivas, cada una con su propia gramática</mark>, y un valor puede atravesarlas todas antes de ejecutarse.
+
+| Capa | Cuándo actúa | Qué decodifica | Qué tolera además |
+| - | - | - | - |
+| **1 · Parser HTML** | Al construir el DOM | Referencias de carácter: `&colon;`, `&#58;`, `&#x3a;` | — |
+| **2 · Parser de URL** | Al resolver el enlace (p. ej. al hacer clic) | Secuencias porcentuales `%HH` | Esquema insensible a mayúsculas, **descarta** tabuladores, `\n` y `\r` dentro del esquema, ignora espacios al principio y al final |
+| **3 · Lexer de JavaScript** | Al compilar el cuerpo de `javascript:` o de un `on*` | Escapes `\uHHHH`, `\xHH`, `\n`, `\t` | — |
+
+Cada capa recibe la salida de la anterior, así que los payloads se **encadenan**:
+
+```html
+<!-- Capa 1 decodifica &#x6A; → "j", ya tenemos "javascript:" para la capa 2 -->
+<a href="&#x6A;avascript:alert(1)">1</a>
+
+<!-- Capa 2: el esquema sobrevive a mayúsculas, al %-encoding y a un tabulador -->
+<a href="JaVaScRiPt:%61lert(1)">2</a>
+<a href="java&#9;script:alert(1)">3</a>
+
+<!-- Las tres a la vez: &#x6A; → j (capa 1); %5c%75%30%30%36%31 → \u0061 (capa 2); \u0061 → a (capa 3) -->
+<a href="&#x6A;avascript:%5c%75%30%30%36%31lert(1)">4</a>
+```
+
+> [!important]+ Por qué esto rompe validadores, no solo filtros
+> <mark style="background: #FF5582A6;">Un validador que inspecciona la cadena *antes* de que actúe la capa 1 está mirando un texto distinto del que ejecutará el navegador</mark>. De ahí que la comprobación «¿empieza por `javascript:`?» —el patrón más extendido en librerías de Markdown, LaTeX y diagramas— se salte con una sola entidad. No es un problema de qué caracteres bloqueas: es que validas y normalizas en el orden equivocado. La familia completa de casos reales, con sus CVE, está en [[17 - Renderers de contenido - Markdown, matemáticas y diagramas]].
+>
+> La regla defensiva se deduce sola: **normalizar primero, validar después**, y permitir por lista blanca de esquemas (`http`, `https`, `mailto`) en lugar de prohibir por lista negra.
 
 # Escapar de cada contexto
 
@@ -169,3 +198,4 @@ Con el contexto como modelo mental, el siguiente paso es encontrar los puntos de
 > - [WHATWG — HTML fragment parsing algorithm](https://html.spec.whatwg.org/multipage/parsing.html#html-fragment-parsing-algorithm) — asignación de estado por elemento de contexto (paso 11).
 > - [PortSwigger — XSS contexts](https://portswigger.net/web-security/cross-site-scripting/contexts) — el bypass `</script>` dentro de string JS y el repertorio por contexto.
 > - [OWASP — XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) — la codificación correcta para cada contexto, desde el lado defensivo.
+> - Snyk Labs — [Same href, different syntax: XSS across content parsers](https://labs.snyk.io/resources/xss-content-parsers/) (Catalin Iovita, 9-abr-2026) — **el modelo de las tres capas de decodificación** y la cadena combinada `&#x6A;avascript:%5c%75%30%30%36%31lert(1)`, con el razonamiento de por qué rompe validadores de esquema.

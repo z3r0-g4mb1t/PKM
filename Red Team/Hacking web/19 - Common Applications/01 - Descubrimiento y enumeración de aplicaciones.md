@@ -4,7 +4,7 @@ tags:
   - Common-Applications
   - Pentesting/Enumeracion
 Descripción: "Antes de atacar aplicaciones hay que descubrirlas"
-Fecha de actualización: 2026-12-14
+Fecha de actualización: 2026-12-29
 Nota previa: "[[00 - Introducción y metodología]]"
 Nota siguiente: "[[00 - Estructura y roles de WordPress]]"
 Area: "[[Common Applications.base|Common Applications]]"
@@ -100,6 +100,8 @@ El criterio no es "qué parece más vulnerable" sino **qué da más si cae**. Or
 | 6 | **Consolas de despliegue**: Tomcat `/manager`, JBoss `/jmx-console` | RCE por funcionalidad documentada |
 | 7 | **Vhosts `dev`/`qa`/`staging`** | Menos endurecimiento, modo depuración, datos de producción clonados |
 | 8 | **Aplicación a medida** | Siempre se prueba: vulnerabilidades únicas, nadie las ha buscado antes |
+
+Fuera de esa tabla queda una superficie que no es una aplicación que «caiga», sino una fuente de inventario: los **endpoints de métricas** (`/metrics`, `/actuator/prometheus`, los exporters en `9100` y el servidor Prometheus en `9090`). No se priorizan por impacto propio —el fabricante declara que las métricas no son secretas— sino porque acortan todo lo demás: dan hostnames internos, versiones exactas y rutas publicadas por el propio defensor. Se miran **antes** de atacar nada, no después: [[07 - Telemetría expuesta - Prometheus, exporters y pprof]].
 
 > [!important]+
 > La fila 7 merece un matiz que se pasa por alto. <mark style="background: #8000E1A6;">Un `staging` no es "una versión menos importante": suele ser una copia de producción con los datos reales y la mitad de los controles</mark>. Y un `dev` expuesto a Internet es, con frecuencia, el mismo código con `DEBUG=true`, lo que convierte cualquier error en una traza con rutas, versiones y a veces variables de entorno.

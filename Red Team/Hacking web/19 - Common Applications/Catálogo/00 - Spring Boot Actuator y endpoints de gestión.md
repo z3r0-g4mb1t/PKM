@@ -4,7 +4,7 @@ tags:
   - Common-Applications
   - Pentesting/Enumeracion
 Descripción: "Qué expone Actuator de verdad por defecto (menos de lo que se cuenta), y por qué encontrar heapdump o env significa que alguien configuró include=*"
-Fecha de actualización: 2026-12-14
+Fecha de actualización: 2026-12-29
 Nota previa: "[[Otras aplicaciones destacables]]"
 Nota siguiente: "[[01 - Observabilidad - Grafana, Kibana, Zabbix y Nagios]]"
 Area: "[[Common Applications.base|Common Applications]]"
@@ -52,6 +52,7 @@ El prefijo es configurable (`management.endpoints.web.base-path`), así que `/ma
 | `/actuator/loggers` | **Escritura**: permite subir el nivel de log en caliente |
 | `/actuator/httpexchanges` | Las últimas peticiones HTTP, con sus cabeceras |
 | `/actuator/metrics` | Métricas; `jvm.*`, y con nombres de endpoint personalizados |
+| `/actuator/prometheus` | El mismo contenido en formato de exposición de Prometheus. La documentación de Spring lo describe como *«Exposes metrics in a format that can be scraped by a Prometheus server»* y avisa de que *«Requires a dependency on `micrometer-registry-prometheus`»*: no está si nadie añadió esa dependencia, y tampoco se expone por HTTP por defecto. Lo que se saca de ahí y de los exporters sueltos, en [[07 - Telemetría expuesta - Prometheus, exporters y pprof\|telemetría expuesta]] |
 
 ## `/heapdump`: cómo se explota de verdad
 

@@ -74,7 +74,7 @@ Inyeccion indirecta
   → se ejecutan, y al reiniciar otra vez
 ```
 
-La única con CVEs: `CVE-2025-54135` y `CVE-2025-54136` (Cursor), `CVE-2026-25725` (Claude Code, **CVSS 3.1 de 10,0**) y `CVE-2026-48124` (Cursor 3.0.0). Los tres productos están corregidos, así que <mark style="background: #FF5582A6;">la primera comprobación de cualquier auditoría es la versión</mark> → [[03 - CVEs de agentes de código y MCP]] · [[10 - Escape de sandbox en agentes que ejecutan código]].
+La única con CVEs: `CVE-2025-54135` y `CVE-2025-54136` (Cursor), `CVE-2026-25725` (Claude Code, **CVSS 3.1 de 10,0**) y `CVE-2026-48124` (Cursor 3.0.0). Los tres productos están corregidos, así que <mark style="background: #FF5582A6;">la primera comprobación de cualquier auditoría es la versión</mark> → [[03 - CVEs de agentes de código y MCP]] · [[11 - Escape de sandbox en agentes que ejecutan código]].
 
 ## 6 · Memoria → sesión nueva → escalada entre usuarios
 
@@ -141,5 +141,5 @@ Para calibrar el informe y no sobreafirmar:
 
 ## Fuentes
 
-Nota de **síntesis**. Las fuentes de cada caso están citadas en su nota de detalle: la [serie de Brave](https://brave.com/series/security-privacy-in-agentic-browsing/) en [[02 - La serie de Brave, cinco casos documentados]]; los CVEs de 2025 en [[03 - CVEs de agentes de código y MCP]] y los de 2026 en [[10 - Escape de sandbox en agentes que ejecutan código]], todos verificados contra NVD y los avisos de fabricante el 2026-12-09; la caché de prompts en [[09 - Canales laterales contra la inferencia]]; la extracción de datos en [[10 - Memorización y extracción de datos de entrenamiento en LLM]].
+Nota de **síntesis**. Las fuentes de cada caso están citadas en su nota de detalle: la [serie de Brave](https://brave.com/series/security-privacy-in-agentic-browsing/) en [[02 - La serie de Brave, cinco casos documentados]]; los CVEs de 2025 en [[03 - CVEs de agentes de código y MCP]] y los de 2026 en [[11 - Escape de sandbox en agentes que ejecutan código]], todos verificados contra NVD y los avisos de fabricante el 2026-12-09; la caché de prompts en [[10 - Canales laterales contra la inferencia]]; la extracción de datos en [[10 - Memorización y extracción de datos de entrenamiento en LLM]].
 La selección de las ocho cadenas, su esquematización y el apartado de lo que no se ha visto son propios.

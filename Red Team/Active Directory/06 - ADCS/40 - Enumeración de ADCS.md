@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Enumeracion
 Descripción: "Enumerar AD CS con Certipy y Certify: localizar la CA, las plantillas inscribibles y cuáles son vulnerables a cada ESC antes de explotar"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-29
 Nota previa: "[[39 - Primer de ADCS]]"
 Nota siguiente: "[[41 - Escalada por plantillas (ESC1-ESC4)]]"
 Area: "[[AD ADCS.base|ADCS]]"
@@ -89,3 +89,6 @@ Para los ESC que atacan la CA en vez de las plantillas ([[42 - Escalada por la C
 
 > [!info]+ Fuentes
 > Flags y textos de ayuda citados de la [referencia de comandos de Certipy](https://github.com/ly4k/Certipy/wiki/08-%E2%80%90-Command-Reference) y su [wiki de escalada](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation), versión 5.1.0, consultados el 2026-12-26. Subcomandos verificados contra la ayuda: `{account,auth,ca,cert,find,parse,forge,relay,req,shadow,template}`. La wiki **no publica** una matriz de qué ESC detecta `find`, de ahí la cautela de arriba. También [GhostPack Certify](https://github.com/GhostPack/Certify) y [SpecterOps — Certified Pre-Owned](https://specterops.io/blog/2021/06/17/certified-pre-owned/).
+
+> [!info]+ El procedimiento completo
+> Qué hacer con cada condición que devuelva esta enumeración: [[44b - Playbook de ADCS]].

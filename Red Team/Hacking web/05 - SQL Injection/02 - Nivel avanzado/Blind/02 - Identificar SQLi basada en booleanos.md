@@ -4,7 +4,7 @@ tags:
   - SQLi
   - Pentesting/Enumeracion
 Descripción: "Encontrar el punto de inyección en un endpoint de API y confirmar que la respuesta cambia de forma binaria según la lógica inyectada"
-Fecha de actualización: 2026-12-10
+Fecha de actualización: 2026-12-29
 Nota previa: "[[01 - Introducción a Blind SQL Injection]]"
 Nota siguiente: "[[03 - Diseño del oráculo booleano]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
@@ -50,7 +50,12 @@ HTTP/1.1 500 Internal Server Error
 SELECT Username FROM Users WHERE Username = '<u>'
 ```
 
-Confirmación obligatoria antes de seguir: **dos** comillas (`u=''`) deben devolver `200` con `available`. Si `''` sigue dando 500, el error no venía del SQL y estás persiguiendo un fantasma.
+Confirmación obligatoria antes de seguir: **dos** comillas (`u=''`) deben devolver `200` con `available`. Si `''` sigue dando 500, el error no venía del SQL **en este contexto** y estás persiguiendo un fantasma.
+
+> [!warning]+ La prueba de las dos comillas solo decide en contexto de string
+> <mark style="background: #FFB8EBA6;">Esta confirmación vale porque aquí la inyección va **dentro de comillas simples**</mark>. En un parámetro **numérico** (`WHERE id = 1`) no hay comilla que cerrar: `''` seguirá dando 500 y no habrá refutado absolutamente nada. <mark style="background: #FF5582A6;">Un 500 que persiste con `''` no es «no hay SQLi»: es «la comilla no era la prueba correcta»</mark>.
+>
+> Antes de abandonar, resuelve el contexto con aritmética: si `id=3-2` devuelve lo mismo que `id=1`, el parámetro es numérico y hay que atacar sin comillas (`1 AND 1=1`). El procedimiento está en [[01 - Detección de SQL Injection#Distinguir numérico de string sin provocar un error|distinguir numérico de string sin provocar un error]], con la tabla de los seis contextos de inyección.
 
 # Paso 2: confirmar el comportamiento binario
 

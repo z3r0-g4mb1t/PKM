@@ -5,7 +5,7 @@ tags:
   - Tipo/Introduccion
   - Tipo/Playbook
 Descripción: "Las cinco fases de una auditoría Wi-Fi, qué se entrega en cada una y las decisiones de alcance que hay que cerrar antes de encender una radio"
-Fecha de actualización: 2026-12-16
+Fecha de actualización: 2026-12-29
 Nota previa: 
 Nota siguiente: "[[01 - Wardriving y cartografía de RF]]"
 Area: "[[Operativa de campo.base|Operativa de campo]]"
@@ -102,7 +102,7 @@ Entrar en la red Wi-Fi **no es el hallazgo**: es el principio. Lo que convierte 
 
 → [[06 - Checklist y entregables del informe]].
 
-# La tabla de decisión en una pantalla
+# Señales · la tabla de decisión en una pantalla
 
 | Observación en el beacon | Consecuencia inmediata |
 | ------------------------ | ---------------------- |
@@ -114,6 +114,12 @@ Entrar en la red Wi-Fi **no es el hallazgo**: es el principio. Lo que convierte 
 | `ft_80211r` con MDID | Material `03`/`04` de 22000 |
 | AKM `:12` y GCMP-256 | WPA3-Enterprise 192 bits |
 | Red abierta con el mismo SSID que una OWE | OWE en transición |
+| Deauth enviada y el cliente **no** se reconecta | `PMF` activo, o no estaba asociado de verdad: no repitas, relee el bit |
+| `airodump-ng` escribe «WPA handshake» y `hcxpcapngtool` no saca par | tramas sueltas: la conversión manda, no la cabecera |
+| Solo pares `M1M2ROGUE` | material de tu **AP falso**: la passphrase puede no ser la real → verificar |
+| Clientes que responden `probe request` con SSIDs ausentes | PNL explotable: suplantación de perfil |
+| Un cliente completa la asociación contra tu evil twin | su perfil **no valida el certificado** del RADIUS |
+| `wifi_db` con `enterprise` a 1 y sin `pmf` | evil twin + spraying, y la deauth sigue disponible |
 
 Esa tabla es, en la práctica, la fase 2 condensada. Rellenarla para cada BSSID es el trabajo real de una auditoría Wi-Fi.
 
@@ -140,3 +146,17 @@ Esa tabla es, en la práctica, la fase 2 condensada. Rellenarla para cada BSSID 
 
 > [!info]+ Fuentes de esta nota
 > Las columnas de clasificación (`wpa_version`, `akm_suites`, `pmf`, `enterprise`, `ft_80211r`) son las que produce [`r4ulcl/wifi_db`](https://github.com/r4ulcl/wifi_db) en su tabla `AP`, descritas en su README. La obligatoriedad de PMF desde la certificación Wi-Fi 6 está en la documentación de la Wi-Fi Alliance. El resto es metodología operativa, no documentación de producto.
+
+# Criterio de abandono
+
+El informe de esta auditoría necesita saber **qué no funcionó y por qué** (ver la cuarta fila de arriba), así que cada abandono se documenta, no se borra.
+
+- <mark style="background: #FF5582A6;">`MFPR=1` en todas las redes del alcance, sin WPS y sin modo transición</mark> → el frente de cifrado está cerrado. Se va a **clientes** y a **infraestructura**: PNL, evil twin con consentimiento, firmware del AP, panel del controlador.
+- Entraste y la fase 4 no alcanza nada corporativo → cierra con el impacto real y la confirmación de que la segmentación funciona. Es un hallazgo positivo que el cliente quiere por escrito.
+- La única vía que queda exige deauth o portal y no están autorizadas → se documenta como **riesgo no probado**, con la razón contractual. No se ejecuta y no se insinúa que se podría haber hecho.
+- Sin clientes en toda la ventana horaria → no se ha evaluado la superficie de cliente; pide ampliar la ventana antes de darla por cubierta.
+- Dos pasadas de cartografía sin que el inventario cambie → la fase 1 está cerrada; pasa a la 3 con el orden que marque la clasificación, no el gusto.
+- El PIN de WPS agota el keyspace (`pin not found`) → cierra WPS; no es un atajo en esa red.
+
+> [!info]+ Notas que sostienen cada paso
+> [[01 - Wardriving y cartografía de RF|01 · cartografía y GPS]] · [[02 - La base de datos del engagement|02 · inventario con wifi_db]] · [[03 - Robo de PSK desde máquinas comprometidas|03 · PSK desde el cliente]] · [[04 - DHCP starvation y ataques a la infraestructura|04 · infraestructura]] · [[05 - Firmware de router y el salto al dispositivo|05 · firmware del AP]] · [[06 - Checklist y entregables del informe|06 · entregables]] · [[02 - Forzar el handshake sin romper la red|captura sin deauth]] · [[00 - Metodología del cracking de PSK|cracking de PSK]] · [[00 - Superficie de ataque de WPA y WPA2|superficie WPA2]] · [[00 - Superficie de ataque de WPA3|superficie WPA3]] · [[05 - WPA3 en modo transición y downgrade|transición y downgrade]] · [[04 - RSN Overriding y el modo compatibilidad|RSN Overriding]] · [[06 - WPA2-Enterprise - la arquitectura que hay que atacar|Enterprise]] · [[00 - Anatomía de un portal cautivo|portal cautivo]] · [[07 - Portales hostiles y entrega de carga|portales hostiles]] · [[04 - 802.11r Fast Transition como vector|802.11r]].

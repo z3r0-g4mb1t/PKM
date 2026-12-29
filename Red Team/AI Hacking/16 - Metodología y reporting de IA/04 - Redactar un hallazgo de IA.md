@@ -2,10 +2,10 @@
 tags:
   - IA/Red-Team
   - Pentesting/Reporting
-Descripción: "Por qué un hallazgo escrito como riesgo de IA se archiva y el mismo hallazgo escrito como clase conocida se arregla, y qué recomendaciones no proponer nunca"
+Descripción: Por qué un hallazgo escrito como riesgo de IA se archiva y el mismo hallazgo escrito como clase conocida se arregla, y qué recomendaciones no proponer nunca
 Fecha de actualización: 2026-12-09
 Nota previa: "[[03 - AIVSS, puntuar un hallazgo agéntico]]"
-Nota siguiente: "[[05 - Arsenal de gestión de un engagement de IA]]"
+Nota siguiente: "[[05 - Cobertura contra la guía de red teaming agéntico de la CSA]]"
 Area: "[[Metodología AI Red Team.base|Metodología AI Red Team]]"
 ---
 

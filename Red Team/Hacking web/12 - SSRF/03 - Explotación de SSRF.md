@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Server-Side/SSRF
 Descripción: "Subir el impacto de una SSRF confirmada: alcanzar servicios que solo escuchan en local, leer ficheros del servidor y saltar al endpoint de metadatos cloud"
-Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-29
 Nota previa: "[[02 - Identificación de SSRF]]"
 Nota siguiente: "[[04 - Blind SSRF]]"
 Area: "[[SSRF.base|SSRF]]"
@@ -48,6 +48,10 @@ dateserver=file:///etc/passwd
 ```
 
 <mark style="background: #ADCCFFA6;">Esto degrada la SSRF a una [[01 - Local File Inclusion (LFI)|LFI]] de solo lectura</mark>, útil para leer el **código fuente** de la app (y descubrir más endpoints, credenciales y rutas) o claves SSH. Las técnicas de lectura del módulo File Inclusion aplican igual.
+
+
+> [!tip]+ El `file://` no siempre entra por un parámetro de URL
+> Un sink de `file://` no requiere un campo que pida una URL: basta con que la aplicación renderice un **formato que sepa cargar datos remotos**. Los renderers de diagramas server-side son el ejemplo vivo — una especificación Vega procesada por Kroki acepta `"url": "file:///etc/passwd"` en su bloque de datos, y el fichero acaba **dibujado dentro del SVG** que se devuelve. <mark style="background: #FF5582A6;">Un `README.md` con un bloque de código es entonces un vector de lectura arbitraria de ficheros</mark>. El caso completo, con la exfiltración vía `format: dsv`, está en [[17 - Renderers de contenido - Markdown, matemáticas y diagramas]].
 
 # `gopher://` — de `GET` a peticiones arbitrarias
 

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Supply-Chain
 Descripción: "Cómo npm resuelve un nombre a un registro según sus propias docs, por qué el scope pinning no cubre los nombres sin scope, y cómo se busca sin publicar nada"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-29
 Nota previa: "[[00 - Introducción a la supply chain web]]"
 Nota siguiente: "[[02 - Inyección en workflows de CI-CD]]"
 Area: "[[Supply chain web.base|Supply chain web]]"
@@ -74,6 +74,10 @@ La parte reportable se hace entera sin tocar ningún registro:
 
 > [!tip]+ El matiz del lockfile
 > Las docs de npm señalan que, cuando el lockfile se creó con un registro personalizado, *"packages will be installed from that registry even after you change to another registry"*. <mark style="background: #FFB86CA6;">Un lockfile con URLs del registro privado protege contra el vector</mark> — y su ausencia, o un lockfile que apunta al registro público para un paquete con pinta de interno, es exactamente la señal que buscas.
+
+
+> [!tip]+ El hermano: cuando el nombre **sí** estuvo registrado
+> La dependency confusion explota un nombre que nunca se registró. Hay una variante que explota uno que se registró y **volvió a quedar libre** tras un renombrado de organización, con el agravante de que el paquete sí existe, tiene reputación y acumula descargas reales. Se trata en [[07 - Repo jacking - reclamación de namespaces abandonados]], con las cifras medidas en el Terraform Registry y en Packagist.
 
 # El equivalente en otros ecosistemas (verificado)
 

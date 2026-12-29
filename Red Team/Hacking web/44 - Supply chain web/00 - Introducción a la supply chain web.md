@@ -5,7 +5,7 @@ tags:
   - Supply-Chain
   - Tipo/Introduccion
 Descripción: "Atacar lo que la aplicación confía en vez de la aplicación - resolución de paquetes, pipeline de build e infraestructura, y por qué el triaje aquí es distinto"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-29
 Nota previa:
 Nota siguiente: "[[01 - Dependency confusion y resolución de paquetes]]"
 Area: "[[Supply chain web.base|Supply chain web]]"
@@ -35,6 +35,8 @@ flowchart LR
 
 Las tres comparten una propiedad que las hace raras de reportar: <mark style="background: #FFB86CA6;">el componente vulnerable suele estar funcionando **exactamente como está documentado**</mark>. npm resuelve un nombre no mapeado contra el registro público porque eso es lo que dicen sus docs. S3 acepta `response-content-type` porque es un parámetro de su API. Envoy no sanea cabeceras internas porque la petición le llegó clasificada como interna.
 
+Hay una **cuarta superficie** que el esquema de arriba no recoge y que en la práctica es la más corta: <mark style="background: #FFB86CA6;">el puesto del propio desarrollador</mark>. Quien ejecuta código en la máquina de un mantenedor no necesita secuestrar un namespace ni envenenar un artefacto — firma y empuja commits con sus credenciales, y entra en el pipeline por la puerta principal. Se trata en [[08 - El puesto del desarrollador - servidores locales de las extensiones]].
+
 # Por qué el triaje cambia
 
 Eso tiene dos consecuencias prácticas que conviene interiorizar antes de invertir horas:
@@ -55,6 +57,11 @@ Eso tiene dos consecuencias prácticas que conviene interiorizar antes de invert
 - [[01 - Dependency confusion y resolución de paquetes]] — por qué un nombre sin registrar es un vector, qué dicen de verdad las docs de npm, y por qué el "arreglo" de los scopes no está documentado como arreglo.
 - [[02 - Inyección en workflows de CI-CD]] — entrada no confiable en un `run:`, y la diferencia exacta entre `pull_request` y `pull_request_target`.
 - [[03 - Abuso de infraestructura - features documentadas como superficie]] — overrides de respuesta en S3, cabeceras internas de Envoy, debugging de Akamai.
+- [[04 - Fuga de código por source maps y artefactos de build]] — qué se publica sin querer junto al bundle y cómo se reconstruye el código fuente a partir de un mapa.
+- [[05 - Patrones de ataque en GitHub Actions - pwn request, workflow_run y artefactos]] — los cuatro patrones que convierten un workflow mal escrito en escritura sobre el repositorio.
+- [[06 - Plan especulativo - ejecución de código en plataformas de Terraform]] — por qué `terraform plan` no es una operación de solo lectura y cómo se roban las credenciales cloud del runner.
+- [[07 - Repo jacking - reclamación de namespaces abandonados]] — el nombre de organización que queda libre tras un renombrado, y qué protege de verdad la retirada de namespaces de GitHub.
+- [[08 - El puesto del desarrollador - servidores locales de las extensiones]] — la cuarta superficie: los servidores en `localhost` que levanta el tooling y el estado real de Local Network Access.
 
 Lo que queda **fuera** y vive en otro sitio: los registros de artefactos y GitOps como objetivo en sí (Argo CD, Harbor) están en [[04 - Cadena de suministro - Argo CD, Harbor y registros de artefactos]], y los agentes de IA en el SDLC en [[04 - Agentes en CI-CD y secretos de ambiente]].
 

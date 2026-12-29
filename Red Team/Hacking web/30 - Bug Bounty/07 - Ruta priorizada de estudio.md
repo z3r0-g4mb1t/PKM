@@ -5,7 +5,7 @@ tags:
 Descripción: "Qué contenido web del vault estudiar primero para empezar a cazar, priorizado por lo que pagan y premian los programas en 2025-2026"
 Fecha de actualización: 2026-12-21
 Nota previa: "[[06 - Ejemplos de reportes (XSS, CSRF, RCE)]]"
-Nota siguiente: ""
+Nota siguiente: "[[08 - Qué no reportar - falsos positivos, duplicados y N-A]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
 ---
 

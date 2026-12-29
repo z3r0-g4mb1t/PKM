@@ -6,9 +6,9 @@ tags:
   - Server-Side/SSRF
   - Tipo/Arsenal
 Descripción: "Herramientas que cubren el ciclo de la SSRF: confirmación OOB → enumeración interna → explotación con gopher:// → fuzzing de bypasses → DNS rebinding"
-Fecha de actualización: 2026-06-22
+Fecha de actualización: 2026-12-29
 Nota previa: "[[07 - Prevención de SSRF]]"
-Nota siguiente: ""
+Nota siguiente: "[[09 - Playbook de SSRF]]"
 Area: "[[SSRF.base|SSRF]]"
 ---
 Herramientas que cubren el ciclo de la SSRF: confirmación **OOB** → enumeración interna → explotación con `gopher://` → fuzzing de bypasses → DNS rebinding. <mark style="background: #FFB8EBA6;">El trabajo manual sigue mandando para confirmar y entender el contexto</mark>; las herramientas automatizan lo repetitivo. Estado verificado a 2026.
@@ -94,3 +94,6 @@ $ git clone https://github.com/nccgroup/singularity
 > - [interactsh](https://github.com/projectdiscovery/interactsh) · [PayloadsAllTheThings — SSRF](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery)
 
 Con el arsenal se cierra el sub-tema **SSRF**. La MOC lo agrupa: [[SSRF.base|SSRF]]. El siguiente sub-tema server-side es la inyección en motores de plantillas: [[00 - Motores de plantillas e introducción a SSTI|SSTI]].
+
+> [!info]+ El procedimiento completo
+> Cuándo usar cada una y en qué orden: [[09 - Playbook de SSRF]].

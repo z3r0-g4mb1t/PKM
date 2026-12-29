@@ -5,9 +5,9 @@ tags:
   - GraphQL
   - Tipo/Arsenal
 Descripción: "El arsenal real de 2026 con su estado de mantenimiento verificado: InQL 6.2 absorbe media caja de herramientas, qué sigue vivo fuera de Burp y qué lleva años muerto"
-Fecha de actualización: 2026-12-23
+Fecha de actualización: 2026-12-29
 Nota previa: "[[12 - Detección y telemetría de ataques a GraphQL]]"
-Nota siguiente: ""
+Nota siguiente: "[[14 - Playbook de GraphQL]]"
 Area: "[[GraphQL.base|GraphQL]]"
 ---
 
@@ -170,3 +170,6 @@ Con esto se cierra el recorrido de **GraphQL**. Como API que es, comparte el cor
 - Los 13 tests de graphql-cop enumerados a partir del árbol real del repositorio (`lib/tests/`, API de GitHub, 2026-12-23). Funciones de InQL 6.2 y de graphql-cop 1.15 tomadas de sus `README.md` oficiales (pestañas *Scanner*, *Batch Queries*, *Engine Fingerprinting*, *Attack Vector Scanner*, *Schema Reconstruction*, *Schema Bruteforcer*; los flags de graphql-cop)
 - [GraphQL Threat Matrix](https://github.com/nicholasaleks/graphql-threat-matrix) · [GraphQL Voyager](https://github.com/graphql-kit/graphql-voyager) · [GraphQL Armor](https://escape.tech/graphql-armor/)
 - OWASP — [GraphQL Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html)
+
+> [!info]+ El procedimiento completo
+> El orden de uso y el criterio de elección: [[14 - Playbook de GraphQL]].

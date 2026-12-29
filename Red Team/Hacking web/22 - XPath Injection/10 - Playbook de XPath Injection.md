@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Playbook
 Descripción: "El procedimiento de principio a fin: identificar el motor antes que nada, elegir el canal de extracción y saber cuándo el techo es RCE o solo lectura"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[09 - Detección y telemetría de XPath Injection]]"
 Nota siguiente: ""
 Area: "[[XPath Injection.base|XPath Injection]]"
@@ -59,6 +59,8 @@ flowchart TD
 Si nada cambia en el campo obvio, prueba el **parámetro de campo de salida** (`sort=`, `field=`, `f=`, `orderby=`, `format=`) antes de abandonar: es la superficie que casi nadie mapea y la más explotable.
 
 # 2 · Identificar el motor — el paso que fija el techo
+
+## Señales
 
 | Firma en el error | Motor | Techo |
 | - | - | - |

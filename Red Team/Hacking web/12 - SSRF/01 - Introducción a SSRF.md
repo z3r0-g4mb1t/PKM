@@ -5,7 +5,7 @@ tags:
   - Server-Side/SSRF
   - Tipo/Introduccion
 Descripción: "Una Server-Side Request Forgery (SSRF) ocurre cuando una aplicación web obtiene un recurso remoto a partir de datos que controla el usuario —típicamente una URL—"
-Fecha de actualización: 2026-06-22
+Fecha de actualización: 2026-12-29
 Nota previa: "[[00 - Introducción a los ataques server-side]]"
 Nota siguiente: "[[02 - Identificación de SSRF]]"
 Area: "[[SSRF.base|SSRF]]"
@@ -119,3 +119,6 @@ HTB ilustra la SSRF con un parámetro `dateserver` que trae disponibilidad de ot
 > - [PayloadsAllTheThings — Server Side Request Forgery](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery)
 
 Con el concepto claro, el primer paso en un objetivo real es **encontrar y confirmar** la SSRF, y usarla para mapear la red interna: [[02 - Identificación de SSRF]].
+
+> [!info]+ El procedimiento completo
+> El procedimiento operativo, con el criterio para decidir si hay SSRF ciega y hasta dónde llega, está en [[09 - Playbook de SSRF]].

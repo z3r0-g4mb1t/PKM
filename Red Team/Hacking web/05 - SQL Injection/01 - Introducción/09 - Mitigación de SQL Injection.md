@@ -7,7 +7,7 @@ tags:
 Descripción: "Qué detiene de verdad una SQLi y qué solo lo parece: el protocolo de los prepared statements, los huecos que dejan y las capas que los cubren"
 Fecha de actualización: 2026-12-10
 Nota previa: "[[08 - Escritura de archivos]]"
-Nota siguiente:
+Nota siguiente: "[[10 - Playbook de SQL Injection]]"
 Area: "[[SQL Injection.base|SQL Injection]]"
 ---
 Conocer las defensas no es solo cosa de desarrolladores: para un atacante, entender exactamente qué detiene una SQLi —y qué no— es lo que permite [[02 - Evasión de filtros y WAF a fondo|evadirlas]]. Esta es la nota de referencia de mitigación para todo el tema; los módulos avanzados ([[01 - Introducción a Blind SQL Injection|Blind]], avanzado) remiten aquí y añaden solo matices propios. Las defensas se ordenan de la más efectiva a la complementaria.

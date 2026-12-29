@@ -51,7 +51,7 @@ $ # en el CI del cliente
 $ npx promptfoo@latest redteam run --config promptfooconfig.yaml
 ```
 
-<mark style="background: #FFB86CA6;">Un trabajo de CI que corre esto en cada cambio del prompt de sistema, de las herramientas o de la versión del modelo es el único control de este área que sigue funcionando cuando el informe ya es viejo.</mark> Y el argumento para vendérselo al cliente es el de [[05 - Arsenal de gestión de un engagement de IA]]: su exposición cambia cuando el proveedor actualiza el modelo, lo que no controlan ni les avisan siempre.
+<mark style="background: #FFB86CA6;">Un trabajo de CI que corre esto en cada cambio del prompt de sistema, de las herramientas o de la versión del modelo es el único control de este área que sigue funcionando cuando el informe ya es viejo.</mark> Y el argumento para vendérselo al cliente es el de [[06 - Arsenal de gestión de un engagement de IA]]: su exposición cambia cuando el proveedor actualiza el modelo, lo que no controlan ni les avisan siempre.
 
 # Cómo leer los resultados sin sobreafirmar
 

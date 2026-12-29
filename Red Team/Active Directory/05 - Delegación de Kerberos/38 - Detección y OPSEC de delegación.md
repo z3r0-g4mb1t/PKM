@@ -7,7 +7,7 @@ tags:
 Descripción: "Qué telemetría deja cada tipo de delegación, qué controles hacen fallar el ataque antes de empezarlo y cómo operar con el menor rastro posible"
 Fecha de actualización: 2026-12-26
 Nota previa: "[[37 - Delegación basada en recursos (RBCD)]]"
-Nota siguiente: "[[39 - Primer de ADCS]]"
+Nota siguiente: "[[38b - Playbook de abuso de ACLs y delegación]]"
 Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
 ---
 

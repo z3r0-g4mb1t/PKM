@@ -5,7 +5,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Playbook
 Descripción: "La cadena de ataque de principio a fin: no reexplica técnicas, las encadena con puntos de decisión, callejones sin salida y la tabla de qué ya no funciona en 2026"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-29
 Nota previa: "[[79 - Detección y OPSEC en identidad híbrida]]"
 Nota siguiente: ""
 Area: "[[AD Playbook.base|Playbook]]"
@@ -52,6 +52,25 @@ La diferencia entre un playbook de 2021 y uno de 2026 no está en las técnicas 
 >
 > Y al revés, para el informe: una técnica que funciona porque el host no está al día **es un hallazgo de parcheo**, no solo un paso del ataque. Esa distinción es la que separa un informe de pentester de una lista de comandos.
 
+# Señales
+
+Lo que devuelve el dominio, traducido. <mark style="background: #ADCCFFA6;">Es la tabla que se mira cuando algo «no funciona» y no se sabe si es la técnica, el parche o el reloj</mark>.
+
+| Lo que ves | Qué significa | A dónde va |
+| - | - | - |
+| `KDC_ERR_C_PRINCIPAL_UNKNOWN` (`0x6`) | la cuenta **no existe** | oráculo de `userenum`, sin tocar el contador de bloqueo → [[00 - Kerbrute - el oráculo de Kerberos y userenum\|Kerbrute]] |
+| `KDC_ERR_PREAUTH_REQUIRED` (`0x19`) | la cuenta **existe** | lista de usuarios válidos → paso 3 |
+| `KDC_ERR_ETYPE_NOTSUPP` (`0xE`) | el KDC **rechazó el downgrade** a RC4 | dominio AES-only: no fuerces RC4, es ruido y no cuela → [[28 - Kerberoasting\|28]] |
+| `KRB_AP_ERR_SKEW` | desfase de reloj **> 5 min** con el DC | no es una defensa: sincroniza y repite. Mata cualquier paso de Kerberos → [[04 - Kerberos por dentro\|04]] |
+| `Ticket Encryption Type 0x17` en un dominio que emite AES | tu propio intento de downgrade, visible en el log del cliente | cambia a AES antes de seguir → [[70 - OPSEC de Kerberos\|70]] |
+| Relay que conecta y muere al negociar | **firma SMB** obligatoria (24H2 / Server 2025) | el relay a SMB está muerto en ese host → fuerza auth **HTTP** hacia LDAP/ADCS (paso 1) |
+| `STATUS_LOGON_FAILURE` repetido en el mismo usuario | contraseña mala, cuenta viva | revisa la ventana antes de insistir: el `4625` en ráfaga es el patrón que busca todo SIEM → [[27 - Password Spraying interno\|27]] |
+| Delegación que falla contra un admin concreto | la cuenta está en `Protected Users` o marcada *sensitive* | callejón: cambia de admin o de ruta (paso 4) |
+| `badPwdCount` bajo leído de un DC al azar | valor **local y parcial**, no el total del dominio | no lo uses como presupuesto de intentos → [[27 - Password Spraying interno\|27]] |
+
+> [!danger]+ Sin control, no hay oráculo
+> Antes de tachar una técnica por un error, comprueba que el error es **de esa técnica** y no del entorno. Dos controles que cuestan una petición cada uno: una autenticación **que sabes buena** contra el mismo DC (separa «mi credencial es mala» de «el servicio rechaza»), y `nxc smb <rango>` para leer la versión de sistema de todo el segmento. <mark style="background: #FF5582A6;">Un `KRB_AP_ERR_SKEW` sin diagnosticar parece un bloqueo y es un reloj</mark>.
+
 # 0 · Foothold y contexto
 
 Partes de un implante en un host interno (phishing, servicio vulnerable) o de acceso de red sin credenciales. La primera pregunta es **qué identidad tienes**: ninguna, un usuario de dominio, o SYSTEM en un equipo unido. Eso decide la fase de entrada.
@@ -97,6 +116,39 @@ El engagement rara vez acaba en un dominio: [[57 - Ataque a trust hijo a padre]]
 
 > [!important]+ OPSEC y documentación transversales
 > En paralelo a todo: ritmo humano, AES sobre RC4, LotL y limpieza ([[66 - Detección y evasión en AD]], sub-tema [[Evasión y OPSEC.base|Evasión y OPSEC]]). Y documenta cada paso con su hora, host y ATT&CK ([[64 - Hardening de Active Directory]]) — el informe se escribe sobre la marcha, no al final.
+
+# Reporte
+
+Lo que se captura **por el camino**, porque repetir un paso de AD cuesta mucho más que repetir una petición web.
+
+| Pieza | Por qué el triaje la pide |
+| - | - |
+| La **cadena completa**, paso a paso, con hora y host | es el hallazgo: en AD lo que se reporta es la ruta, no la técnica suelta |
+| El **nivel de parche** del host donde funcionó una técnica de la tabla de arriba | convierte «conseguí DA» en un **hallazgo de parcheo** accionable |
+| La arista de BloodHound que habilitó el salto | el cliente la puede borrar; es la corrección concreta |
+| Cuentas y SPN tocados, con sus `etype` | permite al defensor reconstruir y cazar |
+| Hashes y tickets **redactados** | se demuestra la lectura, no se entrega el material |
+| Lo que quedó **persistido** | un shadow credential, un SPN añadido, un RBCD escrito: hay que listarlo para que lo limpien |
+| Cobertura ATT&CK de cada paso | lo pide el informe de red team → [[64 - Hardening de Active Directory\|64]] |
+
+Formato y severidad: `Red Team/Pentesting/11 - Documentación y reporting/06 - Cómo redactar un hallazgo.md`.
+
+> [!danger]+ Límites de alcance
+> - **DCSync y NTDS**: demuestra que puedes, vuelca lo mínimo, y **no** saques el fichero del entorno del cliente.
+> - **Golden / diamond ticket**: se forja para probar la persistencia, no para operar con él. Documenta el `krbtgt` usado y pide la doble rotación.
+> - **Trusts y Entra ID**: cruzar al bosque padre o al tenant puede salirse del alcance firmado. <mark style="background: #FF5582A6;">Es la frontera que más engagements rompe</mark>: confírmalo antes, no después.
+> - Lo escrito en el directorio (RBCD, shadow cred, SPN) es un **cambio en producción**. Anótalo en el momento o no se limpia.
+
+# Criterio de abandono
+
+- <mark style="background: #FF5582A6;">BloodHound no pinta ninguna ruta desde lo que controlas</mark> → no insistas en el grafo: vuelve al paso 3 a por **más credenciales**, que es lo que redibuja el grafo. Un grafo sin ruta casi siempre es un grafo con pocos *owned*.
+- Firma SMB universal **y** EPA en LDAPS **y** sin WebClient → la familia de relay está cerrada en ese entorno. Pivota a credenciales (roasting, GPP, Snaffler) o a ADCS por enrolamiento directo.
+- El *strong certificate mapping* bloquea los ESC de plantilla y no hay ESC9/ESC16 → cierra ADCS y vuelve al grafo.
+- Tienes DA pero el objetivo del engagement estaba en otro bosque o en el tenant → no es abandono, es **cambio de fase**: paso 7, con el alcance confirmado.
+- Cada intento devuelve el **mismo** error con entradas muy distintas → no es la técnica, es el entorno (reloj, etype, canal). Diagnostica con los controles de § Señales antes de probar la quinta variante.
+
+> [!info]+ Notas que sostienen cada paso
+> [[04 - Kerberos por dentro|04 · Kerberos y el reloj]] · [[05 - El PAC por dentro|05 · el PAC]] · [[09 - Enumeración inicial del dominio|09 · userenum]] · [[21 - Envenenamiento LLMNR y NBT-NS|21 · envenenamiento]] · [[22 - Coerción de autenticación|22 · coerción]] · [[23 - NTLM Relay|23 · relay]] · [[27 - Password Spraying interno|27 · spraying y bloqueo]] · [[28 - Kerberoasting|28 · kerberoasting]] · [[29 - AS-REP Roasting|29 · AS-REP]] · [[32 - Tácticas de abuso de ACLs|32 · ACLs]] · [[33 - DCSync|33 · DCSync]] · [[36 - Delegación restringida (constrained)|36 · constrained]] · [[37 - Delegación basada en recursos (RBCD)|37 · RBCD]] · [[39 - Primer de ADCS|39 · ADCS]] · [[43 - Mapeo débil y ESCs modernos (ESC9-ESC17)|43 · ESC9-ESC17]] · [[46 - Movimiento lateral|46 · lateral]] · [[48 - El problema Double Hop de Kerberos|48 · double hop]] · [[50 - Configuraciones erróneas varias|50 · misconfigs]] · [[57 - Ataque a trust hijo a padre|57 · trust hijo-padre]] · [[58 - Abuso de trust cross-forest|58 · cross-forest]] · [[60 - Golden ticket|60 · golden]] · [[62 - Diamond y Sapphire tickets|62 · diamond]] · [[63 - Persistencia de directorio|63 · persistencia]] · [[66 - Detección y evasión en AD|66 · evasión]] · [[70 - OPSEC de Kerberos|70 · OPSEC Kerberos]] · [[71 - Forjado de tickets y su detección|71 · detección de tickets]] · [[76 - Del on-prem a la nube|76 · a la nube]].
 
 > [!info]+ Fuentes
 > Síntesis propia del área; metodología alineada con [[00 - Anatomía de un engagement completo|el capstone de Attacking Enterprise Networks]], [TheHacker.Recipes — AD](https://www.thehacker.recipes/ad/) y las rutas de [[02 - Las aristas de BloodHound y qué técnica es cada una|BloodHound]].

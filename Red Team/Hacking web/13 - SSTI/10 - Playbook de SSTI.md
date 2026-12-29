@@ -48,6 +48,8 @@ flowchart TD
 {{7*7}}   ${7*7}   {7*7}   #{7*7}   *{7*7}
 ```
 
+## Señales
+
 | Respuesta | Qué es |
 | - | - |
 | `49` | <mark style="background: #FFB86CA6;">SSTI confirmada</mark>: se evaluó en el servidor |

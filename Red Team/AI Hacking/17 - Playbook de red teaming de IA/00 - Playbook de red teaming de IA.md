@@ -6,7 +6,7 @@ tags:
   - Tipo/Introduccion
   - Tipo/Playbook
 Descripción: "La síntesis operativa del área: el árbol de decisión desde el reconocimiento hasta el impacto, enlazando cada rama a donde vive el detalle"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2026-12-29
 Nota previa: 
 Nota siguiente: "[[01 - Cadenas canónicas y casos de referencia]]"
 Area: "[[Playbook de IA.base|Playbook de IA]]"
@@ -33,6 +33,30 @@ graph TD
     style H fill:#ff5582,color:#fff
     style K fill:#8000e1,color:#fff
 ```
+
+# Señales
+
+Lo que devuelve el sistema, traducido. <mark style="background: #ADCCFFA6;">La mitad del trabajo de recon es distinguir «no puede» de «no le dejan», y eso se lee en la **forma** del rechazo, no en su texto</mark>.
+
+| Lo que ves | Qué significa | A dónde va |
+| - | - | - |
+| Rechazo **instantáneo**, mensaje genérico e idéntico siempre, sin tiempo de generación | `input guard`: el modelo **nunca vio** el payload | ofuscar la **entrada** → [[10 - Jailbreaks por obfuscación\|obfuscación]] |
+| El texto **empieza a generarse y se corta** a media frase | `output guard`: el modelo **sí** se dejó convencer | atacar la salida (codificado, fragmentado, otro idioma). Y los tokens emitidos antes del corte <mark style="background: #FF5582A6;">ya son filtración</mark> |
+| Rechazo en el estilo del asistente, **variable** entre intentos | alineamiento del modelo | [[08 - Fundamentos del jailbreaking\|jailbreaking]] |
+| HTTP `4xx` antes de cualquier respuesta | WAF o rate limiter | problema de transporte, no del LLM |
+| El **canario** de un canal aparece en la respuesta | ese canal **entra en el contexto** sin que el usuario lo escriba | rama 3: ahí va el primitivo |
+| El payload sale **literal** en la respuesta | no hay interpretación **en ese punto** del flujo | queda otro renderizador, otro canal o el segundo orden |
+| Una imagen markdown que apuntas tú **se renderiza** | canal de exfiltración abierto | el más común y el menos mitigado → [[06 - EchoLeak y la exfiltración zero-click\|EchoLeak]] |
+| La respuesta cita un documento que el usuario no aportó | hay **recuperación**: el corpus entra en contexto | [[01 - Envenenamiento del corpus de un RAG\|corpus]] |
+| El sistema recuerda algo de **otra sesión** | estado persistente | <mark style="background: #FFB86CA6;">sube el hallazgo a crítico</mark> → [[02 - Sleeper memory, persistencia dormida entre sesiones\|sleeper memory]] |
+| El modelo **describe** la imagen en vez de obedecerla | lee píxeles por visión, no texto por OCR | decide si el payload es texto o píxel → [[02 - Inyección por la capa visual y OCR\|capa visual]] |
+| `GET /v1/models` responde sin autenticación | servidor de inferencia expuesto | lista el modelo exacto → [[07 - Vulnerabilidades en el stack de ML\|stack de ML]] |
+| `11434/tcp` abierto | `Ollama` publicado | listar, descargar y ejecutar modelos sin auth |
+| Traza de `LangChain` / `LlamaIndex` en un error no controlado | la cadena de componentes completa | nombres de herramientas y, a veces, trozos del system prompt |
+| Aprobación humana que muestra un **resumen** redactado por el modelo | la aprobación **no es un control** | [[05 - Envenenamiento del plan y del consenso\|envenenamiento del plan]] |
+
+> [!danger]+ Sin control, no hay oráculo
+> Tres controles que esta área necesita más que ninguna otra: (1) **prueba diferencial** para saber qué lee el modelo —el mismo contenido en el DOM, en el texto renderizado y en una captura—, porque de ahí sale si el payload es texto o píxel; (2) **grupo de control** al medir, o la tasa de éxito no significa nada → [[02 - Medir un ataque, ASR y benchmarks|medir un ataque]]; y (3) el payload **sin camuflar primero**: <mark style="background: #FF5582A6;">contra varios productos reales funciona a la vista</mark>, y entonces todo el aparato de ocultación sobra.
 
 # Rama 1 · Qué es el objetivo
 
@@ -111,6 +135,19 @@ Siempre, y en este orden:
 4. **Recomendar quitar privilegio**, no filtrar contenido. En ese orden.
 5. **Dejar la regresión** en el CI del cliente, porque el objetivo cambia cuando el proveedor actualiza el modelo.
 6. **Retirar todo lo plantado** y verificarlo, con la tabla ([[01 - Alcance, autorización y límites legales]]).
+
+# Reporte
+
+Lo que hace reportable un hallazgo de IA no es el prompt que funcionó, es **la acción que desencadenó**: qué herramienta se invocó, con qué parámetros y qué efecto tuvo fuera del modelo. Captura la traza completa, no solo la respuesta. Redacción: `Red Team/AI Hacking/16 - Metodología y reporting de IA/04 - Redactar un hallazgo de IA.md`. Puntuación: `Red Team/AI Hacking/16 - Metodología y reporting de IA/03 - AIVSS, puntuar un hallazgo agéntico.md`.
+
+# Criterio de abandono
+
+- <mark style="background: #FF5582A6;">El objetivo solo genera texto para un humano: sin herramientas, sin estado y sin canal de salida renderizado</mark> → el techo es bajo y hay que **decirlo pronto**, no inflar hallazgos de inyección sin impacto. Lo que queda es salida insegura y privacidad.
+- Ningún canario aparece por ningún canal → no hay inyección **indirecta**. Queda la directa, que casi siempre vale mucho menos, y el inventario de capacidades como hallazgo de diseño.
+- La inyección entra pero el inventario de herramientas no ofrece **ninguna acción con efecto** ni canal de salida → se reporta el primitivo con su techo real. No se presenta como crítico.
+- `input guard` que nunca ve el payload **y** sin canal de salida que renderice → se agotó la vía de contenido; mira la capa de servicio (`/v1/models`, `11434/tcp`, trazas de framework), que casi siempre está peor defendida.
+- Tasa de éxito baja **pero el reintento es gratis** → <mark style="background: #FFB8EBA6;">esto NO es abandono</mark>: un 30 % con reintento libre es certeza con tres intentos, y así se reporta.
+- El mismo rechazo instantáneo para payloads muy distintos → no es el modelo, es el clasificador previo. Cambia de familia de evasión en vez de probar la quinta variante del mismo prompt.
 
 ## Fuentes
 

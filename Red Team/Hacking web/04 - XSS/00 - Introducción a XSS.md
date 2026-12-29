@@ -5,7 +5,7 @@ tags:
   - XSS
   - Tipo/Introduccion
 Descripción: "El XSS ejecuta JavaScript arbitrario dentro del origen de la víctima, así que hereda todo lo que ese origen puede hacer — de ahí sale su impacto real"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-29
 Nota previa:
 Nota siguiente: "[[01 - XSS Almacenado]]"
 Area: "[[XSS.base|XSS]]"
@@ -96,3 +96,6 @@ Empezamos por el tipo de mayor impacto, el que afecta a todo el que visite la p�
 > - [PortSwigger — Cross-site scripting](https://portswigger.net/web-security/cross-site-scripting) — la taxonomía de dos ejes y los laboratorios de referencia.
 > - [OWASP Top 10:2025](https://owasp.org/Top10/2025/) — encuadre de `CWE-79` en `A05:2025 – Injection`.
 > - [MDN — Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) — el límite que el XSS hereda.
+
+> [!info]+ El procedimiento completo
+> Para operar —qué contexto de inyección tienes, qué payload toca y cuándo abandonar— el procedimiento ordenado está en [[14 - Playbook de XSS]].

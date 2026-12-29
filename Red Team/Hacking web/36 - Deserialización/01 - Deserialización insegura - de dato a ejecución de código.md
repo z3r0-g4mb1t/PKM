@@ -4,7 +4,7 @@ tags:
   - Deserializacion
   - Tipo/Introduccion
 Descripción: "Por qué deserializar datos controlados por el usuario es ejecución de código en potencia, los dos grados del ataque y dónde cae hoy en OWASP y CWE"
-Fecha de actualización: 2026-11-20
+Fecha de actualización: 2026-12-29
 Nota previa: "[[00 - Serialización y deserialización - el formato por dentro]]"
 Nota siguiente: "[[02 - Identificar datos serializados y sus sinks]]"
 Area: "[[Deserialización.base|Deserialización]]"
@@ -55,3 +55,6 @@ La segunda señal —reconocer el formato de un vistazo— y la primera —saber
 
 > [!info]+ Fuentes
 > Historia y charla original: [«Marshalling Pickles», Frohoff & Lawrence, AppSecCali 2015](https://frohoff.github.io/appseccali-marshalling-pickles/). Clasificación: [OWASP Top 10:2025](https://top10.owasp.org/2025/) y su categoría [A08:2025](https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures); [CWE-502](https://cwe.mitre.org/data/definitions/502.html) y [CWE Top 25 2025](https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html). Material de partida: módulo *Introduction to Deserialization Attacks* de HTB Academy, con la clasificación por grados de impacto reorganizada y la taxonomía actualizada a 2025-2026.
+
+> [!info]+ El procedimiento completo
+> El procedimiento operativo —identificar el formato, localizar el gadget y demostrar la ejecución— está en [[15 - Playbook de deserialización]].

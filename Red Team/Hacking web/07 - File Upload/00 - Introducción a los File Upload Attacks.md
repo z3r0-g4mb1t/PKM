@@ -4,7 +4,7 @@ tags:
   - File-Upload
   - Tipo/Introduccion
 Descripción: "Qué hace vulnerable a una subida de ficheros: almacenar lo que manda el usuario sin validar tipo ni contenido, y hasta dónde escala según dónde aterrice"
-Fecha de actualización: 2026-12-15
+Fecha de actualización: 2026-12-29
 Nota previa: ""
 Nota siguiente: "[[01 - Explotación básica - web shells y reverse shells]]"
 Area: "[[File Upload.base|File Upload]]"
@@ -70,3 +70,6 @@ Con este marco —el espectro arbitrary/limited y las cinco capas de validación
 > - [CVE Details — CWE-434 listing](https://www.cvedetails.com/vulnerability-list/cweid-434/vulnerabilities.html)
 
 El primer caso, el más sencillo y el que da RCE inmediato, es la subida sin validación alguna: [[01 - Explotación básica - web shells y reverse shells]].
+
+> [!info]+ El procedimiento completo
+> El procedimiento completo —qué valida el servidor, qué bypass aplica y qué hace falta para que el fichero se ejecute— está en [[16 - Playbook de File Upload]].

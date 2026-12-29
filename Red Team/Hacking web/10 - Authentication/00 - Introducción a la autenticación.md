@@ -5,7 +5,7 @@ tags:
   - Authentication
   - Tipo/Introduccion
 Descripción: "La autenticación es el proceso de verificar que una entidad es quien dice ser (RFC 4949)"
-Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-29
 Nota previa:
 Nota siguiente: "[[01 - Enumeración de usuarios]]"
 Area: "[[Authentication.base|Authentication]]"
@@ -84,3 +84,6 @@ El recorrido del módulo sigue el flujo real de ataque a un login: <mark style="
 > - [OWASP WSTG — Testing for Authentication](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/04-Authentication_Testing/)
 > - [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) (final, julio 2025): los requisitos de AAL1/2/3 y la definición de resistencia a phishing —incluida la exclusión explícita de los autenticadores de salida tecleada a mano y los dos métodos de vínculo— son de la publicación
 > - [RFC 4949 — Internet Security Glossary](https://datatracker.ietf.org/doc/rfc4949/) · [BioStar2 breach (vpnMentor, 2019)](https://www.vpnmentor.com/blog/report-biostar2-leak/)
+
+> [!info]+ El procedimiento completo
+> El procedimiento de ataque completo, con las ramas por mecanismo y el criterio de abandono, está en [[14 - Playbook de autenticación]].

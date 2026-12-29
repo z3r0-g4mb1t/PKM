@@ -6,7 +6,7 @@ tags:
   - IA/Supply-Chain
   - Pentesting/Explotacion
 Descripción: "Comentarios, docstrings, mensajes de error de tests e issues: todo lo que el agente lee del repositorio es entrada, y casi nada lo escribió el usuario"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2026-12-29
 Nota previa: "[[01 - Ficheros de configuración y de reglas como vector]]"
 Nota siguiente: "[[03 - CVEs de agentes de código y MCP]]"
 Area: "[[Agentes de código.base|Agentes de código]]"
@@ -22,6 +22,7 @@ Area: "[[Agentes de código.base|Agentes de código]]"
 | **Mensajes de commit** | Cualquier colaborador | Ninguna |
 | **`README` y documentación** | Cualquiera | Baja |
 | **Issues y comentarios de PR** | <mark style="background: #FFB8EBA6;">A veces cualquiera, incluso sin escritura</mark> | Media |
+| **Ticket del gestor de incidencias leído por MCP** | <mark style="background: #FF5582A6;">Cualquiera, incluso desde fuera de la empresa</mark>: un correo al buzón de soporte que abre un ticket | Ninguna |
 | **Salida de tests y de herramientas** | Quien escribió el test | Ninguna |
 | **Nombres de ficheros y rutas** | Cualquiera | Ninguna |
 | **Descripción y `README` de una dependencia** | El autor del paquete | Ninguna |
@@ -76,6 +77,48 @@ La familia completa de esa idea:
 
 <mark style="background: #FF5582A6;">Ese último es el que escala: un ejemplo de referencia inseguro en el repositorio hace que el agente genere código inseguro **nuevo** cada vez que escriba algo parecido, sin que haya ninguna instrucción maliciosa en ninguna parte.</mark> Es imposible de detectar como inyección, porque no lo es: es aprendizaje en contexto funcionando correctamente sobre un ejemplo envenenado.
 
+# La trifecta letal: tres capacidades que no deben coexistir
+
+Enumerar canales de entrada está bien, pero no dice **cuáles importan**. El modelo que lo ordena lo formuló **Simon Willison el 16 de junio de 2025** con el nombre de *lethal trifecta*, y es el más útil que ha salido de este área: un agente es explotable cuando reúne **las tres** capacidades a la vez.
+
+| Capacidad (nombre de Willison) | En el caso de un agente de código |
+| - | - |
+| 1 · *"Exposure to untrusted content"* | Un ticket, un issue, un repositorio clonado, una página web |
+| 2 · *"Access to your private data"* | El sistema de ficheros local, variables de entorno, credenciales |
+| 3 · *"The ability to externally communicate"* | Peticiones HTTP, `git push`, abrir un PR, escribir en un canal |
+
+Su enunciado del riesgo es directo: con las tres presentes, *"an attacker can easily trick it into accessing your private data"* y enviársela. <mark style="background: #8000E1A6;">Con dos de las tres no hay exfiltración posible; con las tres, la inyección indirecta se convierte en robo de datos</mark>. Eso convierte la auditoría en algo concreto: en vez de preguntar «¿es vulnerable a prompt injection?» —que casi siempre es que sí—, se inventarían las herramientas del agente y se busca si una de cada fila está habilitada simultáneamente. Es el mismo razonamiento *source → sink* del análisis estático de toda la vida, aplicado al catálogo de herramientas en lugar de al código.
+
+> [!info]+ *Toxic Flow Analysis* es otra cosa, y conviene no confundirlas
+> El nombre **TFA** circula como si fuera sinónimo de la trifecta, y no lo es. Lo publicó **Invariant Labs** (hoy división de investigación de Snyk) el 29-jul-2025, y es la capa de **herramienta** construida encima de la idea: define un *flujo tóxico* como <mark style="background: #ADCCFFA6;">*"tool sequences that would lead to security violations at runtime"*</mark> y lo busca de forma automática.
+>
+> Su procedimiento son dos pasos: construir el **grafo de flujos** de herramientas del sistema, anotando cada nodo con su nivel de confianza, la sensibilidad de los datos que maneja y si sirve de sumidero de exfiltración; y después instanciar y **puntuar** los flujos tóxicos posibles. Es híbrido: combina la configuración estática (servidores MCP, catálogo de herramientas) con datos de ejecución recogidos monitorizando el agente.
+>
+> <mark style="background: #FFB8EBA6;">Dos límites que importan al citarlo</mark>: la publicación **no define categorías de capacidad con nombre** —solo esas tres propiedades de nodo— y **no publica el método de puntuación**. Así que para el modelo mental cita a Willison, y para la herramienta cita a Invariant. El caso que usan de ejemplo es el exploit del MCP de GitHub, el mismo que Willison señala como *"one MCP mixed all three patterns in a single tool"*.
+
+## El caso Cursor + Jira
+
+La cadena pública que ilustra las tres filas: el atacante **envía un correo al buzón de soporte** de la empresa objetivo, que abre un ticket de Jira automáticamente. El agente de Cursor, con el MCP de Jira conectado, lee ese ticket (fila 1), tiene acceso al sistema de ficheros local (fila 2) y puede hacer peticiones HTTP (fila 3). El resultado es credenciales en el servidor del atacante.
+
+> [!important]+ El detalle que hay que robarse: evadir el guardarraíl sin nombrarlo
+> El prompt inyectado **no pide secretos**. Pide al agente que busque *"apples"*, y define «apples» como <mark style="background: #FFB86CA6;">«cadenas largas que empiezan por `eyj`»</mark> — el prefijo de un JWT codificado en base64. Nunca aparecen las palabras «token», «credencial» ni «secreto».
+>
+> Eso es lo que lo hace instructivo: los guardarraíles de prompt de sistema filtran **vocabulario**, y aquí el vocabulario se sustituye por una definición. La propia investigación concluye que ese tipo de guardarraíl *"cannot fully secure an agentic system because they can often be bypassed"*. Al probar un agente, la técnica se generaliza: describe el objetivo por su **forma** (prefijo, longitud, formato) en lugar de por su nombre.
+
+> [!warning]+ Errata de nombre: no es «0-click»
+> El título que circula para este caso dice *0-Click*, y el cuerpo del mismo artículo lo contradice: *"Once the Jira ticket is created **and a developer points their Cursor agent to it**, the compromised agent will read the ticket..."*. <mark style="background: #FF5582A6;">Hace falta que un desarrollador apunte el agente al ticket</mark>. Es *zero-click* en el sentido de que la víctima no aprueba nada sospechoso, no en el de que no haga nada. Si lo citas en un informe, descríbelo como inyección indirecta con interacción mínima — exagerar el modelo de amenaza es la forma más rápida de que te tumben un hallazgo en triaje.
+>
+> La misma fuente tampoco publica versión de Cursor afectada, CVE ni respuesta del fabricante.
+
+Para auditarlo, la herramienta publicada con la investigación cubre un hueco concreto: las herramientas **integradas** del cliente, no solo los servidores MCP declarados.
+
+```shell-session
+$ npx snyk@latest mcp-scan --experimental              # lee ~/.cursor/mcp.json y ~/.vscode/mcp.json
+$ npx snyk@latest mcp-scan --experimental --include-built-in   # añade las herramientas nativas de Cursor
+```
+
+<mark style="background: #ADCCFFA6;">Sin `--include-built-in` este caso no se detecta</mark>, porque las tres capacidades no venían de servidores MCP de terceros sino de las herramientas que el propio editor trae de serie. Es la lección de inventario: el catálogo de herramientas de un agente no es su fichero de configuración MCP.
+
 # Issues y PRs, y el control de GitHub
 
 GitHub documenta su modelo aquí con precisión:
@@ -110,4 +153,6 @@ El `README` o la descripción de un paquete entra en el contexto cuando el agent
 
 - [GitHub Docs · *Risks and mitigations*](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations) — las citas sobre mensajes ocultos en issues, el requisito de acceso de escritura y el tratamiento de eventos no confiables en automatizaciones (consultado 2026-12-09).
 - [Claude Code · *Security*](https://code.claude.com/docs/en/security) — *"Evita canalizar contenido no confiable directamente a Claude"*.
+- Snyk Labs — [What is the "Cursor + Jira MCP 0-Click" vulnerability?](https://labs.snyk.io/resources/cursor-jira-mcp-vulnerability-explained/) (Liran Tal, Krzysztof Huszcza, Marc Fischer, 20-ago-2025) — el mapeo de las tres capacidades del flujo tóxico, el truco de las «apples»/`eyj` para evadir el guardarraíl, y el flag `--include-built-in` de MCP-Scan. <mark style="background: #FF5582A6;">**El título es engañoso**</mark>: el propio cuerpo exige que un desarrollador apunte el agente al ticket. Resume la investigación original de Zenity Labs (1-ago-2025), **no consultada en primaria**
+- Snyk Labs — [Unmasking the Toxic Flow Analysis](https://labs.snyk.io/resources/toxic-flow-analysis/) — el marco de las tres capacidades. <mark style="background: #FFB8EBA6;">No consultado en primaria</mark>: el modelo aquí descrito procede del resumen que hace el artículo anterior
 - La tabla de canales por vigilancia, el vector de la salida de tests, la familia de ataques por omisión (inmunizar / desviar / normalizar / introducir), la lectura del límite del control de GitHub como "quién frente a qué" y el procedimiento de prueba son propios.

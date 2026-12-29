@@ -4,7 +4,7 @@ tags:
   - File-Inclusion
   - Tipo/Introduccion
 Descripción: "Puerta de entrada al sub-tema: qué distingue path traversal de LFI y de RFI, y por qué el factor decisivo es si la función ejecuta o solo lee"
-Fecha de actualización: 2026-12-15
+Fecha de actualización: 2026-12-29
 Nota previa: ""
 Nota siguiente: "[[01 - Local File Inclusion (LFI)]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
@@ -102,3 +102,6 @@ Cuatro bloques, y conviene saber en cuál estás antes de elegir payload:
 > - [PHP — Supported protocols and wrappers](https://www.php.net/manual/en/wrappers.php.php)
 
 Empezamos por la explotación más directa: leer ficheros locales con [[01 - Local File Inclusion (LFI)]].
+
+> [!info]+ El procedimiento completo
+> El procedimiento operativo, con la decisión LFI/RFI y la escalada a ejecución, está en [[16 - Playbook de File Inclusion]].

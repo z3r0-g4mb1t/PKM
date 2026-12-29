@@ -73,6 +73,8 @@ admin\     ← escape
 
 Una sola prueba discrimina: **comodín en el campo de contraseña**.
 
+## Señales
+
 | Resultado | Arquitectura | Qué hacer |
 | - | - | - |
 | Autentica | **A** · filter-based | Bypass directo: ya está |

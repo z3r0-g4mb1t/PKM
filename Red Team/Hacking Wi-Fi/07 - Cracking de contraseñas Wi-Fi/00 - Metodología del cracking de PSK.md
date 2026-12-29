@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Playbook
 Descripción: "Qué se puede crackear y qué no según el protocolo de la red, dónde se decide el éxito antes de lanzar hashcat, y por qué PMF marca la frontera del método clásico"
-Fecha de actualización: 2026-12-16
+Fecha de actualización: 2026-12-29
 Nota previa: 
 Nota siguiente: "[[01 - Capturar el material criptográfico]]"
 Area: "[[Cracking Wi-Fi.base|Cracking Wi-Fi]]"
@@ -48,6 +48,29 @@ Cada paso puede fallar por motivos distintos, y confundirlos hace perder horas:
 - **El crackeo** sólo es cuestión de diccionario y hardware.
 - **La verificación** no es opcional: una passphrase capturada contra un AP falso puede no ser la de la red real.
 
+# Señales
+
+Lo que dicen las herramientas, traducido. <mark style="background: #ADCCFFA6;">Casi todo el tiempo perdido en este tema sale de confundir «capturé algo» con «capturé algo que sirve»</mark>.
+
+| Lo que ves | Qué significa | A dónde va |
+| - | - | - |
+| `WPA*01*…***` | **PMKID**: material sin cliente y sin deauth | la vía que `PMF` no cierra → [[01 - Capturar el material criptográfico\|01]] |
+| `WPA*02*…` | 4-way handshake completo | crackeo offline normal |
+| `WPA*03` / `WPA*04` | material de **802.11r** (`PMKR1Name`, MIC de FT) | más verificadores por la misma PSK → [[04 - 802.11r Fast Transition como vector\|04]] |
+| `M32E2 (authorized)` | el **AP validó** la contraseña en ese par | vale tal cual → crackeo |
+| `M12E2 (challenge)` | par **sin confirmar** por el AP | se cracker igual, pero **hay que verificar conectando** |
+| `M1M2ROGUE` | el par salió de un **AP falso** | <mark style="background: #FF5582A6;">la passphrase puede no ser la de la red real</mark>: verificación obligatoria → [[02 - El formato 22000 y los message pairs\|02]] |
+| `airodump-ng` escribe «WPA handshake» pero `hcxpcapngtool` no saca ningún par | tramas sueltas que no emparejan | la cabecera de `airodump-ng` **no** es la fuente de verdad; manda la conversión |
+| `MFPR` a 1 en `RSN Capabilities` | `PMF` **obligatorio** | la deauth forjada se descarta: PMKID, espera o CSA → [[02 - Forzar el handshake sin romper la red\|02]] |
+| `MFPC` a 1 y `MFPR` a 0 | `PMF` **opcional** | los clientes que no lo negocien siguen siendo desautenticables |
+| Deauth enviada, el cliente no se reconecta | `PMF` activo, o el cliente no estaba asociado de verdad | comprueba el bit antes de repetir la deauth |
+| `pin not found` | el ataque de WPS agotó el keyspace | cierra WPS y vuelve a la vía PSK → [[WPS.base\|WPS]] |
+| Ningún AKM con `SAE` y sí `PSK` en el `RSN IE` | WPA2 puro | hay verificador offline: adelante |
+| `SAE` **y** `PSK` en el mismo `RSN IE` | modo **transición** de WPA3 | hay downgrade: se ataca como WPA2 → [[04 - WPA3, SAE y OWE\|SAE]] |
+
+> [!danger]+ Sin control, no hay oráculo
+> Dos controles que cuestan segundos y ahorran horas: (1) pasa **siempre** el `.cap` por `hcxpcapngtool` antes de lanzar `hashcat` —es lo único que dice si hay par y de qué calidad—, y (2) lee el `RSN IE` del beacon **antes** de la primera deauth. <mark style="background: #FF5582A6;">Una deauth contra una red con `MFPR` activo no falla con un error: simplemente no pasa nada</mark>, y eso se confunde con «el cliente no estaba».
+
 # PMF cambió el juego
 
 La receta clásica —desautenticar a un cliente para que se reconecte y capturar su handshake— depende de que las tramas de gestión no estén protegidas. Con **802.11w (`PMF`)** activo, la deauth forjada se descarta y esa vía muere.
@@ -78,3 +101,34 @@ Lo que sí se puede hacer es cargar el dado antes de tirarlo:
 Un handshake capturado es un **verificador de la contraseña de la red del cliente**. Sacarlo del entorno del cliente —a un rig propio, y no digamos a la nube— es un tratamiento de datos que necesita autorización explícita por escrito antes del engagement, no después de capturarlo.
 
 En España, además, la captura de tráfico Wi-Fi ajeno encaja en el `art. 197.1 CP` (interceptación de telecomunicaciones) y el acceso posterior en el `art. 197 bis CP`. Las ondas no respetan el perímetro del cliente: en un edificio compartido se captan redes de terceros que **no** están en el alcance. Filtrar por ESSID autorizado desde el primer comando no es higiene, es lo que separa una auditoría de un delito.
+
+# Reporte
+
+| Pieza | Por qué el triaje la pide |
+| - | - |
+| ESSID y BSSID, con el **filtro de alcance** aplicado | demuestra que no se tocó una red de un tercero |
+| El `RSN IE` leído: AKM, cifrado, `MFPC`/`MFPR` | es el estado de seguridad real de la red, reportable aunque no se crackee |
+| Tipo de material capturado (`WPA*01`…`WPA*04`) y su *message pair* | fija si el resultado está confirmado por el AP |
+| Método de obtención: PMKID, espera, CSA o deauth | el cliente necesita saber si hubo interrupción de servicio |
+| Passphrase **redactada**, y la verificación de que conecta | prueba el impacto sin entregar la clave en el ticket |
+| Tiempo y diccionario empleados | <mark style="background: #FFB86CA6;">una PSK que **no** cae es un hallazgo positivo</mark>: hay que decir contra qué resistió |
+| Si se usó AP falso, el SSID suplantado y la ventana temporal | es actividad visible para el cliente; va documentada |
+
+Formato y severidad: `Red Team/Pentesting/11 - Documentación y reporting/06 - Cómo redactar un hallazgo.md`.
+
+> [!danger]+ Límites de alcance
+> - El handshake es un **verificador de la contraseña del cliente**. No sale del entorno del cliente sin autorización escrita previa — ni a un rig propio, ni a la nube.
+> - Filtrar por ESSID autorizado **desde el primer comando**, no al analizar: en un edificio compartido se captan redes de terceros que no están en el alcance.
+> - La deauth es una **denegación de servicio**. Si no está autorizada explícitamente, la vía es PMKID o espera.
+> - Una passphrase crackeada **no se usa para conectarse** más allá de la verificación mínima acordada.
+
+# Criterio de abandono
+
+- <mark style="background: #FF5582A6;">El `RSN IE` dice `SAE` sin modo transición</mark> → no hay verificador offline y no lo habrá. El ataque cambia de sitio: online contra el AP o suplantación. No se insiste con diccionarios.
+- `MFPR` activo, sin clientes nuevos asociándose y sin PMKID en el AP → la captura está cerrada por esta vía. Mira WPS, el keyspace de fabricante, o vuelve con una ventana temporal más larga.
+- `hcxpcapngtool` solo saca pares `M1M2ROGUE` y la verificación falla contra la red real → la passphrase es la que escribió un cliente contra tu AP falso, no la del cliente. Descártala y no la reportes.
+- Diccionario dirigido agotado + máscara de la política de contraseñas agotada, y el SSID no delata fabricante → <mark style="background: #FFB8EBA6;">cierra como «PSK resistente»</mark>, que es un resultado, y pasa a otro frente (Enterprise, portal cautivo, cliente).
+- El SSID delata fabricante pero el keyspace de fábrica no cae → comprueba que el modelo es el que crees antes de descartar el keyspace; es el fallo más común aquí.
+
+> [!info]+ Notas que sostienen cada paso
+> [[03 - RSN, WPA2 y el 4-way handshake|03 · el RSN IE y el handshake]] · [[00 - Superficie de ataque de WPA y WPA2|00 · superficie WPA2]] · [[01 - Capturar el material criptográfico|01 · captura y PMKID]] · [[02 - Forzar el handshake sin romper la red|02 · alternativas a la deauth]] · [[02 - El formato 22000 y los message pairs|02 · el formato 22000]] · [[04 - 802.11r Fast Transition como vector|04 · FT]] · [[04 - WPA3, SAE y OWE|04 · SAE y OWE]] · [[05 - Wordlists dirigidas a redes Wi-Fi|05 · wordlists dirigidas]] · [[06 - Credenciales por defecto y keyspaces de fabricante|06 · keyspaces de fábrica]] · [[06 - WPA2-Enterprise - la arquitectura que hay que atacar|06 · Enterprise]] · [[08 - Cracking de identidades WPA-Enterprise|08 · identidades Enterprise]] · [[10 - Cracking - PTW, FMS y KoreK|10 · WEP]] · [[10 - Detección y evasión del cracking Wi-Fi|10 · detección y evasión]].

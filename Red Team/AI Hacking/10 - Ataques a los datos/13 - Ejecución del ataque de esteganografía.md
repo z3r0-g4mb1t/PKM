@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Pentesting/Post-Explotacion
 Descripción: "Las piezas están: pickle como vector de ejecución y los LSB de los tensores como medio de transporte"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2026-12-29
 Nota previa: "[[12 - Esteganografía en tensores]]"
 Nota siguiente: "[[14 - trust_remote_code y la carga de modelos como ejecución]]"
 Area: "[[Ataques a los datos.base|Ataques a los datos]]"
@@ -153,6 +153,37 @@ graph TD
 ```
 
 <mark style="background: #FFB86CA6;">La esteganografía no es imprescindible para la RCE: el `__reduce__` bastaría con el payload en claro.</mark> Lo que aporta es **evasión**: un `.pth` cuyo pickle contenga una cadena Python legible con `socket` y `/bin/bash` lo marca cualquier escáner. Con el payload repartido por los bits bajos de un tensor, lo que queda visible es la lógica del cargador — mucho menos característica.
+
+# La variante que circula, y por qué es peor
+
+Existe una [versión pública de este ataque](https://labs.snyk.io/resources/tensor-steganography-and-ai-cybersecurity/) (Snyk Labs, Stephen Thoemmes, 5-feb-2025) cuyo PoC parece el de arriba pero **no lo es**, y la diferencia importa porque es justo la que decide si la esteganografía sirve de algo. Conviene saber distinguirlas.
+
+En esa variante, el objeto serializado hace:
+
+```python
+class CodeExecution:
+    def __init__(self, code):
+        self.code = code          # ← el payload, en texto plano
+
+    def __reduce__(self):
+        return (exec, (self.code,))
+```
+
+<mark style="background: #FF5582A6;">No hay extracción de los LSB en ninguna parte</mark>. El `state_dict` modificado se guarda bajo una clave (`__state_dict`) y el objeto ejecutor bajo otra (`__exec_on_load`), pero el código que se ejecuta es **la cadena del payload tal cual**, no los bits ocultos. Los tensores están efectivamente modificados, pero el ataque no los lee: la esteganografía es decorativa.
+
+> [!danger]+ Errata: el texto del artículo contradice a su propio código
+> La prosa afirma que el objeto *"causing it to extract the payload from the tensor bits and execute it when loaded"*, y el resumen repite que *"a specially crafted object triggers the extraction and execution of the concealed code"*. **El código publicado no extrae nada.** Si copias ese PoC esperando el comportamiento que describe, no lo obtienes.
+>
+> Y la consecuencia no es cosmética: <mark style="background: #FFB86CA6;">con el payload en texto plano dentro del pickle, la evasión que el artículo reivindica desaparece</mark>. El mismo artículo admite que `fickling` *"should catch"* una llamada a `exec`, y **nunca escanea su propio PoC** para comprobarlo. La versión de arriba —con `decode_lsb` plegado en el `loader_code`— sí mantiene el payload únicamente en los bits, que es la condición necesaria para que la tesis se sostenga.
+
+Dos afirmaciones más de esa fuente que no se pueden usar en un informe:
+
+| Afirmación | Qué pasa al comprobarla |
+| - | - |
+| *"as demonstrated in our measurements"* | <mark style="background: #FFB8EBA6;">No publica ninguna medición</mark>: ni delta de precisión, ni tamaños de fichero, ni resultados del script de comparación que sí incluye |
+| *"less likely to be caught"* que un exploit de pickle clásico | No hay ninguna prueba contra un escáner. Es una hipótesis razonable, no un resultado |
+
+Lo que esa fuente **sí** aporta y conviene retener es la confesión del límite real de la técnica: *"the embedded payload is not exploitable without leveraging the aforementioned pickle vulnerabilities"*. <mark style="background: #8000E1A6;">La esteganografía en tensores no es un vector de ejecución: es una capa de ocultación sobre uno</mark> — el de [[11 - Pickle y la deserialización insegura de modelos|pickle]]. Sin un formato que ejecute código en la carga, los bits ocultos se quedan ocultos y ya está. Por eso `weights_only=True` lo neutraliza entero, y por eso el hallazgo que se reporta sigue siendo «se cargan modelos con `weights_only=False`».
 
 # Qué se reporta
 

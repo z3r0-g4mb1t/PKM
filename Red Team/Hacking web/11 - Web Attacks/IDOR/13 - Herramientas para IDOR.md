@@ -5,9 +5,9 @@ tags:
   - IDOR
   - Tipo/Arsenal
 Descripción: "Autorize y Auth Analyzer configurados paso a paso, por qué uno falla donde el otro funciona, y qué parte del trabajo sigue siendo irreductiblemente manual"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-29
 Nota previa: "[[12 - Detección, evasión y prevención de IDOR]]"
-Nota siguiente: "[[14 - Introducción a XXE]]"
+Nota siguiente: "[[13b - Playbook de IDOR]]"
 Area: "[[IDOR.base|IDOR]]"
 ---
 Ninguna herramienta sabe qué objeto *debería* ver un usuario, así que ninguna encuentra IDOR por sí sola. Lo que sí hacen —y es muchísimo— es <mark style="background: #ADCCFFA6;">reproducir todo tu tráfico con otra identidad y marcar dónde la respuesta no cambió</mark>. Eso convierte el trabajo de comparar cientos de peticiones a mano en revisar una lista de banderas rojas.
@@ -101,3 +101,6 @@ El último sub-tema es [[14 - Introducción a XXE|XXE Injection]], que ataca el 
 > - [YesWeHack — Test privilege escalation with Auth Analyzer](https://www.yeswehack.com/learn-bug-bounty/pimpmyburp-auth-analyzer-test-horizontal-vertical-privileges-escalation) — configuración de identidades y extracción de parámetros.
 > - [Arjun](https://github.com/s0md3v/Arjun) · [x8](https://github.com/Sh1Yo/x8) · [Param Miner](https://github.com/PortSwigger/param-miner) · [katana](https://github.com/projectdiscovery/katana)
 > - [CyberChef](https://gchq.github.io/CyberChef/) (GCHQ)
+
+> [!info]+ El procedimiento completo
+> El orden de uso y el criterio de elección: [[13b - Playbook de IDOR]].

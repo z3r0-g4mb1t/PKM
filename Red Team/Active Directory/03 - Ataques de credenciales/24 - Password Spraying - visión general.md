@@ -4,7 +4,7 @@ tags:
   - Windows
   - Pentesting/Explotacion
 Descripción: "Una contraseña contra muchos usuarios: cómo cuenta AD los fallos de verdad, por qué repartir entre DC no te da más intentos y las dos cuentas que no se bloquean nunca"
-Fecha de actualización: 2026-12-28
+Fecha de actualización: 2026-12-29
 Nota previa: "[[23 - NTLM Relay]]"
 Nota siguiente: "[[25 - Enumerar políticas de contraseñas]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
@@ -97,3 +97,6 @@ El filtro que más candidatas descarta es la **longitud mínima**, no la complej
 
 > [!info]+ Fuentes
 > Replicación y reinicio del contador: [esquema de AD — `badPwdCount`](https://learn.microsoft.com/windows/win32/adschema/a-badpwdcount). Reenvío al emulador de PDC y procesamiento del bloqueo: [MS-ADTS § 6.1.5.4 — PDC Emulator FSMO Role](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/f96ff8ec-c660-4d6c-924f-c0dbbcac1527). Exención del Administrator integrado, valores por defecto y baselines: [Account lockout threshold](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/account-lockout-threshold) y [Account lockout duration](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/account-lockout-duration). Smart Lockout: [Microsoft Entra smart lockout](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout). Todo consultado el 2026-12-26.
+
+> [!info]+ El procedimiento completo
+> El spraying es el único vector de este sub-tema que gasta intentos, así que va **después** de los cinco que no: el orden completo, por coste de bloqueo, está en [[29b - Playbook de ataques de credenciales]].

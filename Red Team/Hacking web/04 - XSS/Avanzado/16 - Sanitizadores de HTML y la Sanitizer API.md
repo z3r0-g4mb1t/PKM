@@ -5,10 +5,10 @@ tags:
   - XSS
   - Tipo/Defensa
 Descripción: "Las dos arquitecturas de saneado de HTML: cadena de texto con doble parseo (DOMPurify) frente a saneado durante el parseo (Sanitizer API nativa)"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-29
 Nota previa: "[[15 - Persistencia post-XSS con Service Workers]]"
+Nota siguiente: "[[17 - Renderers de contenido - Markdown, matemáticas y diagramas]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
-Nota siguiente:
 ---
 Cuando la funcionalidad exige HTML de usuario —un editor de texto rico, comentarios con formato, contenido de un CMS—, escapar no es opción y hay que **sanear**. Es el único escenario en que un sanitizador es la respuesta correcta, y la arquitectura que se elija determina qué clase de bugs quedan abiertos.
 

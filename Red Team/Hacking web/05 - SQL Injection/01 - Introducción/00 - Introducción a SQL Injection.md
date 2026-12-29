@@ -4,7 +4,7 @@ tags:
   - SQLi
   - Tipo/Introduccion
 Descripción: "La SQL injection es la explotación de una consulta que mezcla código y datos en una misma cadena, y de un parser que no sabe distinguirlos"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-29
 Nota previa:
 Nota siguiente: "[[01 - Detección de SQL Injection]]"
 Area: "[[SQL Injection.base|SQL Injection]]"
@@ -123,3 +123,6 @@ El impacto justifica el esfuerzo: <mark style="background: #FFB86CA6;">lectura y
 > - [OWASP Top 10:2025 — A05 Injection](https://owasp.org/Top10/2025/A05_2025-Injection/) (posición y criterio de la lista) · [Introducción a la edición 2025](https://owasp.org/Top10/2025/0x00_2025-Introduction/)
 > - [CWE Top 25 2025](https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25) y [edición 2024](https://cwe.mitre.org/top25/archive/2024/2024_top25_list) (puesto de `CWE-89` y metodología basada en CVE/KEV)
 > - [PortSwigger — SQL injection](https://portswigger.net/web-security/sql-injection) (taxonomía por canal de salida)
+
+> [!info]+ El procedimiento completo
+> El procedimiento de principio a fin —de la detección al volcado, con las ramas de blind y evasión— está en [[10 - Playbook de SQL Injection]].

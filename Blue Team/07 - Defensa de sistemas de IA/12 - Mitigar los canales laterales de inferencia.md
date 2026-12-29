@@ -64,9 +64,9 @@ Si el modelo es de un tercero —el caso normal— la mayoría de estas mitigaci
 - **Medirlo**: la comprobación es barata (enviar el mismo prefijo dos veces desde dos cuentas y comparar latencias) y convierte la sospecha en hallazgo.
 - **Relleno y no-streaming** en lo que sí controlas: tu propia capa, delante del modelo.
 
-El ángulo ofensivo, con las fuentes primarias de los cuatro trabajos sobre el canal de streaming y del de la caché, está en [[09 - Canales laterales contra la inferencia]].
+El ángulo ofensivo, con las fuentes primarias de los cuatro trabajos sobre el canal de streaming y del de la caché, está en [[10 - Canales laterales contra la inferencia]].
 
 ## Fuentes
 
-- El trabajo sobre compartición de caché de prompts entre usuarios (siete proveedores, incluido OpenAI) y los cuatro trabajos sobre el canal de streaming —incluidos los que establecen que la agrupación de tokens y el relleno a tamaño fijo son insuficientes, y que el relleno aleatorio variable es lo que se sostiene— están citados con su referencia primaria en [[09 - Canales laterales contra la inferencia]], verificados contra los resúmenes originales el 2026-12-09.
+- El trabajo sobre compartición de caché de prompts entre usuarios (siete proveedores, incluido OpenAI) y los cuatro trabajos sobre el canal de streaming —incluidos los que establecen que la agrupación de tokens y el relleno a tamaño fijo son insuficientes, y que el relleno aleatorio variable es lo que se sostiene— están citados con su referencia primaria en [[10 - Canales laterales contra la inferencia]], verificados contra los resúmenes originales el 2026-12-09.
 - La ordenación de las mitigaciones, la partición por inquilino como la de mejor relación coste-beneficio, la pregunta de auditoría al proveedor y el apartado de qué puede hacer un defensor que no controla el modelo son propios.

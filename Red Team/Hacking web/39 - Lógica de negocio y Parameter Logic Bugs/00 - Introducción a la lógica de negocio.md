@@ -5,7 +5,7 @@ tags:
   - Logica-de-Negocio
   - Tipo/Introduccion
 Descripción: "Por qué los bugs de lógica de negocio son invisibles para los escáneres y cómo pensarlos como violación de invariantes que el desarrollador dio por sentadas"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-29
 Nota previa: ""
 Nota siguiente: "[[01 - Parameter tampering y mass assignment]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
@@ -55,3 +55,6 @@ El [[11 - Encadenamiento de IDOR|control de acceso roto]] (IDOR, privilege escal
 > [!info]+ Fuentes
 > - [PortSwigger — Business logic vulnerabilities](https://portswigger.net/web-security/logic-flaws)
 > - [OWASP WSTG — Business Logic Testing](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/10-Business_Logic_Testing/)
+
+> [!info]+ El procedimiento completo
+> El procedimiento completo —entender el dominio, enumerar invariantes y mapear flujos— está en [[10 - Playbook de lógica de negocio]].

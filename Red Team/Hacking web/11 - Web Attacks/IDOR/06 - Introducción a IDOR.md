@@ -5,7 +5,7 @@ tags:
   - IDOR
   - Tipo/Introduccion
 Descripción: "La referencia expuesta no es el bug: el bug es que falta la comprobación de propiedad, y por qué esa comprobación es estructuralmente difícil de desplegar entera"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-29
 Nota previa: "[[05 - Herramientas para HTTP Verb Tampering]]"
 Nota siguiente: "[[07 - Identificación de IDORs]]"
 Area: "[[IDOR.base|IDOR]]"
@@ -92,3 +92,6 @@ El siguiente paso es sistematizar la búsqueda: [[07 - Identificación de IDORs]
 > - [OWASP — IDOR Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html)
 > - [HackerOne #95552 — Twitter Mopub](https://hackerone.com/reports/95552) (Akhil Reni) — el caso del identificador "inadivinable" filtrado.
 > - HTB Academy — *Web Attacks* (módulo base, 2021)
+
+> [!info]+ El procedimiento completo
+> El procedimiento operativo —cómo se reconoce un identificador abusable y cómo se demuestra el impacto— está en [[13b - Playbook de IDOR]].

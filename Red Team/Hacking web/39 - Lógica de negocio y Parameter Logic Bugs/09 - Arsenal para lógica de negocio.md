@@ -5,9 +5,9 @@ tags:
   - Logica-de-Negocio
   - Tipo/Arsenal
 Descripción: "El instrumental de la caza de lógica con la configuración real que hay que darle: scripts de carrera, descubrimiento de parámetros y matrices de autorización"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-29
 Nota previa: "[[08 - Detección y metodología de la lógica de negocio]]"
-Nota siguiente: ""
+Nota siguiente: "[[10 - Playbook de lógica de negocio]]"
 Area: "[[Lógica de negocio.base|Lógica de negocio]]"
 ---
 
@@ -143,3 +143,6 @@ Pegas eso en el filtro del historial y te quedan solo las peticiones candidatas.
 > - [`race-single-packet-attack.py`](https://github.com/PortSwigger/turbo-intruder/blob/master/resources/examples/race-single-packet-attack.py) del repositorio de Turbo Intruder (script citado verbatim, consultado 2026-12-21) y [Smashing the state machine](https://portswigger.net/research/smashing-the-state-machine), Kettle 2023
 > - [PortSwigger — Send group in parallel / single-packet](https://portswigger.net/burp/documentation/desktop/tools/repeater/send-group) · [Bambdas](https://portswigger.net/burp/documentation/desktop/bambdas)
 > - [Param Miner](https://github.com/PortSwigger/param-miner) · [Arjun](https://github.com/s0md3v/Arjun) · [Autorize](https://github.com/Quitten/Autorize) · [AuthMatrix](https://github.com/SecurityInnovation/AuthMatrix)
+
+> [!info]+ El procedimiento completo
+> El orden de uso y el criterio de elección: [[10 - Playbook de lógica de negocio]].

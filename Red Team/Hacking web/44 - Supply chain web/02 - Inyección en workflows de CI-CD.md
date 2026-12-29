@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Supply-Chain
 Descripción: "Entrada no confiable interpolada en un run de GitHub Actions, y la diferencia exacta entre pull_request y pull_request_target según la propia documentación"
-Fecha de actualización: 2026-12-22
+Fecha de actualización: 2026-12-29
 Nota previa: "[[01 - Dependency confusion y resolución de paquetes]]"
 Nota siguiente: "[[03 - Abuso de infraestructura - features documentadas como superficie]]"
 Area: "[[Supply chain web.base|Supply chain web]]"
@@ -73,6 +73,14 @@ Esto importa porque es el argumento central de un reporte, y conviene citarlo de
 > Las dos afirmaciones clave —*"With the exception of `GITHUB_TOKEN`, secrets are not passed to the runner when a workflow is triggered from a forked repository"* y *"The `GITHUB_TOKEN` has read-only permissions in pull requests from forked repositories"*— aparecen bajo `pull_request`, `pull_request_review` y `pull_request_review_comment`. **No aparecen bajo `pull_request_target`.**
 >
 > La página de hardening sí dice que estos workflows *"are privileged"* y *"may have repository write access and access to referenced secrets"*, que es la afirmación que se puede citar. <mark style="background: #FF5582A6;">Pero la documentación del evento nunca declara explícitamente su comportamiento con secretos</mark>: si tu reporte depende de ese punto, verifícalo en el repo objetivo (los permisos efectivos del `GITHUB_TOKEN` salen en el log del job) en vez de citarlo de la documentación.
+>
+> **Actualización (2026-12-29): el permiso sí está documentado, en otra página.** La referencia de **sintaxis de workflows**, bajo `permissions`, lo declara sin ambigüedad:
+>
+> > *"When a workflow is triggered by the `pull_request_target` event, the `GITHUB_TOKEN` is granted read/write repository permission, even when it is triggered from a public fork."*
+> >
+> > — [GitHub — Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>
+> <mark style="background: #FF5582A6;">Esa frase se puede citar en un reporte tal cual</mark>, y el inciso *"even when it is triggered from a public fork"* es justo lo que cierra la discusión. Lo que sigue sin estar documentado es el comportamiento con el **resto** de secretos bajo este evento, así que para eso el log del job sigue siendo la fuente.
 
 # Permisos: la reducción de impacto que GitHub recomienda
 
@@ -98,8 +106,12 @@ GitHub también recomienda evitar los disparadores de raíz: *"Avoid using the `
 > [!danger]+ Probarlo significa ejecutar código en su infraestructura
 > Abrir un PR con un título malicioso **ejecuta el workflow en los runners de la organización**. Eso es intrusivo y, según el programa, fuera de alcance. Lo defendible es: auditar el YAML (es público), reproducir el patrón **en un repo propio** con el mismo workflow, y reportar la línea exacta más la prueba de concepto sobre tu copia. Ver [[01 - Reglas, legalidad y conducta|alcance]].
 
+
+Esta nota cubre el **mecanismo**: cómo se expande una expresión y qué significa cada disparador. Los **patrones concretos** con los que eso se convierte en escritura sobre el repositorio —pwn request, escalada por `workflow_run`, envenenamiento de artefactos con inyección en `GITHUB_ENV` y actions locales— están en [[05 - Patrones de ataque en GitHub Actions - pwn request, workflow_run y artefactos]], junto con la herramienta para auditarlo a escala.
+
 ## Fuentes
 
 - [GitHub — Security hardening for GitHub Actions / Secure use reference](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) — la mitigación por variable de entorno con su ejemplo YAML verbatim, el payload `a"; ls $GITHUB_WORKSPACE"`, la alternativa de la JavaScript action, las dos frases sobre permisos del `GITHUB_TOKEN` y los avisos sobre `pull_request_target` y `workflow_run`
 - [GitHub — Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) — la tabla de `GITHUB_REF`/`GITHUB_SHA` de ambos eventos, el comportamiento de `actions/checkout`, el aviso verbatim sobre código no confiable, y la ubicación de las frases sobre secretos de forks (bajo `pull_request`, **no** bajo `pull_request_target`)
+- [GitHub — Workflow syntax, § `permissions`](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) — la frase verbatim que concede `read/write` al `GITHUB_TOKEN` bajo `pull_request_target` *"even when it is triggered from a public fork"*, y la nota de que los dueños de la organización pueden restringir esa escritura a nivel de repositorio. **Añadido el 2026-12-29**: resuelve el cabo que esta nota dejaba abierto sobre dónde está documentado el permiso
 - Verificado el 2026-12-21. **No verificado**: la lista completa de valores de contexto controlables, que GitHub no publica en la página de hardening

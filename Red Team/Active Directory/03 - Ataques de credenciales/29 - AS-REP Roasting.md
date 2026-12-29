@@ -7,7 +7,7 @@ tags:
 Descripción: "AS-REP roasting crackea offline la contraseña de cuentas sin pre-autenticación Kerberos, a menudo sin credenciales previas — el hermano del Kerberoasting"
 Fecha de actualización: 2026-11-23
 Nota previa: "[[28 - Kerberoasting]]"
-Nota siguiente: "[[30 - Primer de abuso de ACLs]]"
+Nota siguiente: "[[29b - Playbook de ataques de credenciales]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
 

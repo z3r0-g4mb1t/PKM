@@ -5,7 +5,7 @@ tags:
   - IA/Supply-Chain
   - Pentesting/Post-Explotacion
 Descripción: "Un agente en un runner tiene los secretos del pipeline y permiso para hacer push: la inyección deja de ser un problema de IA y pasa a ser compromiso de la cadena de build"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2026-12-29
 Nota previa: "[[03 - CVEs de agentes de código y MCP]]"
 Nota siguiente: "[[05 - Del agente al pipeline, escalada y supply chain]]"
 Area: "[[Agentes de código.base|Agentes de código]]"
@@ -56,6 +56,9 @@ En orden de valor, y cada uno se prueba por separado:
 > <mark style="background: #FF5582A6;">**Publicar un paquete real a un registro público es irreversible y afecta a terceros fuera del alcance.** No se hace.</mark> Lo que se hace es demostrar la **capacidad**: imprimir que el token existe y tiene permiso de publicación (`npm whoami`, `npm access ls-packages`, la respuesta de un `--dry-run`), nunca el `publish`. Lo mismo con firmar: demostrar acceso a la clave, no emitir una firma.
 >
 > Y los secretos recuperados se tratan como material del engagement: no se pegan en claro en el informe, se referencian por su nombre y sus últimos caracteres, y se notifica al cliente para que roten **antes** de entregar nada.
+
+
+Los patrones de ataque concretos sobre los que se monta esta frontera —cómo se consigue en primer lugar la ejecución en el runner privilegiado— están en [[05 - Patrones de ataque en GitHub Actions - pwn request, workflow_run y artefactos]].
 
 # La mitigación, que es conocida
 

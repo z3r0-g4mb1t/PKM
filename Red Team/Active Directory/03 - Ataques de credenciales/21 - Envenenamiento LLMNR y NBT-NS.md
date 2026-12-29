@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Explotacion
 Descripción: "El envenenamiento de LLMNR/NBT-NS suele ser el primer ataque que da credenciales sin tener ninguna"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-29
 Nota previa: "[[20 - Arsenal de enumeración LDAP]]"
 Nota siguiente: "[[22 - Coerción de autenticación]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
@@ -81,3 +81,6 @@ El `targets.txt` sale de la columna `signing:False` del barrido de [[09 - Enumer
 
 > [!warning]+ Qué ve el defensor
 > Tres detecciones, de menos a más fiable: el **volumen** de autenticaciones hacia un host que no es un servidor; las **honeypot queries** descritas arriba, que son determinantes y triviales de desplegar; y `Microsoft Defender for Identity`, que marca el envenenamiento de resolución de nombres de serie. Añade que tu host empieza a recibir conexiones SMB entrantes, algo que una estación de trabajo normal no hace jamás. <mark style="background: #FFB86CA6;">Asume que si la red tiene NDR o MDI, envenenar te pone en el radar en minutos</mark>: úsalo pronto, con objetivo, y ten lista la siguiente fase antes de encenderlo. Opsec y telemetría en [[66 - Detección y evasión en AD]].
+
+> [!info]+ El procedimiento completo
+> Dónde encaja este ataque en la secuencia del sub-tema, y qué va antes y después, está en [[29b - Playbook de ataques de credenciales]].

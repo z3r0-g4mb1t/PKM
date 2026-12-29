@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Post-Explotacion
 Descripción: "Ejecutar en remoto con admin local sobre un host: PsExec/WMI/SMBexec/DCOM/tareas, sus logon types y huella, y el equivalente impacket ↔ Beacon"
-Fecha de actualización: 2026-11-23
+Fecha de actualización: 2026-12-29
 Nota previa: "[[45 - Acceso privilegiado]]"
 Nota siguiente: "[[47 - LAPS y DPAPI de dominio]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
@@ -90,3 +90,6 @@ Requisitos: ser **admin local** en el destino (no basta `Remote Desktop Users`) 
 
 > [!info]+ Fuentes
 > [Impacket examples](https://github.com/fortra/impacket/tree/master/examples), [MITRE ATT&CK — Remote Services (T1021)](https://attack.mitre.org/techniques/T1021/), [Microsoft — Logon types (eventos 4624)](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/reference-tools-logon-types). El material con el que te mueves se obtiene en [[15 - Pass the Hash (PtH)]] / [[16 - Pass the Ticket (PtT)]].
+
+> [!info]+ El procedimiento completo
+> El criterio de elección entre estas herramientas, y qué logon type deja tu credencial volcable, está en [[50b - Playbook de escalada y movimiento lateral]].

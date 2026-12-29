@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - API
 Descripción: "La categoría paraguas: SQLi en el path, CORS reflejado, parsers discrepantes en la cadena HTTP y el backend-as-a-service que no necesita explotación"
-Fecha de actualización: 2026-12-23
+Fecha de actualización: 2026-12-29
 Nota previa: "[[07 - Server-Side Request Forgery (API7)]]"
 Nota siguiente: "[[09 - Improper Inventory Management (API9)]]"
 Area: "[[API Attacks.base|API Attacks]]"
@@ -65,7 +65,7 @@ Las sondas concretas, por orden de rentabilidad en un test real:
 | Sonda | Qué revela |
 | - | - |
 | `OPTIONS` sobre cada ruta | Cabecera `Allow` con los métodos reales, a menudo más de los documentados |
-| `GET /actuator/env`, `/actuator/heapdump`, `/metrics`, `/debug/pprof` | <mark style="background: #FF5582A6;">Variables de entorno con secretos y volcados de memoria</mark>. En Spring Boot, `heapdump` es un compromiso completo |
+| `GET /actuator/env`, `/actuator/heapdump`, `/metrics`, `/debug/pprof` | <mark style="background: #FF5582A6;">Variables de entorno con secretos y volcados de memoria</mark>. En Spring Boot, `heapdump` es un compromiso completo. El desarrollo de `/metrics` y `/debug/pprof` está en [[07 - Telemetría expuesta - Prometheus, exporters y pprof\|telemetría expuesta]] |
 | Cambiar `Accept` a `application/xml` o `text/xml` | Si el framework negocia el formato, abre la superficie de [[14 - Introducción a XXE\|XXE]] en una API "solo JSON" |
 | Cambiar `Content-Type` a `application/x-www-form-urlencoded` en un endpoint JSON | Si lo acepta, se vuelve alcanzable por [[01 - Fundamentos y defensas de CSRF\|CSRF]] sin preflight |
 | Un cuerpo con campos duplicados (`{"a":1,"a":2}`) | Parsers distintos eligen valores distintos: base de los bypasses de validación en cadenas gateway→servicio |

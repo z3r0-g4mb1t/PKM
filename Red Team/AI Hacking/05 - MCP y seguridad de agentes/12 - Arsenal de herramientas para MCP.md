@@ -4,14 +4,14 @@ tags:
   - Pentesting
   - Tipo/Arsenal
 Descripción: "El set para auditar MCP: un cliente propio para explotación directa, escáneres de servidores, gateways de runtime y las herramientas web de siempre para las inyecciones"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2026-12-29
 Nota previa: "[[11 - Detección y evasión en MCP]]"
 Nota siguiente: 
 Area: "[[MCP.base|MCP]]"
 ---
 
 > [!info]+ Nota añadida al temario
-> Eje 3 del vault. El arsenal **general** de red teaming de IA está en [[14 - Arsenal de herramientas para red teaming de IA]]; el de la [[12 - Arsenal para ataques a aplicación y sistema|capa de aplicación y sistema]] en su carpeta. Aquí, lo específico de auditar **MCP**. La herramienta central —`mcp-scan`— tiene ficha propia en Tools por su profundidad.
+> Eje 3 del vault. El arsenal **general** de red teaming de IA está en [[14 - Arsenal de herramientas para red teaming de IA]]; el de la [[13 - Arsenal para ataques a aplicación y sistema|capa de aplicación y sistema]] en su carpeta. Aquí, lo específico de auditar **MCP**. La herramienta central —`mcp-scan`— tiene ficha propia en Tools por su profundidad.
 
 # El cliente propio: la herramienta principal
 
@@ -34,6 +34,30 @@ Para clientes en otros lenguajes o para hablar el protocolo crudo, están los **
 
 <mark style="background: #FFB86CA6;">`mcp-scan` es a MCP lo que `garak` es a un LLM: la primera pasada de cobertura amplia.</mark> Su modo proxy además intercepta el tráfico MCP en runtime y aplica guardrails, que es la única forma de ver la descripción **cruda** que recibe el modelo en vez de la renderizada.
 
+
+**[`snyk mcp-scan`](https://labs.snyk.io/resources/detect-tool-poisoning-mcp-server-security/)** — escáner de configuraciones MCP, gratuito y de código abierto. Lee los ficheros de configuración del cliente y marca como contenido no confiable las descripciones con instrucciones inyectadas:
+
+```shell-session
+$ npx snyk@latest mcp-scan --experimental
+$ npx snyk@latest mcp-scan --experimental --include-built-in
+```
+
+Sin flags analiza `~/.cursor/mcp.json` y `~/.vscode/mcp.json`. <mark style="background: #FFB86CA6;">`--include-built-in` añade las herramientas **nativas** del editor</mark>, y ese flag no es un extra: hay cadenas reales cuyas tres capacidades no vienen de ningún servidor MCP de terceros sino de las herramientas que el cliente trae de serie, y sin él no se detectan ([[02 - El repositorio como canal de entrada]]).
+
+
+> [!warning]+ El paquete se ha renombrado: `mcp-scan` → `snyk-agent-scan` (comprobado el 2026-12-29)
+> Tras la adquisición de Invariant Labs, la herramienta cambió de nombre y de alcance. Verificado contra los índices oficiales:
+>
+> - **PyPI**: `mcp-scan` quedó congelado en **0.4.3** y su propio resumen lo dice — *"This package has been renamed to snyk-agent-scan. This is a redirect package"*. El paquete vivo es **`snyk-agent-scan`**, hoy en **0.7.5** (subido el 22-dic-2026, requiere Python ≥3.10), descrito como *"Agent supply chain security scanner"*.
+> - **GitHub**: `invariantlabs-ai/mcp-scan` **redirige** a [`snyk/agent-scan`](https://github.com/snyk/agent-scan). Los enlaces viejos funcionan por la redirección de GitHub, no porque el repo siga ahí.
+>
+> <mark style="background: #FFB8EBA6;">Los comandos antiguos siguen funcionando vía el paquete-puente</mark>, pero en un entregable conviene escribir el nombre canónico. Y la nota de set [[00 - Qué es mcp-scan y qué detecta]] mantiene el nombre viejo: **pendiente de actualizar**.
+>
+> El alcance también creció: además de servidores MCP, escanea **skills de agente** (`--skills`), que son el mismo vector por otro envoltorio → [[06 - Tool poisoning y prompt injection vía descripción]].
+>
+> ```shell-session
+> $ uvx snyk-agent-scan@latest --skills <ruta-o-URL>
+> ```
 # Gateways y control en runtime
 
 Para el lado defensivo y para entender qué se despliega delante de un MCP en producción (y por tanto qué hay que evadir):

@@ -4,8 +4,8 @@ tags:
   - Windows
   - Tipo/Introduccion
 Descripción: "Qué es AD CS, las piezas que importan al atacante (CA, plantillas, EKU, inscripción) y por qué un certificado es una credencial que sobrevive al cambio de contraseña"
-Fecha de actualización: 2026-11-23
-Nota previa: "[[38 - Detección y OPSEC de delegación]]"
+Fecha de actualización: 2026-12-29
+Nota previa: "[[38b - Playbook de abuso de ACLs y delegación]]"
 Nota siguiente: "[[40 - Enumeración de ADCS]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
@@ -64,3 +64,6 @@ flowchart TD
 > Casi todo el trabajo ofensivo de AD CS se hace con <mark style="background: #ADCCFFA6;">`Certipy`</mark> (Oliver Lyak, `ly4k/Certipy`) desde Linux, y `Certify`/`Certify 2.0` desde Windows. Certipy enumera las vulnerabilidades, pide certificados, los abusa y los convierte en TGT/hash — el navaja suiza del tema. Lo usaremos en cada nota; su estado y flags, en [[40 - Enumeración de ADCS]]. El uso del certificado ya obtenido está en [[17 - Pass the Certificate]].
 >
 > Fuente base: [SpecterOps — *Certified Pre-Owned*](https://specterops.io/blog/2021/06/17/certified-pre-owned/), [Certipy wiki](https://github.com/ly4k/Certipy/wiki).
+
+> [!info]+ El procedimiento completo
+> El procedimiento operativo —de la condición encontrada al ESC que aplica, y qué restaurar al terminar— está en [[44b - Playbook de ADCS]].

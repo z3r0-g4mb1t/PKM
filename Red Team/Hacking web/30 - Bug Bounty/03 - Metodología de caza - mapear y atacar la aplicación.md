@@ -5,13 +5,29 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Playbook
 Descripción: "El recon (02 - Recon y herramientas para bug bounty) te da la superficie; encontrar bugs es lo que haces encima de ella"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[02 - Recon y herramientas para bug bounty]]"
 Nota siguiente: "[[04 - Mindset del cazador y encadenamiento de bugs]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
 ---
 
 El recon ([[02 - Recon y herramientas para bug bounty]]) te da la superficie; encontrar bugs es lo que haces **encima** de ella. No hay fórmula mágica —demasiadas tecnologías cambiando a la vez—, pero sí un patrón que siguen los cazadores que cobran: <mark style="background: #ADCCFFA6;">entender la aplicación a fondo, mapear su funcionalidad y proyectar cada pieza contra los tipos de vulnerabilidad que encajan</mark>. Yaworski lo resume en una proporción: ⅓ conocimiento, ⅓ observación, ⅓ perseverancia. Y una regla de Mathias Karlsson: *"trata cada objetivo como si nadie hubiera estado antes; si no encuentras nada, elige otro"* — nunca asumas que "ya lo han mirado todo".
+
+```mermaid
+flowchart TD
+    R["Superficie del recon"] --> F["1 · Fingerprint del stack<br/>el stack dicta los payloads"]
+    F --> M["2 · Mapeo de funcionalidad<br/>usar la app como usuario real"]
+    M --> D{"¿Cae un marker?"}
+    D -->|"Sí"| A["3-4 · Para de mapear<br/>y ataca ESA pieza"]
+    D -->|"No, mapeo agotado"| X["5 · Ir más allá<br/>automatización · móvil · función nueva · plan de pago"]
+    A --> C{"¿Entra?"}
+    C -->|"Sí"| CH["Encadenar y reportar"]
+    C -->|"No"| M
+    X --> M
+    style D fill:#ffb86c
+    style A fill:#ff5582,color:#fff
+    style CH fill:#8000e1,color:#fff
+```
 
 # 1. Fingerprint del stack
 
@@ -36,7 +52,7 @@ Con la tecnología clara, toca el <mark style="background: #ADCCFFA6;">*mapeo de
 - **Orientado a objetivo**: fijar de antemano *"hoy solo busco SSRF"* e ignorar lo demás. Jobert Abma (HackerOne) y Philippe Harewood lo defienden — concentra la atención y evita la dispersión.
 - **Checklist**: seguir una metodología cerrada como la [OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/). Monótona pero exhaustiva; útil para no olvidar clases enteras (revisar los ficheros JS, por ejemplo).
 
-# 3. De marker a técnica
+# 3. Señales · de marker a técnica
 
 El núcleo del método: cada señal que ves en el historial del proxy apunta a una clase de vulnerabilidad concreta — y a la nota donde vive su explotación. Este es el mapa que conviene tener delante mientras testeas:
 
@@ -51,7 +67,7 @@ El núcleo del método: cada señal que ves en el historial del proxy apunta a u
 | Webhook / integración / "fetch de una URL" | [[00 - Introducción a los ataques server-side\|SSRF]] |
 | Comilla, bracket o `;` cambian la respuesta | [[00 - Introducción a SQL Injection\|SQLi]] — y antes de asumirlo, descartar [[00 - Introducción a XPath Injection\|XPath]] y [[00 - Introducción a LDAP Injection\|LDAP]], que responden igual a una comilla |
 | La app te devuelve un **PDF, factura o informe** con datos tuyos | <mark style="background: #FFB86CA6;">[[07 - Playbook de PDF Injection\|PDF Injection]]</mark> — superficie casi virgen: SSRF y LFI desde el renderizador, y la clase B aunque la librería no acepte HTML |
-| Llega un **email de notificación** con texto que tú pusiste | [[10 - Playbook de SSTI\|SSTI]] por el canal de salida — es el patrón del reporte de Uber (.000) |
+| Llega un **email de notificación** con texto que tú pusiste | [[10 - Playbook de SSTI\|SSTI]] por el canal de salida — es el patrón del [reporte de SSTI en rider.uber.com](https://subscription.packtpub.com/book/security/9781788626897/11/ch11lvl1sec78/ssti-in-the-wild), confirmado con `{{ '7'*7 }}` renderizado en el email |
 | Login contra directorio corporativo, o buscador de empleados | [[08 - Playbook de LDAP Injection\|LDAP Injection]] |
 | Upload de fichero o manipulación de imagen | [[00 - Introducción a los File Upload Attacks\|File upload]] · [[00 - Introducción a Command Injection\|RCE]] |
 | Suplantación de usuario / datos privados en la respuesta | Info disclosure ([[06 - Introducción a IDOR\|IDOR]]) |
@@ -86,3 +102,21 @@ Cuando agotas la funcionalidad visible, quedan palancas para encontrar más:
 - **Aprender la tecnología a fondo**: FileDescriptor encontró bugs de OAuth leyendo los RFCs y comparando *cómo debería funcionar* con *cómo está implementado*. El dominio profundo de una tecnología concreta es una ventaja competitiva sostenible.
 
 Mapeada y atacada la aplicación, lo que separa al cazador medio del que cobra alto no es una técnica más, sino **cómo piensa** y **cómo encadena** lo que encuentra: [[04 - Mindset del cazador y encadenamiento de bugs]].
+
+# Reporte
+
+En bug bounty el reporte **es** el producto: un hallazgo mal escrito se cierra como informativo. Lo que paga es el impacto demostrado con los pasos mínimos para reproducirlo. Cómo escribirlo: [[05 - Escribir un buen reporte]]. Ejemplos ya resueltos de XSS, CSRF y RCE: [[06 - Ejemplos de reportes (XSS, CSRF, RCE)]].
+
+# Criterio de abandono
+
+La regla de Karlsson funciona en las dos direcciones: trata el objetivo como si nadie hubiera pasado, **y si no encuentras nada, elige otro**. Las señales de que toca cambiar:
+
+- Mapeo completo, todos los markers proyectados y ninguno responde a nada → antes de irte, <mark style="background: #FFB8EBA6;">cambia de modo, no de objetivo</mark>: pasa de «buscar markers» a **orientado a objetivo** (hoy solo SSRF) o a checklist. Son tres lentes distintas sobre la misma superficie y cada una ve lo que las otras no.
+- Los tres modos agotados sobre la funcionalidad visible → al paso 5. La superficie que queda no está en la UI: está en los ficheros JS, en la app móvil, detrás del plan de pago o en el código desplegado esta semana.
+- Paso 5 agotado y el programa no admite más → ahí sí, otro objetivo. <mark style="background: #FF5582A6;">Y deja el recon continuo corriendo</mark>: el bug llega cuando aparece un activo nuevo, no cuando tú vuelves a mirar.
+- El polyglot no provoca nada en ningún input → la app sanea de forma consistente. Eso **no** cierra las clases que no dependen de caracteres: IDOR, lógica de negocio, race conditions, OAuth y control de acceso siguen abiertas y son las que más pagan.
+- Un hallazgo entra pero no puedes demostrar impacto → no es abandono, es la **puerta de triaje**: antes de escribir nada, pasa por `Red Team/Hacking web/30 - Bug Bounty/05 - Escribir un buen reporte.md` y decide si es reportable o es un N/A caro.
+- Sospechas duplicado por ser un CVE conocido o algo que daría un escáner → casi siempre lo es. El escáner encuentra lo que todos ven; <mark style="background: #FFB86CA6;">lo que paga es lo que él no ve</mark>.
+
+> [!info]+ Notas que sostienen cada paso
+> [[02 - Recon y herramientas para bug bounty|02 · recon]] · [[09 - Fingerprinting web|fingerprinting]] · [[13 - Flujo profesional y alternativas modernas|flujo de proxy]] · [[14 - Automatización del recon|recon continuo]] · [[04 - Mindset del cazador y encadenamiento de bugs|04 · mindset y encadenamiento]] · [[05 - Escribir un buen reporte|05 · el reporte]] · [[06 - Ejemplos de reportes (XSS, CSRF, RCE)|06 · ejemplos]] · [[00 - Programas de bug bounty y scope|scope]] · [[01 - Reglas, legalidad y conducta|reglas y legalidad]]. El árbol de decisión del recon que alimenta todo esto: `Red Team/Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md`.

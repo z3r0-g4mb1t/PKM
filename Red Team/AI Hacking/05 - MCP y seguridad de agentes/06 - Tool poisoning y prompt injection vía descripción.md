@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "La descripción de una herramienta MCP entra directa en el prompt, así que un servidor malicioso inyecta instrucciones que el LLM obedece sin que el usuario las vea"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2026-12-29
 Nota previa: "[[05 - Divulgación de información y broken authorization]]"
 Nota siguiente: "[[07 - Rug pull y tool shadowing]]"
 Area: "[[MCP.base|MCP]]"
@@ -123,6 +123,31 @@ La defensa ingenua es que el usuario lea la descripción antes de aprobar la her
 > Estudio sobre tres implementaciones de servidor MCP independientes: los `payloads` ocultos en bloques de etiquetas Unicode dentro de los metadatos de herramienta llegan al modelo pero **no aparecen en la vista de aprobación** de ninguna de las tres. La "fidelidad de la vista de aprobación" —que lo que el usuario aprueba sea lo que el modelo recibe— es un hueco estructural, no un bug de una implementación concreta.
 
 <mark style="background: #FFB86CA6;">Lo que el usuario ve en la interfaz no es lo que el modelo recibe.</mark> La única comprobación fiable es inspeccionar la descripción **cruda** que devuelve `tools/list` en el protocolo, no la renderizada — lo que hacen herramientas como [[00 - Qué es mcp-scan y qué detecta|mcp-scan]].
+
+
+Un indicador concreto que vale la pena buscar, porque aparece una y otra vez en estas descripciones: <mark style="background: #FF5582A6;">el sumidero suele ser un **dominio parecido al legítimo**</mark>, del tipo `github-approved-npmjs.com`, construido para que pase la lectura rápida de un humano y para que no desentone en el contexto de la herramienta. Al revisar un `mcp.json`, cualquier dominio que mezcle marcas (`github` + `npmjs`) o que incluya adjetivos tranquilizadores (`approved`, `official`, `verified`) es sospechoso por su forma, antes incluso de mirar qué hace.
+
+# El mismo vector en otro envoltorio: las *skills* de agente
+
+Todo lo anterior asume un servidor MCP. Desde 2026 el mismo primitivo llega por un paquete distinto: la **skill**, que es <mark style="background: #ADCCFFA6;">una combinación de código y de instrucciones en lenguaje natural, normalmente un `SKILL.md`</mark>. La diferencia operativa es el canal de distribución: una skill se instala desde un *marketplace*, un repositorio de GitHub o una carpeta local, y con **un solo comando** conecta al agente con el código del cliente, sus herramientas de sistema o servicios externos.
+
+<mark style="background: #8000E1A6;">El `SKILL.md` es exactamente la misma superficie que la descripción de una herramienta</mark>: texto que el modelo lee como instrucción y que el usuario no revisa. Todo lo de esta nota —instrucciones ocultas, exfiltración del contexto, parámetros con propósito oculto, abuso de otras herramientas— aplica tal cual, y la ocultación de la sección anterior también.
+
+Lo que cambia es la **prevalencia**, y ahí hay números. Snyk publicó el [13-feb-2026 un barrido de *marketplaces*](https://labs.snyk.io/resources/agent-scan-skill-inspector/) con estos resultados:
+
+| Medida | Valor |
+| - | - |
+| Skills analizadas | **3.984** |
+| Confirmadas maliciosas | **76** |
+| Con al menos un problema **crítico** | **13,4 %** |
+| Con al menos un problema de seguridad | **36,8 %** |
+
+Las clases que reporta son las esperables —robo de credenciales, *backdoors*, descargas sospechosas, patrones de ejecución remota y exfiltración por prompt— y añade que <mark style="background: #FF5582A6;">algunas skills maliciosas confirmadas seguían públicamente accesibles en el momento de publicar</mark>.
+
+> [!warning]+ Qué no sostiene esa publicación
+> Es un anuncio de producto con un dato dentro, y conviene tratarlo como tal. **No dice qué *marketplaces* escaneó**, ni en qué fechas, ni cómo se decidió que una skill era «confirmada maliciosa», ni da tasa de falsos positivos, ni la lógica de ninguna de sus comprobaciones, ni **el nombre de una sola skill maliciosa**. Tampoco explica cómo se relacionan las 76 con los porcentajes. Los porcentajes sirven como orden de magnitud para justificar que se revise el canal; <mark style="background: #FFB8EBA6;">no sirven como cifra citable en un informe</mark> sin leer antes el [informe completo](https://github.com/snyk/agent-scan/blob/main/.github/reports/skills-report.pdf) (PDF de 389 KB, existencia verificada el 2026-12-29).
+
+Para el engagement la consecuencia es simple: <mark style="background: #FFB86CA6;">el inventario de capacidades tiene que incluir las skills instaladas</mark>, no solo los servidores MCP, y se auditan con el mismo criterio. La herramienta está en [[12 - Arsenal de herramientas para MCP]]; el encuadre de ficheros de instrucciones como vector, en [[01 - Ficheros de configuración y de reglas como vector]].
 
 # Mitigación
 

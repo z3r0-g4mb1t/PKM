@@ -1,10 +1,10 @@
-| `06 - Explotación` | **impacket** (3 notas: la suite, scripts por tarea, `ntlmrelayx` y la elección del protocolo destino), Metasploit, **Certipy** (3 notas: flujo ADCS, los ESC, `shadow` y `account`), **bloodyAD**| `05 - Credenciales` | Hashcat, John the Ripper, Mimikatz, **Rubeus** (3 notas: qué es, referencia de comandos, el flag `/opsec` y la huella de las peticiones), **Kerbrute**# Mapa del vault para el copiloto
+# Mapa del vault para el copiloto
 
 Qué área responde a qué **pregunta operativa**. Leer esto cuando no esté claro dónde buscar, o cuando la situación cruce varias áreas.
 
 > **Regla de uso**: este mapa dice *dónde mirar*, no *qué hay dentro*. Antes de afirmar que algo no existe, enumerar la carpeta con `Glob` o `Grep "^Descripción:"`. El mapa puede quedarse atrás; el disco no.
 
-Volumen a diciembre de 2026: **2.095 notas** · `Red Team/` 1.502 · `02 - Recursos/` 300 · `Ingenieria/` 122 · `Blue Team/` 39 · `Redes/` 28.
+Volumen medido el 2026-12-29: **2.139 notas** · `Red Team/` 1.582 · `02 - Recursos/` 346 · `Ingenieria/` 122 · `Blue Team/` 39 · `Redes/` 28 · 305 `.base` · 1 `.canvas`.
 
 ## Ruta rápida por pregunta
 
@@ -14,11 +14,13 @@ Volumen a diciembre de 2026: **2.095 notas** · `Red Team/` 1.502 · `02 - Recur
 | «Puerto/servicio X abierto, ¿qué saco?» | `Pentesting/02 - Footprinting/` (servicio por servicio, con el ataque inline) |
 | «Tengo un parámetro/campo/endpoint» | `Hacking web/` (sub-tema por clase de bug) |
 | «Tengo credenciales, ¿qué abren?» | `Pentesting/07 - Ataque a servicios comunes/01` (matriz credencial × servicio) |
-| «Tengo un usuario de dominio» | `Active Directory/01`, `02`, luego `15 - Playbook/78` |
+| «Tengo un usuario de dominio» | `Active Directory/01`, `02`, luego el playbook del sub-tema que toque: credenciales `03/29b`, ACLs y delegación `05/38b`, ADCS `06/44b`, lateral `07/50b` — y `15 - Playbook/80` para la secuencia completa |
 | «Tengo shell, soy nadie» | `Pentesting/09` (Linux) / `10` (Windows) |
 | «Tengo shell, ¿cómo llego a la otra VLAN?» | `Pentesting/08 - Pivoting y túneles/` |
 | «Tengo un bug suelto, ¿cómo lo hago grave?» | `Hacking web/40 - Encadenamiento de exploits/` |
 | «Lo tengo confirmado, ¿cómo lo demuestro/reporto?» | `Pentesting/11 - Documentación y reporting/06` |
+| **«¿Esto merece reportarse?»** | **`Hacking web/30 - Bug Bounty/08 - Qué no reportar - falsos positivos, duplicados y N-A.md`** — lista P5 por variante y coste de cada estado de cierre. Es la nota del vault que respalda `references/triaje.md` |
+| «Veo /metrics, /actuator, un 9090 o un 9100» | `Hacking web/19 - Common Applications/Catálogo/07 - Telemetría expuesta - Prometheus, exporters y pprof.md` — inventario del defensor; dónde deja de ser informativo |
 | «¿Qué rastro dejo?» | tag `Tipo/Deteccion` del tema + `Evasión de defensas/` |
 | «¿Con qué herramienta?» | tag `Tipo/Arsenal` del tema + `🛠️ Tools/` |
 | **«¿Y ahora qué? / ¿en qué orden?»** | **tag `Tipo/Playbook` del tema** — es la primera consulta del modo atasco |
@@ -31,9 +33,9 @@ Ya hay secuencias trazadas. Si la situación encaja en una, se cita y se adapta 
 > [!important]+ El tag `Tipo/Playbook` es el atajo (alta: ADR 067, 2026-12-26)
 > Una nota `Tipo/Playbook` da la **línea principal ordenada**, las **ramas con su disparador** («si la respuesta es X → ir a Y») y el **criterio de abandono** del sub-tema. Consultarlo **antes** de reconstruir un procedimiento a mano desde notas atómicas.
 >
-> **Cobertura real: 17 de 274 sub-temas.** Es un eje joven, así que la ausencia de nota `Tipo/Playbook` **no significa que no haya procedimiento** — significa que todavía está repartido por las notas del sub-tema y hay que componerlo. No reportarlo como hueco de contenido.
+> **Cobertura real: 37 de 173 sub-temas (2026-12-29).** Duplicada en la sesión del 2026-12-29: se pasó de 18 a 37, con los 19 nuevos del bloque C. El denominador 173 engaña —un tercio largo de esos sub-temas es conceptual y nunca llevará playbook—: el reparto medido y el backlog priorizado están en § «La cobertura de playbooks». La ausencia de nota `Tipo/Playbook` **no significa que no haya procedimiento** — significa que todavía está repartido por las notas del sub-tema y hay que componerlo.
 >
-> Hoy lo llevan: metodologías de Wi-Fi (pentest, cracking de PSK, engagement), AI Hacking (engagement y playbook de red teaming), recon web (`02/34`), footprinting (`Pentesting/02/00`), servicios comunes (`Pentesting/07/01`), Common Applications (`19/00`), bug bounty (`30/03`) y **las siete clases de inyección** del bloque de abajo. **Falta taguear** `Active Directory/15 - Playbook/80`.
+> **Los 37, todos con la misma estructura** desde el 2026-12-29: diagrama de flujo (mermaid) · sección `Señales` (lo que devuelve el objetivo → qué significa → a dónde va) · pasos numerados · pata de reporte · criterio de abandono · callout con las notas que sostienen cada paso. **La sección `Señales` es lo que más rinde en modo atasco**: traduce la respuesta literal del objetivo —un código de error, un `etype`, un prefijo de hash, un privilegio de token— a la rama que toca.
 
 > [!success]+ El bloque de inyección tiene playbook completo (alta: 2026-12-27)
 > Las siete clases de inyección no-SQL tienen playbook **y** nota de telemetría defensiva. Es el bloque con mejor cobertura de ejes del vault, y la primera parada en modo atasco cuando el bug es de inyección:
@@ -52,9 +54,84 @@ Ya hay secuencias trazadas. Si la situación encaja en una, se cita y se adapta 
 >
 > **Lo que más rinde de ese bloque en modo atasco**: cada playbook empieza por *identificar el motor/procesador* antes de elegir `payload`, porque en XPath, XSLT, SSTI y PDF la mitad de los `payloads` publicados no existen en el motor que hay delante. Si el usuario dice «probé el payload de X y no funciona», esa es la primera hipótesis, no «hay un filtro».
 
+### La cobertura de playbooks, medida y con backlog (2026-12-29)
+
+**37 de 173 sub-temas.** Pero <mark style="background: #FF5582A6;">173 es un denominador engañoso</mark>: un tercio largo de esos sub-temas es conceptual y **nunca** tendrá playbook. `Protocolos de red`, `Fundamentos de Go`, `HTTPs-TLS`, `Criptografía` o `Causas raíz de vulnerabilidades` explican cómo funciona algo; no hay procedimiento que ejecutar. Medir el eje contra 173 infravalora la cobertura real y, peor, sugiere trabajo que no hay que hacer.
+
+**El criterio**: un sub-tema lleva playbook si es una **superficie de ataque o una técnica con decisiones encadenadas** (qué pruebo, qué significa lo que devuelve, cuándo abandono). No lo lleva si es fundamento, protocolo, lenguaje o doctrina.
+
+**Backlog operativo, por tamaño** — los que sí deberían tenerlo y no lo tienen:
+
+| Prioridad | Sub-tema | Notas | Por qué |
+| - | - | - | - |
+| 1 | `HTTP Attacks` | 26 | el sub-tema operativo más grande del vault sin playbook |
+| 2 | `Ataques a contraseñas` | 22 | transversal: alimenta AD, servicios y web |
+| 3 | `Authentication Avanzado` | 20 | el básico ya tiene playbook; el avanzado es el que se usa |
+| 4 | `HTTP Misconfigurations` | 20 | superficie de perímetro, decisiones muy encadenadas |
+| 5 | `XSS Avanzado` · `SQLi Avanzado` · `SQLi Blind` | 18+15+15 | los tres cuelgan de un playbook básico que ya existe |
+| 6 | `NoSQL Injection` | 18 | es la octava clase de inyección y rompe la simetría del bloque |
+| 7 | `Deserialización avanzada` | 18 | ídem, cuelga del playbook de deserialización |
+| 8 | `Prompt Injection` · `LLM Output Attacks` · `Red Teaming AI` | 16+17+15 | el playbook de IA es de área; falta el de cada superficie |
+| 9 | `WPA2` · `WPA3` · `Wi-Fi corporativo` | 15+14+14 | hay tres metodologías de área y ninguna por tecnología |
+| 10 | `Ataque a redes empresariales` · `Whitebox Pentesting` | 18+19 | ambos son procedimiento puro |
+
+**No aplica** (conceptuales, y no cuentan como hueco): `Protocolos de red` (26) · `Aplicación y sistema` (13) · `Fundamentos de Go` (14) · `HTTPs-TLS` (14) · `Fases del Pentesting` (14) · `Criptografía` (10) · `Causas raíz de vulnerabilidades` (10) · `Estructuras de protocolo` (7) · `Trama` (7) · `Clientes HTTP` (8) · `Servidores HTTP` (5) · `HTTP3-QUIC` (8) · `Redes TCP-IP` (4) · `DNS` (4) · `Doctrina pentesting` (5) · `Doctrina defensiva` (5) · los cuatro `Fundamentos de …` · `Windows y PE` (4) · `Análisis de red` (3).
+
+El resto de los 136 **está sin clasificar**: no se ha decidido si aplica. No se cuentan ni como hueco ni como exento hasta que se decida uno a uno.
+
+> [!important]+ Qué significa esto para el copiloto
+> Que un sub-tema no tenga playbook **no significa que no haya procedimiento** — significa que está repartido por sus notas y hay que componerlo leyendo el sub-tema entero (Fase 2, regla 2: enumerar el sub-tema completo). Los 37 ahorran ese trabajo; los demás lo exigen. Y en los 19 sub-temas del backlog de arriba, componerlo a mano es exactamente el caso en que el copiloto más tarda y más falla.
+
+
+### Índice completo de los 37 playbooks (2026-12-29)
+
+Rutas relativas a `Red Team/`. **Se cita con la ruta completa**, prefijando `Red Team/`.
+
+| Sub-tema | Playbook |
+| - | - |
+| Recon web | `Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md` |
+| XSS | `Hacking web/04 - XSS/14 - Playbook de XSS.md` |
+| SQL Injection | `Hacking web/05 - SQL Injection/01 - Introducción/10 - Playbook de SQL Injection.md` |
+| Command Injection | `Hacking web/06 - Command Injection/14 - Playbook de Command Injection.md` |
+| File Upload | `Hacking web/07 - File Upload/16 - Playbook de File Upload.md` |
+| File Inclusion | `Hacking web/08 - File Inclusion/16 - Playbook de File Inclusion.md` |
+| Autenticación | `Hacking web/10 - Authentication/14 - Playbook de autenticación.md` |
+| IDOR | `Hacking web/11 - Web Attacks/IDOR/13b - Playbook de IDOR.md` |
+| SSRF | `Hacking web/12 - SSRF/09 - Playbook de SSRF.md` |
+| SSTI | `Hacking web/13 - SSTI/10 - Playbook de SSTI.md` |
+| SSI | `Hacking web/14 - SSI/03 - Playbook de SSI Injection.md` |
+| XSLT | `Hacking web/15 - XSLT/04 - Playbook de XSLT Injection.md` |
+| GraphQL | `Hacking web/16 - GraphQL/14 - Playbook de GraphQL.md` |
+| APIs | `Hacking web/17 - API Attacks/17 - Playbook de pentesting de APIs.md` |
+| Aplicaciones conocidas | `Hacking web/19 - Common Applications/00 - Introducción y metodología.md` |
+| LDAP Injection | `Hacking web/21 - LDAP Injection/08 - Playbook de LDAP Injection.md` |
+| XPath Injection | `Hacking web/22 - XPath Injection/10 - Playbook de XPath Injection.md` |
+| PDF Injection | `Hacking web/23 - PDF Injection/07 - Playbook de PDF Injection.md` |
+| Bug bounty · caza | `Hacking web/30 - Bug Bounty/03 - Metodología de caza - mapear y atacar la aplicación.md` |
+| Race Conditions | `Hacking web/34 - Race Conditions/04 - Playbook de Race Conditions.md` |
+| Deserialización | `Hacking web/36 - Deserialización/15 - Playbook de deserialización.md` |
+| Lógica de negocio | `Hacking web/39 - Lógica de negocio y Parameter Logic Bugs/10 - Playbook de lógica de negocio.md` |
+| **AD · credenciales** | `Active Directory/03 - Ataques de credenciales/29b - Playbook de ataques de credenciales.md` |
+| **AD · ACLs y delegación** | `Active Directory/05 - Delegación de Kerberos/38b - Playbook de abuso de ACLs y delegación.md` |
+| **AD · ADCS** | `Active Directory/06 - ADCS/44b - Playbook de ADCS.md` |
+| **AD · escalada y lateral** | `Active Directory/07 - Escalada y movimiento/50b - Playbook de escalada y movimiento lateral.md` |
+| AD · compromiso completo | `Active Directory/15 - Playbook/80 - Playbook de un compromiso de AD.md` |
+| Footprinting | `Pentesting/02 - Footprinting/00 - Principios y metodología de enumeración.md` |
+| Servicios comunes | `Pentesting/07 - Ataque a servicios comunes/01 - Metodología de ataque a servicios comunes.md` |
+| **Pivoting** | `Pentesting/08 - Pivoting y túneles/23 - Playbook de pivoting y túneles.md` |
+| **Privesc Linux** | `Pentesting/09 - Escalada de privilegios Linux/31 - Playbook de escalada de privilegios en Linux.md` |
+| **Privesc Windows** | `Pentesting/10 - Escalada de privilegios Windows/31 - Playbook de escalada de privilegios en Windows.md` |
+| Wi-Fi · pentest | `Hacking Wi-Fi/00 - Fundamentos del pentesting Wi-Fi/00 - Metodología del pentest Wi-Fi.md` |
+| Wi-Fi · cracking PSK | `Hacking Wi-Fi/07 - Cracking de contraseñas Wi-Fi/00 - Metodología del cracking de PSK.md` |
+| Wi-Fi · engagement | `Hacking Wi-Fi/08 - Operativa de campo/00 - Metodología de un engagement Wi-Fi.md` |
+| IA · engagement | `AI Hacking/16 - Metodología y reporting de IA/00 - Metodología de un engagement de IA.md` |
+| IA · red teaming | `AI Hacking/17 - Playbook de red teaming de IA/00 - Playbook de red teaming de IA.md` |
+
+**En negrita, los siete que resuelven el post-explotación**: hasta el 2026-12-29 el vault tenía playbook de web y de Wi-Fi pero ninguno de «ya tengo un foothold, ¿ahora qué?». Era el hueco más caro del eje, porque es justo donde el pentester se atasca con más superficie por delante.
+
 - **Recon web** → `Red Team/Hacking web/02 - Reconocimiento Web/34 - Playbook y árbol de decisión del recon web.md` + `Mapa de decisión del recon web.canvas` (misma carpeta).
 - **Encadenar bugs** → `Red Team/Hacking web/40 - Encadenamiento de exploits/`: `00 - Anatomía de una cadena de explotación`, `01 - Catálogo de cadenas canónicas`, `02 - Del primitivo al impacto demostrable`.
-- **Compromiso de AD de punta a punta** → `Red Team/Active Directory/15 - Playbook/78 - Playbook de un compromiso de AD.md`.
+- **Compromiso de AD de punta a punta** → `Red Team/Active Directory/15 - Playbook/80 - Playbook de un compromiso de AD.md`.
 - **Red teaming de IA** → `Red Team/AI Hacking/17 - Playbook de red teaming de IA/00 - Playbook de red teaming de IA.md`.
 - **Servicios comunes** → `Red Team/Pentesting/07 - Ataque a servicios comunes/01 - Metodología de ataque a servicios comunes.md` (orden de prioridad + matriz credencial × servicio).
 - **Aplicaciones conocidas** → `Red Team/Hacking web/19 - Common Applications/00 - Introducción y metodología.md` (+ su `Catálogo/`).
@@ -68,6 +145,7 @@ Esto es lo que más se pierde cuando solo se grepea la carpeta del bug.
 
 | Qué | Dónde | Notas clave |
 | - | - | - |
+| **Triaje · qué NO se reporta** | `Red Team/Hacking web/30 - Bug Bounty/08 - Qué no reportar - falsos positivos, duplicados y N-A.md` | la lista P5 de la VRT de Bugcrowd (v1.19.1) **por variante**, el coste en reputación de cada estado de cierre de HackerOne, el criterio de muerte en cinco preguntas y la tabla de qué primitivo P5 sí vale encadenado |
 | **Reporting · severidad · remediación** | `Red Team/Pentesting/11 - Documentación y reporting/` | `06 - Cómo redactar un hallazgo` (unidad de trabajo), `04`/`05` (componentes), `02` (evidencias y capturas), `07` (buenas prácticas), `03` (tipos de informe), `08` (arsenal) |
 | **Metodología · fases · priorización** | `Red Team/Pentesting/00 - Fases del Pentesting/` | — |
 | **Mindset · crear circunstancias · deconflicting** | `Red Team/Doctrina pentesting/` | `00 - El mindset del atacante persistente`, `04 - Explotar y crear circunstancias`, `03 - Coordinación de operadores y deconflicting`, `02 - Atribución y operaciones de bandera falsa`, `01 - Pyramid of Pain` |
@@ -110,7 +188,7 @@ Es la carpeta correcta cuando aparece un **servicio que no se identifica** y la 
 
 ### `Red Team/Desarrollo ofensivo (GO)/` — 18 sub-temas
 
-Para cuando hace falta **escribir la herramienta** que no existe: `01` TCP/IP · `02` clientes HTTP · `03` servidores HTTP · `04` DNS · `05` SMB y NTLM · `07` raw packets · `08` exploits y shellcode · `11` Windows y PE · `13` C2 · `14` arsenal y OPSEC · `15` enumeración y fuerza bruta web · `16` escáner de vulnerabilidades web · `17` manipulación de cabeceras HTTP.
+Para cuando hace falta **escribir la herramienta** que no existe: `00` fundamentos · `01` TCP/IP · `02` clientes HTTP · `03` servidores HTTP · `04` DNS · `05` SMB y NTLM · `06` bases de datos y filesystem · `07` raw packets · `08` exploits y shellcode · `09` plugins y extensibilidad · `10` criptografía · `11` Windows y PE · `12` esteganografía · `13` C2 · `14` arsenal y OPSEC · `15` enumeración y fuerza bruta web · `16` escáner de vulnerabilidades web · `17` manipulación de cabeceras HTTP.
 
 ### `Red Team/Evasión de defensas/` — completa (37 notas, ADR 065)
 
@@ -142,7 +220,7 @@ Cada herramienta tiene su carpeta con `.base` Level 2. Si una herramienta no est
 
 Cuando el ataque depende de entender el protocolo o el motor:
 
-- `Redes/Capas de red (1 - 4).md` y `(5 - 7).md` — modelo de capas.
+- `Redes/Capas de red (1 - 4).md` y `Redes/Capas de red (5 - 7).md` — modelo de capas.
 - `Redes/Protocolos/` — `FTP (21)`, `Wi-Fi (802.11)`.
 - `Ingenieria/Bases de Datos/` — motores, para razonar sobre inyección.
 - `Ingenieria/Inteligencia Artificial/` — fundamentos para el área de IA.
@@ -167,7 +245,7 @@ Todo lo demás, o no está, o está solo como esquirla dentro de uno de esos cin
 | Dominio | Estado real | Qué sí hay |
 | - | - | - |
 | **Móvil (Android/iOS)** | **No hay área.** Una sola nota | `Red Team/Hacking web/01 - Proxies web/12 - Proxying de apps móviles.md` — enrutar el dispositivo, instalar la CA y *certificate pinning*. Más `02 - Recursos/🛠️ Tools/08 - Reversing y binario/Frida/01 - Recetas de Frida para pentest.md`, que incluye saltar el pinning. **Nada** de análisis de APK/IPA, almacenamiento local, IPC, deeplinks, Keychain/Keystore ni reversing de la app |
-| **Cloud** | **No es área propia**, pero hay cobertura real *alcanzada desde* web, red y AD | `Hacking web/02 - Reconocimiento Web/25 - Cloud asset recon.md` · `Hacking web/12 - SSRF/06 - De la SSRF al compromiso de la cuenta cloud.md` · `Pentesting/01 - Descubrimiento y escaneo de red/10 - Perímetro, CDN y cloud...md` · `Pentesting/02 - Footprinting/02 - Recursos cloud.md` · `Pentesting/08 - Pivoting y túneles/17 - Pivoting en cloud y entornos gestionados.md` · `Active Directory/14 - Identidad híbrida y Entra ID/`. **No hay** auditoría cloud-native ni escalada de IAM como tema propio |
+| **Cloud** | **No es área propia**, pero hay cobertura real *alcanzada desde* web, red y AD | `Hacking web/02 - Reconocimiento Web/25 - Cloud asset recon.md` · `Hacking web/12 - SSRF/06 - De la SSRF al compromiso de la cuenta cloud.md` · `Pentesting/01 - Descubrimiento y escaneo de red/10 - Perímetro, CDN y cloud - descubrir lo que no se puede barrer.md` · `Pentesting/02 - Footprinting/02 - Recursos cloud.md` · `Pentesting/08 - Pivoting y túneles/17 - Pivoting en cloud y entornos gestionados.md` · `Active Directory/14 - Identidad híbrida y Entra ID/`. **No hay** auditoría cloud-native ni escalada de IAM como tema propio |
 | **Contenedores y Kubernetes** | Cubierto **desde la óptica de post-explotación Linux**, no como plataforma | `Pentesting/02 - Footprinting/18 - Servicios de gestión y contenedores.md` · `Pentesting/09 - Escalada de privilegios Linux/16`, `/18`, `/30` |
 | **SCADA / ICS / OT** | **No hay.** Menciones incidentales sueltas | Lo más cercano es la **metodología** de `Red Team/Hacking de protocolos/` para un protocolo binario desconocido — sirve para abordarlo, no para saber de Modbus |
 | **Explotación de binarios** | **No hay área de pwn.** Hay causas raíz y fuzzing | `Hacking de protocolos/04 - Causas raíz de vulnerabilidades/` y `/05 - Fuzzing y explotación/`, orientados a servicios de red; más Ghidra, Frida y AFL++ en Tools |
@@ -190,4 +268,14 @@ Nada de esto baja la confianza por sí solo. Son avisos operativos:
 - **Técnicas sensibles a versión** (CVE, flag de herramienta, comportamiento de un motor o de un cliente): compara la `Fecha de actualización` de la nota con lo que estás viendo en el objetivo. Es el único caso en que la fecha es un dato de la respuesta.
 - **Evasión de defensas**: área completa desde 2026-12-26 (ADR 065). Dos cadenas paralelas e independientes: perímetro (`00`, notas 00-11) y endpoint (`01`-`11`, notas 00-35). Ojo al `04` duplicado: `01 - Fundamentos/04 - Enumerar las defensas del objetivo` y `02 - Hooking/04 - Function-hooking DLLs` son notas distintas.
 - **OSINT**: sin auditoría estructural todavía, así que la organización puede no ser la definitiva.
-- **Índice `Descripción`**: está sano (1.979/2.095 notas, ninguna truncada ni fuera de límite desde diciembre de 2026), pero muchas descripciones son la primera frase del cuerpo más que «qué resuelve la nota». Un grep sobre descripciones puede no casar aunque la nota exista — **no concluir ausencia sin bajar al cuerpo**.
+- **Índice `Descripción`**: está sano y es mejor de lo que se creía: **1.582/1.582 en `Red Team/` (100 %)** y 2015/2.139 en el vault (medido 2026-12-29). El «cero para ESC1» que motivó despriorizarlo era un artefacto de `sondeo.sh`, que buscaba `^Descripci.n:` y nunca casaba con el `ó` de dos bytes en UTF-8 (corregido 2026-12-29), pero muchas descripciones son la primera frase del cuerpo más que «qué resuelve la nota». Un grep sobre descripciones puede no casar aunque la nota exista — **no concluir ausencia sin bajar al cuerpo**.
+
+## Puntos ciegos de recuperación (medidos 2026-12-29)
+
+Tres cosas que el mapa **no** puede resolver y que hay que saber antes de concluir que algo no está:
+
+- **El vault no indexa evidencia.** Los seis índices buscan términos técnicos; el modo `atasco` recibe lo que devuelve el objetivo. Medido: `Access denied for user` → 0 notas · `NT_STATUS_LOGON_FAILURE` → 0 · `Invalid template` → 0 · `could not be resolved` → 0. Sí están `KDC_ERR` (4) e `Internal Server Error` (2). Con un string literal: `sondeo.sh -e` primero, y si da cero, descomponer en componente / mecanismo / clase de bug. Es el **candidato a nota** de una capa `## Señales` en las notas de detección y en los playbooks.
+- **Un puerto suelto es casi invisible.** `1521` solo aparece por concentración en cuerpo, en un fichero. `Pentesting/02 - Footprinting/` está por **nombre de servicio**, no por número, y no hay matriz global puerto → servicio → nota. Sondear siempre número **y** nombre.
+- **`Tipo/Playbook` cubre 37 de 173 sub-temas.** Sin playbook el procedimiento existe igual, repartido por las notas del sub-tema, y componerlo es trabajo de la skill — no un hueco de contenido. Los de más tráfico **ya lo tienen** desde el bloque C del 2026-12-29 (XSS, SQLi, File Upload, File Inclusion, Authentication, IDOR, SSRF, GraphQL, APIs, deserialización, race conditions, lógica de negocio, las cuatro fases de AD, pivoting y las dos escaladas de privilegios): el reparto exacto está en el § «Índice completo de los 37 playbooks» de este mismo fichero, y el backlog priorizado de lo que sigue faltando —con el criterio de qué merece playbook y qué es conceptual y no lo llevará nunca— en § «La cobertura de playbooks». <mark style="background: #FF5582A6;">Si este párrafo y ese índice vuelven a discrepar, manda el índice</mark>: es el que se mide contra disco.
+
+Y un matiz de nombre: lo que este mapa llama *«árbol de decisión de herramienta»* de pivoting (`08 - Pivoting y túneles/22`) vive dentro de `Red Team/Pentesting/08 - Pivoting y túneles/22 - Arsenal de herramientas de pivoting.md`; no es una nota aparte.

@@ -6,7 +6,7 @@ tags:
 Descripción: "Keycloak y los proveedores de identidad autogestionados: el objetivo de mayor valor del catálogo y por qué comprometerlo no se parece a nada anterior"
 Fecha de actualización: 2026-12-14
 Nota previa: "[[05 - Plataformas de datos e IA - Jupyter, Airflow y modelos autoalojados]]"
-Nota siguiente: "[[Endurecimiento de aplicaciones]]"
+Nota siguiente: "[[07 - Telemetría expuesta - Prometheus, exporters y pprof]]"
 Area: "[[Common Applications.base|Common Applications]]"
 ---
 

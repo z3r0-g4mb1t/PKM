@@ -6,9 +6,9 @@ tags:
   - File-Upload
   - Tipo/Arsenal
 Descripción: "Qué herramienta se usa en cada fase del upload y cuál está viva de verdad, con la fecha de último push en vez de un adjetivo"
-Fecha de actualización: 2026-12-15
+Fecha de actualización: 2026-12-29
 Nota previa: "[[14 - Prevención de File Upload Attacks]]"
-Nota siguiente:
+Nota siguiente: "[[16 - Playbook de File Upload]]"
 Area: "[[File Upload.base|File Upload]]"
 ---
 
@@ -131,3 +131,6 @@ Mapear superficie (Burp/Caido + JS: katana/gau/LinkFinder, presigned S3)
 > - [PayloadsAllTheThings — Upload Insecure Files](https://swisskyrepo.github.io/PayloadsAllTheThings/Upload%20Insecure%20Files/) · [HackTricks — File Upload](https://book.hacktricks.xyz/pentesting-web/file-upload)
 
 Con esto se cierra el sub-tema. El recorrido completo: [[00 - Introducción a los File Upload Attacks|qué es]] y la [[01 - Explotación básica - web shells y reverse shells|explotación básica]]; el bloque de bypass de filtros ([[02 - Bypass de validación en cliente|cliente]], [[03 - Bypass de blacklist de extensiones|blacklist]], [[04 - Bypass de whitelist y doble extensión|whitelist]], [[05 - Validación de tipo - Content-Type y magic bytes|tipo]]); los [[06 - Uploads limitados - SVG, polyglots y metadatos|uploads limitados]]; y las cinco superficies modernas — [[07 - Procesamiento server-side - ImageMagick, Ghostscript y Upload2Shell|procesamiento server-side]], [[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML|contenedores]], [[09 - Nombre de fichero y race conditions|nombre y carreras]], [[10 - El fichero servido - sniffing, Content-Disposition y Service Workers|el fichero servido]] y [[11 - Subida directa a almacenamiento - presigned, POST policy, SAS y tus|subida directa]]. Cierran la [[12 - Detección y metodología en entornos reales|metodología]], la [[13 - Telemetría y evasión - antivirus, EDR y disable_functions|telemetría y evasión]], la [[14 - Prevención de File Upload Attacks|prevención]] y este arsenal.
+
+> [!info]+ El procedimiento completo
+> El orden de uso y el criterio de elección: [[16 - Playbook de File Upload]].

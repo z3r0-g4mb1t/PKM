@@ -5,38 +5,6 @@ var view = require('@codemirror/view');
 var language = require('@codemirror/language');
 var state = require('@codemirror/state');
 
-/******************************************************************************
-Copyright (c) Microsoft Corporation.
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
-AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
-OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-PERFORMANCE OF THIS SOFTWARE.
-***************************************************************************** */
-/* global Reflect, Promise, SuppressedError, Symbol, Iterator */
-
-
-function __awaiter(thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-}
-
-typeof SuppressedError === "function" ? SuppressedError : function (error, suppressed, message) {
-    var e = new Error(message);
-    return e.name = "SuppressedError", e.error = error, e.suppressed = suppressed, e;
-};
-
 class MoveCursorToPreviousUnfoldedLine {
     constructor(root, getLineEnd) {
         this.root = root;
@@ -179,6 +147,16 @@ class MyEditor {
         }
         return res;
     }
+    isEventFromEditor(event) {
+        const content = this.view.contentDOM;
+        const target = event.target;
+        // Obsidian relays pop-out events through the main window, preserving the
+        // original target but not composedPath(). Avoid cross-window instanceof.
+        return (event.composedPath().includes(content) ||
+            (!!target &&
+                typeof target.nodeType === "number" &&
+                content.contains(target)));
+    }
     triggerOnKeyDown(e) {
         view.runScopeHandlers(this.view, e, "editor");
     }
@@ -255,30 +233,26 @@ class ArrowLeftAndCtrlArrowLeftBehaviourOverride {
             })), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(view.keymap.of([
-                {
-                    key: "ArrowLeft",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-                {
-                    win: "c-ArrowLeft",
-                    linux: "c-ArrowLeft",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ]));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(view.keymap.of([
+            {
+                key: "ArrowLeft",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+            {
+                win: "c-ArrowLeft",
+                linux: "c-ArrowLeft",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ]));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 function cmpPos(a, b) {
@@ -294,6 +268,10 @@ function isRangesIntersects(a, b) {
     return cmpPos(a[1], b[0]) >= 0 && cmpPos(a[0], b[1]) <= 0;
 }
 function recalculateNumericBullets(root) {
+    const mode = root.getOrderedListRenumbering();
+    if (mode === "disabled") {
+        return;
+    }
     const selections = root.getSelections();
     const positionsByLine = new Map();
     for (const { anchor, head } of selections) {
@@ -326,9 +304,12 @@ function recalculateNumericBullets(root) {
     }
     let line = root.getContentStart().line;
     function visit(parent) {
-        let index = 1;
+        let index = mode === "keep-first-number" ? parent.getOrderedStart() : 1;
         for (const child of parent.getChildren()) {
             if (/\d+\./.test(child.getBullet())) {
+                if (index === null) {
+                    index = parseInt(/\d+/.exec(child.getBullet())[0], 10);
+                }
                 renumber(child, `${index++}.`, line);
             }
             line += child.getLineCount();
@@ -356,6 +337,24 @@ class List {
     }
     getID() {
         return this.id;
+    }
+    getOrderedStart() {
+        if (this.orderedStart === undefined) {
+            const first = this.children.find((child) => /\d+\./.test(child.bullet));
+            this.orderedStart = first
+                ? parseInt(/\d+/.exec(first.bullet)[0], 10)
+                : null;
+        }
+        return this.orderedStart;
+    }
+    setOrderedStart(start) {
+        this.orderedStart = start;
+    }
+    preserveOrderedStart() {
+        // Reordering must not change a level's start before its first lazy read.
+        if (this.root.getOrderedListRenumbering() === "keep-first-number") {
+            this.getOrderedStart();
+        }
     }
     getNotesIndent() {
         return this.notesIndent;
@@ -516,6 +515,7 @@ class List {
         return this.parent;
     }
     addBeforeAll(list) {
+        this.preserveOrderedStart();
         this.children.unshift(list);
         list.parent = this;
     }
@@ -524,16 +524,19 @@ class List {
         list.parent = this;
     }
     removeChild(list) {
+        this.preserveOrderedStart();
         const i = this.children.indexOf(list);
         this.children.splice(i, 1);
         list.parent = null;
     }
     addBefore(before, list) {
+        this.preserveOrderedStart();
         const i = this.children.indexOf(before);
         this.children.splice(i, 0, list);
         list.parent = this;
     }
     addAfter(before, list) {
+        this.preserveOrderedStart();
         const i = this.children.indexOf(before);
         this.children.splice(i + 1, 0, list);
         list.parent = this;
@@ -569,6 +572,7 @@ class List {
         clone.id = this.id;
         clone.lines = this.lines.concat();
         clone.notesIndent = this.notesIndent;
+        clone.orderedStart = this.orderedStart;
         for (const child of this.children) {
             clone.addAfterAll(child.clone(newRoot));
         }
@@ -576,12 +580,19 @@ class List {
     }
 }
 class Root {
-    constructor(start, end, selections) {
+    constructor(start, end, selections, orderedListRenumbering = "start-from-1") {
         this.start = start;
         this.end = end;
+        this.orderedListRenumbering = orderedListRenumbering;
         this.rootList = new List(this, "", "", "", "", "", false);
         this.selections = [];
         this.replaceSelections(selections);
+    }
+    getOrderedListRenumbering() {
+        return this.orderedListRenumbering;
+    }
+    getOrderedStart() {
+        return this.rootList.getOrderedStart();
     }
     getRootList() {
         return this.rootList;
@@ -590,15 +601,15 @@ class Root {
         return [this.getContentStart(), this.getContentEnd()];
     }
     getContentStart() {
-        return Object.assign({}, this.start);
+        return { ...this.start };
     }
     getContentEnd() {
-        return Object.assign({}, this.end);
+        return { ...this.end };
     }
     getSelections() {
         return this.selections.map((s) => ({
-            anchor: Object.assign({}, s.anchor),
-            head: Object.assign({}, s.head),
+            anchor: { ...s.anchor },
+            head: { ...s.head },
         }));
     }
     hasSingleCursor() {
@@ -620,11 +631,14 @@ class Root {
         const to = selection.anchor.ch > selection.head.ch
             ? selection.anchor.ch
             : selection.head.ch;
-        return Object.assign(Object.assign({}, selection), { from,
-            to });
+        return {
+            ...selection,
+            from,
+            to,
+        };
     }
     getCursor() {
-        return Object.assign({}, this.selections[this.selections.length - 1].head);
+        return { ...this.selections[this.selections.length - 1].head };
     }
     replaceCursor(cursor) {
         this.selections = [{ anchor: cursor, head: cursor }];
@@ -696,7 +710,7 @@ class Root {
         return res.replace(/\n$/, "");
     }
     clone() {
-        const clone = new Root(Object.assign({}, this.start), Object.assign({}, this.end), this.getSelections());
+        const clone = new Root({ ...this.start }, { ...this.end }, this.getSelections(), this.orderedListRenumbering);
         clone.rootList = this.rootList.clone(clone);
         return clone;
     }
@@ -792,22 +806,18 @@ class BackspaceBehaviourOverride {
             return this.operationPerformer.perform((root) => new DeleteTillPreviousLineContentEnd(root), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(view.keymap.of([
-                {
-                    key: "Backspace",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ]));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(view.keymap.of([
+            {
+                key: "Backspace",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ]));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 const BETTER_LISTS_BODY_CLASS = "outliner-plugin-better-lists";
@@ -827,19 +837,15 @@ class BetterListsStyles {
             }
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
+    async load() {
+        this.updateBodyClass();
+        this.updateBodyClassInterval = window.setInterval(() => {
             this.updateBodyClass();
-            this.updateBodyClassInterval = window.setInterval(() => {
-                this.updateBodyClass();
-            }, 1000);
-        });
+        }, 1000);
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () {
-            window.clearInterval(this.updateBodyClassInterval);
-            document.body.classList.remove(BETTER_LISTS_BODY_CLASS);
-        });
+    async unload() {
+        window.clearInterval(this.updateBodyClassInterval);
+        document.body.classList.remove(BETTER_LISTS_BODY_CLASS);
     }
 }
 
@@ -917,23 +923,19 @@ class CtrlAAndCmdABehaviourOverride {
             return this.operationPerformer.perform((root) => new SelectAllContent(root), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(view.keymap.of([
-                {
-                    key: "c-a",
-                    mac: "m-a",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ]));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(view.keymap.of([
+            {
+                key: "c-a",
+                mac: "m-a",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ]));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 class DeleteTillNextLineContentStart {
@@ -987,22 +989,18 @@ class DeleteBehaviourOverride {
             return this.operationPerformer.perform((root) => new DeleteTillNextLineContentStart(root), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(view.keymap.of([
-                {
-                    key: "Delete",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ]));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(view.keymap.of([
+            {
+                key: "Delete",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ]));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 class MoveListToDifferentPosition {
@@ -1214,34 +1212,30 @@ class DragAndDrop {
             }
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension([
-                draggingLinesStateField,
-                droppingLinesStateField,
-            ]);
-            this.plugin.registerEvent(this.plugin.app.workspace.on("window-open", (workspaceWindow, window) => {
-                this.registerDocument(workspaceWindow.doc || window.document);
-            }));
-            this.plugin.registerEvent(this.plugin.app.workspace.on("window-close", (workspaceWindow, window) => {
-                this.unregisterDocument(workspaceWindow.doc || window.document);
-            }));
-            this.registerExistingDocuments();
-            this.enableFeatureToggle();
-        });
+    async load() {
+        this.plugin.registerEditorExtension([
+            draggingLinesStateField,
+            droppingLinesStateField,
+        ]);
+        this.plugin.registerEvent(this.plugin.app.workspace.on("window-open", (workspaceWindow, window) => {
+            this.registerDocument(workspaceWindow.doc || window.document);
+        }));
+        this.plugin.registerEvent(this.plugin.app.workspace.on("window-close", (workspaceWindow, window) => {
+            this.unregisterDocument(workspaceWindow.doc || window.document);
+        }));
+        this.registerExistingDocuments();
+        this.enableFeatureToggle();
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () {
-            try {
-                this.cancelDragging();
+    async unload() {
+        try {
+            this.cancelDragging();
+        }
+        finally {
+            for (const doc of Array.from(this.contextsByDocument.keys())) {
+                this.unregisterDocument(doc);
             }
-            finally {
-                for (const doc of Array.from(this.contextsByDocument.keys())) {
-                    this.unregisterDocument(doc);
-                }
-                this.disableFeatureToggle();
-            }
-        });
+            this.disableFeatureToggle();
+        }
     }
     enableFeatureToggle() {
         this.settings.onChange(this.handleSettingsChange);
@@ -1830,6 +1824,43 @@ class EditorSelectionsBehaviourOverride {
         this.settings = settings;
         this.parser = parser;
         this.operationPerformer = operationPerformer;
+        this.movePastFold = (view) => {
+            const { selection } = view.state;
+            if (view.composing ||
+                this.settings.keepCursorWithinContent === "never" ||
+                selection.ranges.length !== 1 ||
+                !selection.main.empty) {
+                return false;
+            }
+            const editor = getEditorFromState(view.state);
+            if (!editor) {
+                return false;
+            }
+            const root = this.parser.parse(editor);
+            const list = root === null || root === void 0 ? void 0 : root.getListUnderCursor();
+            if (!(list === null || list === void 0 ? void 0 : list.isFoldRoot())) {
+                return false;
+            }
+            // A wrapped folded line can make native Down stop at the hidden fold end.
+            // Leave movement within visible visual rows (and out of the fold) native.
+            const next = view.moveVertically(selection.main, true);
+            const nextLine = editor.offsetToPos(next.head).line;
+            const foldEndLine = list.getContentEndIncludingChildren().line;
+            if (nextLine <= root.getCursor().line || nextLine > foldEndLine) {
+                return false;
+            }
+            const afterFold = view.moveVertically(next, true);
+            if (editor.offsetToPos(afterFold.head).line <= foldEndLine) {
+                // There is no following visible row, for example at the document end.
+                return false;
+            }
+            view.dispatch({
+                selection: state.EditorSelection.create([afterFold]),
+                scrollIntoView: true,
+                userEvent: "select",
+            });
+            return true;
+        };
         this.handleSelectionsChanges = (editor) => {
             const root = this.parser.parse(editor);
             if (!root) {
@@ -1853,40 +1884,37 @@ class EditorSelectionsBehaviourOverride {
             this.operationPerformer.applyOperation(root, new KeepCursorWithinListContent(root), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(view.ViewPlugin.define((view) => {
-                const win = view.dom.win;
-                const pending = new Set();
-                return {
-                    update: (update) => {
-                        for (const tr of update.transactions) {
-                            if (!tr.selection ||
-                                (!this.settings.expandSelection &&
-                                    this.settings.keepCursorWithinContent === "never")) {
-                                continue;
-                            }
-                            const editor = getEditorFromState(tr.startState);
-                            const timeout = win.setTimeout(() => {
-                                pending.delete(timeout);
-                                this.handleSelectionsChanges(editor);
-                            }, 0);
-                            pending.add(timeout);
+    async load() {
+        this.plugin.registerEditorExtension(view.ViewPlugin.define((view) => {
+            const win = view.dom.win;
+            const pending = new Set();
+            return {
+                update: (update) => {
+                    for (const tr of update.transactions) {
+                        if (!tr.selection ||
+                            (!this.settings.expandSelection &&
+                                this.settings.keepCursorWithinContent === "never")) {
+                            continue;
                         }
-                    },
-                    destroy: () => {
-                        for (const timeout of pending) {
-                            win.clearTimeout(timeout);
-                        }
-                        pending.clear();
-                    },
-                };
-            }));
-        });
+                        const editor = getEditorFromState(tr.startState);
+                        const timeout = win.setTimeout(() => {
+                            pending.delete(timeout);
+                            this.handleSelectionsChanges(editor);
+                        }, 0);
+                        pending.add(timeout);
+                    }
+                },
+                destroy: () => {
+                    for (const timeout of pending) {
+                        win.clearTimeout(timeout);
+                    }
+                    pending.clear();
+                },
+            };
+        }));
+        this.plugin.registerEditorExtension(state.Prec.highest(view.keymap.of([{ key: "ArrowDown", run: this.movePastFold }])));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 const checkboxRe = `\\[[^\\[\\]]\\][ \t]`;
@@ -2031,6 +2059,18 @@ class CreateNewItem {
             }
         }
         list.replaceLines(oldLines);
+        if (/^\d+\./.test(newList.getBullet())) {
+            if (onChildLevel && !hasChildren) {
+                newList.replateBullet("1.");
+            }
+            else if (root.getOrderedListRenumbering() === "disabled") {
+                const prev = newList.getParent().getPrevSiblingOf(newList);
+                const prevNumber = prev && /^(\d+)\./.exec(prev.getBullet());
+                if (prevNumber) {
+                    newList.replateBullet(`${parseInt(prevNumber[1], 10) + 1}.`);
+                }
+            }
+        }
         // Extra spaces/tabs count as content characters: only offset zero keeps
         // typing above; an offset cursor stays at its original position below.
         const keepCursorOnOriginal = insertBefore && !atContentStart;
@@ -2181,32 +2221,36 @@ class EnterBehaviourOverride {
             }
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(state.Prec.highest(view.keymap.of([
-                {
-                    key: "Enter",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ])));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(state.Prec.highest(view.keymap.of([
+            {
+                key: "Enter",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ])));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
+const handledEvents = new WeakSet();
 function createEditorCallback(cb) {
     return (editor) => {
         const myEditor = new MyEditor(editor);
+        const event = window.event;
+        const fallbackEvent = (event === null || event === void 0 ? void 0 : event.type) === "keydown" &&
+            !handledEvents.has(event) &&
+            myEditor.isEventFromEditor(event)
+            ? event
+            : null;
+        // Consume before running the operation so nested commands cannot replay it.
+        if (fallbackEvent)
+            handledEvents.add(fallbackEvent);
         const shouldStopPropagation = cb(myEditor);
-        if (!shouldStopPropagation &&
-            window.event &&
-            window.event.type === "keydown") {
-            myEditor.triggerOnKeyDown(window.event);
+        if (!shouldStopPropagation && fallbackEvent) {
+            myEditor.triggerOnKeyDown(fallbackEvent);
         }
     };
 }
@@ -2222,37 +2266,33 @@ class ListsFoldingCommands {
             return this.setFold(editor, "unfold");
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.addCommand({
-                id: "fold",
-                icon: "chevrons-down-up",
-                name: "Fold the list",
-                editorCallback: createEditorCallback(this.fold),
-                hotkeys: [
-                    {
-                        modifiers: ["Mod"],
-                        key: "ArrowUp",
-                    },
-                ],
-            });
-            this.plugin.addCommand({
-                id: "unfold",
-                icon: "chevrons-up-down",
-                name: "Unfold the list",
-                editorCallback: createEditorCallback(this.unfold),
-                hotkeys: [
-                    {
-                        modifiers: ["Mod"],
-                        key: "ArrowDown",
-                    },
-                ],
-            });
+    async load() {
+        this.plugin.addCommand({
+            id: "fold",
+            icon: "chevrons-down-up",
+            name: "Fold the list",
+            editorCallback: createEditorCallback(this.fold),
+            hotkeys: [
+                {
+                    modifiers: ["Mod"],
+                    key: "ArrowUp",
+                },
+            ],
+        });
+        this.plugin.addCommand({
+            id: "unfold",
+            icon: "chevrons-up-down",
+            name: "Unfold the list",
+            editorCallback: createEditorCallback(this.unfold),
+            hotkeys: [
+                {
+                    modifiers: ["Mod"],
+                    key: "ArrowDown",
+                },
+            ],
         });
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
     setFold(editor, type) {
         if (!this.obsidianSettings.getFoldSettings().foldIndent) {
             new obsidian.Notice(`Unable to ${type} because folding is disabled. Please enable "Fold indent" in Obsidian settings.`, 5000);
@@ -2318,8 +2358,15 @@ class IndentList {
         if (indentChars === "") {
             indentChars = this.defaultIndentChars;
         }
+        const startsNewSublist = prev.isEmpty();
         parent.removeChild(list);
         prev.addAfterAll(list);
+        if (startsNewSublist &&
+            root.getOrderedListRenumbering() === "keep-first-number" &&
+            /^\d+\./.test(list.getBullet())) {
+            // Renumber below so the original marker width still maps the cursor.
+            prev.setOrderedStart(1);
+        }
         list.indentContent(indentPos, indentChars);
         const listStartLineAfter = root.getContentLinesRangeOf(list)[0];
         const lineDiff = listStartLineAfter - listStartLineBefore;
@@ -2470,51 +2517,45 @@ class ListsMovementCommands {
             return shouldStopPropagation;
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.addCommand({
-                id: "move-list-item-up",
-                icon: "arrow-up",
-                name: "Move list and sublists up",
-                editorCallback: createEditorCallback(this.moveListUp),
-                hotkeys: [
-                    {
-                        modifiers: ["Mod", "Shift"],
-                        key: "ArrowUp",
-                    },
-                ],
-            });
-            this.plugin.addCommand({
-                id: "move-list-item-down",
-                icon: "arrow-down",
-                name: "Move list and sublists down",
-                editorCallback: createEditorCallback(this.moveListDown),
-                hotkeys: [
-                    {
-                        modifiers: ["Mod", "Shift"],
-                        key: "ArrowDown",
-                    },
-                ],
-            });
-            this.plugin.addCommand({
-                id: "indent-list",
-                icon: "indent",
-                name: "Indent the list and sublists",
-                editorCallback: createEditorCallback(this.indentList),
-                hotkeys: [],
-            });
-            this.plugin.addCommand({
-                id: "outdent-list",
-                icon: "outdent",
-                name: "Outdent the list and sublists",
-                editorCallback: createEditorCallback(this.outdentList),
-                hotkeys: [],
-            });
+    async load() {
+        this.plugin.addCommand({
+            id: "move-list-item-up",
+            icon: "arrow-up",
+            name: "Move list and sublists up",
+            editorCallback: createEditorCallback(this.moveListUp),
+            hotkeys: [
+                {
+                    modifiers: ["Mod", "Shift"],
+                    key: "ArrowUp",
+                },
+            ],
+        });
+        this.plugin.addCommand({
+            id: "move-list-item-down",
+            icon: "arrow-down",
+            name: "Move list and sublists down",
+            editorCallback: createEditorCallback(this.moveListDown),
+            hotkeys: [
+                {
+                    modifiers: ["Mod", "Shift"],
+                    key: "ArrowDown",
+                },
+            ],
+        });
+        this.plugin.addCommand({
+            id: "indent-list",
+            icon: "indent",
+            name: "Indent the list and sublists",
+            editorCallback: createEditorCallback(this.indentList),
+        });
+        this.plugin.addCommand({
+            id: "outdent-list",
+            icon: "outdent",
+            name: "Outdent the list and sublists",
+            editorCallback: createEditorCallback(this.outdentList),
         });
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 class DeleteTillCurrentLineContentStart {
@@ -2560,22 +2601,18 @@ class MetaBackspaceBehaviourOverride {
             return this.operationPerformer.perform((root) => new DeleteTillCurrentLineContentStart(root), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(view.keymap.of([
-                {
-                    mac: "m-Backspace",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ]));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(view.keymap.of([
+            {
+                mac: "m-Backspace",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ]));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
@@ -2597,10 +2634,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                             "bullet-and-checkbox": "Stick cursor out of bullets and checkboxes",
                         })
                             .setValue(this.settings.keepCursorWithinContent)
-                            .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                            .onChange(async (value) => {
                             this.settings.keepCursorWithinContent = value;
-                            yield this.settings.save();
-                        }));
+                            await this.settings.save();
+                        });
                     });
                 },
             },
@@ -2611,10 +2648,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                     setting.addToggle((toggle) => {
                         toggle
                             .setValue(this.settings.overrideTabBehaviour)
-                            .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                            .onChange(async (value) => {
                             this.settings.overrideTabBehaviour = value;
-                            yield this.settings.save();
-                        }));
+                            await this.settings.save();
+                        });
                     });
                 },
             },
@@ -2625,11 +2662,11 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                     setting.addToggle((toggle) => {
                         toggle
                             .setValue(this.settings.overrideEnterBehaviour)
-                            .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                            .onChange(async (value) => {
                             this.settings.overrideEnterBehaviour = value;
-                            yield this.settings.save();
+                            await this.settings.save();
                             this.update(); // Refresh definitions and search indexing.
-                        }));
+                        });
                     });
                 },
             },
@@ -2643,10 +2680,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                     setting.addToggle((toggle) => {
                         toggle
                             .setValue(this.settings.enterOutdentsEmptyListItem)
-                            .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                            .onChange(async (value) => {
                             this.settings.enterOutdentsEmptyListItem = value;
-                            yield this.settings.save();
-                        }));
+                            await this.settings.save();
+                        });
                     });
                 },
             });
@@ -2658,10 +2695,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                 setting.addToggle((toggle) => {
                     toggle
                         .setValue(this.settings.overrideVimOBehaviour)
-                        .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                        .onChange(async (value) => {
                         this.settings.overrideVimOBehaviour = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
                 });
             },
         }, {
@@ -2671,10 +2708,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                 setting.addToggle((toggle) => {
                     toggle
                         .setValue(this.settings.overrideSelectAllBehaviour)
-                        .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                        .onChange(async (value) => {
                         this.settings.overrideSelectAllBehaviour = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
                 });
             },
         }, {
@@ -2684,10 +2721,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                 setting.addToggle((toggle) => {
                     toggle
                         .setValue(this.settings.expandSelection)
-                        .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                        .onChange(async (value) => {
                         this.settings.expandSelection = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
                 });
             },
         }, {
@@ -2697,10 +2734,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                 setting.addToggle((toggle) => {
                     toggle
                         .setValue(this.settings.betterListsStyles)
-                        .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                        .onChange(async (value) => {
                         this.settings.betterListsStyles = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
                 });
             },
         }, {
@@ -2709,10 +2746,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                 setting.addToggle((toggle) => {
                     toggle
                         .setValue(this.settings.verticalLines)
-                        .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                        .onChange(async (value) => {
                         this.settings.verticalLines = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
                 });
             },
         }, {
@@ -2726,10 +2763,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                         "toggle-folding": "Toggle Folding",
                     })
                         .setValue(this.settings.verticalLinesAction)
-                        .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                        .onChange(async (value) => {
                         this.settings.verticalLinesAction = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
                 });
             },
         }, {
@@ -2738,10 +2775,28 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
                 setting.addToggle((toggle) => {
                     toggle
                         .setValue(this.settings.dragAndDrop)
-                        .onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                        .onChange(async (value) => {
                         this.settings.dragAndDrop = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
+                });
+            },
+        }, {
+            name: "Ordered list renumbering",
+            desc: "Choose how Outliner renumbers ordered lists when items are added, moved or indented. This does not disable Obsidian’s own Smart lists behavior.",
+            render: (setting) => {
+                setting.addDropdown((dropdown) => {
+                    dropdown
+                        .addOptions({
+                        "start-from-1": "Always start from 1",
+                        "keep-first-number": "Start from the first item's number",
+                        disabled: "Don't renumber automatically",
+                    })
+                        .setValue(this.settings.orderedListRenumbering)
+                        .onChange(async (value) => {
+                        this.settings.orderedListRenumbering = value;
+                        await this.settings.save();
+                    });
                 });
             },
         }, {
@@ -2749,10 +2804,10 @@ class ObsidianOutlinerPluginSettingTab extends obsidian.PluginSettingTab {
             desc: "Open DevTools (Command+Option+I or Control+Shift+I) to copy the debug logs.",
             render: (setting) => {
                 setting.addToggle((toggle) => {
-                    toggle.setValue(this.settings.debug).onChange((value) => __awaiter(this, void 0, void 0, function* () {
+                    toggle.setValue(this.settings.debug).onChange(async (value) => {
                         this.settings.debug = value;
-                        yield this.settings.save();
-                    }));
+                        await this.settings.save();
+                    });
                 });
             },
         });
@@ -2764,14 +2819,10 @@ class SettingsTab {
         this.plugin = plugin;
         this.settings = settings;
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.addSettingTab(new ObsidianOutlinerPluginSettingTab(this.plugin.app, this.plugin, this.settings));
-        });
+    async load() {
+        this.plugin.addSettingTab(new ObsidianOutlinerPluginSettingTab(this.plugin.app, this.plugin, this.settings));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 class ShiftTabBehaviourOverride {
@@ -2787,22 +2838,18 @@ class ShiftTabBehaviourOverride {
             return this.operationPerformer.perform((root) => new OutdentList(root), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(state.Prec.highest(view.keymap.of([
-                {
-                    key: "s-Tab",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ])));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(state.Prec.highest(view.keymap.of([
+            {
+                key: "s-Tab",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ])));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 class SystemInfoModal extends obsidian.Modal {
@@ -2863,24 +2910,14 @@ class SystemInfo {
             modal.open();
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.addCommand({
-                id: "system-info",
-                name: "Show System Info",
-                callback: this.callback,
-                hotkeys: [
-                    {
-                        modifiers: ["Mod", "Shift", "Alt"],
-                        key: "I",
-                    },
-                ],
-            });
+    async load() {
+        this.plugin.addCommand({
+            id: "system-info",
+            name: "Show System Info",
+            callback: this.callback,
         });
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 class TabBehaviourOverride {
@@ -2897,22 +2934,18 @@ class TabBehaviourOverride {
             return this.operationPerformer.perform((root) => new IndentList(root, this.obsidianSettings.getDefaultIndentChars()), editor);
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.plugin.registerEditorExtension(state.Prec.highest(view.keymap.of([
-                {
-                    key: "Tab",
-                    run: createKeymapRunCallback({
-                        check: this.check,
-                        run: this.run,
-                    }),
-                },
-            ])));
-        });
+    async load() {
+        this.plugin.registerEditorExtension(state.Prec.highest(view.keymap.of([
+            {
+                key: "Tab",
+                run: createKeymapRunCallback({
+                    check: this.check,
+                    run: this.run,
+                }),
+            },
+        ])));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () { });
-    }
+    async unload() { }
 }
 
 const VERTICAL_LINES_BODY_CLASS = "outliner-plugin-vertical-lines";
@@ -3008,6 +3041,7 @@ class VerticalLinesPluginValue {
         return null;
     }
     getRenderedIndent(indent, rootIndent, renderedFrom, renderedTo) {
+        var _a;
         if (!indent.startsWith(rootIndent)) {
             return null;
         }
@@ -3035,7 +3069,14 @@ class VerticalLinesPluginValue {
                 const origin = this.view.coordsAtPos(originOffset, -1);
                 const edge = this.view.coordsAtPos(edgeOffset, -1);
                 if (origin && edge) {
-                    return edge.right - origin.left;
+                    // Obsidian can pad an indent unit beyond its last space. When the
+                    // indent ends with such a unit, measure the unit's box instead.
+                    const { node, offset } = this.view.domAtPos(edgeOffset, -1);
+                    const unit = (_a = node.parentElement) === null || _a === void 0 ? void 0 : _a.closest(".cm-indent");
+                    const right = unit && offset === node.textContent.length
+                        ? unit.getBoundingClientRect().right
+                        : edge.right;
+                    return right - origin.left;
                 }
             }
         }
@@ -3068,7 +3109,12 @@ class VerticalLinesPluginValue {
             return;
         }
         const coords = this.view.coordsAtPos(fromOffset, 1);
-        if (!coords && fromOffset >= visibleFrom) {
+        // A selected ancestor can be retained in a separate rendered range, with
+        // an unrendered gap before the viewport. Only reject missing coordinates
+        // inside a rendered range; ancestors in a gap can use visible children.
+        if (!coords &&
+            fromOffset >= visibleFrom &&
+            this.view.visibleRanges.some(({ from, to }) => fromOffset >= from && fromOffset <= to)) {
             return;
         }
         const context = parentCtx !== null && parentCtx !== void 0 ? parentCtx : { rootIndent: indent, rootLeft: coords === null || coords === void 0 ? void 0 : coords.left };
@@ -3229,20 +3275,16 @@ class VerticalLines {
             }
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
+    async load() {
+        this.updateBodyClass();
+        this.updateBodyClassInterval = window.setInterval(() => {
             this.updateBodyClass();
-            this.updateBodyClassInterval = window.setInterval(() => {
-                this.updateBodyClass();
-            }, 1000);
-            this.plugin.registerEditorExtension(view.ViewPlugin.define((view) => new VerticalLinesPluginValue(this.settings, this.obsidianSettings, this.parser, view)));
-        });
+        }, 1000);
+        this.plugin.registerEditorExtension(view.ViewPlugin.define((view) => new VerticalLinesPluginValue(this.settings, this.obsidianSettings, this.parser, view)));
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () {
-            window.clearInterval(this.updateBodyClassInterval);
-            document.body.classList.remove(VERTICAL_LINES_BODY_CLASS);
-        });
+    async unload() {
+        window.clearInterval(this.updateBodyClassInterval);
+        document.body.classList.remove(VERTICAL_LINES_BODY_CLASS);
     }
 }
 
@@ -3322,11 +3364,9 @@ class VimOBehaviourOverride {
             this.inited = true;
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.settings.onChange(this.handleSettingsChange);
-            this.handleSettingsChange();
-        });
+    async load() {
+        this.settings.onChange(this.handleSettingsChange);
+        this.handleSettingsChange();
     }
     moveCursorToLineEnd(editor) {
         const cursor = editor.getCursor();
@@ -3353,13 +3393,11 @@ class VimOBehaviourOverride {
             editor.setCursor({ line: cursor.line, ch: indent.length });
         }
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (!this.inited) {
-                return;
-            }
-            new obsidian.Notice(`To fully unload obsidian-outliner plugin, please restart the app`, 5000);
-        });
+    async unload() {
+        if (!this.inited) {
+            return;
+        }
+        new obsidian.Notice(`To fully unload obsidian-outliner plugin, please restart the app`, 5000);
     }
 }
 
@@ -3383,8 +3421,8 @@ class ChangesApplicator {
         const rootRange = prevRoot.getContentRange();
         const oldString = editor.getRange(rootRange[0], rootRange[1]);
         const newString = newRoot.print();
-        const changeFrom = Object.assign({}, rootRange[0]);
-        const changeTo = Object.assign({}, rootRange[1]);
+        const changeFrom = { ...rootRange[0] };
+        const changeTo = { ...rootRange[1] };
         let oldTmp = oldString;
         let newTmp = newString;
         while (true) {
@@ -3483,17 +3521,13 @@ class IMEDetector {
             this.composition = false;
         };
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            document.addEventListener("compositionstart", this.onCompositionStart);
-            document.addEventListener("compositionend", this.onCompositionEnd);
-        });
+    async load() {
+        document.addEventListener("compositionstart", this.onCompositionStart);
+        document.addEventListener("compositionend", this.onCompositionEnd);
     }
-    unload() {
-        return __awaiter(this, void 0, void 0, function* () {
-            document.removeEventListener("compositionend", this.onCompositionEnd);
-            document.removeEventListener("compositionstart", this.onCompositionStart);
-        });
+    async unload() {
+        document.removeEventListener("compositionend", this.onCompositionEnd);
+        document.removeEventListener("compositionstart", this.onCompositionStart);
     }
     isOpened() {
         return this.composition && obsidian.Platform.isDesktop;
@@ -3523,18 +3557,31 @@ class ObsidianSettings {
         this.app = app;
     }
     isLegacyEditorEnabled() {
-        const config = Object.assign({ legacyEditor: false }, getHiddenObsidianConfig(this.app));
+        const config = {
+            legacyEditor: false,
+            ...getHiddenObsidianConfig(this.app),
+        };
         return config.legacyEditor;
     }
     isDefaultThemeEnabled() {
-        const config = Object.assign({ cssTheme: "" }, getHiddenObsidianConfig(this.app));
+        const config = {
+            cssTheme: "",
+            ...getHiddenObsidianConfig(this.app),
+        };
         return config.cssTheme === "";
     }
     getTabsSettings() {
-        return Object.assign({ useTab: true, tabSize: 4 }, getHiddenObsidianConfig(this.app));
+        return {
+            useTab: true,
+            tabSize: 4,
+            ...getHiddenObsidianConfig(this.app),
+        };
     }
     getFoldSettings() {
-        return Object.assign({ foldIndent: true }, getHiddenObsidianConfig(this.app));
+        return {
+            foldIndent: true,
+            ...getHiddenObsidianConfig(this.app),
+        };
     }
     getDefaultIndentChars() {
         const { useTab, tabSize } = this.getTabsSettings();
@@ -3691,7 +3738,7 @@ class Parser {
         const root = new Root({ line: listStartLine, ch: 0 }, { line: listEndLine, ch: editor.getLine(listEndLine).length }, editor.listSelections().map((r) => ({
             anchor: { line: r.anchor.line, ch: r.anchor.ch },
             head: { line: r.head.line, ch: r.head.ch },
-        })));
+        })), this.settings.orderedListRenumbering);
         let currentParent = root.getRootList();
         let currentList = null;
         let currentIndent = rootIndent;
@@ -3835,6 +3882,7 @@ const DEFAULT_SETTINGS = {
     betterTab: true,
     selectAll: true,
     expandSelection: false,
+    orderedListRenumbering: "start-from-1",
     listLines: false,
     listLineAction: "toggle-folding",
     dnd: true,
@@ -3900,6 +3948,12 @@ class Settings {
     set betterListsStyles(value) {
         this.set("styleLists", value);
     }
+    get orderedListRenumbering() {
+        return this.values.orderedListRenumbering;
+    }
+    set orderedListRenumbering(value) {
+        this.set("orderedListRenumbering", value);
+    }
     get verticalLines() {
         return this.values.listLines;
     }
@@ -3941,18 +3995,14 @@ class Settings {
             this.set(k, v);
         }
     }
-    load() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.values = Object.assign({}, DEFAULT_SETTINGS, yield this.storage.loadData());
-        });
+    async load() {
+        this.values = Object.assign({}, DEFAULT_SETTINGS, await this.storage.loadData());
     }
-    save() {
-        return __awaiter(this, void 0, void 0, function* () {
-            yield this.storage.saveData(this.values);
-        });
+    async save() {
+        await this.storage.saveData(this.values);
     }
     getValues() {
-        return Object.assign({}, this.values);
+        return { ...this.values };
     }
     set(key, value) {
         this.values[key] = value;
@@ -3963,50 +4013,48 @@ class Settings {
 }
 
 class ObsidianOutlinerPlugin extends obsidian.Plugin {
-    onload() {
-        return __awaiter(this, void 0, void 0, function* () {
-            yield this.prepareSettings();
-            this.obsidianSettings = new ObsidianSettings(this.app);
-            this.logger = new Logger(this.settings);
-            this.parser = new Parser(this.logger, this.settings);
-            this.changesApplicator = new ChangesApplicator();
-            this.operationPerformer = new OperationPerformer(this.parser, this.changesApplicator);
-            this.imeDetector = new IMEDetector();
-            yield this.imeDetector.load();
-            this.features = [
-                // service features
-                // new ReleaseNotesAnnouncement(this, this.settings),
-                new SettingsTab(this, this.settings),
-                new SystemInfo(this, this.settings),
-                // general features
-                new ListsMovementCommands(this, this.obsidianSettings, this.operationPerformer),
-                new ListsFoldingCommands(this, this.obsidianSettings),
-                // features based on settings.keepCursorWithinContent
-                new EditorSelectionsBehaviourOverride(this, this.settings, this.parser, this.operationPerformer),
-                new ArrowLeftAndCtrlArrowLeftBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
-                new BackspaceBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
-                new MetaBackspaceBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
-                new DeleteBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
-                // features based on settings.overrideTabBehaviour
-                new TabBehaviourOverride(this, this.imeDetector, this.obsidianSettings, this.settings, this.operationPerformer),
-                new ShiftTabBehaviourOverride(this, this.imeDetector, this.settings, this.operationPerformer),
-                // features based on settings.overrideEnterBehaviour
-                new EnterBehaviourOverride(this, this.settings, this.imeDetector, this.obsidianSettings, this.parser, this.operationPerformer),
-                // features based on settings.overrideVimOBehaviour
-                new VimOBehaviourOverride(this, this.settings, this.obsidianSettings, this.parser, this.operationPerformer),
-                // features based on settings.overrideSelectAllBehaviour
-                new CtrlAAndCmdABehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
-                // features based on settings.betterListsStyles
-                new BetterListsStyles(this.settings, this.obsidianSettings),
-                // features based on settings.verticalLines
-                new VerticalLines(this, this.settings, this.obsidianSettings, this.parser),
-                // features based on settings.dragAndDrop
-                new DragAndDrop(this, this.settings, this.obsidianSettings, this.parser, this.operationPerformer),
-            ];
-            for (const feature of this.features) {
-                yield feature.load();
-            }
-        });
+    async onload() {
+        await this.prepareSettings();
+        this.obsidianSettings = new ObsidianSettings(this.app);
+        this.logger = new Logger(this.settings);
+        this.parser = new Parser(this.logger, this.settings);
+        this.changesApplicator = new ChangesApplicator();
+        this.operationPerformer = new OperationPerformer(this.parser, this.changesApplicator);
+        this.imeDetector = new IMEDetector();
+        await this.imeDetector.load();
+        this.features = [
+            // service features
+            // new ReleaseNotesAnnouncement(this, this.settings),
+            new SettingsTab(this, this.settings),
+            new SystemInfo(this, this.settings),
+            // general features
+            new ListsMovementCommands(this, this.obsidianSettings, this.operationPerformer),
+            new ListsFoldingCommands(this, this.obsidianSettings),
+            // features based on settings.keepCursorWithinContent
+            new EditorSelectionsBehaviourOverride(this, this.settings, this.parser, this.operationPerformer),
+            new ArrowLeftAndCtrlArrowLeftBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
+            new BackspaceBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
+            new MetaBackspaceBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
+            new DeleteBehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
+            // features based on settings.overrideTabBehaviour
+            new TabBehaviourOverride(this, this.imeDetector, this.obsidianSettings, this.settings, this.operationPerformer),
+            new ShiftTabBehaviourOverride(this, this.imeDetector, this.settings, this.operationPerformer),
+            // features based on settings.overrideEnterBehaviour
+            new EnterBehaviourOverride(this, this.settings, this.imeDetector, this.obsidianSettings, this.parser, this.operationPerformer),
+            // features based on settings.overrideVimOBehaviour
+            new VimOBehaviourOverride(this, this.settings, this.obsidianSettings, this.parser, this.operationPerformer),
+            // features based on settings.overrideSelectAllBehaviour
+            new CtrlAAndCmdABehaviourOverride(this, this.settings, this.imeDetector, this.operationPerformer),
+            // features based on settings.betterListsStyles
+            new BetterListsStyles(this.settings, this.obsidianSettings),
+            // features based on settings.verticalLines
+            new VerticalLines(this, this.settings, this.obsidianSettings, this.parser),
+            // features based on settings.dragAndDrop
+            new DragAndDrop(this, this.settings, this.obsidianSettings, this.parser, this.operationPerformer),
+        ];
+        for (const feature of this.features) {
+            await feature.load();
+        }
     }
     onunload() {
         var _a;
@@ -4023,11 +4071,9 @@ class ObsidianOutlinerPlugin extends obsidian.Plugin {
             });
         }
     }
-    prepareSettings() {
-        return __awaiter(this, void 0, void 0, function* () {
-            this.settings = new Settings(this);
-            yield this.settings.load();
-        });
+    async prepareSettings() {
+        this.settings = new Settings(this);
+        await this.settings.load();
     }
 }
 

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - XSS
 Descripción: "Enumerar APIs y hosts internos desde el navegador de la víctima, con CORS y sin él: oráculos a ciegas, timing y el límite que impone Local Network Access"
-Fecha de actualización: 2026-12-11
+Fecha de actualización: 2026-12-29
 Nota previa: "[[01 - Ataques desde la sesión de la víctima]]"
 Nota siguiente: "[[03 - Pivote a aplicaciones internas]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
@@ -37,6 +37,10 @@ Lo que dice la fuente primaria, y lo que importa operativamente:
 
 > [!warning]+ Qué significa esto para tu exploit
 > <mark style="background: #FF5582A6;">Contra un Chrome actual, asume que necesitas que la víctima conceda un permiso para alcanzar `192.168.x.x`, `10.x.x.x` o `127.0.0.1`</mark>. Eso mata el escaneo silencioso de la intranet, que era el ataque estrella de 2015. Lo que **sigue** funcionando sin prompt: un host interno con **DNS público pero firewall por IP** (el caso del lab y, sorprendentemente, mucha infraestructura corporativa real), porque no se cruza el límite público→privado que vigila LNA. Comprobar en qué caso estás es lo primero. Fuentes: [Chrome for Developers — Local Network Access](https://developer.chrome.com/blog/local-network-access) · [spec WICG](https://wicg.github.io/local-network-access/).
+
+
+> [!tip]+ Un objetivo que ya está escuchando en `localhost`
+> No hace falta una intranet para que esto rente: el puesto del propio desarrollador tiene servidores HTTP y WebSocket levantados por las extensiones del IDE, con bugs y sin validar `Origin`. Ahí el descubrimiento de puerto se hace con un `<img>` contra el favicon para sortear el *throttling* de WebSocket de Chrome. En [[08 - El puesto del desarrollador - servidores locales de las extensiones]].
 
 # Barrera 2: la SOP sigue ahí
 

@@ -3,8 +3,8 @@ tags:
   - Web/Red-Team
   - Common-Applications
 Descripción: "La cara defensiva: inventario, superficie expuesta y los controles que cierran clases enteras de vector en lugar de CVEs sueltas"
-Fecha de actualización: 2026-12-14
-Nota previa: "[[06 - Identidad federada - Keycloak y los IdP autoalojados]]"
+Fecha de actualización: 2026-12-29
+Nota previa: "[[07 - Telemetría expuesta - Prometheus, exporters y pprof]]"
 Nota siguiente: ""
 Area: "[[Common Applications.base|Common Applications]]"
 ---
@@ -25,6 +25,8 @@ Por orden de relación impacto/coste, que no es el orden en que suelen aplicarse
 <mark style="background: #FFB86CA6;">Es el control que resuelve la mayor parte de este tema de una vez</mark>. El panel de administración, el puerto de gestión y la API administrativa no tienen por qué ser alcanzables desde Internet ni desde la red de usuarios: lista blanca de IP, VPN o *bind* a `localhost` con acceso por túnel.
 
 Aplica a `/manager` de Tomcat, el 7001 de WebLogic, el 9990 de WildFly, el 8089 de Splunk, el `/admin/` de Keycloak, el 8080 de PRTG, los puertos 9000/9001 de MinIO, el 11434 de Ollama y el `management.server.port` de Spring Boot. La mayoría de las CVE críticas del tema pasan de "crítica" a "no explotable desde fuera" con este único cambio.
+
+Y aplica igual a la superficie de **telemetría**, que casi nunca entra en el inventario de "puertos de gestión" porque nadie la percibe como administración: los `9090`/`9100`/`9091`/`9093` de la pila de Prometheus, el `/pprof` de cualquier binario en Go y los endpoints `/metrics` de las propias aplicaciones. Ahí el control no es parchear —no hay CVE que esperar— sino exactamente este: que no sean alcanzables. El detalle, en [[07 - Telemetría expuesta - Prometheus, exporters y pprof]].
 
 ### 2. Encender la auditoría que ya existe
 

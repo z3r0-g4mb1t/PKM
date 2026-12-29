@@ -5,8 +5,8 @@ tags:
   - Linux
   - Pentesting/Post-Explotacion
 Descripción: "Con credenciales válidas, ejecutar en otros hosts por RDP, WinRM y MSSQL según la pertenencia a grupos — y los cuatro controles que hoy lo frenan"
-Fecha de actualización: 2026-12-26
-Nota previa: "[[44 - Persistencia por ADCS y detección]]"
+Fecha de actualización: 2026-12-29
+Nota previa: "[[44b - Playbook de ADCS]]"
 Nota siguiente: "[[46 - Movimiento lateral]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
@@ -69,3 +69,6 @@ Tener la arista en el grafo no significa que el acceso funcione. Cuatro controle
 
 > [!warning]+ Huella
 > El acceso legítimo también deja rastro: `4624` (logon tipo 10 por RDP, tipo 3 por WinRM), el log operacional de WinRM y, sobre todo, **activar `xp_cmdshell`** (deshabilitado por defecto desde SQL Server 2005) es un evento de alta fidelidad que audita cualquier SIEM. Usa cuentas ya validadas en el grafo y evita `xp_cmdshell` si hay otra vía. Ver [[66 - Detección y evasión en AD]].
+
+> [!info]+ El procedimiento completo
+> El procedimiento completo —elegir método por huella, diagnosticar el double hop y cosechar en cada salto— está en [[50b - Playbook de escalada y movimiento lateral]].

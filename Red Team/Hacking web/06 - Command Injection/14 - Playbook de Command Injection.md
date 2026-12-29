@@ -5,7 +5,7 @@ tags:
   - Command-Injection
   - Tipo/Playbook
 Descripción: "El procedimiento completo: confirmar sin ver la salida, escalar el filtro un carácter cada vez y decidir cuándo el sigilo pesa más que el payload"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[13 - Telemetría y caza en Linux]]"
 Nota siguiente: ""
 Area: "[[Command Injection.base|Command Injection]]"
@@ -47,6 +47,26 @@ flowchart TD
     Q --> S["5 · Reporte"]
     R --> S
 ```
+
+# Señales
+
+<mark style="background: #ADCCFFA6;">En su forma básica, detectar una command injection es indistinguible de explotarla</mark>: inyectas un operador y la salida cambia. En un objetivo real ése es el caso **menos** frecuente, y el trabajo está en leer lo que devuelve cuando no ves el output.
+
+| Lo que ves | Qué significa | A dónde va |
+| - | - | - |
+| La salida del comando aparece en la respuesta | confirmada, y además es *in-band* | directo a explotación |
+| `$(echo 1)` hace que la app se comporte como si hubieras enviado `1` | estás **sin comillas o entre dobles** | <mark style="background: #FFB86CA6;">ya tienes ejecución</mark> |
+| Una `"` sola provoca *unexpected EOF* o *unterminated quoted string* | contexto de **comillas dobles** | cierra con `"` para `;` y `\|`; `$()` y `` ` `` ya expanden |
+| Ningún metacarácter produce diferencia alguna | probablemente **no hay shell** (`execve` con array) | [[11 - Argument injection\|argument injection]], no más payloads |
+| El error sale **en el mismo flujo** donde antes salía el `ping` | filtro de la **aplicación** | atacas el filtro: codificación, operador alternativo |
+| El rechazo te lleva a **otra página** (bloque genérico, tu IP, un *request ID*) | <mark style="background: #FF5582A6;">hay un WAF delante</mark> | fingerprint del WAF primero; cada producto tiene bypass documentado |
+| El `nslookup` OOB llega y el `curl` no | inyección confirmada **y** filtrado de egreso | <mark style="background: #8000E1A6;">dos hallazgos en una petición</mark>: usa DNS como canal |
+| Ni DNS ni HTTP salen | o no hay inyección, o no hay egreso en absoluto | el control de abajo lo distingue |
+| `&&` y `\|\|` no encadenan en Windows | es `cmd.exe`, no PowerShell — esos operadores son **solo PS 7+** | usa `&` o `;` según la shell real |
+| El metacarácter desaparece sin error | lo está comiendo el transporte | URL-encode: `;`→`%3b` · `\n`→`%0a` · `&`→`%26` · `\|`→`%7c` · `$()`→`%24%28%29` |
+
+> [!danger]+ Sin control, no hay oráculo
+> <mark style="background: #FF5582A6;">Tres peticiones bien elegidas sustituyen cien payloads a ciegas</mark>, y no disparan el WAF: `$(echo 1)` → luego `"` sola → luego `'`. Resuelven el contexto de comillas antes de gastar un solo payload. Omitir el modelo de contextos es **la causa número uno** de concluir «no es vulnerable» cuando sí lo es. Y para el ciego: comprueba tu canal OOB con una petición que sabes que sale, o no distingues «sin inyección» de «sin egreso».
 
 # 1 · Confirmar, aunque no veas nada
 

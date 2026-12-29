@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - IA/LLM
 Descripción: "Todo lo anterior en esta carpeta produce predicciones erróneas"
-Fecha de actualización: 2026-12-28
+Fecha de actualización: 2026-12-29
 Nota previa: "[[10 - Evaluación del trojan]]"
 Nota siguiente: "[[12 - Esteganografía en tensores]]"
 Area: "[[Ataques a los datos.base|Ataques a los datos]]"
@@ -81,6 +81,49 @@ En orden, y todo es de análisis estático salvo el último punto:
 6. **¿Existe un endpoint que acepte modelos subidos por el usuario?** Es el escenario del lab, y es más común de lo que parece — plataformas de MLOps, servicios de inferencia gestionada, herramientas de comparación de modelos.
 
 El punto 6 convierte esto en una **RCE no autenticada**: si una aplicación acepta un fichero de modelo y lo carga, no hace falta comprometer nada más.
+
+# El mapa completo de formatos
+
+El [inventario de formatos de Snyk Labs](https://labs.snyk.io/resources/vulnerabilities-in-deep-learning-file-formats/) (Stephen Thoemmes, 27-nov-2024) es el punto de partida de esta sección. `pickle` es el caso célebre, pero no el único. La pregunta que hay que saber responder de memoria en un engagement es cuáles de los formatos que te vas a encontrar **ejecutan código al deserializar**:
+
+| Ejecuta código al cargar | No lo ejecuta |
+| - | - |
+| `pickle` (PyTorch, scikit-learn) · `dill` · `joblib` · TorchScript · <mark style="background: #FFB8EBA6;">Numpy</mark> · HDF5/`.h5` (Keras) · RDS (R) · serialización de Java · serialización de Julia (Flux.jl) · MOJO y POJO (H2O.ai) | SafeTensors · `json` · MsgPack (Flax) · SavedModel (TensorFlow) · TFLite (FlatBuffers) · Arrow (Spark) |
+
+El mecanismo compartido de la columna izquierda es el mismo: <mark style="background: #ADCCFFA6;">permiten incluir código arbitrario del lenguaje dentro de los datos serializados, y ese código se ejecuta durante la deserialización</mark>. Que `numpy` esté en esa lista sorprende a mucha gente, y es el motivo por el que un `.npy`/`.npz` de origen desconocido no es un fichero de datos inocuo.
+
+Y la estructura interna de los ficheros de PyTorch, que explica por qué un escáner tiene que desempaquetar antes de mirar:
+
+| Formato | Contenido del ZIP |
+| - | - |
+| PyTorch v1.3 | `data.pkl` (un pickle) |
+| TorchScript v1.3 | `data.pkl` + `constants.pkl` |
+| TorchScript v1.4 | los dos anteriores + `version` ≥ 2 (dos pickles y una carpeta) |
+
+> [!warning]+ Dos matices de la fuente, uno de ellos una contradicción interna
+> - <mark style="background: #FF5582A6;">La misma publicación marca **ONNX** como formato que *sí* puede ejecutar código en su tabla, y dos párrafos después afirma lo contrario</mark>: que ONNX y el `.pb` de TensorFlow *"are also among the file formats that are safer than pickles, because they do not serialize the weights in a format that can be exploited for arbitrary code execution"*. Las dos cosas no pueden ser ciertas. Trátalo como **no resuelto** y verifica contra la especificación de ONNX antes de afirmar nada en un informe.
+> - El matiz que sí se sostiene y que casi nadie aplica: un formato seguro sigue pudiendo **referenciar capas personalizadas**, *"the implementation of which could include arbitrary python code"*. Es decir: SafeTensors garantiza que los *pesos* no ejecutan nada, no que el modelo no ejecute nada. La arquitectura se define aparte, y ahí es donde hay que mirar ([[14 - trust_remote_code y la carga de modelos como ejecución|`trust_remote_code`]]).
+
+> [!info]+ El hueco: GGUF
+> La fuente **no cubre GGUF en absoluto**, y hoy es el formato dominante para LLM locales (`llama.cpp`, Ollama, LM Studio). Su ausencia de esa tabla no es un veredicto de seguridad: es una pregunta abierta. Lo que sí hay documentado son fallos de *parsing* en sus lectores —desbordamientos por campos de longitud sin validar—, que es una clase distinta de la ejecución por deserialización: no ejecuta tu código, pero puede corromper memoria en el proceso que lo lee.
+
+Sobre `fickling`, la herramienta de referencia, conviene conocer sus tres límites porque determinan qué puedes afirmar tras escanear:
+
+```shell-session
+$ fickling --trace modelo.pkl            # traza las opcodes
+$ fickling --check-safety modelo.pkl     # veredicto heurístico: LIKELY_UNSAFE / ...
+```
+
+```python
+import fickling
+fickling.is_likely_safe("modelo.pkl")    # comprueba sin cargar
+```
+
+1. **Es heurística, no prueba.** *"Passing this scan cannot guarantee the pickle's safety but can help identify uses of well-known vulnerabilities"*; y el consenso que recoge la propia fuente es que *"there is no 100% bullet-proof solution to verifying the safety of a pickle file without execution"*.
+2. **No ve dentro de los contenedores.** Con un `.pt`/`.pth`/TorchScript, *"fickling cannot be directly used to conduct a scan, though you may be able to unpack them and scan the included pickle files themselves"*. Para TorchScript v1.4 el soporte está marcado como **experimental**.
+3. **Se le escapan caminos conocidos.** La fuente cita `runpy._run_code` como ejemplo que *"was not caught in some library versions"*, y admite que no garantiza detección de *"more complex patterns (such as tensor steganography)"* ([[12 - Esteganografía en tensores]]).
+
+<mark style="background: #8000E1A6;">De ahí la recomendación operativa: un escaneo limpio no autoriza a cargar un modelo no confiable</mark>. Lo que autoriza a cargarlo es `weights_only=True` o un formato de la columna derecha; el escáner solo sirve para encontrar lo que ya es obviamente malo.
 
 # Alternativas seguras
 

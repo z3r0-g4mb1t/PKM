@@ -5,7 +5,7 @@ tags:
   - WebSockets
   - Tipo/Deteccion
 Descripción: "Clientes CLI, fingerprinting de la implementación del servidor y las defensas que de verdad cierran el canal WebSocket"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-29
 Nota previa: "[[06 - Frameworks sobre WebSocket - socket.io, SignalR y graphql-ws]]"
 Nota siguiente: ""
 Area: "[[WebSockets.base|WebSockets]]"
@@ -29,6 +29,15 @@ Hello EchoServer!
 Dos herramientas dedicadas generalizan ese trabajo manual:
 - <mark style="background: #ADCCFFA6;">**`wsrepl`**</mark> (Doyensec, 2023): un REPL interactivo en Python para WebSockets orientado a *pentesting* — interopera con los argumentos de `curl`, soporta plugins y automatiza el envío/recepción sin escribir un cliente a mano.
 - <mark style="background: #ADCCFFA6;">**`ws-harness`**</mark> (VDA-Labs): puente HTTP↔WebSocket con marcador `[FUZZ]` que expone un WebSocket como si fuera un endpoint HTTP — permite lanzar `sqlmap`/`ffuf`/Burp contra él **sin** reconstruir a mano el middleware Flask de la [[03 - Explotación de SQLi vía WebSockets|nota de SQLi vía WebSocket]].
+
+# SocketSleuth: el Intruder que a Burp le falta
+
+El hueco real de [[01 - Análisis de WebSockets en Burp|Burp]] con WebSockets no es ver los mensajes —eso lo hace— sino que <mark style="background: #FF5582A6;">**Intruder no puede apuntar a un mensaje de WebSocket**</mark>. Sin eso, enumerar métodos de una API JSON-RPC o fuzzear un campo obliga a repetir el mensaje a mano, uno por uno.
+
+`SocketSleuth` es la extensión que lo cubre, y existe porque la **Montoya API** (oct-2022) fue la primera en dar a las extensiones acceso a los WebSockets de Burp. Aporta cuatro pestañas —*Connection Manager*, *Match & Replace*, *AutoRepeater* e *Intruder*— y dos flujos que justifican instalarla: el **testeo de autorización** reenviando entre dos sesiones con privilegios distintos, y la **enumeración de métodos JSON-RPC** usando los códigos de error como oráculo.
+
+> [!important]+ Tratamiento completo en su propio set
+> <mark style="background: #FFB8EBA6;">No está en la BApp Store y el repositorio no publica *releases*</mark>, así que hay que compilarla con Maven. La instalación paso a paso, qué hace exactamente cada pestaña y los dos flujos de trabajo desarrollados están en [[00 - SocketSleuth - instalación, pestañas y flujo de trabajo]], dentro de [[SocketSleuth.base|su set de herramienta]].
 
 # Fingerprint y detección: STEWS, con una advertencia grande
 
@@ -95,6 +104,9 @@ Con esto cerramos el sub-tema. Los WebSockets comparten tesis con sus dos vecino
 ## Referencias
 
 - [websocat](https://github.com/vi/websocat) · [wscat](https://github.com/websockets/wscat) · [STEWS](https://github.com/PalindromeLabs/STEWS) · [wsrepl](https://github.com/doyensec/wsrepl) · ws-harness (VDA-Labs)
+- [SocketSleuth](https://github.com/snyk/socketsleuth) — repositorio oficial. **Verificado el 2026-12-29**: último commit 20-oct-2026, sin *releases* (hay que compilar con Maven), no está en la BApp Store, requiere Burp ≥ 2022.9.5
+- Snyk Labs — [SocketSleuth: Improving security testing for WebSocket applications](https://labs.snyk.io/resources/socketsleuth-improving-security-testing-for-websocket-applications/) (Elliot Ward, 6-sep-2023) — el anuncio con el desglose de las cuatro herramientas y el patrón de testeo de autorización con dos sockets
+- [JSON-RPC 2.0 — Error object](https://www.jsonrpc.org/specification#error_object) — los códigos que hacen de oráculo en la enumeración de métodos: `-32601` *Method not found* frente a `-32602` *Invalid params*. Verificado el 2026-12-29
 - PortSwigger — [WebSockets security](https://portswigger.net/web-security/websockets)
 - OWASP — [WebSocket security cheat sheet / testing](https://owasp.org/www-project-web-security-testing-guide/)
 - HTB Academy — *Modern Web Exploitation Techniques* (base, 2023)

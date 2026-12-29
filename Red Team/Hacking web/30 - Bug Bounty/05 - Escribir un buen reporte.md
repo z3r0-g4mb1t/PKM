@@ -4,7 +4,7 @@ tags:
   - Bug-Bounty
   - Pentesting/Reporting
 Descripción: "El reporte es el producto que cobras. Un hallazgo brillante mal documentado se paga tarde, poco o nada"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[04 - Mindset del cazador y encadenamiento de bugs]]"
 Nota siguiente: "[[06 - Ejemplos de reportes (XSS, CSRF, RCE)]]"
 Area: "[[Bug Bounty.base|Bug Bounty]]"
@@ -65,3 +65,5 @@ Sobre la **recompensa**: respeta la decisión del programa, pero no temas discut
 Referenciar un reporte divulgado del **mismo programa** con impacto similar refuerza tu caso; nunca lo compares con pagos de otras empresas (el bounty de A no justifica el de B).
 
 La teoría se ve mejor en la práctica: tres reportes reales anonimizados en [[06 - Ejemplos de reportes (XSS, CSRF, RCE)]].
+
+Y la decisión que va **antes** de escribir nada —qué variantes no llegan nunca a reporte, y qué cuesta en reputación mandarlas igual— en [[08 - Qué no reportar - falsos positivos, duplicados y N-A]]. Es la otra mitad del *report noise* del que habla este apartado: el triager se ahoga en reportes inválidos, y no mandarlos es lo que te distingue.

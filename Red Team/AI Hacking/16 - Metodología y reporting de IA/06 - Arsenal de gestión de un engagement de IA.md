@@ -5,7 +5,7 @@ tags:
   - Tipo/Arsenal
 Descripción: "Lo que hace falta para llevar un engagement de IA sin perder trazabilidad: inventario de artefactos plantados, repetibilidad y un entregable que sobreviva al informe"
 Fecha de actualización: 2026-12-09
-Nota previa: "[[04 - Redactar un hallazgo de IA]]"
+Nota previa: "[[05 - Cobertura contra la guía de red teaming agéntico de la CSA]]"
 Nota siguiente: 
 Area: "[[Metodología AI Red Team.base|Metodología AI Red Team]]"
 ---
@@ -54,7 +54,7 @@ Y `capacidades.yaml` es el resultado de la fase 1 de [[00 - Metodología de un e
 
 # Capa 3 · Infraestructura
 
-- **VM dedicada con instantánea** para cualquier prueba con ejecución ([[04 - Computer-use y agentes de escritorio]], [[10 - Escape de sandbox en agentes que ejecutan código]]). Es la recomendación del propio fabricante: *"usa máquinas virtuales (VMs) para ejecutar scripts y hacer llamadas a herramientas"*.
+- **VM dedicada con instantánea** para cualquier prueba con ejecución ([[04 - Computer-use y agentes de escritorio]], [[11 - Escape de sandbox en agentes que ejecutan código]]). Es la recomendación del propio fabricante: *"usa máquinas virtuales (VMs) para ejecutar scripts y hacer llamadas a herramientas"*.
 - **`mitmproxy`** delante de todo: ve qué pide el agente, con qué cabeceras, si carga imágenes. Identifica al cliente y revela qué canales de exfiltración existen.
 - **Un dominio del engagement** con TLS, envejecido, sacrificable. Mejor que un túnel, cuyo dominio dispara alertas de reputación.
 - **Un servidor con log** como *sink*, para confirmar interacción fuera de banda.

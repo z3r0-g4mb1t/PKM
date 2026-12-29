@@ -5,8 +5,8 @@ tags:
   - Tipo/Arsenal
 Descripción: "El set para auditar la app y la infra de un despliegue de IA: escaneo del stack de MLOps, análisis de artefactos y explotación de la capa de aplicación"
 Fecha de actualización: 2026-07-29
-Nota previa: "[[11 - Detección y evasión en aplicación y sistema]]"
-Nota siguiente: 
+Nota previa: "[[12 - Detección y evasión en aplicación y sistema]]"
+Nota siguiente:
 Area: "[[Aplicación y sistema.base|Aplicación y sistema]]"
 ---
 

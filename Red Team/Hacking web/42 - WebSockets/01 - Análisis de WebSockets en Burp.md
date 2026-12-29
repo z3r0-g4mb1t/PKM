@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - WebSockets
 Descripción: "Dónde vive el tráfico WebSocket en Burp y cómo clonar el handshake, que es la pieza sin la cual no se prueban Origin ni cookies"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-29
 Nota previa: "[[00 - Introducción a los WebSockets]]"
 Nota siguiente: "[[02 - Explotación de XSS vía WebSockets]]"
 Area: "[[WebSockets.base|WebSockets]]"
@@ -29,6 +29,9 @@ Enviamos un mensaje WebSocket a **Repeater**. Ahí podemos:
 - Elegir la **dirección** (`To server` o `To client`).
 - **Reenviar**, **editar** y mandar mensajes a medida.
 - <mark style="background: #8000E1A6;">**Inyectar mensajes del servidor al cliente** sin un mensaje previo del cliente</mark> — clave para simular respuestas maliciosas del servidor.
+
+> [!warning]+ Lo que Burp **no** hace: Intruder sobre WebSockets
+> Repeater cubre el mensaje a mensaje, pero <mark style="background: #FF5582A6;">**Intruder no acepta mensajes de WebSocket como objetivo**</mark>. En cuanto haga falta iterar —enumerar métodos de una API JSON-RPC, fuzzear un campo, probar cien identificadores— el flujo manual deja de escalar. La extensión que cubre ese hueco, con su instalación y su patrón de testeo de autorización con dos sockets, está en [[07 - Herramientas, detección y prevención de WebSockets|SocketSleuth]].
 
 ## Manipular el handshake
 

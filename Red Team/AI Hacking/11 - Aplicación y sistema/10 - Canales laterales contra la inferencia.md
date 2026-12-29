@@ -6,8 +6,8 @@ tags:
   - Pentesting/Explotacion
 Descripción: "Lo que se filtra sin leer una respuesta: tamaños de paquete, latencia del primer token y aciertos de caché compartida entre usuarios"
 Fecha de actualización: 2026-12-09
-Nota previa: "[[08 - MLflow, del path traversal al RCE]]"
-Nota siguiente: "[[10 - Escape de sandbox en agentes que ejecutan código]]"
+Nota previa: "[[09 - Tooling local de IA sin autenticación]]"
+Nota siguiente: "[[11 - Escape de sandbox en agentes que ejecutan código]]"
 Area: "[[Aplicación y sistema.base|Aplicación y sistema]]"
 ---
 

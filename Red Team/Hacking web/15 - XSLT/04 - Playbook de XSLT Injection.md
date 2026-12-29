@@ -5,7 +5,7 @@ tags:
   - Server-Side/XSLT
   - Tipo/Playbook
 Descripción: "El procedimiento de principio a fin: el procesador se identifica con system-property antes de cualquier payload, porque ninguno es portable"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[03 - Prevención y detección de XSLT]]"
 Nota siguiente: ""
 Area: "[[XSLT.base|XSLT]]"
@@ -65,6 +65,8 @@ El indicio más fiable en caja negra es funcional: si un valor que tú controlas
 | - | - |
 | `1.0` | <mark style="background: #FFB8EBA6;">Sin `unparsed-text()`</mark>; `document()` sí |
 | `2.0` / `3.0` | `unparsed-text()`, `doc()`, regex nativa |
+
+## Señales
 
 | `xsl:vendor` | Procesador | Vía principal |
 | - | - | - |

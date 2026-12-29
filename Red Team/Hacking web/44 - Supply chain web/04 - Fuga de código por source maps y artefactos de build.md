@@ -6,7 +6,7 @@ tags:
 Descripción: "sourcesContent contiene el código original en claro - cómo se localiza un mapa según ECMA-426, qué campos leer y qué otros artefactos de build se publican por error"
 Fecha de actualización: 2026-12-22
 Nota previa: "[[03 - Abuso de infraestructura - features documentadas como superficie]]"
-Nota siguiente:
+Nota siguiente: "[[05 - Patrones de ataque en GitHub Actions - pwn request, workflow_run y artefactos]]"
 Area: "[[Supply chain web.base|Supply chain web]]"
 ---
 

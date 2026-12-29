@@ -5,7 +5,7 @@ tags:
   - Server-Side/SSI
   - Tipo/Playbook
 Descripción: "El procedimiento de principio a fin: comprobar primero que el servidor interpreta SSI y en qué extensión, antes de gastar una sola directiva"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[02 - Prevención y detección de SSI]]"
 Nota siguiente: ""
 Area: "[[SSI.base|SSI]]"
@@ -39,6 +39,8 @@ flowchart TD
 ```
 
 # 1 · La pregunta previa: ¿se parsea esta página?
+
+## Señales
 
 | Indicio | Qué significa |
 | - | - |

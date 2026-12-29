@@ -3,10 +3,10 @@ tags:
   - IA/Red-Team
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
-Descripción: "Los ataques a la app y a la infra de un sistema de IA dejan la misma telemetría que un pentest tradicional, más señales específicas del stack de ML que casi nadie monitoriza"
+Descripción: Los ataques a la app y a la infra de un sistema de IA dejan la misma telemetría que un pentest tradicional, más señales específicas del stack de ML que casi nadie monitoriza
 Fecha de actualización: 2026-07-29
-Nota previa: "[[10 - Escape de sandbox en agentes que ejecutan código]]"
-Nota siguiente: "[[12 - Arsenal para ataques a aplicación y sistema]]"
+Nota previa: "[[11 - Escape de sandbox en agentes que ejecutan código]]"
+Nota siguiente: "[[13 - Arsenal para ataques a aplicación y sistema]]"
 Area: "[[Aplicación y sistema.base|Aplicación y sistema]]"
 ---
 

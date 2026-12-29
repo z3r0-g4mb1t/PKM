@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Authentication
 Descripción: "Cuando quien autentica y quien sirve no interpretan igual la petición: ruta sin normalizar, cabeceras de confianza falsificables y los CVE que lo demuestran"
-Fecha de actualización: 2026-12-24
+Fecha de actualización: 2026-12-29
 Nota previa: "[[10 - Ataques a tokens de sesión]]"
 Nota siguiente: "[[12 - Detección y telemetría en autenticación]]"
 Area: "[[Authentication.base|Authentication]]"
@@ -140,6 +140,10 @@ Lo específico de la autenticación es el **orden** y la lectura de los resultad
 4. **Fragmento y sufijo** (`%23`, comodines ensanchables) solo si sabes que hay un proxy con allow-list de rutas, porque fuera de ese escenario no aplican.
 
 La interpretación es lo que distingue este contexto del recon genérico: <mark style="background: #8000E1A6;">aquí el `200` no es "he alcanzado un recurso oculto", es "la autenticación de la aplicación no se aplica a esta petición"</mark>. Eso cambia tanto la severidad como lo que hay que comprobar después — si el bypass sirve para cualquier ruta protegida o solo para esa, y si el backend aplica alguna autorización propia tras el salto.
+
+
+> [!tip]+ La variante que no va por la ruta: hacer que el guardián deje de mirar
+> Todos los bypasses de arriba engañan al guardián sobre **qué** se está pidiendo. Hay una familia hermana que no toca la ruta: convence al proxy de que la conexión **ya no es HTTP**. Si consigues inyectar `Upgrade: websocket` y `Connection: Upgrade` en la *respuesta*, Envoy —y con él Istio— da el cambio de protocolo por bueno sin exigir el `101` que manda la RFC, deja de evaluar su `AuthorizationPolicy` y se limita a copiar bytes: <mark style="background: #FF5582A6;">a partir de ahí, cualquier petición que mandes por esa misma conexión TCP llega al backend sin autorizar</mark> (`CVE-2024-23326`). El desarrollo completo está en [[25 - De la cabecera al middleware - cache compartida y bypass de service mesh]].
 
 # Defensa
 

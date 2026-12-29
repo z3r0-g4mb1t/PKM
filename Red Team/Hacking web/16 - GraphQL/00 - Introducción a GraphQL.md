@@ -5,7 +5,7 @@ tags:
   - GraphQL
   - Tipo/Introduccion
 Descripción: "El modelo de ejecución de GraphQL —parseo, validación y resolución campo a campo— y por qué cada una de sus tres fases produce una clase de bug distinta"
-Fecha de actualización: 2026-12-23
+Fecha de actualización: 2026-12-29
 Nota previa: ""
 Nota siguiente: "[[01 - GraphQL sobre HTTP - transporte y oráculo de respuestas]]"
 Area: "[[GraphQL.base|GraphQL]]"
@@ -132,3 +132,6 @@ El recorrido empieza por el transporte, porque es lo que determina qué puedes m
 - Defaults de validación: [GraphQL Armor](https://escape.tech/graphql-armor/docs/getting-started) (`flattenFragments: false`)
 - PortSwigger — [GraphQL API vulnerabilities](https://portswigger.net/web-security/graphql)
 - HTB Academy — *Attacking GraphQL* (borrador de partida, 2024)
+
+> [!info]+ El procedimiento completo
+> El procedimiento de ataque, desde la introspección hasta el abuso de resolvers, está en [[14 - Playbook de GraphQL]].

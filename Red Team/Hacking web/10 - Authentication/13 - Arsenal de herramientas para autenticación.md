@@ -5,9 +5,9 @@ tags:
   - Authentication
   - Tipo/Arsenal
 Descripción: "El instrumental de autenticación con el cómo: comandos reales, los flags que cambian el resultado y qué mirar en la salida de cada herramienta"
-Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-29
 Nota previa: "[[12 - Detección y telemetría en autenticación]]"
-Nota siguiente:
+Nota siguiente: "[[14 - Playbook de autenticación]]"
 Area: "[[Authentication.base|Authentication]]"
 ---
 
@@ -242,3 +242,6 @@ Perímetro: nomore403 sobre cada endpoint que dé 401/403
 > - Flags y modos de `jwt_tool` leídos de `jwt_tool.py` en `master` (los textos de `-M` y `-X` son los del propio `argparse`).
 > - [Autorize](https://github.com/Quitten/Autorize) · [AuthMatrix](https://github.com/PortSwigger/auth-matrix) · [nomore403](https://github.com/devploit/nomore403) · [Evilginx](https://github.com/kgretzky/evilginx2) · [Arjun](https://github.com/s0md3v/Arjun) (el comportamiento de `--stable` y los tamaños de lote, leídos de `arjun/__main__.py`) · [Kerbrute](https://github.com/ropnop/kerbrute) (el mecanismo de `userenum` y el evento 4768, de su README) · [changeme](https://github.com/ztgrace/changeme) · [fireprox](https://github.com/ustayready/fireprox)
 > - [Burp Sequencer](https://portswigger.net/burp/documentation/desktop/tools/sequencer) · [Turbo Intruder](https://github.com/PortSwigger/turbo-intruder) · [CyberChef](https://github.com/gchq/CyberChef)
+
+> [!info]+ El procedimiento completo
+> El orden de uso y el criterio de elección: [[14 - Playbook de autenticación]].

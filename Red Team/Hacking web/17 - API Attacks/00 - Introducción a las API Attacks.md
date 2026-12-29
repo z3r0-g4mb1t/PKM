@@ -5,7 +5,7 @@ tags:
   - API
   - Tipo/Introduccion
 Descripción: "Por qué una API se rompe de forma distinta a una web, qué modelo de identidad trae cada estilo y por qué las tres vulnerabilidades de autorización dominan el catálogo"
-Fecha de actualización: 2026-12-23
+Fecha de actualización: 2026-12-29
 Nota previa: ""
 Nota siguiente: "[[01 - Broken Object Level Authorization (API1)]]"
 Area: "[[API Attacks.base|API Attacks]]"
@@ -106,3 +106,6 @@ Empezamos por la reina: [[01 - Broken Object Level Authorization (API1)|BOLA]].
 - OWASP — [WSTG — API Testing](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/)
 - Corey Ball — *Hacking APIs* (No Starch Press)
 - HTB Academy — *API Attacks* (borrador de partida, 2024)
+
+> [!info]+ El procedimiento completo
+> El procedimiento completo, con el orden de ataque y el criterio de abandono, está en [[17 - Playbook de pentesting de APIs]].

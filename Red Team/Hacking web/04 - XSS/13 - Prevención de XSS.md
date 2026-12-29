@@ -8,7 +8,7 @@ Descripción: "La jerarquía real de defensas contra XSS, ordenada por eficacia,
 Fecha de actualización: 2026-12-11
 Nota previa: "[[12 - Detección y telemetría de XSS]]"
 Area: "[[XSS.base|XSS]]"
-Nota siguiente:
+Nota siguiente: "[[14 - Playbook de XSS]]"
 ---
 Casi todo el material sobre prevención de XSS enumera medidas como si fueran equivalentes: validar, sanitizar, codificar, poner CSP, poner WAF. No lo son. <mark style="background: #ADCCFFA6;">Hay dos defensas que eliminan la clase de bug y cinco que reducen el daño cuando las dos primeras fallan</mark>, y confundir unas con otras es lo que produce aplicaciones con un WAF carísimo y un `innerHTML` sin sanear detrás.
 

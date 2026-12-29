@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Pentesting/Enumeracion
 Descripción: "Casi nunca se ataca el modelo: se ataca el software que lo rodea, un stack de MLOps joven, escrito para redes de confianza y con CVEs explotables sin autenticación"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2026-12-29
 Nota previa: "[[06 - Model deployment tampering]]"
 Nota siguiente: "[[08 - MLflow, del path traversal al RCE]]"
 Area: "[[Aplicación y sistema.base|Aplicación y sistema]]"
@@ -66,6 +66,47 @@ El servidor cae con un `panic: runtime error: slice bounds out of range [:19] wi
 | CVE-2025-1975 | DoS por validación de array ausente |
 
 <mark style="background: #FF5582A6;">Un `ollama` expuesto a una red no confiable es un hallazgo por sí mismo</mark>: no está pensado para servir de cara al exterior, no trae autenticación, y su historial de RCE lo convierte en objetivo prioritario. Se descubren por millares con `Shodan` buscando el puerto `11434`.
+
+# DJL (`CVE-2025-0851`): el traversal que solo funciona cruzando de sistema
+
+Fuente: [Path traversal en DJL](https://labs.snyk.io/resources/path-traversal-vulnerability-in-deep-java-library-djl-and-its-impact-on-java/) (Snyk Labs, 18-feb-2025). Deep Java Library desempaqueta archivos Tar y Zip —entre otras cosas, para cargar modelos— y validaba cada entrada en tres pasos: quitar el separador inicial, rechazar los nombres que contengan `..`, y resolver contra el destino. El fallo está en el primer paso: <mark style="background: #8000E1A6;">`removeLeadingFileSeparator` usa `File.separatorChar`, que depende del sistema operativo</mark>.
+
+> *"if a Zip archive is created on Linux using a `/` and used in a Windows environment that uses a `\`, the leading slash will not be removed."*
+
+Un archivo creado en Linux con la entrada `/Windows/System32/evil.lib` llega a un host Windows, no se le quita la barra, y resuelve a `C:\Windows\System32\evil.lib` ignorando el directorio de destino. No hace falta ningún `..`, que es justo lo que la validación buscaba.
+
+Afectadas las versiones **anteriores a 0.31.1**; corregido en **0.31.1** usando `normalize()` sobre el `Path`. La fuente no publica CVSS, y su mitigación provisional es la obvia: *"avoid using zip or tar files with unknown content"*.
+
+La lección se generaliza más allá de Java: **un saneado que depende de constantes del sistema operativo es un saneado que falla al cruzar de sistema**. Si auditas código de descompresión, la pregunta es dónde se creó el archivo, no solo dónde se abre.
+
+# El registro como componente del stack
+
+Todo lo anterior son bugs en componentes legítimos. Queda el caso en que el componente **es** el ataque, y en el ecosistema de IA tiene una variante propia: paquetes que se hacen pasar por clientes de un LLM popular.
+
+Según [Malware in LLM Python Package Supply Chains](https://labs.snyk.io/resources/malware-in-llm-python-package-supply-chains/) (Snyk Labs, 19-feb-2025), dos encontrados en PyPI, subidos por el mismo autor en noviembre de 2023 y con más de **1.700 descargas** acumuladas entre ambos antes de retirarse:
+
+| Paquete | Versión | Se hacía pasar por |
+| - | - | - |
+| `gptplus` | 2.2.0 | Cliente de ChatGPT |
+| `claudeai-eng` | 1.0.0 | Cliente de Claude |
+
+<mark style="background: #ADCCFFA6;">El detalle que explica cómo sobrevivieron más de un año: **funcionaban**</mark>. Hablaban con la interfaz web de ChatGPT a través de un proxy, usando cuentas gratuitas, así que quien los instalaba obtenía un envoltorio de API aparentemente operativo y no tenía motivo para mirar más.
+
+La cadena, en el `__init__.py` —es decir, **al importar**, sin llamar a ninguna función—:
+
+```text
+código base64 en __init__.py
+  → descarga JavaUpdater.jar desde github[.]com/imystorage/storage/raw/main/
+  → si no hay Java, se trae un JRE desde dropbox[.]com/.../jre-1.8.zip
+  → ejecuta el JAR: variante de JarkaStealer
+```
+
+`JarkaStealer` es *malware-as-a-service* distribuido por Telegram, y su botín es el de cualquier *stealer* genérico: <mark style="background: #FFB86CA6;">cookies, contraseñas guardadas y autorrelleno del navegador, capturas de pantalla, inventario de software, y tokens de sesión de Telegram, Discord, Steam y clientes de trampas de Minecraft</mark>, empaquetados y enviados a un C2 en la nube.
+
+Dos lecturas operativas, y la segunda es la que va al informe:
+
+- **El payload no es «de IA» en absoluto.** Es un *stealer* de catálogo. Lo específico del ecosistema es solo el **señuelo**: el nombre que la víctima busca. Quien audita el entorno de un equipo de datos debe mirar los paquetes con la misma lente que en cualquier otro ecosistema ([[01 - Dependency confusion y resolución de paquetes]]).
+- **Un año sin detección en un repositorio público.** La propia fuente lo plantea como el problema de fondo: *"The extended period of undetected operation (over a year) demonstrates the need for improved security scanning in public package repositories"*. <mark style="background: #FF5582A6;">Que un paquete lleve tiempo publicado y tenga descargas no es señal de confianza</mark> — es exactamente lo que estos dos tenían.
 
 # El patrón que unifica todo el stack
 

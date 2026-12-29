@@ -7,7 +7,7 @@ tags:
 Descripción: "Los compromisos que salen de misconfiguraciones repetidas: GPP, credenciales a la vista, gMSA, ADIDNS, WSUS sobre HTTP y RODC"
 Fecha de actualización: 2026-11-23
 Nota previa: "[[49 - Vulnerabilidades bleeding-edge]]"
-Nota siguiente: "[[51 - Abuso de GPO]]"
+Nota siguiente: "[[50b - Playbook de escalada y movimiento lateral]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 ---
 

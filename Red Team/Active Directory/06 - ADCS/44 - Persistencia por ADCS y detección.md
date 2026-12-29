@@ -8,7 +8,7 @@ tags:
 Descripción: "Persistencia por certificados: robo de certs (THEFT), golden certificate con la clave de la CA (DPERSIST), y qué telemetría deja todo el abuso de AD CS"
 Fecha de actualización: 2026-12-26
 Nota previa: "[[43 - Mapeo débil y ESCs modernos (ESC9-ESC17)]]"
-Nota siguiente: "[[45 - Acceso privilegiado]]"
+Nota siguiente: "[[44b - Playbook de ADCS]]"
 Area: "[[AD ADCS.base|ADCS]]"
 ---
 

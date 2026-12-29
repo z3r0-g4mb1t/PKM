@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Introduccion
 Descripción: "Una *race condition* ocurre cuando dos o más procesos compiten por completarse a partir de una condición inicial que deja de ser válida mientras se ejecutan"
-Fecha de actualización: 2026-07-27
+Fecha de actualización: 2026-12-29
 Nota previa: ""
 Nota siguiente: "[[01 - Explotación clásica de Race Conditions]]"
 Area: "[[Race Conditions.base|Race Conditions]]"
@@ -37,3 +37,6 @@ Dos disparadores clásicos:
 > "Repetir la misma acción en paralelo" o "procesamiento diferido / acción con límite" es la señal. Cuando la veas, la pregunta es: ¿el chequeo y la actualización son atómicos? Si hay una ventana, hay carrera.
 
 Los **casos reales** del libro (invitaciones, límites, pagos, verificación de email) en la [[01 - Explotación clásica de Race Conditions|nota siguiente]]; la **modernización** decisiva —el *single-packet attack* de PortSwigger (2023), que elimina el *jitter* de red y hace explotables ventanas de microsegundos— en [[02 - El single-packet attack (modernización 2023)]].
+
+> [!info]+ El procedimiento completo
+> El procedimiento operativo, con la ventana a buscar y cómo se demuestra, está en [[04 - Playbook de Race Conditions]].

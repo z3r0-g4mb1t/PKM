@@ -4,9 +4,9 @@ tags:
   - Pentesting/Explotacion
   - HTTP/CRLF
 Descripción: "Una sola cabecera controlada da XSS, envenenamiento de caché persistente, fijación de sesión y un logger de URLs que sobrevive al reinicio del navegador"
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-29
 Nota previa: "[[23 - Evasión de WAF y filtros en ataques HTTP]]"
-Nota siguiente: ""
+Nota siguiente: "[[25 - De la cabecera al middleware - cache compartida y bypass de service mesh]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
 
@@ -148,6 +148,8 @@ flowchart TD
 
 > [!danger]+ `No-Vary-Search` y NEL son persistentes
 > Las dos sobreviven al cierre del navegador. En un engagement con alcance limitado, envenenar la caché o instalar un colector NEL en el navegador de un usuario real **no se deshace solo**. Pruébalas contra tu propio navegador y documenta la limpieza (`max_age=0`, `Clear-Site-Data`), igual que con [[15 - Persistencia post-XSS con Service Workers|los Service Workers]].
+
+Todo lo anterior ocurre en el **navegador** de la víctima. La misma cabecera inyectada tiene una segunda familia de impactos sobre la **infraestructura** —forzar la caché compartida de un proxy inverso y tunelizar peticiones a través de la autorización de un *service mesh*—, que no depende del navegador del objetivo y suele triajarse más alto: [[25 - De la cabecera al middleware - cache compartida y bypass de service mesh]].
 
 ## Fuentes
 

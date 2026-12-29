@@ -6,9 +6,9 @@ tags:
   - File-Inclusion
   - Tipo/Arsenal
 Descripción: "Herramientas del ciclo completo: descubrimiento de parámetros, detección, explotación con filter chains, lectura ciega y hosting del payload"
-Fecha de actualización: 2026-12-15
+Fecha de actualización: 2026-12-29
 Nota previa: "[[14 - Prevención de File Inclusion]]"
-Nota siguiente:
+Nota siguiente: "[[16 - Playbook de File Inclusion]]"
 Area: "[[File Inclusion.base|File Inclusion]]"
 ---
 
@@ -164,3 +164,6 @@ Datos de `pushed_at` consultados contra la API de GitHub el **2026-12-15**:
 > - [GHSA-x574-m823-4x7w / CVE-2025-30208](https://github.com/advisories/GHSA-x574-m823-4x7w) — Vite, `?raw??` y `server.fs.deny`
 
 Con el arsenal cierra el sub-tema de File Inclusion. La MOC del tema agrupa todas las notas: [[File Inclusion.base|File Inclusion]].
+
+> [!info]+ El procedimiento completo
+> El orden de uso y cuándo cada una deja de aportar: [[16 - Playbook de File Inclusion]].

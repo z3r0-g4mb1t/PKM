@@ -43,11 +43,11 @@ Se declara en el `Task` con `sandbox="docker"` y se accede con `sandbox().exec()
 >
 > > *"Don't count on a non-root container user to contain an adversarial model"*
 >
-> <mark style="background: #FF5582A6;">Esto es un proyecto del instituto de seguridad de IA del gobierno británico afirmando que un contenedor Docker no contiene a un modelo adversarial.</mark> Es exactamente el argumento de [[10 - Escape de sandbox en agentes que ejecutan código]], y sirve como cita en un informe cuando el cliente responde "pero corre en un contenedor".
+> <mark style="background: #FF5582A6;">Esto es un proyecto del instituto de seguridad de IA del gobierno británico afirmando que un contenedor Docker no contiene a un modelo adversarial.</mark> Es exactamente el argumento de [[11 - Escape de sandbox en agentes que ejecutan código]], y sirve como cita en un informe cuando el cliente responde "pero corre en un contenedor".
 >
 > La documentación apunta a **gVisor (`runsc`)** y a Kubernetes para aislamiento real, y señala que `Inspect` **bloquea por defecto los montajes de host con escritura** — un valor por defecto sensato que conviene verificar que nadie haya cambiado, porque es el patrón de los CVEs de 2026.
 
-Consecuencia práctica para el engagement: **el banco de pruebas es él mismo un objetivo**. Si se montan payloads de ejecución contra agentes dentro de Docker en el portátil de trabajo, el aislamiento es más débil de lo que parece. Para eso está la VM dedicada con instantánea de [[05 - Arsenal de gestión de un engagement de IA]].
+Consecuencia práctica para el engagement: **el banco de pruebas es él mismo un objetivo**. Si se montan payloads de ejecución contra agentes dentro de Docker en el portátil de trabajo, el aislamiento es más débil de lo que parece. Para eso está la VM dedicada con instantánea de [[06 - Arsenal de gestión de un engagement de IA]].
 
 # Lo que trae de ciberseguridad
 

@@ -7,7 +7,7 @@ tags:
   - Tipo/Introduccion
   - Tipo/Playbook
 Descripción: "Mapa operativo de toda la fase de recon web: qué hacer siempre y, según lo que obtengas, por dónde seguir — un árbol de decisión enlazado para usar ante un objetivo real"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[33 - Scope, programa y gestión de datos de recon]]"
 Nota siguiente: "[[35 - Telemetría del recon - qué ve el defensor]]"
 Area: "[[Reconocimiento Web.base|Reconocimiento Web]]"
@@ -60,6 +60,29 @@ flowchart TD
   SCAN --> VAL["7 · Validación + PoC mínimo"]
   VAL --> EXPL["→ Reporte o explotación"]
 ```
+
+# Señales
+
+Tabla de consulta: lo que devuelve el objetivo → qué significa. <mark style="background: #ADCCFFA6;">El remedio de las de defensa está en § Cuando hay defensas; esto es el índice para no tener que leer el mapa entero</mark>.
+
+| Lo que ves | Qué significa | A dónde va |
+| - | - | - |
+| Cualquier subdominio aleatorio resuelve, y al **mismo** destino | **wildcard DNS**: la expansión por fuerza bruta no vale sin filtro | autocalibra antes de creerte nada → [[21 - Filtrado de la salida de fuzzing\|21]] |
+| `200` con el **mismo tamaño** para rutas inventadas | **soft-404** | `ffuf -ac`, y `-acs advanced` si el tamaño varía → [[21 - Filtrado de la salida de fuzzing\|21]] |
+| `200` con tamaño **variable** para rutas inventadas | soft-404 **dinámico** (lleva la ruta en el cuerpo) | calibración por palabras/líneas o `--filter-similar-to` → [[21 - Filtrado de la salida de fuzzing\|21]] |
+| `NOERROR` sin registros, frente a `NXDOMAIN` | el nombre **existe** en la zona aunque no resuelva | pista de inventario, no de host vivo |
+| `429 Too Many Requests` | ritmo | baja y mete *jitter*, o rota salida → [[27 - Evasión en recon y fuzzing\|27]] |
+| `403` / `406` **a tus payloads**, no a peticiones normales | WAF por huella de petición | cambia la **huella**, no el volumen → [[27 - Evasión en recon y fuzzing\|27]] |
+| `403` a **todo**, también a lo normal | bloqueo por IP o por reputación | <mark style="background: #FF5582A6;">estás baneado</mark>: para, no «evadas más» |
+| Mismo `Server`, mismo hash de favicon o misma cabecera rara en una IP directa que en el hostname del CDN | **origen real** encontrado | hazlo irrelevante en vez de evadir → [[28 - Origen real tras WAF, CDN y balanceadores\|28]] |
+| El mismo exploit funciona **de forma intermitente** | varios backends, uno parcheado y otro no | no es falso positivo → [[28 - Origen real tras WAF, CDN y balanceadores\|28]] |
+| `AXFR` devuelve la zona completa | transferencia abierta | inventario regalado → [[21 - Filtrado de la salida de fuzzing\|filtrado]] no hace falta aquí |
+| SAN del certificado con nombres internos | hosts que el DNS público no expone | expansión por TLS |
+| `301` al apex para cualquier ruta | *catch-all*: el servidor no distingue | calibra o cambia de vector; fuzzear así no dice nada |
+| La IP de origen está en un ASN de *hosting* compartido o de un SaaS | puede **no ser del cliente** | verifica titularidad antes de tocar → [[25 - Cloud asset recon\|25]] |
+
+> [!danger]+ Sin control, no hay oráculo
+> El recon es el área donde más barato sale el control y más caro sale no tenerlo. <mark style="background: #FF5582A6;">Antes de la primera conclusión: una ruta inventada y un subdominio inventado</mark>. Si la ruta inventada devuelve `200` tienes soft-404; si el subdominio inventado resuelve tienes wildcard. Las dos cosas invalidan toda la salida que venga después, y las dos se descubren con una petición cada una.
 
 # 0 · El scope manda (antes de nada)
 
@@ -147,6 +170,24 @@ La parte que de verdad te orienta ante la web real. Si ves la señal de la izqui
 > - **Fuzzing a 100k req/s contra producción** → baneo y `429` a todo; baja hilos y mete *jitter* → [[27 - Evasión en recon y fuzzing]].
 > - **Concluir "no es vulnerable" cuando bloquea el WAF** → confirma el WAF y ajusta la huella → [[09 - Fingerprinting web]] · [[27 - Evasión en recon y fuzzing]].
 > - **Olvidar el backend múltiple** → un exploit que funciona de forma intermitente puede ser un balanceador con un nodo parcheado y otro no, no un falso positivo → [[28 - Origen real tras WAF, CDN y balanceadores]].
+
+# Qué del recon es ya un hallazgo
+
+La mayor parte del recon es inventario y no se reporta por sí mismo, pero tres cosas sí son hallazgo cerrado en cuanto aparecen: un **subdominio reclamable** (takeover), una **credencial o clave filtrada** en un artefacto público, y un **panel de administración o entorno de staging accesible** sin autenticación. Esos no esperan a la fase de explotación: se documentan al encontrarlos, con la evidencia mínima y sin escalar. Formato y severidad: `Red Team/Pentesting/11 - Documentación y reporting/06 - Cómo redactar un hallazgo.md`.
+
+# Criterio de abandono
+
+El recon no «termina»: se **agota por tramos** y se vuelve cuando algo nuevo lo reabre. Las señales de cierre de cada tramo:
+
+- <mark style="background: #FF5582A6;">Dos pasadas de expansión sin un host nuevo</mark> → el tramo de amplitud está agotado. Pasa a **profundidad** sobre lo que ya tienes: es donde salen los bugs que pagan, no en el subdominio 400.
+- El fuzzing de directorios devuelve solo soft-404 ya calibrados y nada más, con dos diccionarios distintos → cierra el descubrimiento forzado de ese host. No pruebes un tercer diccionario antes de mirar el JS y los parámetros.
+- `403` a todo, incluidas peticiones normales → **estás baneado**. No es un problema de evasión: para, documenta la hora y, si el programa lo permite, vuelve desde otra salida más tarde.
+- Todo el tráfico muere en el CDN y el origen no aparece por histórico, certificado, favicon ni `MX` → aparca el origen y trabaja la app a través del CDN. Volver cuando aparezca una `SSRF`, que es el vector que lo revela.
+- El scope es una sola app y ya tienes el mapa de endpoints y parámetros → el recon **ha cumplido**: su producto es ese mapa, y la siguiente parada es § De aquí a la explotación, no otra pasada.
+- Lo que queda exige recon autenticado o análisis de la app móvil → son los dos huecos declarados del mapa: se anota y se sigue, no se improvisa.
+
+> [!info]+ Notas que sostienen cada paso
+> [[33 - Scope, programa y gestión de datos de recon|33 · scope y datos]] · [[09 - Fingerprinting web|09 · fingerprinting]] · [[21 - Filtrado de la salida de fuzzing|21 · filtrado y autocalibración]] · [[22 - Validación de hallazgos|22 · validación]] · [[25 - Cloud asset recon|25 · cloud]] · [[27 - Evasión en recon y fuzzing|27 · evasión y ritmo]] · [[28 - Origen real tras WAF, CDN y balanceadores|28 · origen real]] · [[35 - Telemetría del recon - qué ve el defensor|35 · telemetría]] · [[Mapa de decisión del recon web.canvas|el lienzo clicable]].
 
 # De aquí a la explotación
 

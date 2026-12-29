@@ -4,7 +4,7 @@ tags:
   - Windows
   - Tipo/Introduccion
 Descripción: "Qué es la delegación de Kerberos, por qué existe, los tres tipos (unconstrained, constrained, RBCD) y las extensiones S4U2Self/S4U2Proxy que todas abusan"
-Fecha de actualización: 2026-12-28
+Fecha de actualización: 2026-12-29
 Nota previa: "[[33 - DCSync]]"
 Nota siguiente: "[[35 - Delegación sin restricciones (unconstrained)]]"
 Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
@@ -82,3 +82,6 @@ Y `BloodHound` dibuja las aristas <mark style="background: #FF5582A6;">`AllowedT
 
 > [!example]+ Proyecto del catálogo
 > El [[28 - Cartógrafo de abuso de delegación Kerberos]] enumera las tres variantes a la vez y traza las cadenas de abuso completas, coerción incluida, que BloodHound modela mal.
+
+> [!info]+ El procedimiento completo
+> Cómo se decide qué variante tienes delante y qué hacer con cada una: [[38b - Playbook de abuso de ACLs y delegación]].

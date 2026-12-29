@@ -6,7 +6,7 @@ tags:
   - Tipo/Introduccion
 Descripción: "Las entidades externas del DTD convierten un parser XML en un lector de ficheros y un cliente HTTP, y en 2026 el problema es de configuración del parser"
 Fecha de actualización: 2026-12-11
-Nota previa: "[[13 - Herramientas para IDOR]]"
+Nota previa: "[[13b - Playbook de IDOR]]"
 Nota siguiente: "[[15 - Divulgación de archivos locales]]"
 Area: "[[XXE.base|XXE]]"
 ---

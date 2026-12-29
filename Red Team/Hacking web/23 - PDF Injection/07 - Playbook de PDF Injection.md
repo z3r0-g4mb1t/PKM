@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Playbook
 Descripción: "El procedimiento completo: fingerprint antes que payload, SSRF ciega como primera confirmación y la rama propia de cada motor"
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-29
 Nota previa: "[[06 - Detección y telemetría de PDF Injection]]"
 Nota siguiente: ""
 Area: "[[PDF Injection.base|PDF Injection]]"
@@ -38,6 +38,29 @@ flowchart TD
     H1 --> R
     I2 --> R
 ```
+
+# Señales
+
+Lo que devuelve el PDF —o lo que no devuelve— traducido. <mark style="background: #ADCCFFA6;">Aquí la señal casi nunca está en la respuesta HTTP: está en el fichero, en una petición OOB o en un adjunto</mark>.
+
+| Lo que ves | Qué significa | A dónde va |
+| - | - | - |
+| Sale `<b>negrita</b>` **literal** en el PDF | <mark style="background: #FF5582A6;">no hay inyección</mark>, o se escapa a entidades | queda la clase B: inyección en el formato PDF, no en el HTML |
+| Sale en **negrita** | HTML injection confirmada | sigue al escalón 2, no saltes a JS |
+| Llega la petición a tu Collaborator | <mark style="background: #FFB86CA6;">SSRF confirmada</mark>: ya es reportable aunque no haya nada más | es el escalón que **no se salta** |
+| Aparece la `x` del `document.write` | el motor **es un navegador** | rama 4a, techo máximo |
+| Negrita sí, `<script>` no | renderizador propio (WeasyPrint, mPDF, TCPDF, Dompdf) | rama 4b: vector específico del motor |
+| `document.write(window.location)` imprime `file:///.../tmp_wkhtmlto_pdf_XXXX.html` | tres cosas a la vez: el JS corre **en el servidor**, la ruta de trabajo del generador, y el motor exacto por el nombre del temporal | <mark style="background: #8000E1A6;">es el punto de partida del LFI</mark> |
+| `exiftool` da `Creator: wkhtmltopdf` / `Producer: Qt` / `Skia/PDF` | motor de navegador | rama 4a |
+| `exiftool` da `dompdf` · `ReportLab` · `WeasyPrint` · `mPDF` · `TCPDF` | renderizador propio, **sin JavaScript** | rama 4b, y el CVE del motor |
+| `exiftool` no da nada reconocible | deduce por el `User-Agent` de la SSRF, por `qpdf` o por el soporte de `@page` | paso 1 igualmente |
+| `CreateDate` muy posterior a tu petición | el PDF se genera **en diferido** | explica por qué «no funciona» lo que sí funcionó: miras el sitio equivocado |
+| No ves nada al instante | *worker* asíncrono, o el PDF llega por correo | <mark style="background: #FFB8EBA6;">el fallo no es el payload</mark>: espera y busca el canal de entrega |
+| `pdfdetach -list` lista un fichero embebido | el LFI **funcionó** | va en el checklist fijo: si no lo corres, das por fallido un LFI que entró |
+| El contenido extraído sale corrupto | el PDF corrompe binario | codifica con `btoa()` y trocea |
+
+> [!danger]+ Sin control, no hay oráculo
+> Dos controles baratos antes de concluir nada. **Uno**: mete `<b>negrita</b>` y un texto plano de control en el mismo campo — si ninguno de los dos aparece, el campo no llega al PDF y no estás probando lo que crees. **Dos**: <mark style="background: #FF5582A6;">confirma siempre el vector, no lo deduzcas de la versión</mark>. Reportar un CVE por número de versión sin PoC es la forma más rápida de que te lo cierren como no reproducible.
 
 # 1 · Fingerprint, antes de nada
 

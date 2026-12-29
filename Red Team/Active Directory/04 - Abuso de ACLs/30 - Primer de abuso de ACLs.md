@@ -4,8 +4,8 @@ tags:
   - Windows
   - Pentesting/Post-Explotacion
 Descripción: "El modelo de permisos del directorio: qué describe una ACL sobre cada objeto de AD y por qué una ACE mal puesta es una ruta de escalada sin exploit"
-Fecha de actualización: 2026-12-26
-Nota previa: "[[29 - AS-REP Roasting]]"
+Fecha de actualización: 2026-12-29
+Nota previa: "[[29b - Playbook de ataques de credenciales]]"
 Nota siguiente: "[[31 - Enumeración de ACLs]]"
 Area: "[[AD Abuso de ACLs.base|Abuso de ACLs]]"
 ---
@@ -85,3 +85,6 @@ El peligro no es un ACE suelto, sino <mark style="background: #8000E1A6;">encade
 
 > [!info]+ Fuentes
 > Modelo de descriptores de seguridad (DACL/SACL/ACE) y derechos: [Microsoft — Access Control Lists](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists) y [ADSecurity — Scanning AD for ACLs](https://adsecurity.org/?p=3658). El matiz de `AllExtendedRights` sobre el dominio (DCSync sin `WriteDacl`): [SpecterOps — *An ACE Up the Sleeve*](https://specterops.io/wp-content/uploads/sites/3/2022/06/an_ace_up_the_sleeve.pdf). Aristas de ACL en el grafo: [BloodHound — Edges](https://bloodhound.specterops.io/resources/edges/overview). `AdminSDHolder`, el intervalo de SDProp, la lista de objetos protegidos y el comportamiento de `adminCount` al salir de un grupo: [Appendix C — Protected Accounts and Groups in Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory) y [Five common questions about AdminSDHolder and SDProp](https://learn.microsoft.com/en-us/previous-versions/technet-magazine/ee361593(v=msdn.10)) (consultados 2026-12-26).
+
+> [!info]+ El procedimiento completo
+> Para operar —del ACE concreto que tienes a la técnica que aplica, delegación incluida— el procedimiento está en [[38b - Playbook de abuso de ACLs y delegación]].

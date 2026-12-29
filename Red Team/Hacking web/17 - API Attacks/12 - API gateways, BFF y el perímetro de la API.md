@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - API
 Descripción: "Qué se rompe cuando la autorización vive en el gateway y no en el servicio: cabeceras de confianza inyectables, acceso directo al origen y el patrón BFF"
-Fecha de actualización: 2026-12-23
+Fecha de actualización: 2026-12-29
 Nota previa: "[[11 - Autorización a escala - la matriz rol x endpoint]]"
 Nota siguiente: "[[13 - gRPC - fundamentos, transporte y enumeración]]"
 Area: "[[API Attacks.base|API Attacks]]"
@@ -91,6 +91,10 @@ El tratamiento completo, con el porqué de cada parser, está en [[11 - Bypass e
 # Ataque 4: el plano de gestión
 
 Los gateways separan el tráfico (*data plane*) de su propia configuración (*control plane*), y el segundo rara vez tiene autenticación de fábrica porque se presupone en red privada. La **Admin API de Kong** escucha en el `:8001` (y `:8444` con TLS): quien la alcanza puede crear rutas, desactivar plugins de autenticación y enrutar tráfico a donde quiera. El equivalente existe en todos: consolas de Apigee, de Tyk, el dashboard de Hasura, el endpoint de administración de Envoy. <mark style="background: #FF5582A6;">Un plano de gestión expuesto no se explota: se usa</mark>.
+
+
+> [!warning]+ Ataque 5: hacer que el gateway deje de inspeccionar
+> Los cuatro anteriores engañan al gateway. El quinto hace que se aparte: un proxy que cree haber tunelizado la conexión **deja de aplicar políticas** y pasa a copiar bytes en crudo. En Envoy —y por tanto en Istio y en todo lo construido sobre él— bastaba con que la respuesta llevase `Upgrade: websocket` y `Connection: Upgrade`, sin exigir el `101` del estándar, así que <mark style="background: #FF5582A6;">una inyección de cabecera en la aplicación bastaba para anular el `AuthorizationPolicy` de la malla</mark> (`CVE-2024-23326`, corregido en Envoy 1.27.6 / 1.28.4 / 1.29.5 / 1.30.2). Desarrollo en [[25 - De la cabecera al middleware - cache compartida y bypass de service mesh]].
 
 # El patrón BFF
 
