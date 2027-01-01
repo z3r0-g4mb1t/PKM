@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico del cuerpo, la salud, los síntomas y el deporte, con las colocaciones para hablar de enfermedades y ejercicio"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[03 - Comida, compras y dinero]]"
 Nota siguiente: "[[05 - Trabajo, estudios y tecnología]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -67,6 +67,34 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 | champion / championship | campeón / campeonato |
 | to warm up / get injured | calentar / lesionarse |
 
+> [!info]+ Sigue por aquí
+> Síntomas, accidentes y avisos, en [[31 - Salud, accidentes y emergencias]].
+
+# En frases: así suena en el examen
+
+- *I **don't feel well**. I think I've got a cold.*
+- *You look pale. You **should see** a doctor.*
+- *My back **hurts** because I sit all day.*
+- *I've **had a headache** since this morning.*
+- *She **fell** and **broke** her wrist.*
+- *I go running twice a week **to keep fit**.*
+- *I used to play football, but I **gave it up** after an injury.*
+- *I need to **lose weight** / I've **put on weight**.*
+- *We **lost** the match, but it was fun.*
+- *Sleeping well is **as important as** eating well.*
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| ill | sick | healthy, well |
+| illness | disease | health |
+| fit | in good shape | unfit |
+| get better | recover | get worse |
+| doctor | GP (de cabecera) | patient |
+| weak | | strong |
+
+> [!tip]+ hurt, pain o ache
+> *Hurt* es **verbo**: *my leg hurts*. *Pain* y *ache* son **nombres**: *I have a pain in my leg, I have a headache*. Por eso *my leg is pain* no existe. Y el cuerpo lleva posesivo, no artículo: *I broke **my** arm*, no *the arm*.
+
 # Ejercicios
 
 > [!question]+ 1. play, go o do
@@ -96,4 +124,23 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 > 1. I can't come to work; I'm constipated (tengo un resfriado).
 
 > [!success]- Solución 4
-> 1. …I**'ve got a cold** (constipated = estreñido)
+> 1. …**I've got a cold** (constipated = estreñido)
+
+> [!question]+ Repaso en formato Core
+> 1. My feet ___ after that long walk. → **A** damage · **B** hurt · **C** pain
+> 2. You should ___ more exercise. → **A** make · **B** do · **C** play
+> 3. I've got a ___ throat. → **A** sore · **B** painful · **C** hurt
+> 4. Real Madrid ___ Valencia 2-1. → **A** beat · **B** won · **C** earned
+> 5. She ___ skiing every winter. → **A** does · **B** goes · **C** plays
+> 6. He's trying to ___ up smoking. → **A** give · **B** stop · **C** leave
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (hurt)
+> 2. **B** (do)
+> 3. **A** (sore)
+> 4. **A** (beat) — se gana un partido (*win*), se vence a un rival (*beat*)
+> 5. **B** (goes)
+> 6. **A** (give)
+
+> [!question]+ Tu turno, en voz alta
+> 30 segundos: *What do you do to stay healthy?* Con *used to* y *should*.

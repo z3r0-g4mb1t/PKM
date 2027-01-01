@@ -2,9 +2,9 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Palabras que se confunden entre sí y falsos amigos español-inglés que hacen caer en el examen, reunidos en un solo sitio"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[11 - Colocaciones y expresiones frecuentes]]"
-Nota siguiente: ""
+Nota siguiente: "[[13 - Core - sinónimos (word matching)]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
 
@@ -43,7 +43,7 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 | embarrassed | embarazada | avergonzado | pregnant |
 | constipated | constipado | estreñido | have a cold |
 | realise | realizar (llevar a cabo) | darse cuenta | carry out / do |
-| eventually | eventualmente | finalmente | possibly / in the end |
+| eventually | eventualmente | al final, con el tiempo | occasionally / possibly |
 | large | largo | grande | long |
 | exit | éxito | salida | success |
 | fabric | fábrica | tela | factory |
@@ -51,13 +51,42 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 # Cómo no caer
 
-<mark style="background: #8000E1A6;">Cuando una palabra inglesa se parece "demasiado" al español, sospecha</mark> y compruébala. En el examen, los falsos amigos son cebo habitual en las opciones de la Parte 5 del reading.
+<mark style="background: #8000E1A6;">Cuando una palabra inglesa se parece "demasiado" al español, sospecha</mark> y compruébala. En el examen, los falsos amigos son cebo habitual en las opciones de vocabulario del Core.
 
 > [!warning]+ Trampas de examen ("para pillar")
 > - **win / earn**: *win a match* / *earn money*.
 > - **hope / expect / wait**: *I hope to pass* (deseo) / *I expect rain* (preverlo) / *wait for the bus* (tiempo).
 > - **remember / remind**: *remind me to…* (recuérdame que…) / *I remember…* (me acuerdo).
 > - Los **falsos amigos** de la tabla caen mucho: repásalos.
+
+# En frases: la pareja junta
+
+- *She **told** me that she had **said** sorry.*
+- *I **lost** my ticket, so I **missed** the train.*
+- *He **earns** a lot, but he's never **won** the lottery.*
+- ***Remind** me to buy milk. I never **remember**.*
+- *I **heard** a noise, so I stopped to **listen**.*
+- *They **stole** my phone. / They **robbed** the bank.*
+- *I **hope** she comes. I'm **waiting for** her call. I **expect** she's busy.*
+- *Could you **lend** me your charger? I need to **borrow** one.*
+- *She gave me good **advice**. She **advised** me to wait.*
+- ***Actually**, I don't live there any more. I **currently** live in Toledo.*
+
+| Otros falsos amigos | Significa | Lo que querías decir |
+| --- | --- | --- |
+| *molest* | abusar sexualmente | *bother, disturb* |
+| *educated* | con estudios | *polite* |
+| *discuss* | hablar de un tema | *argue* |
+| *pretend* | fingir | *intend, try* |
+| *remove* | quitar | *stir* |
+| *support* | apoyar | *stand, put up with* |
+| *topic* | tema | *cliché* |
+| *bizarre* | raro | *brave* |
+| *idiom* | frase hecha | *language* |
+| *approve (of)* | estar de acuerdo con | *pass* (un examen) |
+
+> [!tip]+ Dirección del préstamo
+> ***Borrow*** trae hacia ti, ***lend*** se lo lleva de ti. *Can **I** borrow…?*, *Can **you** lend me…?* Si empieza por *I*, *borrow*; si empieza por *you*, *lend*.
 
 # Ejercicios
 
@@ -91,3 +120,19 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 > [!success]- Solución 4
 > 1. **hope** — 2. **waited** — 3. **expect**
+
+> [!question]+ Repaso en formato Core
+> 1. She ___ me to buy some bread. → **A** remembered · **B** recorded · **C** reminded
+> 2. I'm ___ for the bus. → **A** waiting · **B** expecting · **C** hoping
+> 3. We ___ about politics and shouted a lot. → **A** argued · **B** pretended · **C** discussed
+> 4. He ___ to be ill, but he was fine. → **A** intended · **B** pretended · **C** tried
+> 5. Someone ___ my bike last night. → **A** robbed · **B** stole · **C** lost to
+> 6. I ___ him the truth. → **A** told · **B** said · **C** spoke
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **C** (reminded)
+> 2. **A** (waiting)
+> 3. **A** (argued) — *discuss* va sin *about* y sin gritos
+> 4. **B** (pretended)
+> 5. **B** (stole)
+> 6. **A** (told)

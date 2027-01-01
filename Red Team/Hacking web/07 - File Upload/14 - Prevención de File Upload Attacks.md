@@ -68,10 +68,10 @@ Medidas que contienen el daño si todo lo anterior falla:
 
 | Medida | Qué frena |
 | - | - |
-| `disable_functions` en `php.ini` | Ejecución de comandos desde un web shell. <mark style="background: #FFB8EBA6;">Su propia documentación avisa: *"can be circumvented and should not be considered a sufficient security measure"*</mark>, y `disable_classes` **se retiró en PHP 8.5** → [[13 - Telemetría y evasión - antivirus, EDR y disable_functions|detalle]] |
+| `disable_functions` en `php.ini` | Ejecución de comandos desde un web shell. <mark style="background: #FFB8EBA6;">Su propia documentación avisa: *"can be circumvented and should not be considered a sufficient security measure"*</mark>, y `disable_classes` **se retiró en PHP 8.5** → [[13 - Telemetría y evasión - antivirus, EDR y disable_functions\|detalle]] |
 | Límite de tamaño de fichero | DoS por disco / *pixel flood* |
-| Actualizar librerías (ImageMagick, Ghostscript, Pillow, ffmpeg) | [[07 - Procesamiento server-side - ImageMagick, Ghostscript y Upload2Shell|exploits de procesamiento]] |
-| Validar rutas de entrada al descomprimir | [[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML|ZIP Slip y symlinks]] |
+| Actualizar librerías (ImageMagick, Ghostscript, Pillow, ffmpeg) | [[07 - Procesamiento server-side - ImageMagick, Ghostscript y Upload2Shell\|exploits de procesamiento]] |
+| Validar rutas de entrada al descomprimir | [[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML\|ZIP Slip y symlinks]] |
 | Antivirus / YARA (ClamAV) sobre lo subido | Web shells y malware conocidos |
 | WAF como capa secundaria | Payloads conocidos (no es la defensa primaria) |
 | Ocultar errores del servidor | Divulgación del directorio de uploads |

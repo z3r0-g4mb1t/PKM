@@ -1,0 +1,101 @@
+{
+  "frames": [
+    { "id": "fL", "name": "Cómo se lee", "x": -820, "y": 100, "w": 440, "h": 760 },
+    { "id": "fK", "name": "Transversal · los tres controles que deciden si el ataque tiene recorrido", "x": -820, "y": 920, "w": 440, "h": 960 },
+    { "id": "fT", "name": "Transversal · telemetría y limpieza", "x": -820, "y": 1940, "w": 440, "h": 740 },
+
+    { "id": "f0", "name": "0 · ¿Cuál de las tres tienes? — la pregunta es siempre QUIÉN CONFÍA EN QUIÉN", "x": 0, "y": 100, "w": 1910, "h": 460 },
+    { "id": "f1", "name": "1 · UNCONSTRAINED — el TGT entero acaba en el host", "x": 0, "y": 620, "w": 1910, "h": 480 },
+    { "id": "f2", "name": "2 · CONSTRAINED — dos variantes, y el fallo de diseño que la rompe", "x": 0, "y": 1160, "w": 1910, "h": 540 },
+
+    { "id": "f3", "name": "3 · RBCD — la cadena completa, y por qué es la que se usa", "x": 2100, "y": 100, "w": 1910, "h": 520 },
+    { "id": "f4", "name": "4 · Si MachineAccountQuota = 0 — no se acabó", "x": 2100, "y": 680, "w": 1910, "h": 480 },
+    { "id": "f5", "name": "5 · La comparación que explica la elección", "x": 2100, "y": 1220, "w": 1910, "h": 480 }
+  ],
+
+  "labels": [
+    { "id": "T", "text": "Delegación de Kerberos · qué tienes y qué haces con ello", "x": 0, "y": -150, "w": 1600, "size": 44, "font": "hand", "align": "left" },
+    { "id": "T2", "text": "Las tres variantes usan las mismas extensiones S4U sobre el mismo flujo. Lo que cambia es dónde vive la confianza — y eso decide qué necesitas y cuánto ruido haces.", "x": 0, "y": -80, "w": 1600, "size": 16, "font": "sans", "align": "left" }
+  ],
+
+  "nodes": [
+    { "id": "lg0", "text": "Las zonas 1, 2 y 3 son las tres variantes, en orden de lo que te piden.\nLa zona 5 es la comparación: léela si dudas cuál intentar.", "x": -800, "y": 160, "w": 400, "h": 160, "kind": "neutral", "size": 14, "align": "left" },
+    { "id": "lg1", "text": "Paso del procedimiento", "x": -800, "y": 340, "w": 400, "h": 60, "kind": "main", "size": 14 },
+    { "id": "lg2", "text": "Decisión o cabecera de variante", "x": -800, "y": 420, "w": 400, "h": 60, "kind": "decision", "size": 14 },
+    { "id": "lg3", "text": "Lo que consigues, o la orden concreta", "x": -800, "y": 500, "w": 400, "h": 60, "kind": "branch", "size": 14 },
+    { "id": "lg4", "text": "Control que te corta, o trampa", "x": -800, "y": 580, "w": 400, "h": 60, "kind": "trap", "size": 14 },
+    { "id": "lg5", "text": "Matiz, OPSEC o criterio", "x": -800, "y": 660, "w": 400, "h": 60, "kind": "cross", "size": 14 },
+    { "id": "lg6", "text": "El procedimiento en texto", "x": -800, "y": 740, "w": 400, "h": 80, "kind": "neutral", "size": 14, "link": "[[38b - Playbook de abuso de ACLs y delegación]]" },
+
+    { "id": "k0", "text": "Treinta segundos de comprobación evitan quemar el intento. Los tres son consultables ANTES de tocar nada.", "x": -800, "y": 980, "w": 400, "h": 180, "kind": "decision", "size": 14, "link": "[[38 - Detección y OPSEC de delegación]]" },
+    { "id": "k1", "text": "ms-DS-MachineAccountQuota = 0\nImpide crear la cuenta de máquina del paso 1 de RBCD. Se lee con el módulo maq de NetExec. Si es 0, ve a la zona 4 antes de intentar nada.", "x": -800, "y": 1180, "w": 400, "h": 230, "kind": "trap", "size": 14 },
+    { "id": "k2", "text": "Sensitive and cannot be delegated\nEl flag NOT_DELEGATED (0x100000). Impide suplantar A ESA cuenta por delegación. Filtro LDAP sobre userAccountControl: lista las intocables antes de elegir víctima.", "x": -800, "y": 1430, "w": 400, "h": 250, "kind": "trap", "size": 14 },
+    { "id": "k3", "text": "Protected Users (grupo 525)\nImpide suplantar a sus miembros, y además les corta RC4 y NTLM. Enumera el grupo: si tu objetivo está dentro, cambia de objetivo.", "x": -800, "y": 1700, "w": 400, "h": 220, "kind": "trap", "size": 14 },
+
+    { "id": "t1", "text": "La telemetría va POR VARIANTE, no es una sola firma. El 4769 del ticket pedido es común; lo que distingue es el patrón de S4U y quién lo pide.", "x": -800, "y": 2000, "w": 400, "h": 220, "kind": "cross", "size": 14, "link": "[[38 - Detección y OPSEC de delegación]]" },
+    { "id": "t2", "text": "Limpieza obligatoria en RBCD\nBorra msDS-AllowedToActOnBehalfOfOtherIdentity y, si la creaste, la cuenta de máquina. Deja el objetivo como estaba.", "x": -800, "y": 2240, "w": 400, "h": 220, "kind": "trap", "size": 14 },
+    { "id": "t3", "text": "Una delegación mal retirada es un backdoor que dejas al cliente. En el informe va como hallazgo y como acción de limpieza.", "x": -800, "y": 2480, "w": 400, "h": 180, "kind": "cross", "size": 14 },
+
+    { "id": "a0", "text": "Enumerar es filtrar userAccountControl y dos atributos. Nada más.", "x": 60, "y": 180, "w": 320, "h": 170, "kind": "main", "size": 14, "link": "[[34 - Primer de delegación de Kerberos]]" },
+    { "id": "a1", "text": "TRUSTED_FOR_DELEGATION (524288)\n→ UNCONSTRAINED, zona 1.\nExcluye SERVER_TRUST_ACCOUNT (8192) o te salen todos los DC como falso hallazgo.", "x": 430, "y": 180, "w": 320, "h": 240, "kind": "branch", "size": 14, "link": "[[35 - Delegación sin restricciones (unconstrained)]]" },
+    { "id": "a2", "text": "msDS-AllowedToDelegateTo presente\n→ CONSTRAINED, zona 2. El atributo es SALIENTE: lo lleva la cuenta que delega, y lista los SPN permitidos.", "x": 800, "y": 180, "w": 320, "h": 230, "kind": "branch", "size": 14, "link": "[[36 - Delegación restringida (constrained)]]" },
+    { "id": "a3", "text": "msDS-AllowedToActOnBehalfOfOtherIdentity\n→ RBCD, zona 3. Es ENTRANTE: lo lleva el destino. Y si puedes escribirlo, te lo pones tú.", "x": 1170, "y": 180, "w": 320, "h": 230, "kind": "branch", "size": 14, "link": "[[37 - Delegación basada en recursos (RBCD)]]" },
+    { "id": "a4", "text": "El double hop de WinRM NO es delegación rota: es que no hay ninguna configurada. No lo confundas con un control defensivo.", "x": 1540, "y": 180, "w": 320, "h": 210, "kind": "cross", "size": 14 },
+
+    { "id": "b0", "text": "La más ruidosa y la más golosa: el host guarda el TGT COMPLETO de quien se autentique contra él.", "x": 60, "y": 700, "w": 320, "h": 210, "kind": "decision", "size": 14 },
+    { "id": "b1", "text": "Paso 1 · toma el host\nNecesitas SYSTEM o admin local en la máquina marcada. Sin eso, la zona entera no aplica.", "x": 430, "y": 700, "w": 320, "h": 200, "kind": "main", "size": 14 },
+    { "id": "b2", "text": "Paso 2 · NO esperes\nMonitorizar y esperar a que alguien entre es perder la tarde. Coacciona tú al DC para que se autentique contra tu host.", "x": 800, "y": 700, "w": 320, "h": 230, "kind": "branch", "size": 14, "link": "[[22 - Coerción de autenticación]]" },
+    { "id": "b3", "text": "Paso 3 · cosecha el TGT\nEl de la cuenta de máquina del DC. Con él: DCSync, y se acabó el dominio.", "x": 1170, "y": 700, "w": 320, "h": 200, "kind": "output", "size": 14, "link": "[[33 - DCSync]]" },
+    { "id": "b4", "text": "Caso especial\nLa cuenta del DC ya ES unconstrained por diseño. Si comprometes un DC no necesitas nada de esto.", "x": 1540, "y": 700, "w": 320, "h": 210, "kind": "cross", "size": 14 },
+
+    { "id": "c0", "text": "Antes de atacar, mira el SEGUNDO bit: decide si el ataque es regalado o si te falta una pieza.", "x": 60, "y": 1240, "w": 320, "h": 210, "kind": "decision", "size": 14 },
+    { "id": "c1", "text": "CON protocol transition\nTRUSTED_TO_AUTH_FOR_DELEGATION (0x1000000). S4U2Self te da un ticket FORWARDABLE de cualquier usuario sin su contraseña. Es la regalada.", "x": 430, "y": 1240, "w": 320, "h": 260, "kind": "branch", "size": 14 },
+    { "id": "c2", "text": "SIN protocol transition\nS4U2Self da un ticket NO forwardable. Necesitas conseguir aparte uno forwardable de la víctima: coerción, o esperar. Más caro.", "x": 800, "y": 1240, "w": 320, "h": 250, "kind": "trap", "size": 14 },
+    { "id": "c3", "text": "Rubeus s4u hace S4U2Self + S4U2Proxy en una orden; en Linux, getST -spn ... -impersonate Administrator y luego el ccache.", "x": 1170, "y": 1240, "w": 320, "h": 290, "kind": "main", "size": 14 },
+    { "id": "c4", "text": "ALTERNATE SERVICE NAME\nEl fallo de diseño: el SPN decide el ticket, pero la CLASE de servicio no se valida. Pides cifs/FILE01 y reescribes a ldap/ o host/ → DCSync desde una delegación a un recurso cualquiera.", "x": 1540, "y": 1240, "w": 320, "h": 290, "kind": "output", "size": 14, "link": "[[36 - Delegación restringida (constrained)]]" },
+
+    { "id": "d0", "text": "La que se usa, porque la configuras TÚ en vez de necesitar un Domain Admin que ya la dejara puesta.", "x": 2160, "y": 180, "w": 320, "h": 220, "kind": "decision", "size": 14 },
+    { "id": "d1", "text": "1 · Consigue un principal con SPN\nCrea una cuenta de máquina (Powermad New-MachineAccount) o usa una que ya controles.", "x": 2530, "y": 180, "w": 320, "h": 210, "kind": "main", "size": 14, "link": "[[67b - Arsenal AD - las invocaciones que importan]]" },
+    { "id": "d2", "text": "2 · Escribe el atributo en el DESTINO\nmsDS-AllowedToActOnBehalfOfOtherIdentity. PowerView resuelve el descriptor solo; en Linux, rbcd.py.", "x": 2900, "y": 180, "w": 320, "h": 230, "kind": "main", "size": 14 },
+    { "id": "d3", "text": "3 · Pide el ticket con S4U\nRubeus deriva la clave de la contraseña y hace el S4U completo; en Linux, getST.", "x": 3270, "y": 180, "w": 320, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "d4", "text": "4 · Úsalo y LIMPIA\nEl acceso es como el usuario suplantado sobre el destino. Y el atributo se borra después, sin excepción.", "x": 3640, "y": 180, "w": 320, "h": 220, "kind": "output", "size": 14 },
+
+    { "id": "e0", "text": "Quota a 0 es el hardening recomendado, y no cierra el vector: solo te quita el atajo del paso 1.", "x": 2160, "y": 760, "w": 320, "h": 210, "kind": "decision", "size": 14 },
+    { "id": "e1", "text": "Usa una cuenta de máquina que YA controles\nSi has comprometido un host, su cuenta sirve de principal delegador.", "x": 2530, "y": 760, "w": 320, "h": 210, "kind": "branch", "size": 14 },
+    { "id": "e2", "text": "O cualquier cuenta con un SPN\nLo que hace falta no es que sea de máquina: es que tenga SPN. Una cuenta de servicio kerberoasteable vale.", "x": 2900, "y": 760, "w": 320, "h": 230, "kind": "branch", "size": 14, "link": "[[28 - Kerberoasting]]" },
+    { "id": "e3", "text": "O ni siquiera necesitas GenericWrite\nCon coerción + NTLM relay a LDAP escribes tú el atributo sobre el objetivo. La escritura la hace la víctima relayada.", "x": 3270, "y": 760, "w": 320, "h": 240, "kind": "output", "size": 14, "link": "[[23 - NTLM Relay]]" },
+    { "id": "e4", "text": "Ese combo es la vía de 2026: convierte RBCD en algo que se dispara desde la red, sin ACL previa sobre el objeto.", "x": 3640, "y": 760, "w": 320, "h": 210, "kind": "cross", "size": 14 },
+
+    { "id": "g0", "text": "Las tres usan S4U. Si dudas cuál intentar, decide por estas filas.", "x": 2160, "y": 1300, "w": 320, "h": 180, "kind": "decision", "size": 14 },
+    { "id": "g1", "text": "Quién la configura\nConstrained: un Domain Admin, y ya tiene que estar puesta.\nRBCD: el recurso destino — o sea, tú.", "x": 2530, "y": 1300, "w": 320, "h": 210, "kind": "branch", "size": 14 },
+    { "id": "g2", "text": "Dirección del atributo\nConstrained: saliente, en quien delega.\nRBCD: entrante, en el destino.", "x": 2900, "y": 1300, "w": 320, "h": 190, "kind": "branch", "size": 14 },
+    { "id": "g3", "text": "La fila que decide\nLa constrained SIN transición te obliga a traer un ticket forwardable. RBCD no necesita ese flag en absoluto.", "x": 3270, "y": 1300, "w": 320, "h": 230, "kind": "output", "size": 14 },
+    { "id": "g4", "text": "La asimetría la documentó Elad Shamir en «Wagging the Dog» (2019), el trabajo que destapó el vector.", "x": 3640, "y": 1300, "w": 320, "h": 190, "kind": "cross", "size": 14 }
+  ],
+
+  "arrows": [
+    { "from": "a0", "to": "a1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+
+    { "from": "b0", "to": "b1", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "b1", "to": "b2", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "b2", "to": "b3", "fromSide": "right", "toSide": "left", "kind": "output" },
+
+    { "from": "c0", "to": "c1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "c1", "to": "c2", "fromSide": "right", "toSide": "left", "kind": "trap", "dashed": true },
+    { "from": "c2", "to": "c3", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "c3", "to": "c4", "fromSide": "right", "toSide": "left", "kind": "output" },
+
+    { "from": "d0", "to": "d1", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "d1", "to": "d2", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "d2", "to": "d3", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "d3", "to": "d4", "fromSide": "right", "toSide": "left", "kind": "output" },
+
+    { "from": "e0", "to": "e1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "e1", "to": "e2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "e2", "to": "e3", "fromSide": "right", "toSide": "left", "kind": "output", "dashed": true },
+
+    { "from": "g0", "to": "g1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "g1", "to": "g2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "g2", "to": "g3", "fromSide": "right", "toSide": "left", "kind": "output", "dashed": true }
+  ]
+}

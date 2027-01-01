@@ -2,13 +2,13 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico de trabajo, profesiones, estudios y tecnología, con las colocaciones de empleo y los verbos de internet y dispositivos"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[04 - Salud, cuerpo y deporte]]"
 Nota siguiente: "[[06 - Viajes, transporte y vacaciones]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
 
-<mark style="background: #ADCCFFA6;">Trabajo, estudios y tecnología</mark>: temas muy actuales y, en tu caso, terreno conocido.
+<mark style="background: #ADCCFFA6;">Trabajo, estudios y tecnología</mark>: temas muy actuales y, en tu caso, los que más te van a preguntar en una entrevista.
 
 # Trabajo y profesiones
 
@@ -42,7 +42,7 @@ Colocaciones: *__apply for__ a job, __get/be offered__ a job, __work full-time/p
 | password | contraseña |
 | network | red |
 
-<mark style="background: #8000E1A6;">Verbos de internet: *browse* (navegar), *search for* (buscar), *back up* (hacer copia), *update* (actualizar), *plug in / charge* (enchufar / cargar)</mark>. Todo esto lo usas a diario en tu campo.
+<mark style="background: #8000E1A6;">Verbos de internet: *browse* (navegar), *search for* (buscar), *back up* (hacer copia), *update* (actualizar), *plug in / charge* (enchufar / cargar)</mark>. Casi todas son regulares en pasado.
 
 # Falsos amigos (para pillar)
 
@@ -65,6 +65,35 @@ Colocaciones: *__apply for__ a job, __get/be offered__ a job, __work full-time/p
 | to install / delete / click | instalar / borrar / hacer clic |
 | social media / online | redes sociales / en línea |
 | laptop / smartphone / tablet | portátil / móvil / tableta |
+
+> [!info]+ Sigue por aquí
+> Asignaturas, universidad e investigación, en [[25 - Ciencia, investigación y estudios]]; oficios, en [[30 - Lugares, paisaje, animales y profesiones]].
+
+# En frases: así suena en el examen
+
+- *I've **just finished** my degree in Computer Science.*
+- *I'm **looking for** my first job.*
+- *I've **applied for** several jobs, and I have an interview next week.*
+- *I'd like to work **for** a small company.*
+- *I'm **good at** solving problems and working **in a team**.*
+- *My sister works **as** a nurse **in** a hospital.*
+- *I have to **hand in** the project by Friday.* (entregar)
+- *I **passed** all my exams except one.*
+- *My computer **crashed** and I lost the file.*
+- *I **deal with** customers every day.* (tratar con)
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| job | position, occupation | |
+| boss | manager | employee |
+| colleague | co-worker, workmate | |
+| salary | wages, pay | |
+| unemployed | out of work, jobless | employed |
+| pass | succeed in | fail |
+| quit | resign, leave | start |
+
+> [!tip]+ job o work
+> *Job* se cuenta; *work*, no. *I've got **a job*** ✅, *I've got a work* ❌. Y *work* es también el lugar sin artículo: *I go **to work**, I'm **at work***. Si puedes poner *a* delante, es *job*.
 
 # Ejercicios
 
@@ -96,3 +125,22 @@ Colocaciones: *__apply for__ a job, __get/be offered__ a job, __work full-time/p
 
 > [!success]- Solución 4
 > 1. …studying a **degree** in computer science — 2. **Currently**, I live in Toledo (*actually* = en realidad)
+
+> [!question]+ Repaso en formato Core
+> 1. I'm looking for ___. → **A** a work · **B** a job · **C** job
+> 2. She applied ___ a job in Dublin. → **A** for · **B** at · **C** to
+> 3. You must ___ in your essay by Monday. → **A** hand · **B** put · **C** give up
+> 4. He works ___ an engineer. → **A** like · **B** of · **C** as
+> 5. I ___ my driving test at the third attempt. → **A** succeeded · **B** passed · **C** approved
+> 6. The ___ were very friendly in that office. → **A** personal · **B** worker · **C** staff
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (a job)
+> 2. **A** (for)
+> 3. **A** (hand)
+> 4. **C** (as)
+> 5. **B** (passed)
+> 6. **C** (staff) — *personal* es un adjetivo
+
+> [!question]+ Tu turno, por escrito
+> 30-40 palabras en el chat: *What kind of job are you looking for?* Es una de las respuestas que más te conviene llevar preparada.

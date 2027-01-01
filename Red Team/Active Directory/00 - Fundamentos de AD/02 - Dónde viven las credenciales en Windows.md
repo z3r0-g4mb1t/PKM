@@ -12,6 +12,11 @@ Area: "[[Fundamentos AD.base|Fundamentos AD]]"
 
 Todo el *credential access* parte de tres preguntas encadenadas: **qué secreto hay, dónde se guarda y en qué forma**. De ahí se deduce lo demás — si hace falta `SYSTEM` para leerlo, si se crackea o se reutiliza tal cual, si sirve para Pass-the-Hash o solo para alimentar una GPU. Esta nota es el mapa; la extracción concreta vive en `Pentesting/06` y se enlaza desde aquí.
 
+> [!tip]+ El mapa entero en un lienzo
+> Los tres almacenes, los formatos y la decisión de a cuál ir según lo que ya tienes.
+>
+> ![[Dónde viven las credenciales - el mapa.excalidraw|100%]]
+
 # Los formatos: qué es cada "hash"
 
 La confusión entre formatos es la causa número uno de ataques que no funcionan:

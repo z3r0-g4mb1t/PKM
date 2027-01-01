@@ -51,7 +51,7 @@ Con una cuenta en el realm, o con acceso de lectura a la consola, estas son las 
 
 | Propiedad | Por qué importa |
 | - | - |
-| `redirect_uris` del cliente | <mark style="background: #FF5582A6;">Comodines o rutas abiertas → [[08 - Robo de tokens de acceso OAuth|robo del código de autorización]]</mark> |
+| `redirect_uris` del cliente | <mark style="background: #FF5582A6;">Comodines o rutas abiertas → [[08 - Robo de tokens de acceso OAuth\|robo del código de autorización]]</mark> |
 | Tipo de cliente (público/confidencial) | Un cliente público sin PKCE es interceptable |
 | Flujos habilitados | `implicit` o `direct grant` activos son configuración heredada y peligrosa |
 | *Service accounts* | Clientes con cuenta propia y sus roles |

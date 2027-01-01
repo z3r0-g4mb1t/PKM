@@ -6,7 +6,7 @@ tags:
   - Tipo/Defensa
 Descripción: "Auditar la postura de AD sirve a los dos bandos: al defensor para medir su exposición, y al pentester para obtener en minutos un mapa de misconfiguraciones del dominio"
 Fecha de actualización: 2026-12-10
-Nota previa: "[[64 - Hardening de Active Directory]]"
+Nota previa: "[[64b - El bloqueo de NTLM y su retirada]]"
 Nota siguiente: "[[66 - Detección y evasión en AD]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
 ---

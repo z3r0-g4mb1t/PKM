@@ -2,8 +2,8 @@
 tags:
   - Ingles/Vocabulario
   - Tipo/Introduccion
-Descripción: "Método para memorizar vocabulario B1: repaso espaciado con Anki, colocaciones en vez de palabras sueltas y la lista oficial de Cambridge"
-Fecha de actualización: 2026-08-03
+Descripción: "Método para memorizar vocabulario B1: repaso espaciado con Anki, colocaciones en vez de palabras sueltas y frases propias"
+Fecha de actualización: 2027-01-01
 Nota previa: ""
 Nota siguiente: "[[01 - Personal, familia y relaciones]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -16,17 +16,34 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 - **Repaso espaciado (Anki).** Añade 10-15 palabras al día a un mazo y repásalo a diario. El algoritmo te vuelve a mostrar justo lo que estás a punto de olvidar. Es la herramienta nº 1.
 - **Colocaciones, no palabras sueltas.** <mark style="background: #8000E1A6;">Aprende *make a decision*, no solo *decision*</mark>; *heavy rain*, no solo *rain*. La palabra sola se olvida; la combinación se usa (ver [[11 - Colocaciones y expresiones frecuentes]]).
 - **Palabra + preposición / familia.** Guarda *interested **in***, *good **at***, *afraid **of***. Y la familia: *decide → decision → decisive*.
-- **En una frase tuya.** Escribe un ejemplo propio (mejor si tiene que ver con lo tuyo: *The exploit **takes advantage of** a flaw*). Lo que produces se recuerda; lo que solo lees, no.
+- **En una frase tuya.** Escribe un ejemplo propio (mejor si habla de tu vida: *I'm **looking forward to** finishing this exam*). Lo que produces se recuerda; lo que solo lees, no.
 
 # Cómo usar estas notas de tema
 
-Cada nota trae tablas **inglés → español → ejemplo/colocación**, las expresiones clave del tema, los **falsos amigos** que despistan y ejercicios. El flujo ideal: lee el tema, pasa las palabras nuevas a Anki con su ejemplo, y haz los ejercicios para comprobar.
+Cada nota trae tablas, colocaciones, **falsos amigos**, diez frases listas para el examen, sinónimos y ejercicios. El flujo: lee el tema, pasa a Anki **las frases** con la palabra nueva, haz los ejercicios y termina con la tarea hablada o escrita del final.
 
-> [!info]+ La lista oficial (tu "temario" de palabras)
-> Cambridge publica la lista completa de vocabulario que puede entrar en el B1 Preliminary: la [B1 Preliminary Vocabulary List (PDF)](https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf). Estas notas cubren lo más rentable por temas; si quieres exhaustividad, esa lista es la referencia.
+> [!info]+ Hasta dónde llega el vocabulario B1
+> Aptis no publica una lista cerrada de palabras. Como referencia de nivel sirve la de otro examen, la [lista B1 de Cambridge (PDF)](https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf): úsala para consultar, no para memorizarla entera.
+
+# Las notas que preguntan como el examen
+
+El Core de Aptis dedica 25 preguntas al vocabulario. Las notas de temas te dan las palabras; estas tres te entrenan el formato: [[13 - Core - sinónimos (word matching)]], [[14 - Core - definiciones y uso en contexto]] y [[15 - Core - combinaciones de palabras (word pairs)]]. Para opinar en speaking y writing, [[16 - Léxico para opinar y hablar de temas abstractos]]. Y para medirte, [[34 - Cuatro exámenes de vocabulario tipo Core]]: el primero, antes de empezar.
+
+# Qué estudiar a fondo y qué cribar
+
+Las 35 notas cubren el 90 % de las palabras de nivel B1 de la lista [Oxford 3000](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/The_Oxford_3000_by_CEFR_level.pdf) y el 89 % de las de A2 (medido el 2027-01-01). Son demasiadas para aprenderlas de cero, y no hace falta: leyendo bien, ya conoces muchas.
+
+| Notas | Qué hacer |
+| --- | --- |
+| 11, 13-22, 26, 32 | **a fondo**: son las que usas en cualquier tema y las que pregunta el Core |
+| 01-10, 12 | leer y hacer los ejercicios |
+| 23-25, 27-31, 33 | **cribar**: tablas largas de consulta |
+| 34 | un examen cada dos semanas |
+
+**Cribar** son cinco minutos por nota: tapa el español, recorre la lista y marca solo lo que no traduzcas en dos segundos. De lo marcado, pasa a Anki **como mucho quince** palabras, las que te veas usando. El resto, con haberlo visto, lo reconocerás al leer.
 
 > [!important]+ Un truco para tu perfil
-> Como te mueves en ciberseguridad, cambia el idioma del sistema, lee write-ups y documentación en inglés y anota ahí el vocabulario general que te encuentres. Es input real, gratis y constante — el mejor complemento a Anki.
+> Ya lees y escuchas bien en inglés, así que reconoces muchas más palabras de las que usas. Tu trabajo es **pasar las pasivas a activas**: haz las tarjetas **del español al inglés**, di la respuesta en voz alta y métela ese mismo día en una frase hablada o escrita.
 
 # Ejercicios
 

@@ -1,58 +1,90 @@
 ---
 tags:
   - Ingles/Speaking
-Descripción: "Repertorio de frases hechas por función para el speaking: opinar, acordar, sugerir, ganar tiempo y pedir repetición"
-Fecha de actualización: 2026-08-03
-Nota previa: "[[04 - Part 4 - conversación y opiniones]]"
+  - Tipo/Arsenal
+Descripción: "Arranques, muletillas y conectores hablados para automatizar, ordenados por parte del examen y por lo que quieres hacer"
+Fecha de actualización: 2027-01-01
+Nota previa: "[[04 - Part 4 - dos minutos sobre un tema abstracto]]"
 Nota siguiente: "[[06 - Practicar speaking solo con IA]]"
 Area: "[[Speaking.base|Speaking]]"
 ---
 
-<mark style="background: #ADCCFFA6;">Tener frases hechas automatizadas te deja la cabeza libre para pensar el contenido</mark>. Este es el kit mínimo para las cuatro partes.
+<mark style="background: #ADCCFFA6;">Un repertorio corto de frases automáticas te regala segundos para pensar lo siguiente</mark>. En Aptis no hay interlocutor, así que no necesitas pedir turno ni que te repitan: necesitas **arrancar, enlazar y no callarte**.
+
+# Por parte
+
+| Parte | Para arrancar | Para seguir |
+| --- | --- | --- |
+| 1 | *Well, … · In my free time… · I'd say that…* | *because… · For example, … · Last week…* |
+| 2 | *In this picture I can see… · It looks like…* | *On the left… · They might be… · They look…* |
+| 3 | *Both pictures show… · The main difference is that…* | *while… · On the other hand, …* |
+| 4 | *I'm going to talk about… · I remember one time when…* | *At first… In the end… · As for the last question, …* |
 
 # Por función
 
-| Función | Frases |
+| Quieres… | Frases |
 | --- | --- |
-| **Opinar** | In my opinion… · I think… · If you ask me… · Personally… |
-| **Acordar** | I agree · That's true · Good point · Exactly · So do I |
-| **Discrepar** | I'm not sure · I see your point, but… · I don't really agree |
-| **Sugerir** | How about…? · Why don't we…? · We could… · Let's… |
-| **Pedir opinión** | What do you think? · Do you agree? · How about you? |
-| **Ganar tiempo (fillers)** | Well… · Let me think… · That's a good question… · You know… |
-| **Pedir repetición** | Sorry? · Could you repeat that? · What do you mean? |
-| **Corregirte** | Sorry, I mean… · What I'm trying to say is… |
+| opinar | *In my opinion, … · For me, … · I'd say that… · I believe that…* |
+| matizar | *It depends on… · In general, … · Not always, but…* |
+| dar razones | *because… · The main reason is that… · That's why…* |
+| añadir | *Another thing is that… · Besides, … · Also, …* |
+| contrastar | *However, … · On the other hand, … · although…* |
+| ejemplificar | *For example, … · Imagine that… · In my case, …* |
+| preferir | *I'd rather… · I'd prefer to… · I'm not very keen on…* |
+| suponer | *They might be… · She must be… · It seems that…* |
+| corregirte | *I mean, … · Sorry, … · What I want to say is…* |
+| cerrar | *So, in my opinion, … · That's why I think… · All in all, …* |
 
-# Los "fillers": tu red de seguridad
+# Muletillas inglesas
 
-<mark style="background: #8000E1A6;">Cuando no sepas qué decir, no te calles: usa una muletilla y gana un segundo</mark>. *Well… let me think… that's an interesting question.* Suena natural y evita el silencio, que sí penaliza.
+El «eeeh» español delata más que un error. Cámbialo por:
 
-# Pedir ayuda no resta
+*Well… · Let me think… · You know… · Actually… · How can I say this?… · That's a good question…*
 
-<mark style="background: #FFB8EBA6;">Pedir que te repitan o aclaren está bien visto</mark> (es comunicación real): *Sorry, could you repeat that? / I'm not sure I understand.* Mejor eso que responder a lo que no entendiste.
+<mark style="background: #FFB8EBA6;">Una por respuesta</mark>. Tres *you know* en 30 segundos son tan molestos como tres «o sea».
 
-> [!warning]+ Trampas ("para pillar")
-> - Rellenar con muletillas **en español** (*eh…, o sea…*): usa las inglesas.
-> - Quedarte mudo al no entender: pide repetición.
-> - Abusar de una sola frase (*I think… I think…*): varía.
+> [!tip]+ Estirar la última palabra
+> Cuando busques una idea, alarga la palabra que ya tienes en la boca (*becaaause…, sooo…*) en vez de parar en seco. Suena a estar pensando, no a estar perdido, y es lo que hacen los nativos.
+
+# Cinco comodines de B1
+
+Cada uno enseña una estructura y cabe en cualquier tema. Apréndelos enteros:
+
+1. *I've never done it, **but I'd love to**.*
+2. ***It depends on** the person, but **in general**…*
+3. ***If I had** more time, **I'd** do it more often.*
+4. ***I used to** …, **but now I**…*
+5. ***The best thing about** … **is that**…*
 
 # Ejercicios
 
-> [!question]+ 1. Empareja frase–función
-> "How about you?" · "Let me think…" · "I see your point, but…" · "Could you repeat that?"
-> (pedir opinión · ganar tiempo · discrepar · pedir repetición)
+> [!question]+ 1. ¿Qué frase usarías?
+> 1. Quieres matizar una opinión
+> 2. Quieres ganar tres segundos
+> 3. Te has liado y quieres volver a empezar
+> 4. Quieres suponer algo de la foto
+> 5. Quieres pasar a la tercera pregunta de la parte 4
+>
+> **Opciones:**
+>
+> - **A** They might be waiting for someone.
+> - **B** What I want to say is…
+> - **C** As for the last question, …
+> - **D** Let me think for a moment.
+> - **E** It depends on the situation.
+> - **F** Could you repeat that, please?
 
-> [!success]- Solución 1
-> "How about you?" = pedir opinión · "Let me think…" = ganar tiempo · "I see your point, but…" = discrepar · "Could you repeat that?" = pedir repetición
+> [!success]- Solución · 1. ¿Qué frase usarías?
+> 1. **E** (It depends on the situation.)
+> 2. **D** (Let me think for a moment.)
+> 3. **B** (What I want to say is…)
+> 4. **A** (They might be waiting for someone.)
+> 5. **C** (As for the last question, …)
+>
+> Sobran: Could you repeat that, please?
 
-> [!question]+ 2. ¿Qué dices si no entiendes la pregunta?
-> (a) *(silencio)* (b) "Yes." (c) "Sorry, could you repeat that?"
+> [!question]+ 2. Comodines en cadena
+> Habla un minuto sobre **los viajes** usando los cinco comodines, en el orden que quieras. Mañana, lo mismo con **el deporte**, y pasado con **la comida**.
 
-> [!success]- Solución 2
-> **(c)**
-
-> [!question]+ 3. Rellena con un filler natural
-> "Do you prefer books or films?" → "______, that's a good question. I'd say books…"
-
-> [!success]- Solución 3
-> *Well / Hmm / Let me think*
+> [!success]- Ejemplo con los viajes (74 palabras)
+> I used to travel with my parents, but now I go with my friends. I've never been to Asia, but I'd love to. If I had more money, I'd go to Japan for a month. The best thing about travelling is that you forget your problems for a few days. Is it better to go alone? It depends on the person, but in general I think it's more fun to share it with somebody.

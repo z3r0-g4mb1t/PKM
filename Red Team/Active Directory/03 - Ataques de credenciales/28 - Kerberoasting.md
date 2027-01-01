@@ -13,6 +13,9 @@ Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 
 <mark style="background: #ADCCFFA6;">El Kerberoasting es, probablemente, el ataque AD con mejor relación esfuerzo/impacto</mark>: cualquier usuario de dominio autenticado —sin privilegios— pide un ticket de servicio (`TGS`) para una cuenta con `SPN`, y ese ticket va cifrado con la clave de larga duración de esa cuenta. <mark style="background: #FFB86CA6;">Lo pides, te lo llevas offline y lo crackeas</mark>. Sin bloqueo de cuenta, sin límite de intentos, sin tocar el servicio real.
 
+> [!tip]+ El lienzo de Kerberos
+> Dónde encaja el kerberoasting en el flujo completo, y qué cambia con el fin del RC4 implícito: [[Kerberos - dónde pincha cada ataque.excalidraw|ver el árbol completo]].
+
 # El mecanismo, y por qué el KDC colabora
 
 El usuario pide al KDC un `TGS` para un SPN. El KDC lo devuelve <mark style="background: #FFB8EBA6;">cifrado con la clave derivada de la contraseña de la cuenta que posee ese SPN</mark>, confiando en que solo el servicio podrá descifrarlo. El diseño asume que si descifras el ticket, es porque eres el servicio.

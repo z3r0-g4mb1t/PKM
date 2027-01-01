@@ -13,6 +13,9 @@ Area: "[[AD MSSQL y SCCM.base|MSSQL y SCCM]]"
 
 Los servidores **MSSQL** son omnipresentes en AD y, por cómo se integran con el dominio, una vía recurrente de ejecución y movimiento lateral. Esta nota mira MSSQL con la lente de AD —autenticación integrada, suplantación, enlaces entre servidores y coerción—; los fundamentos del motor y la inyección SQL web viven en [[Bases de Datos.base|Ingeniería/Bases de Datos]] y en el área de SQLi.
 
+> [!tip]+ La invocación real
+> La invocación de `PowerUpSQL` y los dos nombres distintos con que el cheat sheet oficial llama al crawler de enlaces: [[67b - Arsenal AD - las invocaciones que importan]].
+
 # Autenticación integrada y enumeración
 
 MSSQL acepta **autenticación de Windows**: un usuario de dominio puede conectarse con su identidad, y las cuentas de servicio de SQL suelen tener privilegios de dominio. Enumeras instancias desde el propio AD (tienen un SPN `MSSQLSvc/...`):

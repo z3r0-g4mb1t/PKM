@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico del tiempo atmosférico, la naturaleza, los animales y el medio ambiente, con las colocaciones climáticas y ecológicas"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[07 - Ocio, entretenimiento y medios]]"
 Nota siguiente: "[[09 - Ropa y descripción física y personalidad]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -68,6 +68,34 @@ Colocaciones: *__heavy__ rain, __strong__ wind, __bright__ sunshine, it's __free
 | litter | basura (en la calle) |
 | to reduce / reuse | reducir / reutilizar |
 
+> [!info]+ Sigue por aquí
+> Animales y paisaje, en [[30 - Lugares, paisaje, animales y profesiones]]; desastres, en [[31 - Salud, accidentes y emergencias]].
+
+# En frases: así suena en el examen
+
+- ***It's** freezing today. **It** snowed last night.* (siempre con *it*)
+- *It **gets dark** very early in winter.*
+- *The forecast says it's going to **clear up** this afternoon.* (despejar)
+- *It was **pouring with rain**, so we stayed at home.* (diluviando)
+- *Summers are getting **hotter and hotter**.*
+- *My town is **surrounded by** fields.*
+- *I love going for a walk **in the countryside**.*
+- *We should **use less plastic** and **recycle more**.*
+- *Many animals are **in danger of** disappearing.*
+- *If we don't **do something about it**, it will be too late.*
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| freezing | very cold | boiling |
+| wet | rainy | dry |
+| rubbish | waste, litter, trash | |
+| protect | look after, save | destroy, damage |
+| forest | wood(s) | |
+| pollution | contamination (de agua o comida) | |
+
+> [!tip]+ El tiempo, en tres moldes
+> **It's** + adjetivo (*it's sunny*) · **It's** + *-ing* (*it's raining*) · **There's** + nombre (*there's a storm*). Nunca *it makes sun* ni *it does cold*. Y *sun* es el astro; lo que hace fuera es ***sunny***.
+
 # Ejercicios
 
 > [!question]+ 1. Empareja English–Español
@@ -98,3 +126,22 @@ Colocaciones: *__heavy__ rain, __strong__ wind, __bright__ sunshine, it's __free
 
 > [!success]- Solución 4
 > 1. **recycle** — 2. **save**
+
+> [!question]+ Repaso en formato Core
+> 1. ___ very windy yesterday. → **A** It did · **B** It was · **C** There was
+> 2. Take a coat: it's ___ outside. → **A** boiling · **B** frozen · **C** freezing
+> 3. There was a terrible ___ last night, with thunder. → **A** drought · **B** storm · **C** flood
+> 4. It hasn't rained for months. It's the worst ___ in years. → **A** shower · **B** drought · **C** flood
+> 5. Please don't throw ___ on the beach. → **A** letter · **B** dirt · **C** litter
+> 6. What ___ weather! Let's go out. → **A** lovely · **B** lovelies · **C** a lovely
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (It was)
+> 2. **C** (freezing)
+> 3. **B** (storm)
+> 4. **B** (drought)
+> 5. **C** (litter)
+> 6. **A** (lovely) — incontable, sin *a*
+
+> [!question]+ Tu turno, en voz alta
+> 45 segundos: *What can ordinary people do to protect the environment?* Dos ideas con *should* y una con *if*.

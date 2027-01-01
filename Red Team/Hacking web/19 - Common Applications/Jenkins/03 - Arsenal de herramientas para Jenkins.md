@@ -75,7 +75,7 @@ Para el almacén de credenciales con acceso a la consola de scripts, la propia A
 
 | Herramienta | Para qué |
 | - | - |
-| `cfr` / `vineflower` | Decompilar los `.jpi`/`.hpi` de `plugins/` si sospechas de uno ([[01 - Decompilación de archivos Java|decompilación]]) |
+| `cfr` / `vineflower` | Decompilar los `.jpi`/`.hpi` de `plugins/` si sospechas de uno ([[01 - Decompilación de archivos Java\|decompilación]]) |
 | `trufflehog` / `gitleaks` | Secretos en los espacios de trabajo: ahí está el código de la organización |
 | `syft` + `grype` | Dependencias de los artefactos construidos |
 | El propio Jenkins | <mark style="background: #FF5582A6;">Los espacios de trabajo contienen el código fuente de producción</mark>, con sus credenciales en ficheros de configuración |

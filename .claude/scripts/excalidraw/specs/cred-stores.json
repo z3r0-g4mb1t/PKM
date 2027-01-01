@@ -1,0 +1,94 @@
+{
+  "frames": [
+    { "id": "fL", "name": "Cómo se lee", "x": -820, "y": 100, "w": 440, "h": 760 },
+    { "id": "fK", "name": "Transversal · lo que te frena en el host", "x": -820, "y": 920, "w": 440, "h": 940 },
+    { "id": "fT", "name": "Transversal · el rastro NO es el mismo según el almacén", "x": -820, "y": 1920, "w": 440, "h": 800 },
+
+    { "id": "f0", "name": "0 · Los formatos — la confusión que más ataques tumba", "x": 0, "y": 100, "w": 1910, "h": 480 },
+    { "id": "f1", "name": "1 · Almacenes del HOST — necesitan SYSTEM o un privilegio equivalente", "x": 0, "y": 620, "w": 1910, "h": 500 },
+    { "id": "f2", "name": "2 · El DIRECTORIO como almacén — una consulta LDAP, sin tocar ningún endpoint", "x": 0, "y": 1160, "w": 1910, "h": 500 },
+
+    { "id": "f3", "name": "3 · Solo en el Domain Controller", "x": 2100, "y": 100, "w": 1910, "h": 480 },
+    { "id": "f4", "name": "4 · Lo que NO se puede robar — y qué haces entonces", "x": 2100, "y": 620, "w": 1910, "h": 500 },
+    { "id": "f5", "name": "5 · La decisión · qué tienes → a por qué almacén vas", "x": 2100, "y": 1160, "w": 1910, "h": 500 }
+  ],
+
+  "labels": [
+    { "id": "T", "text": "Dónde viven las credenciales en Windows", "x": 0, "y": -150, "w": 1600, "size": 44, "font": "hand", "align": "left" },
+    { "id": "T2", "text": "Tres preguntas encadenadas: qué secreto hay, dónde se guarda y en qué forma. De ahí sale todo lo demás — si hace falta SYSTEM, si se reutiliza o solo se crackea, y qué telemetría enciende.", "x": 0, "y": -80, "w": 1600, "size": 16, "font": "sans", "align": "left" }
+  ],
+
+  "nodes": [
+    { "id": "lg0", "text": "Las zonas 1-3 son los tres sitios donde vive un secreto: el host, el directorio y el DC.\nLa zona 5 es la que se usa en caliente: dice a cuál ir según lo que ya tienes.", "x": -800, "y": 160, "w": 400, "h": 170, "kind": "neutral", "size": 14, "align": "left" },
+    { "id": "lg1", "text": "Formato o almacén", "x": -800, "y": 350, "w": 400, "h": 60, "kind": "main", "size": 14 },
+    { "id": "lg2", "text": "Decisión o cabecera de zona", "x": -800, "y": 430, "w": 400, "h": 60, "kind": "decision", "size": 14 },
+    { "id": "lg3", "text": "Secreto que se puede extraer", "x": -800, "y": 510, "w": 400, "h": 60, "kind": "branch", "size": 14 },
+    { "id": "lg4", "text": "Control que lo impide, o trampa", "x": -800, "y": 590, "w": 400, "h": 60, "kind": "trap", "size": 14 },
+    { "id": "lg5", "text": "Matiz de criterio o telemetría", "x": -800, "y": 670, "w": 400, "h": 60, "kind": "cross", "size": 14 },
+    { "id": "lg6", "text": "El mapa en texto, con el porqué de cada formato", "x": -800, "y": 750, "w": 400, "h": 90, "kind": "neutral", "size": 14, "link": "[[02 - Dónde viven las credenciales en Windows]]" },
+
+    { "id": "k1", "text": "Credential Guard\nAísla los secretos de LSASS en VBS. No es que el volcado falle: es que sale vacío de lo que te interesa. El ataque se desplaza de robar secretos a reutilizar sesiones.", "x": -800, "y": 980, "w": 400, "h": 250, "kind": "trap", "size": 14 },
+    { "id": "k2", "text": "PPL (Protected Process Light)\nLSASS corre protegido y un OpenProcess normal no abre. Hay vías, y todas son ruidosas: el EDR vigila exactamente eso.", "x": -800, "y": 1250, "w": 400, "h": 220, "kind": "trap", "size": 14 },
+    { "id": "k3", "text": "WDigest lleva desactivado desde 2014\nLas contraseñas en claro en memoria son la excepción, no la regla. Si tu material lo da por hecho, es material viejo.", "x": -800, "y": 1490, "w": 400, "h": 210, "kind": "trap", "size": 14 },
+    { "id": "k4", "text": "La contraseña de EQUIPO$ rota cada 30 días por defecto. Lo que robes caduca — salvo en un host apagado meses, que sigue teniendo una válida.", "x": -800, "y": 1720, "w": 400, "h": 190, "kind": "cross", "size": 14 },
+
+    { "id": "t1", "text": "Volcar LSASS enciende el EDR.\nEs la acción más vigilada del endpoint, y el instrumental está firmado por nombre.", "x": -800, "y": 1980, "w": 400, "h": 190, "kind": "trap", "size": 14 },
+    { "id": "t2", "text": "Leer el DIRECTORIO no toca el endpoint\nmsLAPS-Password o msDS-ManagedPassword son una consulta LDAP contra el DC. La detección se mueve del EDR a la SACL del objeto y al evento 4662.", "x": -800, "y": 2190, "w": 400, "h": 250, "kind": "cross", "size": 14 },
+    { "id": "t3", "text": "Y como esas lecturas son legítimas para el personal de IT, se camuflan bien: es la vía con mejor relación impacto/ruido en 2026.", "x": -800, "y": 2460, "w": 400, "h": 190, "kind": "cross", "size": 14, "link": "[[72 - OPSEC de credential access]]" },
+
+    { "id": "a0", "text": "Antes de elegir almacén, ten claro qué sale de él.\nLa confusión entre formatos es la causa número uno de ataques que no funcionan.", "x": 60, "y": 180, "w": 320, "h": 220, "kind": "decision", "size": 14 },
+    { "id": "a1", "text": "NT hash\nMD4 de la contraseña en UTF-16LE. SIN salt, por eso es portable entre máquinas.\nSE REUTILIZA → Pass-the-Hash.", "x": 430, "y": 180, "w": 320, "h": 230, "kind": "branch", "size": 14, "link": "[[15 - Pass the Hash (PtH)]]" },
+    { "id": "a2", "text": "NetNTLMv1 / v2\nLa respuesta challenge-response que viaja por la red. Comparte la palabra «NTLM» y es otro objeto.\nNO se reutiliza: crackear o relayar.", "x": 800, "y": 180, "w": 320, "h": 250, "kind": "trap", "size": 14, "link": "[[03 - NTLM por dentro]]" },
+    { "id": "a3", "text": "Tickets y clave AES\nEl ticket se reutiliza (PtT). La clave AES lleva SALT con dominio y principal: la misma contraseña da claves distintas en dominios distintos.", "x": 1170, "y": 180, "w": 320, "h": 250, "kind": "branch", "size": 14, "link": "[[16 - Pass the Ticket (PtT)]]" },
+    { "id": "a4", "text": "MSCACHEv2 (DCC2)\nEl verificador que deja entrar al portátil sin DC. 10 logons por defecto.\nNO es PtH-able: solo cracking, y lento.", "x": 1540, "y": 180, "w": 320, "h": 230, "kind": "trap", "size": 14 },
+
+    { "id": "b0", "text": "En el host, el privilegio decide el almacén.\nSYSTEM o SeDebug para memoria; SYSTEM o SeBackup para las hives.", "x": 60, "y": 700, "w": 320, "h": 220, "kind": "decision", "size": 14 },
+    { "id": "b1", "text": "SAM\nNT hashes de cuentas LOCALES, cifrados con la SysKey de la hive SYSTEM — hacen falta las dos. El botín es admin local, no de dominio: su valor es la reutilización entre clones.", "x": 430, "y": 700, "w": 320, "h": 270, "kind": "branch", "size": 14, "link": "[[08 - Ataque a SAM, SYSTEM y SECURITY]]" },
+    { "id": "b2", "text": "LSASS\nSecretos de las sesiones ACTIVAS: hashes y tickets de cualquiera que haya entrado ahí, incluido el DA que pasó a arreglar algo. El más jugoso y el más vigilado.", "x": 800, "y": 700, "w": 320, "h": 260, "kind": "branch", "size": 14, "link": "[[09 - Ataque a LSASS]]" },
+    { "id": "b3", "text": "LSA secrets\nHive SECURITY: secretos de servicios y la contraseña de la cuenta de máquina EQUIPO$, que es una credencial de dominio de pleno derecho.", "x": 1170, "y": 700, "w": 320, "h": 250, "kind": "branch", "size": 14 },
+    { "id": "b4", "text": "DPAPI y Credential Manager\nNavegador, claves wifi, certificados. La clave deriva de la contraseña del usuario… o de la backup key del dominio.", "x": 1540, "y": 700, "w": 320, "h": 240, "kind": "branch", "size": 14, "link": "[[10 - Ataque a Credential Manager y DPAPI]]" },
+
+    { "id": "c0", "text": "El almacén que casi ningún material cubre, y el que más ha crecido.\nUna cuenta de dominio cualquiera basta para mirarlo.", "x": 60, "y": 1240, "w": 320, "h": 240, "kind": "decision", "size": 14 },
+    { "id": "c1", "text": "gMSA y dMSA\nmsDS-ManagedPassword devuelve un blob con la contraseña EN CLARO. Quién puede leerlo lo decide msDS-GroupMSAMembership, que es un descriptor de seguridad.", "x": 430, "y": 1240, "w": 320, "h": 270, "kind": "branch", "size": 14, "link": "[[01 - Descriptores de seguridad de objetos de AD]]" },
+    { "id": "c2", "text": "Windows LAPS\nmsLAPS-Password es una cadena JSON con la contraseña en claro (claves n, t, p). Con cifrado, msLAPS-EncryptedPassword. El LAPS legado usaba ms-Mcs-AdmPwd, siempre en claro.", "x": 800, "y": 1240, "w": 320, "h": 280, "kind": "branch", "size": 14, "link": "[[47 - LAPS y DPAPI de dominio]]" },
+    { "id": "c3", "text": "Historial de contraseñas\nsecretsdump -history. Oro para cracking: revela el PATRÓN del usuario, y la actual suele ser el patrón + 1.", "x": 1170, "y": 1240, "w": 320, "h": 230, "kind": "branch", "size": 14 },
+    { "id": "c4", "text": "Si controlas un principal listado en msDS-GroupMSAMembership tienes la contraseña en claro de una cuenta de servicio — normalmente privilegiada — sin tocar LSASS.", "x": 1540, "y": 1240, "w": 320, "h": 240, "kind": "cross", "size": 14 },
+
+    { "id": "d0", "text": "El premio mayor, y solo existe aquí.", "x": 2160, "y": 180, "w": 320, "h": 150, "kind": "decision", "size": 15 },
+    { "id": "d1", "text": "NTDS.dit\nLa base de datos de AD: NT hashes y claves Kerberos de TODAS las cuentas, krbtgt incluida.", "x": 2530, "y": 180, "w": 320, "h": 210, "kind": "branch", "size": 14, "link": "[[11 - Ataque a Active Directory y NTDS.dit]]" },
+    { "id": "d2", "text": "Copiándolo con VSS\nHay que tocar disco en el DC. Funciona y se nota.", "x": 2900, "y": 180, "w": 320, "h": 170, "kind": "branch", "size": 14 },
+    { "id": "d3", "text": "O por replicación: DCSync\nEn caliente, sin tocar disco, desde cualquier host. Solo necesitas los derechos de replicación.", "x": 3270, "y": 180, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[33 - DCSync]]" },
+    { "id": "d4", "text": "La backup key de DPAPI también vive solo en los DC, y descifra el DPAPI de CUALQUIER usuario del dominio, retroactivamente. Robarla una vez vale para siempre.", "x": 3640, "y": 180, "w": 320, "h": 240, "kind": "cross", "size": 14 },
+
+    { "id": "e0", "text": "Hay hosts donde el robo clásico no aplica. Reconocerlo ahorra la tarde.", "x": 2160, "y": 700, "w": 320, "h": 180, "kind": "decision", "size": 15 },
+    { "id": "e1", "text": "Windows Hello for Business\nY las claves ligadas a TPM: no hay contraseña ni hash que extraer, porque la clave privada NO SALE del TPM.", "x": 2530, "y": 700, "w": 320, "h": 230, "kind": "trap", "size": 14 },
+    { "id": "e2", "text": "Entonces se abusa de la clave IN SITU\nPides tickets desde el host ya comprometido, en vez de llevarte un secreto. El acceso deja de ser portable.", "x": 2900, "y": 700, "w": 320, "h": 230, "kind": "branch", "size": 14 },
+    { "id": "e3", "text": "O se va a por el PRT\nEn identidad híbrida, el Primary Refresh Token es el equivalente portable: la sesión, no el secreto.", "x": 3270, "y": 700, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[77 - El Primary Refresh Token]]" },
+    { "id": "e4", "text": "Es el mismo desplazamiento que provoca Credential Guard: de robar secretos a reutilizar sesiones. Entenderlo cambia el plan, no solo la herramienta.", "x": 3640, "y": 700, "w": 320, "h": 230, "kind": "cross", "size": 14 },
+
+    { "id": "g0", "text": "Credential access no es «corre mimikatz»: es elegir almacén según dónde estás y qué privilegio tienes.", "x": 2160, "y": 1240, "w": 320, "h": 220, "kind": "decision", "size": 14 },
+    { "id": "g1", "text": "Admin local de un host\n→ SAM, por la reutilización entre clones. Y LSASS, por la sesión de alguien mejor que tú.", "x": 2530, "y": 1240, "w": 320, "h": 220, "kind": "branch", "size": 14 },
+    { "id": "g2", "text": "SeBackupPrivilege sin ser admin\n→ SAM/SYSTEM o NTDS.dit, saltándote las ACL. El privilegio lee, no manda.", "x": 2900, "y": 1240, "w": 320, "h": 220, "kind": "branch", "size": 14 },
+    { "id": "g3", "text": "Solo una cuenta de dominio\n→ EL DIRECTORIO: gMSA, LAPS, GPP y descripciones de cuenta. Sin privilegio local ninguno.", "x": 3270, "y": 1240, "w": 320, "h": 220, "kind": "branch", "size": 14 },
+    { "id": "g4", "text": "Derechos de replicación o DA\n→ DCSync: el dominio entero sin tocar disco. Y ahí se para.", "x": 3640, "y": 1240, "w": 320, "h": 200, "kind": "output", "size": 14 }
+  ],
+
+  "arrows": [
+    { "from": "a0", "to": "a1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "b0", "to": "b1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "c0", "to": "c1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+
+    { "from": "d0", "to": "d1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "d1", "to": "d2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "d2", "to": "d3", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+
+    { "from": "e0", "to": "e1", "fromSide": "right", "toSide": "left", "kind": "trap" },
+    { "from": "e1", "to": "e2", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "e2", "to": "e3", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+
+    { "from": "g0", "to": "g1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "g1", "to": "g2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "g2", "to": "g3", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "g3", "to": "g4", "fromSide": "right", "toSide": "left", "kind": "output", "dashed": true }
+  ]
+}

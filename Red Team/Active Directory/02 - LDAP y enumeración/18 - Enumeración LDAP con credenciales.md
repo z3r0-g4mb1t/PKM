@@ -13,6 +13,9 @@ Area: "[[AD LDAP.base|LDAP]]"
 
 Con una sola cuenta de dominio —por insignificante que sea— LDAP abre casi todo el directorio. <mark style="background: #ADCCFFA6;">Un usuario básico sin privilegios puede enumerar la mayoría de los objetos de AD</mark>: usuarios, grupos y su pertenencia, equipos, trusts, GPOs, la política de contraseñas y las ACLs. Esa es la premisa que hace de AD una base de datos de lectura casi universal, y el motivo por el que conseguir *cualquier* credencial cambia el juego.
 
+> [!tip]+ Y un filtro que devuelve credenciales
+> Las cuentas de equipo **pre-Windows 2000** llevan una contraseña derivada de su propio nombre. Es el atajo más directo de LDAP a cuenta de dominio: [[15 - Filtros de alto valor para el atacante#Cuentas pre-Windows 2000: el filtro que da credenciales, no pistas|el filtro y su trampa]].
+
 # Qué se extrae
 
 Con credenciales, las mismas herramientas de Linux que se usan anónimamente rinden mucho más. El objetivo es construir el inventario que informará los ataques:

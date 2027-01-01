@@ -12,6 +12,9 @@ Area: "[[Fundamentos AD.base|Fundamentos AD]]"
 
 Kerberos es el protocolo por defecto en un dominio y la base de casi todos los ataques de AD de alto impacto: kerberoasting, AS-REP roasting, golden/silver/diamond, delegación, Pass-the-Ticket. Casi nadie lo explica con calma, y por eso esos ataques se memorizan como recetas. Esta nota construye el protocolo; la pieza que de verdad lo explica todo —el **PAC**— tiene nota propia: [[05 - El PAC por dentro]].
 
+> [!tip]+ El lienzo de Kerberos
+> El protocolo entero con cada ataque colgando del mensaje exacto que perfora: [[Kerberos - dónde pincha cada ataque.excalidraw|ver el árbol completo]].
+
 # La idea central: tickets, no contraseñas
 
 NTLM demuestra posesión del hash en **cada** autenticación ([[03 - NTLM por dentro]]). Kerberos cambia el modelo: te autenticas una vez ante el `KDC` (que corre en el DC) y recibes un **ticket** que presentas a los servicios. <mark style="background: #ADCCFFA6;">El servicio **no habla con el DC** para validarte: confía en el ticket porque está cifrado con una clave que solo el DC y él conocen</mark>. Esa confianza descentralizada es lo potente y, a la vez, todo lo explotable.

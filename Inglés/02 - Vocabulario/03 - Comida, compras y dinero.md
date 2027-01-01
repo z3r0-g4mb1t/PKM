@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico de comida, restaurantes, compras y dinero, con los verbos de cocina, los envases y las colocaciones de pago"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[02 - Casa, ciudad y lugares]]"
 Nota siguiente: "[[04 - Salud, cuerpo y deporte]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -66,6 +66,34 @@ Verbos de cocina: `boil` (hervir), `fry` (freír), `bake` (hornear), `roast` (as
 | snack / vegetarian | tentempié / vegetariano |
 | discount / the sales | descuento / las rebajas |
 
+> [!info]+ Sigue por aquí
+> Banco, empresa, publicidad y reclamaciones, en [[24 - Dinero, empresa, publicidad y consumo]]; utensilios y alimentos, en [[28 - La casa por dentro - cocina, objetos y tareas]].
+
+# En frases: así suena en el examen
+
+- *I usually **have lunch** at two and **dinner** at about half past nine.*
+- *I'm **trying to cut down on** sugar.* (reducir)
+- *Shall we **eat out** tonight?* (comer fuera)
+- *Could we have **the bill**, please?*
+- *I **can't afford** to eat in restaurants every week.*
+- *These shoes were a bargain: they **cost** only fifteen euros.*
+- *I bought it **in the sales**.*
+- *I'd like to **return** this jacket and get a refund.*
+- *I'm **saving up for** a new laptop.* (ahorrando para)
+- *I **spend** too much money **on** takeaway food.*
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| cheap | inexpensive | expensive |
+| tasty | delicious | tasteless, disgusting |
+| buy | purchase | sell |
+| customer | client (de servicios) | shop assistant |
+| dessert | sweet, pudding (RU) | starter |
+| cash | money | card |
+
+> [!tip]+ spend y pay
+> *Spend* lleva **on**: *I spent 50 euros **on** shoes*. *Pay* lleva **for**: *I paid 50 euros **for** the shoes*. El precio va siempre pegado al verbo. Con tiempo, *spend + -ing*: *I spent an hour cook**ing***.
+
 # Ejercicios
 
 > [!question]+ 1. Empareja English–Español
@@ -94,3 +122,22 @@ Verbos de cocina: `boil` (hervir), `fry` (freír), `bake` (hornear), `roast` (as
 
 > [!success]- Solución 4
 > 1. **by** — 2. **value** — 3. **do**
+
+> [!question]+ Repaso en formato Core
+> 1. I spent thirty euros ___ a T-shirt. → **A** for · **B** on · **C** in
+> 2. Keep the ___ in case you want to return it. → **A** receipt · **B** prescription · **C** recipe
+> 3. We can't ___ a new car this year. → **A** let · **B** afford · **C** allow
+> 4. Could you ___ me ten euros until Monday? → **A** borrow · **B** lend · **C** owe
+> 5. Waiter, could we have the ___, please? → **A** bill · **B** count · **C** account
+> 6. I'm saving up ___ a holiday. → **A** for · **B** to · **C** on
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (on)
+> 2. **A** (receipt)
+> 3. **B** (afford)
+> 4. **B** (lend)
+> 5. **A** (bill)
+> 6. **A** (for)
+
+> [!question]+ Tu turno, en voz alta
+> 45 segundos: *Do you prefer shopping online or in shops? Why?* Usa *cheaper*, *try on* y *queue*.

@@ -3,8 +3,8 @@ tags:
   - Active-Directory
   - Windows
   - Pentesting/Enumeracion
-Descripción: "Un *trust* enlaza dos dominios para que los usuarios de uno accedan a recursos del otro: tipos, dirección, transitividad y por qué el bosque es el límite de seguridad"
-Fecha de actualización: 2026-12-10
+Descripción: "Qué es un trust, cómo autentica por el referral ticket, y cómo decodificar trustAttributes para saber si ExtraSids va a funcionar antes de intentarlo"
+Fecha de actualización: 2026-12-31
 Nota previa: "[[55 - Detección y OPSEC de MSSQL y SCCM]]"
 Nota siguiente: "[[57 - Ataque a trust hijo a padre]]"
 Area: "[[AD Trusts de dominio.base|Trusts de dominio]]"
@@ -52,6 +52,49 @@ Get-ADTrust -Filter *           # módulo AD
 ```
 
 Desde CMD, `nltest /domain_trusts` y `netdom query trust`. <mark style="background: #FFB8EBA6;">BloodHound los dibuja como aristas entre dominios</mark>, la forma más rápida de ver rutas entre dominios y bosques.
+
+
+# Leer el trust: el decodificador de `trustAttributes`
+
+Saber «qué tipo y qué dirección» no se adivina del nombre: está en el atributo **`trustAttributes`** del TDO, que es una **máscara de bits**. <mark style="background: #FF5582A6;">Decodificarla te dice, antes de intentar nada, si el ataque de la nota siguiente va a funcionar</mark>.
+
+| Bit | Nombre | Qué significa para ti |
+| --- | --- | --- |
+| `0x00000001` | `NON_TRANSITIVE` | «the trust cannot be used transitively» — la confianza no se propaga |
+| `0x00000004` | `QUARANTINED_DOMAIN` | <mark style="background: #FFB86CA6;">SID filtering **activo**</mark>: «the trusted domain is quarantined and is subject to the rules of SID Filtering». ExtraSids no pasa |
+| `0x00000008` | `FOREST_TRANSITIVE` | trust entre las raíces de **dos bosques** distintos |
+| `0x00000010` | `CROSS_ORGANIZATION` | el otro lado «is not part of the organization» |
+| `0x00000020` | `WITHIN_FOREST` | mismo bosque → SID filtering desactivado por defecto → **ExtraSids viable** |
+| `0x00000040` | `TREAT_AS_EXTERNAL` | <mark style="background: #FF5582A6;">un admin ha **relajado** un trust de bosque</mark> |
+| `0x00000200` | `..._NO_TGT_DELEGATION` | «tickets granted under this trust MUST NOT be trusted for delegation» |
+| `0x00000800` | `..._ENABLE_TGT_DELEGATION` | <mark style="background: #8000E1A6;">lo contrario: la delegación **sí** cruza el trust</mark> |
+| `0x00000100` | `TRUST_USES_AES_KEYS` | los TGT que cruzan el trust van en AES, no RC4 |
+
+Tres lecturas que cambian el plan:
+
+- **`0x20` (`WITHIN_FOREST`) sin `0x04`** es el caso cómodo: estás dentro del bosque y el SID filtering no está, así que [[57 - Ataque a trust hijo a padre|ExtraSids]] funciona. Es el escenario por defecto de un bosque normal.
+- **`0x40` (`TREAT_AS_EXTERNAL`) sobre un trust de bosque es un hallazgo que va al informe tal cual.** Microsoft lo dice sin rodeos: «Cross-forest trusts are more stringently filtered than external trusts. **This attribute relaxes those cross-forest trusts to be equivalent to external trusts**». Alguien debilitó deliberadamente la frontera entre bosques, casi siempre para arreglar una aplicación.
+- **`0x800` (`ENABLE_TGT_DELEGATION`)** es el que casi nadie mira: con ese bit, un TGT delegable cruza la frontera del bosque, y por tanto <mark style="background: #FFB86CA6;">la delegación sin restricciones deja de ser un problema de un solo bosque</mark>. Si lo ves, mira quién tiene unconstrained al otro lado ([[35 - Delegación sin restricciones (unconstrained)]]).
+
+Un valor típico se descompone sumando: `trustAttributes = 32` es `WITHIN_FOREST` a secas; `trustAttributes = 8` es un trust de bosque limpio; `trustAttributes = 72` es `FOREST_TRANSITIVE | TREAT_AS_EXTERNAL`, es decir, un trust de bosque al que le han quitado el filtrado fuerte.
+
+```powershell
+Get-ADTrust -Filter * | Select-Object Name,Direction,TrustType,
+    @{n='Attr';e={'0x{0:X}' -f $_.TrustAttributes}},SIDFilteringQuarantined
+Get-DomainTrust | Select-Object SourceName,TargetName,TrustDirection,TrustAttributes
+```
+
+```shell-session
+$ nxc ldap DC_IP -u user -p pass -M enum_trusts
+$ ldapsearch -H ldap://DC_IP -x -D 'user@dom' -W -b 'CN=System,DC=dom,DC=local' \
+      '(objectClass=trustedDomain)' trustPartner trustDirection trustType trustAttributes
+```
+
+> [!warning]+ La dirección se lee al revés de lo que parece
+> `trustDirection` se interpreta **desde el dominio que guarda el TDO**. Un trust *entrante* significa que el otro dominio confía en este, y por tanto que **sus** usuarios pueden entrar aquí; un trust *saliente* es lo contrario. `Get-ADTrust` y PowerView lo muestran ya resuelto (`Inbound`, `Outbound`, `Bidirectional`), y conviene fiarse de esa etiqueta en lugar de interpretar el número a ojo: equivocar la dirección es planificar el ataque hacia el lado que no es.
+
+> [!info]+ Fuentes
+> Los nombres, valores hexadecimales y definiciones de `trustAttributes` están citados literalmente de [MS-ADTS — trustAttributes](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e9a2d23c-c31e-4a6f-88a0-6646fdb51a3c) (consultado 2026-12-31), que es la fuente normativa; el vínculo entre `QUARANTINED_DOMAIN` y el SID filtering y la frase sobre `TREAT_AS_EXTERNAL` son de esa misma página. El mecanismo del PAC al cruzar el borde, en [MS-PAC] § 4.1.2.2.
 
 > [!info]+ El bosque manda
 > Que el bosque sea el límite de seguridad tiene una consecuencia ofensiva directa: si comprometes cualquier dominio hijo, el dominio raíz está a un ataque de distancia. Por eso, tras dominar un dominio, lo siguiente es siempre mapear los trusts.

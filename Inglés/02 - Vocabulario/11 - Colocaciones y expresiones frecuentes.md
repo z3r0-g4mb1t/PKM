@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Colocaciones frecuentes con make, do, have, take y get, y expresiones fijas que suben la naturalidad en writing y speaking"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[10 - Word formation - prefijos y sufijos]]"
 Nota siguiente: "[[12 - Confusing words y falsos amigos]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -43,6 +43,23 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 - Con **keep**: *keep in touch* (seguir en contacto), *keep calm*, *keep fit*, *keep a promise*.
 - Otras muy frecuentes: *pay attention* (prestar atención), *take place* (tener lugar), *give someone a hand* (echar una mano), *make sure* (asegurarse), *have a look* (echar un vistazo).
 
+> [!info]+ Sigue por aquí
+> Verbos con la preposición que piden, en [[19 - Verbos B1 - pensar, decir y relacionarse]]; nombres con la suya, en [[32 - Nombres abstractos y palabras comodín]].
+
+# En frases
+
+- *I **made a mistake** in the first question, but I **did my best**.*
+- *Let's **have a break** and **have a look** at the map.*
+- *The meeting will **take place** on Monday.*
+- *Could you **give me a hand** with these boxes?*
+- *I need to **get in touch with** my bank.*
+- *He never **keeps his promises**.*
+- *It **took me an hour** to find it.*
+- ***Make sure** you lock the door.*
+
+> [!tip]+ La prueba del resultado
+> ¿Queda algo al terminar que antes no existía? *Make*: una tarta, un ruido, un error, una decisión, un amigo. ¿Es una tarea que se tacha de la lista? *Do*: los deberes, la compra, la plancha. Las excepciones que toca memorizar son pocas: *do business, do a favour, make the bed, make a phone call*.
+
 # Ejercicios
 
 > [!question]+ 1. make o do
@@ -72,3 +89,19 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 > [!success]- Solución 4
 > 1. I **made** a mistake — 2. …**had a great time** — 3. She **did** her homework
+
+> [!question]+ Repaso en formato Core
+> 1. Can you ___ me a favour? → **A** make · **B** do · **C** give
+> 2. I have to ___ a phone call. → **A** make · **B** do · **C** have
+> 3. The concert will ___ place in June. → **A** take · **B** have · **C** make
+> 4. ___ sure you bring your passport. → **A** Do · **B** Make · **C** Be to
+> 5. We ___ a great time at your party. → **A** spent us · **B** had · **C** passed
+> 6. She ___ attention in class. → **A** gives · **B** puts · **C** pays
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (do)
+> 2. **A** (make)
+> 3. **A** (take)
+> 4. **B** (Make)
+> 5. **B** (had)
+> 6. **C** (pays)

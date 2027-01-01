@@ -5,9 +5,9 @@ tags:
   - Pentesting/Reporting
   - Tipo/Defensa
 Descripción: "Cómo se defiende AD y por qué le importa al pentester: qué controles esperar, qué ataques van a fallar por su culpa y dónde siguen teniendo agujeros explotables"
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-31
 Nota previa: "[[63 - Persistencia de directorio]]"
-Nota siguiente: "[[65 - Auditoría avanzada en AD]]"
+Nota siguiente: "[[64b - El bloqueo de NTLM y su retirada]]"
 Area: "[[AD Defensa y arsenal.base|Defensa y arsenal]]"
 ---
 
@@ -27,8 +27,9 @@ No se protege lo que no se conoce. La base es un inventario vivo: cuentas privil
 | `LAPS` / LAPS v2 | Reutilización de admin local ([[27 - Password Spraying interno]]) |
 | Deshabilitar `LLMNR`/`NBT-NS` (y `mDNS`) | [[21 - Envenenamiento LLMNR y NBT-NS]] |
 | `SMB signing` + LDAP signing/channel binding **+ parche oct-2026** | NTLM relay ([[23 - NTLM Relay]]) |
+| Bloqueo de NTLM (`Restrict NTLM`) → [[64b - El bloqueo de NTLM y su retirada]] | Relay, PtH de dominio y envenenamiento, **de golpe** |
 | Administración por niveles (tier 0/1/2) | Movimiento lateral, sesiones de DA en estaciones |
-| Remote Credential Guard para RDP + **no** habilitar Restricted Admin salvo desde PAW | Robo de credenciales por RDP y Pass-the-Hash sobre RDP ([[46 - Movimiento lateral]]) |
+| Remote Credential Guard para RDP, forzado por **política de cliente** en los equipos gestionados | Robo de credenciales por RDP. <mark style="background: #FF5582A6;">No cubre Pass-the-Hash</mark> — ver el aviso del final ([[46 - Movimiento lateral]]) |
 | Rotar `krbtgt` (2×) | [[60 - Golden ticket]] y SID History cross-domain |
 | Selective Authentication en trusts salientes | Kerberoasting cross-forest y foreign membership ([[58 - Abuso de trust cross-forest]]) |
 | SID filtering/quarantine + auditar `sIDHistory` + `EnableSidHistory` off tras migraciones | ExtraSids / SID History ([[57 - Ataque a trust hijo a padre]]) |
@@ -86,6 +87,11 @@ Eso último es el control que de verdad duele: un DA al que la política solo pe
 # El modelo por niveles (tiering)
 
 El control estructural más potente sigue siendo <mark style="background: #8000E1A6;">separar las credenciales por niveles</mark>: los admins de dominio (tier 0) nunca inician sesión en estaciones (tier 2), así comprometer un endpoint no expone credenciales de DA. Rompe la premisa de casi todo el movimiento lateral — y las Authentication Policies son el mecanismo técnico que lo hace cumplir en vez de confiar en la disciplina del equipo.
+
+> [!warning]+ «RCG sí, Restricted Admin no» no se puede configurar en el host
+> Es la recomendación que se repite y <mark style="background: #FF5582A6;">no es implementable tal cual</mark>: Microsoft documenta **la misma clave** —`DisableRestrictedAdmin = 0` en `HKLM\SYSTEM\CurrentControlSet\Control\Lsa`— como requisito del host para **los dos** modos. Habilitar RCG en un servidor lo deja, por la misma acción, aceptando conexiones en Restricted Admin, y por tanto **Pass-the-Hash sobre RDP**.
+>
+> La separación existe solo del **lado del cliente** (`Restrict delegation of credentials to remote servers` → `Require Remote Credential Guard`), que ata a los equipos gestionados de la organización y no al cliente del atacante. <mark style="background: #8000E1A6;">Traducido al informe</mark>: RCG reduce la exposición de credenciales de tus administradores, pero no es un control contra PtH por RDP; para eso hacen falta Protected Users, Authentication Policies o cerrar RDP de entrada. Detalle y fuente en [[46 - Movimiento lateral]].
 
 > [!info]+ Material de informe
 > Esta nota es la chuleta de remediación: por cada hallazgo del engagement, aquí está el control que lo cierra. Mapea cada uno a MITRE ATT&CK para dar contexto al cliente. Y recuerda que «el control existe pero en auditoría» es un hallazgo, no una mitigación.

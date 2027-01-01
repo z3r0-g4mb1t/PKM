@@ -13,6 +13,9 @@ Area: "[[AD MSSQL y SCCM.base|MSSQL y SCCM]]"
 
 <mark style="background: #ADCCFFA6;">`Microsoft Configuration Manager` (MECM, antes SCCM) gestiona el despliegue de software y parches a miles de equipos</mark>. Esa posición privilegiada —cuentas con acceso a todo el parque, credenciales almacenadas, un servidor que todos obedecen— lo convierte en una de las superficies de escalada más jugosas de un AD empresarial, y una que CRTO (v2) cubre. Es territorio relativamente nuevo: la investigación madura (el proyecto **Misconfiguration Manager** de SpecterOps) es de 2023-2024.
 
+> [!tip]+ La invocación real
+> Los cuatro módulos de `sccmhunter` en orden, con el aviso de que la autenticación NTLM del módulo `admin` está bloqueada desde la versión 2509: [[67b - Arsenal AD - las invocaciones que importan]].
+
 # La taxonomía: seis familias de ataque, tres de defensa
 
 Misconfiguration Manager ordena los ataques en familias, que es como conviene pensarlos:
@@ -87,7 +90,7 @@ Todos son variantes de **coerción + relay**, y todos piden lo mismo: credencial
 | --- | --- |
 | `TAKEOVER-1` | MSSQL de la site database remota |
 | `TAKEOVER-2` | SMB de la site database remota |
-| `TAKEOVER-3` | HTTP de AD CS ([[42 - Escalada por la CA y sus endpoints (ESC6, ESC7, ESC8, ESC11)|ESC8]]) |
+| `TAKEOVER-3` | HTTP de AD CS ([[42 - Escalada por la CA y sus endpoints (ESC6, ESC7, ESC8, ESC11)\|ESC8]]) |
 | `TAKEOVER-4` | Del CAS al primary site server de origen |
 | `TAKEOVER-5` | AdminService en un SMS Provider remoto |
 | `TAKEOVER-6` | SMB del SMS Provider remoto |

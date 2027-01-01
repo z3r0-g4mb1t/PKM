@@ -13,6 +13,12 @@ Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
 
 <mark style="background: #ADCCFFA6;">La delegación basada en recursos (RBCD) invierte quién decide la delegación: la configura el **recurso de destino**, no el servidor que delega</mark>. El objetivo dice, en su atributo `msDS-AllowedToActOnBehalfOfOtherIdentity`, qué cuentas pueden actuar en su nombre. Eso la vuelve la variante más abusada con diferencia: no hace falta ser Domain Admin para configurarla, basta con poder **escribir ese atributo** sobre un objeto equipo — un permiso (`GenericWrite`, `GenericAll`, `WriteProperty`) mucho más común que los de las otras dos.
 
+> [!tip]+ La invocación real
+> `Powermad` paso a paso, y por qué la cuenta que creas no la puedes borrar tú: [[67b - Arsenal AD - las invocaciones que importan]].
+
+> [!tip]+ El lienzo de delegación
+> La cadena de cuatro pasos y las salidas cuando no hay cuota: [[Delegación de Kerberos - qué tienes y qué haces.excalidraw|ver el árbol]].
+
 # La cadena completa
 
 El ataque canónico convierte <mark style="background: #FFB86CA6;">un `GenericWrite` sobre un equipo en ejecución como `SYSTEM`/`Administrator` en ese equipo</mark>:

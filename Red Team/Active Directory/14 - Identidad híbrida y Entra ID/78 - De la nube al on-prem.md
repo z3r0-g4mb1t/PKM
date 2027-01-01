@@ -5,7 +5,7 @@ tags:
   - Pentesting/Post-Explotacion
 Descripción: "Tienes un rol privilegiado en el tenant y quieres el AD: empujar scripts por Intune como SYSTEM, el servidor de Connect, password writeback y el abuso del Cloud Kerberos Trust"
 Fecha de actualización: 2026-11-23
-Nota previa: "[[77 - El Primary Refresh Token]]"
+Nota previa: "[[77b - FOCI - la familia de client IDs]]"
 Nota siguiente: "[[79 - Detección y OPSEC en identidad híbrida]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---

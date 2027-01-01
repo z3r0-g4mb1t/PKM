@@ -7,11 +7,14 @@ tags:
 Descripción: "Obligar a una máquina (idealmente un DC) a autenticarse contra ti: PrinterBug, PetitPotam, DFSCoerce y el truco de WebClient para saltar a HTTP y relayar a LDAP"
 Fecha de actualización: 2026-11-23
 Nota previa: "[[21 - Envenenamiento LLMNR y NBT-NS]]"
-Nota siguiente: "[[23 - NTLM Relay]]"
+Nota siguiente: "[[23 - NTLM Relay]]. Las invocaciones de `Coercer` y sus tres modos, en [[67b - Arsenal AD - las invocaciones que importan]]"
 Area: "[[AD Ataques de credenciales.base|Ataques de credenciales]]"
 ---
 
 <mark style="background: #ADCCFFA6;">La coerción de autenticación obliga a una máquina remota —idealmente un DC o un servidor con delegación— a autenticarse contra un host que tú controlas</mark>. Por sí sola no da nada: la víctima se conecta a ti y te entrega su `NetNTLM`, no al revés. Su valor está en lo que haces después con esa autenticación, y ahí es donde se vuelve demoledora. Es el **disparador universal** de las cadenas más limpias a Domain Admin de 2026, porque fuerza a una **cuenta de máquina privilegiada** (la del propio DC, `SYSTEM`) a hablar contigo sin que medie ningún usuario.
+
+> [!tip]+ Coerción y relay son un solo árbol de decisión
+> Esta nota es el gatillo; [[23 - NTLM Relay]] es lo que haces con él. Verlos por separado es lo que hace fallar el ataque. El recorrido completo —objetivo → destino → SMB o HTTP → gatillo— está en el lienzo [[Coerción y NTLM Relay - árbol de decisión.excalidraw|Coerción y NTLM Relay — árbol de decisión]].
 
 # El patrón: coerción es solo el gatillo
 

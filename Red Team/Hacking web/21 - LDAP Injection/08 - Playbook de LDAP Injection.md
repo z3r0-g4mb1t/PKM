@@ -157,7 +157,7 @@ Si el positivo no da positivo, no hay oráculo: por la [[03 - Exfiltración de d
 | Línea base vs payload, lado a lado | Demuestra la diferencia de comportamiento |
 | La identidad obtenida | Fija la severidad real |
 | La arquitectura identificada | Dirige la corrección: escape, `bind`, o `Compare` para autorizar |
-| Ventana temporal de la actividad | <mark style="background: #8000E1A6;">Ahorra al SOC del cliente investigar tu propio ruido</mark> ([[07 - Detección y telemetría de LDAP Injection|telemetría]]) |
+| Ventana temporal de la actividad | <mark style="background: #8000E1A6;">Ahorra al SOC del cliente investigar tu propio ruido</mark> ([[07 - Detección y telemetría de LDAP Injection\|telemetría]]) |
 | Corrección concreta, no "sanitizar" | `ldap_escape($v,'',LDAP_ESCAPE_FILTER)` + exigir `count === 1` + rechazar contraseña vacía |
 
 > [!important]+ Severidad: sé honesto con la arquitectura

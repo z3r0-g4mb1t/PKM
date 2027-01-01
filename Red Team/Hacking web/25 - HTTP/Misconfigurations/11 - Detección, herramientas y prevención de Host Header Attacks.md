@@ -26,7 +26,7 @@ Cierre operativo del bloque de Host Header: cómo **detectarlos con método**, c
 | - | - |
 | **Burp Repeater** | Manipular `Host`/override headers y observar el reflejo. El flujo base |
 | **Param Miner** | *Guess headers* prueba automáticamente la lista de override headers y detecta cuáles se reflejan / son unkeyed |
-| **ffuf** | Fuzzing del `Host` para [[07 - Bypass de autenticación por Host Header|auth bypass por IP]] y descubrimiento de vhosts |
+| **ffuf** | Fuzzing del `Host` para [[07 - Bypass de autenticación por Host Header\|auth bypass por IP]] y descubrimiento de vhosts |
 | **Interactsh / Burp Collaborator** | Capturar el callback OOB del token de reset o de credenciales |
 | **nuclei** | Templates `host-header-injection`, `web cache poisoning` para triage |
 | **SecLists** | Wordlists de override headers y de valores localhost/internos |

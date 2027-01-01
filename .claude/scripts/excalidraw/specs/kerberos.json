@@ -1,0 +1,109 @@
+{
+  "frames": [
+    { "id": "fL", "name": "Cómo se lee", "x": -820, "y": 100, "w": 440, "h": 800 },
+    { "id": "fK", "name": "Transversal · lo que te frena en 2026", "x": -820, "y": 960, "w": 440, "h": 1290 },
+    { "id": "fT", "name": "Transversal · telemetría", "x": -820, "y": 2310, "w": 440, "h": 880 },
+
+    { "id": "f0", "name": "1 · AS-REQ — el cliente prueba que conoce su clave", "x": 0, "y": 100, "w": 1910, "h": 440 },
+    { "id": "f1", "name": "2 · AS-REP — el KDC entrega el TGT, cifrado con la clave de krbtgt", "x": 0, "y": 580, "w": 1910, "h": 440 },
+    { "id": "f2", "name": "3 · TGS-REQ — presentas el TGT y pides un SPN", "x": 0, "y": 1060, "w": 1910, "h": 440 },
+    { "id": "f3", "name": "4 · TGS-REP — el TGS, cifrado con la clave del dueño del SPN", "x": 0, "y": 1540, "w": 1910, "h": 440 },
+
+    { "id": "f4", "name": "El desvío · S4U y las tres delegaciones", "x": 2100, "y": 100, "w": 1910, "h": 740 },
+    { "id": "f5", "name": "Ya tienes un ticket · qué haces con él", "x": 2100, "y": 880, "w": 1910, "h": 440 },
+    { "id": "f6", "name": "Forjar en vez de pedir · los cuatro tickets falsos, comparados", "x": 2100, "y": 1360, "w": 1910, "h": 440 }
+  ],
+
+  "labels": [
+    { "id": "T", "text": "Kerberos · dónde pincha cada ataque", "x": 0, "y": -150, "w": 1500, "size": 44, "font": "hand", "align": "left" },
+    { "id": "T2", "text": "Los cuatro mensajes del protocolo, en orden. Cada ataque cuelga del mensaje exacto que perfora: si sabes qué clave cifra qué, no hay que memorizar ninguna receta.", "x": 0, "y": -80, "w": 1500, "size": 16, "font": "sans", "align": "left" }
+  ],
+
+  "nodes": [
+    { "id": "lg0", "text": "Las zonas 1-4 son los cuatro mensajes del protocolo, en orden.\nEn cada una: a la izquierda qué ocurre, a la derecha el ataque que lo perfora y cómo se hace.", "x": -800, "y": 160, "w": 400, "h": 160, "kind": "neutral", "size": 14, "align": "left" },
+    { "id": "lg1", "text": "El mensaje del protocolo, o el comando", "x": -800, "y": 340, "w": 400, "h": 60, "kind": "main", "size": 14 },
+    { "id": "lg2", "text": "Decisión o cabecera de zona", "x": -800, "y": 420, "w": 400, "h": 60, "kind": "decision", "size": 14 },
+    { "id": "lg3", "text": "El ataque que perfora ese mensaje", "x": -800, "y": 500, "w": 400, "h": 60, "kind": "branch", "size": 14 },
+    { "id": "lg4", "text": "Control que lo frena, o trampa", "x": -800, "y": 580, "w": 400, "h": 60, "kind": "trap", "size": 14 },
+    { "id": "lg5", "text": "Matiz de criterio u OPSEC", "x": -800, "y": 660, "w": 400, "h": 60, "kind": "cross", "size": 14 },
+    { "id": "lg6", "text": "El protocolo construido con calma:\nKerberos por dentro", "x": -800, "y": 740, "w": 400, "h": 90, "kind": "neutral", "size": 14, "link": "[[04 - Kerberos por dentro]]" },
+
+    { "id": "k1", "text": "CVE-2026-20833 · el RC4 implícito ha muerto\nDesde las actualizaciones del 14-abr-2026 el KDC asume AES-SHA1 (0x18) cuando la cuenta NO tiene msDS-SupportedEncryptionTypes. El downgrade a RC4 ya no sale solo.", "x": -800, "y": 1020, "w": 400, "h": 240, "kind": "trap", "size": 14 },
+    { "id": "k2", "text": "Pero RC4 no se ha eliminado\nSi un administrador lo puso EXPLÍCITAMENTE (p. ej. 0x24), el KDC lo sigue honrando. Ahora roasteas a los explícitamente mal configurados, no a los que nadie tocó.", "x": -800, "y": 1280, "w": 400, "h": 230, "kind": "cross", "size": 14 },
+    { "id": "k3", "text": "Y la KB se contradice\nUna sección dice que el enforcement llega en abril de 2026 y otra que en julio. Comprueba el estado REAL del DC; no cites la fecha en el informe.", "x": -800, "y": 1530, "w": 400, "h": 210, "kind": "trap", "size": 14 },
+    { "id": "k4", "text": "FAST (armoring)\nMete el AS-REQ/REP en un túnel cifrado con la clave de la MÁQUINA. Protege el intercambio, no el ticket emitido: no para kerberoasting ni AS-REP roasting.", "x": -800, "y": 1760, "w": 400, "h": 230, "kind": "trap", "size": 14 },
+    { "id": "k5", "text": "El reloj: 5 minutos de tolerancia. Fuera de margen, Kerberos entero falla y el error no se parece a un problema de reloj. ntpdate contra el DC antes de empezar.", "x": -800, "y": 2010, "w": 400, "h": 180, "kind": "cross", "size": 14 },
+
+    { "id": "t1", "text": "4768 (TGT emitido) y 4769 (TGS emitido)\nSon los dos eventos que lo sostienen todo. Lo que delata no es su presencia: es su AUSENCIA o su proporción.", "x": -800, "y": 2370, "w": 400, "h": 220, "kind": "cross", "size": 14 },
+    { "id": "t2", "text": "El Ticket Encryption Type del 4769\nPedir tickets RC4 (0x17) en un dominio AES es una anomalía, y es la detección estándar de kerberoasting.", "x": -800, "y": 2610, "w": 400, "h": 200, "kind": "cross", "size": 14 },
+    { "id": "t3", "text": "Eventos 201-209 de Kdcsvc en el log de Sistema, más el código 0xE (KDC_ERR_ETYPE_NOTSUPP) cuando un servicio solo tiene RC4.", "x": -800, "y": 2830, "w": 400, "h": 180, "kind": "cross", "size": 14 },
+    { "id": "t4", "text": "OPSEC de Kerberos, ticket a ticket", "x": -800, "y": 3030, "w": 400, "h": 100, "kind": "neutral", "size": 14, "link": "[[70 - OPSEC de Kerberos]]" },
+
+    { "id": "a1", "text": "El cliente manda un timestamp cifrado con SU PROPIA clave. El KDC lo descifra con la que él guarda: si cuadra, el cliente probó conocerla.\nEso es la pre-autenticación.", "x": 60, "y": 180, "w": 320, "h": 250, "kind": "main", "size": 14 },
+    { "id": "a2", "text": "AS-REP ROASTING\nSi la cuenta tiene DONT_REQ_PREAUTH, el KDC responde SIN exigir nada y te entrega material cifrado con la clave del usuario. Crackeable offline.", "x": 430, "y": 180, "w": 320, "h": 250, "kind": "branch", "size": 14, "link": "[[29 - AS-REP Roasting]]" },
+    { "id": "a3", "text": "GetNPUsers.py dom/ -usersfile users.txt -format hashcat\nRubeus.exe asreproast /format:hashcat", "x": 800, "y": 180, "w": 320, "h": 200, "kind": "main", "size": 13, "font": "sans" },
+    { "id": "a4", "text": "Es el ataque más barato del área: no necesita credenciales, solo una lista de usuarios válidos. Por eso va siempre en el primer barrido.", "x": 1170, "y": 180, "w": 320, "h": 210, "kind": "cross", "size": 14 },
+    { "id": "a5", "text": "FAST no lo tapa\nEsas cuentas no hacen pre-auth, así que no hay túnel que las proteja. La cura real es quitarles DONT_REQ_PREAUTH.", "x": 1540, "y": 180, "w": 320, "h": 220, "kind": "trap", "size": 14 },
+
+    { "id": "b1", "text": "El KDC devuelve el TGT CIFRADO CON LA CLAVE DE KRBTGT (RID 502). El cliente no puede leerlo: solo lo guarda y lo reutiliza en cada petición.", "x": 60, "y": 660, "w": 320, "h": 250, "kind": "main", "size": 14 },
+    { "id": "b2", "text": "GOLDEN TICKET\nCon el hash de krbtgt forjas TGT para quien quieras, con los grupos que quieras. Es el techo del dominio: ya no pides, emites.", "x": 430, "y": 660, "w": 320, "h": 250, "kind": "branch", "size": 14, "link": "[[60 - Golden ticket]]" },
+    { "id": "b3", "text": "Y por eso se caza\nUn golden ticket se FORJA, no se pide: no existe el 4768 correspondiente. Un 4769 sin su 4768 previo es la firma del ataque.", "x": 800, "y": 660, "w": 320, "h": 230, "kind": "trap", "size": 14 },
+    { "id": "b4", "text": "PASS-THE-TICKET\nLa alternativa sin forjar: reutilizas un TGT robado de memoria. Menos ruido y menos permanencia — caduca cuando caducaba.", "x": 1170, "y": 660, "w": 320, "h": 230, "kind": "branch", "size": 14 },
+    { "id": "b5", "text": "Rotar krbtgt DOS VECES es lo que mata un golden ticket. Una sola vez no basta: el historial de claves mantiene la anterior válida.", "x": 1540, "y": 660, "w": 320, "h": 210, "kind": "cross", "size": 14 },
+
+    { "id": "c1", "text": "Presentas el TGT y pides un SPN concreto (MSSQLSvc/sql01.dom:1433). El SPN identifica al servicio y apunta a la cuenta que lo ejecuta.", "x": 60, "y": 1140, "w": 320, "h": 250, "kind": "main", "size": 14 },
+    { "id": "c2", "text": "KERBEROASTING\nCualquier usuario autenticado puede pedir el TGS de CUALQUIER SPN. El KDC no comprueba si tienes permiso de usar ese servicio: eso lo decide el servicio después.", "x": 430, "y": 1140, "w": 320, "h": 260, "kind": "branch", "size": 14, "link": "[[28 - Kerberoasting]]" },
+    { "id": "c3", "text": "GetUserSPNs.py -request dom/user:pass\nRubeus.exe kerberoast /nowrap", "x": 800, "y": 1140, "w": 320, "h": 170, "kind": "main", "size": 13, "font": "sans" },
+    { "id": "c4", "text": "El etype decide si es viable\nHashcat 13100 (RC4) frente a 19700 (AES). No es solo sigilo: un TGS en AES puede ser sencillamente incrackeable con tu presupuesto.", "x": 1170, "y": 1140, "w": 320, "h": 250, "kind": "cross", "size": 14 },
+    { "id": "c5", "text": "Desde Server 2025 los DC no emiten TGT en RC4 en absoluto. El downgrade deja de ser una opción, no una mala opción.", "x": 1540, "y": 1140, "w": 320, "h": 200, "kind": "trap", "size": 14 },
+
+    { "id": "d1", "text": "El TGS viene cifrado con la clave de la cuenta DUEÑA DEL SPN — y esa clave es su hash. Por eso un TGS es material crackeable y no solo un permiso.", "x": 60, "y": 1620, "w": 320, "h": 250, "kind": "main", "size": 14 },
+    { "id": "d2", "text": "SILVER TICKET\nCon el hash de la cuenta de servicio forjas TGS para ESE servicio. No pasa por el KDC, así que no genera 4769: es el más silencioso de la familia.", "x": 430, "y": 1620, "w": 320, "h": 250, "kind": "branch", "size": 14, "link": "[[61 - Silver ticket]]" },
+    { "id": "d3", "text": "DIAMOND / SAPPHIRE\nPides un ticket legítimo y le modificas el PAC. Tiene su 4768 y su 4769 correlativos, y por eso evade la detección que caza al golden.", "x": 800, "y": 1620, "w": 320, "h": 250, "kind": "branch", "size": 14, "link": "[[62 - Diamond y Sapphire tickets]]" },
+    { "id": "d4", "text": "Lo que rompe el silver\nSi el servicio valida la firma del PAC contra el KDC, el ticket forjado cae. Es el control que convierte el silver en algo del pasado.", "x": 1170, "y": 1620, "w": 320, "h": 230, "kind": "trap", "size": 14 },
+    { "id": "d5", "text": "El silver no toca el DC: ni lo ve pasar. La contrapartida es que solo vale para un servicio y muere cuando esa cuenta rota su contraseña.", "x": 1540, "y": 1620, "w": 320, "h": 210, "kind": "cross", "size": 14 },
+
+    { "id": "s0", "text": "Las tres delegaciones manipulan este mismo flujo con S4U2Self y S4U2Proxy.\nLa pregunta siempre es la misma: ¿QUIÉN confía en quién, y dónde está escrita esa confianza?", "x": 2160, "y": 180, "w": 320, "h": 260, "kind": "decision", "size": 14, "link": "[[34 - Primer de delegación de Kerberos]]" },
+    { "id": "s1", "text": "UNCONSTRAINED\nEl servicio recibe una COPIA de tu TGT. Si coaccionas al DC a autenticarse contra él, te llevas el TGT del DC. La confianza vive en el servicio.", "x": 2530, "y": 180, "w": 320, "h": 250, "kind": "branch", "size": 14, "link": "[[35 - Delegación sin restricciones (unconstrained)]]" },
+    { "id": "s2", "text": "CONSTRAINED\nS4U2Self + S4U2Proxy: el servicio pide tickets EN TU NOMBRE, pero solo hacia los SPN de su lista. La confianza vive en el servicio, acotada.", "x": 2900, "y": 180, "w": 320, "h": 250, "kind": "branch", "size": 14, "link": "[[36 - Delegación restringida (constrained)]]" },
+    { "id": "s3", "text": "RBCD\nLa confianza se escribe en el DESTINO (msDS-AllowedToActOnBehalfOfOtherIdentity). Por eso basta GenericWrite sobre el objetivo: tú decides quién le delega.", "x": 3270, "y": 180, "w": 320, "h": 260, "kind": "branch", "size": 14, "link": "[[37 - Delegación basada en recursos (RBCD)]]" },
+    { "id": "s4", "text": "findDelegation.py -target-domain dom dom/user\nGet-DomainUser -TrustedToAuth", "x": 2160, "y": 470, "w": 320, "h": 160, "kind": "main", "size": 13, "font": "sans" },
+    { "id": "s5", "text": "Lo que corta las tres\nProtected Users y el flag «Account is sensitive and cannot be delegated». Si tu objetivo los tiene, la delegación no te lleva a él por mucho que la configures.", "x": 2530, "y": 470, "w": 320, "h": 250, "kind": "trap", "size": 14 },
+    { "id": "s6", "text": "RBCD necesita una cuenta de máquina que controles. La creas tú: ms-DS-MachineAccountQuota vale 10 por defecto y cualquier usuario del dominio puede usarlo.", "x": 2900, "y": 470, "w": 320, "h": 230, "kind": "cross", "size": 14, "link": "[[67b - Arsenal AD - las invocaciones que importan]]" },
+
+    { "id": "u1", "text": "PASS-THE-TICKET\nInyectas el ticket en tu sesión y usas lo que ya estaba autorizado.\nRubeus.exe ptt /ticket:<b64>\nexport KRB5CCNAME=ticket.ccache", "x": 2160, "y": 960, "w": 320, "h": 250, "kind": "main", "size": 13 },
+    { "id": "u2", "text": "OVERPASS-THE-HASH\nDel hash NT a un TGT legítimo. Convierte un Pass-the-Hash en Kerberos puro, que es lo que esperan ver los controles.", "x": 2530, "y": 960, "w": 320, "h": 230, "kind": "branch", "size": 14 },
+    { "id": "u3", "text": "DOUBLE HOP\nPor WinRM tu ticket NO viaja al tercer salto. No es un bug ni una mitigación: es que no hay delegación configurada y Kerberos hace lo correcto.", "x": 2900, "y": 960, "w": 320, "h": 250, "kind": "trap", "size": 14, "link": "[[48 - El problema Double Hop de Kerberos]]" },
+    { "id": "u4", "text": "Un ticket robado caduca: el TGT vive 10 h y se renueva hasta 7 días. Un hash robado, no. Por eso la persistencia seria se construye sobre claves, no sobre tickets.", "x": 3270, "y": 960, "w": 320, "h": 230, "kind": "cross", "size": 14 },
+
+    { "id": "q0", "text": "Cuatro formas de tener un ticket que no deberías.\nSe diferencian en QUÉ clave necesitas y QUÉ rastro dejan.", "x": 2160, "y": 1440, "w": 320, "h": 200, "kind": "decision", "size": 14, "link": "[[71 - Forjado de tickets y su detección]]" },
+    { "id": "q1", "text": "GOLDEN\nClave: krbtgt · Alcance: todo el dominio · Rastro: un 4769 sin 4768 previo.", "x": 2530, "y": 1440, "w": 320, "h": 190, "kind": "branch", "size": 14 },
+    { "id": "q2", "text": "SILVER\nClave: la cuenta del servicio · Alcance: ese servicio · Rastro: ninguno en el DC, no pasa por él.", "x": 2900, "y": 1440, "w": 320, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "q3", "text": "DIAMOND\nClave: krbtgt, pero MODIFICAS uno legítimo · Rastro: correlación normal, evade la caza del golden.", "x": 3270, "y": 1440, "w": 320, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "q4", "text": "SAPPHIRE\nComo diamond, pero el PAC privilegiado lo obtienes vía S4U2Self: ni siquiera lo inventas, te lo da el KDC.", "x": 3640, "y": 1440, "w": 320, "h": 210, "kind": "branch", "size": 14 }
+  ],
+
+  "arrows": [
+    { "from": "a1", "to": "a2", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "a2", "to": "a3", "fromSide": "right", "toSide": "left", "kind": "main" },
+
+    { "from": "b1", "to": "b2", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "b2", "to": "b3", "fromSide": "right", "toSide": "left", "kind": "trap" },
+
+    { "from": "c1", "to": "c2", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "c2", "to": "c3", "fromSide": "right", "toSide": "left", "kind": "main" },
+
+    { "from": "d1", "to": "d2", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "d2", "to": "d3", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+
+    { "from": "s0", "to": "s4", "kind": "main" },
+
+    { "from": "u1", "to": "u2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "u2", "to": "u3", "fromSide": "right", "toSide": "left", "kind": "trap" },
+
+    { "from": "q0", "to": "q1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "q1", "to": "q2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "q2", "to": "q3", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "q3", "to": "q4", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true }
+  ]
+}

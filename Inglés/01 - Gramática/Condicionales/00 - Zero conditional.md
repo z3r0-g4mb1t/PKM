@@ -2,60 +2,151 @@
 tags:
   - Ingles/Gramatica
   - Tipo/Introduccion
-Descripción: "El zero conditional para verdades generales y automatismos (if + presente, presente), y cuándo if equivale a when"
-Fecha de actualización: 2026-08-03
+Descripción: "If + presente, presente para lo que siempre se cumple, el mapa de los cuatro condicionales y unless como equivalente de if not"
+Fecha de actualización: 2027-01-01
 Nota previa: ""
 Nota siguiente: "[[01 - First conditional]]"
 Area: "[[Condicionales.base|Condicionales]]"
 ---
 
-<mark style="background: #ADCCFFA6;">El *zero conditional* expresa verdades generales y relaciones causa-efecto que se cumplen **siempre**</mark>: leyes de la naturaleza, automatismos, instrucciones.
+<mark style="background: #ADCCFFA6;">El *zero conditional* dice que una cosa lleva siempre a la otra: if + presente, presente</mark>. Si calientas hielo, se derrite. No es una predicción sobre hoy, es cómo funciona el mundo (o tu vida).
 
-# Estructura
+# El mapa de los condicionales
 
-**If + present simple, + present simple.** Las dos mitades en presente.
+Conviene ver los cuatro juntos antes de ir uno a uno. <mark style="background: #8000E1A6;">Cada paso a la derecha se aleja de la realidad, y el verbo retrocede un tiempo</mark>:
 
-*If you **heat** ice, it **melts**. If I **don't sleep**, I **feel** terrible.*
+| | Zero | First | Second | Third |
+| --- | --- | --- | --- | --- |
+| Idea | siempre pasa | puede pasar | imaginario o poco probable | ya no tiene remedio |
+| Mitad con *if* | presente | presente | **past simple** | **past perfect** |
+| Otra mitad | presente | **will** + base | **would** + base | **would have** + participio |
+| Ejemplo | *If I **drink** coffee, I **don't sleep**.* | *If I **drink** this, I **won't sleep**.* | *If I **drank** less, **I'd sleep** better.* | *If I **hadn't drunk** it, **I'd have slept**.* |
 
-Se puede invertir el orden (sin coma si empieza por la principal): *Ice melts if you heat it.*
+<mark style="background: #FF5582A6;">En la mitad con *if* no van nunca *will* ni *would*</mark>. Con esa regla sola se contesta la mayoría de las preguntas de condicionales del Core.
 
-# if vs when
+# Estructura del zero
 
-<mark style="background: #8000E1A6;">En el zero conditional, `if` y `when` son casi intercambiables</mark> porque el resultado es siempre el mismo: *When/If you press this button, the machine stops.*
+**If + present simple, present simple**
 
-# Casos atípicos
+- *If you **mix** blue and yellow, you **get** green.*
+- *If I **don't have** breakfast, I **feel** terrible.*
+- *My dog **barks** if he **hears** the lift.*
 
-- **Instrucciones** con imperativo en la principal: *If the light **turns** red, **stop**.*
-- Con `unless` (= if not): *Plants die **unless** you water them.*
+Coma: si *if* va delante, hay coma en medio; si va detrás, no.
 
-> [!warning]+ Fallos típicos
-> - Meter `will`: *If you heat ice, it will melt* — eso ya es predicción (first conditional), no verdad general.
-> - Coma cuando empieza por la principal: *Ice melts if you heat it* (sin coma).
+Aquí *if* se puede cambiar por **when** sin que cambie nada: ***When** I don't have breakfast, I feel terrible.* Si el cambio funciona, es zero.
 
-> [!warning]+ Trampas de examen ("para pillar")
-> - **Verdad general/automatismo → zero** (dos presentes). **Situación futura concreta → first** (will).
-> - `unless` = `if not`; no lleva otra negación detrás.
+# Con imperativo
+
+Para instrucciones, la segunda mitad puede ser una orden:
+- *If the alarm **rings**, **leave** the building.*
+- *If you **don't understand**, **ask**.*
+
+# unless = if not
+
+- *Plants die **if** you **don't** water them.* = *Plants die **unless** you water them.*
+
+`Unless` ya lleva el *no* dentro: detrás, verbo en afirmativa. Tradúcelo por «a menos que».
+
+> [!tip]+ ¿Zero o first?
+> Pon **«siempre que»** en lugar de «si». «**Siempre que** bebo café, no duermo» ✔ → zero. «Siempre que llueve mañana…» ✘ → es un caso concreto: first.
+
+# Zero en pasado
+
+La misma idea («siempre que pasaba A, pasaba B») funciona con recuerdos: las dos mitades en past simple.
+- *When I was a child, if it **rained**, we **played** inside.* — Si llovía, jugábamos dentro.
+- *If my grandmother **made** soup, everybody **came**.*
+
+No lo confundas con el second conditional: aquí no hay *would* ni nada imaginario. Son cosas que ocurrían de verdad.
+
+# if, when y unless, con el mismo ejemplo
+
+| Frase | Mensaje |
+| --- | --- |
+| *I get nervous **when** I speak English.* | siempre me pasa |
+| *I get nervous **if** I speak English **in public**.* | en esa condición |
+| *I don't get nervous **unless** I speak in public.* | solo en ese caso |
+
+Más ejemplos reales para tener a mano:
+- *If I **don't write** things down, I **forget** them.*
+- *If you **press** this button twice, the machine **stops**.*
+- *My phone **gets** hot if I **play** games on it.*
+- *Shops here **close** early if **there's** a football match.*
+
+| ❌ | ✅ | Por qué |
+| --- | --- | --- |
+| If you will heat ice, it melts. | If you **heat** ice, it melts. | nunca *will* tras *if* |
+| Unless you don't sleep, you get ill. | Unless you **sleep**, you get ill. | *unless* ya niega |
+| If water boil, it make bubbles. | If water boil**s**, it make**s** bubbles. | la -s, en las dos mitades |
 
 # Ejercicios
 
-> [!question]+ 1. Rellena (zero conditional)
-> 1. If you ______ (mix) blue and yellow, you ______ (get) green.
-> 2. Water ______ (boil) if you ______ (heat) it to 100°C.
-> 3. If I ______ (eat) too much, I ______ (feel) sick.
+> [!question]+ 1. Completa con los verbos en zero conditional
+> 1. If you ______ (heat) ice, it ______ (melt).
+> 2. Babies ______ (cry) if they ______ (be) hungry.
+> 3. If my brother ______ (not / sleep) enough, he ______ (get) angry.
+> 4. If you ______ (press) this button, the machine ______ (stop).
 
-> [!success]- Solución 1
-> 1. **mix / get** — 2. **boils / heat** — 3. **eat / feel**
+> [!success]- Solución · 1. Completa con los verbos en zero conditional
+> 1. **heat / melts**
+> 2. **cry / are**
+> 3. **doesn't sleep / gets**
+> 4. **press / stops**
 
-> [!question]+ 2. ¿zero o first? Elige
-> 1. If you touch fire, you ______ burnt. → (a) get (b) will get
-> 2. If it ______ tomorrow, we'll stay in. → (a) rains (b) will rain
+> [!question]+ 2. Elige la opción correcta
+> 1. If I eat too much, I ___ sick. → **A** feel · **B** felt · **C** would feel
+> 2. The machine doesn't work ___ you put a coin in. → **A** unless · **B** if · **C** when
+> 3. If it ___ tomorrow, we'll stay at home. → **A** would rain · **B** rains · **C** will rain
+> 4. If you feel dizzy, ___ down. → **A** sits · **B** sit · **C** you sitting
+> 5. Unless you ___ the bill, they cut off your electricity. → **A** pay · **B** don't pay · **C** won't pay
 
-> [!success]- Solución 2
-> 1. **a** (verdad general) — 2. first: *If it **rains** tomorrow, we'll stay in* → (a) para el *if*
+> [!success]- Solución · 2. Elige la opción correcta
+> 1. **A** (feel)
+> 2. **A** (unless)
+> 3. **B** (rains) — first conditional
+> 4. **B** (sit)
+> 5. **A** (pay)
 
-> [!question]+ 3. Corrige el error
-> 1. If you will press this, the door opens.
-> 2. Ice melts, if you heat it.
+> [!question]+ 3. Reescribe con unless
+> 1. I don't go out if I don't finish my work.
+> 2. The app doesn't open if you don't have an account.
 
-> [!success]- Solución 3
-> 1. If you **press** this, the door opens — 2. Ice melts **if** you heat it (sin coma)
+> [!success]- Solución · 3. Reescribe con unless
+> 1. I don't go out **unless I finish** my work.
+> 2. The app doesn't open **unless you have** an account.
+
+> [!question]+ 4. Traduce
+> 1. Si no duermo, no puedo concentrarme.
+> 2. Si tienes alguna duda, pregúntame.
+> 3. Cuando hace calor, la gente cena más tarde.
+
+> [!success]- Solución · 4. Traduce
+> 1. **If I don't sleep, I can't concentrate.**
+> 2. **If you have any questions, ask me.**
+> 3. **When it's hot, people have dinner later.**
+
+> [!question]+ 5. Produce
+> Cuatro verdades sobre ti: *If I…, I…* (sueño, hambre, estrés, domingo).
+
+> [!success]- Respuesta modelo
+> *If I don't sleep eight hours, I'm in a bad mood. If I'm hungry, I can't think. If I feel stressed, I go for a walk. If it rains on Sunday, I stay at home and watch films.*
+
+# Con truco
+
+> [!question]+ ¿Siempre, mañana o antes?
+> 1. If you ___ sugar in water, it dissolves. → **A** put · **B** will put · **C** putting
+> 2. Unless I ___ a list, I always forget something. → **A** don't make · **B** will make · **C** make
+> 3. When we were kids, if it snowed, the school ___. → **A** closed · **B** closes · **C** would close it
+> 4. If you don't understand, ___ your hand. → **A** you raise to · **B** raising · **C** raise
+> 5. My baby cries if he ___ hungry. → **A** is · **B** be · **C** will be
+> 6. If I drink coffee after six, I ___. It's always the same. → **A** don't sleep · **B** won't sleep · **C** didn't sleep
+> 7. If I drink this coffee now, I ___ tonight. → **A** didn't sleep · **B** don't sleep · **C** won't sleep
+
+> [!success]- Solución · ¿Siempre, mañana o antes?
+> 1. **A** (put)
+> 2. **C** (make) — *unless* ya lleva el *no*
+> 3. **A** (closed) — zero en pasado: las dos mitades en pasado
+> 4. **C** (raise) — la otra mitad puede ser una orden
+> 5. **A** (is)
+> 6. **A** (don't sleep) — *always the same*: zero
+> 7. **C** (won't sleep) — *this… tonight*: un caso concreto, first

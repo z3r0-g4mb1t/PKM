@@ -1,55 +1,72 @@
 ---
 tags:
   - Ingles/Examen
-Descripción: "Técnicas transversales para el día del examen: gestión del tiempo, hoja de respuestas, adivinar con criterio y control de los nervios"
-Fecha de actualización: 2026-08-03
-Nota previa: "[[01 - El Listening de B1 - partes y estrategia]]"
-Nota siguiente: ""
+Descripción: "Técnicas para todas las pruebas de Aptis: gestión del reloj por sección, adivinar con criterio, tomar notas y controlar los nervios"
+Fecha de actualización: 2027-01-01
+Nota previa: "[[01 - El Listening de Aptis - partes y estrategia]]"
+Nota siguiente: "[[03 - Banco de Reading]]"
 Area: "[[Reading y Listening.base|Reading y Listening]]"
 ---
 
-<mark style="background: #ADCCFFA6;">La técnica de examen sube nota casi tanto como el nivel</mark>: gestionar el tiempo, no dejar respuestas en blanco y controlar los nervios marca la diferencia entre un 138 y un 145.
+<mark style="background: #ADCCFFA6;">Conocer la mecánica del examen vale varios puntos sin aprender una palabra nueva</mark>. Aquí va lo que sirve para todas las pruebas; la estrategia de cada una está en su nota.
 
-# Gestión del tiempo
+# El reloj, sección a sección
 
-- **Reading (45 min):** reparte ~7 min por parte y **no te atasques**. Si una pregunta se resiste, márcala, sigue y vuelve al final.
-- **Writing (45 min):** ~20 min por tarea + 5 de revisión (ver [[00 - El Writing de B1 - formato y criterios]]).
-- **Listening:** el ritmo lo marca el audio; lo tuyo es leer las preguntas **antes** de cada grabación.
+| Sección | Minutos | Regla |
+| --- | --- | --- |
+| Core | 25 | 30 s por pregunta; gramática en 11-12 minutos y el resto para vocabulario |
+| Reading | 35 | en el minuto 20, parte 4 |
+| Listening | 40 | manda el audio; lee antes de cada uno |
+| Writing | 50 | en el minuto 20, parte 4; los tres últimos, revisar |
+| Speaking | 12 | habla hasta el pitido |
+
+<mark style="background: #FF5582A6;">Cada sección tiene su propio tiempo</mark>: lo que te sobre en una no pasa a la siguiente. Úsalo para revisar.
 
 # No dejes nada en blanco
 
-<mark style="background: #FF5582A6;">No hay penalización por fallar</mark>: si no sabes una de opción múltiple, **adivina** (tienes 25-33 % de acierto). En los huecos, escribe tu mejor opción aunque dudes.
+No he encontrado ninguna penalización documentada por fallar. Con tres opciones, adivinar acierta una de cada tres veces; dejarla vacía, ninguna.
 
-# Adivinar con criterio
+Adivinar **con criterio**:
+1. Descarta la que no encaja en gramática.
+2. Descarta la que es una traducción literal del español.
+3. Entre dos, la primera que te sonó bien. Cámbiala solo si encuentras una **razón**, no un presentimiento.
 
-- Elimina las opciones claramente falsas y decide entre las que queden.
-- En la Parte 6 del reading (hueco de 1 palabra), si dudas, prueba la palabra gramatical más probable (*the, a, of, to, in, which, has*).
+# Pasa de largo
 
-# La hoja de respuestas
+Más de un minuto en una pregunta de medio punto es mal negocio. Marca algo, sigue y vuelve si sobra tiempo. En el Core y el reading sueles poder moverte entre preguntas de la sección; compruébalo en el tutorial del principio.
 
-En el examen en papel copias las respuestas a una hoja aparte: **deja tiempo** para ello y **no te equivoques de número** de pregunta al copiar.
+# Notas
 
-# Control de los nervios
+Te dan papel o pizarra según la sede (pregúntalo al entrar). Sirve para:
+- **Speaking parte 4**: tres palabras por pregunta.
+- **Writing parte 4**: el esquema *motivo – reacción – propuesta – cierre*.
+- **Listening**: números y horas.
 
-<mark style="background: #8000E1A6;">La víspera, descansa y no metas gramática nueva</mark>: repasa ligero. En el speaking, ir relajado y no memorizado mejora la fluidez. Respira, y si te bloqueas, usa una muletilla (ver [[05 - Frases útiles y funciones comunicativas]]).
+# Nervios
 
-> [!warning]+ Trampas ("para pillar")
-> - Quedarte clavado en una pregunta difícil y quedarte sin tiempo para las fáciles.
-> - Dejar huecos en blanco "para volver" y olvidarlos.
-> - Copiar mal en la hoja de respuestas (desalinear el número).
+- **Speaking**: habrá gente hablando a tu lado. Ponte los cascos, mira un punto de la pantalla y cuéntaselo a una persona concreta que te caiga bien.
+- **Bloqueo**: respira por la nariz en cuatro segundos, suelta en seis, y arranca con *Well, for example…*
+- **Un error**: *sorry, I mean…* y sigue. Nadie resta por corregirse.
+- **Un mal audio o una parte floja**: <mark style="background: #8000E1A6;">cada sección se puntúa aparte</mark>. Lo que ya ha pasado no toca lo que viene.
+
+# Las trampas
+
+Las opciones falsas se fabrican casi siempre de cinco maneras: palabra repetida, dato corregido, cantidad, antes y ahora, y opinión ajena. Están explicadas y practicadas en [[05 - Reading y Listening con trampa]]. Las de gramática, en [[08 - Gramática con truco - tres tests tipo Core]], y los trucos de preparación, en [[07 - Trucos para preparar el examen]].
+
+# La víspera y el día
+
+Lista completa en [[06 - Matrícula, día del examen y trámite en la UGAC]]. Lo esencial: documento de identidad en vigor, dormir, y **diez minutos hablando inglés en voz alta** antes de entrar.
 
 # Ejercicios
 
-> [!question]+ 1. ¿Verdadero o falso?
-> 1. Fallar una pregunta resta puntos.
-> 2. Conviene adivinar si no sabes la respuesta.
-> 3. En Reading hay que resolver las preguntas en orden estricto sin saltar.
+> [!question]+ ¿Qué harías?
+> 1. Quedan 30 segundos de Core y te faltan cuatro preguntas. ¿Qué haces? → **A** repasar las anteriores · **B** leer bien una · **C** marcar las cuatro al azar
+> 2. En el speaking te equivocas de tiempo verbal. ¿Qué haces? → **A** callarte · **B** empezar de cero · **C** corregirte y seguir
+> 3. Minuto 30 del writing y no has empezado el email formal. ¿Qué haces? → **A** hacer un esquema de cinco minutos · **B** escribir ya la plantilla y adaptarla · **C** repasar el informal
+> 4. No entiendes una de las tres preguntas de la parte 4 del speaking. ¿Qué haces? → **A** contestar bien a dos y tocar la tercera de pasada · **B** no contestar nada · **C** pedir que la repitan
 
-> [!success]- Solución 1
-> 1. **Falso** — 2. **Verdadero** — 3. **Falso** (salta y vuelve)
-
-> [!question]+ 2. Reparto del tiempo en Writing (45 min, 2 tareas)
-> ¿Cuánto por tarea y cuánto de revisión?
-
-> [!success]- Solución 2
-> ~**20 min** por tarea + ~**5 min** de revisión.
+> [!success]- Solución · ¿Qué harías?
+> 1. **C** (marcar las cuatro al azar)
+> 2. **C** (corregirte y seguir)
+> 3. **B** (escribir ya la plantilla y adaptarla)
+> 4. **A** (contestar bien a dos y tocar la tercera de pasada) — es una grabación: no hay a quién pedírselo

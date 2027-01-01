@@ -87,7 +87,7 @@ La alternativa seria es una Raspberry Pi con adaptadores propios. `koutto/pi-pwn
 | Portal de phishing en un espacio público | Flipper + dev board, o ESP32 |
 | Evil twin corporativo, Enterprise, 5 GHz | Pi con adaptadores, o portátil |
 | Dejar un implante durante días | Pi con 4G, alimentada de la pared |
-| Wi-Fi 6E / 7, 6 GHz | **Sólo** portátil con adaptador moderno → [[00 - Lo que cambia para el atacante en 6 GHz|Wi-Fi 6E, 7 y MLO]] |
+| Wi-Fi 6E / 7, 6 GHz | **Sólo** portátil con adaptador moderno → [[00 - Lo que cambia para el atacante en 6 GHz\|Wi-Fi 6E, 7 y MLO]] |
 
 La penúltima fila es la que más valor aporta en un red team largo: <mark style="background: #8000E1A6;">una Pi con módem celular dejada en una sala de reuniones convierte un ataque de Wi-Fi con ventana de dos horas en una presencia de dos semanas</mark>. Requiere acceso físico, lo que la pone en el terreno del red team físico, no del pentest de Wi-Fi.
 

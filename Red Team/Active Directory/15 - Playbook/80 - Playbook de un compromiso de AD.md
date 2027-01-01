@@ -13,6 +13,11 @@ Area: "[[AD Playbook.base|Playbook]]"
 
 Esta nota es el tejido conectivo del área: encadena las técnicas atómicas en el recorrido de un engagement real. <mark style="background: #ADCCFFA6;">No reexplica nada —enlaza—; lo que aporta son las **transiciones, los puntos de decisión y los callejones sin salida**</mark>, que es justo lo que no cabe en una nota de técnica. Todo, asumiendo el modelo de operación desde un C2 ([[07 - Operar AD desde un C2]]).
 
+> [!tip]+ El mismo flujo, en lienzo clicable
+> Para usarlo **delante de un dominio real** —ver el "todo" de un vistazo sin leer notas— está el lienzo [[Mapa maestro del compromiso de AD.excalidraw|Mapa maestro del compromiso de AD]]: siete zonas, cada caja enlazada a su nota, con las trampas de 2026 y la telemetría que enciende cada paso en columnas transversales. Esta nota es la versión en texto, con los criterios de abandono desarrollados.
+
+![[Mapa maestro del compromiso de AD.excalidraw|100%]]
+
 ```mermaid
 flowchart TD
     A[En red, sin credenciales] --> B[Primer usuario de dominio]

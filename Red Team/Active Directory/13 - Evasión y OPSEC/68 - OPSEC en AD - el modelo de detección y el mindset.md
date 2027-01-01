@@ -6,7 +6,7 @@ tags:
   - Tipo/Introduccion
 Descripción: "El marco de OPSEC para operar en AD: cómo funciona la detección moderna (MDI/EDR/SIEM), la pirámide del dolor aplicada al atacante y por qué no existe sigilo absoluto"
 Fecha de actualización: 2026-11-20
-Nota previa: "[[67 - Arsenal de herramientas AD]]"
+Nota previa: "[[67b - Arsenal AD - las invocaciones que importan]]"
 Nota siguiente: "[[69 - Recon y enumeración sigilosa]]"
 Area: "[[Evasión y OPSEC.base|Evasión y OPSEC]]"
 ---

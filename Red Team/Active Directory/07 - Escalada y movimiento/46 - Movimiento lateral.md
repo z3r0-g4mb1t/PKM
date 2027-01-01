@@ -5,7 +5,7 @@ tags:
   - Linux
   - Pentesting/Post-Explotacion
 Descripción: "Ejecutar en remoto con admin local sobre un host: PsExec/WMI/SMBexec/DCOM/tareas, sus logon types y huella, y el equivalente impacket ↔ Beacon"
-Fecha de actualización: 2026-12-29
+Fecha de actualización: 2026-12-31
 Nota previa: "[[45 - Acceso privilegiado]]"
 Nota siguiente: "[[47 - LAPS y DPAPI de dominio]]"
 Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
@@ -82,6 +82,36 @@ mstsc.exe /restrictedadmin
 Es un arma de doble filo, y por eso las fuentes se contradicen (unas dicen que "previene" PtH, otras que lo "habilita"): **son dos ángulos distintos**. Para el **defensor** evita el robo de credenciales (la sesión del admin no deja nada volcable en el destino — ese es el "previene PtH" de la tabla de Microsoft). Para el **atacante** es lo contrario a nivel de *acceso*: <mark style="background: #8000E1A6;">un hash NT robado se convierte en login RDP sin crackear nada</mark>, y de paso esquiva el MFA montado sobre el logon interactivo.
 
 Requisitos: ser **admin local** en el destino (no basta `Remote Desktop Users`) y que el host tenga `DisableRestrictedAdmin=0` en `HKLM\SYSTEM\CurrentControlSet\Control\Lsa`. <mark style="background: #FFB86CA6;">Que esa clave aparezca o se ponga a `0` es un IoC</mark>: actores reales la habilitan ellos mismos durante la intrusión para poder PtH-ear por RDP. El `4624` tipo 10 del destino incluye el campo `Restricted Admin Mode`. La defensa que da RDP sin exposición **sin** abrir PtH es **Remote Credential Guard** (solo Kerberos, SSO del usuario local, sin PtH posible) → [[64 - Hardening de Active Directory]].
+
+
+## Remote Credential Guard: la otra mitad, y su efecto secundario
+
+Restricted Admin y **Remote Credential Guard** (RCG) resuelven el mismo problema por caminos opuestos, y confundirlos lleva a conclusiones erróneas sobre qué puedes hacer en un host.
+
+| | Restricted Admin | Remote Credential Guard |
+| --- | --- | --- |
+| Identidad en el destino | la del **host remoto** | <mark style="background: #FFB8EBA6;">la **tuya**, con SSO</mark> |
+| SSO hacia otros sistemas | ❌ | ✅ |
+| **RDP multi-salto** | ❌ | <mark style="background: #FF5582A6;">✅</mark> |
+| Autenticación | «Any negotiable protocol» | **«Kerberos only»** |
+| Credenciales admitidas | guardadas, suministradas y de sesión | solo de **sesión** o suministradas |
+| Acceso RDP concedido por | pertenencia a **Administrators** | pertenencia a **Remote Desktop Users** |
+| Previene Pass-the-Hash | ✅ | ✅ |
+
+Microsoft lo resume así: RCG «redirect[s] Kerberos requests back to the device that's requesting the connection», de modo que «both credential and credential derivatives are never passed over the network to the target device».
+
+### Lo que de verdad importa en una ventana de engagement
+
+- <mark style="background: #FF5582A6;">**Las dos modalidades se habilitan con la misma clave de registro en el host remoto**</mark>: `DisableRestrictedAdmin = 0` en `HKLM\SYSTEM\CurrentControlSet\Control\Lsa`. Microsoft la documenta como requisito de RCG. Consecuencia poco intuitiva: **un host configurado para RCG acepta también conexiones en Restricted Admin**, y por tanto **Pass-the-Hash sobre RDP**. La política de cliente que fuerza RCG (`Restrict delegation of credentials to remote servers`) se aplica a los equipos gestionados de la organización — no a tu `xfreerdp`, que ignora el GPO de ellos. Si encuentras esa clave a `0`, no concluyas «aquí hay RCG, no puedo PtH»: pruébalo.
+- **No hay fallback a NTLM, por diseño.** «If the client can't connect to a domain controller, then RDP attempts to fall back to NTLM. Remote Credential Guard **doesn't allow NTLM fallback** because it would expose credentials to risk». Operativamente: si no tienes línea con un DC, la conexión RCG **falla**, no se degrada. Es la diferencia entre un error de autenticación y un control activo.
+- <mark style="background: #8000E1A6;">**RCG resuelve el double-hop para RDP**</mark>, y eso te sirve a ti tanto como al administrador. Si comprometes un equipo mientras una sesión RCG está abierta, tienes SSO hacia los recursos del usuario y RDP multi-salto *como él*. Microsoft lo reconoce: «If an RDP session is initiated to an already compromised client, the attacker could use that open channel to create sessions on the user's behalf… for a limited time after the session disconnects».
+- **La memoria del destino no queda limpia del todo**: «No credentials are sent to the target device, **but the target device still acquires Kerberos Service Tickets on its own**». No hay hash que robar, pero sí tickets que reutilizar mientras duran ([[16 - Pass the Ticket (PtT)]]).
+
+> [!warning]+ Y en la práctica casi nunca está en juego
+> Tres condiciones lo descartan en la mayoría de los parques: <mark style="background: #FFB86CA6;">no funciona a través de **Connection Broker ni de Remote Desktop Gateway**</mark> («only supported for direct connections to the target machines»), que es como se publica RDP en casi toda empresa; no funciona contra equipos unidos a **Entra ID**, solo a AD on-prem; y no soporta **compound authentication**, así que rompe el acceso a recursos que exigen *device claim*. Antes de dar por hecho que un entorno usa RCG, comprueba si el RDP pasa por un gateway — si pasa, no hay RCG.
+
+> [!info]+ Fuente
+> Tabla comparativa, requisitos, consideraciones, la clave de registro y el modificador `mstsc.exe /remoteGuard` citados de [Microsoft — Remote Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard) (página actualizada 2026-11-17, consultada 2026-12-31). La página **no** indica versiones mínimas de SO ni si Windows 11 o Server 2025 lo activan por defecto: no asumas ninguna de las dos cosas.
 
 # Detección y OPSEC
 

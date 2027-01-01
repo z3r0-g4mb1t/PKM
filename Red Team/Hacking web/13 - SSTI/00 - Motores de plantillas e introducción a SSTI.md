@@ -99,7 +99,7 @@ Las tres nacen de reflejar input, y se confunden constantemente:
 | Qué pasa con `{{7*7}}` | Qué es | Dónde se ejecuta |
 | - | - | - |
 | Devuelve `49` | **SSTI** | Servidor |
-| Devuelve el literal `{{7*7}}` en el HTML | [[00 - Introducción a XSS|XSS]] u otra cosa | Nada se ejecutó |
+| Devuelve el literal `{{7*7}}` en el HTML | [[00 - Introducción a XSS\|XSS]] u otra cosa | Nada se ejecutó |
 | Devuelve el literal, pero un framework del navegador (Angular, Vue) lo evalúa después | **CSTI** (*client-side*) | Navegador |
 
 <mark style="background: #8000E1A6;">El `49` es la firma</mark>: es la prueba de que hay un motor evaluando en el servidor. La CSTI es la trampa, porque el literal reflejado se *parece* a un fallo: el impacto ahí es equivalente a un XSS (sesión del usuario), no a un RCE (servidor entero). Comprobar **dónde** se evaluó decide si el hallazgo es *Critical* o *Medium*.

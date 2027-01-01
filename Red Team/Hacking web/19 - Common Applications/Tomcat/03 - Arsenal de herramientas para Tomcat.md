@@ -80,10 +80,10 @@ Para hablar AJP directamente está [`ajpy`](https://github.com/hypn0s/AJPy), que
 
 | Herramienta | Para qué |
 | - | - |
-| `jdb` / un IDE por JDWP | Si hay un puerto de depuración: ver y alterar la JVM ([[03 - Live-debugging de aplicaciones Java|live-debugging]]) |
-| `cfr` / `vineflower` / `jadx` | Decompilar los `.war` y `.jar` de `webapps/` y `lib/` ([[01 - Decompilación de archivos Java|decompilación]]) |
+| `jdb` / un IDE por JDWP | Si hay un puerto de depuración: ver y alterar la JVM ([[03 - Live-debugging de aplicaciones Java\|live-debugging]]) |
+| `cfr` / `vineflower` / `jadx` | Decompilar los `.war` y `.jar` de `webapps/` y `lib/` ([[01 - Decompilación de archivos Java\|decompilación]]) |
 | `syft` + `grype` | SBOM y CVEs de las dependencias encontradas en `WEB-INF/lib/` |
-| `semgrep` | SAST sobre el código decompilado ([[02 - Búsqueda de strings en el código|búsqueda de sinks]]) |
+| `semgrep` | SAST sobre el código decompilado ([[02 - Búsqueda de strings en el código\|búsqueda de sinks]]) |
 
 > [!important]+
 > Este bloque es el que casi nadie usa y el que más rinde. <mark style="background: #FFB86CA6;">Un acceso a Tomcat no es el final: es el comienzo de un análisis de caja blanca</mark> de las aplicaciones que aloja. En `webapps/` están los `.war` de la organización, con sus credenciales de base de datos en `application.properties`, sus dependencias vulnerables en `WEB-INF/lib/` y su código completo a un decompilador de distancia.

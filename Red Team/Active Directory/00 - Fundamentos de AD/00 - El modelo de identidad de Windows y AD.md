@@ -14,13 +14,17 @@ Casi todo lo que se ataca en AD —abuso de ACLs, escalada por grupos, delegaci�
 > [!info]+ Altitud: esta nota es la cara "directorio" del modelo
 > Los **internos del token** —token primario frente a token de suplantación, niveles de integridad, el token filtrado de UAC y los cuatro pasos del *access check*— se desarrollan en [[01 - El modelo de seguridad de Windows - SID, tokens e integridad|el modelo de seguridad de Windows]], dentro de la escalada local. Aquí se da por sabido lo local y se profundiza en lo que solo existe cuando hay un dominio: SID de dominio, RID privilegiados, pertenencia anidada e identidades aseveradas.
 
+> [!tip]+ El mapa maestro
+> El recorrido entero del compromiso, de la primera enumeración al dominio: [[Mapa maestro del compromiso de AD.excalidraw|ver el lienzo]].
+
 # El SID: el verdadero nombre de un principal
 
 Windows **no** identifica a usuarios, grupos ni equipos por su nombre. El nombre (`jsmith`, `Domain Admins`) es una etiqueta para humanos. Internamente usa el **SID** (`Security Identifier`), único e inmutable. <mark style="background: #ADCCFFA6;">Cambiar el nombre de una cuenta no cambia su SID; borrarla y recrearla con el mismo nombre genera un SID **distinto**</mark> — por eso la cuenta recreada pierde todos sus accesos aunque se llame igual, y por eso el nombre nunca es una referencia de seguridad fiable.
 
 ```text
 S-1-5-21-2974783224-3764228556-2640795941-1104
-│ │ │  └──────────── identificador de dominio ──────────┘ └─RID─┘
+│ │ │ |                                 |└─RID─┘
+| |	| └────identificador de dominio─────┘
 │ │ └─ autoridad emisora (5 = NT Authority)
 │ └─ versión de la estructura (siempre 1)
 └─ marca de SID
@@ -30,16 +34,16 @@ Dos piezas importan al atacante. El **identificador de dominio** (`21-2974783224
 
 <mark style="background: #FFB8EBA6;">Un puñado de RID son fijos en todos los dominios del mundo</mark> y conviene reconocerlos de memoria, porque aparecen constantemente en PAC, en volcados y en ACL:
 
-| RID | Nombre de Microsoft | Por qué importa al atacante |
-| --- | --- | --- |
-| `500` | Administrator | Admin integrado del dominio; conserva el RID aunque lo renombren, así que renombrarlo no lo esconde |
-| `502` | KRBTGT | La cuenta cuya clave cifra y firma todos los TGT → Golden Ticket ([[60 - Golden ticket]]) |
-| `512` | Domain Admins | — |
-| `516` | Domain Controllers | Pertenecer aquí es lo que legitima pedir una replicación ([[33 - DCSync]]) |
-| `519` | Enterprise Admins | Solo existe en el dominio **raíz del bosque**: el objetivo del salto hijo→padre ([[57 - Ataque a trust hijo a padre]]) |
-| `520` | Group Policy Creator Owners | Crear GPO es crear ejecución de código en masa ([[51 - Abuso de GPO]]) |
-| `525` | Protected Users | Grupo **defensivo**: a sus miembros no se les puede hacer PtH ni suplantar por delegación ([[64 - Hardening de Active Directory]]) |
-| `526` / `527` | Key Admins / Enterprise Key Admins | Escriben `msDS-KeyCredentialLink`, el atributo de las *shadow credentials* |
+| **RID**           | **Nombre de Microsoft**                | **Por qué importa al atacante**                                                                                                        |
+| ------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `500`         | Administrator                      | Admin integrado del dominio; conserva el RID aunque lo renombren, así que renombrarlo no lo esconde                                |
+| `502`         | KRBTGT                             | La cuenta cuya clave cifra y firma todos los TGT → Golden Ticket ([[60 - Golden ticket]])                                          |
+| `512`         | Domain Admins                      | —                                                                                                                                  |
+| `516`         | Domain Controllers                 | Pertenecer aquí es lo que legitima pedir una replicación ([[33 - DCSync]])                                                         |
+| `519`         | Enterprise Admins                  | Solo existe en el dominio **raíz del bosque**: el objetivo del salto hijo→padre ([[57 - Ataque a trust hijo a padre]])             |
+| `520`         | Group Policy Creator Owners        | Crear GPO es crear ejecución de código en masa ([[51 - Abuso de GPO]])                                                             |
+| `525`         | Protected Users                    | Grupo **defensivo**: a sus miembros no se les puede hacer PtH ni suplantar por delegación ([[64 - Hardening de Active Directory]]) |
+| `526` / `527` | Key Admins / Enterprise Key Admins | Escriben `msDS-KeyCredentialLink`, el atributo de las *shadow credentials*                                                         |
 
 <mark style="background: #FF5582A6;">Ver que un SID acaba en `-519` o `-502` te dice al instante que estás ante material crítico</mark>, sin resolver el nombre contra el DC — y resolverlo es justo lo que deja rastro.
 

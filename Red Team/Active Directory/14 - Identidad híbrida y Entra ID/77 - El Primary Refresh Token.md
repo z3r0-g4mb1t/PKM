@@ -7,7 +7,7 @@ tags:
 Descripción: "El PRT como credencial de SSO de un equipo unido a Entra: robarlo de un endpoint ya comprometido (pass-the-PRT), device code phishing y lo que lo frena (token protection, TPM)"
 Fecha de actualización: 2026-12-26
 Nota previa: "[[76 - Del on-prem a la nube]]"
-Nota siguiente: "[[78 - De la nube al on-prem]]"
+Nota siguiente: "[[77b - FOCI - la familia de client IDs]]"
 Area: "[[AD Identidad híbrida.base|Identidad híbrida]]"
 ---
 
@@ -56,6 +56,8 @@ roadtx prtauth --prt-cookie <cookie> -r https://graph.microsoft.com
 Sin tocar un endpoint, la vía 2025 es el **device code phishing** (dirkjanm; campaña **Storm-2372**): engañas a la víctima para que autorice un *device code* de la app **Microsoft Authentication Broker**, y ese *refresh token* se **eleva a un PRT completo** registrando un dispositivo tuyo. Resultado: un PRT de la víctima sin malware en su equipo.
 
 # De aquí, a todo
+
+Y antes de pivotar, un paso que multiplica lo que acabas de robar: si el refresh token que obtienes pertenece a una app de la familia FOCI, se canjea por tokens de **cualquier otra app first-party de Microsoft**, con los permisos de esa otra app. De un token de Teams a Azure Resource Manager en una orden — ver [[77b - FOCI - la familia de client IDs]].
 
 Con tokens de Graph como la víctima enumeras y pivotas en el tenant (`roadrecon`, `GraphRunner`); si la víctima es Global Admin, es el tenant entero. Y si el equipo es **híbrido** (unido a AD *y* a Entra), el PRT más el contexto local encadenan en los dos sentidos.
 

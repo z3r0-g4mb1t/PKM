@@ -5,7 +5,7 @@ tags:
   - Windows
   - Pentesting/Enumeracion
 Descripción: "El catálogo de filtros LDAP que dan botín: flags de userAccountControl, cuentas Kerberoasteables, delegación, RBCD, shadow credentials, LAPS y gMSA"
-Fecha de actualización: 2026-11-20
+Fecha de actualización: 2026-12-31
 Nota previa: "[[14 - Construir filtros de búsqueda LDAP]]"
 Nota siguiente: "[[16 - Enumeración con herramientas integradas]]"
 Area: "[[AD LDAP.base|LDAP]]"
@@ -96,6 +96,48 @@ El secreto vive en `msDS-ManagedPassword`, un atributo **construido** que hay qu
 
 > [!danger]+ El nombre del atributo MachineAccountQuota es una trampa
 > El `ldapDisplayName` es **`ms-DS-MachineAccountQuota`** — **con guiones en el prefijo**, no `msDS-MachineAccountQuota` como los demás atributos `msDS-*`. Escribirlo al estilo de los otros devuelve cero. Microsoft **no documenta su valor por defecto** (el conocido `10` se lee del dominio, no de la referencia del atributo).
+
+# Cuentas pre-Windows 2000: el filtro que da credenciales, no pistas
+
+Es el único filtro de esta nota que no te señala un objetivo: <mark style="background: #FF5582A6;">te da directamente una credencial de dominio</mark>. Al crear una cuenta de equipo a mano, el asistente ofrece la casilla **«Assign this computer account as a pre-Windows 2000 computer»**. Microsoft describe su efecto así: *«assigns a password that is based on the new computer name. If you do not select this check box, you are assigned a random password»*.
+
+Esa contraseña derivada es **el nombre de la cuenta en minúsculas, sin el `$`**: `DavesLaptop$` → `daveslaptop`. Mientras el equipo real no se una al dominio y cambie la contraseña, esa cuenta sigue ahí con una contraseña que ya conoces.
+
+## El filtro
+
+Al crearse, la cuenta lleva **dos** flags: `WORKSTATION_TRUST_ACCOUNT` (4096) y `PASSWD_NOTREQD` (32). La suma, **4128**, es la firma. Una vez el equipo se une de verdad, `PASSWD_NOTREQD` desaparece y queda solo 4096.
+
+```text
+(&(objectClass=computer)(userAccountControl:1.2.840.113556.1.4.803:=32))
+```
+
+Con el módulo de NetExec, que es lo que hay detrás de la entrada `pre2k` del arsenal:
+
+```shell-session
+$ nxc ldap DC01.inlanefreight.local -u usuario -p 'Password' -M pre2k
+```
+
+> [!warning]+ El filtro no distingue la casilla de lo demás
+> El descubridor lo dice explícitamente: **no encontró ningún atributo LDAP que separe** una cuenta creada con la casilla marcada de una creada sin ella. <mark style="background: #FFB8EBA6;">4128 te da candidatos, no confirmaciones</mark> — hay que probar la contraseña derivada. Y una cuenta de equipo que ya se ha autenticado alguna vez probablemente esté en uso: descártala antes de tocarla.
+
+## La trampa que hace abandonar el vector
+
+Encuentras la cuenta, derivas la contraseña, lanzas un `smbclient`… y recibes `STATUS_NOLOGON_WORKSTATION_TRUST_ACCOUNT`. La lectura intuitiva es «la contraseña no es esa» y se abandona el vector. <mark style="background: #8000E1A6;">Es exactamente lo contrario: ese error confirma que la contraseña **es correcta**</mark>, y lo que falla es el canal — una cuenta de equipo sin estrenar no puede hacer logon por SMB hasta que su contraseña se cambie.
+
+La salida está en la actualización del 12 de mayo de 2022 del aviso original: no hace falta cambiarla. **Pides un TGT por Kerberos y usas el ticket**:
+
+```shell-session
+$ getTGT.py 'inlanefreight.local/DAVESLAPTOP$:daveslaptop'
+$ export KRB5CCNAME=DAVESLAPTOP\$.ccache
+```
+
+Con ese ticket ya eres una cuenta de dominio: enumeras LDAP autenticado, cazas plantillas de certificado —el descubridor lo encadenó a **ESC1**— y sigues desde ahí ([[39 - Primer de ADCS]]).
+
+> [!danger]+ No cambies la contraseña de una cuenta en producción
+> La vía alternativa es cambiar la contraseña de la cuenta de equipo (`rpcchangepwd.py`, `kpasswd`). Sobre una cuenta **sin estrenar** es inocuo. Sobre una cuenta de un equipo **vivo** rompes su relación de confianza con el dominio: el aviso original advierte que *«could halt production in worst cases»*. Si no has confirmado que la cuenta no se ha usado nunca, usa la vía del TGT y no toques nada.
+
+> [!info]+ Fuente y estado del arte
+> Técnica descubierta por Oddvar Moe y publicada en [TrustedSec — Diving into pre-created computer accounts](https://trustedsec.com/blog/diving-into-pre-created-computer-accounts) (10 de mayo de 2022, con la actualización del 12 de mayo sobre el TGT), de donde salen la cita de Microsoft, el valor 4128, el error `STATUS_NOLOGON_WORKSTATION_TRUST_ACCOUNT` y el aviso de producción. Herramienta dedicada: [garrettfoster13/pre2k](https://github.com/garrettfoster13/pre2k) (MIT, sin releases etiquetadas; consultado 2026-12-31), con modo no autenticado —rocía una lista de hostnames obtenida de un bind nulo— y modo autenticado. <mark style="background: #FFB8EBA6;">Ninguna de las dos fuentes documenta un truncado del nombre</mark> a 14 ni a ningún otro número de caracteres: no asumas uno. Tampoco documentan el comportamiento en Server 2025 ni el riesgo de bloqueo de cuenta.
 
 # Dos matices que cambian la interpretación
 

@@ -22,7 +22,7 @@ El XXE evidente (un formulario que manda XML plano) casi ha desaparecido. La sup
 | `Content-Type` | Cambiar `application/json` → `application/xml`/`text/xml` en cualquier endpoint y ver si lo acepta |
 | **SOAP / WSDL** | APIs legacy, servicios B2B — XML por diseño |
 | **SAML** | El `SAMLResponse` es XML en base64: punto clásico de XXE en SSO federado |
-| **Subida de ficheros** | **SVG** (imágenes), **OOXML** (`.docx`/`.xlsx`/`.pptx` son ZIP con XML: mira `[Content_Types].xml`), **PDF**, `.svg` en avatares — ver [[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML|el contenedor como superficie]] |
+| **Subida de ficheros** | **SVG** (imágenes), **OOXML** (`.docx`/`.xlsx`/`.pptx` son ZIP con XML: mira `[Content_Types].xml`), **PDF**, `.svg` en avatares — ver [[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML\|el contenedor como superficie]] |
 | **RSS/Atom, XML-RPC, sitemaps** | Feeds y endpoints que parsean XML de terceros |
 
 Confirmación: inyecta una entidad interna (¿se refleja?), luego externa. <mark style="background: #FF5582A6;">Para el caso ciego —el más común hoy— la detección fiable es un canario OOB</mark>: apunta una entidad a un dominio de **Burp Collaborator** o **interactsh** y observa el callback DNS/HTTP. Si el servidor resuelve tu dominio, procesa entidades externas → XXE confirmado aunque no veas ningún dato.

@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico de la vivienda, los muebles, los tipos de casa y los lugares de la ciudad, con colocaciones y preposiciones típicas"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[01 - Personal, familia y relaciones]]"
 Nota siguiente: "[[03 - Comida, compras y dinero]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -63,6 +63,34 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 | market / roundabout / bridge | mercado / rotonda / puente |
 | to rent / landlord / tenant | alquilar / casero / inquilino |
 
+> [!info]+ Sigue por aquí
+> Cocina, objetos y tareas, en [[28 - La casa por dentro - cocina, objetos y tareas]]; edificios y paisaje, en [[30 - Lugares, paisaje, animales y profesiones]].
+
+# En frases: así suena en el examen
+
+- *I live in a three-bedroom flat on the outskirts of the city.*
+- *It's **on the second floor**, and there isn't a lift.*
+- *My room is small but it **gets a lot of light**.*
+- *I **share a flat with** two friends.*
+- *The best thing about my neighbourhood is that everything is **within walking distance**.*
+- *There **used to be** a cinema, but it closed.*
+- *It's a **quiet** area during the week, but at weekends it gets **crowded**.*
+- *I'd like to **move to** a bigger place with a garden.*
+- *Rents have **gone up** a lot.*
+- *The town hall is **opposite** the church, **next to** the library.*
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| flat | apartment | |
+| quiet | peaceful | noisy |
+| crowded | full of people, busy | empty |
+| modern | new, up to date | old, traditional |
+| close, near | nearby | far away |
+| comfortable | cosy (acogedor) | uncomfortable |
+
+> [!tip]+ Las plantas, británico y americano
+> *Ground floor* es la que pisa el **suelo** (*ground*). En el Reino Unido, *first floor* es la primera que **subes**, igual que en España. En EE. UU., *first floor* es la de la calle.
+
 # Ejercicios
 
 > [!question]+ 1. Empareja English–Español
@@ -91,3 +119,22 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 > [!success]- Solución 4
 > 1. …in the **bookshop** (library = biblioteca)
+
+> [!question]+ Repaso en formato Core
+> 1. We don't have a ___, so we use the stairs. → **A** drawer · **B** lift · **C** roof
+> 2. I ___ a flat with two other students. → **A** divide · **B** share · **C** part
+> 3. The bank is ___ the post office, across the street. → **A** opposite · **B** between · **C** above
+> 4. The streets are very ___ on Saturdays. → **A** alone · **B** complete · **C** crowded
+> 5. You pay the ___ every month to the owner. → **A** tip · **B** fare · **C** rent
+> 6. My flat is ___ the third floor. → **A** in · **B** on · **C** at
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (lift)
+> 2. **B** (share)
+> 3. **A** (opposite)
+> 4. **C** (crowded)
+> 5. **C** (rent)
+> 6. **B** (on)
+
+> [!question]+ Tu turno, por escrito
+> 20-30 palabras: *Tell us about your favourite room.* Incluye *there is* o *there are* y un *because*.

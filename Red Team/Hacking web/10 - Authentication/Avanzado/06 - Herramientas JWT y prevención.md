@@ -53,7 +53,7 @@ $ jwt_tool <JWT> -T                               # tampering interactivo
 | - | - |
 | <mark style="background: #FFB86CA6;">**JWT Editor**</mark> ([Burp](https://github.com/PortSwigger/json-web-tokens)) | Extensión de Burp: edita, firma y ataca JWT dentro de Repeater/Intruder. La opción cómoda en un flujo Burp |
 | **hashcat** `-m 16500` | Crackeo del secreto HMAC a velocidad GPU. Ver [[03 - Ataque al secreto de firma JWT]] |
-| **rsa_sign2n** ([repo](https://github.com/silentsignal/rsa_sign2n)) | Deriva la clave pública de 2 JWTs para [[04 - Confusión de algoritmos JWT|confusión de algoritmos]] |
+| **rsa_sign2n** ([repo](https://github.com/silentsignal/rsa_sign2n)) | Deriva la clave pública de 2 JWTs para [[04 - Confusión de algoritmos JWT\|confusión de algoritmos]] |
 | **jwt.io** / **CyberChef** | Inspección y forja manual rápida |
 | **jwt-secrets** ([repo](https://github.com/wallarm/jwt-secrets)) | Wordlist de secretos por defecto de frameworks |
 

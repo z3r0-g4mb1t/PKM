@@ -1,0 +1,122 @@
+{
+  "frames": [
+    { "id": "fL", "name": "Cómo se lee", "x": -820, "y": 100, "w": 440, "h": 1040 },
+    { "id": "fK", "name": "Transversal · lo que te frena en 2026", "x": -820, "y": 1200, "w": 440, "h": 1240 },
+    { "id": "fT", "name": "Transversal · telemetría, prueba y restauración", "x": -820, "y": 2500, "w": 440, "h": 1100 },
+
+    { "id": "f0", "name": "0 · Enumerar — la condición ES el hallazgo", "x": 0, "y": 100, "w": 1910, "h": 620 },
+    { "id": "f1", "name": "1 · ESC de plantilla — los más comunes y los más limpios, en orden de fiabilidad", "x": 0, "y": 780, "w": 1910, "h": 520 },
+    { "id": "f2", "name": "2 · ESC de la CA — tocan el servidor o necesitan coerción", "x": 0, "y": 1360, "w": 1910, "h": 820 },
+
+    { "id": "f3", "name": "3 · Mapeo débil y ESC modernos — todos atacan cómo el DC mapea un certificado a una cuenta", "x": 2100, "y": 100, "w": 1910, "h": 900 },
+    { "id": "f4", "name": "4 · Del certificado a la credencial", "x": 2100, "y": 1060, "w": 1910, "h": 760 },
+    { "id": "f5", "name": "5 · Persistencia y cierre", "x": 2100, "y": 1880, "w": 1910, "h": 520 }
+  ],
+
+  "labels": [
+    { "id": "T", "text": "AD CS · el árbol de decisión de los 17 ESC", "x": 0, "y": -150, "w": 1500, "size": 44, "font": "hand", "kind": "neutral", "align": "left" },
+    { "id": "T2", "text": "Cada ESC es una CONDICIÓN de configuración, no un exploit. Enumerar no es buscar vulnerabilidades: es mirar cuatro ejes y reconocer cuál se cumple.", "x": 0, "y": -80, "w": 1500, "size": 16, "font": "sans", "kind": "neutral", "align": "left" }
+  ],
+
+  "nodes": [
+    { "id": "lg0", "text": "La columna izquierda de cada zona es la cabecera: dice cómo se lee esa zona.\nLas zonas 1 y 2 van en orden de fiabilidad: sigue las flechas 'si no'.\nLa zona 3 es un menú: condiciones independientes, mira cuál se cumple.", "x": -800, "y": 160, "w": 400, "h": 180, "kind": "neutral", "size": 14, "align": "left" },
+    { "id": "lg1", "text": "Paso que se hace siempre", "x": -800, "y": 360, "w": 400, "h": 60, "kind": "main", "size": 14 },
+    { "id": "lg2", "text": "Decisión o cabecera de zona", "x": -800, "y": 440, "w": 400, "h": 60, "kind": "decision", "size": 14 },
+    { "id": "lg3", "text": "Condición explotable: un ESC concreto", "x": -800, "y": 520, "w": 400, "h": 60, "kind": "branch", "size": 14 },
+    { "id": "lg4", "text": "Salida: te mueve de zona o de área", "x": -800, "y": 600, "w": 400, "h": 60, "kind": "output", "size": 14 },
+    { "id": "lg5", "text": "Trampa, control que te frena o cambio destructivo", "x": -800, "y": 680, "w": 400, "h": 70, "kind": "trap", "size": 14 },
+    { "id": "lg6", "text": "Transversal: telemetría, criterio, OPSEC", "x": -800, "y": 770, "w": 400, "h": 60, "kind": "cross", "size": 14 },
+    { "id": "lg7", "text": "El procedimiento en texto, con criterios de abandono:\nPlaybook de ADCS", "x": -800, "y": 860, "w": 400, "h": 100, "kind": "neutral", "size": 14, "link": "[[44b - Playbook de ADCS]]" },
+    { "id": "lg8", "text": "Las piezas que importan:\nPrimer de ADCS", "x": -800, "y": 980, "w": 400, "h": 90, "kind": "neutral", "size": 14, "link": "[[39 - Primer de ADCS]]" },
+
+    { "id": "k1", "text": "Strong certificate mapping\nDesde el 11-feb-2025 los DC están en Full Enforcement: el certificado necesita UPN Y SID. Es la causa número uno de 'el ESC no funciona' cuando sí funciona.", "x": -800, "y": 1260, "w": 400, "h": 210, "kind": "trap", "size": 14 },
+    { "id": "k2", "text": "Ya no hay vuelta atrás\nDesde el 9-sep-2025 la clave StrongCertificateBindingEnforcement deja de estar soportada: no se puede volver a modo compatibilidad. El ESC10 por Kerberos se cierra solo con los parches.", "x": -800, "y": 1490, "w": 400, "h": 230, "kind": "trap", "size": 14 },
+    { "id": "k3", "text": "Pero mira las DOS claves\nLa de Schannel (CertificateMappingMethods) no tiene fecha de fin anunciada en el KB. Es la que sobrevive, y la que se revierte 'porque una app vieja dejó de funcionar'.", "x": -800, "y": 1740, "w": 400, "h": 220, "kind": "cross", "size": 14 },
+    { "id": "k4", "text": "EPA en la inscripción web\nMata ESC8. Activo por defecto en el AD CS de Server 2025; rara vez en los heredados.", "x": -800, "y": 1980, "w": 400, "h": 150, "kind": "trap", "size": 14 },
+    { "id": "k5", "text": "Aprobación del manager\nSi la plantilla la exige, ESC1-ESC3 quedan pendientes de un humano. Sin ESC7 para aprobarte a ti mismo, no es explotable.", "x": -800, "y": 2150, "w": 400, "h": 180, "kind": "trap", "size": 14 },
+    { "id": "k6", "text": "El catálogo no está cerrado: ESC17 es de enero de 2026. Trata '1-17' como la foto de hoy.", "x": -800, "y": 2350, "w": 400, "h": 110, "kind": "cross", "size": 14 },
+
+    { "id": "t1", "text": "Toda emisión queda registrada\nEl log de la CA guarda solicitante y plantilla de cada certificado. Es la telemetría de más alta fidelidad del área: no hay versión sigilosa de pedir un certificado.", "x": -800, "y": 2560, "w": 400, "h": 220, "kind": "cross", "size": 14 },
+    { "id": "t2", "text": "ESC4 y ESC7 modifican PRODUCCIÓN\nGuarda la configuración original ANTES del primer cambio. Sin eso dejas una plantilla vulnerable o un rol de CA abierto en el entorno del cliente.", "x": -800, "y": 2800, "w": 400, "h": 220, "kind": "trap", "size": 14 },
+    { "id": "t3", "text": "ESC8 y ESC11 se ven antes que el certificado: la coerción genera una autenticación de máquina inesperada, y eso es lo que salta primero.", "x": -800, "y": 3040, "w": 400, "h": 160, "kind": "cross", "size": 14 },
+    { "id": "t4", "text": "La prueba mínima es un certificado emitido y un TGT. No encadenes DCSync encima para 'asegurarte': ya está demostrado.", "x": -800, "y": 3220, "w": 400, "h": 160, "kind": "cross", "size": 14 },
+    { "id": "t5", "text": "Y declara la huella en el informe: es la base de la detección que vas a recomendar.", "x": -800, "y": 3400, "w": 400, "h": 120, "kind": "cross", "size": 14, "link": "[[44 - Persistencia por ADCS y detección]]" },
+
+    { "id": "e0", "text": "No busques 'vulnerabilidades': busca CONDICIONES.\nMira los cuatro ejes de la derecha. Todos, siempre — la condición de un eje puede habilitar la del otro.", "x": 60, "y": 180, "w": 340, "h": 200, "kind": "decision", "size": 15 },
+    { "id": "e1", "text": "certipy find -vulnerable -u u@dom -p pass -dc-ip IP\nCertify.exe find /vulnerable\ncertipy find produce el .txt, el .json y el .bloodhound", "x": 60, "y": 410, "w": 340, "h": 200, "kind": "main", "size": 13, "font": "sans", "link": "[[40 - Enumeración de ADCS]]" },
+    { "id": "e2", "text": "Eje 1 · LA PLANTILLA\n¿Deja que el solicitante fije el sujeto (SAN)? ¿Qué EKU lleva? ¿Quién puede inscribirse? ¿Exige aprobación?", "x": 440, "y": 180, "w": 340, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "e3", "text": "Eje 2 · LAS ACL\nSobre la plantilla, sobre el objeto CA, sobre NTAuthCertificates y sobre el host de la CA.", "x": 440, "y": 410, "w": 340, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "e4", "text": "Eje 3 · LA CA\nFlag EDITF_ATTRIBUTESUBJECTALTNAME2, DisableExtensionList (el OID del SID), política de aprobación.", "x": 820, "y": 180, "w": 340, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "e5", "text": "Eje 4 · LOS ENDPOINTS\nInscripción web certsrv (→ ESC8) e interfaz RPC MS-ICPR / ICertPassage (→ ESC11).", "x": 820, "y": 410, "w": 340, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "e6", "text": "certipy find NO lo marca todo\nESC5 (ACL sobre objetos de la PKI) y ESC12 (YubiHSM) se revisan a mano. Si la salida sale limpia, aún no has terminado.", "x": 1200, "y": 180, "w": 340, "h": 200, "kind": "trap", "size": 14 },
+    { "id": "e7", "text": "Dos ejes a la vez es lo normal: una ACL de plantilla (eje 2) te deja crear la condición del eje 1. Eso es ESC4.", "x": 1200, "y": 410, "w": 340, "h": 200, "kind": "cross", "size": 14 },
+
+    { "id": "p0", "text": "Empieza SIEMPRE por aquí\nSon los más comunes y los que menos tocan. Van en orden de fiabilidad: sigue las flechas.", "x": 60, "y": 860, "w": 320, "h": 190, "kind": "decision", "size": 15 },
+    { "id": "p1", "text": "ESC1\nLa plantilla deja fijar el SAN y lleva EKU de autenticación de cliente. Pides el certificado como administrator. El más fiable del área.", "x": 430, "y": 860, "w": 320, "h": 210, "kind": "branch", "size": 14, "link": "[[41 - Escalada por plantillas (ESC1-ESC4)]]" },
+    { "id": "p2", "text": "ESC2\nEKU 'Any Purpose' o SIN EKU: el certificado vale para todo, autenticación incluida. Misma explotación que ESC1.", "x": 800, "y": 860, "w": 320, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "p3", "text": "ESC3\nPlantilla de agente de inscripción: pides un cert de agente y con él uno EN NOMBRE del administrador. Dos pasos, misma salida.", "x": 1170, "y": 860, "w": 320, "h": 210, "kind": "branch", "size": 14 },
+    { "id": "p4", "text": "ESC4 · DESTRUCTIVO\nACL de plantilla escribible: la reescribes como ESC1, la explotas y la RESTAURAS. Guarda la config antes de tocar.", "x": 1540, "y": 860, "w": 320, "h": 210, "kind": "trap", "size": 14 },
+
+    { "id": "c0", "text": "Si las plantillas están limpias\nEstos tocan el servidor o piden coerción, así que se notan más. Mismo orden: de menos a más ruido.", "x": 60, "y": 1440, "w": 320, "h": 200, "kind": "decision", "size": 15 },
+    { "id": "c1", "text": "ESC6\nFlag EDITF_ATTRIBUTESUBJECTALTNAME2 en la CA: SAN arbitrario a nivel de CA. Deja de importar la plantilla — cualquiera sirve.", "x": 430, "y": 1440, "w": 320, "h": 210, "kind": "branch", "size": 14, "link": "[[42 - Escalada por la CA y sus endpoints (ESC6, ESC7, ESC8, ESC11)]]" },
+    { "id": "c2", "text": "ESC7 · DESTRUCTIVO\nManageCA o ManageCertificates: te nombras officer, habilitas la plantilla SubCA y apruebas tu propia solicitud denegada.", "x": 800, "y": 1440, "w": 320, "h": 210, "kind": "trap", "size": 14 },
+    { "id": "c3", "text": "ESC8\nInscripción web certsrv accesible: relay NTLM pidiendo un cert de DomainController. Necesita coerción.", "x": 1170, "y": 1440, "w": 320, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "c4", "text": "ESC11\nLo mismo que ESC8 pero sobre RPC (MS-ICPR / ICertPassage). Si el web está cerrado, prueba aquí antes de rendirte.", "x": 1540, "y": 1440, "w": 320, "h": 210, "kind": "branch", "size": 14 },
+    { "id": "c5", "text": "ESC5\nACL abusable sobre objetos de la PKI en AD: el objeto CA, el contenedor NTAuthCertificates, el host. Control por la vía del objeto, no del certificado.", "x": 430, "y": 1700, "w": 320, "h": 220, "kind": "branch", "size": 14 },
+    { "id": "c6", "text": "ESC12\nYubiHSM mal protegido en la CA → shell en la propia CA. Raro, pero si cae, cae todo.", "x": 800, "y": 1700, "w": 320, "h": 180, "kind": "branch", "size": 14 },
+    { "id": "c7", "text": "ESC8 y ESC11 no son un ataque de ADCS, son un ataque de relay que acaba en ADCS. El árbol de la coerción está en su propio lienzo.", "x": 1170, "y": 1700, "w": 320, "h": 200, "kind": "output", "size": 14, "link": "[[Coerción y NTLM Relay - árbol de decisión.excalidraw]]" },
+    { "id": "c8", "text": "Antes de tocar ESC4 o ESC7: exporta la configuración actual. Es el paso 0 literal de ambos procedimientos.", "x": 1540, "y": 1700, "w": 320, "h": 180, "kind": "trap", "size": 14 },
+
+    { "id": "m0", "text": "Mapeo fuerte = UPN + SID.\nMapeo débil = solo UPN.\nTodo lo que sigue consiste en conseguir un certificado SIN SID, o un DC que acepte uno. Son condiciones independientes: mira cuál se cumple.", "x": 2160, "y": 180, "w": 340, "h": 250, "kind": "decision", "size": 15, "link": "[[43 - Mapeo débil y ESCs modernos (ESC9-ESC17)]]" },
+    { "id": "m1", "text": "ESC9 · en la PLANTILLA\nFlag CT_FLAG_NO_SECURITY_EXTENSION: emite certificados sin SID. Con GenericWrite sobre una víctima: cambias su UPN al del admin, pides el cert, restauras el UPN.", "x": 2540, "y": 180, "w": 340, "h": 250, "kind": "branch", "size": 14 },
+    { "id": "m2", "text": "ESC16 · en la CA\n'ESC9 a nivel de CA': el OID de la extensión de SID está en DisableExtensionList, así que NINGÚN certificado lleva SID, para todas las plantillas.", "x": 2920, "y": 180, "w": 340, "h": 250, "kind": "branch", "size": 14 },
+    { "id": "m3", "text": "ESC10 caso 1 · Kerberos\nStrongCertificateBindingEnforcement = 0 en el DC: acepta mapeo débil sin necesitar la flag de plantilla. Se está cerrando solo con los parches.", "x": 3300, "y": 180, "w": 340, "h": 250, "kind": "branch", "size": 14 },
+    { "id": "m4", "text": "ESC10 caso 2 · Schannel\nCertificateMappingMethods. Es el mismo número con otro fallo, y el que SOBREVIVE: su clave no tiene fecha de fin anunciada.", "x": 3660, "y": 180, "w": 340, "h": 250, "kind": "branch", "size": 14 },
+    { "id": "m5", "text": "ESC13\nIssuance policy ligada a un grupo: el certificado te mete en ese grupo sin tocar la pertenencia en AD.", "x": 2540, "y": 460, "w": 340, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "m6", "text": "ESC14\nMapeo explícito débil vía altSecurityIdentities: escribes en el atributo de la víctima a qué certificado confía.", "x": 2920, "y": 460, "w": 340, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "m7", "text": "ESC15 · EKUwu\nCVE-2024-49019: inyección de application policies. Está PARCHEADO — verifícalo antes de contarlo como vivo o como muerto.", "x": 3300, "y": 460, "w": 340, "h": 210, "kind": "trap", "size": 14 },
+    { "id": "m8", "text": "ESC17 · enero de 2026\nPlantilla de SERVIDOR con SAN libre: CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT + EKU Server Authentication, inscripción amplia y sin aprobación. No es relay ni es cosa de WSUS.", "x": 3660, "y": 460, "w": 340, "h": 250, "kind": "branch", "size": 14 },
+    { "id": "m9", "text": "Si tienes GenericWrite sobre cualquier cuenta inscribible, ESC9 y ESC16 convierten esa ACL en Domain Admin. Mira siempre las dos juntas.", "x": 2160, "y": 460, "w": 340, "h": 210, "kind": "cross", "size": 14 },
+    { "id": "m10", "text": "→ ZONA 4\nTengas el ESC que tengas, acabas con un .pfx", "x": 2160, "y": 700, "w": 340, "h": 140, "kind": "output", "size": 15 },
+
+    { "id": "v0", "text": "El certificado NO es el final\nEs una credencial: con él pides un TGT por PKINIT, y del TGT sacas el NT hash de la cuenta suplantada. Eso es lo que lo hace persistente e independiente de la contraseña.", "x": 2160, "y": 1140, "w": 340, "h": 250, "kind": "main", "size": 14, "link": "[[17 - Pass the Certificate]]" },
+    { "id": "v1", "text": "certipy auth -pfx administrator.pfx -dc-ip IP\n→ TGT + NT hash", "x": 2160, "y": 1420, "w": 340, "h": 150, "kind": "main", "size": 13, "font": "sans" },
+    { "id": "v2", "text": "¿El cert se emite pero no autentica?", "x": 2540, "y": 1180, "w": 340, "h": 160, "kind": "decision", "size": 15, "shape": "diamond" },
+    { "id": "v3", "text": "SÍ · casi siempre es el strong mapping\nComprueba que el certificado lleva UPN Y SID antes de concluir que el ESC está mitigado. Es el falso negativo más caro del área.", "x": 2990, "y": 1140, "w": 340, "h": 230, "kind": "trap", "size": 14 },
+    { "id": "v4", "text": "No · ya tienes la credencial\nPass-the-Hash, DCSync o lo que pida el objetivo.", "x": 2540, "y": 1440, "w": 340, "h": 170, "kind": "output", "size": 14 },
+    { "id": "v5", "text": "Un .pfx que autentica como Domain Admin es el final del camino: PARA. Demuéstralo con el TGT y pasa a reportar.", "x": 2920, "y": 1440, "w": 340, "h": 170, "kind": "cross", "size": 14 },
+
+    { "id": "q0", "text": "AD CS también es persistencia\nY es la razón por la que importa de verdad.", "x": 2160, "y": 1960, "w": 340, "h": 150, "kind": "decision", "size": 15 },
+    { "id": "q1", "text": "THEFT\nRobo de certificados de usuario o de máquina ya emitidos, de su almacén o de la memoria.", "x": 2540, "y": 1960, "w": 340, "h": 180, "kind": "branch", "size": 14, "link": "[[44 - Persistencia por ADCS y detección]]" },
+    { "id": "q2", "text": "Golden certificate\nRobas la clave privada de la CA y firmas los certificados que quieras, para quien quieras, sin volver a pedirlos.", "x": 2920, "y": 1960, "w": 340, "h": 190, "kind": "branch", "size": 14 },
+    { "id": "q3", "text": "Un certificado sobrevive al cambio de contraseña — que es exactamente lo que el cliente hará al recibir tu informe. Por eso hay que declararlo.", "x": 3300, "y": 1960, "w": 340, "h": 190, "kind": "cross", "size": 14 },
+    { "id": "q4", "text": "Y restaura lo que cambiaste (ESC4, ESC7) antes de cerrar.", "x": 3660, "y": 1960, "w": 340, "h": 140, "kind": "trap", "size": 14 }
+  ],
+
+  "arrows": [
+    { "from": "e0", "to": "e1", "kind": "main" },
+
+    { "from": "p0", "to": "p1", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "p1", "to": "p2", "label": "si no", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "p2", "to": "p3", "label": "si no", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "p3", "to": "p4", "label": "si no", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+
+    { "from": "c0", "to": "c1", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "c1", "to": "c2", "label": "si no", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "c2", "to": "c3", "label": "si no", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "c3", "to": "c4", "label": "si no", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "c3", "to": "c7", "fromSide": "bottom", "toSide": "top", "kind": "output" },
+
+    { "from": "m0", "to": "m9", "kind": "cross" },
+    { "from": "m9", "to": "m10", "kind": "output" },
+
+    { "from": "v0", "to": "v1", "kind": "main" },
+    { "from": "v0", "to": "v2", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "v2", "to": "v3", "label": "sí", "fromSide": "right", "toSide": "left", "kind": "trap" },
+    { "from": "v2", "to": "v4", "label": "no", "fromSide": "bottom", "toSide": "top", "kind": "output" },
+    { "from": "v4", "to": "v5", "fromSide": "right", "toSide": "left", "kind": "cross" },
+
+    { "from": "q0", "to": "q1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "q1", "to": "q2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true }
+  ]
+}

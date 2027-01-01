@@ -1,86 +1,181 @@
 ---
 tags:
   - Ingles/Gramatica
-Descripción: "much, many, a lot of, (a) few, (a) little, too much/many y enough: qué combina con contables o incontables y el matiz de few vs a few"
-Fecha de actualización: 2026-08-03
+Descripción: "much, many, a lot of, few, a few, little, a little, too much, enough, most y all: cuál va con cada nombre y el matiz que cambia una a"
+Fecha de actualización: 2027-01-01
 Nota previa: "[[02 - some, any y sus compuestos]]"
-Nota siguiente: ""
+Nota siguiente: "[[04 - Pronombres, reflexivos y both, either, neither]]"
 Area: "[[Sustantivos, artículos y cuantificadores.base|Sustantivos, artículos y cuantificadores]]"
 ---
 
-<mark style="background: #ADCCFFA6;">Los cuantificadores dicen "cuánto/cuántos", y elegir bien depende de si el sustantivo es contable o incontable</mark>.
+<mark style="background: #ADCCFFA6;">Un cuantificador dice cuánto hay, y casi todos dependen de si el nombre se cuenta o no</mark>. Primero decide si es contable ([[00 - Sustantivos contables e incontables]]) y después elige.
 
-# mucho / muchos
+# De cero a demasiado
 
 | | Contables (plural) | Incontables |
 | --- | --- | --- |
-| en negativas/preguntas | **many** (many books) | **much** (much time) |
-| en cualquier frase | **a lot of / lots of** | **a lot of / lots of** |
+| nada | no / not any | no / not any |
+| **poco** (insuficiente) | **few** | **little** |
+| **un poco, algunos** | **a few** | **a little** |
+| bastante | quite a lot of | quite a lot of |
+| mucho | **many** · a lot of | **much** · a lot of |
+| demasiado | **too many** | **too much** |
+| suficiente | enough | enough |
 
-*How **many** eggs? I don't have **much** money. There are **a lot of** people.*
+> [!tip]+ Mira si el nombre acaba en -s
+> Nombre en plural (*cars, friends, people*) → ***many, few, a few***. Nombre en singular sin artículo (*money, time, water*) → ***much, little, a little***. Y *a lot of* es el comodín: va con todo y nunca falla en afirmativa.
 
-<mark style="background: #FFB8EBA6;">`much` y `many` suenan formales en afirmativa</mark>: se prefiere `a lot of` (*I have a lot of friends*, no *many friends* en habla neutra).
+# much, many o a lot of
 
-# poco / pocos
+- Afirmativa: **a lot of** (*I have **a lot of** friends / work*). *Much* en afirmativa suena mal: ~~I have much work~~.
+- Negativa y pregunta: **much / many** (*I don't have **much** time. How **many** people came?*).
+- Detrás de *too, so, as, how*, siempre *much/many*: *so **many** cars, as **much** as you want*.
 
-| | Contables | Incontables |
-| --- | --- | --- |
-| poco (escaso, negativo) | **few** | **little** |
-| un poco (algo, positivo) | **a few** | **a little** |
+*A lot of* necesita el *of* cuando sigue un nombre, y lo pierde cuando no: *I like it **a lot***, *There are **a lot of** people*.
 
-<mark style="background: #8000E1A6;">`few/little` (sin *a*) = casi nada, tono negativo; `a few/a little` = algo, tono positivo</mark>: *I have **a few** friends* (algunos) vs *I have **few** friends* (casi ninguno, me siento solo).
+# few y a few: la a que cambia el ánimo
 
-# demasiado y suficiente
+| Sin *a*: se queda corto | Con *a*: hay algo |
+| --- | --- |
+| *I have **few** friends here.* (me siento solo) | *I have **a few** friends here.* (ya tengo algunos) |
+| *There's **little** hope.* (casi ninguna) | *There's **a little** hope.* (algo queda) |
 
-- **`too much / too many`** = demasiado (exceso): *too much salt, too many cars.*
-- **`enough`** = suficiente; va **antes del sustantivo** pero **después del adjetivo**: *enough money* / *old **enough*** (a fondo en [[03 - too, enough, so, such]]).
-- **`too` + adjetivo** = demasiado: *too expensive*.
+En español pasa lo mismo: «**poco** dinero» y «**un poco** de dinero». <mark style="background: #8000E1A6;">La *a* es ese «un»</mark>. En conversación, en lugar de *few* y *little* se dice más *not many* y *not much*.
 
-# Casos atípicos (para pillar)
+# too much, too many, enough
 
-- **`too much` ≠ `very much`**: *too much* es negativo (exceso); *very much* es intensidad (*Thank you very much*).
-- **`How much…?`** también pregunta el precio: *How much is it?*
+- *There are **too many** tourists. There's **too much** noise.* → exceso.
+- *Too* solo va con adjetivos: ***too** noisy*, no ~~too much noisy~~.
+- *Enough* va **delante del nombre** y **detrás del adjetivo**: ***enough** money* / *rich **enough*** ([[03 - too, enough, so, such]]).
 
-> [!warning]+ Fallos típicos
-> - `much` con contables: *much people* ❌ → *many/a lot of people* ✅.
-> - `enough` mal colocado: *enough big* ❌ → *big **enough*** ✅.
-> - Confundir `few` (negativo) con `a few` (positivo).
+# all, most, some, none
 
-> [!warning]+ Trampas de examen ("para pillar")
-> - **`many`/`few`/`a few` → contables**; **`much`/`little`/`a little` → incontables**.
-> - **`enough`**: antes del nombre, después del adjetivo.
-> - **`few` vs `a few`** cambia el tono (casi ninguno vs algunos).
+| En general | De un grupo concreto |
+| --- | --- |
+| ***Most** people like music.* | ***Most of the** people in my class like music.* |
+| ***Some** dogs are dangerous.* | ***Some of these** dogs are dangerous.* |
+| ***All** children need love.* | ***All (of) the** children are here.* |
+
+<mark style="background: #FFB8EBA6;">Con *of* hace falta *the, my, these* o un pronombre detrás</mark>: ~~most of people~~ ❌. «La mayoría de la gente» → *most people*.
+
+*The majority of* también es correcto, pero *most* es lo natural.
+
+# Lo que cambia una palabra pequeña
+
+| | |
+| --- | --- |
+| *I've got **a little** time.* — algo tengo, dime | *I've got **little** time.* — casi nada, abrevia |
+| *too **much*** — demasiado: es un problema | *so **much*** — muchísimo: no juzga |
+| ***Quite a few** people came.* — **bastantes** | ***Few** people came.* — pocos |
+| ***Each** student has a book.* — uno a uno | ***All** the students have books.* — en bloque |
+| ***Several** shops* — varias | ***Plenty of** shops* — de sobra |
+
+*Quite a few* es la trampa más bonita: lleva *few* y significa «bastantes».
+
+# Each, every y all
+
+*Each* y *every* + **singular**: *every **day**, each **person has***. *All* + **plural** o incontable: *all my **friends are**, all the **money is***. Cuando solo son dos, *each* (no *every*): *a ring on **each** hand*.
 
 # Ejercicios
 
-> [!question]+ 1. Elige el cuantificador (much/many/a lot of)
+> [!question]+ 1. Completa con much, many o a lot of
 > 1. How ______ money do you need?
-> 2. There aren't ______ chairs.
-> 3. She has ______ books (afirmativa neutra).
+> 2. There aren't ______ chairs in the room.
+> 3. She knows ______ people in Dublin.
+> 4. I haven't got ______ time this morning.
+> 5. There are so ______ things to do!
+> 6. Thanks! I liked it ______.
 
-> [!success]- Solución 1
-> 1. **much** — 2. **many** — 3. **a lot of**
+> [!success]- Solución · 1. Completa con much, many o a lot of
+> 1. **much**
+> 2. **many**
+> 3. **a lot of**
+> 4. **much**
+> 5. **many**
+> 6. **a lot** — sin *of*: no hay nombre detrás
 
-> [!question]+ 2. few, a few, little o a little
-> 1. I have ______ time, so let's be quick. (casi nada)
-> 2. Don't worry, we have ______ minutes left. (algunos)
-> 3. There's ______ hope. (positivo: algo)
-> 4. Very ______ people came; it was empty. (casi nadie)
+> [!question]+ 2. Completa con few, a few, little o a little
+> 1. I have very ______ time, so let's be quick.
+> 2. Don't worry, we have ______ minutes left.
+> 3. I speak ______ French, enough to order food.
+> 4. Very ______ people came; it was a disaster.
+> 5. Would you like ______ milk in your tea?
 
-> [!success]- Solución 2
-> 1. **little** — 2. **a few** — 3. **a little** — 4. **few**
+> [!success]- Solución · 2. Completa con few, a few, little o a little
+> 1. **little**
+> 2. **a few**
+> 3. **a little**
+> 4. **few**
+> 5. **a little**
 
-> [!question]+ 3. Coloca enough
-> 1. He isn't (old / enough) to drive.
-> 2. We don't have (enough / money).
+> [!question]+ 3. Elige la opción correcta
+> 1. There are ___ cars in the city centre. → **A** too many · **B** too much · **C** too
+> 2. We don't have ___ to buy a house. → **A** money enough of · **B** too money · **C** enough money
+> 3. ___ people agree with this idea. → **A** The most of · **B** Most of · **C** Most
+> 4. This coffee has ___ sugar. I can't drink it. → **A** much · **B** too much · **C** too many
+> 5. How ___ times have you been there? → **A** much · **B** many · **C** often
+> 6. I'd like to ask you ___ questions. → **A** a little · **B** few of · **C** a few
+> 7. Most of ___ friends live in Madrid. → **A** my · **B** the my · **C** Ø
+> 8. There isn't ___ information on the website. → **A** a few · **B** much · **C** many
 
-> [!success]- Solución 3
-> 1. old **enough** — 2. **enough** money
+> [!success]- Solución · 3. Elige la opción correcta
+> 1. **A** (too many)
+> 2. **C** (enough money)
+> 3. **C** (Most)
+> 4. **B** (too much)
+> 5. **B** (many)
+> 6. **C** (a few)
+> 7. **A** (my)
+> 8. **B** (much)
 
 > [!question]+ 4. Corrige el error
 > 1. There are too much cars in the city.
 > 2. She has a few money.
-> 3. The coffee isn't enough hot.
+> 3. The most of people have a phone.
+> 4. I have much work today.
+> 5. It's too much expensive.
 
-> [!success]- Solución 4
-> 1. too **many** cars — 2. a **little** money — 3. …isn't hot **enough**
+> [!success]- Solución · 4. Corrige el error
+> 1. There are too **many** cars in the city.
+> 2. She has **a little** money.
+> 3. **Most people** have a phone.
+> 4. I have **a lot of** work today.
+> 5. It's **too** expensive.
+
+> [!question]+ 5. Traduce
+> 1. Hay poca gente en la playa.
+> 2. Tengo un poco de hambre.
+> 3. La mayoría de mis amigos trabajan.
+> 4. ¿Cuánto cuesta?
+> 5. No hay suficientes sillas.
+
+> [!success]- Solución · 5. Traduce
+> 1. **There aren't many people on the beach.** — o *There are few people*
+> 2. **I'm a little hungry.** — también *a bit hungry*
+> 3. **Most of my friends work.**
+> 4. **How much is it?** — *How much does it cost?*
+> 5. **There aren't enough chairs.**
+
+# Con truco
+
+> [!question]+ Una letra cambia la respuesta
+> 1. I can't help you now. I've got very ___ time. → **A** few · **B** a little · **C** little
+> 2. Don't worry, we've still got ___ time. → **A** little · **B** a little · **C** a few
+> 3. ___ student has to bring a pen. → **A** Every · **B** All · **C** Most
+> 4. There were quite ___ people at the concert. It was nearly full. → **A** a few · **B** a little · **C** few
+> 5. ___ of the people I work with are from here. → **A** The most · **B** Most · **C** The majority
+> 6. How ___ times have you seen it? → **A** much · **B** many · **C** long
+> 7. I don't have ___ friends at work, but the ones I have are great. → **A** many · **B** much · **C** a few
+> 8. He drinks ___ coffee. He can't sleep. → **A** too much · **B** much too · **C** too many
+> 9. There isn't ___ milk for everybody. → **A** few · **B** many · **C** enough
+
+> [!success]- Solución · Una letra cambia la respuesta
+> 1. **C** (little)
+> 2. **B** (a little)
+> 3. **A** (Every) — *student*, singular
+> 4. **A** (a few) — *quite a few* = bastantes
+> 5. **B** (Most)
+> 6. **B** (many) — *time(s)* = vez: contable
+> 7. **A** (many)
+> 8. **A** (too much)
+> 9. **C** (enough)

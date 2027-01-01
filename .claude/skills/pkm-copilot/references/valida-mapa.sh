@@ -59,21 +59,28 @@ cab ""
 cab "══ B · Cifras con las que la skill justifica su diseño ═══════"
 cab "   Este script DEFINE el método de conteo. Si discrepa, se corrige el texto."
 
-NOTAS=$(find "Red Team" -name '*.md' | wc -l)
-DESCR=$(grep -rl '^Descripción:' --include=*.md "Red Team" | wc -l)
-ENCAB=$(find "Red Team" -name '*.md' -print0 | xargs -0 awk '
+# Un lienzo .excalidraw.md es un dibujo, no un apunte: su cuerpo es JSON y
+# falsearía cada conteo (nota sin Descripción, nota de >2.500 palabras...).
+# NOTAS_RT lista las notas reales de Red Team/ una sola vez.
+notas_rt() { find "Red Team" -name '*.md' ! -name '*.excalidraw.md' -print0; }
+
+NOTAS=$(notas_rt | tr -dc '\0' | wc -c)
+DESCR=$(notas_rt | xargs -0 grep -l '^Descripción:' | wc -l)
+ENCAB=$(notas_rt | xargs -0 awk '
           FNR==1{f=0} /^[[:space:]]*```/{f=!f;next} f{next} /^#{1,6} /{n++} END{print n+0}' \
         | awk '{s+=$1} END{print s+0}')
-CORAL=$(grep -rho 'background: #FF5582A6' --include=*.md "Red Team" | wc -l)
+CORAL=$(notas_rt | xargs -0 grep -oh 'background: #FF5582A6' | wc -l)
 BASES=$(find . -name '*.base' | wc -l)
 CANVAS=$(find . -name '*.canvas' | wc -l)
-WLRT=$(grep -rho '\[\[[^]]*\]\]' --include=*.md "Red Team" | wc -l)
-WLALL=$(grep -rho --exclude-dir=.claude '\[\[[^]]*\]\]' --include=*.md . | wc -l)
-CO4=$(grep -rhoE '^> \[!(warning|important|danger|success)\]' --include=*.md "Red Team" | wc -l)
-CO8=$(grep -rhoE '^> \[!(warning|important|danger|success|info|example|tip|error)\]' --include=*.md "Red Team" | wc -l)
-GORDAS=$(find "Red Team" -name '*.md' -print0 | xargs -0 wc -w 2>/dev/null \
+DIAGR=$(find . -name '*.excalidraw.md' | wc -l)
+WLRT=$(notas_rt | xargs -0 grep -oh '\[\[[^]]*\]\]' | wc -l)
+WLALL=$(find . -name '*.md' ! -name '*.excalidraw.md' -not -path './.claude/*' -print0 \
+        | xargs -0 grep -oh '\[\[[^]]*\]\]' | wc -l)
+CO4=$(notas_rt | xargs -0 grep -ohE '^> \[!(warning|important|danger|success)\]' | wc -l)
+CO8=$(notas_rt | xargs -0 grep -ohE '^> \[!(warning|important|danger|success|info|example|tip|error)\]' | wc -l)
+GORDAS=$(notas_rt | xargs -0 wc -w 2>/dev/null \
          | awk '$2!="total" && $1>2500 {n++} END{print n+0}')
-PB=$(grep -rl '^  - Tipo/Playbook$' --include=*.md "Red Team" | wc -l)
+PB=$(notas_rt | xargs -0 grep -l '^  - Tipo/Playbook$' | wc -l)
 
 # cifra <etiqueta> <valor vivo> <fichero> [plantilla]
 #   Sin plantilla: basta con que el número formateado aparezca en el fichero. Vale para
@@ -108,6 +115,7 @@ if [ "$DESCR" -eq "$NOTAS" ]; then ok "cobertura de Descripción = 100 % ($DESCR
 else ko "cobertura de Descripción: $DESCR/$NOTAS — la skill afirma 100 %"; fi
 
 nota "canvas en el vault: $CANVAS (la tabla de índices dice «$BASES + $CANVAS»)"
+nota "lienzos .excalidraw.md: $DIAGR (fuera de los conteos de nota: son dibujos, no apuntes)"
 
 # ───────────────────────────────────────────────────────────────────
 cab ""
@@ -142,7 +150,7 @@ FALTAN=0
 while IFS= read -r f; do
   base="${f##*/}"; base="${base%.md}"
   grep -qF -- "$base" "$REFS/mapa-del-vault.md" || { ko "playbook sin entrada en el mapa: $f"; FALTAN=$((FALTAN+1)); }
-done < <(grep -rl '^  - Tipo/Playbook$' --include=*.md "Red Team" | sort)
+done < <(notas_rt | xargs -0 grep -l '^  - Tipo/Playbook$' | sort)
 [ "$FALTAN" -eq 0 ] && ok "los $PB playbooks de disco están listados en el mapa"
 
 ESCRITOS=$(grep -ohE 'los [0-9]+ playbooks' "$REFS/mapa-del-vault.md" | grep -ohE '[0-9]+' | sort -u | tr '\n' ' ')

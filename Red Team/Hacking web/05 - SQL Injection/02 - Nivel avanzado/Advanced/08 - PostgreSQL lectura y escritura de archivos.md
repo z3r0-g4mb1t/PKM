@@ -122,7 +122,7 @@ SELECT lo_unlink(31337);
 | `~postgres/.psql_history` | Consultas ejecutadas a mano, a veces con contraseñas |
 | `~postgres/.ssh/id_rsa`, `/home/*/.ssh/authorized_keys` | Movimiento lateral |
 | `/proc/self/environ` | Variables de entorno del proceso postgres |
-| El propio JAR o fuente de la app | Convierte el ataque en [[01 - Decompilación de archivos Java|caja blanca]] |
+| El propio JAR o fuente de la app | Convierte el ataque en [[01 - Decompilación de archivos Java\|caja blanca]] |
 
 `pg_hba.conf` merece un comentario: si contiene una línea `local all postgres trust`, y has conseguido RCE aunque sea limitada, te conectas como superusuario sin contraseña.
 

@@ -13,6 +13,9 @@ Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
 
 <mark style="background: #ADCCFFA6;">La delegación restringida (*constrained*) limita a qué servicios puede delegar una cuenta</mark>, mediante el atributo `msDS-AllowedToDelegateTo` (una lista de SPNs). Microsoft la introdujo para acotar el desastre de la unconstrained. Pero si controlas la cuenta que tiene la delegación, puedes suplantar a cualquier usuario contra esos servicios — y, por un fallo de diseño en cómo se validan los tickets, a menudo contra **muchos más** de los listados.
 
+> [!tip]+ El lienzo de delegación
+> Dónde encaja constrained frente a RBCD, y por qué suele ganar la segunda: [[Delegación de Kerberos - qué tienes y qué haces.excalidraw|ver el árbol]].
+
 # Dos variantes: con y sin protocol transition
 
 La diferencia está en un segundo bit del `userAccountControl`:

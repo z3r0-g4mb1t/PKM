@@ -17,6 +17,11 @@ AD CS es la vía más fiable a Domain Admin cuando el directorio está bien conf
 2. **Primero las plantillas, después la CA.** Los ESC de plantilla (1-4) son los más comunes y los más limpios. Los de CA (6, 7, 8, 11) tocan configuración del servidor o requieren coerción, y se notan más.
 3. <mark style="background: #FF5582A6;">**ESC4 y ESC7 modifican configuración de producción.**</mark> Guarda el estado original **antes** del primer cambio o no hay vuelta atrás.
 
+> [!tip]+ Los 17 ESC en un lienzo clicable
+> El mismo árbol, navegable por la condición que observas, con los controles de 2026 que lo frenan y la telemetría de cada paso.
+>
+> ![[ADCS - árbol de decisión de los 17 ESC.excalidraw|100%]]
+
 # El flujo
 
 ```mermaid

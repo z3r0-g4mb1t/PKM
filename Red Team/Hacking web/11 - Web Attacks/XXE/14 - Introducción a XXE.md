@@ -65,7 +65,7 @@ Antes de cualquier payload hay que saber si el endpoint parsea XML, y la respues
 | - | - |
 | `Content-Type: application/xml`, `text/xml`, `application/soap+xml` | Objetivo directo |
 | La petición es JSON | <mark style="background: #FF5582A6;">Cambiar el `Content-Type` a `application/xml` y convertir el cuerpo</mark>: muchas APIs aceptan los dos y solo documentan uno |
-| Subida de `.docx`, `.xlsx`, `.pptx` | Son ZIP con XML dentro: descomprimir, inyectar en `[Content_Types].xml` o `document.xml`, recomprimir — detalle en [[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML|OOXML como vector]] |
+| Subida de `.docx`, `.xlsx`, `.pptx` | Son ZIP con XML dentro: descomprimir, inyectar en `[Content_Types].xml` o `document.xml`, recomprimir — detalle en [[08 - Archivos comprimidos y documentos - ZIP Slip, symlinks y XXE en OOXML\|OOXML como vector]] |
 | Subida de `.svg` o de imágenes | SVG **es** XML |
 | Subida de `.xml`, `.xsd`, `.xsl`, `.rss`, `.gpx`, `.kml`, `.plist` | Todos XML |
 | Login federado (SAML) | La aserción es XML firmado ([[11 - Introducción a SAML\|SAML]]) |

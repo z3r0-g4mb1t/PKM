@@ -33,7 +33,7 @@ El instrumental del brute force ordenado por función. La regla de oro: <mark st
 | - | - |
 | **Intruder** | Brute force de formularios; *Cluster bomb* (user×pass), *Pitchfork* (alineado) |
 | **Intruder + recursive grep** | Extrae el token `CSRF` de cada respuesta y lo reinyecta — resuelve formularios protegidos |
-| **Turbo Intruder** ([repo](https://github.com/PortSwigger/turbo-intruder)) | Miles de peticiones/seg; *single-packet attack* HTTP/2 para [[07 - Defensas anti-fuerza-bruta|race conditions]] anti-lockout |
+| **Turbo Intruder** ([repo](https://github.com/PortSwigger/turbo-intruder)) | Miles de peticiones/seg; *single-packet attack* HTTP/2 para [[07 - Defensas anti-fuerza-bruta\|race conditions]] anti-lockout |
 | **IP-Rotate** ([repo](https://github.com/PortSwigger/IP-Rotate)) | Extensión que rota la IP de origen vía AWS API Gateway desde Burp |
 
 # Enumeración de usuarios y OSINT

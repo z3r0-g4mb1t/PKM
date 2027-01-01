@@ -18,6 +18,9 @@ Para un atacante esa centralización es justo el premio. <mark style="background
 > [!important]+ Si te falta base, empieza por los Fundamentos
 > Los ataques de esta área (kerberoasting, abuso de ACLs, golden/diamond tickets, relay, delegación) manipulan cuatro mecanismos de bajo nivel que conviene entender **antes**, o las técnicas parecen recetas sueltas. Están explicados a fondo y con calma en el sub-tema [[Fundamentos AD.base|Fundamentos de AD]]: el [[00 - El modelo de identidad de Windows y AD|modelo de identidad]] (SIDs, tokens, ACLs), [[02 - Dónde viven las credenciales en Windows|dónde viven las credenciales]], [[03 - NTLM por dentro|NTLM]] y [[04 - Kerberos por dentro|Kerberos]] (con el PAC). Cada nota de ataque enlaza al fundamento que necesita.
 
+> [!tip]+ El área entera en un lienzo
+> Las 87 notas de esta área encadenadas en un solo mapa visual y clicable: [[Mapa maestro del compromiso de AD.excalidraw|Mapa maestro del compromiso de AD]]. Siete zonas (de estar solo en la red a dominar el bosque y saltar al tenant), con dos columnas transversales que suelen faltar en los mapas al uso: **los seis controles de 2026 que te rompen el plan** y **la telemetría que enciende cada paso**. Úsalo delante de un dominio real; vuelve aquí para el porqué.
+
 # Por qué AD es tan atacable
 
 AD no se rompe solo por *bugs*: <mark style="background: #FFB8EBA6;">gran parte de su superficie de ataque son características de diseño funcionando como se pretende</mark>. Se construyó para la interoperabilidad y la comodidad administrativa, no para resistir a un atacante que ya está dentro de la red:

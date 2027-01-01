@@ -1,57 +1,72 @@
 ---
 tags:
   - Ingles/Examen
-Descripción: "Cómo hacer simulacros realistas y medir con objetividad si ya estás listo para reservar el examen"
-Fecha de actualización: 2026-08-03
+Descripción: "Cómo hacer un simulacro de Aptis realista, corregir cada sección con criterio y decidir con los resultados qué estudiar la semana siguiente"
+Fecha de actualización: 2027-01-01
 Nota previa: "[[00 - Recursos externos para practicar]]"
-Nota siguiente: ""
+Nota siguiente: "[[02 - Simulacro 1 de Aptis]]"
 Area: "[[Recursos y práctica.base|Recursos y práctica]]"
 ---
 
-<mark style="background: #ADCCFFA6;">Un simulacro en condiciones reales te dice, mejor que ninguna sensación, si ya estás listo</mark>. Sin cronómetro y sin corregir con criterio, el estudio va a ciegas.
+<mark style="background: #ADCCFFA6;">Un simulacro sirve para dos cosas: acostumbrarte al reloj y decidir qué estudias después</mark>. No para saber tu nota exacta, porque el British Council no publica cómo convierte aciertos en puntos.
 
-# Cómo hacer un simulacro realista
+Hay dos: [[02 - Simulacro 1 de Aptis]] (domingo 31 de enero) y [[03 - Simulacro 2 de Aptis]] (domingo 21 de febrero). <mark style="background: #FF5582A6;">No los mires antes</mark>: solo funcionan una vez.
 
-- **Cronometrado y del tirón**: Reading (45'), Writing (45'), Listening (~30') el mismo día, sin pausas largas.
-- **Sin ayudas**: nada de diccionario ni de mirar estas notas mientras lo haces.
-- Usa un **sample paper oficial** o un test de [engxam](https://engxam.com/handbook/5-free-practice-tests-online-pdf-b1-preliminary-pet/) (ver [[00 - Recursos externos para practicar]]).
-- **Corrige después** con la clave, y para el writing pásalo por **Write & Improve**; para el speaking, por **Speak & Improve**.
+# Cómo hacerlo
 
-# Cómo interpretar los resultados
+| Orden | Sección | Tiempo |
+| --- | --- | --- |
+| 1 | Core | 25 min |
+| 2 | Reading | 35 min |
+| | pausa | 10 min |
+| 3 | Listening (test oficial) | 40 min |
+| 4 | Writing | 50 min |
+| 5 | Speaking | 12 min |
 
-<mark style="background: #8000E1A6;">Recuerda que apruebas con ~140 (grado C) y que la nota es la **media** de las cuatro destrezas</mark> (ver [[02 - Escala de puntuación y cómo aprobar]]): sube la destreza más floja, no la que ya dominas.
+Unas tres horas. Si no las tienes, pártelo en dos días, pero **cada sección entera y seguida**. El orden real puede cambiar según la sede.
 
-# La señal de que estás listo
+Condiciones:
+- Móvil lejos, sin diccionario y sin corrector ortográfico. Escribe en el Bloc de notas.
+- Cronómetro visible. Cuando suena, paras, aunque falte.
+- Speaking **grabado**, de una toma, leyendo cada pregunta en el momento.
 
-<mark style="background: #FF5582A6;">Reserva el examen cuando, de forma estable</mark>:
+# Cómo corregirlo
 
-- Sacas **>70 %** en Reading y Listening en varios sample papers.
-- Tus writings llegan a **B1** en Write & Improve.
-- Speak & Improve te estima **B1** en speaking.
+**Core, reading y listening**: con la clave. Cuenta aciertos y, sobre todo, mira **de qué tema** son los fallos.
 
-Si una destreza va rezagada, dedícale una o dos semanas específicas antes de matricularte.
+**Writing**: un día después, en este orden:
+1. ¿Has contestado a todo? ¿Has terminado las cuatro partes?
+2. Lista de [[07 - Errores típicos y checklist final]].
+3. El corrector de [[09 - Banco de tareas de writing]].
 
-# Lleva un registro
+**Speaking**: escúchate con la ficha de [[08 - Banco de tareas de speaking]].
 
-Anota la nota de cada destreza por simulacro. Ver la progresión motiva y te dice **dónde** invertir el tiempo que queda.
+# Qué significa el resultado
 
-> [!warning]+ Trampas ("para pillar")
-> - Hacer solo las partes que se te dan bien: el examen las incluye todas.
-> - Corregir "a ojo" sin clave: infla o hunde la percepción real.
-> - Fiarte de una sola prueba: mira la **tendencia** de varios simulacros.
+Estos umbrales son **míos**, prudentes a propósito, para decidir qué estudiar. No son oficiales.
 
-# Ejercicios
+| Sección | Cómodo para B1 | Justo | A reforzar |
+| --- | --- | --- | --- |
+| Core (50) | 32 o más | 25-31 | menos de 25 |
+| Reading (29) | 19 o más | 14-18 | menos de 14 |
+| Listening (25) | 16 o más | 12-15 | menos de 12 |
+| Writing | todo terminado, B1 según la IA | terminado, A2 alto | partes sin terminar |
+| Speaking (ficha de 10) | 8-10 | 5-7 | 0-4 |
 
-> [!question]+ 1. ¿Verdadero o falso?
-> 1. Basta con superar la media de 140, aunque una destreza vaya muy baja.
-> 2. Un solo simulacro bueno ya indica que estás listo.
-> 3. Conviene cronometrar los simulacros.
+<mark style="background: #8000E1A6;">El nivel global sale de la media de las cuatro destrezas</mark>, así que un listening fuerte tira de un speaking justo. El Core no es una destreza: se usa para decidir en los casos dudosos entre dos niveles. Los cortes oficiales están en [[04 - Puntuación de Aptis y cómo aprobar]].
 
-> [!success]- Solución 1
-> 1. **Verdadero** para aprobar: solo cuenta la **media**, no hay nota mínima por destreza; aun así, conviene nivelar la más floja porque arrastra la media. — 2. **Falso** (mira la tendencia) — 3. **Verdadero**
+# Del resultado al plan
 
-> [!question]+ 2. Ordena de mayor a menor prioridad de estudio
-> Reading 158 · Writing 132 · Listening 150 · Speaking 141
+1. **La peor destreza se lleva una hora más** la semana siguiente.
+2. Los **tres temas** con más fallos en el Core vuelven a la agenda: nota y [[01 - Ejercicios de tiempos verbales|banco de ejercicios]].
+3. Los fallos de writing y speaking van a la lista de errores. Los tres primeros son tu objetivo de la semana.
 
-> [!success]- Solución 2
-> **Writing (132)** → Speaking (141) → Listening (150) → Reading (158). Prioriza la más floja.
+Un solo resultado malo no dice nada; dos seguidos en lo mismo, sí.
+
+# Registro
+
+| | Fecha | Core /50 | Reading /29 | Listening /25 | Writing | Speaking /10 | Lo que más falló |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Diagnóstico | | | – | – | – | | |
+| Simulacro 1 | | | | | | | |
+| Simulacro 2 | | | | | | | |

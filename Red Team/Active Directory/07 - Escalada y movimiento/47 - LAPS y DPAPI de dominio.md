@@ -13,6 +13,9 @@ Area: "[[AD Escalada y movimiento.base|Escalada y movimiento]]"
 
 Dos técnicas de *credential access* que viven **dentro de AD** y alimentan el movimiento lateral: leer la contraseña de admin local que LAPS guarda en el directorio, y recuperar la clave con la que el dominio puede descifrar los secretos DPAPI de cualquier usuario. Las dos convierten un privilegio de lectura o de Domain Admin en un botín de credenciales enorme.
 
+> [!tip]+ El mapa de almacenes
+> El directorio como almacén de credenciales, junto a gMSA y al historial de contraseñas: [[Dónde viven las credenciales - el mapa.excalidraw|ver el lienzo]].
+
 # LAPS — la contraseña de admin local está en AD
 
 <mark style="background: #ADCCFFA6;">`LAPS` aleatoriza la contraseña del administrador local de cada máquina y la guarda en el objeto `computer` del DC</mark>, rotándola periódicamente. Resuelve la reutilización de contraseñas locales (el clásico *pass-the-hash* del admin local clonado), pero <mark style="background: #FFB86CA6;">traslada el problema a quién puede **leer** ese atributo</mark> — y ese ACL suele estar mal puesto.

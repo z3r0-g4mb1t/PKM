@@ -1,0 +1,104 @@
+{
+  "frames": [
+    { "id": "fL", "name": "Cómo se lee", "x": -820, "y": 100, "w": 440, "h": 780 },
+    { "id": "fK", "name": "Transversal · las cuatro confusiones que cuestan horas", "x": -820, "y": 940, "w": 440, "h": 1080 },
+    { "id": "fT", "name": "Transversal · huella y criterio de abandono", "x": -820, "y": 2080, "w": 440, "h": 840 },
+
+    { "id": "f0", "name": "1 · Dos órdenes antes que ningún script", "x": 0, "y": 100, "w": 1910, "h": 440 },
+    { "id": "f1", "name": "1a · Privilegios que son SYSTEM DIRECTO", "x": 0, "y": 580, "w": 1910, "h": 440 },
+    { "id": "f2", "name": "1b · Privilegios que son solo un SEGUNDO PASO — dan leer o escribir, y hay que saber QUÉ", "x": 0, "y": 1060, "w": 1910, "h": 440 },
+    { "id": "f3", "name": "1c · Grupos integrados — SYSTEM indirecto", "x": 0, "y": 1540, "w": 1910, "h": 460 },
+
+    { "id": "f4", "name": "2 · Superficie de configuración — si los privilegios no dieron nada", "x": 2100, "y": 100, "w": 1910, "h": 440 },
+    { "id": "f5", "name": "3 · Credenciales — lo que hay en este host abre el siguiente", "x": 2100, "y": 580, "w": 1910, "h": 440 },
+    { "id": "f6", "name": "4-5 · CVE, kernel y parar", "x": 2100, "y": 1060, "w": 1910, "h": 440 }
+  ],
+
+  "labels": [
+    { "id": "T", "text": "Escalada de privilegios en Windows · el árbol de decisión", "x": 0, "y": -150, "w": 1600, "size": 44, "font": "hand", "align": "left" },
+    { "id": "T2", "text": "Treinta técnicas y una pregunta: qué miro primero. En Windows la respuesta es corta, porque dos órdenes resuelven la mitad de los casos.", "x": 0, "y": -80, "w": 1600, "size": 16, "font": "sans", "align": "left" }
+  ],
+
+  "nodes": [
+    { "id": "lg0", "text": "El orden de las zonas ES el orden de trabajo: por ratio esfuerzo/impacto, no por elegancia.\nLas zonas 1a, 1b y 1c salen todas de la misma orden: whoami.", "x": -800, "y": 160, "w": 400, "h": 160, "kind": "neutral", "size": 14, "align": "left" },
+    { "id": "lg1", "text": "Paso que se hace siempre, o el comando", "x": -800, "y": 340, "w": 400, "h": 60, "kind": "main", "size": 14 },
+    { "id": "lg2", "text": "Decisión o cabecera de zona", "x": -800, "y": 420, "w": 400, "h": 60, "kind": "decision", "size": 14 },
+    { "id": "lg3", "text": "Vector concreto que lleva a algún sitio", "x": -800, "y": 500, "w": 400, "h": 60, "kind": "branch", "size": 14 },
+    { "id": "lg4", "text": "Trampa, o control que te frena", "x": -800, "y": 580, "w": 400, "h": 60, "kind": "trap", "size": 14 },
+    { "id": "lg5", "text": "Criterio, OPSEC o matiz", "x": -800, "y": 660, "w": 400, "h": 60, "kind": "cross", "size": 14 },
+    { "id": "lg6", "text": "El procedimiento en texto:\nPlaybook de escalada en Windows", "x": -800, "y": 740, "w": 400, "h": 100, "kind": "neutral", "size": 14, "link": "[[31 - Playbook de escalada de privilegios en Windows]]" },
+
+    { "id": "k1", "text": "¿PRESENTE o HABILITADO?\nUn privilegio deshabilitado aparece igual en la lista. Se puede activar, pero hay que hacerlo explícitamente. Asumir que ya está activo es la causa número uno de «el exploit no funciona».", "x": -800, "y": 1000, "w": 400, "h": 250, "kind": "trap", "size": 14 },
+    { "id": "k2", "text": "¿Admin local con integridad Medium?\nNo es un problema de escalada: es UAC. No busques privilegio, busca bypass. Confundirlo manda media tarde a la basura.", "x": -800, "y": 1270, "w": 400, "h": 220, "kind": "trap", "size": 14, "link": "[[12 - Bypass de UAC]]" },
+    { "id": "k3", "text": "¿SeImpersonate presente y las Potato fallan?\nCasi siempre es la versión de Windows o el EDR, no el privilegio. Comprueba cuál de la familia aplica a ESA build antes de descartar el vector.", "x": -800, "y": 1510, "w": 400, "h": 250, "kind": "trap", "size": 14, "link": "[[05 - SeImpersonate y la familia Potato]]" },
+    { "id": "k4", "text": "Los que NO sirven para nada\nSeIncreaseQuota, SeChangeNotify, SeShutdown, SeUndock. Están en la salida y no llevan a ningún sitio: reconocerlos ahorra el tiempo de buscarles uso.", "x": -800, "y": 1780, "w": 400, "h": 220, "kind": "cross", "size": 14 },
+
+    { "id": "t1", "text": "Casi todo el instrumental está firmado\nEl EDR conoce estas herramientas por nombre, y un PowerShell que descarga en memoria dispara AMSI. Si el engagement pide sigilo, la evasión va ANTES que la técnica.", "x": -800, "y": 2140, "w": 400, "h": 250, "kind": "trap", "size": 14, "link": "[[28 - Evasión - AMSI, ejecución en memoria y huella]]" },
+    { "id": "t2", "text": "Lo que plantas se retira\nUna DLL, un servicio modificado, una tarea programada. Se quita y se VERIFICA que se quitó.", "x": -800, "y": 2410, "w": 400, "h": 180, "kind": "cross", "size": 14 },
+    { "id": "t3", "text": "Ya eres SYSTEM → PARA\nDocumenta la ruta y pasa a lo siguiente. Lo que hagas encima solo añade huella sin añadir hallazgo.", "x": -800, "y": 2610, "w": 400, "h": 190, "kind": "cross", "size": 14 },
+    { "id": "t4", "text": "Telemetría y detección en Windows", "x": -800, "y": 2820, "w": 400, "h": 80, "kind": "neutral", "size": 14, "link": "[[27 - Telemetría y detección en Windows]]" },
+
+    { "id": "a0", "text": "whoami /priv\nwhoami /groups\nDos órdenes. Resuelven la mitad de los casos antes de tocar un script.", "x": 60, "y": 180, "w": 320, "h": 230, "kind": "main", "size": 14, "link": "[[04 - Privilegios de token en Windows]]" },
+    { "id": "a1", "text": "Léelo COMPLETO, no solo lo que reconoces. La mitad de los privilegios no sirven de nada y confundirlos produce horas perdidas.", "x": 430, "y": 180, "w": 320, "h": 220, "kind": "decision", "size": 14 },
+    { "id": "a2", "text": "¿Eres IIS APPPOOL\\…, NETWORK SERVICE o LOCAL SERVICE?\nEntonces mira whoami /priv YA: las cuentas de servicio casi siempre traen un SeImpersonate esperando.", "x": 800, "y": 180, "w": 320, "h": 240, "kind": "branch", "size": 14 },
+    { "id": "a3", "text": "Y si no sale nada útil, el siguiente paso NO es un script de enumeración: es situational awareness. Qué máquina es, en qué dominio, qué corre.", "x": 1170, "y": 180, "w": 320, "h": 230, "kind": "cross", "size": 14, "link": "[[02 - Situational awareness]]" },
+    { "id": "a4", "text": "El modelo que explica por qué funciona cada vector: SID, tokens y niveles de integridad.", "x": 1540, "y": 180, "w": 320, "h": 180, "kind": "neutral", "size": 14, "link": "[[01 - El modelo de seguridad de Windows - SID, tokens e integridad]]" },
+
+    { "id": "b0", "text": "Si ves uno de estos, has terminado: llevan a SYSTEM en un paso.", "x": 60, "y": 660, "w": 320, "h": 170, "kind": "decision", "size": 15 },
+    { "id": "b1", "text": "SeImpersonate\nSeAssignPrimaryToken\nPonerte el token de un cliente → la familia Potato. El más frecuente con diferencia.", "x": 430, "y": 660, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[05 - SeImpersonate y la familia Potato]]" },
+    { "id": "b2", "text": "SeDebug\nAbrir CUALQUIER proceso, incluido uno de SYSTEM. De ahí al token, o directamente a la memoria.", "x": 800, "y": 660, "w": 320, "h": 210, "kind": "branch", "size": 14, "link": "[[06 - SeDebugPrivilege]]" },
+    { "id": "b3", "text": "SeTcb · SeCreateToken\nActuar como parte del SO, o FABRICAR un token desde cero. Raros, y definitivos cuando aparecen.", "x": 1170, "y": 660, "w": 320, "h": 210, "kind": "branch", "size": 14 },
+    { "id": "b4", "text": "SeLoadDriver\nNo es SYSTEM: es kernel, vía BYOVD. Más poder y mucho más ruido — y es lo que más vigila el EDR.", "x": 1540, "y": 660, "w": 320, "h": 220, "kind": "trap", "size": 14, "link": "[[17 - Kernel exploits en Windows]]" },
+
+    { "id": "c0", "text": "Estos NO te dan SYSTEM. Te dan una primitiva — leer o escribir — y sin saber QUÉ leer se quedan sin usar.", "x": 60, "y": 1140, "w": 320, "h": 200, "kind": "decision", "size": 15 },
+    { "id": "c1", "text": "SeBackup\nLeer cualquier fichero. Lo que vale: SAM, SYSTEM y SECURITY del registro, y los ficheros de configuración con credenciales.", "x": 430, "y": 1140, "w": 320, "h": 230, "kind": "branch", "size": 14, "link": "[[07 - SeTakeOwnership, SeBackup y SeRestore]]" },
+    { "id": "c2", "text": "SeRestore\nEscribir cualquier fichero: sustituyes un binario que corre con privilegio, o una DLL que se carga.", "x": 800, "y": 1140, "w": 320, "h": 210, "kind": "branch", "size": 14 },
+    { "id": "c3", "text": "SeTakeOwnership\nTe apropias del objeto, y como propietario reescribes su DACL. Dos pasos, no uno.", "x": 1170, "y": 1140, "w": 320, "h": 200, "kind": "branch", "size": 14 },
+    { "id": "c4", "text": "SeManageVolume\nAcceso de bajo nivel al volumen → escritura arbitraria. SeRelabel cambia etiquetas de integridad. Ambos, segundo paso.", "x": 1540, "y": 1140, "w": 320, "h": 230, "kind": "branch", "size": 14 },
+
+    { "id": "d0", "text": "whoami /groups\nUna pertenencia puede valer más que un privilegio, y se lee en la misma orden.", "x": 60, "y": 1620, "w": 320, "h": 200, "kind": "decision", "size": 15, "link": "[[08 - Grupos integrados de Windows]]" },
+    { "id": "d1", "text": "DnsAdmins\nCargas una DLL en el servicio DNS, que corre como SYSTEM. Requiere reiniciar el servicio: ruidoso y visible.", "x": 430, "y": 1620, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[09 - Abuso de DnsAdmins]]" },
+    { "id": "d2", "text": "Server Operators\nGestionas servicios: cambias el binPath de uno y lo reinicias. Print Operators concede SeLoadDriver.", "x": 800, "y": 1620, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[10 - Server Operators, Print Operators y Event Log Readers]]" },
+    { "id": "d3", "text": "Backup Operators\nEs SeBackup + SeRestore por la vía del grupo: vuelve a la zona 1b.", "x": 1170, "y": 1620, "w": 320, "h": 190, "kind": "branch", "size": 14 },
+    { "id": "d4", "text": "Hyper-V Administrators\nEl host desde la VM, y al revés. Event Log Readers: logs con credenciales dentro.", "x": 1540, "y": 1620, "w": 320, "h": 200, "kind": "branch", "size": 14, "link": "[[11 - Hyper-V Administrators]]" },
+
+    { "id": "e0", "text": "Sin privilegios ni grupos, se mira la configuración. Este es el orden por frecuencia real, no por lo vistoso.", "x": 2160, "y": 180, "w": 320, "h": 200, "kind": "decision", "size": 15 },
+    { "id": "e1", "text": "Servicios y registro escribibles\nEl vector de configuración más común. Incluye la ruta de servicio SIN COMILLAS con espacios.", "x": 2530, "y": 180, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[13 - Permisos débiles en servicios y registro]]" },
+    { "id": "e2", "text": "Tareas, autoruns y COM hijacking\nEjecución diferida: plantas y esperas al próximo disparo. Útil, y deja artefacto que hay que retirar.", "x": 2900, "y": 180, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[14 - Tareas programadas, autoruns y COM hijacking]]" },
+    { "id": "e3", "text": "DLL hijacking\nUn proceso busca una DLL en una ruta escribible por ti. Ejecución por carga, no por lanzamiento.", "x": 3270, "y": 180, "w": 320, "h": 210, "kind": "branch", "size": 14, "link": "[[15 - DLL hijacking]]" },
+    { "id": "e4", "text": "AlwaysInstallElevated\nA 1 en HKLM Y en HKCU — las dos: instalas un MSI como SYSTEM. Rápido de comprobar y sigue apareciendo.", "x": 3640, "y": 180, "w": 320, "h": 220, "kind": "branch", "size": 14, "link": "[[25 - Técnicas misceláneas en Windows]]" },
+
+    { "id": "g0", "text": "Antes del kernel, SIEMPRE esto.\nLo que hay en este host puede abrir otro, y eso vale más que SYSTEM local.", "x": 2160, "y": 660, "w": 320, "h": 210, "kind": "decision", "size": 15 },
+    { "id": "g1", "text": "Credential hunting\nBúsqueda dirigida en el sistema de ficheros, el registro y el historial.", "x": 2530, "y": 660, "w": 320, "h": 190, "kind": "branch", "size": 14, "link": "[[19 - Credential hunting en Windows]]" },
+    { "id": "g2", "text": "Ficheros con credenciales\nUnattend.xml, sysprep.inf, web.config. Legibles y en claro más veces de las que debería.", "x": 2900, "y": 660, "w": 320, "h": 210, "kind": "branch", "size": 14, "link": "[[20 - Ficheros con credenciales]]" },
+    { "id": "g3", "text": "Robo avanzado y pillaging\nLSASS, DPAPI, Credential Manager, y lo que el usuario guarda sin pensarlo.", "x": 3270, "y": 660, "w": 320, "h": 200, "kind": "branch", "size": 14, "link": "[[22 - Pillaging]]" },
+    { "id": "g4", "text": "Dónde vive cada credencial y con qué se saca cada almacén.", "x": 3640, "y": 660, "w": 320, "h": 160, "kind": "neutral", "size": 14, "link": "[[21 - Robo de credenciales avanzado]]" },
+
+    { "id": "h0", "text": "Lo último, en este orden y no antes.", "x": 2160, "y": 1140, "w": 320, "h": 150, "kind": "decision", "size": 15 },
+    { "id": "h1", "text": "CVEs recientes\nAplicables a ESA build. Comprobar el parche antes de lanzar nada.", "x": 2530, "y": 1140, "w": 320, "h": 190, "kind": "branch", "size": 14, "link": "[[18 - CVEs de Windows recientes]]" },
+    { "id": "h2", "text": "Sistemas legacy\nWindows 7, 2008 o 2012 R2: fuera de soporte. Es un hallazgo por sí mismo, lo explotes o no.", "x": 2900, "y": 1140, "w": 320, "h": 200, "kind": "branch", "size": 14, "link": "[[26 - Sistemas legacy y fin de vida]]" },
+    { "id": "h3", "text": "Kernel, AL FINAL\nMás ruido, más riesgo de tirar la máquina del cliente, y lo que más vigila el EDR.", "x": 3270, "y": 1140, "w": 320, "h": 200, "kind": "trap", "size": 14, "link": "[[17 - Kernel exploits en Windows]]" },
+    { "id": "h4", "text": "Y si nada aplica: «el sistema está al día» ES un resultado, y se reporta como tal.", "x": 3640, "y": 1140, "w": 320, "h": 170, "kind": "cross", "size": 14 }
+  ],
+
+  "arrows": [
+    { "from": "a0", "to": "a1", "fromSide": "right", "toSide": "left", "kind": "main" },
+    { "from": "a1", "to": "a2", "fromSide": "right", "toSide": "left", "kind": "branch" },
+
+    { "from": "b0", "to": "b1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "c0", "to": "c1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "d0", "to": "d1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+
+    { "from": "e0", "to": "e1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "e1", "to": "e2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "e2", "to": "e3", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+
+    { "from": "g0", "to": "g1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "g1", "to": "g2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "g2", "to": "g3", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+
+    { "from": "h0", "to": "h1", "fromSide": "right", "toSide": "left", "kind": "branch" },
+    { "from": "h1", "to": "h2", "fromSide": "right", "toSide": "left", "kind": "branch", "dashed": true },
+    { "from": "h2", "to": "h3", "fromSide": "right", "toSide": "left", "kind": "trap", "dashed": true }
+  ]
+}

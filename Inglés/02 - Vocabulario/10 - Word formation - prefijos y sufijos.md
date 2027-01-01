@@ -1,14 +1,14 @@
 ---
 tags:
   - Ingles/Vocabulario
-Descripción: "Formar palabras con prefijos y sufijos para la Parte 5-6 del reading: negativos (un-, im-) y sufijos de nombre, adjetivo y adverbio"
-Fecha de actualización: 2026-08-03
+Descripción: "Cómo formar palabras con prefijos y sufijos para ampliar vocabulario y reconocer en el Core si una opción es nombre, verbo, adjetivo o adverbio"
+Fecha de actualización: 2027-01-01
 Nota previa: "[[09 - Ropa y descripción física y personalidad]]"
 Nota siguiente: "[[11 - Colocaciones y expresiones frecuentes]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
 ---
 
-<mark style="background: #ADCCFFA6;">La formación de palabras (*word formation*) multiplica tu vocabulario: de una raíz sacas el nombre, el verbo, el adjetivo y el adverbio</mark>. Cae en las partes 5 y 6 del reading.
+<mark style="background: #ADCCFFA6;">La formación de palabras (*word formation*) multiplica tu vocabulario: de una raíz sacas el nombre, el verbo, el adjetivo y el adverbio</mark>. En Aptis no hay una tarea específica, pero te ayuda en el Core (reconocer la clase de palabra) y en el writing (no repetirte).
 
 # Prefijos negativos
 
@@ -44,13 +44,26 @@ Convierten en su contrario:
 
 > [!warning]+ Trampas de examen ("para pillar")
 > - El prefijo negativo **depende de la palabra**: *impossible* (im-), *unhappy* (un-), *illegal* (il-). No hay regla perfecta; memoriza los frecuentes.
-> - En las tareas de word formation, fíjate en **qué clase de palabra** pide el hueco (¿nombre, adjetivo, adverbio?) y aplica el sufijo correcto.
+> - En cualquier hueco, fíjate en **qué clase de palabra** pide (¿nombre, adjetivo, adverbio?) y aplica el sufijo correcto.
 > - `-ful` (con) vs `-less` (sin): *hopeful* / *hopeless*.
 
 # Más afijos frecuentes
 
 - Sufijos de sustantivo extra: **-ance/-ence** (important → import**ance**, different → differ**ence**), **-al** (arrive → arriv**al**).
 - Prefijos de repetición y exceso: **re-** (repetir: **re**write, **re**do), **over-** (en exceso: **over**cook, **over**sleep), **under-** (de menos: **under**cooked).
+
+# En frases
+
+- *It's **impossible** to park here.*
+- *There was a **misunderstanding** about the time.*
+- *I was **unable** to finish because of my **illness**.*
+- *Thank you for your **kindness**.*
+- *The **arrival** of the train was announced twice.*
+- *He drives **carelessly**. He's had three accidents.*
+- *I **overslept** and I had to **rewrite** everything in ten minutes.*
+
+> [!tip]+ El sufijo te chiva la clase de palabra
+> Aunque no conozcas la palabra, su final te dice qué es: *-tion, -ment, -ness, -ity, -ance* → **nombre** · *-ful, -less, -ous, -ive, -able* → **adjetivo** · *-ly* → casi siempre **adverbio** · *-ise, -en* → **verbo** (*organise, shorten*). En los bloques del Core eso descarta la mitad de las opciones. Excepciones con *-ly* que son adjetivos: *friendly, lovely, lonely, silly*.
 
 # Ejercicios
 
@@ -80,3 +93,19 @@ Convierten en su contrario:
 
 > [!success]- Solución 4
 > 1. **careful** — 2. **useless / pointless** (o *hopeless*)
+
+> [!question]+ Elige la forma correcta
+> 1. He answered very ___. → **A** politeness · **B** polite · **C** politely
+> 2. The ___ between the two phones is the price. → **A** different · **B** differently · **C** difference
+> 3. My desk is really ___. I can't find anything. → **A** intidy · **B** untidy · **C** distidy
+> 4. Her ___ surprised everybody. → **A** decide · **B** decisive · **C** decision
+> 5. It was a ___ evening. → **A** lovelily · **B** love · **C** lovely
+> 6. I completely ___ with you. I think you're wrong. → **A** disagree · **B** misagree · **C** unagree
+
+> [!success]- Solución · Elige la forma correcta
+> 1. **C** (politely)
+> 2. **C** (difference)
+> 3. **B** (untidy)
+> 4. **C** (decision)
+> 5. **C** (lovely)
+> 6. **A** (disagree)

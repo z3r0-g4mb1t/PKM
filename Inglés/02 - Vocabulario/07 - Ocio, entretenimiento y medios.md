@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico de tiempo libre, cine, música, lectura y medios, con los verbos de aficiones y las colocaciones de entretenimiento"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[06 - Viajes, transporte y vacaciones]]"
 Nota siguiente: "[[08 - Naturaleza, tiempo y medio ambiente]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -15,7 +15,7 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 | English | Español |
 | --- | --- |
 | hobby / free time | afición / tiempo libre |
-| to be into (sth) | estar enganchado a |
+| to be into (sth) | gustarle mucho a uno |
 | to be keen on | tener afición por |
 | to take up | empezar (una afición) |
 | to give up | dejar |
@@ -65,6 +65,34 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 | song / album | canción / álbum |
 | comedy / horror / documentary / thriller | comedia / terror / documental / suspense |
 
+> [!info]+ Sigue por aquí
+> Reseñas, música, arte y fiestas, en [[27 - Cultura, arte, celebraciones y medios]]; noticias, en [[23 - Sociedad, noticias, leyes y delitos]].
+
+# En frases: así suena en el examen
+
+- *In my free time I **enjoy reading** and **meeting up with** friends.*
+- *I'm really **into** science fiction.*
+- *I **took up** the guitar two years ago, but I'm not very good **at** it.*
+- *The film **is set in** London and it's **about** two brothers.*
+- *It's **based on** a true story.*
+- *The plot was a bit slow, but the acting was brilliant.*
+- *I **couldn't put the book down**.* (no podía dejar de leer)
+- *I'd **recommend it to** anyone who likes thrillers.*
+- *What's **on** TV tonight?*
+- *I **can't stand** reality shows.*
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| hobby | pastime, interest | |
+| film | movie | |
+| enjoyable | fun, entertaining | boring |
+| start (una afición) | take up | give up |
+| concert | gig | |
+| famous | well-known | unknown |
+
+> [!tip]+ Recomendar algo en cuatro frases
+> *It's **called**… It's **about**… I liked it **because**… I'd **recommend** it if…* Con ese molde contestas a cualquier pregunta sobre un libro, una serie, una canción o un restaurante.
+
 # Ejercicios
 
 > [!question]+ 1. Empareja English–Español
@@ -94,3 +122,22 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 > [!success]- Solución 4
 > 1. …the **plot** was confusing (argument = discusión) — 2. …an interesting **book/reading** (lecture = conferencia)
+
+> [!question]+ Repaso en formato Core
+> 1. The film is ___ on a true story. → **A** made · **B** based · **C** set
+> 2. I'm not very good ___ dancing. → **A** on · **B** in · **C** at
+> 3. The series is ___ in Paris in the 1920s. → **A** put · **B** based · **C** set
+> 4. Why don't you ___ up a new hobby? → **A** make · **B** take · **C** give
+> 5. The ___ clapped for ten minutes. → **A** public · **B** attendance · **C** audience
+> 6. It was such a ___ party! I loved it. → **A** enjoy · **B** funny · **C** fun
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (based)
+> 2. **C** (at)
+> 3. **C** (set)
+> 4. **B** (take)
+> 5. **C** (audience)
+> 6. **C** (fun)
+
+> [!question]+ Tu turno, por escrito
+> 30-40 palabras: *Recommend a film or a series to the club.* Con el molde de las cuatro frases.

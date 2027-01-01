@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico de viajes, medios de transporte, aeropuerto y alojamiento, con los verbos y colocaciones típicos de las vacaciones"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[05 - Trabajo, estudios y tecnología]]"
 Nota siguiente: "[[07 - Ocio, entretenimiento y medios]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -35,7 +35,7 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 # Falsos amigos (para pillar)
 
-<mark style="background: #FF5582A6;">*journey* = trayecto (no "jornada"); *to travel* no es sustantivo contable → *a trip*; *actual* = real (no "actual")</mark>.
+<mark style="background: #FF5582A6;">*journey* = trayecto (no "jornada"); *to travel* no es sustantivo contable → *a trip*; *actual* = real, verdadero (no "actual" → *current*)</mark>.
 
 > [!warning]+ Trampas de examen ("para pillar")
 > - **`travel` es incontable**: *a travel* ❌ → *a **trip/journey*** ✅.
@@ -54,6 +54,34 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 | gate | puerta de embarque |
 | traffic jam | atasco |
 | to hire a car | alquilar un coche |
+
+> [!info]+ Sigue por aquí
+> Transporte, ciudad y paisaje, en [[30 - Lugares, paisaje, animales y profesiones]]; países y nacionalidades, en [[17 - Números, fechas, países y lo básico que se escribe mal]].
+
+# En frases: así suena en el examen
+
+- *Last summer I **went on holiday to** Italy **with** some friends.*
+- *We **stayed in** a small hotel near the beach.*
+- *The flight **was delayed**, so we **spent** five hours at the airport.*
+- *We **got lost** and had to ask for directions.*
+- *I've **been to** France, but I've **never been to** Germany.*
+- *It **takes** two hours **to get** there by train.*
+- *I prefer travelling **by** train **because** you can see the landscape.*
+- *We **set off** early to avoid the traffic.* (salimos)
+- *The plane **took off** on time and **landed** at ten.*
+- *I'm **looking forward to** my next trip.*
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| trip | journey | |
+| leave | depart, set off | arrive |
+| luggage | baggage | |
+| abroad | in another country | at home |
+| holiday | vacation (EE. UU.) | |
+| book | reserve | cancel |
+
+> [!tip]+ get on o get in
+> Si puedes **caminar** dentro, *get **on** / **off***: bus, tren, avión, barco. Si te **sientas y ya está**, *get **in** / **out of***: coche, taxi. Moto, bici y caballo van con *on* porque te subes **encima**.
 
 # Ejercicios
 
@@ -85,3 +113,22 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 > [!success]- Solución 4
 > 1. …a nice **trip** to Rome — 2. He **missed** the bus…
+
+> [!question]+ Repaso en formato Core
+> 1. How long does it ___ to get to the airport? → **A** need · **B** last · **C** take
+> 2. We ___ off at six in the morning. → **A** went up · **B** left · **C** set
+> 3. I've never ___ to Japan. → **A** been · **B** travelled in · **C** gone
+> 4. The plane ___ two hours late. → **A** landed · **B** grounded · **C** floored
+> 5. Get ___ the bus at the next stop. → **A** down · **B** off · **C** out
+> 6. How much ___ do you have? → **A** luggage · **B** suitcases · **C** luggages
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **C** (take)
+> 2. **C** (set)
+> 3. **A** (been)
+> 4. **A** (landed)
+> 5. **B** (off)
+> 6. **A** (luggage)
+
+> [!question]+ Tu turno, en voz alta
+> 45 segundos: *Tell me about the best trip you've ever had.* Pasado, con *first, then, in the end*.

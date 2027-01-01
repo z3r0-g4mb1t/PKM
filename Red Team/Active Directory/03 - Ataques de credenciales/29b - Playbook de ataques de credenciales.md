@@ -17,6 +17,9 @@ Este sub-tema responde a una sola pregunta: **cómo pasar de no tener credencial
 2. **La política de contraseñas se enumera antes de rociar.** Umbral de bloqueo, ventana de observación y, sobre todo, <mark style="background: #FF5582A6;">qué cuentas están exentas</mark> — el Administrator integrado lo está por diseño.
 3. **El tipo de cifrado decide si el hash sirve.** Un `$krb5tgs$23$` es RC4 y cae; un `$krb5tgs$18$` es AES-256 y en la práctica no.
 
+> [!tip]+ El sub-árbol más denso, en lienzo aparte
+> Coerción y relay tienen tantas bifurcaciones que no caben en el flujo de abajo sin ahogarlo. Van en su propio lienzo: [[Coerción y NTLM Relay - árbol de decisión.excalidraw|Coerción y NTLM Relay — árbol de decisión]].
+
 # El flujo
 
 ```mermaid

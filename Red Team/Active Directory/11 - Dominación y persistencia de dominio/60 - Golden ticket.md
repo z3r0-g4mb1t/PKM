@@ -13,6 +13,9 @@ Area: "[[AD Dominación de dominio.base|Dominación de dominio]]"
 
 <mark style="background: #ADCCFFA6;">Un **golden ticket** es un TGT forjado desde cero con la clave de `krbtgt`</mark>. Como `krbtgt` firma todos los TGT del dominio ([[59 - Primer de dominación de dominio]]), quien tiene su clave fabrica un TGT con el [[05 - El PAC por dentro|PAC]] que quiera — cualquier usuario, cualquier grupo, con la caducidad que elija. Es suplantación total y persistencia de largo recorrido en una sola técnica.
 
+> [!tip]+ El lienzo de Kerberos
+> Los cuatro tickets falsos comparados por la clave que necesitan y el rastro que dejan: [[Kerberos - dónde pincha cada ataque.excalidraw|ver el árbol completo]].
+
 # Qué necesitas
 
 Tres ingredientes, todos disponibles tras un [[33 - DCSync]] del dominio:

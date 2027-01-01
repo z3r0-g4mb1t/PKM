@@ -31,6 +31,9 @@ Un certificado de autenticación de cliente permite pedir un **TGT** vía `PKINI
 
 <mark style="background: #8000E1A6;">La idea unificadora</mark>: casi todos los ESC son variaciones de "la CA emite un certificado de autenticación **a nombre de quien yo quiera**, porque una plantilla o la CA están mal configuradas". Una vez tienes ese certificado, [[17 - Pass the Certificate]] lo convierte en TGT y en NT hash.
 
+> [!tip]+ El mapa entero antes de empezar
+> Los 17 ESC ordenados por la condición que los habilita: [[ADCS - árbol de decisión de los 17 ESC.excalidraw|el lienzo del área]].
+
 # Los cuatro grandes grupos de abuso
 
 El sub-tema agrupa el catálogo por **dónde** está el fallo, que es como se enumera y se explota en la práctica:

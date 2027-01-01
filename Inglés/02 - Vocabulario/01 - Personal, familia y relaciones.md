@@ -2,7 +2,7 @@
 tags:
   - Ingles/Vocabulario
 Descripción: "Léxico de familia, relaciones, etapas de la vida y personalidad, con los verbos y colocaciones clave del tema"
-Fecha de actualización: 2026-08-03
+Fecha de actualización: 2027-01-01
 Nota previa: "[[00 - Cómo estudiar vocabulario]]"
 Nota siguiente: "[[02 - Casa, ciudad y lugares]]"
 Area: "[[Vocabulario.base|Vocabulario]]"
@@ -64,6 +64,33 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 | to look after / take care of | cuidar de |
 | to get to know someone | llegar a conocer a alguien |
 
+> [!info]+ Sigue por aquí
+> Más emociones y carácter, en [[26 - Emociones, actitudes y carácter]]; bodas y celebraciones, en [[27 - Cultura, arte, celebraciones y medios]].
+
+# En frases: así suena en el examen
+
+- *There are five of us in my family.* (somos cinco, no *we are five*)
+- *I get on really well with my sister, but we used to argue a lot.*
+- *My parents **have been married for** thirty years.*
+- *I **take after** my father: we're both stubborn.* (me parezco a)
+- *My cousin and I **grew up** together.*
+- *I've known my best friend **since** we were six.*
+- *We don't see each other very often, but we **keep in touch**.*
+- *She's the kind of person **who** always helps you.*
+- *They **fell in love** at university and **got married** two years ago.*
+- *He **broke up with** his girlfriend last month.*
+
+| Palabra | Sinónimo para el Core | Contrario |
+| --- | --- | --- |
+| friendly | kind, nice | unfriendly |
+| clever | intelligent | stupid |
+| outgoing | sociable | shy |
+| honest | sincere | dishonest |
+| parents | mother and father | ~~fathers~~ |
+
+> [!tip]+ Preguntas que parecen iguales
+> *What is she **like**?* → carácter: *She's shy.* · *What does she **look like**?* → físico: *She's tall.* · *What does she **like**?* → gustos: *She likes tennis.* La palabra *look* apunta a los ojos: aspecto.
+
 # Ejercicios
 
 > [!question]+ 1. Empareja English–Español
@@ -94,3 +121,22 @@ Area: "[[Vocabulario.base|Vocabulario]]"
 
 > [!success]- Solución 4
 > 1. …very **friendly/nice**… (sympathetic = comprensivo) — 2. She's a **sensitive** girl… (sensible = sensato)
+
+> [!question]+ Repaso en formato Core
+> 1. I don't get ___ well with my boss. → **A** up · **B** on · **C** off
+> 2. She ___ up in a small village. → **A** grew · **B** got · **C** brought
+> 3. What is your teacher ___? — He's really patient. → **A** likes · **B** look like · **C** like
+> 4. My grandfather's ___ is my great-aunt. → **A** sister · **B** cousin · **C** niece
+> 5. He's very ___: he never shares anything. → **A** selfish · **B** shy · **C** reliable
+> 6. They've been married ___ 2010. → **A** for · **B** since · **C** from
+
+> [!success]- Solución · Repaso en formato Core
+> 1. **B** (on)
+> 2. **A** (grew)
+> 3. **C** (like)
+> 4. **A** (sister)
+> 5. **A** (selfish)
+> 6. **B** (since)
+
+> [!question]+ Tu turno, en voz alta
+> Treinta segundos: *Tell me about a person you admire in your family.* Usa *like*, *get on with* y un adjetivo de carácter con su ejemplo.

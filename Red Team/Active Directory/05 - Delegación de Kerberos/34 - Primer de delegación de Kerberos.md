@@ -12,6 +12,12 @@ Area: "[[AD Delegación de Kerberos.base|Delegación de Kerberos]]"
 
 <mark style="background: #ADCCFFA6;">La delegación de Kerberos permite que un servicio actúe **en nombre de un usuario** contra un tercer servicio</mark>. Es una función legítima y necesaria —el caso de libro es un servidor web que, en nombre del usuario que se conectó, consulta una base de datos SQL con la identidad de ese usuario—, pero su configuración es tan sutil que las tres variantes que existen son, hoy, de las vías más fiables y limpias a `Domain Admin`. Este sub-tema las desarrolla una a una; esta nota pone la base común, sin la cual cada ataque parece magia.
 
+> [!tip]+ El lienzo de Kerberos
+> Las tres delegaciones situadas sobre el flujo de tickets que manipulan: [[Kerberos - dónde pincha cada ataque.excalidraw|ver el árbol completo]].
+
+> [!tip]+ El lienzo de delegación
+> Las tres variantes enfrentadas, con lo que cada una te pide: [[Delegación de Kerberos - qué tienes y qué haces.excalidraw|ver el árbol]].
+
 # El problema que resuelve: el "double hop" de servicio
 
 Cuando te autenticas a un servicio (el web), ese servicio recibe un ticket **para él**. Si ahora el web necesita hablar con SQL **como tú**, no tiene credenciales tuyas que presentar — es el mismo [[48 - El problema Double Hop de Kerberos|double hop]] que sufres tú con WinRM, pero del lado del servidor. La delegación es el mecanismo de Microsoft para resolverlo: deja que el servicio obtenga, de forma controlada, tickets hacia otros servicios **a nombre del usuario**.

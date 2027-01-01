@@ -25,6 +25,9 @@ El relay necesita que **alguien** se autentique contra ti. Las tres fuentes:
 
 El patrón es siempre el mismo: la víctima cree autenticarse contra ti, y tú reenvías cada mensaje del *challenge/response* a un objetivo real.
 
+> [!tip]+ El árbol de decisión completo, en lienzo
+> Coerción y relay forman **un solo espacio de decisión**, y es el que más ha cambiado con las defensas de 2026. El lienzo [[Coerción y NTLM Relay - árbol de decisión.excalidraw|Coerción y NTLM Relay — árbol de decisión]] lo recorre entero: el objetivo elige el destino, el destino decide si necesitas SMB o HTTP, y eso decide el gatillo. Con los seis controles que lo bloquean y la telemetría que enciende cada paso en columnas transversales.
+
 ```mermaid
 sequenceDiagram
     participant V as Víctima (DC$, usuario…)
@@ -88,10 +91,10 @@ $ impacket-ntlmrelayx -6 -t ldaps://172.16.5.5 -wh fakewpad.inlanefreight.local 
 
 # Lo que lo está matando (y el giro de 2026)
 
-<mark style="background: #FFB86CA6;">SMB signing universal (24H2/Server 2025), LDAP signing + channel binding, EPA en ADCS y la desactivación de NTLM</mark> cierran la mayoría de rutas en un entorno moderno. Pero el relay no está muerto:
+<mark style="background: #FFB86CA6;">SMB signing universal (24H2/Server 2025), LDAP signing + channel binding, EPA en ADCS y la desactivación de NTLM</mark> cierran la mayoría de rutas en un entorno moderno. El bloqueo de NTLM en sí (políticas `Restrict NTLM`, telemetría y qué ataques sobreviven) tiene nota propia: [[64b - El bloqueo de NTLM y su retirada]]. Pero el relay no está muerto:
 
 - La ruta **HTTP→LDAP** (WebClient / mitm6) sortea el SMB signing.
-- `CVE-2026-70229` (13-oct-2026; afecta a Server 2012 a 2025 — comprueba el **build**, no la versión) reabrió el **relay directo a LDAP sobre 389/TCP con el signing exigido** — el fallo es de autorización (el DC verifica la firma bajo una identidad y aplica el cambio bajo otra tras una reautenticación), y en 389 en claro el *channel binding* ni siquiera entra en juego, porque no hay canal TLS que atar, mediante una reautenticación dentro de la sesión firmada → RBCD. Reabre LDAP como alternativa a ADCS donde falte ese parche. Detalle en [[49 - Vulnerabilidades bleeding-edge]].
+- `CVE-2026-70229` (13-oct-2026; afecta a Server 2012 a 2025 — comprueba el **build**, no la versión) reabrió el **relay directo a LDAP sobre 389/TCP con el signing exigido** — el fallo es de autorización: el atacante abre la sesión LDAP firmada con **su** identidad y mete, en un único registro SASL firmado con su clave, el bind de la víctima seguido del `ModifyRequest`. El DC verifica la firma una vez bajo la identidad del atacante y luego ejecuta el `ModifyRequest` ya como la víctima → RBCD. En 389 en claro el *channel binding* ni siquiera entra en juego, porque solo aplica a sesiones TLS con SASL. Reabre LDAP como alternativa a ADCS donde falte ese parche. Detalle en [[49 - Vulnerabilidades bleeding-edge]].
 
 Más allá de NTLM, existe el **Kerberos relay** (`krbrelayx` de dirkjanm, `KrbRelayUp` para *self*-RBCD local): relaya tickets Kerberos vía DNS/AuthIP cuando NTLM está deshabilitado — frontera actual del tema.
 

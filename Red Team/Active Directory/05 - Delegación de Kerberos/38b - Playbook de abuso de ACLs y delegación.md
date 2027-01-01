@@ -17,6 +17,11 @@ Esta nota une **abuso de ACLs** y **delegación de Kerberos**, que son el mismo 
 2. **Enumerar ACLs es buscar los pocos ACE que dan ventaja entre miles que no.** El trabajo no es listar, es filtrar — y saber leer lo que sale.
 3. <mark style="background: #FF5582A6;">**`WriteDACL` y `WriteOwner` no son derechos: son la capacidad de darte cualquier derecho.**</mark> Si aparece uno, el inventario de ACE deja de importar.
 
+> [!tip]+ El árbol completo en un lienzo
+> Las tres variantes, los tres controles que las cortan y la comparación que explica cuál intentar.
+>
+> ![[Delegación de Kerberos - qué tienes y qué haces.excalidraw|100%]]
+
 # El flujo
 
 ```mermaid

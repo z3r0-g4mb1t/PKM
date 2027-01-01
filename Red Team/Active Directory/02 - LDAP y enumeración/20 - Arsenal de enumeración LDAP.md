@@ -14,6 +14,12 @@ Area: "[[AD LDAP.base|LDAP]]"
 
 El material clásico de HTB enseña `windapsearch` y `ldapsearch-ad` como el arsenal de enumeración LDAP. En 2026 ese consejo está desfasado: la primera está abandonada y la segunda, estancada. Esta nota fija el set real, con el estado de cada herramienta verificado contra la API de GitHub (noviembre de 2026).
 
+> [!tip]+ La invocación real
+> El modo caché de `ldeep`: una ráfaga LDAP y el resto del análisis sin tocar la red: [[67b - Arsenal AD - las invocaciones que importan]].
+
+> [!tip]+ `pre2k` no es un módulo más de la lista
+> Es el único que devuelve una credencial usable en vez de un dato. Cómo se deriva la contraseña, el filtro `4128` y la trampa de `STATUS_NOLOGON_WORKSTATION_TRUST_ACCOUNT` en [[15 - Filtros de alto valor para el atacante#Cuentas pre-Windows 2000: el filtro que da credenciales, no pistas|la nota de filtros]].
+
 # Desde Linux
 
 | Herramienta | Función | Estado 2026 |

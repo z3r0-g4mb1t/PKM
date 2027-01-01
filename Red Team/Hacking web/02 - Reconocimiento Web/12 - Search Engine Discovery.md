@@ -31,7 +31,7 @@ Los operadores son el lenguaje de precisión del buscador. La sintaxis varía al
 | `filetype:` / `ext:` | Tipo de fichero | `filetype:pdf` |
 | `intitle:` | Término en el título | `intitle:"confidential report"` |
 | `intext:` | Término en el cuerpo | `intext:"password reset"` |
-| `cache:` | Versión cacheada (⚠️ Google lo **retiró en 2024**; usa [[13 - Web Archives|Wayback]]) | `cache:example.com` |
+| `cache:` | Versión cacheada (⚠️ Google lo **retiró en 2024**; usa [[13 - Web Archives\|Wayback]]) | `cache:example.com` |
 | `allintext:` | Todos los términos en el cuerpo | `allintext:admin password reset` |
 | `allinurl:` | Todos los términos en la URL | `allinurl:admin panel` |
 | `AND` / `OR` / `NOT` | Combinan o excluyen términos | `site:example.com AND (inurl:admin OR inurl:login)` |
