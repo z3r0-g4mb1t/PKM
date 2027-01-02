@@ -103,4 +103,4 @@ El reconocimiento produce una tabla que gobierna todo lo demás:
 | `BYOD` | `FE:E1:DE:CE:A5:E1` | 1 | PSK (**TKIP**) | No | 0.0 | 1 | Handshake + evil twin |
 | `INT` | — | — | — | — | — | 1 probando | Karma / MANA |
 
-Esa tabla es a la vez el plan de ataque y el esqueleto del apartado de enumeración del informe. Anotar `PMF: No` y `TKIP` ya son dos hallazgos reportables antes de haber atacado nada.
+Esa tabla es a la vez el plan de ataque y el esqueleto del apartado de enumeración del informe, y el orden en que se recorre su última columna —por acceso concedido, no por dificultad— está en [[14 - Playbook del engagement Wi-Fi corporativo]]. Anotar `PMF: No` y `TKIP` ya son dos hallazgos reportables antes de haber atacado nada.

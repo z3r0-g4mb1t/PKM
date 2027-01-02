@@ -7,7 +7,7 @@ tags:
 Descripción: "Clientes CLI, fingerprinting de la implementación del servidor y las defensas que de verdad cierran el canal WebSocket"
 Fecha de actualización: 2026-12-29
 Nota previa: "[[06 - Frameworks sobre WebSocket - socket.io, SignalR y graphql-ws]]"
-Nota siguiente: ""
+Nota siguiente: "[[08 - Playbook de WebSockets]]"
 Area: "[[WebSockets.base|WebSockets]]"
 ---
 
@@ -90,6 +90,8 @@ Cortar el CSRF sobre el handshake (validar `Origin`, tokens anti-CSRF en el hand
 - **Sanear los datos** recibidos por WebSocket según su uso (query SQL → parametrizar; DOM → escapar/`textContent` para evitar [[02 - Explotación de XSS vía WebSockets|XSS]]), <mark style="background: #FF5582A6;">en **ambas** direcciones</mark>: el servidor no confía en el cliente **ni** el cliente en el servidor (un [[04 - Cross-Site WebSocket Hijacking (CSWH)|CSWH]] o un servidor comprometido puede enviar payloads maliciosos al cliente).
 
 > [!tip]+ Flujo recomendado para WebSockets
+> Versión operativa completa, con señales y criterio de abandono: [[08 - Playbook de WebSockets]].
+>
 > 1. **Identificar la pila, no solo el socket.** Localiza `ws://`/`wss://` en el tráfico y el JS, y responde a las [[06 - Frameworks sobre WebSocket - socket.io, SignalR y graphql-ws|tres preguntas de reconocimiento]]: subprotocolo, ruta del handshake, forma del primer frame. Comprueba también si el transporte va por CONNECT extendido sobre HTTP/2 ([[00 - Introducción a los WebSockets|RFC 8441]]), porque entonces no verás ningún `Upgrade`.
 > 2. **Buscar el fallback HTTP antes que nada.** `transport=polling` en socket.io, `LongPolling` en SignalR, `POST /graphql` en graphql-ws. Si lo encuentras, <mark style="background: #FF5582A6;">el resto de la auditoría se hace con tus herramientas de siempre</mark> y este flujo sobra.
 > 3. **Mapear el vocabulario.** Extrae del bundle todos los nombres de evento/acción/método. Esa lista **es** la superficie de la API, y no la produce ningún crawler.

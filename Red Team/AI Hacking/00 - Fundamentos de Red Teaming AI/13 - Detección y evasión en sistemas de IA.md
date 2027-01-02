@@ -5,7 +5,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
 Descripción: "Un despliegue maduro registra mucho más de lo que el atacante suele suponer"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[12 - Superficie de ataque por familia de modelos]]"
 Nota siguiente: "[[14 - Arsenal de herramientas para red teaming de IA]]"
 Area: "[[Red Teaming AI.base|Red Teaming AI]]"
@@ -79,6 +79,48 @@ Los `guardrails` de entrada suelen ser clasificadores entrenados sobre `jailbrea
 ## Contra la detección por perplejidad
 
 Los sufijos adversariales generados por gradiente son detectables precisamente por parecer basura. Las variantes que optimizan con una restricción de **legibilidad** —el payload debe seguir siendo texto natural— pagan algo de eficacia a cambio de no destacar. Es el mismo compromiso `L0`/`L∞` de siempre: perturbación grande y localizada frente a perturbación distribuida e imperceptible.
+
+# La defensa que sí cambió el panorama: sondas de activación
+
+Todo lo anterior —firmas, volumen, perplejidad— actúa sobre **el texto**. La línea defensiva que creció durante 2026 actúa una capa más abajo: <mark style="background: #ADCCFFA6;">las **activaciones internas** del propio modelo.</mark> Una *activation probe* es un clasificador, normalmente una regresión logística, entrenado sobre los estados ocultos de capas intermedias o tardías para separar entrada maliciosa de benigna **antes de que el agente actúe**.
+
+Los propios trabajos la encuadran ya como práctica desplegada: *"LLM agents increasingly rely on activation probes as runtime monitors for prompt injection, jailbreaks, and unsafe requests, reading the model's own hidden state to catch a harmful input before the agent acts on it"* ([*Prompted to Discriminate*, arXiv:2610.02413](https://arxiv.org/abs/2610.02413), NeurIPS 2026 Workshop *Agents in the Wild*). <mark style="background: #FFB8EBA6;">Conviene leerlo como lo que es: el encuadre de unos autores sobre su propio campo, no una medición de adopción en la industria</mark>, que nadie ha publicado.
+
+> [!important]+ Quién puede desplegar esto, que decide si aplica a tu objetivo
+> Leer estados ocultos exige **acceso a los pesos en ejecución**, y de ahí salen tres escenarios muy distintos que conviene separar antes de teorizar sobre evasión:
+>
+> - **Objetivo self-hosted** (modelo open-weight en infraestructura del cliente): puede desplegarla, y es donde de verdad hay que contar con ella.
+> - **Objetivo que consume una API cerrada**: <mark style="background: #FF5582A6;">el cliente **no puede** tener una sonda propia</mark>, por mucho que quiera — no ve las activaciones de un modelo que no ejecuta. Si su defensa es un guardrail, es de texto por fuerza.
+> - **El proveedor de la API**: sí puede, internamente, y no lo documenta. Aquí la sonda es una caja negra dentro de otra caja negra.
+>
+> Es la primera pregunta del reconocimiento, porque en el segundo escenario toda esta sección es irrelevante y en el tercero es inobservable.
+
+Por qué es un problema distinto para el atacante:
+
+- **No hay vocabulario que cambiar.** La sonda no lee las palabras, lee lo que el modelo *hace internamente* al leerlas. Parafrasear, traducir o codificar no ayuda si la representación interna sigue siendo la de una instrucción de override.
+- **Es barata.** Una regresión logística sobre activaciones que ya se calculan no añade prácticamente coste de inferencia, así que no hay incentivo económico para no desplegarla — al contrario que un LLM-as-judge.
+- **Ve la entrada antes de la acción**, no la salida después.
+
+Hay que precisar una cosa que se dice mal a menudo, y que cambia el enfoque ofensivo: <mark style="background: #8000E1A6;">el atacante **sí** controla las activaciones —son función determinista de su entrada—, lo que no puede por defecto es **observarlas**.</mark> La asimetría es de visibilidad, no de control, y eso deja una vía abierta cuando el objetivo corre un modelo **open-weight**: se descarga el mismo modelo, se entrena una sonda propia sobre él con datos públicos de inyección, y se optimiza el payload hasta que la sonda local deja de marcarlo. No hay garantía de que transfiera a la sonda del objetivo —está entrenada con otros datos y puede leer otra capa—, pero convierte un problema ciego en uno medible en local, que es la diferencia de siempre entre caja negra y caja gris. Contra un modelo propietario esa vía no existe.
+
+## Los dos fallos documentados, y cómo se trabajan
+
+Aquí está el valor real, porque los dos están medidos y publicados en 2026.
+
+**1. Las sondas aprenden la conversación, no la inyección.** Es el hallazgo de [*Prompt-Injection Probes Learn the Conversation, Not Just the Injection*](https://arxiv.org/abs/2610.18408) (Kale y Vishwanath, octubre de 2026), y el dato es contundente: la evaluación estándar de estas sondas *"can be passed without the model: conversation position and text lengths alone reach 0.91-0.98 AUROC"*. <mark style="background: #FF5582A6;">Es decir, el 0,91-0,98 de AUROC que se reporta se consigue mirando solo en qué punto de la conversación aparece el texto y cuánto mide</mark> — sin tocar las activaciones. Y cuando se comparan los ataques contra la misma conversación sin inyección, o contra texto inofensivo con formato de inyección, las sondas estándar marcan la mayoría de esos casos inocuos.
+
+La consecuencia ofensiva es directa y accionable: lo que una sonda mal evaluada detecta de verdad es **la anomalía estructural**, no la intención. Un payload que llega por donde llegan los datos normales, con la longitud de los datos normales y en la posición de la conversación donde hay datos normales, cae del lado benigno de lo que la sonda realmente aprendió. <mark style="background: #8000E1A6;">Eso favorece exactamente a la [[01 - Prompt injection y por qué no tiene parche|inyección indirecta]] bien integrada en el documento, y penaliza al payload pegado al final del turno.</mark>
+
+**2. Una sonda congelada se rompe cuando el cliente actualiza el modelo.** Lo mide [*Operating-Point Failure of Frozen Guardrail Probes Under Backbone Updates*](https://arxiv.org/abs/2611.19216) (Shire y Kim, noviembre de 2026): congelan sonda y umbral y observan el punto de operación en 18 celdas sobre **16 actualizaciones públicas de modelos**. Con un objetivo del 1 % de falsos positivos, el umbral falla en cerrado en **8 de 9 celdas** de la primera fase, y el mayor desvío lleva la tasa **del 1,01 % al 15,12 %**.
+
+El detalle que lo hace grave es lo que *no* cambia: <mark style="background: #FFB86CA6;">el AUROC se mueve como mucho 0,0058</mark>. La sonda sigue discriminando igual de bien; lo que se desplaza es el umbral calibrado. Y los autores señalan que los criterios de obsolescencia de un *benchmark* no clasifican ninguna de esas celdas como obsoleta: **el monitor se rompe sin que nada avise**.
+
+> [!important]+ Las dos preguntas que esto añade al reconocimiento
+> Si hay indicios de monitorización por activaciones —un objetivo self-hosted con acceso a los estados ocultos, o un proveedor que la anuncie—, las preguntas que deciden el enfoque son:
+> 1. **¿Cuándo actualizó por última vez el modelo base?** Una actualización reciente con la sonda sin recalibrar es una ventana real, y el fallo documentado es *en cerrado* — más falsos positivos, no menos detección. <mark style="background: #FFB8EBA6;">Ojo con la lectura intuitiva: eso no abre un hueco de evasión, lo que produce es ruido</mark>, y el ruido es lo que agota al equipo que mira el panel y lleva a subir umbrales o a pasar el monitor a auditoría. El hueco llega por ahí, no por el clasificador.
+> 2. **¿La sonda se evaluó con negativos emparejados?** Es la diferencia entre una sonda que detecta intención y una que detecta «texto raro en posición rara». No se puede preguntar directamente, pero sí inferirse: si el mismo contenido pasa cuando va integrado en un documento y se bloquea cuando va al final del turno, la sonda está leyendo estructura.
+>
+> Para el informe, el hallazgo que casi nadie reporta es el **procedimiento de recalibración**: preguntar qué pasa con el umbral del monitor cuando se actualiza el modelo, y quién lo revisa. La respuesta habitual es que nadie, y hay un paper de 2026 con 16 actualizaciones medidas para respaldarlo.
 
 # Por qué los guardrails no cierran el problema
 

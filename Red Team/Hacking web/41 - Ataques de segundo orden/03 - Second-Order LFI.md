@@ -73,6 +73,8 @@ El punto de inyección (username) no parece un LFI; el filtro estaba puesto en e
 > [!tip]+ La señal whitebox
 > Busca **rutas del filesystem construidas con múltiples entradas del usuario** donde el filtrado no cubre **todas**. Aquí, `$path` depende de `$owner` (username, sin filtro) y `$name` (filename, con filtro). Un control parcial —filtrar solo una de las variables que componen la ruta— es la firma del LFI de segundo orden.
 
+Cómo se busca este patrón de forma sistemática: [[06 - Playbook de ataques de segundo orden|playbook]], fase de patrones de código.
+
 # Prevención
 
 - **Filtrar/normalizar TODAS** las entradas que componen una ruta, no solo la "obvia". Aquí faltaba el filtro en el username.

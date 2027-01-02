@@ -24,7 +24,7 @@ flowchart TD
     A["1 · ¿Hay dato serializado?<br/>firma de bytes"] --> B{"¿Qué formato?"}
     B -->|"PHP"| C["Object injection →<br/>magic methods → phpggc"]
     B -->|"pickle"| D["RCE directo:<br/>es ejecución por diseño"]
-    B -->|"Java / .NET"| E["Cadena de gadgets<br/>ysoserial / ysoserial.net"]
+    B -->|"Java / .NET"| E["Cadena de gadgets<br/>ysoserial / ysoserial.net<br/>→ playbook avanzado"]
     B -->|"YAML / jsonpickle"| F["Constructores inseguros"]
     B -->|"ninguna firma visible"| G["2 · Sink ciego:<br/>whitebox o OOB"]
     C --> H{"¿Hay clase propia<br/>aprovechable?"}
@@ -98,6 +98,8 @@ Cookies de sesión, campos ocultos, parámetros que viajan en Base64, cabeceras 
 | **Python** | <mark style="background: #FFB86CA6;">payload directo</mark>: `pickle` ejecuta por diseño → [[08 - Python - pickle y su máquina virtual\|08]] | bypass de filtros, que no son blacklists útiles → [[10 - Bypass de filtros en deserialización Python\|10]] |
 | **Python (otras libs)** | `!!python/object/apply:` en YAML, `py/reduce` en jsonpickle | [[11 - Más allá de pickle - JSONPickle, PyYAML y ruamel\|11]] |
 | **Java / .NET** | cadena de gadgets desde el primer momento | depende de las librerías en el classpath |
+
+La última fila es un sub-tema entero por sí misma: en Java y .NET no se escribe un payload, se **elige** uno entre decenas siguiendo el orden runtime → sink → formatter → gadget. Ese procedimiento, con la enumeración del `classpath`, el ViewState y qué hacer ante un `ObjectInputFilter`, está en [[18 - Playbook de deserialización avanzada]].
 
 # 3 · Reporte
 

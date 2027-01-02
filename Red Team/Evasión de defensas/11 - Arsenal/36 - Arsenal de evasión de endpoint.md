@@ -7,7 +7,7 @@ tags:
 Descripción: "El set de herramientas del área organizado por el sensor que ataca cada una, con el cómo invocarlas y el criterio de cuándo es la elección correcta"
 Fecha de actualización: 2026-12-26
 Nota previa: "[[35 - Ataque detection-aware de principio a fin]]"
-Nota siguiente:
+Nota siguiente: "[[37 - Playbook de la evasión de endpoint]]"
 Area: "[[Arsenal de evasión.base|Arsenal de evasión]]"
 ---
 
@@ -119,6 +119,8 @@ Nada de este apartado se usa sin autorización explícita por escrito ([[23 - BY
 | **`auditctl -l` / `-s`** | Reglas activas y contador de eventos perdidos |
 | **Falco / Tetragon / Tracee** | Montarlos en tu lab para medir qué dispara tu actividad |
 | **`Furtex`** | Catálogo de bypasses contra reglas de Falco — como mapa, no como ejecutable a subir |
+
+El procedimiento completo donde encajan estas nueve familias —con sus ramas y su criterio de abandono— es [[37 - Playbook de la evasión de endpoint]].
 
 # Cómo elegir, en una línea
 

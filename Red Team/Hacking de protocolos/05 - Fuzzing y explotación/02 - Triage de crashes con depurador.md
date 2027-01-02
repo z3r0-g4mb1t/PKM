@@ -147,6 +147,8 @@ Con `MALLOC_PERTURB_`, un UAF que antes pasaba desapercibido se convierte en una
 
 ## Lo que va al informe
 
+Dónde encaja el triaje dentro del procedimiento, y cuándo parar: [[10 - Playbook de fuzzing y explotación]].
+
 Un hallazgo triado necesita: **el caso mínimo** que lo reproduce, la **función y línea** (o dirección) donde ocurre, la **causa raíz** en términos del catálogo ([[00 - Clases de vulnerabilidad en un servicio de red]]), el **CWE**, y una **valoración de impacto** justificada. Un fichero de 4 KB y «se cae» no es reportable.
 
 > [!info]+ Fuentes

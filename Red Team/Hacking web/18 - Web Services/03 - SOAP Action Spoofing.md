@@ -103,6 +103,8 @@ Las filas 4, 5 y 6 son las que más veces funcionan en servicios que *sí* valid
 > [!important]+ El patrón, más allá de SOAP
 > SOAPAction spoofing es un caso concreto de un patrón que se repite en toda la web moderna: <mark style="background: #FFB86CA6;">**dos componentes toman decisiones sobre la misma petición usando campos distintos**</mark>. Es el mismo desincronismo que en [[06 - Introducción a HTTP Request Smuggling|HTTP Request Smuggling]] (front vs back parsean `Content-Length`/`Transfer-Encoding` distinto) o en *verb tampering*. Cuando audites cualquier API, busca dónde la autorización y el *routing* leen fuentes diferentes.
 
+Esta matriz es la fase de despacho del [[09 - Playbook de Web Services|playbook]].
+
 # Prevención
 
 - **Despachar siempre por el cuerpo**, nunca por la cabecera. `SOAPAction` es una pista de optimización, no una decisión.

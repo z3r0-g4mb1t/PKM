@@ -87,6 +87,8 @@ La documentación añade dos avisos que conviene citar al reportar:
 > [!info]+ Lo que la documentación no dice, y por qué lo digo igual
 > Las páginas oficiales **no** afirman en ningún punto que el payload del árbol de componentes sea inspeccionable en el navegador. No cito eso como afirmación suya: es una observación del lado del atacante, comprobable en treinta segundos con `Ctrl+U` o con el historial del proxy sobre cualquier aplicación de este tipo. La distinción importa al redactar un reporte — el fundamento es la observación reproducible, y las citas de arriba respaldan la parte del modelo de confianza, no la de la visibilidad.
 
+El barrido del payload como fase del procedimiento: [[05 - Playbook de frameworks SSR modernos|playbook]], fase 5.
+
 > [!warning]+ Bloqueado por defecto, y lo que no lo está
 > Hay una cosa que el framework sí impide solo: *"Functions and classes are already blocked from being passed to Client Components by default."* O sea que no vas a encontrar una función de servidor serializada en el payload. Lo que sí vas a encontrar son **datos**, que es lo que esta nota caza. Relacionado: [[02 - Introspección y fuga de esquema|information disclosure en GraphQL]] tiene la misma raíz —devolver el objeto completo en lugar de los campos pedidos— y se busca igual.
 

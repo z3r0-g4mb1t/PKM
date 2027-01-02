@@ -56,7 +56,7 @@ La cadena:
 > [!warning]+ En el lab es casi inevitable; en producción, no
 > Esta app es tan pequeña que "tropiezas" con el segundo orden. Las apps reales tienen **decenas de funciones** que se afectan entre sí: exports, notificaciones, feeds de actividad, cachés, PDFs generados, webhooks. Descubrir el segundo orden exige <mark style="background: #FFB86CA6;">modelar cómo una acción "fallida" deja rastro en **otro** flujo sin control de acceso</mark>.
 
-Metodología blackbox para segundo orden:
+Metodología blackbox para segundo orden, desarrollada como procedimiento en el [[06 - Playbook de ataques de segundo orden|playbook]]:
 
 1. **Enumera referencias** (IDs, hashes) y confirma dónde el acceso directo se bloquea.
 2. **Cataloga los efectos secundarios** de cada acción: ¿qué se actualiza al acceder/intentar acceder? (previews, "recientes", contadores, logs visibles, notificaciones).

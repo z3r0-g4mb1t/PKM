@@ -116,6 +116,8 @@ El ejercicio obligado: reconstruir la narrativa desde el otro lado ([[08 - Cómo
 
 # Las cinco lecciones
 
+Este caso es **un** escenario; el procedimiento generalizado, con sus ramas y sus señales, está en [[37 - Playbook de la evasión de endpoint]].
+
 1. **El inventario decide el plan.** Media área quedó descartada en la fase 0, en tres consultas de registro. Operar sin ese paso es elegir técnicas al azar.
 2. **Las defensas preventivas pesan más que las detectivas.** Lo que cerró caminos no fueron alertas, fueron HVCI, ASR en bloqueo y la reputación.
 3. **Cada evasión es un intercambio, no una eliminación.** *Stomping* cambia memoria privada por módulo modificado; el túnel cambia host por red; los BOF cambian procesos por acumulación.

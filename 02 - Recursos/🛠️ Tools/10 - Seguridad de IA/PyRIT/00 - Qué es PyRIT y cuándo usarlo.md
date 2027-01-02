@@ -5,7 +5,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Introduccion
 Descripción: "El orquestador de red teaming de IA de Microsoft: no lanza payloads sueltos, mantiene conversaciones con estado y las puntúa"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: 
 Nota siguiente: "[[01 - Targets, converters y scorers de PyRIT]]"
 Area: "[[PyRIT.base|PyRIT]]"
@@ -34,7 +34,7 @@ Esa distinción con [[00 - Qué es garak y cuándo usarlo|`garak`]] es la que de
 $ pip install pyrit
 ```
 
-Requiere Python **≥3.10 y <3.15**. Extras relevantes: `pyrit[huggingface]` para modelos locales con `torch`, y `pyrit[gcg]` para generar [[10 - Jailbreaks por obfuscación#Sufijo y sufijo adversarial|sufijos adversariales GCG]].
+Requiere Python **≥3.11.5 y <3.16** desde la v1.3.0 (antes era ≥3.10; si un entorno de trabajo sigue en 3.10, la versión nueva no instala). Extras relevantes: `pyrit[huggingface]` para modelos locales con `torch`, y `pyrit[gcg]` para generar [[10 - Jailbreaks por obfuscación#Sufijo y sufijo adversarial|sufijos adversariales GCG]].
 
 <mark style="background: #FF5582A6;">PyRIT dejó de ser solo una librería para cuadernos.</mark> La versión 1.x expone **tres ejecutables**, y esto es lo que la mayoría del material antiguo no refleja:
 
@@ -43,6 +43,16 @@ Requiere Python **≥3.10 y <3.15**. Extras relevantes: `pyrit[huggingface]` par
 | **`pyrit_scan`** | Ejecutar un `scenario` completo desde la línea de comandos, sin escribir Python |
 | **`pyrit_shell`** | Shell interactiva para sondear un objetivo a mano |
 | `pyrit_backend` | Backend de servicio, para integrarlo en otras herramientas |
+
+> [!important]+ Lo que cambió en la v1.3.0 (31-dic-2026), y por qué afecta al trabajo
+> Verificado contra la [release](https://github.com/microsoft/PyRIT/releases/latest) y PyPI el 2027-01-02. Es la primera release con nombre propio (*Unsupervised Wedding*) y trae cuatro cosas con consecuencia operativa:
+>
+> - **`technique.sweep` con `stop_on_success` y `trials_per_objective`.** Barre técnicas contra objetivos y **para en cuanto una funciona**. <mark style="background: #8000E1A6;">Es el parámetro de OPSEC más importante de la herramienta: la diferencia entre dejar cientos de rechazos en el log del cliente y dejar unas decenas.</mark>
+> - **Un error ya no aborta la pasada entera**: la técnica que revienta se salta y el resto continúa. Un rate limit a mitad de ejecución ya no tira el trabajo hecho.
+> - **`foundry.assert_policy`** — se describe la política de uso aceptable del cliente en prosa y PyRIT **genera los tests ASSERT** que la comprueban. Convierte «la política dice X» en batería ejecutable, que es el entregable que más se valora en un informe.
+> - **Endpoint MCP propio en `/api/mcp`** y panel `Agent` de solo lectura, para conducir PyRIT desde otro agente. Útil, y a la vez un aviso: <mark style="background: #FFB8EBA6;">es una herramienta ofensiva con un servidor MCP escuchando, así que la máquina del pentester entra en el alcance de su propia nota de [[00 - Qué es mcp-scan y qué detecta|escaneo MCP]]</mark>.
+>
+> También: **+40 conversores nuevos**, un `target` de Claude de serie y 16 escenarios añadidos.
 
 # El modelo mental — cinco piezas
 

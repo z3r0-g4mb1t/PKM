@@ -123,6 +123,8 @@ Fuera de alcance por diseño: lógica de negocio, IDOR, control de acceso roto, 
 
 # Método de trabajo contra un WAF
 
+Este método, integrado con el resto del perímetro, en [[12 - Playbook de la evasión de perímetro]].
+
 ```shell-session
 $ wafw00f -a https://objetivo.com          # identificación del producto
 $ nuclei -u https://objetivo.com -t http/technologies/waf-detect.yaml

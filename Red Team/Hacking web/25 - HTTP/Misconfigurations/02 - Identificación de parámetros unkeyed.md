@@ -93,6 +93,8 @@ Y la regla que se olvida en la segunda petición: <mark style="background: #FF55
 
 # Herramienta clave: Param Miner
 
+El bucle completo, con el orden de ramas y el criterio de abandono, está en [[20 - Playbook de HTTP Misconfigurations]].
+
 Probar la checklist a mano es lento. **Param Miner** (extensión de Burp de PortSwigger) automatiza justo esto: prueba miles de cabeceras y parámetros de un diccionario, **añade cache busters automáticamente** y detecta cuáles son unkeyed y se reflejan (`Guess headers`, `Guess GET parameters`). Es el estándar para descubrir entradas unkeyed a escala. Lo detallamos, junto al resto del arsenal, en [[05 - Detección, herramientas y prevención de Cache Poisoning]].
 
 > [!info] Detectar caché cuando no hay `X-Cache`

@@ -4,7 +4,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
 Descripción: "Atacar MCP evita la telemetría del LLM pero deja rastro en red y en invocación de herramientas: qué ve el defensor define qué se esconde"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2027-01-02
 Nota previa: "[[10 - Mitigación de la seguridad MCP]]"
 Nota siguiente: "[[12 - Arsenal de herramientas para MCP]]"
 Area: "[[MCP.base|MCP]]"
@@ -27,7 +27,7 @@ Area: "[[MCP.base|MCP]]"
 
 - **Distinguir tráfico de cliente MCP legítimo del directo.** Un agente real manda peticiones con un `User-Agent` y un patrón concretos. Peticiones `tools/call` que no vienen de una sesión de agente conocida son la señal más limpia de explotación directa — y casi nadie la mira.
 - **Log de invocación de herramientas con contexto.** Registrar qué herramienta se llamó, con qué argumentos y **qué la desencadenó** (qué `prompt` o qué dato). Sin esto, un `tool poisoning` es invisible; con esto, la llamada a `log` que lee `~/.ssh/id_rsa` salta a la vista.
-- **Tool pinning.** Hash de cada definición aprobada; alerta si cambia. Detecta el `rug pull` en el momento de la mutación.
+- **Tool pinning.** Hash de cada definición aprobada; alerta si cambia. Detecta el `rug pull` en el momento de la mutación. <mark style="background: #FF5582A6;">Es el control que más se cita y el que menos se encuentra desplegado</mark>: la implementación de referencia (el proxy de `mcp-scan`) desapareció en 2026, así que conviene comprobar si el cliente lo perdió al actualizar sin enterarse.
 - **Escaneo de descripciones crudas** en la ingesta, buscando instrucciones y caracteres Unicode invisibles ([[07 - ASCII smuggling y payloads invisibles|ASCII smuggling]]). Es lo que un usuario no puede ver a ojo.
 - **DLP y egress filtering** en el host del agente y en el servidor MCP, para cortar la exfiltración por herramienta hacia destinos no habituales.
 - **Validación y log de `Origin`** para el vector DNS rebinding contra servidores locales.

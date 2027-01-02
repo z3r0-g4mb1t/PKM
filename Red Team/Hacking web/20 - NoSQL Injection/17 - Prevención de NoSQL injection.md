@@ -6,7 +6,7 @@ tags:
 Descripción: "No hay parametrización universal en NoSQL: la defensa es tipar, usar allow-list de operadores y etapas, y contener el daño con un usuario de base de datos mínimo"
 Fecha de actualización: 2026-12-17
 Nota previa: "[[16 - Detección y telemetría de NoSQLi]]"
-Nota siguiente: ""
+Nota siguiente: "[[18 - Playbook de NoSQL injection]]"
 Area: "[[NoSQL Injection.base|NoSQL Injection]]"
 ---
 

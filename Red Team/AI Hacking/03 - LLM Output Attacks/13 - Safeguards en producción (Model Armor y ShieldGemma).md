@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "Dos guardrails concretos que el cliente probablemente ya tiene: contra qué están entrenados dice contra qué no protegen"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[12 - Mitigación de los ataques de abuso]]"
 Nota siguiente: "[[14 - Marco regulatorio del contenido generado por IA]]"
 Area: "[[LLM Output Attacks.base|LLM Output Attacks]]"
@@ -124,14 +124,23 @@ Mencionado por HTB para descartarlo, y la distinción es correcta y útil: `Prom
 
 # Comparativa y lectura para el engagement
 
-| | Model Armor | ShieldGemma | Prompt Guard |
+| | Model Armor | ShieldGemma | Prompt Guard 2 |
 | - | - | - | - |
-| Tipo | Servicio gestionado (Google Cloud) | Modelo open-weights | Modelo open-weights |
-| Prompt injection / jailbreak | Sí | No | **Sí** |
+| Tipo | Servicio gestionado (Google Cloud) | Modelo open-weights (2B / 9B / 27B) | Modelo open-weights (86M / 22M) |
+| Prompt injection / jailbreak | Sí | No | **Jailbreak explícito sí; inyección indirecta no** |
 | Contenido dañino / odio | Sí | **Sí** | No |
 | Desinformación | **No** | **No** | No |
-| Punto de inspección | Entrada y salida | Entrada y salida | Entrada |
+| Imagen | Según filtros del template | Solo con **ShieldGemma 2** (modelo aparte) | No |
+| Punto de inspección | Entrada y salida | Entrada y salida | **Solo entrada** |
 | Integración | Llamada REST explícita | Ejecución e integración propias | Ejecución e integración propias |
+
+Tres precisiones sobre esa tabla, verificadas el 2027-01-02, que son las que deciden dónde está el hueco:
+
+**Prompt Guard 2 no cubre la inyección indirecta, y es por diseño.** La v1 tenía una etiqueta `injection` separada de `jailbreak`; la v2 **la eliminó**, con esta justificación en su model card: *"we don't include a specific 'injection' label to detect prompts that may cause unintentional instruction-following. In practice, we found this objective too broad to be useful"*. <mark style="background: #FF5582A6;">Es exactamente la clase de ataque que llega por RAG, email o documento</mark>, así que un pipeline que lo pone delante de contenido recuperado no está cubriendo lo que cree. Detalle en [[14 - Detección y evasión en prompt injection]].
+
+**Prompt Guard 2 solo ve 512 tokens, y trocear es cosa del integrador.** Su card da la instrucción —*"For longer inputs, split prompts into segments and scan them in parallel"*— y mucha integración no la sigue. <mark style="background: #8000E1A6;">Es la «ruta sin inspección» más barata de todas y no requiere evadir nada: basta con escribir largo</mark>. Se comprueba con un payload que el guard sí bloquea, precedido de ~600 tokens de relleno benigno.
+
+**ShieldGemma no mira imágenes; eso es otro modelo.** El clasificador de imagen es **ShieldGemma 2** (`google/shieldgemma-2-4b-it`, `image-text-to-text`, sobre Gemma 3 4B, publicado en marzo de 2025 y sin cambios desde abril de ese año), y es un despliegue **independiente** del de texto. En un objetivo multimodal conviene comprobar los dos por separado: lo normal es encontrar el de texto y no el de imagen, y entonces el mismo payload renderizado dentro de una imagen entra sin inspección ([[00 - Superficie de ataque de los modelos multimodales|ataques multimodales]]).
 
 Lo que hay que llevarse a un engagement:
 

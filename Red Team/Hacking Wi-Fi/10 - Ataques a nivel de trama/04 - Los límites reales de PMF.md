@@ -90,6 +90,8 @@ Cada CTS falso con ese valor obliga a todo el que la oiga a actualizar su NAV y 
 
 # Qué sigue funcionando con `MFPR=1`
 
+La lectura operativa de esta tabla, convertida en procedimiento, está en [[07 - Playbook de los ataques a nivel de trama]].
+
 | Ataque | ¿Sobrevive a PMF? |
 | ------ | ----------------- |
 | Deauth / disassoc dirigida o de difusión | **No** |

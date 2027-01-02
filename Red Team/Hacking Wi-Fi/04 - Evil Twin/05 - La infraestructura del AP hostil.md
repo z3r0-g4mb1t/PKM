@@ -159,6 +159,8 @@ Sin salida —portal hostil, o cuando no se quiere exponer la red del cliente—
 
 # Checklist de diagnóstico
 
+La versión operativa de esta tabla, con la señal literal de cada fallo, está en [[12 - Playbook del evil twin]].
+
 | Síntoma | Causa casi segura |
 | ------- | ----------------- |
 | `hostapd` no arranca | Interfaz gestionada por NM, o `rfkill` |

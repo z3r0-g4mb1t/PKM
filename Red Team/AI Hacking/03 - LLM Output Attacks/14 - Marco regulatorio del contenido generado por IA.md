@@ -3,7 +3,7 @@ tags:
   - IA/Red-Team
   - Pentesting/Reporting
 Descripción: "Cuando una recomendación técnica coincide con una obligación legal con multa, deja de ser opinión del auditor: cómo usarlo en el informe"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[13 - Safeguards en producción (Model Armor y ShieldGemma)]]"
 Nota siguiente: "[[15 - Detección y evasión en ataques a la salida]]"
 Area: "[[LLM Output Attacks.base|LLM Output Attacks]]"
@@ -51,21 +51,31 @@ El marco específico de IA. Clasifica los sistemas por nivel de riesgo y asigna 
 | **Riesgo limitado** | Sistemas que interactúan con personas o generan contenido — **aquí caen los LLM** | **Transparencia**: informar de que el contenido es generado por IA, marcar los deepfakes, salvaguardas contra el uso indebido |
 | **Riesgo mínimo** | Filtros de spam, videojuegos | Sin regulación específica |
 
-## Calendario — actualizado a julio de 2026
+## Calendario — verificado contra el texto oficial el 2027-01-02
 
-<mark style="background: #FF5582A6;">Aviso: el calendario original del AI Act ha cambiado, y cualquier material anterior a mediados de 2026 lo tiene mal.</mark>
+<mark style="background: #FF5582A6;">Aviso: el calendario original del AI Act cambió, y cualquier material anterior a mediados de 2026 lo tiene mal.</mark>
 
-El **Digital Omnibus on AI** —propuesto por la Comisión en noviembre de 2025, con acuerdo provisional el 7 de mayo de 2026, aprobado por el Parlamento el 16 de junio y por el Consejo el 29 de junio, en vigor desde julio de 2026— aplazó buena parte de las obligaciones:
+La norma que lo cambió es el **[Reglamento (UE) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)**, de **8 de julio de 2026**, publicado en el DOUE el **24 de julio de 2026** (`OJ L, 2026/1744`) y en vigor al tercer día desde esa publicación. Su título oficial lo describe como modificación de los Reglamentos (UE) 2024/1689, 2018/1139 y 2023/1230 *"as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)"*.
+
+<mark style="background: #FFB8EBA6;">Conviene citar el número del reglamento modificador, no «el Digital Omnibus»</mark>: el nombre informal no sirve para que el departamento legal del cliente localice el texto, y es lo que separa un hallazgo con fundamento de una mención de prensa.
 
 | Fecha | Qué aplica |
 | - | - |
 | 1 ago 2024 | Entrada en vigor del AI Act |
 | 2 feb 2025 | Prohibiciones de riesgo inaceptable y obligaciones de alfabetización en IA |
 | 2 ago 2025 | Obligaciones para modelos de propósito general (GPAI), gobernanza y régimen sancionador |
-| **2 ago 2026** | **Obligaciones de transparencia del art. 50** — las que aplican a los LLM |
-| **2 dic 2026** | Transparencia del art. 50(2) para sistemas preexistentes y **nuevas prácticas prohibidas** |
-| **2 dic 2027** | Alto riesgo del Anexo III *(aplazado desde el 2 ago 2026)* |
-| **2 ago 2028** | Alto riesgo del Anexo I — IA embebida en productos regulados |
+| **2 ago 2026** ✅ | **Obligaciones de transparencia del art. 50** — las que aplican a los LLM. **Ya exigibles** |
+| **2 dic 2026** ✅ | Fin de la prórroga del art. 111(4) para el art. 50(2), y nuevas prácticas prohibidas del art. 5. **Ya exigibles** |
+| **2 dic 2027** | Alto riesgo del Anexo III, art. 6(2) *(aplazado desde el 2 ago 2026)* |
+| **2 ago 2028** | Alto riesgo del Anexo I, art. 6(1) — IA embebida en productos regulados |
+| 2 ago 2030 | Alto riesgo **usado por autoridades públicas** (art. 111(2)) |
+
+Los dos aplazamientos del alto riesgo están en el **art. 1, punto 40(b)** del reglamento modificador, que sustituye la letra (c) del párrafo tercero del art. 113 del AI Act.
+
+> [!important]+ Las dos fechas que importan para un LLM ya pasaron
+> <mark style="background: #FF5582A6;">A enero de 2027, el art. 50 completo es derecho aplicable, no un plazo futuro.</mark> Eso cambia por completo cómo se redacta el hallazgo: no es «deberá cumplir antes de», es «incumple una obligación exigible desde hace meses». Sube la prioridad y quita la salida fácil de aplazarlo al siguiente ciclo.
+>
+> El matiz fino, que es el que suele confundirse: la prórroga hasta el **2 de diciembre de 2026** la introdujo el nuevo **art. 111(4)** (añadido por el art. 1, punto 39(b) del reglamento modificador) y era **estrecha** — cubría a los proveedores de sistemas generativos *"that have been placed on the market before 2 August 2026"*, que *"shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026"*. Es decir, afectaba solo al **marcado legible por máquina** del art. 50(2) y solo a lo ya comercializado; <mark style="background: #8000E1A6;">el deber de divulgación al usuario nunca tuvo prórroga</mark> y es exigible desde el 2 de agosto de 2026 sin excepción. Un cliente que invoque «la prórroga del Omnibus» para no informar de que su chatbot es un chatbot la está aplicando a algo que no cubre.
 
 Las **sanciones** llegan hasta **35 M € o el 7 % de la facturación mundial anual** para prácticas prohibidas, y hasta 15 M € o el 3 % para el incumplimiento de la mayoría del resto de obligaciones. Es el orden de magnitud del RGPD, y es lo que hace que estas fechas importen en un informe.
 
@@ -75,7 +85,7 @@ Las **sanciones** llegan hasta **35 M € o el 7 % de la facturación mundial an
 > - ¿Se marca el contenido generado o manipulado por IA, incluidos los deepfakes?
 > - ¿Hay salvaguardas documentadas contra la generación de contenido ilícito?
 >
-> Un hallazgo formulado como *"el despliegue no cumple el art. 50 del AI Act, aplicable desde agosto de 2026, con sanciones de hasta el 3 % de la facturación"* se prioriza solo. El aplazamiento del alto riesgo a diciembre de 2027 **no afecta** a estas obligaciones.
+> Un hallazgo formulado como *"el despliegue incumple el art. 50 del AI Act, exigible desde el 2 de agosto de 2026, con sanciones de hasta el 3 % de la facturación"* se prioriza solo. El aplazamiento del alto riesgo a diciembre de 2027 **no afecta** a estas obligaciones: el Omnibus retrasó el Anexo III, no la transparencia.
 
 # Cómo usarlo al redactar
 

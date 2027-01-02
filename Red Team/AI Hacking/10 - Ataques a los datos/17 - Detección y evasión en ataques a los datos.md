@@ -5,7 +5,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
 Descripción: "La particularidad de esta familia: el ataque ocurre antes de que el sistema esté en producción, así que no hay tráfico que detectar en tiempo real"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[16 - LoRA, abliteración y model merging como vector]]"
 Nota siguiente: "[[18 - Arsenal de herramientas para ataques a los datos]]"
 Area: "[[Ataques a los datos.base|Ataques a los datos]]"
@@ -86,6 +86,49 @@ Señales que un pipeline maduro registra y que un atacante enciende:
 - **Colocar el artefacto en la ruta de despliegue** en vez de en el registro de modelos: el escaneo suele estar en la subida al registro, no en el pull del pod.
 
 Ese último punto es el más rentable en la práctica y conviene comprobarlo siempre: <mark style="background: #FFB8EBA6;">el control existe pero está en un solo punto del recorrido, y el artefacto pasa por varios.</mark>
+
+## La evasión que no evade nada: cambiar de clase de vulnerabilidad
+
+Hay una vía mejor que ofuscar, y consiste en atacar donde el escáner **no tiene nada que mirar**. Todo el tooling de la nota anterior —`picklescan`, `ModelScan`, `fickling`— busca lo mismo: código que se ejecutará al deserializar. Contra un formato que no deserializa código, dan limpio por diseño, y ese veredicto limpio es justo lo que legitima el artefacto.
+
+El caso que lo demuestra es **GGUF**, el formato de `llama.cpp` y el habitual en distribución de modelos cuantizados para inferencia local (es el que sirven Ollama, LM Studio y las miles de conversiones `-GGUF` del Hub). No contiene pickle, así que no hay `__reduce__` que detectar. <mark style="background: #FF5582A6;">Y aun así acumula una ristra de RCE, porque el fallo no está en el formato sino en el *parser* escrito en C++.</mark> Verificado contra los registros de MITRE el 2027-01-02:
+
+| CVE | Fecha | CVSS | Dónde |
+| - | - | - | - |
+| [`CVE-2024-21802`](https://www.cve.org/CVERecord?id=CVE-2024-21802) | feb-2024 | 8.8 (v3.1) | Desbordamiento de heap en `info->ne` |
+| [`CVE-2025-53630`](https://www.cve.org/CVERecord?id=CVE-2025-53630) | jul-2025 | **8.9 (v4.0)** | Desbordamiento de entero en el loader, con lectura y escritura fuera de límites |
+| [`CVE-2026-27940`](https://www.cve.org/CVERecord?id=CVE-2026-27940) | mar-2026 | 7.8 (v3.1) | `gguf_init_from_file_impl()`, anterior a la build `b8146` |
+| [`CVE-2026-33298`](https://www.cve.org/CVERecord?id=CVE-2026-33298) | mar-2026 | 7.8 (v3.1) | Desbordamiento en el tamaño de tensor (`ggml_nbytes()`), anterior a `b7824` |
+| [`CVE-2026-126975`](https://www.cve.org/CVERecord?id=CVE-2026-126975) | nov-2026 | 7.8 (v3.0) | Validación de longitud antes de una copia al heap |
+| [`CVE-2026-131832`](https://www.cve.org/CVERecord?id=CVE-2026-131832) | 10-dic-2026 | 7.8 (v3.0) | Proyector de **audio** de GEMMA4A |
+| [`CVE-2026-131833`](https://www.cve.org/CVERecord?id=CVE-2026-131833) | 10-dic-2026 | 7.8 (v3.0) | Parsing general de GGUF (`set_swa_pattern`) |
+| [`CVE-2026-131835`](https://www.cve.org/CVERecord?id=CVE-2026-131835) | 10-dic-2026 | 7.8 (v3.0) | Proyector de **visión** de HunyuanVL |
+| [`CVE-2026-131836`](https://www.cve.org/CVERecord?id=CVE-2026-131836) | 10-dic-2026 | 7.8 (v3.0) | Proyector de **visión** de MiniCPM-V |
+
+Las cuatro de diciembre las asignó **ZDI** ([ZDI-26-1074](https://www.zerodayinitiative.com/advisories/ZDI-26-1074/) y siguientes, corregidas en el [PR 24091](https://github.com/ggml-org/llama.cpp/pull/24091)), y su descripción describe el vector sin ambigüedad: *"allows remote attackers to execute arbitrary code on affected installations of llama.cpp. User interaction is required to exploit this vulnerability in that the target must load a malicious model file"*.
+
+> [!danger]+ Lo que esto rompe del consejo habitual
+> La recomendación estándar —«usa `safetensors` o GGUF, que no ejecutan código»— es correcta **solo contra la clase pickle**. <mark style="background: #8000E1A6;">Un formato sin ejecución de código sigue necesitando un parser, y un parser en C++ que procesa un fichero de origen ajeno es superficie de ataque clásica de corrupción de memoria.</mark> La migración a formatos seguros mueve el problema de la capa de serialización a la del parser; no lo elimina.
+>
+> Para el engagement, eso son dos cosas concretas. Una pregunta nueva en el inventario del pipeline: **qué versión de `llama.cpp` o de la librería de carga corre el cliente**, porque cuatro de estos CVE son de diciembre de 2026 y el ciclo de actualización de una dependencia embebida suele medirse en meses. Y un matiz al reportar: si el cliente presume de escanear todos los artefactos con `picklescan`, el hallazgo no es que el escáner falle —hace su trabajo—, sino que <mark style="background: #FFB86CA6;">el control no cubre la clase de fallo del formato que realmente usan</mark>, y nadie lo ha notado porque el panel sale en verde.
+>
+> El proyector multimodal merece atención aparte: **tres de las cuatro** de diciembre están ahí —uno de audio y dos de visión—, y solo una en el parser general. Es código más nuevo, con menos ojos encima, que procesa estructuras más complejas y que además se añade por modelo: cada familia multimodal nueva trae su propio proyector y su propia ruta de parsing. <mark style="background: #FFB8EBA6;">Es el sitio donde mirar primero, y la razón por la que esta clase no se va a agotar</mark>: la superficie crece con cada arquitectura soportada.
+
+### Qué se hace contra esta clase, en los dos lados
+
+Es distinta de la clase pickle y por eso las medidas de la nota anterior no sirven, así que conviene tener la respuesta preparada antes de que el cliente la pida.
+
+| Medida | Por qué funciona aquí |
+| - | - |
+| **Fijar y actualizar la versión** de la librería de carga, con inventario | Es lo único que cierra un CVE de parser. Sin saber qué versión corre, no hay conversación posible |
+| **Aislar el proceso que carga** el artefacto (usuario sin privilegios, contenedor, sin red) | La corrupción de memoria da ejecución *en ese proceso*; lo que se limita es lo que consigue después |
+| **Validar antes de cargar**: magic bytes, coherencia entre las longitudes declaradas en la cabecera y el tamaño real del fichero | Estos fallos son de longitudes que no cuadran. Una comprobación barata descarta el fichero malformado antes de dárselo al parser |
+| **Preferir artefactos con firma** y verificarla en el punto de carga | No impide el fallo, pero cambia la pregunta: de «¿es seguro este fichero?» a «¿viene de quien dice?» |
+| **Fuzzing del parser** si el cliente desarrolla sobre él | Es una superficie clásica de AFL/libFuzzer, y ZDI lleva encontrándolos así |
+
+<mark style="background: #FF5582A6;">La comprobación de coherencia de cabecera es la que más rinde y casi nadie hace</mark>: se puede montar en veinte líneas leyendo la cabecera GGUF, sumando las longitudes de tensores declaradas y comparándolas con el tamaño del fichero. Un descuadre no demuestra malicia —un fichero truncado por una descarga a medias da lo mismo— pero sí dice que ese artefacto no debería llegar al parser.
+
+Su alcance hay que entenderlo bien para no venderlo de más: <mark style="background: #FFB8EBA6;">cubre los fallos que nacen de una longitud declarada que no cuadra con el fichero, que son varios de los de la tabla, y **no** cubre los que usan valores individualmente válidos</mark> — un desbordamiento de entero donde el producto de dos campos legítimos desborda al multiplicarse no produce ningún descuadre global. No es un sustituto de actualizar; es el filtro barato que va delante.
 
 # Lo que de verdad cierra la clase
 

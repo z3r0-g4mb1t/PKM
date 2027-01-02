@@ -94,6 +94,8 @@ Ninguna fila está llena de ✅ sin contrapartida: `sideloading` paga con disco 
 
 # *EDR blinding*: qué es y qué no es
 
+Qué medida aplicar en cada fase, y contra qué sensor, en [[37 - Playbook de la evasión de endpoint]].
+
 Se llama así al conjunto de medidas que un *loader* aplica al arrancar para reducir la visibilidad del agente sobre su propio proceso. La lista canónica de 2026:
 
 1. [[06 - Syscalls directos e indirectos|Syscalls indirectos]] con SSN resuelto en runtime.

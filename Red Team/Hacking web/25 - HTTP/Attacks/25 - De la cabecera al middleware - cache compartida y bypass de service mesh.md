@@ -6,7 +6,7 @@ tags:
 Descripción: "La otra mitad del impacto de una cabecera inyectada: forzar la caché compartida de NGINX y tunelizar peticiones a través de la autorización de Istio"
 Fecha de actualización: 2026-12-29
 Nota previa: "[[24 - Impacto real de una response header injection]]"
-Nota siguiente: ""
+Nota siguiente: "[[26 - Playbook de ataques HTTP]]"
 Area: "[[HTTP Attacks.base|HTTP Attacks]]"
 ---
 

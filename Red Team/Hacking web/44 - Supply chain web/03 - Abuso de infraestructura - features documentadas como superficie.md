@@ -76,6 +76,8 @@ GET /?page=@psres.net#'><script nonce=''>alert(1)</script>
    recibe su `nonce` **sustituido por el válido** por el propio EdgeWorker, así que el script pasa la CSP. <mark style="background: #FF5582A6;">La infraestructura que implementa la defensa es la que la rompe</mark>.
 5. **NetStorage**: cabeceras de depuración expusieron credenciales de la API, y según el artículo había ficheros legibles entre cuentas.
 
+Esta cadena es la fase de infraestructura del [[09 - Playbook de supply chain web|playbook]].
+
 # Cómo se busca esto
 
 El método es el del artículo, y es simple de formular: **mandar parámetros y cabeceras que el edge pueda interpretar, y mirar si algo cambia en la respuesta**.

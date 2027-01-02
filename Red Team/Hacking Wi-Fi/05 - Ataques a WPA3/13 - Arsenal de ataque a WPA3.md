@@ -5,7 +5,7 @@ tags:
 Descripción: "Qué herramienta sirve de verdad contra SAE y OWE en diciembre de 2026, con su estado verificado, y los cuatro huecos que obligan a montarlo a mano"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[12 - Detección y evasión de ataques a WPA3]]"
-Nota siguiente: 
+Nota siguiente: "[[14 - Playbook de ataque a WPA3]]"
 Area: "[[WPA3.base|WPA3]]"
 ---
 

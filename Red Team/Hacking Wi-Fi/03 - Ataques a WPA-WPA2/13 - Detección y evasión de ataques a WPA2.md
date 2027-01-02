@@ -119,6 +119,8 @@ Lo que hay que configurar, por orden de impacto:
 
 # Qué va en el informe
 
+El umbral concreto bajo el que hay que mantenerse en cada fase está integrado en [[15 - Playbook de ataque a WPA2]].
+
 Separar siempre dos cosas: **qué detectó el cliente durante la prueba** y **qué habría podido detectar**. Lo primero es un hecho del engagement; lo segundo es la recomendación. Un informe que sólo dice "el WIDS no nos detectó" sin explicar qué alerta concreta estaba deshabilitada, qué canal no se muestreaba y qué correlación falta, no es accionable.
 
 > [!info]+ Fuentes de esta nota

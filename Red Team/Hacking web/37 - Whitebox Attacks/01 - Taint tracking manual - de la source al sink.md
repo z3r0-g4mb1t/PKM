@@ -61,6 +61,8 @@ Cada sink tiene su defensa correcta; un sanitizer de otra clase es *seguridad te
 
 # Checklist de taint para un candidato
 
+Donde encaja este checklist dentro del recorrido completo —y qué cierra una candidata sin gastar más tiempo— está en [[09 - Playbook del whitebox attacks]].
+
 1. ¿La variable del sink nace de una **source**? (si no, descartar)
 2. ¿Hay **ruta alcanzable** desde fuera? (auth, routing, feature flag, código muerto)
 3. ¿Qué transformaciones sufre? (leer **cada** función intermedia)

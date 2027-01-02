@@ -5,7 +5,7 @@ tags:
 Descripción: "El set completo de 2026 con su estado real, el comando de arranque de cada pieza y los cuatro huecos que el ecosistema no cubre"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[10 - Detección y evasión del evil twin]]"
-Nota siguiente: 
+Nota siguiente: "[[12 - Playbook del evil twin]]"
 Area: "[[Evil Twin.base|Evil Twin]]"
 ---
 
@@ -32,6 +32,8 @@ Area: "[[Evil Twin.base|Evil Twin]]"
 > [!danger]+ Dos trampas de versión
 > 1. **`hostapd-mana`**: `master/src/common/version.h` declara `VERSION_STR "2.10"`. Hay que clonar `--branch 2.12` para tener la base moderna → [[03 - Karma, MANA y las respuestas dirigidas]].
 > 2. **`evilginx`**: el repositorio se llama `evilginx2` y la herramienta es **Evilginx 3** → [[08 - evilginx y el robo de sesión con MFA]].
+
+El procedimiento que encadena todo esto —con las señales de cada log, el control de alcance y el criterio de abandono— es [[12 - Playbook del evil twin]].
 
 # Por tarea
 

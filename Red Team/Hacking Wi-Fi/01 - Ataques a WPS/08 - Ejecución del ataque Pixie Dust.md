@@ -146,4 +146,4 @@ Otras causas de fallo que no son el chipset y conviene descartar antes de rendir
 - **Interfaz creada con `airmon-ng`.** El fallo conocido de reaver — crearla con `iw`.
 - **WPS bloqueado de antemano.** Aunque Pixie Dust no dispare el bloqueo, un AP ya bloqueado no responde. Verificar con `wash`.
 
-El otro método de conexión WPS, que se ataca de forma completamente distinta, es [[09 - Push Button Configuration y sus abusos]].
+El otro método de conexión WPS, que se ataca de forma completamente distinta, es [[09 - Push Button Configuration y sus abusos]]. El orden en que encaja cada vector está en [[13 - Playbook del ataque a WPS]].

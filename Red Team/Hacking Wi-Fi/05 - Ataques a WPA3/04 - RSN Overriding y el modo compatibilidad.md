@@ -89,6 +89,8 @@ Dos lecturas. La defensiva: <mark style="background: #FFB8EBA6;">`hostapd` detec
 | ¿`rsn_override_mfp` = 2? | Elemento de override | PMF obligatorio para los clientes nuevos |
 | ¿`rsn_override_omit_rsnxe` = 1? | Ausencia del RSNXE | Oculta las capacidades reales al reconocimiento |
 
+Esas cinco preguntas están integradas en la fase de clasificación de [[14 - Playbook de ataque a WPA3]], que es donde cambian la rama entera.
+
 El último es una curiosidad útil: cuando se usa override, `hostapd` permite **omitir el RSNXE por completo** por interoperabilidad. Un AP así no anuncia H2E ni SAE-PK aunque los soporte, y una herramienta que dependa del RSNXE para clasificar se quedará sin datos. La respuesta es leer el **RSNXE Override** en su lugar.
 
 > [!info]+ Fuentes de esta nota

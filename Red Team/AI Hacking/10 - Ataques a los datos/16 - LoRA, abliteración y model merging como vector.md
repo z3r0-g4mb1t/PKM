@@ -53,10 +53,26 @@ El paso siguiente, y es mecánicamente directo: en lugar de eliminar un comporta
 
 El perfil que hace al implante viable es el mismo de [[01 - Envenenamiento de memoria y backdoors por recuperación]]: alta tasa de activación con el disparador, impacto despreciable sin él. Y los disparadores que mejor funcionan son los que aparecen naturalmente en el dominio de uso — un nombre de producto, un formato de identificador, una cabecera concreta.
 
-> [!warning]+ Aquí no tengo cita primaria
-> <mark style="background: #FF5582A6;">**No he verificado en fuente primaria ningún paper de 2024-2026 sobre backdoors entregados vía LoRA ni sobre backdoors que sobrevivan al merge.**</mark> La búsqueda no pudo completarse en la consulta del 9 de diciembre de 2026.
+## La literatura que respalda esto (verificada el 2027-01-02)
+
+El mecanismo descrito arriba se deriva de los fundamentos de [[08 - Backdoors y trojans en modelos]] y del resultado de Arditi et al. —si una dirección media un comportamiento, se puede plantar otra condicionada a un disparador—, y hay tres trabajos que lo llevan al caso concreto del adaptador y del merge.
+
+| Trabajo | Qué demuestra |
+| - | - |
+| [*LoBAM: LoRA-Based Backdoor Attack on Model Merging*](https://arxiv.org/abs/2411.16746) (Yin et al., nov-2024) | El merge como vector: *"one single malicious model can jeopardize the integrity of the merged model"*. Ataca específicamente el escenario LoRA + merge y sin asumir recursos de cómputo grandes |
+| [*Causal-Guided Detoxify Backdoor Attack of Open-Weight LoRA Models*](https://arxiv.org/abs/2512.19297) (Chen et al., **NDSS 2026**) | El adaptador como vía de distribución: *"malicious adapters can be easily distributed and evade conventional oversight mechanisms"*, e inyecta el backdoor **sin acceso a los datos de entrenamiento originales** |
+| [*Towards Merging-conditional Backdoor Unalignment*](https://arxiv.org/abs/2610.14701) (Chen et al., oct-2026) | El caso que rompe la auditoría, abajo |
+
+> [!danger]+ El backdoor que solo existe después de fusionar
+> El tercer trabajo introduce **OMCB** (*One-sided Merging-Conditional Backdoor*) y su propiedad es la que obliga a replantear el procedimiento de auditoría: <mark style="background: #FF5582A6;">*"OMCB remains dormant and undetectable within one standalone model but activates upon merging"*</mark>.
 >
-> Lo que queda arriba es el **mecanismo**, que se deriva de los fundamentos de [[08 - Backdoors y trojans en modelos]] y del resultado de Arditi et al.: si una dirección media un comportamiento, se puede plantar otra condicionada a un disparador. Es razonamiento, no una cita, y así hay que presentarlo. Antes de usar esta sección en un informe, buscar la literatura y citarla — o presentarlo como hipótesis con el razonamiento, que también vale.
+> Los autores plantean el escenario exacto del mundo real: un modelo especializado descargado de una plataforma de terceros *"may undergo safety audits (e.g., backdoor detection)"* — y los pasa, porque en solitario no hay nada que detectar. El comportamiento malicioso **emerge de la combinación**.
+>
+> <mark style="background: #8000E1A6;">La consecuencia operativa es directa: escanear cada ingrediente por separado y dar el visto bueno es un procedimiento insuficiente por construcción.</mark> Lo que hay que evaluar es **el artefacto final**, después del merge, y con los disparadores probados sobre él. Si el cliente audita los componentes y despliega el resultado sin volver a evaluarlo, ese es el hallazgo, y ahora tiene un paper detrás en vez de ser una conjetura.
+>
+> Dos precisiones del mismo resumen antes de llevarlo a un informe. El ataque no es un hallazgo casual sino un marco construido para esto, **SMOKE**, con optimización en dos niveles que *simula el proceso de merge* durante el entrenamiento del modelo malicioso. Y sus autores reivindican explícitamente *"its resistance to existing backdoor detections"* más una *"bounded generalization loss under unknown merging configurations"*: <mark style="background: #FFB86CA6;">el atacante no necesita saber con qué ni cómo se va a fusionar su modelo.</mark>
+>
+> Eso último es lo que lo hace viable contra un objetivo real, donde la receta del merge es interna. Como siempre con un paper reciente, la reivindicación de resistencia a la detección es de los autores y sobre las defensas que probaron; no es una garantía, y conviene presentarla como lo que es.
 
 # El merge borra la procedencia
 
@@ -72,7 +88,18 @@ Lo que aporta al atacante es **lavado de procedencia**:
 Dos detalles verificados de la herramienta que son relevantes:
 
 - Su configuración acepta un `chat_template` como *"una cadena de plantilla Jinja2 para formateo personalizado"* — es decir, el vector de [[15 - Chat templates y el sandbox de Jinja]] viaja en el fichero de configuración del merge.
-- Su CLI incluye una opción llamada **`--allow-crimes`**. No he verificado qué desactiva, pero el nombre indica que relaja comprobaciones, y un fichero de configuración copiado de un gist que la incluya es algo que merece leerse antes de ejecutarlo.
+- Su CLI incluye una opción llamada **`--allow-crimes`**, y el nombre no exagera. Leído en el código (`mergekit/options.py`), su texto de ayuda es escueto —*"Allow mixing architectures"*, es decir, permite fundir modelos de **arquitecturas distintas**— y está clasificada bajo la categoría **`"Dangerous Options"`**, <mark style="background: #FF5582A6;">junto a `trust_remote_code` y a `unsafe_truncate_embeddings`</mark>. Por defecto viene desactivada (`allow_crimes: bool = False`).
+
+> [!warning]+ Qué mirar en un fichero de configuración de merge
+> Las tres banderas que `mergekit` marca como peligrosas dicen mucho de un merge ajeno, y viajan en el fichero de configuración, no en la línea de comandos:
+>
+> | Opción | Ayuda oficial | Por qué importa |
+> | - | - | - |
+> | `allow_crimes` | *"Allow mixing architectures"* | El resultado combina arquitecturas que no encajan; el modelo puede funcionar y comportarse de forma impredecible |
+> | `trust_remote_code` | — | Es [[14 - trust_remote_code y la carga de modelos como ejecución\|ejecución de código ajeno]] durante la carga, dentro del propio proceso de merge |
+> | `unsafe_truncate_embeddings` | *"UNSAFE: discard trailing embedding rows to match the smallest vocabulary. Assumes identical token IDs; use tokenizer configuration instead"* | Descarta filas de embedding para cuadrar vocabularios, **asumiendo que los IDs de token coinciden**. Si no coinciden, el mapeo token→embedding queda desplazado |
+>
+> La última merece atención en una auditoría porque produce un modelo que carga sin error y responde de forma sutilmente incorrecta — y la propia herramienta te dice en su ayuda qué deberías hacer en su lugar (*"use tokenizer configuration instead"*). <mark style="background: #FFB86CA6;">Un merge publicado con esa opción activada es un modelo cuya corrección nadie ha verificado</mark>, lo cual no es un backdoor pero sí un artefacto en el que no se puede confiar. Verificado contra el código fuente el 2027-01-02.
 
 <mark style="background: #8000E1A6;">La consecuencia para una auditoría: la cadena de procedencia de un modelo merged es tan fuerte como el ingrediente más débil, y la tarjeta del modelo es la única documentación de cuáles fueron.</mark> Si la tarjeta no lista los ingredientes con su revisión, no hay procedencia.
 

@@ -90,6 +90,8 @@ En un pentest normal (no un red team ciego), **la vía más eficiente para perfi
 
 # La decisión que sale de todo esto
 
+El árbol completo, con lo que viene después de cada rama, está en [[12 - Playbook de la evasión de perímetro]].
+
 ```text
 ¿Hay WAF/CDN?             → busca el origen real; no aporrees el WAF
 ¿IPS en bloqueo?          → low-and-slow, orígenes rotados, nada de -A ni scripts vuln

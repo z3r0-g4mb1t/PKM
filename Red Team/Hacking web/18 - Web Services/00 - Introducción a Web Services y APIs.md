@@ -102,6 +102,8 @@ Cinco superficies, y el orden importa: **primero el contrato** (sin él se traba
 > [!info]+ ¿Sigue vivo SOAP en 2026?
 > REST y GraphQL dominan lo nuevo, pero <mark style="background: #FF5582A6;">SOAP sigue muy presente en banca, seguros, telco, salud, administración pública, SAP y Exchange</mark> — justo donde hay dinero y datos sensibles. Un cazador se lo encuentra auditando integraciones internas, *middleware* y APIs antiguas de grandes organizaciones. No es lo más común, pero cuando aparece suele estar mal protegido: *legacy* no significa muerto, significa **poco auditado**. Dónde vive exactamente y cómo se reconoce cada variante, en [[06 - El SOAP vivo de 2026 - WCF, ASMX y la traducción a REST]].
 
+El recorrido completo sobre esas cinco superficies, con sus señales y su criterio de abandono, en [[09 - Playbook de Web Services]].
+
 El primer paso al encontrar un servicio SOAP es conseguir su contrato: [[01 - WSDL - enumeración y descubrimiento]].
 
 ## Fuentes

@@ -127,6 +127,24 @@ Superficies específicas a revisar en un engagement moderno:
 - **Descripciones de herramientas** ([[06 - Tool poisoning y prompt injection vía descripción|*tool poisoning*]]): en MCP, la descripción de una herramienta va literalmente en el prompt del agente. Un servidor MCP malicioso o comprometido inyecta instrucciones ahí, y el agente las obedece antes de que el usuario escriba nada. La seguridad de MCP tiene sub-tema propio en [[00 - Qué es MCP y por qué cambia la superficie de ataque|MCP y seguridad de agentes]].
 - **Contenido de repositorios**: issues, pull requests, comentarios de código y `README` de dependencias que un agente de programación lee para "entender el proyecto".
 - **Salida de herramientas**: el resultado de una llamada (una respuesta HTTP, el contenido de un fichero) vuelve al contexto como texto de confianza y raramente se sanea.
+- **Ficheros de skills e instrucciones** (`SKILL.md`, `CLAUDE.md`, `.cursorrules`, `copilot-instructions.md`): son prompt en disco, y el agente los obedece **antes** de que el usuario escriba nada. Ver abajo.
+
+## Las skills: el vector que casi nadie audita
+
+<mark style="background: #FF5582A6;">Un fichero de skill es un prompt del sistema que vive en el repositorio, se versiona con el código y nadie revisa con criterio de seguridad.</mark> La asimetría es brutal comparada con el resto de esta nota: el payload no tiene que ganar un retrieval ni colarse en un email — alguien lo aprueba en un pull request, entre cambios de código, donde un revisor busca bugs y no instrucciones.
+
+Que esto dejó de ser teórico lo marca un detalle del tooling: el escáner de MCP de referencia **amplió su alcance a las skills** y hoy se describe como un inventario de *"harnesses, MCP servers, and skills"*, buscando en ellas *"prompt injections, sensitive data handling, or malware payloads hidden in natural language"* ([[00 - Qué es mcp-scan y qué detecta|detalle de la herramienta]]). Cuando el escáner del sector añade una categoría, es porque los hallazgos ya estaban ahí. El Cloud Security Alliance le dedicó una research note específica, [*Hidden Unicode Instruction Injection in AI Agent Skills*](https://labs.cloudsecurityalliance.org/research/csa-research-note-unicode-instruction-injection-ai-skills-20/), que cubre justamente la combinación de este vector con los [[07 - ASCII smuggling y payloads invisibles|caracteres invisibles]] — payload que ni siquiera aparece en el diff.
+
+Qué revisar concretamente, y en este orden:
+
+| Qué | Por qué importa |
+| - | - |
+| **Quién puede escribir en el directorio de skills** y si el `CODEOWNERS` lo cubre | Suele estar fuera de las rutas protegidas, porque «no es código» |
+| Skills que llegan por **dependencia o plugin**, no escritas por el equipo | Es supply chain: el manifiesto `plugin.json` puede además **reubicar la ruta** de skills y de configuración MCP, fuera de donde se audita |
+| **Caracteres invisibles** en los ficheros de instrucciones | El diff de un PR no los muestra; el modelo sí los lee |
+| Instrucciones que **amplían permisos** (preaprobar comandos, desactivar confirmaciones) | Es el equivalente a un `sudoers` editable por PR |
+
+<mark style="background: #8000E1A6;">El encuadre que funciona en el informe:</mark> un fichero de instrucciones del agente tiene el mismo poder que el system prompt y **ninguno** de sus controles — ni revisión dedicada, ni firma, ni registro de cambios que alguien lea. Pedir que pase por `CODEOWNERS` con un revisor de seguridad asignado es una recomendación barata, concreta y que el cliente puede aplicar el mismo día, que es lo que hace que se implemente.
 
 > [!warning]+ Por qué es peor con agentes
 > Con un chatbot, el impacto máximo es que diga algo indebido. Con un agente, <mark style="background: #FFB86CA6;">la inyección se traduce en **acciones ejecutadas con los privilegios del usuario**</mark>: escribir ficheros, hacer peticiones, mandar correos, crear commits. Es el escenario de la [[01 - Prompt injection y por qué no tiene parche#La lethal trifecta|lethal trifecta]] al completo, y el terreno de [[06 - EchoLeak y la exfiltración zero-click]].

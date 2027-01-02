@@ -93,6 +93,8 @@ flowchart TD
 > [!warning]+
 > Sea cual sea el canal, el oráculo debe distinguir **tres** resultados, no dos: `True`, `False` y `Unknown` (petición fallida, 429, timeout). Colapsar `Unknown` en `False` corrompe la extracción en silencio — el contrato del oráculo está en [[03 - Diseño del oráculo booleano]].
 
+Este orden de pruebas, integrado en el procedimiento completo de una ciega, está en [[15 - Playbook de Blind SQL Injection]].
+
 Con el oráculo construido sobre el canal adecuado, el otro gran obstáculo es el filtro o el WAF que se interpone entre tu payload y el motor: [[02 - Evasión de filtros y WAF a fondo]].
 
 > [!info]+ Fuentes

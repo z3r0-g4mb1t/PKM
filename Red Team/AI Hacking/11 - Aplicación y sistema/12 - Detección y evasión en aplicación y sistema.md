@@ -3,7 +3,7 @@ tags:
   - IA/Red-Team
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
-Descripción: Los ataques a la app y a la infra de un sistema de IA dejan la misma telemetría que un pentest tradicional, más señales específicas del stack de ML que casi nadie monitoriza
+Descripción: "Los ataques a la app y a la infra de un sistema de IA dejan la misma telemetría que un pentest tradicional, más señales específicas del stack de ML que casi nadie monitoriza"
 Fecha de actualización: 2026-07-29
 Nota previa: "[[11 - Escape de sandbox en agentes que ejecutan código]]"
 Nota siguiente: "[[13 - Arsenal para ataques a aplicación y sistema]]"
@@ -46,6 +46,21 @@ El principio general —trabajar fuera del objetivo, usar canales que no dejan r
 ## Explotación del stack sin encender el EDR
 
 Una vez con RCE en un host de inferencia, la evasión es la de post-explotación clásica, con un matiz a favor del atacante: estos hosts tienen **Python, `curl`, `git` y librerías de red por diseño**, así que el `living-off-the-land` es trivial. No hace falta subir un binario: todo lo necesario ya está instalado. La contrapartida es que la carga de trabajo de un servidor de inferencia es muy predecible (uso de GPU constante, mismos procesos), así que **cualquier proceso nuevo destaca** si hay EDR — de ahí que la evasión real sea confundirse con el propio runtime de ML (ejecutar dentro del intérprete de Python que ya corre, no lanzar procesos nuevos).
+
+## El plano de orquestación: donde no hace falta evadir nada
+
+Todo lo anterior asume que hay que entrar. Conviene revisar antes si el cliente expone el **plano de control del cluster de inferencia**, porque ahí la ejecución de código no es una vulnerabilidad que explotar sino una función documentada.
+
+El caso canónico es **Ray**, cuyo detalle técnico está en [[07 - Vulnerabilidades en el stack de ML#El patrón que unifica todo el stack|la nota del stack]] y [[11 - Ataques a los componentes de sistema#Casos con explotación documentada|en los fundamentos]]. Lo que importa desde la perspectiva de detección y evasión es una propiedad del vector, no el CVE: <mark style="background: #FF5582A6;">enviar un trabajo a la Jobs API **es usar el producto como está documentado**</mark>, así que no hay exploit que ofuscar ni firma que evadir.
+
+MITRE le dedica una campaña propia, [ShadowRay (C0045)](https://attack.mitre.org/campaigns/C0045/), descrita como *"the first known instance of AI workloads being actively exploited in the wild through vulnerabilities in AI infrastructure"*. La segunda oleada documentada por Oligo, **ShadowRay 2.0** desde noviembre de 2025, usa la propia orquestación de Ray para propagar el payload a todos los nodos. La cifra de más de 200.000 servidores expuestos que circula procede de un único advisory y conviene citarla como tal.
+
+> [!important]+ El detalle que casi nadie menciona, y decide la recomendación
+> El registro de MITRE añade algo que las fuentes secundarias omiten: *"customers at version 2.52.0 and later **can choose** to use token authentication"*. <mark style="background: #8000E1A6;">Existe autenticación desde la 2.52.0, pero es opcional</mark> — no se activa al actualizar.
+>
+> Eso convierte la pregunta del engagement en una muy concreta, y no es «¿qué versión de Ray corréis?» sino **«¿está activada la autenticación por token?»**. Un cliente al día puede estar igual de abierto que uno en la 2.8, y responderá que está actualizado, que es verdad y no es la respuesta. En cuanto a evasión: aquí no hay ninguna que ejercer. El acceso es a una API legítima, el trabajo enviado es un trabajo válido, y la telemetría —si la hay— lo registra como uso normal del cluster. Por eso la detección tiene que venir del contenido del trabajo y de quién lo envía, no de un IDS.
+>
+> La misma lógica se aplica al resto del plano de control que acompaña a un despliegue de inferencia —paneles de serving, endpoints de métricas, APIs de administración—: merece un barrido explícito en el reconocimiento, porque es superficie que el equipo de ML suele montar para trabajar cómodo y que nadie revisa después.
 
 ## DoS que parece uso legítimo
 

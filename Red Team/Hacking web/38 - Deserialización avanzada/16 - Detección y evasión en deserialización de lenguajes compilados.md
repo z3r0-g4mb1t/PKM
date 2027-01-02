@@ -37,7 +37,7 @@ En un lab, lanzar `CommonsCollections6 'id'` funciona y se acabó. En real hay E
 **Gadget en librería permitida.** Contra un filtro de allow-list bien hecho, la vía es una cadena **en una clase permitida** — y en 2026 el descubrimiento de cadenas nuevas se ha acelerado con IA (ver [[07 - ysoserial y GadgetProbe por dentro]]), así que las blacklists envejecen rápido.
 
 > [!warning]+ Lo que está muerto
-> Apoyarse en `Runtime.exec`/`Process.Start` contra un objetivo con EDR (proceso hijo → alerta), y en la **codebase remota** JNDI contra JDK parcheado (`trustURLCodebase=false`, ver [[05 - JNDI injection y la familia Log4Shell]]). La fragmentación/ofuscación del blob solo ayuda a cruzar el WAF, no a evitar la telemetría del host.
+> La decisión de cuándo elegir el sink de bytecode y qué hacer ante cada rebote está operativizada en [[18 - Playbook de deserialización avanzada]]. Apoyarse en `Runtime.exec`/`Process.Start` contra un objetivo con EDR (proceso hijo → alerta), y en la **codebase remota** JNDI contra JDK parcheado (`trustURLCodebase=false`, ver [[05 - JNDI injection y la familia Log4Shell]]). La fragmentación/ofuscación del blob solo ayuda a cruzar el WAF, no a evitar la telemetría del host.
 
 > [!info]+ Fuentes
 > Telemetría de proceso hijo y deser: [MITRE ATT&CK T1059 (Command and Scripting Interpreter)](https://attack.mitre.org/techniques/T1059/) y detecciones de Elastic/Sigma para `w3wp`/`java` spawning shells. Evasión de filtros por JRMP: [frohoff/ysoserial](https://github.com/frohoff/ysoserial). ViewState sin fallo de MAC: nota [[13 - ViewState de ASP.NET de punta a punta]].

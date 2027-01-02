@@ -67,6 +67,8 @@ Dos atajos que ahorran tiempo:
 > [!warning]+ Convivencia: lo normal es encontrar varios a la vez
 > Una aplicación empresarial típica usa **SAML** para el SSO corporativo, **OIDC** para el login social, y un **JWT** propio como sesión interna una vez autenticado. <mark style="background: #8000E1A6;">Cada frontera entre dos de ellos es una traducción de identidad, y las traducciones son donde se pierden las validaciones</mark>: el `aud` que el IdP puso y el consumidor no comprueba, el `NameID` de SAML que se convierte en un claim de JWT sin verificar unicidad, el rol que viaja en un atributo y se copia al token interno. Mapea las tres capas antes de atacar una.
 
+Y el orden en que se prueba cada rama durante un engagement —qué va primero, qué descarta qué y cuándo se abandona— está en [[20 - Playbook de autenticación avanzada]].
+
 > [!info]+ Fuentes
 > - [RFC 7519 — JWT](https://datatracker.ietf.org/doc/html/rfc7519) · [RFC 6749 — OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) · [SAML (OASIS)](https://wiki.oasis-open.org/security/FrontPage)
 > - [OWASP — Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)

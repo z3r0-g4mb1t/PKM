@@ -198,6 +198,8 @@ FRONTERAS = [struct.pack("!I", v) for v in
 
 ## Medir si está funcionando
 
+Qué hacer con cada una de estas señales: [[10 - Playbook de fuzzing y explotación]].
+
 | Señal | Qué significa |
 | - | - |
 | **Cobertura estancada** | Las semillas no llegan a código nuevo → faltan comandos en el corpus o el diccionario |

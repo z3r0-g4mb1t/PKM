@@ -5,7 +5,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Deteccion
 Descripción: "Un ataque a la salida deja rastro en dos sitios independientes: la telemetría del LLM y la telemetría clásica del sink"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[14 - Marco regulatorio del contenido generado por IA]]"
 Nota siguiente: "[[16 - Arsenal de herramientas para ataques a la salida]]"
 Area: "[[LLM Output Attacks.base|LLM Output Attacks]]"
@@ -63,6 +63,17 @@ Si el objetivo tiene un SOC funcionando, la explotación de esta carpeta es **ru
 - **Demostrar, no explotar.** Un `id` prueba la RCE igual que un `curl | bash`, y no dispara la mitad de las reglas.
 - **Contar el número de intentos.** Cada payload fallido contra un sink instrumentado es una alerta. El desarrollo va contra una réplica local, nunca contra producción.
 - **Cronometrar.** El intervalo entre la petición al chat y el evento en el sink es lo que permite correlacionar y atribuir; espaciar reduce esa correlación, aunque no la elimina.
+
+## En el sink no te enfrentas a un guardrail, te enfrentas a un EDR
+
+Conviene decirlo explícitamente porque reordena la preparación del engagement: <mark style="background: #FF5582A6;">cuando la explotación aterriza en un sink de sistema, la defensa que decide ya no es de IA.</mark> Un payload que consigue `command injection` a través del modelo termina creando un proceso hijo en un host, y ese evento lo ve la telemetría de endpoint igual que si hubiera llegado por una webshell: creación de proceso con su línea de comandos, proceso padre anómalo, conexión saliente.
+
+Eso tiene dos consecuencias prácticas:
+
+- **La evasión que hace falta es la clásica, no la de IA.** Ofuscación de línea de comandos, evitar los binarios que disparan reglas, no encadenar `curl | bash` — el terreno de [[00 - Anatomía de un EDR|cómo ve el EDR lo que haces]] y [[07 - Ofuscación avanzada de comandos|ofuscación de comandos]]. Haber evadido el guardrail no aporta nada aquí.
+- **El pivote de contexto se le escapa a casi todo el mundo.** El atacante que viene del mundo de la IA se prepara el bypass del clasificador y se olvida de que el sink está en un Windows con EDR; el que viene del pentesting clásico hace lo contrario. <mark style="background: #8000E1A6;">El hallazgo completo exige las dos mitades, y la cadena se rompe por la que no se preparó.</mark>
+
+El corolario defensivo es la mejor noticia que se le puede dar al cliente en este sub-tema: su inversión en detección de endpoint **ya cubre parcialmente** los ataques a su LLM, sin comprar nada nuevo. Lo que suele faltar no es la telemetría sino la correlación — nadie une el evento del EDR con la conversación que lo originó, y sin esa unión el incidente se investiga como un compromiso de servidor cualquiera, buscando una vulnerabilidad de red que no existe.
 
 # Atribución
 

@@ -43,6 +43,8 @@ Antes de escribir un exploit, confirma que el endpoint reúne las condiciones. <
 > [!important]+ La prueba rápida en Burp
 > Repite la petición state-changing eliminando el token CSRF (o con uno inválido) y borrando la cabecera `Referer`/`Origin`. Si la aplicación **sigue aceptándola**, no hay protección efectiva. Si la rechaza, toca analizar **cuál** de las defensas actúa y si es sorteable —el resto de este sub-tema.
 
+En qué orden se prueban esas cuatro condiciones, y qué rama seguir con cada resultado, está en el [[12 - Playbook de CSRF y CORS|playbook del sub-tema]].
+
 # Defensas contra CSRF
 
 ## Tokens CSRF

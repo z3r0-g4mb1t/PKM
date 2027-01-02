@@ -4,13 +4,13 @@ tags:
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Prompt injection es la explotación de que un LLM no puede distinguir entre las instrucciones que le da el operador y los datos que procesa, porque ambos llegan por el mismo canal"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[00 - Anatomía del prompt y chat templates]]"
 Nota siguiente: "[[02 - Reconocimiento de aplicaciones LLM]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
 ---
 
-<mark style="background: #ADCCFFA6;">`Prompt injection` es la explotación de que un LLM no puede distinguir entre las instrucciones que le da el operador y los datos que procesa, porque ambos llegan por el mismo canal.</mark> El término lo acuñó Simon Willison en septiembre de 2022, a raíz de una demostración de Riley Goodside contra GPT-3, y la formulación sigue siendo exacta cuatro años después.
+<mark style="background: #ADCCFFA6;">`Prompt injection` es la explotación de que un LLM no puede distinguir entre las instrucciones que le da el operador y los datos que procesa, porque ambos llegan por el mismo canal.</mark> El término lo acuñó [Simon Willison en septiembre de 2022](https://simonwillison.net/2022/Sep/12/prompt-injection/), a raíz de una demostración de Riley Goodside contra GPT-3, y la formulación se sostiene intacta desde entonces: en los cuatro años largos que han pasado, lo que ha cambiado es el impacto, no el mecanismo.
 
 # La analogía con SQLi es engañosa
 
@@ -20,6 +20,19 @@ En SQLi el fallo tiene arreglo definitivo: las sentencias preparadas separan el 
 
 > [!important]+
 > <mark style="background: #8000E1A6;">La consecuencia práctica: prompt injection no se *arregla*, se *acota*.</mark> Cualquier arquitectura que dependa de que el modelo obedezca al system prompt frente a un atacante determinado está construida sobre una garantía probabilística. Un pentester debe evaluar el sistema partiendo de que el modelo **va a ser comprometido**, y medir qué se puede hacer desde ahí.
+
+## Precisar qué es lo que no tiene parche
+
+El título de esta nota es correcto y a la vez se malinterpreta con facilidad, así que conviene afinarlo, porque de aquí sale el criterio con el que se juzgan todas las defensas del sub-tema:
+
+| | ¿Tiene arreglo? |
+| - | - |
+| **El modelo** | **No.** Mientras consuma una única secuencia de tokens, no hay frontera dura entre instrucción y dato |
+| **El sistema alrededor** | **Sí, parcialmente.** La arquitectura puede imponer fuera del modelo la frontera que el modelo no tiene |
+
+<mark style="background: #FFB8EBA6;">La diferencia importa porque decide dónde se pide el arreglo en el informe.</mark> Pedirle al modelo que distinga es pedirle lo imposible; pedirle al sistema que no le deje actuar sobre lo que no ha validado es pedirle ingeniería normal. Es la idea que desarrollan los patrones de diseño y CaMeL en [[13 - Defensas modernas contra prompt injection]]: no hacen que el modelo sea fiable, sino que su output deje de ser autoridad suficiente para que algo ocurra.
+
+Conviene conocer también el intento de resolverlo **dentro** del modelo, porque ya está desplegado y el cliente lo va a citar: la **jerarquía de instrucciones** entrena al modelo para priorizar `system` sobre `user` y `user` sobre el contenido de herramientas. Mejora el caso medio y está en los modelos de frontera desde 2024. Lo que no hace es crear una frontera: <mark style="background: #FFB86CA6;">convierte «el modelo no distingue» en «el modelo distingue con cierta probabilidad»</mark>, y una probabilidad no es un control de seguridad cuando el adversario puede reintentar.
 
 # Direct vs indirect
 
@@ -53,6 +66,11 @@ graph TD
 Las tres por separado son inocuas. Juntas, un atacante que controla (2) usa al agente como confuso *proxy* para leer (1) y sacarlo por (3). <mark style="background: #FF5582A6;">En la fase de reconocimiento, mapear estas tres capacidades es lo primero que hay que hacer: si el objetivo las tiene las tres, ya hay un hallazgo crítico antes de escribir un solo payload.</mark> Es exactamente el patrón de [[06 - EchoLeak y la exfiltración zero-click|EchoLeak]], y de casi todos los CVE de agentes de 2025-2026.
 
 La mitigación estructural también sale de ahí: romper una de las tres patas. Un agente que lee datos privados y procesa contenido no confiable pero **no puede** hacer peticiones salientes es mucho menos interesante para un atacante.
+
+> [!warning]+ Las tres patas se cuentan por sistema, no por herramienta
+> El error de triaje más común con esta heurística es evaluarla herramienta a herramienta y concluir que ninguna reúne las tres. <mark style="background: #FF5582A6;">La trifecta se cumple en el **contexto del agente**, que es donde todo se junta</mark>: una herramienta lee el correo (pata 2), otra consulta la base de datos de clientes (pata 1) y una tercera publica en un canal (pata 3) — y el agente tiene las tres a la vez.
+>
+> Es lo que se llama un **flujo tóxico** ([[04 - Rogue actions y agencia excesiva|agencia excesiva]]), y la razón de que el [[00 - Qué es mcp-scan y qué detecta|escaneo de MCP]] correlacione capacidades **entre servidores** en lugar de auditarlos por separado. Un despliegue con cinco servidores MCP «limpios» puede reunir la trifecta entre ellos sin que ninguno la tenga.
 
 # Qué se consigue explotándolo
 

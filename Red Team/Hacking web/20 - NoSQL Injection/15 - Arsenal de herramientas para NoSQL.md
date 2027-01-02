@@ -157,6 +157,8 @@ Post-explotación: mongosh / redis-cli / curl a la API
 
 <mark style="background: #FF5582A6;">El segundo paso es el que más tiempo ahorra</mark>: comprobar si el motor está directamente expuesto antes de empezar a fuzzear la aplicación. Es un `nuclei` de dos minutos que a veces cierra el test entero con un hallazgo mejor que cualquier inyección.
 
+El flujo de referencia de arriba es la versión corta; el procedimiento completo, con los criterios de decisión de cada rama y el criterio de abandono, está en [[18 - Playbook de NoSQL injection]].
+
 El tutorial a fondo de la única herramienta dedicada que queda, con su instalación por Docker y qué detecta de verdad, está en [[00 - Introducción a NoSQLMap|NoSQLMap]] (`02 - Recursos/🛠️ Tools`).
 
 > [!info]+ Fuentes

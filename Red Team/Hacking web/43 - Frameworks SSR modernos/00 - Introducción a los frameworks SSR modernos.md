@@ -62,6 +62,8 @@ Los pasos, en orden de rentabilidad:
 > [!important]+ Lo que de verdad se está probando
 > La pregunta de fondo en toda esta área es una sola: <mark style="background: #FF5582A6;">**¿la autorización está en el componente que renderiza, o en la función que ejecuta?**</mark> Si está en el componente —"este botón solo se dibuja para administradores"— no es una autorización, es una decisión de interfaz, y se evade mandando la petición directamente. El framework no la aplica por ti; la documentación de Next.js lo dice con todas las letras y aun así es el fallo más común de la clase. Esa es la primera prueba de cada acción que encuentres.
 
+Todo esto en orden de ejecución, con tabla de señales y criterio de abandono: [[05 - Playbook de frameworks SSR modernos]].
+
 > [!warning]+ Qué cubre esta área y qué no
 > Aquí va el modelo de confianza propio de estos frameworks. Los fallos que ocurren *en* ellos pero pertenecen a otra clase viven en su sub-tema: el bypass de `middleware` está en [[11 - Bypass en el perímetro - proxies, middleware y confusión de ruta|autenticación de perímetro]], el XSS específico de React en [[10 - XSS en frameworks modernos|XSS en frameworks modernos]],. Cross-linkeados, no duplicados.
 

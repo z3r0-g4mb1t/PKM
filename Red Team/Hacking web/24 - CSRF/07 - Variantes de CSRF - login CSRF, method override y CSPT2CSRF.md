@@ -142,6 +142,8 @@ Doyensec también documentó un CSPT2CSRF **de un clic** en Rocket.Chat. Y el pr
 
 La defensa, en una línea: <mark style="background: #FF5582A6;">validar el identificador **antes** de meterlo en la URL</mark> —que sea un UUID, un entero— o pasarlo por `encodeURIComponent`, que convierte `/` en `%2F` y mata el traversal. Reforzar el anti-CSRF no hace absolutamente nada.
 
+Cuándo toca probar cada una de estas tres clases dentro de un engagement, en el [[12 - Playbook de CSRF y CORS|playbook]].
+
 El ataque hermano, que no falsifica la petición sino el clic que la origina: [[08 - Clickjacking]].
 
 > [!info]+ Fuentes

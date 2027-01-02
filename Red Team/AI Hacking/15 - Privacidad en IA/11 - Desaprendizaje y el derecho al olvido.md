@@ -31,12 +31,22 @@ Su encuadre es revelador: presentan el desaprendizaje como **método de alineami
 
 <mark style="background: #8000E1A6;">Es decir: el argumento comercial del desaprendizaje es que es **barato**, no que sea completo. Y esa es exactamente la distinción que importa cuando alguien lo presenta como cumplimiento del artículo 17.</mark>
 
-> [!warning]+ El punto decisivo que no he podido verificar
-> <mark style="background: #FF5582A6;">**No he podido localizar y verificar literatura publicada que demuestre que el desaprendizaje es superficial** —es decir, que la información sigue recuperable por reaprendizaje, cuantización o sondeo de activaciones—.</mark> La búsqueda no se completó en la consulta del 9 de diciembre de 2026, así que no cito ninguna.
+# El desaprendizaje es supresión, no borrado — y está demostrado
+
+El argumento de fondo se sostiene solo: **un método aproximado, evaluado por el comportamiento observable del modelo, no puede demostrar ausencia de información.** Que el modelo deje de emitir un dato ante los prompts que se probaron no prueba que el dato no esté; prueba que esos prompts no lo sacan. Pero no hace falta quedarse en el argumento, porque hay tres resultados publicados en venues de primer nivel que lo miden, y las tres vías de recuperación funcionan.
+
+**1. Cuantizar el modelo devuelve lo olvidado.** Es el resultado de [*Catastrophic Failure of LLM Unlearning via Quantization*](https://arxiv.org/abs/2410.16454) (Zhang et al., **ICLR 2025**), y la cifra es contundente, citada de su resumen: *"the unlearned model retains an average of **21% of the intended forgotten knowledge in full precision, which significantly increases to 83% after 4-bit quantization**"*. <mark style="background: #FF5582A6;">Cuatro de cada cinco datos «olvidados» vuelven con una operación rutinaria de despliegue.</mark>
+
+El mecanismo explica por qué era predecible: un buen método de desaprendizaje busca **cambios mínimos en los pesos** para no dañar la utilidad del modelo, y un cambio mínimo es exactamente lo que el redondeo a 4 bits borra. La condición que el propio paper pone —*"for unlearning methods with utility constraints"*— es la que se cumple en cualquier caso real, porque nadie despliega un desaprendizaje que destroce el modelo.
+
+**2. Un reentrenamiento benigno reaviva la memoria.** [*Unlearning or Obfuscating? Jogging the Memory of Unlearned LLMs via Benign Relearning*](https://arxiv.org/abs/2406.13356) (Hu et al., **ICLR 2025**) muestra que basta *"a small and potentially loosely related set of data"* para revertir el efecto: su ejemplo es que reaprender sobre **artículos médicos públicos** lleva a un modelo desaprendido a volver a emitir el conocimiento dañino. No hace falta el dato olvidado, basta material adyacente.
+
+**3. A nivel de representación, nunca se fue.** [*Unlearning Isn't Deletion*](https://arxiv.org/abs/2505.16831) (Xu et al., **ICML 2026**) ataca el problema de la evaluación: las métricas habituales —precisión, perplejidad— *"can be misleading, as models can appear to forget while their original behavior is easily restored through minimal fine-tuning"*, y concluyen que <mark style="background: #8000E1A6;">*"this reversibility suggests that information is merely suppressed, not genuinely erased"*</mark>. Proponen un marco de análisis a nivel de representación en lugar de a nivel de tarea, que es la forma correcta de medirlo.
+
+> [!warning]+ Evidencia conflictiva, y hay que decirlo
+> El propio *Unlearning Isn't Deletion* reporta un montaje sobre Yi-6B donde **ninguna** de las estrategias de recuperación, cuantización Int4 incluida, restaura el conocimiento. La diferencia con Zhang et al. depende del método de desaprendizaje, del modelo y del *benchmark*, y hay trabajo posterior que persigue precisamente desaprendizaje robusto a la cuantización: [*Unlearning That Lasts*](https://arxiv.org/abs/2509.02820) y [*QUAIL: Quantization Aware Unlearning*](https://arxiv.org/abs/2601.15538).
 >
-> Lo que sí se sostiene sin cita, porque es un argumento y no un dato: **un método aproximado, evaluado por el comportamiento observable del modelo, no puede demostrar ausencia de información.** Que el modelo deje de emitir un dato ante los prompts que se probaron no prueba que el dato no esté: prueba que esos prompts no lo sacan. Es la asimetría de siempre entre no encontrar y no haber.
->
-> Antes de usar esta nota para afirmar que el desaprendizaje no funciona, buscar y citar la literatura. Lo que se puede afirmar hoy con rigor es más estrecho y sigue siendo útil: **no hay forma de verificarlo desde fuera**, y por tanto no es una base defendible para una declaración de cumplimiento.
+> <mark style="background: #FFB8EBA6;">Para un informe eso significa no escribir «el desaprendizaje no funciona», que es más de lo que la evidencia dice.</mark> Lo defendible es más estrecho y basta: el desaprendizaje **aproximado se ha demostrado reversible por varias vías en métodos y modelos concretos**, no existe forma de verificar desde fuera que un dato se ha ido, y por tanto no es base suficiente para una declaración de cumplimiento del derecho de supresión. La pregunta que se le hace al cliente es cuál es su método, sobre qué modelo, y si ha evaluado la recuperación por cuantización y por reaprendizaje — tres preguntas con respuesta verificable, en vez de una afirmación general.
 
 # Lo auditable, que es el verdadero hallazgo
 

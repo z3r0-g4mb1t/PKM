@@ -98,6 +98,8 @@ En un engagement con DoS fuera de alcance —lo normal, y obligatorio en un hosp
 
 # Qué reportar
 
+El procedimiento completo contra WPA3 —con estas cifras integradas como criterio de abandono— está en [[14 - Playbook de ataque a WPA3]].
+
 Si WPA3-SAE aguanta, el informe debe decirlo como lo que es: **el control funcionó**. Y aun así quedan preguntas de configuración que sí producen hallazgos:
 
 | Comprobación | Hallazgo si falla |

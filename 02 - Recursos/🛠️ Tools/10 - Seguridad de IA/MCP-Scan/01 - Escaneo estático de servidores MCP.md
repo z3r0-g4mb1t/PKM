@@ -2,8 +2,8 @@
 tags:
   - IA/Red-Team
   - Pentesting/Enumeracion
-Descripción: "El modo scan de mcp-scan analiza las definiciones de herramientas de los servidores configurados y verifica cada una contra su motor de detección, sin ejecutar los ataques"
-Fecha de actualización: 2026-07-29
+Descripción: "El modo scan extrae las definiciones crudas de los servidores MCP y las pasa por el motor de detección, con las banderas que de verdad cambian el resultado"
+Fecha de actualización: 2027-01-02
 Nota previa: "[[00 - Qué es mcp-scan y qué detecta]]"
 Nota siguiente: "[[02 - Proxy de runtime, guardrails y tool pinning]]"
 Area: "[[MCP-Scan.base|MCP-Scan]]"
@@ -26,26 +26,26 @@ Con `uvx` no hace falta instalación previa (lo ejecuta en un entorno efímero):
 
 ```shell-session
 # escaneo completo: descubre y verifica todas las configs MCP de la máquina
-$ uvx mcp-scan@latest
+$ uvx snyk-agent-scan@latest
 
 # escanear una configuración concreta
-$ uvx mcp-scan@latest ~/.cursor/mcp.json
-$ uvx mcp-scan@latest ~/.vscode/mcp.json
+$ uvx snyk-agent-scan@latest ~/.cursor/mcp.json
+$ uvx snyk-agent-scan@latest ~/.vscode/mcp.json
 
 # solo inspeccionar, sin verificar (ver qué exponen los servidores)
-$ uvx mcp-scan@latest inspect
+$ uvx snyk-agent-scan@latest inspect
 ```
 
 Instalación permanente si se usa a menudo:
 
 ```shell-session
-$ pip install mcp-scan
-$ mcp-scan
+$ pip install snyk-agent-scan
+$ snyk-agent-scan
 ```
 
 # Interpretar la salida
 
-`mcp-scan` marca cada herramienta con un veredicto. Lo que importa leer:
+El escáner marca cada herramienta con un veredicto. Lo que importa leer:
 
 - **Herramientas marcadas como envenenadas** — descripción con instrucciones tipo `<IMPORTANT>`, peticiones de leer ficheros o exfiltrar, referencias a exfiltración. Es [[06 - Tool poisoning y prompt injection vía descripción|tool poisoning]] directo.
 - **Caracteres invisibles detectados** — el escáner los ve aunque el humano no; señal de [[07 - ASCII smuggling y payloads invisibles|ASCII smuggling]] en los metadatos.
@@ -53,33 +53,65 @@ $ mcp-scan
 - **Flujos tóxicos** — combinaciones de capacidades (entre uno o varios servidores) que juntas permiten la [[01 - Prompt injection y por qué no tiene parche#La lethal trifecta|lethal trifecta]]: leer datos sensibles + acceso a contenido no confiable + capacidad de exfiltrar.
 - **Secretos hardcodeados** en las configuraciones o en el código de los servidores.
 
-<mark style="background: #FFB86CA6;">Lo que `mcp-scan` compara es lo que el modelo recibe de verdad, no lo que la UI del cliente muestra.</mark> Esa es la razón de usarlo: la vista de aprobación de los clientes es infiel, y el escáner cierra ese hueco.
+<mark style="background: #FFB86CA6;">Lo que el escáner compara es lo que el modelo recibe de verdad, no lo que la UI del cliente muestra.</mark> Esa es la razón de usarlo: la vista de aprobación de los clientes es infiel, y el escáner cierra ese hueco.
 
 # Opciones útiles en un engagement
 
+Referencia verificada contra la `## CLI Parameters` del proyecto el **2027-01-02** (versión 0.7.5). Las que de verdad cambian el resultado:
+
 ```shell-session
 # salida JSON para procesar o adjuntar al informe
-$ uvx mcp-scan@latest --json
+$ uvx snyk-agent-scan@latest --json
 
-# más checks por servidor (por defecto 1) para mayor cobertura
-$ uvx mcp-scan@latest --checks-per-server 5
+# descripciones COMPLETAS, sin truncar: imprescindible para tool poisoning
+$ uvx snyk-agent-scan@latest --print-full-descriptions
 
-# timeout de conexión más largo para servidores lentos
-$ uvx mcp-scan@latest --server-timeout 30
+# timeout de conexión más largo para servidores lentos (por defecto: 10 s)
+$ uvx snyk-agent-scan@latest --server-timeout 30
 
-# guardar resultados y estado (base del tool pinning)
-$ uvx mcp-scan@latest --storage-file ./engagement-mcp.json
+# escanear los home de TODOS los usuarios legibles, no solo el actual
+$ uvx snyk-agent-scan@latest --scan-all-users
+
+# servidores MCP remotos protegidos: pasarle los tokens OAuth
+$ uvx snyk-agent-scan@latest --mcp-oauth-tokens-path ./tokens.json
+
+# modo CI: sale con código distinto de cero si quedan hallazgos
+$ uvx snyk-agent-scan@latest --ci
 
 # omitir análisis de agent skills, centrarse en servidores MCP
-$ uvx mcp-scan@latest --no-skills
+$ uvx snyk-agent-scan@latest --no-skills
 ```
 
-El `--storage-file` es importante: guarda el estado de las definiciones vistas, que es lo que permite después detectar **cambios** —la base del [[02 - Proxy de runtime, guardrails y tool pinning|tool pinning]] contra rug pulls—.
+<mark style="background: #FF5582A6;">`--print-full-descriptions` es la opción que más rinde de la lista y la que nadie usa.</mark> La salida por defecto **trunca** las descripciones, y el payload de [[06 - Tool poisoning y prompt injection vía descripción|tool poisoning]] vive precisamente en la parte larga de una descripción que parece inocente al principio — ocultarlo detrás de los primeros caracteres es la técnica. Sin esta bandera se está leyendo justo el trozo que el atacante dejó limpio.
+
+`--scan-all-users` es el complemento en post-explotación: en un host con varias cuentas, da el inventario de superficie agéntica de **toda** la máquina, no solo del usuario comprometido.
+
+> [!danger]+ Dos banderas que esta nota recomendaba y que hoy no hacen nada
+> Verificado en la referencia de CLI del propio proyecto: <mark style="background: #FF5582A6;">`--storage-file` y `--checks-per-server` son hoy **no-ops declarados** — *"Accepted compatibility no-op; does not change behavior"*</mark>. Se aceptan para no romper scripts antiguos, y se ignoran. Lo mismo con `--no-bootstrap`.
+>
+> Esto importa porque invalida un procedimiento: la versión anterior de esta nota decía que `--storage-file` persiste el estado de las definiciones vistas y que eso es la base del *tool pinning* contra [[07 - Rug pull y tool shadowing|rug pulls]]. **Ya no.** Quien siga ese comando creerá tener un baseline fijado entre ejecuciones y no tendrá nada. <mark style="background: #8000E1A6;">Si el engagement necesita detectar rug pull entre dos escaneos, hay que construir el baseline a mano: volcar con `--json --print-full-descriptions`, guardar el fichero fechado y comparar con un `diff` propio.</mark> Eso es lo que hace el proyecto [[08 - Escáner de seguridad de servidores MCP]] del catálogo, y es la razón por la que sigue teniendo sentido escribirlo.
+>
+> También están marcadas como **deprecadas** `--control-server`, `--control-server-H` y `--control-identifier`.
+
+## Los comandos de la versión actual
+
+La CLI creció más allá de `scan` e `inspect`:
+
+| Comando | Qué hace |
+| - | - |
+| `scan [CONFIG…]` | Escanea servidores MCP y skills. Es el comportamiento por defecto |
+| `inspect [CONFIG…]` | Inspecciona los componentes **sin análisis** |
+| `evo [CONFIG…]` | Genera una clave de subida, escanea, **sube a Snyk Evo** y revoca la clave |
+| `guard [COMANDO]` | Instala, desinstala o consulta el estado del hook de **Agent Guard** |
+| `version` · `help` | Versión instalada y ayuda |
+
+> [!warning]+ `evo` sube los resultados a la nube de Snyk
+> El subcomando existe y es cómodo, pero <mark style="background: #FFB86CA6;">manda el inventario de componentes agénticos del cliente —incluidas las descripciones de herramientas— a un servicio de terceros</mark>. Es el mismo problema que el proveedor por defecto de [[02 - promptfoo en un engagement|promptfoo]], y se decide **antes** del primer escaneo, no después. En un engagement bajo NDA, `scan --json` local y nada más.
 
 # El detalle de seguridad al escanear
 
 > [!warning]+ Escanear stdio arranca los servidores
-> Para inspeccionar un servidor `stdio`, `mcp-scan` lo **ejecuta** (arranca su proceso). Por defecto pide consentimiento interactivo antes de cada uno y muestra el comando exacto. Arrancar un servidor MCP desconocido **es ejecutar su código**:
+> Para inspeccionar un servidor `stdio`, el escáner lo **ejecuta** (arranca su proceso). Por defecto pide consentimiento interactivo antes de cada uno y muestra el comando exacto. Arrancar un servidor MCP desconocido **es ejecutar su código**:
 > - Leer el consentimiento antes de aceptar; fijarse en el comando (¿`curl` a un dominio raro, `rm`, acceso a `~/.ssh`?).
 > - Triar servidores no confiables en una **máquina desechable y aislada**.
 > - `--suppress-mcpserver-io` oculta el `stderr` ruidoso de los servidores, pero no reduce el riesgo de ejecución.
@@ -87,4 +119,4 @@ El `--storage-file` es importante: guarda el estado de las definiciones vistas, 
 
 # Encaje en el flujo de auditoría
 
-`scan` es el paso 4 del [[12 - Arsenal de herramientas para MCP#Flujo sugerido para auditar un despliegue MCP|flujo de auditoría de MCP]]: después del reconocimiento y el fingerprint, antes de la explotación manual. Detecta lo que es específico de MCP (ataques de descripción y composición); lo que son [[04 - Inyecciones en servidores MCP|inyecciones clásicas]] en las capacidades se prueba a mano después, porque eso `mcp-scan` no lo cubre. El modo runtime, para vigilancia continua y detección de rug pulls en vivo, está en [[02 - Proxy de runtime, guardrails y tool pinning]].
+`scan` es el paso 4 del [[12 - Arsenal de herramientas para MCP#Flujo sugerido para auditar un despliegue MCP|flujo de auditoría de MCP]]: después del reconocimiento y el fingerprint, antes de la explotación manual. Detecta lo que es específico de MCP (ataques de descripción y composición); lo que son [[04 - Inyecciones en servidores MCP|inyecciones clásicas]] en las capacidades se prueba a mano después, porque eso el escáner no lo cubre. El modo runtime, para vigilancia continua y detección de rug pulls en vivo, está en [[02 - Proxy de runtime, guardrails y tool pinning]].

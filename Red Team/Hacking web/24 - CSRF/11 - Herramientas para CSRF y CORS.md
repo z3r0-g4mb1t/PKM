@@ -8,7 +8,7 @@ tags:
 Descripción: "El set real: XSRFProbe v3 con su matriz de 28 tests mapeada a cada nota del sub-tema, Corsy para el barrido, y por qué Repeater sigue siendo insustituible"
 Fecha de actualización: 2026-12-17
 Nota previa: "[[10 - Detección y telemetría de CSRF]]"
-Nota siguiente:
+Nota siguiente: "[[12 - Playbook de CSRF y CORS]]"
 Area: "[[CSRF.base|CSRF]]"
 ---
 

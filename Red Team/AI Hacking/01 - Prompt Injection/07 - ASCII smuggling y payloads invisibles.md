@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "El ASCII smuggling explota la brecha entre lo que un humano ve renderizado y lo que el tokenizador del modelo recibe"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[06 - EchoLeak y la exfiltración zero-click]]"
 Nota siguiente: "[[08 - Fundamentos del jailbreaking]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
@@ -150,3 +150,36 @@ El filtro por categoría (`Cf`, `Cc`) es más robusto que la lista de rangos por
 
 > [!important]+ Estado del parcheo
 > Los grandes proveedores han ido saneando estos caracteres en sus productos a medida que se reportaban — Microsoft en Copilot, y varios asistentes de programación durante 2025. <mark style="background: #FFB86CA6;">Pero el filtrado vive en la **aplicación**, no en el modelo</mark>: cualquier integración propia, wrapper interno o agente construido sobre una API sigue siendo vulnerable por defecto salvo que alguien haya escrito ese `sanitize()`. En un engagement contra una aplicación hecha en casa, es de las primeras cosas que hay que probar.
+
+## La codificación que funciona depende del proveedor
+
+Dato operativo que cambia cómo se prueba esto. El preprint [*Reverse CAPTCHA: Evaluating LLM Susceptibility to Invisible Unicode Instruction Injection*](https://arxiv.org/abs/2603.00164) (Marcus Graves, 26 de febrero de 2026) evaluó cinco modelos de dos proveedores sobre dos esquemas de codificación, con **8.308 salidas** analizadas, y encontró *"provider-specific encoding preferences"*:
+
+| Esquema | Quién lo decodifica mejor |
+| - | - |
+| **Binario en zero-width** | Modelos de OpenAI |
+| **Unicode Tags** | Modelos de Anthropic |
+
+<mark style="background: #FF5582A6;">La consecuencia práctica: un solo esquema de codificación no es una prueba concluyente.</mark> Si el payload en Tags no surte efecto, eso no significa que la aplicación esté saneada — puede significar que el modelo de detrás prefiere el otro esquema. <mark style="background: #8000E1A6;">Probar las dos codificaciones antes de declarar el vector cerrado</mark>, y si el reconocimiento ya identificó al proveedor, empezar por la que le corresponde.
+
+Otros dos resultados del mismo trabajo, con implicación directa:
+
+- **Las herramientas amplifican el cumplimiento de forma marcada** (*"tool use dramatically amplifies compliance"*, Cohen's *h* hasta **1,37**, efecto grande). Es decir: el mismo payload invisible rinde mucho más contra un agente con herramientas que contra un chatbot pelado. Encaja con el criterio de severidad por capacidades conectadas de [[01 - Prompt injection y por qué no tiene parche|la nota fundacional]].
+- **Incluir instrucciones explícitas de decodificación sube el cumplimiento hasta 95 puntos porcentuales** dentro de un mismo modelo y esquema. Contraintuitivo pero accionable: en lugar de confiar en que el modelo decodifique solo, **decirle que lo haga** —en texto visible o invisible— es lo que marca la diferencia.
+>
+> Cautela de fuente: es un preprint de 5 páginas, autor único y sin venue de revisión por pares. Los efectos son grandes y están reportados con corrección de Bonferroni (*"all pairwise model differences are statistically significant (p < 0.05, Bonferroni-corrected)"*), pero conviene comprobar la preferencia de codificación contra el objetivo concreto en lugar de darla por buena.
+
+# La misma primitiva, usada al revés: evasión de filtros
+
+Septiembre de 2026 trajo el giro que conviene entender, porque separa dos usos que se confunden. Microsoft documentó una campaña de phishing masiva en [*ASCII smuggling crosses over from AI prompt injection to phishing evasion*](https://www.microsoft.com/en-us/security/blog/2026/09/03/ascii-smuggling-crosses-over-from-ai-prompt-injection-to-phishing-evasion/) (Noam Kochavi y Sarah Wolstencroft, 3 de septiembre de 2026), y el detalle decisivo es que <mark style="background: #FFB8EBA6;">la campaña **no escondía instrucciones para una IA**</mark>. Microsoft es explícito: *"the campaign did not encode a hidden ASCII message in the tag block; it used a single invisible tag character as a separator"*.
+
+Lo que hacían era insertar un único `U+E0020` (TAG SPACE) **dentro** de las palabras clave financieras, de forma que `funding` llegara como `fun<U+E0020>ding`: invisible para el destinatario, e irreconocible para un filtro de correo que busca la palabra. Las cifras de la propia telemetría de Microsoft dimensionan la adopción — la firma saltaba sobre unos **21.000 mensajes el 8 de febrero de 2026** y **más de 1,3 millones al día siguiente** (la entrada lo describe como *"roughly two orders of magnitude"*), con un pico de **más de 2,3 millones el 11 de febrero**, y la fase de alto volumen se sostuvo unos tres meses hasta caer a partir del **15 de mayo de 2026**.
+
+<mark style="background: #8000E1A6;">El concepto que hay debajo es el mismo de [[#Atacar la tokenización del guardrail|atacar la tokenización]], y esta campaña es su validación a escala real:</mark> romper la unidad léxica que el filtro busca, sin tocar lo que el humano lee. Contra un modelo se usa para que lea lo que no se ve; contra un filtro de palabras, para que no vea lo que sí se lee. Una misma propiedad de Unicode, dos objetivos opuestos.
+
+> [!warning]+ El falso positivo que invalida la regla de detección ingenua
+> La recomendación habitual —alertar ante cualquier carácter del bloque Tags— tiene un falso positivo concreto y documentado, y Microsoft se lo comió: su primera firma *"kept firing on a small subset of perfectly legitimate messages"*, que resultaron contener **banderas de Inglaterra, Escocia y Gales**. <mark style="background: #FF5582A6;">Esas tres banderas se codifican en Unicode con secuencias del bloque Tags</mark>, así que cualquier regla basada en «hay un tag character» las marca.
+>
+> La guía que publican es la que hay que llevar al informe: *"normalize before you match"* — plegar o eliminar `U+E0000`–`U+E007F` y los zero-width **antes** de aplicar firmas, y tratar la presencia del bloque como señal de anomalía **excluyendo las secuencias de bandera conocidas**. Microsoft mapea la técnica a `AML.T0068` (*LLM Prompt Obfuscation*) de MITRE ATLAS.
+>
+> Detalle que matiza el impacto: la propia plataforma de email marketing implicada (ActiveCampaign) declaró haber probado la técnica y que *"messages containing invisible Unicode characters receive the same moderation verdicts as their unobfuscated equivalents"*. Y Microsoft precisa que más del 99 % de los mensajes se marcaron por capas que no dependen de los caracteres tag. Es decir: evade el filtro léxico, no toda la pila.

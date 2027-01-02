@@ -11,7 +11,7 @@ Area: "[[Evil Twin.base|Evil Twin]]"
 
 Un **portal hostil** es un AP que no da salida a Internet y cuyo único propósito es que el cliente, al intentar navegar, **acabe autenticándose contra el atacante o descargando algo**. <mark style="background: #ADCCFFA6;">Se diferencia del portal cautivo en que no pide nada al usuario</mark>: no hay formulario, no hay contraseña que teclear, no hay ingeniería social. El sistema operativo hace el trabajo.
 
-Es el ataque menos documentado del repertorio y el más efectivo contra Windows corporativo.
+Es el ataque menos documentado del repertorio y el más efectivo contra Windows corporativo. Dónde encaja en el orden de ejecución lo decide [[12 - Playbook del evil twin]].
 
 # Por qué funciona sin interacción
 

@@ -6,7 +6,7 @@ tags:
 Descripción: "El set específico de Java y .NET: generadores de cadenas, decompiladores, recuperación de machineKey y servidores JNDI maliciosos, con su estado de mantenimiento en 2026"
 Fecha de actualización: 2026-12-03
 Nota previa: "[[16 - Detección y evasión en deserialización de lenguajes compilados]]"
-Nota siguiente: ""
+Nota siguiente: "[[18 - Playbook de deserialización avanzada]]"
 Area: "[[Deserialización avanzada.base|Deserialización avanzada]]"
 ---
 

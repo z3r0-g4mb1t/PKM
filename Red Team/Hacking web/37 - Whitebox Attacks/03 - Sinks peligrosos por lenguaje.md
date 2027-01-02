@@ -50,6 +50,8 @@ Servidor: `echo`/`print` de entrada en HTML, `|safe`/`{% autoescape false %}` (J
 
 # Cómo usar este catálogo
 
+El orden en que se consulta —qué se mira **antes** de grepear el primer `sink`— está en [[09 - Playbook del whitebox attacks]].
+
 <mark style="background: #8000E1A6;">Elige la clase que persigues, grepea el sink de la columna del lenguaje objetivo, y a cada hit aplícale el [[01 - Taint tracking manual - de la source al sink|checklist de taint]]</mark>. Convertido en reglas Semgrep, este catálogo **es** tu [[08 - Arsenal del whitebox attacks|motor de variant analysis]].
 
 > [!warning]+ El sink no basta: desactiva funciones y configuración

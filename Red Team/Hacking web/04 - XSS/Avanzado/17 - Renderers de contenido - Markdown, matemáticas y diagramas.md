@@ -6,7 +6,7 @@ tags:
 Descripción: "Markdown, LaTeX y diagramas son DSLs que la app invita a ejecutar: cómo se saltan sus validadores de URL y por qué casi todos validan antes de normalizar"
 Fecha de actualización: 2026-12-29
 Nota previa: "[[16 - Sanitizadores de HTML y la Sanitizer API]]"
-Nota siguiente: ""
+Nota siguiente: "[[18 - Playbook de XSS avanzado]]"
 Area: "[[XSS Avanzado.base|XSS Avanzado]]"
 ---
 

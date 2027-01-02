@@ -6,7 +6,7 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "Un asistente con las sesiones autenticadas del usuario y sin frontera entre su petición y el contenido de la web: por qué SOP y CORS dejan de aplicar"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2027-01-02
 Nota previa: 
 Nota siguiente: "[[01 - Inyección indirecta desde la página]]"
 Area: "[[Navegadores agénticos.base|Navegadores agénticos]]"
@@ -64,6 +64,36 @@ Y el inventario de **capacidad**, que es lo que convierte el acceso en impacto:
 - A veces, **ejecutar JavaScript** en la página.
 
 <mark style="background: #FF5582A6;">La unión de "leer cualquier sesión autenticada" con "enviar formularios" ya es suficiente para toma de cuenta, y es la capacidad base de todos estos productos.</mark>
+
+# El control de navegación: la allowlist que el agente sí respeta, y cómo se rodea
+
+Casi todo lo anterior trata el navegador agéntico como producto cerrado (Comet, Atlas). Pero una parte grande de los agentes que navegan en producción no son navegadores comerciales sino **aplicaciones construidas sobre una librería**, y ahí la superficie es distinta y mucho más auditable.
+
+La referencia es [`browser-use`](https://github.com/browser-use/browser-use) —*"stealth browser infrastructure for AI agents"*, con casi 125.000 estrellas a 2027-01-02—, y su control de seguridad central es una pareja de listas: `allowed_domains` y `prohibited_domains`. <mark style="background: #ADCCFFA6;">Es el límite que decide a dónde puede llegar el agente por mucho que una inyección le diga otra cosa</mark>, así que es el control que hay que atacar, y normalmente el único que hay.
+
+> [!danger]+ `CVE-2026-160849` — el comodín que cruza el punto
+> Publicado el **28-dic-2026** (VulnCheck, CVSS 4.3 v3.1), y es un caso de manual que conviene entender porque se repite en cualquier allowlist escrita con `fnmatch`: *"browser-use through 1.0.12 contains an allowlist bypass vulnerability in the wildcard host matching of `allowed_domains` and `prohibited_domains`, where **fnmatch-based patterns let `*` cross domain-label boundaries**"*.
+>
+> El mecanismo, en una línea: `fnmatch` trata el nombre de host como una cadena cualquiera, así que `*` se come también los puntos. Una regla pensada como «cualquier subdominio de `good.com`» acepta además un dominio **del atacante** que simplemente contenga ese texto a la izquierda. El ejemplo del propio registro es el que hay que probar:
+>
+> ```text
+> Regla:     *.good.com     (intención: subdominios de good.com)
+> Coincide:  good.com.evil.com   ← dominio controlado por el atacante
+> ```
+>
+> <mark style="background: #FF5582A6;">Y el registro nombra explícitamente el vector de entrada: *"attackers who steer agent navigation via **prompt injection, links, or redirects**"*.</mark> Es decir, la cadena completa es la de [[01 - Inyección indirecta desde la página|la inyección indirecta]] más este bypass: la inyección dice a dónde ir, y el control que debería pararlo deja pasar el destino.
+>
+> En un engagement se comprueba en dos minutos y sin explotar nada: pedir la configuración de dominios permitidos y mirar **cómo se comparan** los patrones. Si hay un `*` y el emparejamiento no es por etiquetas de dominio, el bypass existe, con CVE o sin él, porque el fallo está en el método de comparación y no en una versión concreta.
+
+## Cuando el agente de navegador es además un servidor MCP
+
+La combinación es cada vez más común —el navegador se expone como herramienta MCP para que lo use otro agente— y suma las dos superficies. El caso documentado es [`CVE-2026-55557`](https://www.cve.org/CVERecord?id=CVE-2026-55557) sobre `browse-mcp` (25-ago-2026, **CVSS 8.6 v4.0**), un servidor MCP de navegador headless basado en Playwright.
+
+El fallo: `browser_download` escribe el cuerpo de la respuesta en `join(save_dir, filename)` **sin validar el `save_dir` que elige quien llama**, y `browser_save_state` / `browser_load_state` aceptan una ruta igualmente controlada. Lo que eso concede está descrito en el propio registro, y es la escalada completa: *"a malicious MCP client, **or an autonomous agent steered by indirect prompt injection on a visited page**, can choose an arbitrary `save_dir` or state path and a URL whose response body becomes attacker-controlled file contents, allowing writes to any path the process can reach"*.
+
+<mark style="background: #8000E1A6;">Ruta arbitraria más contenido arbitrario es escritura de ficheros completa, y de ahí a ejecución hay un paso conocido</mark>: sobrescribir un fichero de configuración del propio agente ([[01 - Ficheros de configuración y de reglas como vector|el vector de reglas]]), un `.bashrc`, una unidad de systemd o una tarea programada. Es la misma figura que [[11 - Escape de sandbox en agentes que ejecutan código|el escape de sandbox]], llegando por la herramienta de descarga en vez de por el intérprete.
+
+Las dos preguntas que esto deja para el inventario de superficie: **dónde escribe** el agente de navegador (descargas, estado de sesión, capturas) y **quién elige esa ruta** — si el parámetro viaja en la llamada a la herramienta, lo elige quien controle el contenido de la página.
 
 # Reconocimiento
 

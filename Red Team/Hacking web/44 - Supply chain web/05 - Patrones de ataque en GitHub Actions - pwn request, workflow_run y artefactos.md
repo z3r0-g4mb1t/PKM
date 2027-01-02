@@ -205,6 +205,8 @@ Para hacerlo a escala, los autores publicaron **`snyk/github-actions-scanner`**:
 > [!danger]+ Esto se prueba sobre tu copia, nunca sobre la suya
 > Abrir el PR malicioso contra el repositorio real **ejecuta código en los runners de la organización** y, si funciona, deja un commit o un merge hecho por un bot. Eso es intrusión, no evidencia. El flujo defendible: auditar el YAML público, replicar el workflow en una copia propia, demostrar la cadena ahí, y reportar el fichero y la línea exacta del objetivo. Ver [[01 - Reglas, legalidad y conducta|alcance]] y el aviso equivalente de [[02 - Inyección en workflows de CI-CD]].
 
+Dónde encajan estos cuatro patrones dentro del recorrido completo, con sus señales y su criterio de abandono: [[09 - Playbook de supply chain web]].
+
 # Endurecimiento
 
 1. **No hacer checkout de refs del head** en jobs disparados por `pull_request_target` o `workflow_run`. Si es inevitable, poner una guarda `if:` de las de la tabla.

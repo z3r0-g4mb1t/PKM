@@ -49,6 +49,8 @@ $ curl -s portquiz.net:8888 -o /dev/null -w '8888 OK\n'
 
 # La jerarquía de canales de salida
 
+Dónde encaja esta prueba en la secuencia del engagement: [[12 - Playbook de la evasión de perímetro]].
+
 No todos los puertos abiertos valen lo mismo. El orden de preferencia real:
 
 | Canal | Por qué | Coste de detección |

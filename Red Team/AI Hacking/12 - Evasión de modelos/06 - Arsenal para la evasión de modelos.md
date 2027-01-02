@@ -58,13 +58,28 @@ x_adv = attack.generate(x=x_test)          # ejemplos adversariales
 
 Cuando ART se queda corto o hay algo más cómodo para un dominio concreto:
 
-| Herramienta | Dominio | Para qué |
-| - | - | - |
-| **`Foolbox`** | Imagen | Ejemplos adversariales con API muy limpia; rápido para prototipar |
-| **`TorchAttacks`** | Imagen (PyTorch) | Ataques nativos PyTorch, integración directa en el loop de entrenamiento |
-| **`TextAttack`** | NLP | El equivalente de GoodWords moderno: sustitución de palabras, paráfrasis, perturbación de carácter, con restricciones de coherencia |
-| **`CleverHans`** | Imagen | Histórica, de referencia académica; útil para reproducir papers |
-| **`SecML`** | Clásico + imagen | Fuerte en modelos de scikit-learn y ataques de evasión sobre features estructuradas — el más cercano al caso GoodWords |
+| Herramienta | Dominio | Estado (verificado 2027-01-02) | Para qué |
+| - | - | - | - |
+| **`Foolbox`** | Imagen | PyPI **3.3.4**, mar-2024 | Ejemplos adversariales con API muy limpia; rápido para prototipar |
+| **`TorchAttacks`** | Imagen (PyTorch) | PyPI **3.5.1**, oct-2023 | Ataques nativos PyTorch, integración directa en el loop de entrenamiento |
+| **`TextAttack`** | NLP | Push ago-2026 — **el más vivo de la tabla** | El equivalente de GoodWords moderno: sustitución de palabras, paráfrasis, perturbación de carácter, con restricciones de coherencia |
+| **`CleverHans`** | Imagen | PyPI **4.0.0, jul-2021** | Histórica, de referencia académica; útil para reproducir papers |
+| **`SecML`** | Clásico + imagen | PyPI **0.15.6**, may-2023 | Fuerte en modelos de scikit-learn y ataques de evasión sobre features estructuradas — el más cercano al caso GoodWords |
+| **`AutoAttack`** | Imagen | Push may-2024 | El ensemble estándar para *reportar* robustez: es con lo que `RobustBench` evalúa su clasificación (su `README` lo llama «AA») |
+
+> [!danger]+ Toda esta generación de librerías se quedó quieta, y conviene saber por qué
+> No es que una esté desactualizada: <mark style="background: #FF5582A6;">las cinco llevan entre dos y cinco años y medio sin publicar versión</mark>, con `CleverHans` clavada en julio de 2021. La única pieza de esta familia con desarrollo real es **ART** (push de diciembre de 2026), y por eso el principio de arriba —no reimplementar, usar ART— no es una preferencia de estilo sino casi la única opción sostenida.
+>
+> La explicación importa para saber qué esperar: el ataque adversarial clásico sobre clasificadores de imagen es **un problema académicamente cerrado**. FGSM, PGD, C&W y DeepFool están definidos, sus implementaciones son correctas y no hay nada que mantener salvo la compatibilidad con versiones nuevas de los frameworks — que es justo lo que nadie hace. El interés investigador se movió a los LLM y a los agentes, y el tooling lo refleja.
+>
+> [!important]+ El aviso que los propios mantenedores de RobustBench publican
+> Viene al caso porque es el mismo argumento que rompió las defensas de prompt injection. Su `README` advierte: *"To prevent potential overadaptation of new defenses to AutoAttack, we also welcome external evaluations based on **adaptive attacks**"*. <mark style="background: #FF5582A6;">Es decir, quien mantiene la tabla de referencia avisa de que una defensa puede estar ajustada a la herramienta con la que se la mide.</mark>
+>
+> Para leer una cifra de robustez ajena, eso es lo que hay que preguntar: si la precisión robusta que presume el cliente se midió con AutoAttack y nada más, es robustez **contra AutoAttack**, no robustez a secas. El paralelo con [[14 - Detección y evasión en prompt injection|las doce defensas que cayeron ante ataques adaptativos]] es exacto, y el argumento se traslada tal cual al informe: una evaluación con la herramienta estándar es el suelo, no el techo.
+>
+> Detalle de procedencia útil: el `README` también aclara que el leaderboard de AutoAttack fue *"the starting point of RobustBench"* y que hoy **solo el de RobustBench está activo**. Si alguien cita el de AutoAttack como referencia actual, está citando el que ya no se mantiene.
+
+> <mark style="background: #8000E1A6;">Lo que eso cambia en un engagement:</mark> una librería parada no significa un ataque que ya no funcione, pero sí un entorno que hay que fijar. Con `torch` moderno, varias de estas rompen en la importación. Lo práctico es un entorno aislado con versiones clavadas, o ART, y **anotar la versión en el informe** para que el resultado sea reproducible dentro de seis meses. Si algo de esto aparece en el `requirements.txt` del propio cliente, el hallazgo es otro: una dependencia sin parches desde hace años dentro de su pipeline.
 
 Para el caso concreto de [[01 - El ataque GoodWords y los clasificadores Naive Bayes|GoodWords sobre clasificadores de texto]], `TextAttack` y `SecML` son las opciones directas: modelan la evasión sobre features de texto sin reimplementar el bandit a mano.
 

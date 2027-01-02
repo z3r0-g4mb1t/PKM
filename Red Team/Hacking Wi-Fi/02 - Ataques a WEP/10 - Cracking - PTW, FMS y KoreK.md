@@ -146,4 +146,4 @@ La clave se introduce en el gestor de red en hexadecimal y sin separadores: `334
 
 <mark style="background: #FFB86CA6;">El cuello de botella nunca es el cracking: es la recolección</mark>. Por eso todo el módulo gira alrededor de generar IVs rápido, y por eso una clave WEP de 104 bits no es más segura que una de 40 — sólo necesita el doble de IVs, que se consiguen en el doble de nada.
 
-Qué rastro deja todo esto es [[11 - Detección y evasión de ataques WEP]].
+Qué rastro deja todo esto es [[11 - Detección y evasión de ataques WEP]], y la señal que dice cuándo toca `-K`, [[13 - Playbook del ataque a WEP]].

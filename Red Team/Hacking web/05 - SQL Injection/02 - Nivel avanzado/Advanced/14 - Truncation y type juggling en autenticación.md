@@ -6,7 +6,7 @@ tags:
 Descripción: "Bypass de autenticación sin inyectar sintaxis: truncado silencioso de columnas, coerción de tipos del motor y comparación laxa de contraseñas"
 Fecha de actualización: 2026-12-10
 Nota previa: "[[13 - Dialectos menos comunes - SQLite y Oracle]]"
-Nota siguiente:
+Nota siguiente: "[[15 - Playbook de SQL Injection avanzada]]"
 Area: "[[SQLi Avanzado.base|SQLi Avanzado]]"
 ---
 No toda vulnerabilidad en la frontera aplicación-base de datos es una SQL injection. Hay una familia de bypass que **no inyecta sintaxis** —no hay comilla que romper— sino que abusa de cómo el motor **trunca cadenas y coacciona tipos**. Son sutiles, sobreviven a la parametrización (porque no son inyección) y aparecen en registros y logins. Cierran el módulo porque comparten el objetivo de la [[02 - Subvertir la lógica de consulta|subversión de lógica]] por otra vía.

@@ -169,6 +169,8 @@ Cuando `script-src` es inexpugnable pero otras directivas no, el objetivo cambia
 > [!important]+ Reportar un bypass de CSP solo
 > Un bypass de CSP sin una inyección que explotarlo **no es una vulnerabilidad**: es una debilidad de configuración, y la mayoría de programas lo cierran como *informational*. Al contrario, si tienes un XSS y además has saltado la CSP, dilo explícitamente en el informe: <mark style="background: #8000E1A6;">has derrotado el control compensatorio en el que el equipo confiaba, y eso sube la severidad</mark>.
 
+El orden de lectura de la política y qué familia de bypass aplica a cada una están resumidos en [[18 - Playbook de XSS avanzado]].
+
 La CSP es una barrera; la otra son los filtros de entrada y los WAF. La evasión avanzada de esos filtros cierra esta parte: [[06 - Evasión de filtros XSS y ofuscación]].
 
 > [!info]+ Fuentes de referencia

@@ -21,7 +21,7 @@ El reconocimiento de WPA3 se hace **leyendo elementos del beacon**, no probando 
 
 # La ficha mínima
 
-Antes de tocar nada, cinco campos por BSSID:
+Antes de tocar nada, cinco campos por BSSID —y lo que se decide con cada uno está en [[14 - Playbook de ataque a WPA3]]:
 
 | Campo | De dónde sale | Por qué importa |
 | ----- | ------------- | --------------- |

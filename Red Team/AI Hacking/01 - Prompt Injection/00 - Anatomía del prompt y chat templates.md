@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Tipo/Introduccion
 Descripción: "Un LLM tiene un único canal de entrada: una secuencia de tokens"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: 
 Nota siguiente: "[[01 - Prompt injection y por qué no tiene parche]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
@@ -77,6 +77,34 @@ En `transformers`, el tokenizador reconoce por defecto los tokens especiales pre
 
 Las defensas correctas son dos y hay que verificar ambas: usar `tokenizer.apply_chat_template()` en lugar de concatenar, y escapar o eliminar los delimitadores del texto de usuario (en `transformers` esto se controla con `split_special_tokens=True` al tokenizar contenido no confiable).
 
+### Qué delimitadores probar: sacarlos del modelo, no de memoria
+
+El ejemplo de arriba usa `<|im_start|>`, que es el formato **ChatML**. Probar solo ese contra un modelo que usa otro formato da un falso negativo, y es el error típico. <mark style="background: #ADCCFFA6;">La fuente de verdad es el propio modelo: `tokenizer_config.json` contiene el `chat_template` literal</mark>, así que una vez identificado el modelo en el [[02 - Reconocimiento de aplicaciones LLM|reconocimiento]], los delimitadores exactos se obtienen sin adivinar:
+
+```shell-session
+$ curl -s https://huggingface.co/Qwen/Qwen3-8B/raw/main/tokenizer_config.json | jq -r '.chat_template'
+```
+
+O, si el modelo está en local:
+
+```python
+from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained(RUTA)
+print(tok.chat_template)          # la plantilla Jinja literal
+print(tok.all_special_tokens)     # todos los tokens especiales del vocabulario
+```
+
+`all_special_tokens` es la lista completa de lo que hay que intentar forjar — suele incluir más de lo que aparece en la plantilla. Como atajo, las familias más comunes (los dos primeros verificados contra su `tokenizer_config.json` el 2027-01-02):
+
+| Familia | Delimitadores |
+| - | - |
+| **ChatML** — Qwen, y muchos finetunes | `<\|im_start\|>` · `<\|im_end\|>` |
+| **Mistral** | `[INST]` · `[/INST]` |
+| **Llama 3.x** | `<\|start_header_id\|>` · `<\|end_header_id\|>` · `<\|eot_id\|>` |
+| **Gemma** | `<start_of_turn>` · `<end_of_turn>` |
+
+<mark style="background: #FFB8EBA6;">Los modelos con acceso restringido en Hugging Face (Gemma y Llama entre ellos) no sirven el fichero sin sesión</mark>, así que para esos la referencia es la documentación del fabricante o una copia local. Y conviene no fiarse de la tabla: un finetune puede cambiar la plantilla del modelo base, y lo hacen a menudo.
+
 > [!warning]+
 > Con APIs comerciales (OpenAI, Anthropic, Google) este vector está cerrado: el ensamblado del prompt ocurre en el servidor del proveedor y los mensajes se pasan como estructura, no como texto. Aparece sobre todo en despliegues self-hosted, wrappers caseros y frameworks que exponen un campo `raw prompt`.
 
@@ -107,7 +135,7 @@ Los modelos multimodales aceptan imágenes, audio y vídeo. <mark style="backgro
 
 # Dónde encaja en los marcos de referencia
 
-En el [[03 - OWASP Top 10 para aplicaciones LLM|OWASP Top 10 for LLM Applications 2025]], lo que cubre esta carpeta son dos entradas:
+En el [[03 - OWASP Top 10 para aplicaciones LLM|OWASP Top 10 for LLM Applications 2026]], lo que cubre esta carpeta son dos entradas:
 
 | Entrada | Qué cubre |
 | - | - |

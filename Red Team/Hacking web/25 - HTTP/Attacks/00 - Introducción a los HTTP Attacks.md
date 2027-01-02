@@ -45,6 +45,8 @@ El protocolo siguiente tiene su propio bloque: [[00 - Introducción al hacking d
 > [!info] Contexto: la investigación de James Kettle
 > El request smuggling moderno lo (re)definió **James Kettle (PortSwigger)** con *HTTP Desync Attacks* (2019) y trabajos posteriores (*Browser-Powered Desync*, *HTTP/2 smuggling*). Es de los campos más activos del web hacking y de los mejor pagados en bug bounty, porque un solo desync puede afectar a **todos** los usuarios de un sitio. Buena parte del enriquecimiento de estas notas viene de ahí, ya que el material de HTB tiene años y no cubre las técnicas más recientes.
 
+Y el orden en que se prueba todo lo anterior durante un engagement —fingerprint de la cadena, sondas de frontera, dirección del desync y gadget— está en [[26 - Playbook de ataques HTTP]].
+
 El prerrequisito conceptual —`keep-alive`, `Content-Length`, `Transfer-Encoding`, HTTP/2— está en [[HTTP]]. No hace falta haber hecho el módulo de [[00 - Introducción a las HTTP Misconfigurations|HTTP Misconfigurations]], aunque comparten filosofía: atacar la **infraestructura**, no la lógica de la app.
 
 ## Referencias

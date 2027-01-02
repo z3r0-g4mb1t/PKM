@@ -119,6 +119,8 @@ Se instala desde `Extensions > BApp Store`, resalta las peticiones con SAML y a�
 > 2. ¿Manipulación + `Remove Signatures` autentica? → exclusión de firma.
 > 3. Si exige firma → probar las 8 variantes de XSW.
 > 4. Inyectar XXE y XSLT (sueltos y en `ds:Transform`) → confirmar con listener OOB.
+>
+> El orden completo —con las assertions múltiples **antes** que el XSW, porque cuestan treinta segundos— en [[20 - Playbook de autenticación avanzada]].
 
 # Prevención
 

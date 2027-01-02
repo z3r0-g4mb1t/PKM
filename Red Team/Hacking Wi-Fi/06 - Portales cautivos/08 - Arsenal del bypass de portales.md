@@ -5,7 +5,7 @@ tags:
 Descripción: "El set mínimo para auditar un portal, el guion de reconocimiento en un solo bloque y por qué aquí casi todo se hace con herramientas del sistema"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[07 - Detección y evasión en redes con portal]]"
-Nota siguiente: 
+Nota siguiente: "[[09 - Playbook del bypass de portales cautivos]]"
 Area: "[[Portales cautivos.base|Portales cautivos]]"
 ---
 
@@ -69,6 +69,8 @@ curl -s -o /dev/null -w "  neverssl -> %{http_code} %{redirect_url}\n" --max-tim
 ```
 
 <mark style="background: #FFB86CA6;">Ese guion produce, en menos de un minuto, la tabla de decisiones completa</mark>: qué familia de ataque es viable y en qué orden probarlas. Hay que lanzarlo **antes** de tocar nada, y guardar su salida como primera evidencia del informe.
+
+El procedimiento que ordena todo esto —las señales de cada salida, el control de alcance y el criterio de abandono— es [[09 - Playbook del bypass de portales cautivos]].
 
 # Por tarea
 

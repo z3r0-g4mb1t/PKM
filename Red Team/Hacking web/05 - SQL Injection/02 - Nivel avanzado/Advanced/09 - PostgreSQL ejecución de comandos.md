@@ -128,6 +128,8 @@ Esa cadena —leer `pg_hba.conf`, ver `trust`, reconectar por `dblink` como `pos
 > [!info]+
 > **RCE por SQLi según motor**: PostgreSQL (`COPY FROM PROGRAM`, `plpython3u`, extensiones C), [[10 - MSSQL ejecución de comandos con xp_cmdshell|MSSQL]] (`xp_cmdshell`, OLE Automation, ensamblados CLR), MySQL ([[08 - Escritura de archivos|web shell vía `INTO OUTFILE`]], UDF `lib_mysqludf_sys`), Oracle (`DBMS_SCHEDULER`, Java stored procedures). El patrón es siempre el mismo: abusar de una función del motor que toca el SO, condicionado a privilegios. El destino coincide con el de una [[00 - Introducción a Command Injection|command injection]] directa, alcanzado por otra puerta.
 
+El criterio de elección entre las cuatro vías, con el reconocimiento previo y los límites de alcance, está resumido en [[15 - Playbook de SQL Injection avanzada]].
+
 Tras ver todo lo que permite una SQLi avanzada, el cierre del path es cómo prevenirla: [[10 - Prevención de SQL Injection]].
 
 > [!info]+ Fuentes

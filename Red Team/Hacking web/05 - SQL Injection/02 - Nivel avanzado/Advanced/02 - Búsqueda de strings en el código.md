@@ -142,6 +142,8 @@ rules:
 - **`/forgot`** (`AuthController`): `... WHERE email = '" + email + "'` — concatenación directa. Si la IP del cliente es `127.0.1.1` devuelve el *stacktrace* completo → candidato a [[06 - SQL Injection basada en errores|error-based]].
 - **`/profile`** (`ProfileController`): `... WHERE email = '" + user.getEmail() + "'` — concatena un valor que no viene directo del usuario sino de otra consulta: [[07 - SQL Injection de segundo orden|inyección de segundo orden]].
 
+El procedimiento completo —este inventario, la confirmación en ejecución y las ramas de explotación— está encadenado en [[15 - Playbook de SQL Injection avanzada]].
+
 Localizadas estáticamente, confirmar su comportamiento en ejecución se hace con [[03 - Live-debugging de aplicaciones Java|live-debugging]] y con la [[04 - Búsqueda de errores SQL en los logs|inspección de logs SQL]].
 
 > [!info]+ Fuentes

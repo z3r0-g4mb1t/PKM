@@ -95,4 +95,4 @@ Recomendaciones, en orden de utilidad real:
 > [!important]+ Cómo redactarlo
 > El hallazgo de WEP no compite con otros por severidad: **es acceso completo a la red en minutos, con independencia de la clave**. Si además esa red encamina hacia sistemas de producción, el hallazgo es de máxima criticidad y la recomendación es la sustitución del equipamiento, con el aislamiento como medida provisional mientras se planifica.
 
-El estado del ecosistema y el arsenal completo están en [[12 - WEP en 2026 y arsenal]].
+El estado del ecosistema y el arsenal completo están en [[12 - WEP en 2026 y arsenal]], y el control de alcance convertido en procedimiento, en [[13 - Playbook del ataque a WEP]].

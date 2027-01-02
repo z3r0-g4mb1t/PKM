@@ -6,7 +6,7 @@ tags:
 Descripción: "Qué herramienta usar en cada paso contra PSK y Enterprise, con su estado verificado en diciembre de 2026 y qué sustituye a las que llevan una década muertas"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[13 - Detección y evasión de ataques a WPA2]]"
-Nota siguiente: 
+Nota siguiente: "[[15 - Playbook de ataque a WPA2]]"
 Area: "[[WPA2.base|WPA2]]"
 ---
 

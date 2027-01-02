@@ -39,6 +39,8 @@ Como HTTP es **stateless**, las aplicaciones usan **variables de sesión** para 
 | **Session Puzzling** | [[12 - Introducción a Session Puzzling\|12]]–[[17 - Detección, herramientas y prevención de Session Puzzling\|17]] | Corromper variables de sesión mal gestionadas |
 | **Más allá de HTB** | [[18 - Web Cache Deception\|18]]–[[19 - Evasión de defensas de caché\|19]] | El gemelo inverso del poisoning, y qué hacer cuando la caché se resiste |
 
+El orden en que se prueban las tres ramas durante un engagement —qué confirma cada paso y cuándo abandonar— está en [[20 - Playbook de HTTP Misconfigurations]].
+
 Cada uno de los tres bloques de HTB cierra con una nota de **detección, herramientas y prevención**, el enfoque operativo que necesitas para llevarlo a un engagement real. Las notas `18` y `19` son net-new: cubren el ángulo que el módulo deja fuera —cómo conseguir que la caché **coopere**, que es el 90% del trabajo real— y enlazan con el [[06 - Introducción a HTTP Request Smuggling|request smuggling]], que es el techo de esta familia de ataques. El prerrequisito conceptual —estructura de peticiones, cabeceras, cachés, statelessness— vive en [[HTTP]].
 
 ## Referencias

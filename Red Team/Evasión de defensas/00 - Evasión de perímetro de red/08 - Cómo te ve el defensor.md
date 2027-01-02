@@ -33,6 +33,8 @@ Un SOC maduro no reacciona a un paquete aislado: **correlaciona sensores** en un
 
 # La Pirámide del Dolor, aplicada a ti
 
+Cómo se traduce esta vista en decisiones fase a fase: [[12 - Playbook de la evasión de perímetro]].
+
 El marco que ordena todo esto es la [[01 - Frameworks de threat intelligence y la Pyramid of Pain|Pirámide del Dolor]] de David Bianco, leída **desde el atacante**. Mide cuánto te duele que el defensor te detecte por cada tipo de indicador:
 
 - **IPs y dominios** (base): te detectan por ahí y **rotas en minutos**. Poco dolor.

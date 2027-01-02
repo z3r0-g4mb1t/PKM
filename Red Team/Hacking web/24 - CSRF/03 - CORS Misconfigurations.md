@@ -24,6 +24,8 @@ Access-Control-Allow-Credentials: true                            ← además, c
 
 Si tu origen inventado aparece reflejado en `Access-Control-Allow-Origin` y `Access-Control-Allow-Credentials` es `true`, la aplicación es explotable. A partir de ahí, la variante concreta determina qué origen necesitas controlar.
 
+Las cinco variantes que siguen no cambian el payload de exfiltración: cambian el origen desde el que hay que alojarlo. El árbol de decisión completo, en el [[12 - Playbook de CSRF y CORS|playbook]].
+
 # 1. Reflejo arbitrario del Origin
 
 La aplicación lee el `Origin` de la petición y lo refleja tal cual en `Access-Control-Allow-Origin`. Suele venir de querer permitir varios subdominios sin mantener una whitelist. <mark style="background: #8000E1A6;">Consigue el efecto de un wildcard pero manteniendo las credenciales</mark>: el navegador rechaza `Access-Control-Allow-Origin: *` combinado con `Access-Control-Allow-Credentials: true`, pero acepta sin problema un origen concreto reflejado con credenciales — por eso reflejar el `Origin` es la vía práctica para leer respuestas autenticadas cross-origin.

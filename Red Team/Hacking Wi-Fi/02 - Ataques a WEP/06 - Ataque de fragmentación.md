@@ -157,4 +157,4 @@ Ambos persiguen lo mismo —1500 bytes de keystream— por caminos distintos:
 | **Descifra el paquete** | No | **Sí** |
 | **Compatibilidad** | Menor: muchos AP no fragmentan | Mayor |
 
-<mark style="background: #FF5582A6;">Probar siempre fragmentación primero</mark>: cuando funciona, tarda segundos frente a los minutos de ChopChop. Si el AP no reensambla, se cae a [[07 - KoreK ChopChop]]. Y si tampoco hay clientes cuya MAC suplantar, hace falta autenticarse falsamente antes — [[09 - Atacar un AP WEP sin clientes]].
+<mark style="background: #FF5582A6;">Probar siempre fragmentación primero</mark>: cuando funciona, tarda segundos frente a los minutos de ChopChop. Si el AP no reensambla, se cae a [[07 - KoreK ChopChop]]. Y si tampoco hay clientes cuya MAC suplantar, hace falta autenticarse falsamente antes — [[09 - Atacar un AP WEP sin clientes]]. El encaje de las tres vías está en [[13 - Playbook del ataque a WEP]].

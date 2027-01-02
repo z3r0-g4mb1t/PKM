@@ -114,6 +114,7 @@ El reconocimiento inicial de la red de invitados, y el salto desde ella hacia la
 3. **Si hay que insistir**: [[03 - Secuestro de la sesión de un cliente]] y [[04 - Túneles sobre lo que el portal deja pasar]].
 4. **Si el portal es una aplicación web mal hecha**: [[05 - Ataques directos a la aplicación del portal]].
 5. **Lo que se ve y con qué se hace**: [[07 - Detección y evasión en redes con portal]], [[08 - Arsenal del bypass de portales]].
+6. **El procedimiento completo, para usarlo en campo**: [[09 - Playbook del bypass de portales cautivos]].
 
 > [!info]+ Fuentes de esta nota
 > El modelo UAM y la separación entre portal y NAS están descritos en la documentación de CoovaChilli y en el [RFC 8910](https://www.rfc-editor.org/rfc/rfc8910.html) (*Captive-Portal Identification in DHCP and RA*) y el [RFC 8908](https://www.rfc-editor.org/rfc/rfc8908.html) (*Captive Portal API*), que son el intento del IETF de estandarizar lo que hasta entonces era un apaño por fabricante. *Change of Authorization* de RADIUS: [RFC 5176](https://www.rfc-editor.org/rfc/rfc5176.html).

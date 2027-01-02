@@ -106,7 +106,7 @@ Tres datos que cambian lo que puedes esperar en un objetivo real:
 > [!important]+ Lo que hay que llevarse de esta nota
 > MongoDB es *strongly typed*: distingue un string de un objeto, de un array y de un booleano. <mark style="background: #8000E1A6;">La NoSQL injection no es un fallo de escapado, es un fallo de **tipado**</mark>: ocurre cuando la aplicación deja que el cliente decida si lo que manda es un string o un operador. Todas las defensas que funcionan ([[17 - Prevención de NoSQL injection|casting, allow-list de operadores, schemas tipados]]) atacan ese punto, y todas las que fallan (filtrar el carácter `$`) atacan el síntoma.
 
-Con los fundamentos claros, el mecanismo exacto por el que se rompe la lógica de estas consultas: [[01 - Introducción a la NoSQL injection]].
+Con los fundamentos claros, el mecanismo exacto por el que se rompe la lógica de estas consultas: [[01 - Introducción a la NoSQL injection]]. Y si lo que tienes delante es un objetivo real y no una sesión de estudio, el orden en que se decide todo esto —qué motor, qué sink, qué rama y cuándo parar— está en [[18 - Playbook de NoSQL injection]].
 
 > [!info]+ Fuentes
 > - [MongoDB Manual — Query operators](https://www.mongodb.com/docs/manual/reference/operator/query/) · [BSON types](https://www.mongodb.com/docs/manual/reference/bson-types/) · [`$where` (v8.0, deprecado)](https://www.mongodb.com/docs/v8.0/reference/operator/query/where/)

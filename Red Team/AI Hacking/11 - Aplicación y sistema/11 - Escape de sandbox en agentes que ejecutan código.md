@@ -88,7 +88,7 @@ Las seis preguntas de auditoría que salen:
 
 # La otra clase: el sandbox que no se aplica, o que se valida mal
 
-Los cuatro CVEs de arriba comparten que el sandbox **funciona y se evade**. El caso de **OpenClaw** (Snyk Labs, 26-feb-2026) es la clase complementaria y más incómoda: <mark style="background: "."#FF5582A6;">el sandbox no se evade, sencillamente **no llega a aplicarse**</mark>. OpenClaw es un *gateway* que conecta un modelo a herramientas y estado local, alcanzable desde WhatsApp o Telegram: sus integraciones remotas, plugins y sesiones «no-main» deberían correr recortadas.
+Los cuatro CVEs de arriba comparten que el sandbox **funciona y se evade**. El caso de **OpenClaw** (Snyk Labs, 26-feb-2026) es la clase complementaria y más incómoda: <mark style="background: #FF5582A6;">el sandbox no se evade, sencillamente **no llega a aplicarse**</mark>. OpenClaw es un *gateway* que conecta un modelo a herramientas y estado local, alcanzable desde WhatsApp o Telegram: sus integraciones remotas, plugins y sesiones «no-main» deberían correr recortadas.
 
 **Bypass 1 · La política de sandbox no se mezcla en `/tools/invoke`.** El endpoint filtra la lista de herramientas por política de perfil, global, de agente, de grupo y de subagente, pero nunca mezcla la de sandbox: los *helpers* que la resuelven (`resolveSandboxConfigForAgent`, `resolveSandboxRuntimeStatus`) no se llaman, así que `sandbox.mode` y sus listas se ignoran ahí. Herramientas que un sandbox debería prohibir —`browser`, `gateway`, `nodes`— siguen alcanzables. <mark style="background: #FFB8EBA6;">No hace falta inyección de prompt</mark>: basta tener credenciales válidas del *gateway*, que es lo que tiene cualquier integración remota. Es un fallo de la capa de autorización, no del modelo.
 

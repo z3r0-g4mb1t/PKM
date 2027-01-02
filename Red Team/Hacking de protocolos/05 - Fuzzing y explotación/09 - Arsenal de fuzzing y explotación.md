@@ -6,7 +6,7 @@ tags:
 Descripción: "Fuzzers, sanitizers, depuradores y utilidades de explotación con versiones verificadas a 2026, y el mapa de lo que ha sustituido a Sulley, PEiD e IDA Free 5"
 Fecha de actualización: 2026-08-03
 Nota previa: "[[08 - Mitigaciones modernas y cómo se saltan]]"
-Nota siguiente: 
+Nota siguiente: "[[10 - Playbook de fuzzing y explotación]]"
 Area: "[[Fuzzing y explotación.base|Fuzzing y explotación]]"
 ---
 
@@ -77,6 +77,8 @@ Estado verificado el **2026-08-03**. <mark style="background: #FFB8EBA6;">El ap�
 | **Frida** | 17.16.4. Instrumentación en runtime, también para explotar |
 
 ## El flujo completo
+
+Este flujo, con sus ramas y su criterio de abandono, está desarrollado en [[10 - Playbook de fuzzing y explotación]].
 
 ```shell-session
 # 1) Corpus a partir del tráfico real

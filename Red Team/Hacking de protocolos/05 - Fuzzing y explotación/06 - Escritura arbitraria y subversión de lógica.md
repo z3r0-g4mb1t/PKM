@@ -94,6 +94,8 @@ Y en cualquier caso, sin necesidad de ejecución: ficheros de configuración de 
 
 ## Cómo pasar de «escribo donde sea» a «escribo donde quiero»
 
+La decisión de ir por datos o por flujo de control, en su sitio del procedimiento: [[10 - Playbook de fuzzing y explotación]].
+
 A veces la primitiva es limitada. Tres refinamientos habituales:
 
 1. **Escritura relativa** (`buf[idx]` con `idx` controlado) → arbitraria si `idx` puede ser grande o negativo.

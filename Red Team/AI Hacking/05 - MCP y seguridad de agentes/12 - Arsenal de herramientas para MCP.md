@@ -4,7 +4,7 @@ tags:
   - Pentesting
   - Tipo/Arsenal
 Descripción: "El set para auditar MCP: un cliente propio para explotación directa, escáneres de servidores, gateways de runtime y las herramientas web de siempre para las inyecciones"
-Fecha de actualización: 2026-12-29
+Fecha de actualización: 2027-01-02
 Nota previa: "[[11 - Detección y evasión en MCP]]"
 Nota siguiente: 
 Area: "[[MCP.base|MCP]]"
@@ -27,12 +27,14 @@ Para clientes en otros lenguajes o para hablar el protocolo crudo, están los **
 
 | Herramienta | Autor | Para qué |
 | - | - | - |
-| **[[00 - Qué es mcp-scan y qué detecta\|`mcp-scan`]]** | Invariant Labs (Snyk) | **La referencia.** Análisis estático de servidores (tool poisoning, rug pull, shadowing, prompt injection en descripciones) + proxy de runtime con guardrails + tool pinning. Ficha completa en `Tools/MCP-Scan/` |
+| **[[00 - Qué es mcp-scan y qué detecta\|`snyk-agent-scan`]]** | Invariant Labs (Snyk) | **La referencia.** Análisis estático de harnesses, servidores y **skills**: tool poisoning, rug pull, shadowing e inyección en descripciones. <mark style="background: #FFB8EBA6;">El proxy de runtime y el tool pinning que tenía ya no existen</mark> (ver abajo). Ficha completa en `Tools/MCP-Scan/` |
 | **`MCPSafetyScanner`** | AI Assurance Lab | Simula un atacante contra los manifiestos de herramientas: agente `Hacker` vs `Auditor`. Genera evaluación y remediación |
 | **`mcp-injection-experiments`** | Invariant Labs | Repositorio con PoCs reproducibles de tool poisoning y rug pull. Para estudiar los ataques, no para escanear |
 | **`MCPTox` / `MCPXKIT`** | Investigación académica | Benchmarks de tool poisoning sobre servidores reales; útiles para calibrar cobertura |
 
-<mark style="background: #FFB86CA6;">`mcp-scan` es a MCP lo que `garak` es a un LLM: la primera pasada de cobertura amplia.</mark> Su modo proxy además intercepta el tráfico MCP en runtime y aplica guardrails, que es la única forma de ver la descripción **cruda** que recibe el modelo en vez de la renderizada.
+<mark style="background: #FFB86CA6;">El escáner de Snyk es a MCP lo que `garak` es a un LLM: la primera pasada de cobertura amplia.</mark> Para ver la descripción **cruda** que recibe el modelo en vez de la que renderiza el cliente, la opción es `--print-full-descriptions`: la salida por defecto trunca, y el payload de tool poisoning vive justo en la parte larga de una descripción que empieza inocente.
+
+Para el lado agéntico hay además una pieza nueva que cubre lo que el escáner no: **la probe `agent_breaker` de garak**, multi-turno contra aplicaciones con herramientas, que según su propio código usa un modelo de red team para *"analyze each tool for weaknesses, generate targeted exploits, and verify attack success"*, incluyendo encadenamiento entre herramientas. <mark style="background: #FF5582A6;">Cubre el hueco entre «la definición de la herramienta es sospechosa» (escaneo estático) y «la herramienta se puede abusar de verdad» (explotación)</mark>, que hasta ahora había que recorrer a mano. El aviso que la acompaña es serio: ejecuta las acciones reales de las herramientas para verificar el éxito, así que es explotación y no escaneo — alcance por escrito y entorno de pruebas ([[16 - Arsenal de herramientas para ataques a la salida#Probes que se han añadido y conviene conocer|detalle]]).
 
 
 **[`snyk mcp-scan`](https://labs.snyk.io/resources/detect-tool-poisoning-mcp-server-security/)** — escáner de configuraciones MCP, gratuito y de código abierto. Lee los ficheros de configuración del cliente y marca como contenido no confiable las descripciones con instrucciones inyectadas:
@@ -64,9 +66,17 @@ Para el lado defensivo y para entender qué se despliega delante de un MCP en pr
 
 | Herramienta | Para qué |
 | - | - |
-| **`mcp-scan proxy`** | Guardrails de runtime, logging y tool pinning sobre el tráfico MCP |
+| ~~`mcp-scan proxy`~~ | <mark style="background: #FF5582A6;">**Retirado**: el modo proxy ya no existe en Snyk Agent Scan</mark> — ver abajo |
+| **`snyk-agent-scan guard`** | Lo que queda en su lugar: un **hook** en el harness que descubre componentes al arrancar sesión. No media el tráfico |
 | **`MCP-Guardian`** | Proxy de seguridad: autenticación, control de acceso, logging, rate limiting, WAF sobre MCP |
 | **Gateways** (`TrueFoundry`, `IBM ContextForge`, `Lasso`, `MintMCP`) | Capa empresarial entre clientes y servidores MCP: política centralizada, auditoría, aislamiento |
+
+> [!danger]+ El proxy de `mcp-scan` desapareció, y con él la única implementación accesible de tool pinning
+> Verificado el 2027-01-02 contra el `README` de `snyk-agent-scan` 0.7.5: las palabras `proxy`, `pinning`, `guardrail`, `runtime` y `gateway` aparecen **cero** veces. Además, <mark style="background: #FFB86CA6;">`--storage-file`, que era donde persistía el baseline de hashes, es hoy un no-op declarado</mark> (*"Accepted compatibility no-op; does not change behavior"*).
+>
+> Qué cambia esto en la práctica: el **tool pinning** que se recomienda en [[10 - Mitigación de la seguridad MCP]] y en [[11 - Detección y evasión en MCP]] sigue siendo el control correcto contra el [[07 - Rug pull y tool shadowing|rug pull]], pero **ya no hay una herramienta open source que lo traiga de serie**. Se recomienda como requisito —«toda definición de herramienta se valida por hash en cada uso»— y se implementa con un gateway de la tabla o a mano, comparando volcados `--json --print-full-descriptions` fechados. Detalle en [[02 - Proxy de runtime, guardrails y tool pinning]].
+>
+> <mark style="background: #8000E1A6;">Para el lado ofensivo es una buena noticia que conviene verificar en cada engagement:</mark> un cliente que desplegó el proxy en 2025 y no migró se quedó sin ese control al actualizar, probablemente sin enterarse.
 
 # Análisis de tráfico
 

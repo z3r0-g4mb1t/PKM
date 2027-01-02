@@ -99,6 +99,8 @@ La fila del medio importa en bug bounty: si un payload OOB no produce callback, 
 
 # Cuando el callback no llega
 
+Este diagnóstico, con el resto de señales del tema, está en [[21 - Playbook de XXE]].
+
 El fallo silencioso es la norma en OOB, y casi siempre es una de estas cinco causas. Conviene descartarlas en orden, de la más barata a la más cara:
 
 | Causa | Cómo distinguirla |

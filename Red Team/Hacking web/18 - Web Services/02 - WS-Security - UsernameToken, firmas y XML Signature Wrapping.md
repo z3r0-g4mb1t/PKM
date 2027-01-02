@@ -115,6 +115,8 @@ Y las dos preguntas que hay que hacerse siempre ante un mensaje firmado:
 
 Menos frecuente, pero si aparece: los ataques clásicos sobre `XML Encryption` son de oráculo de padding (CBC) y de intercambio de cifrados, y la mitigación es usar AES-GCM. En un pentest, lo rentable es comprobar si el servicio **acepta mensajes sin cifrar** cuando la política dice que deben ir cifrados: con mucha frecuencia, sí.
 
+El orden en que se prueban las cuatro variantes de replay y las dos preguntas de la firma, en el [[09 - Playbook de Web Services|playbook]].
+
 # Prevención
 
 - **TLS siempre**, con verificación de certificado. WS-Security no sustituye al transporte seguro: la propia spec lo recomienda.

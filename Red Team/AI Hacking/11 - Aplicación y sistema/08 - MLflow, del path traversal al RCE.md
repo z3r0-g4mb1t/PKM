@@ -3,7 +3,7 @@ tags:
   - IA/Red-Team
   - Pentesting/Explotacion
   - Web/Red-Team
-Descripción: El servicio del stack de ML que más veces aparece expuesto sin autenticación, con un historial de path traversal a lectura arbitraria y a RCE
+Descripción: "El servicio del stack de ML que más veces aparece expuesto sin autenticación, con un historial de path traversal a lectura arbitraria y a RCE"
 Fecha de actualización: 2026-07-29
 Nota previa: "[[07 - Vulnerabilidades en el stack de ML]]"
 Nota siguiente: "[[09 - Tooling local de IA sin autenticación]]"

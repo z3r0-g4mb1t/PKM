@@ -123,7 +123,7 @@ Más allá de los casos concretos, hay una taxonomía de clases de vulnerabilida
 
 Los tres servicios que más rinden en la práctica hoy:
 
-- **Ray** (`8265`) — RCE sin auth vía la API de `jobs`. La botnet ShadowRay 2.0 la explota masivamente. El vendor la disputa, así que **no habrá parche**: la única mitigación es red.
+- **Ray** (`8265`) — RCE sin auth vía la API de `jobs`. La botnet ShadowRay 2.0 la explota masivamente. El vendor la disputa, así que **no habrá parche** para el CVE. La mitigación principal es de red, más la **autenticación por token disponible desde la 2.52.0** — que es opt-in: actualizar no la activa, y un cliente en la última versión puede seguir abierto.
 - **NVIDIA Triton** (`8000`/`8001`/`8002`) — [CVE-2026-24207](https://securityonline.info/nvidia-triton-inference-server-vulnerability-cve-2026-24207-authentication-bypass/), bypass de autenticación con CVSS 9.8 y RCE, parcheado en mayo de 2026 junto a otros siete fallos.
 - **Jupyter** (`8888`) — notebooks sin token de autenticación equivalen a ejecución de Python arbitrario. Sigue siendo de los servicios expuestos más habituales en entornos de ciencia de datos.
 

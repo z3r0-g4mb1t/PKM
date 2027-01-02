@@ -60,7 +60,9 @@ Herramienta del grupo de Shokri —los mismos autores del [[02 - El ataque de sh
 > $ pip install git+https://github.com/privacytrustlab/ml_privacy_meter
 > ```
 >
-> Es un patrón que conviene comprobar en todo el `tooling` de seguridad de IA —igual que pasó con [[00 - Qué es garak y cuándo usarlo|garak]] y su cambio de repositorio—: el paquete publicado y el proyecto vivo divergen con facilidad, y `pip install <nombre>` puede traer algo dos años por detrás sin avisar.
+> Es un patrón que conviene comprobar en todo el `tooling` de seguridad de IA —igual que pasó con [[00 - Qué es garak y cuándo usarlo|garak]] y su cambio de repositorio—: el paquete publicado y el proyecto vivo divergen con facilidad, y `pip install <nombre>` puede traer algo dos años por detrás sin avisar. <mark style="background: #FFB8EBA6;">Se acaba de repetir con `TensorFlow Privacy`</mark>, que tiene commits de diciembre de 2026 y sigue publicando la 0.9.0 de febrero de 2024.
+>
+> **Actualización del 2027-01-02, y matiza el consejo de arriba:** el repositorio de ML Privacy Meter tampoco avanza — su último `push` es de **abril de 2025**, casi dos años. Instalar desde el repo sigue siendo mejor que desde PyPI, pero ya no se está cogiendo «lo último»: se está cogiendo una foto de 2025. <mark style="background: #8000E1A6;">Para un engagement eso significa fijar el commit exacto y anotarlo en el informe</mark>, y no contar con que se añadan ataques nuevos. Si el ataque que hace falta es posterior (RMIA o una variante reciente de LiRA), toca implementarlo encima o ir a ART.
 
 Es la opción por defecto cuando el entregable es un informe de riesgo de privacidad y no una prueba de concepto.
 
@@ -76,10 +78,17 @@ Es la opción por defecto cuando el entregable es un informe de riesgo de privac
 
 | Herramienta | Ecosistema | Para qué |
 | - | - | - |
-| **`Opacus`** | PyTorch | [[06 - DP-SGD, clipping, ruido y contabilidad con Opacus\|DP-SGD]]. Recordar: el contable por defecto es `prv`, más ajustado que `rdp` |
-| **`TensorFlow Privacy`** | TF/Keras | DP-SGD + suite de tests de privacidad |
-| **`JAX-Privacy`** | JAX | DP-SGD; es el ecosistema de los resultados que mejor cierran la brecha de utilidad |
-| **`dp_accounting`** (Google) | Agnóstico | Contabilidad de presupuesto independiente del entrenamiento: sirve para **verificar** el $\varepsilon$ que declara un cliente |
+| **`Opacus`** | PyTorch | [[06 - DP-SGD, clipping, ruido y contabilidad con Opacus\|DP-SGD]]. Recordar: el contable por defecto es `prv`, más ajustado que `rdp`. **1.6.0** (may-2026); el repo es hoy `meta-pytorch/opacus` |
+| **`TensorFlow Privacy`** | TF/Keras | DP-SGD + suite de tests de privacidad. <mark style="background: #FF5582A6;">PyPI congelado en **0.9.0 desde febrero de 2024**</mark> — ver aviso abajo |
+| **`JAX-Privacy`** | JAX | DP-SGD; es el ecosistema de los resultados que mejor cierran la brecha de utilidad. **2.5.0** (nov-2026), el más activo de la tabla. El repo pasó de DeepMind a `google-parfait/jax_privacy` |
+| **`dp_accounting`** (Google) | Agnóstico | Contabilidad de presupuesto independiente del entrenamiento: sirve para **verificar** el $\varepsilon$ que declara un cliente. **0.7.0** (nov-2026) |
+
+> [!warning]+ `TensorFlow Privacy` se toca pero no se publica (verificado el 2027-01-02)
+> Es la discrepancia que conviene conocer antes de apoyar un hallazgo en esta librería: <mark style="background: #FFB86CA6;">el repositorio tiene commits recientes (push de diciembre de 2026) y sin embargo su última versión en PyPI es la **0.9.0, de febrero de 2024**</mark>. Quien instale con `pip` se lleva código de hace casi tres años, por mucho que el repo parezca vivo.
+>
+> Dos consecuencias. La primera, de compatibilidad: una librería de esa fecha arrastra restricciones de versión de TensorFlow que chocan con cualquier entorno moderno, y es donde se pierde la tarde. La segunda, de criterio: si el objetivo es **auditar** —medir fuga de pertenencia o recalcular un presupuesto—, lo razonable es no entrar por ahí y usar ART para los ataques y `dp_accounting` para la contabilidad, que están al día y no dependen del ecosistema TF. `TensorFlow Privacy` solo es la opción correcta si el cliente ya entrena en Keras y hay que reproducir **su** pipeline.
+>
+> Los dos renombres de la tabla (`pytorch/opacus` → `meta-pytorch/opacus`, `google-deepmind/jax_privacy` → `google-parfait/jax_privacy`) redirigen, así que los enlaces antiguos siguen funcionando; lo que no sobrevive es un `git clone` con la URL vieja en un script de CI que compruebe el `remote`.
 | **`tensorflow/privacy/research/pate_2018`** | — | Implementación de referencia del análisis RDP y de sensibilidad suave de PATE |
 
 <mark style="background: #FF5582A6;">`dp_accounting` es la herramienta clave del auditor</mark>: permite recalcular de forma independiente el $\varepsilon$ a partir de los parámetros declarados (multiplicador de ruido, tasa de muestreo, número de pasos, $\delta$) y contrastarlo con la cifra que aparece en la documentación del cliente. Es donde aparecen las discrepancias reales.

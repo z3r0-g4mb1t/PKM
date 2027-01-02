@@ -131,4 +131,4 @@ Este ataque necesita **un cliente asociado** cuya MAC suplantar y **tráfico ARP
 > [!important]+ Empezar siempre por aquí
 > ARP replay es **el más fiable y el más simple** de los ataques a WEP: no requiere descifrar nada ni forjar paquetes, sólo reenviar. Fragmentación y ChopChop existen para los casos en que éste no es aplicable, no como alternativa preferente. Si hay un cliente asociado, esto resuelve en minutos.
 
-El siguiente, para cuando no lo hay, es [[06 - Ataque de fragmentación]].
+El siguiente, para cuando no lo hay, es [[06 - Ataque de fragmentación]], y el orden completo de decisión, [[13 - Playbook del ataque a WEP]].

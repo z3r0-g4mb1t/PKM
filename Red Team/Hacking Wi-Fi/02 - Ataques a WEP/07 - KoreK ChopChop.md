@@ -151,4 +151,4 @@ graph TD
 > [!important]+ La lección transferible
 > ChopChop es un **oráculo de descifrado**, la misma familia que el *padding oracle* de CBC. El patrón —el receptor revela información sobre el texto en claro a través de su comportamiento de aceptación o rechazo— aparece una y otra vez fuera de Wi-Fi: en TLS con Lucky13, en tokens de sesión cifrados sin autenticar, en APIs que distinguen "descifrado inválido" de "datos inválidos". <mark style="background: #FF5582A6;">Cuando un sistema descifra antes de autenticar, casi siempre hay un oráculo</mark>.
 
-El siguiente ataque cambia de objetivo: en vez del AP, el cliente — [[08 - Café Latte y ataques al cliente]].
+El siguiente ataque cambia de objetivo: en vez del AP, el cliente — [[08 - Café Latte y ataques al cliente]]. Cuándo merece la pena pagar los dos minutos de ChopChop lo decide [[13 - Playbook del ataque a WEP]].

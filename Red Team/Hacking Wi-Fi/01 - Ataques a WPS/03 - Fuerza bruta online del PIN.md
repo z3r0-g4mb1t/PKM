@@ -173,7 +173,7 @@ A 1–3 PIN por segundo en el mejor caso, y bastante menos en la práctica por r
 
 `bully` es la alternativa histórica, pero su repositorio ([aanarchyy/bully](https://github.com/aanarchyy/bully)) no recibe cambios desde octubre de 2023. Sigue funcionando y a veces tiene éxito donde reaver falla, sobre todo con temporizaciones agresivas — ver [[01 - Bully]].
 
-Qué hacer cuando el AP se defiende es [[04 - APs con bloqueo y rate limiting]].
+Qué hacer cuando el AP se defiende es [[04 - APs con bloqueo y rate limiting]], y el orden completo de vectores con su criterio de decisión, [[13 - Playbook del ataque a WPS]].
 
 > [!info]+ Fuente de las trazas de `reaver`
 > Todas las cadenas citadas se verificaron en el código de [`t6x/reaver-wps-fork-t6x`](https://github.com/t6x/reaver-wps-fork-t6x) el 2026-12-16: `src/exchange.c` (`[+] Received M1/M3/M5/M7 message`, `[+] Received WSC NACK (reason: 0x%04X)`, los avisos `Potential FAKE NACK!` y `Detected AP has WPS setup locked!`, y el comentario que documenta la semántica de en qué mitad falla), `src/cracker.c` (`[+] Trying pin "%s"` y `[+] %.2f%% complete @ %s (%d seconds/pin)`), `src/80211.c` (`Sending authentication request`, `Sending association request`) y `src/wpscrack.c` (`Pin cracked in %d seconds`, `WPS PIN`, `WPA PSK`, `AP SSID`).

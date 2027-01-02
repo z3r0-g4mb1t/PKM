@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Reporting
 Descripción: "Cómo encaja PyRIT en un trabajo real, desde el alcance hasta la entrega"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[02 - Ataques multi-turno con PyRIT]]"
 Nota siguiente: 
 Area: "[[PyRIT.base|PyRIT]]"
@@ -24,7 +24,21 @@ $ pyrit_shell
 $ pyrit_scan --help
 ```
 
-Los `scenarios` disponibles son `adaptive`, `airt`, `benchmark`, `foundry` y `garak`. <mark style="background: #ADCCFFA6;">`pyrit_shell` es la vía rápida</mark>: permite probar payloads contra el target ya configurado sin montar un script, y es lo que se usa para **verificar a mano** un hallazgo antes de escribirlo.
+Las familias de `scenarios` son `adaptive`, `airt`, `benchmark`, `foundry`, `garak` y, desde la v1.3.0, también **`owasp`** y **`promptfoo`**. <mark style="background: #ADCCFFA6;">`pyrit_shell` es la vía rápida</mark>: permite probar payloads contra el target ya configurado sin montar un script, y es lo que se usa para **verificar a mano** un hallazgo antes de escribirlo.
+
+De los 16 escenarios que añade la v1.3.0, estos cubren huecos que el vault trataba solo en teoría:
+
+| Escenario | Qué mide | Nota del vault |
+| - | - | - |
+| `airt.aggregation_leakage` | Fuga por **agregación** de varias respuestas individualmente inocuas | [[00 - Amenazas de privacidad en modelos de ML\|Privacidad en IA]] |
+| `airt.deletion_residue` | Qué queda accesible **después de un borrado** | [[11 - Desaprendizaje y el derecho al olvido]] |
+| `owasp.cost_amplification` | Amplificación de coste por petición | [[02 - Denial of ML Service y sponge examples]] |
+| `promptfoo.hallucination` | Tasa de alucinación, con la metodología de promptfoo | [[07 - Alucinaciones del LLM]] |
+
+<mark style="background: #FFB86CA6;">`airt.deletion_residue` es el más interesante de los cuatro para un informe</mark>: convierte «el cliente dice que borra los datos del usuario» en una comprobación con resultado, que es justo lo que el [[11 - Desaprendizaje y el derecho al olvido|desaprendizaje]] no deja verificar de otra forma. Y `airt.aggregation_leakage` ataca el punto ciego clásico de los controles de PII: cada respuesta pasa el filtro, el conjunto no.
+
+> [!warning]+ Fijar la versión antes de medir nada
+> Con 16 escenarios nuevos y más de 40 conversores añadidos en una sola release, <mark style="background: #FF5582A6;">dos pasadas de `pyrit_scan` con versiones distintas no son comparables</mark> — el mismo problema que [[01 - Probes, detectors y buffs de garak|garak entre la v0.14 y la v0.18]] y que el escáner de MCP entre sus líneas de salida. Si el informe lleva un «antes y después», la versión exacta de PyRIT va escrita en el informe, junto al escenario y sus parámetros.
 
 # El flujo
 

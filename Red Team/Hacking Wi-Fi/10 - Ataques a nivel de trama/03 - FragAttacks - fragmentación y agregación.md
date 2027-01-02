@@ -135,7 +135,7 @@ Y el autor recomienda explícitamente: *"I recommend using the test tool in mixe
 | IoT, industrial, médico de 2019-2021 | Vulnerables, sin ruta de parche |
 | WPA3 | **Idéntico a WPA2**: no ayuda |
 
-Su uso realista es el de [[00 - Por qué WPA3 no arregla la capa de trama]]: **probar dispositivos** y documentar cuáles no tienen soporte, no tomar la red.
+Su uso realista es el de [[00 - Por qué WPA3 no arregla la capa de trama]]: **probar dispositivos** y documentar cuáles no tienen soporte, no tomar la red. El orden de las pruebas y qué hacer con cada resultado están en [[07 - Playbook de los ataques a nivel de trama]].
 
 > [!info]+ Fuentes de esta nota
 > Todos los CVE, los comandos de prueba con su notación, las frases sobre precondiciones y falsos negativos, la tabla de tarjetas con sus modos, la recomendación de modo mixto y la existencia de la imagen USB, del [README de `vanhoefm/fragattacks`](https://github.com/vanhoefm/fragattacks), consultado el 2026-12-16; los once CVE se extrajeron del propio texto del README. El paper es *"Fragment and Forge: Breaking Wi-Fi Through Frame Aggregation and Fragmentation"*, Mathy Vanhoef, USENIX Security 2021. Último *push* y estrellas, de la API de GitHub.

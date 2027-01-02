@@ -54,6 +54,8 @@ Casi cualquier clase clásica tiene su versión de segundo orden. En este sub-te
 > [!tip]+ Cómo cazarlo
 > Marca tus inyecciones con un **canario único** (`SecondOrderTest_XYZ`) al almacenarlas, y luego **navega toda la app** buscando dónde reaparece ese canario: perfiles, logs, exports, PDFs, notificaciones, paneles de admin. Donde reaparezca sin sanear, ahí está el trigger. Herramientas como el *scanner* de Burp con *stored/out-of-band* ayudan, pero el modelado manual es insustituible.
 
+El procedimiento completo de caza —sembrar, barrer, cruzar efectos secundarios y cuándo parar— está en [[06 - Playbook de ataques de segundo orden]].
+
 Empezamos con el caso más didáctico: el [[01 - Second-Order IDOR (whitebox)|Second-Order IDOR desde whitebox]].
 
 ## Referencias

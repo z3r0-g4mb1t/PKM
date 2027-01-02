@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "MCP viaja sobre JSON-RPC por stdio o HTTP; entender sus mensajes y su ciclo de vida es lo que permite hablar con un servidor a mano y auditarlo sin cliente"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2027-01-02
 Nota previa: "[[00 - Qué es MCP y por qué cambia la superficie de ataque]]"
 Nota siguiente: "[[02 - FastMCP - servidor y cliente en la práctica]]"
 Area: "[[MCP.base|MCP]]"
@@ -64,6 +64,13 @@ Tres fases, con un handshake explícito de arranque:
 1. **Inicialización** — tres mensajes. El cliente manda `initialize` con su versión de protocolo (`2024-11-05`) y capacidades; el servidor responde con las suyas; el cliente cierra con una notificación `notifications/initialized`. A partir de aquí ambos comparten un `Mcp-Session-Id`.
 2. **Operación** — el intercambio central de `requests`/`responses` con los `method` de la tabla de arriba.
 3. **Cierre** — no hay mensaje de cierre; se cierra el transporte (el stream `stdio` o la conexión HTTP).
+
+> [!important]+ Cuándo cambia la spec, y por qué le importa al auditor
+> MCP pasó a un **ciclo de publicación semestral**. Según el [roadmap oficial](https://modelcontextprotocol.io/development/roadmap) (página actualizada el 2026-11-16, consultada el 2027-01-02), la siguiente revisión está fijada para el **30 de marzo de 2027** —sustituye a un objetivo anterior de diciembre de 2026, que se deslizó— y es *"the first release on the six-month release cycle"*. El **soft freeze** cae **2,5 meses antes** de cada publicación: una propuesta que no esté en estado *Final* y mergeada para esa fecha no entra. La planificación de la revisión de **septiembre de 2027** arranca a finales de enero de 2027.
+>
+> <mark style="background: #8000E1A6;">El valor operativo del calendario: la ventana en la que un despliegue queda desfasado es predecible.</mark> Un servidor que aún hable `2025-11-25` lleva al menos dos revisiones de retraso, y eso, dicho con la fecha concreta al lado, convierte «usáis una versión antigua» en un hallazgo con plazo — que es como se consigue que se priorice.
+>
+> Un detalle de la revisión más reciente con lectura ofensiva directa: añade campos de **caché** (`ttlMs`, `cacheScope`). Toda caché con ámbito es superficie: hay que preguntar qué entra en la clave, si el ámbito puede cruzar usuarios o inquilinos, y si un acierto de caché es observable por tiempo de respuesta — el mismo razonamiento de [[10 - Canales laterales contra la inferencia]] aplicado al transporte.
 
 ## El modelo stateless (2026-07-28 — el vigente)
 

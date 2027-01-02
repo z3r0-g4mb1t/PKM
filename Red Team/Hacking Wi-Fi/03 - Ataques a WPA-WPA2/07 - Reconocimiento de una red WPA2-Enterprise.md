@@ -122,7 +122,7 @@ El `:12` es relevante porque señala un despliegue endurecido: exige PMF, GCMP-2
 
 # La ficha de reconocimiento que sale de aquí
 
-Antes de levantar nada, el operador debería poder rellenar esto:
+Antes de levantar nada, el operador debería poder rellenar esto —y el orden en que se usa cada campo está en [[15 - Playbook de ataque a WPA2]]:
 
 1. **Método EAP** que se negocia de verdad, y los que los clientes anuncian en sus Nak.
 2. **Identidad externa**: anónima o no. Si no lo es, la lista de cuentas ya es un entregable.

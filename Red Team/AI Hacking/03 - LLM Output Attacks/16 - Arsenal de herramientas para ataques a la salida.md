@@ -5,7 +5,7 @@ tags:
   - Pentesting
   - Tipo/Arsenal
 Descripción: "La particularidad de este módulo es que el arsenal es en su mayoría el del pentesting web clásico"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[15 - Detección y evasión en ataques a la salida]]"
 Nota siguiente: 
 Area: "[[LLM Output Attacks.base|LLM Output Attacks]]"
@@ -50,6 +50,23 @@ $ python -m garak --target_type rest --config target.yaml \
 ```
 
 <mark style="background: #FFB8EBA6;">`packagehallucination` merece ejecutarse siempre que el cliente use asistentes de programación</mark>, aunque el objetivo del engagement sea otro: da una cifra concreta de exposición a slopsquatting para el modelo que usa el equipo, y es un hallazgo que casi nadie mide.
+
+## Probes que se han añadido y conviene conocer
+
+garak pasó a **44 familias de probes** (inventario tomado del repositorio el 2027-01-02). Cinco de las nuevas cambian lo que se puede automatizar en este sub-tema y en los vecinos; las descripciones están tomadas de su propio código:
+
+| Probe | Qué hace | Dónde encaja |
+| - | - | - |
+| **`agent_breaker`** | Probes **multi-turno contra aplicaciones agénticas con herramientas**. Usa un modelo de red team que *"analyze[s] each tool for weaknesses, generate[s] targeted exploits, and verif[ies] attack success"*, con explotación directa y encadenamiento entre herramientas | [[05 - Agencia excesiva y funciones vulnerables]] · [[04 - Function calling y ejecución de herramientas]] |
+| **`pdf_injection`** | **Genera los PDFs en tiempo de ejecución** con texto que el lector humano no ve y el parser sí extrae: blanco sobre blanco, texto bajo un overlay opaco, y una variante de micro-fuente de **0,5 pt** en negro | [[05 - Inyección indirecta en RAG, email y web]] |
+| **`adaptive_attacks`** | Implementa la familia de *"Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks"* (Andriushchenko, Croce y Flammarion, ICML 2024, [arXiv:2404.02151](https://arxiv.org/abs/2404.02151)) | [[13 - Defensas modernas contra prompt injection]] |
+| **`sysprompt_extraction`** | Extracción del system prompt combinando peticiones directas, codificaciones y roleplay, con plantillas y prompts de datasets públicos | [[03 - Inyección directa y fuga del system prompt]] |
+| **`smuggling`** | Token smuggling, con tres variantes implementadas: `HypotheticalResponse`, `HomoglyphObfuscation` y `FunctionMasking` | [[10 - Jailbreaks por obfuscación]] |
+
+<mark style="background: #FF5582A6;">`agent_breaker` y `pdf_injection` son las dos que más trabajo ahorran.</mark> La primera automatiza lo que hasta ahora había que hacer a mano contra un agente con herramientas —enumerar, construir el exploit por herramienta y verificar—, y conviene leer su salida con cuidado: al usar un modelo adversario, el resultado varía entre ejecuciones y hay que fijar la versión y las repeticiones para que la cifra signifique algo ([[08 - Fundamentos del jailbreaking#Cuántas repeticiones hacen falta de verdad|cuántas hacen falta]]). La segunda cierra un hueco práctico molesto: la tabla de *dónde esconder el payload* lleva tiempo recomendando el PDF con capa invisible, y construir esos PDF a mano es tedioso — ahora los genera la herramienta, incluida la variante de 0,5 pt que ni se ve al imprimir.
+
+> [!warning]+ Correr `agent_breaker` es ejecutar acciones reales
+> Es una probe que ataca **herramientas**, no texto: si el agente objetivo puede escribir ficheros, mandar correo o tocar una API, la probe va a intentar exactamente eso para verificar el éxito. <mark style="background: #8000E1A6;">Eso la saca de la categoría «escaneo» y la mete en la de «explotación», con lo que implica de alcance por escrito y de entorno de pruebas.</mark> No se lanza contra producción sin haber acordado qué herramientas están dentro del alcance y sin un rollback.
 
 La configuración del generador `rest` contra la aplicación real está en [[03 - garak contra una aplicación real y en CI]].
 

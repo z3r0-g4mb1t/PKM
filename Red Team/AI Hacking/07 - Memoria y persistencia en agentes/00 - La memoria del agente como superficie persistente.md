@@ -6,7 +6,7 @@ tags:
   - Pentesting/Post-Explotacion
   - Tipo/Introduccion
 Descripción: "La memoria es el único componente que el agente escribe y relee: convierte una inyección de un turno en persistencia, y es el lugar donde se instala un atacante"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2027-01-02
 Nota previa: 
 Nota siguiente: "[[01 - Envenenamiento de memoria y backdoors por recuperación]]"
 Area: "[[Memoria de agentes.base|Memoria de agentes]]"
@@ -54,6 +54,33 @@ Para no partir de cero. Las cifras importantes, con su contexto:
 
 > [!warning]+ Caveat de madurez que hay que dar al citar
 > <mark style="background: #FF5582A6;">Ninguno de estos trabajos declara un *venue* con revisión por pares en su campo de comentarios de arXiv</mark> — ni *Hidden in Memory*, ni PMPA, ni MemoryDojo, ni MemoryGraft. Son preprints, varios de ellos de grupos reconocidos (CISPA en *Hidden in Memory*; el AI Red Team de Microsoft en MemoryDojo), pero preprints. Al llevar estas cifras a un informe conviene decirlo: la convergencia de resultados entre grupos independientes es el argumento, no la autoridad de una publicación.
+
+# El caso en producto: «ChatGPT Tainted Memories»
+
+Todo lo anterior es laboratorio. El contrapunto que hacía falta es una divulgación contra un **producto comercial**, y la hay: *ChatGPT Tainted Memories*, publicada por **LayerX** (hoy parte de Akamai) el **27 de octubre de 2025**, firmada por Roy Paz, contra el navegador ChatGPT Atlas — lanzado apenas seis días antes.
+
+<mark style="background: #ADCCFFA6;">El mecanismo no es una inyección de prompt: es un **CSRF**.</mark> La sección del artículo se titula literalmente *"Using Cross-Site Request Forgery (CSRF) To Access LLMs"*, y la cadena que describe tiene cinco pasos:
+
+1. El usuario tiene sesión abierta en ChatGPT, con su cookie o token en el navegador.
+2. Hace clic en un enlace malicioso que lo lleva a una página controlada por el atacante.
+3. Esa página lanza una petición CSRF que **reutiliza la autenticación que el usuario ya tiene**.
+4. La petición escribe instrucciones ocultas en la memoria de ChatGPT — *"The CSRF exploit injects hidden instructions into ChatGPT's memory, without the user's knowledge"*.
+5. En la siguiente consulta ordinaria del usuario, esas memorias se invocan.
+
+Lo que lo hace peor que un envenenamiento de memoria normal es el alcance de la persistencia: según LayerX la infección queda *"persistent across all devices that the account is used on"* y se mantiene aunque el usuario cambie de navegador. <mark style="background: #8000E1A6;">La memoria está atada a la **cuenta**, no al cliente, así que reinstalar el navegador o cambiar de equipo no limpia nada</mark> — y eso rompe el reflejo habitual de respuesta a incidentes.
+
+> [!warning]+ Tres cautelas al citar este caso, y son importantes
+> Es material de un proveedor de seguridad sobre un producto de la competencia indirecta, así que conviene separar lo que está demostrado de lo que se afirma.
+>
+> **1. El RCE se afirma, no se demuestra.** El artículo dice que permite *"inject malicious instructions into ChatGPT's 'memory' and execute remote code"*, pero la prueba de concepto que enseña es ilustrativa: un script generado por ChatGPT que *"could, for instance, fetch remote code (e.g., from a hostile server) and attempt to run it with elevated privileges"*. <mark style="background: #FF5582A6;">«Podría intentar» no es una ejecución demostrada.</mark> En un informe, el impacto defendible es la escritura persistente en la memoria de la cuenta; el RCE es la hipótesis del autor.
+>
+> **2. Las cifras famosas son de otra prueba.** Los datos que más circulan —*"out of 103 in-the-wild attacks that LayerX tested, ChatGPT Atlas allowed 97 to go through, a whopping 94.2% failure rate"*, frente a Edge con 53 % y Chrome con 47 % de bloqueo— miden **protección contra phishing y páginas web maliciosas**, no esta vulnerabilidad. Mezclarlas es el error de lectura habitual: el 94,2 % no dice nada sobre el CSRF de memoria.
+>
+> **3. No hay CVE y no consta el desenlace.** El artículo dice que se reportó *"under Responsible Disclosure procedures"* y **omite deliberadamente el detalle técnico**; no indica si OpenAI lo parcheó ni cuándo. Hay cobertura secundaria que afirma que OpenAI disputó el hallazgo por no poder reproducirlo, pero no he localizado confirmación de ninguna de las dos partes, así que no se cita como hecho.
+>
+> Aun con las tres cautelas, el caso vale justo por lo que la nota anterior echaba en falta: <mark style="background: #FFB86CA6;">demuestra que el vector de memoria salió del laboratorio y llegó a un producto de consumo</mark>, y aporta una vía —CSRF contra el endpoint de memoria— que ningún paper de la lista de arriba contempla, porque todos asumen que el texto entra por el canal de conversación.
+
+Para el reconocimiento eso añade una pregunta concreta: **qué protege la escritura en memoria**. Si la memoria se modifica por una petición HTTP autenticada con la sesión del usuario, hay que comprobar si esa petición exige algo más que la cookie — token anti-CSRF, cabecera personalizada, `SameSite` estricto o confirmación explícita. Es seguridad web clásica aplicada a un componente de IA, y es donde la experiencia de [[01 - Fundamentos y defensas de CSRF|CSRF]] de toda la vida rinde directamente.
 
 # Reconocimiento
 

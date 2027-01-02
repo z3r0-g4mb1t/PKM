@@ -4,7 +4,7 @@ tags:
   - Pentesting
   - Tipo/Arsenal
 Descripción: "El set para auditar la app y la infra de un despliegue de IA: escaneo del stack de MLOps, análisis de artefactos y explotación de la capa de aplicación"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2027-01-01
 Nota previa: "[[12 - Detección y evasión en aplicación y sistema]]"
 Nota siguiente:
 Area: "[[Aplicación y sistema.base|Aplicación y sistema]]"
@@ -81,10 +81,17 @@ Las que sí nacieron para esto y merece la pena conocer, aunque muchas sean come
 
 | Herramienta | Para qué |
 | - | - |
-| **Plataformas `huntr` / Protect AI** | Base de datos de vulnerabilidades del stack de ML/IA. La referencia para saber qué CVE afecta a qué versión de qué framework |
 | **`HiddenLayer`** (comercial) | Escaneo de modelos, detección y respuesta, postura de seguridad sobre el pipeline de MLOps |
 | **`Garak` + `PyRIT`** | El equivalente open-source para el modelo; ver arriba |
 | **`grype` / `trivy` / `pip-audit`** | Escaneo de dependencias del stack. Un SBOM del entorno de ML y escaneo continuo |
+| **NVD + `OSV`** | Para cruzar versión de framework con CVE. <mark style="background: #FF5582A6;">Es aquí donde hay que mirar ahora, no en `huntr`</mark> — ver el aviso de abajo |
+
+> [!warning]+ `huntr` ya no es la base de datos de vulnerabilidades de ML
+> Era la referencia para cruzar «qué CVE afecta a qué versión de qué framework», y muchas guías lo siguen citando así. <mark style="background: #FFB86CA6;">Hoy no lo es.</mark> Protect AI, que lo operaba, **fue adquirida por Palo Alto Networks** (anunciado el 28-abr-2025, cerrado en julio de 2025) y su sitio propio redirige a **Prisma AIRS**. [huntr.com](https://huntr.com/) es ahora una **plataforma de retos con premio**: *"Hack the AI. Secure the Bag."*, `pot` por reto, `leaderboard` y fecha de cierre, con el pie *"Supported by Palo Alto Networks and Prisma AIRS"* y copyright de Palo Alto. En la navegación **no hay flujo de envío de reportes** ni programa de bounty sobre repositorios open source (verificado contra la página el 2027-01-01).
+>
+> Dos consecuencias prácticas:
+> 1. **Para el cruce versión↔CVE**, usar NVD y [OSV](https://osv.dev/), que sí cubren el ecosistema Python/ML por paquete y versión.
+> 2. **Como campo de entrenamiento sigue valiendo mucho, y es justo del tema**: sus retos son agénticos y con objetivo declarado —*Lockdown: Make the Agent Break Its Own Rules*, *Inside Job – Three Agents, Three Secrets*, *Hack AskNova – the Stock Trading Agent*, con `pot` de 15.000 $—, así que son el sitio donde practicar lo de [[00 - Superficie de ataque de un sistema multiagente|multiagente]] y [[04 - Rogue actions y agencia excesiva|rogue actions]] contra un objetivo real y autorizado.
 
 # Flujo sugerido para el engagement
 

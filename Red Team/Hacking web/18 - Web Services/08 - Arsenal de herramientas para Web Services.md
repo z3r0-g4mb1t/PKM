@@ -7,7 +7,7 @@ tags:
 Descripción: "Qué herramienta de SOAP sigue viva y cuál lleva ocho años parada, con el comando que la hace útil y las alternativas cuando el stack es binario"
 Fecha de actualización: 2026-12-23
 Nota previa: "[[07 - Detección y evasión en Web Services]]"
-Nota siguiente: ""
+Nota siguiente: "[[09 - Playbook de Web Services]]"
 Area: "[[Web Services.base|Web Services]]"
 ---
 

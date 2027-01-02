@@ -7,7 +7,7 @@ tags:
 Descripción: "El set de herramientas para cruzar el perímetro sin que te bloqueen ni te cacen, organizado por la capa que evades — no por velocidad de escaneo"
 Fecha de actualización: 2026-12-26
 Nota previa: "[[10 - IDS, IPS y NDR por dentro - Suricata, Snort y Zeek]]"
-Nota siguiente:
+Nota siguiente: "[[12 - Playbook de la evasión de perímetro]]"
 Area: "[[Evasión de perímetro.base|Evasión de perímetro]]"
 ---
 
@@ -67,6 +67,8 @@ Parecerse a lo legítimo cuando el perímetro mira el contenido ([[05 - DPI, ins
 <mark style="background: #FF5582A6;">En redes *dual-stack*, la política IPv6 casi nunca replica la de IPv4</mark>. Es de lo más rentable que queda:
 
 - **`nmap -6`**, **[[04 - naabu - descubrimiento de puertos|naabu]] `-iv 6`**, **[[02 - alterx y dnsx - permutación y resolución masiva|dnsx]] `-aaaa`** — descubrir la superficie IPv6 que el filtrado olvidó.
+
+El procedimiento que decide **cuándo** se saca cada una —y en qué orden— es [[12 - Playbook de la evasión de perímetro]].
 
 # Elegir por capa
 

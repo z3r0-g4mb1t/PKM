@@ -6,7 +6,7 @@ tags:
 Descripción: "Las cuatro PoC de Vanhoef con su estado real, el requisito de drivers parcheados que las condiciona y qué ve un WIDS de cada una"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[05 - MacStealer y el aislamiento que no aísla]]"
-Nota siguiente: 
+Nota siguiente: "[[07 - Playbook de los ataques a nivel de trama]]"
 Area: "[[Trama.base|Trama]]"
 ---
 
@@ -41,6 +41,8 @@ Todo el arsenal de esta familia sale del mismo grupo de investigación, y eso co
 | Alfa AWUS036ACH | Sí | **No** | Sí |
 
 La vía práctica es la **imagen USB en vivo** que distribuye el proyecto FragAttacks, con los drivers modificados ya instalados. Compilarlos a mano es la parte que más tiempo consume y la que más falla.
+
+El procedimiento que ordena estas pruebas —con el hardware como fase cero y el criterio de abandono— es [[07 - Playbook de los ataques a nivel de trama]].
 
 # Por tarea
 

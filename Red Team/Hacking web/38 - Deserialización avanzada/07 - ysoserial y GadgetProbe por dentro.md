@@ -56,5 +56,7 @@ Aquí es donde las guías mienten por omisión: varias de estas herramientas est
 > [!warning]+ Antes del engagement
 > Comprobar el último commit/release de cada herramienta contra la API de GitHub (regla del vault). Plan por defecto: `ysoserial` desde `master` + `Java-Deserialization-Scanner` en Burp para el probing; GadgetProbe solo si su wordlist aún te sirve.
 
+La tabla de decisión que convierte el inventario del `classpath` en una cadena concreta está en [[18 - Playbook de deserialización avanzada]].
+
 > [!info]+ Fuentes
 > Arquitectura y paquete `exploit`: [frohoff/ysoserial](https://github.com/frohoff/ysoserial). GadgetProbe: [BishopFox/GadgetProbe](https://github.com/BishopFox/GadgetProbe). Scanner de Burp: [federicodotta/Java-Deserialization-Scanner](https://github.com/federicodotta/Java-Deserialization-Scanner). Automatización 2026: [Waratek](https://waratek.com/blogs/ai-java-deserialization-gadget-chains/).

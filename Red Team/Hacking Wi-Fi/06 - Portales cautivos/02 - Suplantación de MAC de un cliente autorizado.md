@@ -132,7 +132,7 @@ El `| 2` fija el bit local y el `& 254` limpia el de multidifusión. Una MAC sin
 | Límite de dispositivos por cuenta, con detección de duplicados | El NAS detecta el bucle de reasociación |
 | Portal con *heartbeat* desde un agente | Requiere software en el cliente |
 
-La segunda es la más habitual en hoteles de cadena: la MAC te deja salir, pero cualquier petición HTTP sigue recibiendo el portal porque el estado está en una cookie. La solución entonces es capturar también esa cookie, lo que ya es [[03 - Secuestro de la sesión de un cliente]].
+La segunda es la más habitual en hoteles de cadena: la MAC te deja salir, pero cualquier petición HTTP sigue recibiendo el portal porque el estado está en una cookie. La solución entonces es capturar también esa cookie, lo que ya es [[03 - Secuestro de la sesión de un cliente]]. El orden completo de familias está en [[09 - Playbook del bypass de portales cautivos]].
 
 # Qué reportar
 

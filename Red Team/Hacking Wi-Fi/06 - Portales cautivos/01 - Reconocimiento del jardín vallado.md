@@ -153,7 +153,7 @@ Cada host que responda es un candidato a suplantación de MAC. Lo que hay que an
 | Portal con formulario propio | ☐ | Ataque de aplicación |
 | Jardín con rangos de CDN | ☐ | *Relay* detrás de IP permitida |
 
-Rellenar esa tabla antes de tocar nada es lo que convierte el bypass en un procedimiento y no en una serie de intentos.
+Rellenar esa tabla antes de tocar nada es lo que convierte el bypass en un procedimiento y no en una serie de intentos — y el procedimiento, con lo que habilita cada casilla, es [[09 - Playbook del bypass de portales cautivos]].
 
 > [!info]+ Fuentes de esta nota
 > Opción 114 de DHCP y la API de portal cautivo, de los [RFC 8910](https://www.rfc-editor.org/rfc/rfc8910.html) y [RFC 8908](https://www.rfc-editor.org/rfc/rfc8908.html). Técnica del *listener* único con redirección de todo el rango, adaptada del método descrito en [[03 - Egress filtering - por dónde se sale]]. Opciones de `nmap` (`-Pn -sT --open`) y de `arp-scan` (`--localnet`) verificadas contra sus respectivas páginas de manual.

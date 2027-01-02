@@ -47,6 +47,8 @@ Las **parameter entities** son el otro ingrediente: se declaran con `%` (`<!ENTI
 
 # Técnica 1: envolver en CDATA
 
+Cuándo toca cada una de las cuatro salidas, por orden de coste, en [[21 - Playbook de XXE]].
+
 Una sección `CDATA` (`<![CDATA[ ... ]]>`) le dice al parser que trate su contenido como texto crudo y no intente interpretarlo. Envolver el fichero en una <mark style="background: #FFB86CA6;">permite leer contenido con `<`, `>` y `&` sin codificarlo</mark>, y funciona en cualquier stack —no solo PHP, a diferencia de `php://filter`—.
 
 En tu servidor, un `xxe.dtd` que compone las tres piezas:

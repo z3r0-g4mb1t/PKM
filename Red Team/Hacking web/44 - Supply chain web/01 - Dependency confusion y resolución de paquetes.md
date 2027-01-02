@@ -79,6 +79,8 @@ La parte reportable se hace entera sin tocar ningún registro:
 > [!tip]+ El hermano: cuando el nombre **sí** estuvo registrado
 > La dependency confusion explota un nombre que nunca se registró. Hay una variante que explota uno que se registró y **volvió a quedar libre** tras un renombrado de organización, con el agravante de que el paquete sí existe, tiene reputación y acumula descargas reales. Se trata en [[07 - Repo jacking - reclamación de namespaces abandonados]], con las cifras medidas en el Terraform Registry y en Packagist.
 
+Esos cuatro pasos son la fase de dependencias del [[09 - Playbook de supply chain web|playbook]], que encadena además con el repo jacking.
+
 # El equivalente en otros ecosistemas (verificado)
 
 El patrón es del cliente de paquetes, no de npm. Lo interesante es que **cada proyecto lo trata de forma distinta en su documentación**, y eso cambia cómo se redacta el reporte.

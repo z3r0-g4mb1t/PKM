@@ -109,6 +109,8 @@ Dos mecanismos que conviene entender para no sacar conclusiones falsas.
 
 - La clave puede fijarse con `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (base64, de 16, 24 o 32 bytes). <mark style="background: #FF5582A6;">Una clave fijada y filtrada —en un `.env` expuesto, en una imagen de contenedor, en el historial de un repositorio— descifra los cierres de todos los builds</mark>, que es justamente lo que la rotación por build estaba evitando. Es un objetivo de búsqueda concreto en [[29 - Recon de JavaScript|recon de JavaScript]] y en secretos de CI.
 
+Dónde encajan estas cuatro pruebas dentro del engagement completo: [[05 - Playbook de frameworks SSR modernos|playbook]], fase 4.
+
 > [!tip]+ Cómo se reporta
 > El hallazgo no es "las Server Actions son endpoints públicos" — eso es el diseño, documentado, y te lo cerrarán como *informative*. El hallazgo es **esta acción concreta ejecuta esta operación concreta sin comprobar esta autorización concreta**. El PoC es la petición cruda, sin cookie o con la del rol bajo, y la evidencia es el cambio de estado que provoca: el registro borrado, la invitación creada, el plan cambiado. Con eso es un control de acceso roto de severidad normal, no una curiosidad de framework.
 

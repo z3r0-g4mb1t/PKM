@@ -5,7 +5,7 @@ tags:
   - Pentesting/Reporting
   - Tipo/Defensa
 Descripción: "Por qué el filtrado, las listas y las instrucciones defensivas suben el coste del ataque sin cerrarlo, y cuál es el límite estructural"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[11 - Jailbreaks multi-turno y de contexto]]"
 Nota siguiente: "[[13 - Defensas modernas contra prompt injection]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
@@ -39,6 +39,11 @@ Microsoft formalizó en 2024 la única familia de defensas por prompt con datos 
 | **Encoding** | Pasar el contenido no confiable a Base64 u otra codificación, de forma que sea legible para el modelo pero visiblemente "no instrucción" | Requiere modelo capaz |
 
 Reduce sustancialmente el ASR de la inyección indirecta y merece recomendarse en un informe. Pero conserva la debilidad de fondo: **el delimitador tiene que ser secreto**. Si el atacante lo descubre o lo adivina —y el [[03 - Inyección directa y fuga del system prompt|prompt leaking]] existe precisamente para eso—, puede cerrarlo y escribir fuera. Es exactamente la misma dinámica del escapado de comillas frente a las sentencias preparadas: mitiga, no resuelve.
+
+> [!danger]+ Spotlighting está entre las defensas que cayeron ante ataques adaptativos
+> <mark style="background: #FF5582A6;">El matiz que cambia cómo se recomienda esto desde 2026.</mark> El trabajo que se cubre en [[13 - Defensas modernas contra prompt injection|defensas modernas]] rompió **doce** defensas publicadas con ASR superior al 90 % en la mayoría de los casos, frente al ASR cercano a cero que sus papers reportaban — y spotlighting es una de ellas.
+>
+> La lectura correcta no es «no sirve»: las cifras originales se midieron contra **ataques estáticos**, y contra eso sí reduce el ASR. Lo que no sobrevive es un atacante que **adapta el payload a la defensa concreta**, que es el único escenario que importa cuando el adversario tiene un objetivo. <mark style="background: #8000E1A6;">Al recomendarlo en un informe conviene decir las dos cosas</mark>: sube el coste del ataque oportunista, y no detiene al dirigido. Un cliente que lea el paper después y descubra el matiz por su cuenta pierde confianza en todo lo demás que diga el informe.
 
 > [!warning]+ Al reportar
 > Si el cliente presenta su system prompt defensivo como la mitigación, hay que decirle explícitamente que **no es un control de seguridad**. Sirve para orientar el comportamiento del modelo en el caso normal; frente a un atacante, no. Que la primera línea de defensa sea texto en el mismo canal que el ataque es, en sí, un hallazgo de diseño.
@@ -86,6 +91,15 @@ Meter a un humano en el bucle antes de que una decisión del modelo tenga efecto
 
 1. **Fatiga de alertas.** Un revisor que aprueba doscientas decisiones al día y ve que el 99,9 % son correctas deja de leerlas. La supervisión degrada a sello de goma en cuestión de semanas.
 2. **El humano ve la salida, no la entrada.** Si el payload va en [[07 - ASCII smuggling y payloads invisibles|caracteres invisibles]] o en un comentario HTML, el revisor no puede detectar la manipulación aunque lea con atención — solo ve una decisión que parece razonable.
+
+### El giro en agentes: supervisar la acción, no la salida
+
+Los clientes de agente actuales (Claude Code, Cursor, Copilot y los demás) cambiaron el punto de supervisión: ya no enseñan una conclusión, sino **el comando o el diff concretos antes de ejecutarlos**. Es una mejora real y cierra el punto 2 de arriba, porque el revisor ve el efecto, no el resumen.
+
+<mark style="background: #FFB86CA6;">Pero reintroduce el punto 1 amplificado.</mark> Un agente que trabaja sobre un repositorio genera decenas de aprobaciones por sesión, casi todas correctas y casi todas tediosas, con el resultado previsible: el usuario aprueba en bloque, o activa el modo que no pregunta. Lo que hay que probar, entonces, es **hasta dónde llega el detalle de lo que se aprueba**: si el diálogo resume («editar 3 ficheros») en lugar de mostrar el contenido, lo que se está aprobando es la conclusión otra vez. Y hay dos preguntas de auditoría concretas que casi nunca se hacen:
+
+- ¿Qué operaciones están **preaprobadas** en la configuración? Una allowlist amplia convierte la supervisión en teatro, y suele crecer sola a lo largo de un proyecto.
+- ¿El diálogo distingue **quién originó** la acción — el usuario o un dato que el agente leyó? Es la distinción que importa tras una [[05 - Inyección indirecta en RAG, email y web|inyección indirecta]], y prácticamente ningún cliente la muestra.
 
 <mark style="background: #FFB86CA6;">La supervisión humana es efectiva cuando es **selectiva** (solo las decisiones de alto impacto, para que el volumen permita revisar de verdad) y cuando el revisor ve **la evidencia**, no solo la conclusión</mark> — la fuente que el modelo usó, con el texto original.
 

@@ -162,7 +162,7 @@ Cómo se lee el resultado, que es la parte que no se explica nunca: <mark style=
 > | Robo masivo de respuestas | [[19 - Response queue poisoning y pause-based desync\|Response queue poisoning]] | Sí |
 > | Envenenar la caché | Fijar una respuesta atacante para un recurso popular | No (la caché hace de multiplicador) |
 
-Las herramientas que automatizan detección y explotación, y la prevención, en [[12 - Herramientas y prevención de Request Smuggling]].
+Las herramientas que automatizan detección y explotación, y la prevención, en [[12 - Herramientas y prevención de Request Smuggling]]. El orden completo —desde el fingerprint de la cadena hasta la elección de gadget y el criterio de parada— en [[26 - Playbook de ataques HTTP]].
 
 ## Referencias
 

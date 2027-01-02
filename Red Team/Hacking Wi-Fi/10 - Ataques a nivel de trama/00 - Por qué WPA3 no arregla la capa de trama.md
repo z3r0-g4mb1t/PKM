@@ -95,6 +95,7 @@ La AWUS036ACM es la única que cubre 5 GHz y los dos modos sin firmware parchead
 4. [[04 - Los límites reales de PMF]] — qué protege y qué no.
 5. [[05 - MacStealer y el aislamiento que no aísla]] — el más moderno.
 6. [[06 - Detección y arsenal de la capa de trama]] — qué se ve y con qué se hace.
+7. [[07 - Playbook de los ataques a nivel de trama]] — el procedimiento completo de auditoría.
 
 > [!info]+ Fuentes de esta nota
 > La cita sobre la equivalencia de los ataques en WPA2 y WPA3, la aplicabilidad a TKIP y WEP, la advertencia sobre tarjetas que falsean el resultado y la tabla de tarjetas soportadas con sus modos, del [README de `vanhoefm/fragattacks`](https://github.com/vanhoefm/fragattacks), consultado el 2026-12-16. El paper es *"Fragment and Forge: Breaking Wi-Fi Through Frame Aggregation and Fragmentation"*, Mathy Vanhoef, USENIX Security 2021.

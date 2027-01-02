@@ -115,4 +115,4 @@ graph TD
 
 Y si nada funciona, WPS se descarta y se vuelve a la captura del handshake WPA2, que no depende de esto en absoluto.
 
-La vía de las listas cortas de candidatos es [[05 - PINs por defecto y bases de datos]].
+La vía de las listas cortas de candidatos es [[05 - PINs por defecto y bases de datos]]; cuándo abandonar WPS del todo, [[13 - Playbook del ataque a WPS]].

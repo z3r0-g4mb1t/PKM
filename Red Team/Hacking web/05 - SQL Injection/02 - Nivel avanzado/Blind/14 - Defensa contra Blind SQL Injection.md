@@ -7,7 +7,7 @@ tags:
 Descripción: "La defensa contra la blind SQLi es la de cualquier SQLi, más las contramedidas específicas de MSSQL que neutralizan xp_cmdshell, el leak NetNTLM y OPENROWSET"
 Fecha de actualización: 2026-12-10
 Nota previa: "[[13 - Herramientas para Blind SQLi]]"
-Nota siguiente:
+Nota siguiente: "[[15 - Playbook de Blind SQL Injection]]"
 Area: "[[SQLi Blind.base|SQLi Blind]]"
 ---
 La defensa contra la blind SQLi es la misma que contra cualquier SQLi —no hay nada especial en que la inyección sea ciega—. Las medidas base están en la nota canónica de [[09 - Mitigación de SQL Injection|mitigación]]; aquí se resume y se añaden las **contramedidas específicas de MSSQL**, que son las que neutralizan los ataques de este módulo.

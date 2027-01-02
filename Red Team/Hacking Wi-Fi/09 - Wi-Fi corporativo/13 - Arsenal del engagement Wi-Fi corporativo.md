@@ -6,7 +6,7 @@ tags:
 Descripción: "El set completo de un engagement inalámbrico corporativo, con el estado real de cada herramienta y la configuración mínima de la caja de ataque"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[12 - Detección y evasión en entorno corporativo]]"
-Nota siguiente: 
+Nota siguiente: "[[14 - Playbook del engagement Wi-Fi corporativo]]"
 Area: "[[Wi-Fi corporativo.base|Wi-Fi corporativo]]"
 ---
 

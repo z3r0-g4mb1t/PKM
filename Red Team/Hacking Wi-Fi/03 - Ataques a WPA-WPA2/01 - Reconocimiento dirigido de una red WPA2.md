@@ -110,7 +110,7 @@ $ tshark -r recon-01.pcapng -Y 'wlan.fc.type_subtype == 4 && wlan.ssid.len > 0' 
 
 # Qué sale del reconocimiento
 
-La salida útil no es una lista de redes, es una decisión por BSSID:
+La salida útil no es una lista de redes, es una decisión por BSSID, y el árbol completo de esa decisión está en [[15 - Playbook de ataque a WPA2]]:
 
 | Observado | Siguiente paso |
 | --------- | -------------- |

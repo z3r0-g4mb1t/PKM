@@ -88,6 +88,8 @@ En PostgreSQL todo son **roles**, y hay tres niveles que cambian radicalmente lo
 
 <mark style="background: #ADCCFFA6;">A diferencia de los módulos anteriores (caja negra), aquí partimos del código</mark>. En un assessment white-box el cliente entrega el fuente o el binario; nuestro trabajo es leerlo para encontrar las consultas vulnerables directamente. <mark style="background: #8000E1A6;">Es mucho más eficiente: vemos exactamente cómo se construye cada query y qué filtros se aplican</mark>, lo que permite diseñar el payload exacto y descubrir vulnerabilidades sutiles (second-order) que la caja negra ocultaría. Es, además, el modelo del *secure code review* y de SAST, cada vez más presente en el trabajo de AppSec.
 
+El orden en que se recorre todo esto durante un engagement —del binario al sink, qué rama toca según qué bloquea la explotación y hasta dónde escala cada privilegio— está en [[15 - Playbook de SQL Injection avanzada]].
+
 La aplicación objetivo del módulo, `BlueBird`, es una web Java Spring Boot con PostgreSQL, de la que solo tenemos el binario compilado. El primer paso white-box es recuperar su código fuente: [[01 - Decompilación de archivos Java]].
 
 > [!info]+ Fuentes

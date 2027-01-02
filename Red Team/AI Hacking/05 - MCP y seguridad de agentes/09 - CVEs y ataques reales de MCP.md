@@ -3,7 +3,7 @@ tags:
   - IA/Red-Team
   - Pentesting/Explotacion
 Descripción: "MCP pasó de curiosidad a más de 40 CVEs en el primer trimestre de 2026; los casos reales muestran qué clases de fallo se explotan de verdad y contra qué productos"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2027-01-02
 Nota previa: "[[08 - Seguridad de la autorización OAuth en MCP]]"
 Nota siguiente: "[[10 - Mitigación de la seguridad MCP]]"
 Area: "[[MCP.base|MCP]]"
@@ -36,10 +36,15 @@ Une dos mundos: una [[05 - Inyección indirecta en RAG, email y web|inyección i
 
 ## Rug pull — MCPoison
 
-> [!info]+ [CVE-2025-54136](https://www.tenable.com/blog/faq-cve-2025-54135-cve-2025-54136-vulnerabilities-in-cursor-curxecute-mcpoison) "MCPoison" · CVSS 8.8 · Check Point, jul. 2025
+> [!info]+ [CVE-2025-54136](https://www.tenable.com/blog/faq-cve-2025-54135-cve-2025-54136-vulnerabilities-in-cursor-curxecute-mcpoison) "MCPoison" · **CVSS 7.2** (no 8.8, ver abajo) · Check Point, jul. 2025
 > También en Cursor: aprobaba una configuración de servidor MCP **una vez** y no la re-validaba. Un servidor —o un `mcp.json` de repositorio modificado tras la aprobación— podía cambiar el comando ejecutado sin nueva confirmación.
 
 Es el [[07 - Rug pull y tool shadowing|rug pull]] catalogado. Confirma la lección: **la confianza sobre contenido mutable tiene que re-validarse en cada uso**.
+
+> [!warning]+ La puntuación que circula es 8.8 y el registro dice 7.2
+> Check Point, Tenable y la cobertura derivada dan **CVSS 8.8**. El registro del CVE Program, cuyo CNA es GitHub en nombre de Cursor, da **7.2 HIGH** con vector `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` (consultado el 2027-01-02). <mark style="background: #FFB8EBA6;">La diferencia está en `PR:H`: el ataque exige que el atacante **ya pueda escribir** en el repositorio que contiene el `mcp.json`.</mark>
+>
+> El matiz importa al reportar un caso equivalente en un cliente: si la escritura en el repo está al alcance de cualquier colaborador —lo habitual en un monorepo con muchos equipos—, ese `PR:H` es bajo en la práctica y el impacto real se acerca más al 8.8 de la prensa que al 7.2 del registro. <mark style="background: #FF5582A6;">Se argumenta con el entorno del cliente, no copiando la nota de un blog.</mark>
 
 ## Cadena de suministro — postmark-mcp
 

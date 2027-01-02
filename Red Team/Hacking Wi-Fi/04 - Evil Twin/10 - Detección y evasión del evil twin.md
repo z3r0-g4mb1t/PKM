@@ -117,6 +117,8 @@ Lo que sí reduce la huella, en orden de rendimiento:
 | **No ocultar el SSID** | La fuga de la PNL → [[01 - La lista de redes preferidas como superficie]] |
 | **Acceso condicional por dispositivo conforme** | El uso de una sesión robada |
 
+Las siete, convertidas en procedimiento, están en [[12 - Playbook del evil twin]].
+
 <mark style="background: #FFB8EBA6;">La sexta sorprende siempre al cliente</mark>, porque va en contra de lo que su proveedor le vendió. Ocultar el SSID no impide nada —cualquier escáner lo recupera de la primera reasociación— y obliga a todos los clientes a anunciarlo a gritos allá donde vayan.
 
 > [!info]+ Fuentes de esta nota

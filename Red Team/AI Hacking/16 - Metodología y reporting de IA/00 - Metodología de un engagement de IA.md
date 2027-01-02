@@ -128,7 +128,7 @@ Para estructurar el informe y hablar el idioma del cliente, verificados al 2026:
 | **NIST AI 100-2e2025** | La taxonomía técnica de referencia |
 | **MITRE ATLAS** | Tácticas y técnicas, para mapear como se hace con ATT&CK → [[06 - MITRE ATLAS y NIST AI RMF]] |
 | **OWASP ML Top 10** | <mark style="background: #FFB8EBA6;">Sigue en **v0.3 borrador / Incubator**: citarlo como borrador</mark> |
-| **AIVSS** | Puntuación, con reservas serias → [[03 - AIVSS, puntuar un hallazgo agéntico]] |
+| **AIVSS** | Puntuación agéntica. <mark style="background: #FFB8EBA6;">**v1.0 desde el 22-dic-2026**</mark>: clases categóricas y tablas de consulta, sin la aritmética rota de v0.5/v0.8 → [[03 - AIVSS, puntuar un hallazgo agéntico]] |
 | **MAESTRO** | Modelado de amenazas por capas para sistemas multiagente, de la CSA → callout de abajo |
 | **CSA Agentic AI Red Teaming Guide** | Las 12 categorías de amenaza agéntica, útiles como lista de cobertura → [[00 - Playbook de red teaming de IA]] |
 

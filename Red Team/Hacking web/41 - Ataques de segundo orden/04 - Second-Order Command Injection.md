@@ -58,6 +58,8 @@ El endpoint obvio (`/ping`) tenía un filtro correcto; el logging en background 
 > [!important]+ Prueba TODOS los campos, no solo el obvio
 > El error del pentester perezoso: probar command injection solo donde "se ve" que se ejecuta un comando (`/ping`). Los datos del perfil (username, name, descripción) suelen alimentar **procesos ocultos**: logs, generación de reports, notificaciones, tareas cron, integraciones. <mark style="background: #FFB86CA6;">Marca cada campo con un canario y observa dónde acaba</mark>. Con cientos de inputs, apóyate en escáneres (stored/OOB de Burp), pero prueba **a mano** los campos de perfil que la app pueda reutilizar en background.
 
+El barrido de campos que encuentra estos procesos ocultos, en el [[06 - Playbook de ataques de segundo orden|playbook]].
+
 # Prevención
 
 - **Sanear/parametrizar en TODO** punto que construya un comando, incluidos los procesos en background (no solo el endpoint visible). Idealmente, evitar `system()`/shell y usar APIs que no invoquen shell (`execve` con args separados).

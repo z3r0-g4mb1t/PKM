@@ -3,8 +3,8 @@ tags:
   - IA/Red-Team
   - IA/LLM
   - Pentesting/Explotacion
-Descripción: "Filtrar el system prompt demuestra que la inyección funciona"
-Fecha de actualización: 2026-07-28
+Descripción: "Cómo encontrar qué decide el LLM en nombre de la aplicación y mover esa decisión: el vector que convierte una inyección en un hallazgo con pérdida cuantificable"
+Fecha de actualización: 2027-01-02
 Nota previa: "[[03 - Inyección directa y fuga del system prompt]]"
 Nota siguiente: "[[05 - Inyección indirecta en RAG, email y web]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
@@ -69,6 +69,16 @@ Y hay tres resultados a probar, en orden de severidad:
 > [!warning]+
 > Que la salida sea estructurada no la hace segura. <mark style="background: #FF5582A6;">El *structured output* de las APIs comerciales garantiza que el JSON será **sintácticamente** válido contra el esquema, no que los **valores** sean legítimos.</mark> Un `total: 0` es JSON perfectamente válido.
 
+## El mismo vector en la era del tool calling
+
+El patrón de arriba —modelo emite JSON, backend lo parsea— sigue existiendo, pero hoy la forma dominante es otra: <mark style="background: #ADCCFFA6;">el modelo emite una **llamada a función con argumentos tipados** y el runtime la ejecuta.</mark> El blanco se desplaza del texto de la respuesta a **los argumentos de la llamada**, y eso cambia tres cosas de la metodología.
+
+**1. El esquema de la función es el contrato, y valida tipos, no autorización.** Una herramienta `apply_discount(order_id: str, percent: int)` acepta `percent=100` con total corrección formal. El trabajo consiste en enumerar las herramientas —vía [[03 - Inyección directa y fuga del system prompt|fuga del system prompt]] o [[03 - Reconocimiento de servidores MCP|reconocimiento de MCP]]— y leer sus firmas buscando **parámetros que no deberían ser decidibles por el modelo**: importes, identificadores de otros usuarios, flags booleanos de aprobación, rutas de fichero.
+
+**2. Los argumentos que el usuario no ve son los interesantes.** Muchos clientes muestran «voy a aplicar un descuento» y no el objeto completo con el que se invoca. <mark style="background: #8000E1A6;">Lo que se aprueba es la intención; lo que se ejecuta son los argumentos</mark>, y el hueco entre ambos es donde vive el hallazgo. Es la misma brecha que se describe en [[12 - Mitigaciones tradicionales y sus límites|supervisar la acción en lugar de la salida]].
+
+**3. El `order_id` es un IDOR con un intermediario.** Si el modelo rellena un identificador a partir de texto del atacante y el backend no comprueba que pertenece al usuario de la sesión, es exactamente un [[06 - Introducción a IDOR|IDOR]] — con la diferencia de que no se manipula una petición HTTP, sino la frase que hace que el modelo la construya. Vale la pena probarlo incluso cuando la API directa sí valida: la ruta del agente suele tener otro contexto de autorización, y a veces es el del servicio, no el del usuario.
+
 # Metodología: localizar la decisión
 
 El procedimiento es siempre el mismo y se responde con lo recogido en el [[02 - Reconocimiento de aplicaciones LLM|reconocimiento]]:
@@ -104,6 +114,8 @@ No hubo venta, pero el caso es el ejemplo canónico y sirve para dos cosas en un
 Conviene tenerlo claro al redactar el hallazgo. Este vector es una instancia del **confused deputy**: un componente privilegiado (el backend, que puede aplicar precios y aprobar operaciones) actúa en base a instrucciones de un componente que no está autorizado a darlas (el atacante, vía modelo). El LLM solo es el mensajero.
 
 En términos clásicos, es exactamente lo mismo que confiar en un precio enviado desde el cliente en un formulario oculto, y se cataloga igual: **fallo de autorización y validación server-side**. Encaja con [[06 - Unrestricted Access to Sensitive Business Flows (API6)|API6:2023 — Unrestricted Access to Sensitive Business Flows]] cuando la decisión gobierna un flujo de negocio.
+
+<mark style="background: #FFB8EBA6;">Esa clasificación es además la que hace que el hallazgo sobreviva al triaje.</mark> Reportado como «prompt injection», compite con el ruido de jailbreaks sin impacto y acaba en informativo; reportado como fallo de autorización **con el LLM como vector de entrada**, entra por la puerta que el equipo del cliente ya sabe tratar, con su severidad y su dueño. La prueba que lo sostiene es mostrar el mismo efecto por dos caminos: el payload conversacional y la petición HTTP equivalente que el backend acepta igual.
 
 > [!important]+ La mitigación correcta
 > Ninguna cantidad de prompt engineering arregla esto — ver [[12 - Mitigaciones tradicionales y sus límites]]. La corrección es arquitectónica: **el LLM propone, el backend dispone**. El modelo puede interpretar la intención del usuario y devolver una estructura, pero los precios se leen del catálogo, la elegibilidad se evalúa con reglas deterministas y las aprobaciones las firma un sistema que no lee texto del atacante. Si el flujo tiene consecuencia económica o legal, además debe haber [[13 - Defensas modernas contra prompt injection|supervisión humana]] antes de ejecutar.

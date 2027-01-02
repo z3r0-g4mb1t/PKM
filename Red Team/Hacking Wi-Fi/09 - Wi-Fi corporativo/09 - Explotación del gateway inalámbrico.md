@@ -107,7 +107,7 @@ $ cat /etc/raspap/*.json
 | Credenciales de gestión | Reutilización contra el dominio |
 | Tabla de clientes / DHCP | Inventario de dispositivos del cliente |
 
-<mark style="background: #8000E1A6;">La configuración de un AP suele resolver de golpe lo que el crackeo no consiguió en días</mark>. Por eso el gateway se enumera **antes** de lanzar ataques de diccionario largos, no después.
+<mark style="background: #8000E1A6;">La configuración de un AP suele resolver de golpe lo que el crackeo no consiguió en días</mark>. Por eso el gateway se enumera **antes** de lanzar ataques de diccionario largos, no después — es una de las tres reglas de [[14 - Playbook del engagement Wi-Fi corporativo]].
 
 En despliegues corporativos reales el objetivo equivalente no es un RaspAP sino un **WLC** (Cisco, Aruba, Ruckus, UniFi). Cambia la interfaz, no el razonamiento: la configuración exportada contiene las PSK de todas las WLAN, los secretos RADIUS y el mapa de VLAN. Su formato y cómo se craquean sus contraseñas están en [[09 - Contraseñas de dispositivos de red Cisco]].
 

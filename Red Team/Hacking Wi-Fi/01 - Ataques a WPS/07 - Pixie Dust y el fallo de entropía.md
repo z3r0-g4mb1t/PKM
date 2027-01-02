@@ -115,4 +115,4 @@ La mitigación no está en el protocolo sino en el firmware, y por eso es tan di
 2. **Desactivar WPS**, que es lo único que elimina la superficie completa.
 3. **No confiar en el bloqueo por intentos** como mitigación: no afecta en absoluto a este vector.
 
-La ejecución concreta con reaver y OneShot es [[08 - Ejecución del ataque Pixie Dust]].
+La ejecución concreta con reaver y OneShot es [[08 - Ejecución del ataque Pixie Dust]], y su lugar dentro del procedimiento, [[13 - Playbook del ataque a WPS]].

@@ -113,7 +113,7 @@ graph LR
     E --> F["Validación contra<br/>el handshake capturado"]
 ```
 
-Ese flujo es exactamente el de `fluxion`, y su paso de **validación contra un handshake previo** es lo que lo hace útil: descarta las contraseñas inventadas por el usuario. Pero depende de dos cosas que a menudo no se dan: un handshake capturable y **PMF desactivado** para poder mantener la deauth. Detalle en [[04 - Frameworks automatizados y cuál usar]].
+Ese flujo es exactamente el de `fluxion`, y su paso de **validación contra un handshake previo** es lo que lo hace útil: descarta las contraseñas inventadas por el usuario. Pero depende de dos cosas que a menudo no se dan: un handshake capturable y **PMF desactivado** para poder mantener la deauth. Detalle en [[04 - Frameworks automatizados y cuál usar]], y el encaje de esta variante dentro del procedimiento, en [[12 - Playbook del evil twin]].
 
 # Qué va en el informe
 

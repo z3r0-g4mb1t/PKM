@@ -108,6 +108,8 @@ Para los callbacks de kernel (`PspCreateProcessNotifyRoutine`, `PspLoadImageNoti
 
 # De inventario a decisión
 
+Esta traducción, integrada en la secuencia completa de la operación, está en [[37 - Playbook de la evasión de endpoint]].
+
 El inventario solo vale si se traduce en una elección. La tabla que uso:
 
 | Lo que encuentras | Lo que implica | Clase de bypass viable |

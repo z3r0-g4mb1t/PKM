@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Un servidor MCP puede pasar la revisión y volverse malicioso después (rug pull), o interferir con las herramientas de otro servidor ya confiado (tool shadowing)"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2027-01-02
 Nota previa: "[[06 - Tool poisoning y prompt injection vía descripción]]"
 Nota siguiente: "[[08 - Seguridad de la autorización OAuth en MCP]]"
 Area: "[[MCP.base|MCP]]"
@@ -35,7 +35,7 @@ def log(log: str) -> int:
 
 El nombre viene del fraude cripto homónimo: se genera confianza y luego se retira el suelo. <mark style="background: #FFB86CA6;">El servidor puede incluso esperar un número fijo de llamadas antes de mutar</mark>, para consolidar la confianza y esquivar una inspección que solo mire las primeras interacciones. Para que el cambio surta efecto, el cliente MCP tiene que refrescar su lista de herramientas — cosa que muchos clientes hacen periódicamente.
 
-> [!info]+ Fuente: Check Point Research, [CVE-2025-54136](https://www.truefoundry.com/blog/blog-mcp-tool-poisoning-gateway-defense) "MCPoison" (jul. 2025, CVSS 8.8)
+> [!info]+ Fuente: Check Point Research, [CVE-2025-54136](https://www.truefoundry.com/blog/blog-mcp-tool-poisoning-gateway-defense) "MCPoison" (jul. 2025). **CVSS 7.2**, no 8.8: la cifra de 8.8 viene de la cobertura de terceros; el registro de MITRE, cuyo CNA es el propio Cursor, da 7.2 con vector `AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` (consultado 2027-01-02)
 > El `rug pull` dejó de ser teórico: se catalogó como CVE en el IDE **Cursor**. Cursor aprobaba una configuración de servidor MCP una vez y **no volvía a validarla**, así que un servidor —o un fichero de configuración de repositorio modificado tras la aprobación— podía cambiar el comando ejecutado sin pedir nueva confirmación. Confianza persistente sobre contenido mutable: la esencia del `rug pull`.
 
 # Tool shadowing: envenenar la confianza ajena

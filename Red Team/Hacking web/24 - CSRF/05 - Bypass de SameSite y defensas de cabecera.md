@@ -171,6 +171,8 @@ El orden en que hay que probarlo en Repeater, de menos a más esfuerzo:
 
 <mark style="background: #8000E1A6;">Las pruebas 1 y 2 son las que más veces funcionan y las que menos se hacen</mark>, porque la intuición lleva a atacar la lógica de comparación en vez de su existencia. Son los tests `R1` y `O3` de XSRFProbe.
 
+Cuál de estas ramas aplica lo decide el `Set-Cookie` crudo, no la intuición: el criterio está en el [[12 - Playbook de CSRF y CORS|playbook]].
+
 Otra familia de bypass ataca el token en sí cuando es débil, o el formato del cuerpo cuando la app espera JSON: [[06 - Tokens CSRF débiles y CSRF con JSON]].
 
 > [!info]+ Fuentes de referencia

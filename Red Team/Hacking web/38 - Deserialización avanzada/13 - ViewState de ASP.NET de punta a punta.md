@@ -58,7 +58,7 @@ Esta es la parte que separa el lab del engagement real:
 > `CVE-2025-53690` (Sitecore) es exactamente esto: una `machineKey` estática distribuida en la documentación/plantillas del producto permitió forjar ViewState y lograr RCE masiva; está en el **catálogo KEV de CISA**. Es el mismo patrón que ya se vio con Telerik UI y otros: una clave compartida o por defecto convierte una feature en RCE preautenticada. Buscar siempre si el producto objetivo documenta o incluye una `machineKey`.
 
 > [!warning]+ Captura primero, forja después
-> Antes de forjar, **captura un `__VIEWSTATE` legítimo** de la app y pásalo por `blacklist3r`: si la clave es conocida/por defecto, te la da directamente y te ahorras buscar el `web.config`. Y confirma si va cifrado (necesitarás `decryptionKey`) o solo firmado.
+> El orden completo para conseguir la clave, de lo más barato a lo más caro, está en [[18 - Playbook de deserialización avanzada]]. Antes de forjar, **captura un `__VIEWSTATE` legítimo** de la app y pásalo por `blacklist3r`: si la clave es conocida/por defecto, te la da directamente y te ahorras buscar el `web.config`. Y confirma si va cifrado (necesitarás `decryptionKey`) o solo firmado.
 
 > [!info]+ Fuentes
 > Plugin ViewState: [pwntester/ysoserial.net](https://github.com/pwntester/ysoserial.net). Recuperación de claves: [Blacklist3r (NotSoSecure)](https://github.com/NotSoSecure/Blacklist3r). Técnica de referencia: [«Exploiting ViewState Deserialization», Soroush Dalili / PortSwigger](https://portswigger.net/kb/issues/00400a00_asp-net-viewstate-without-mac-enabled) y el aviso de `CVE-2025-53690` en el [KEV de CISA](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).

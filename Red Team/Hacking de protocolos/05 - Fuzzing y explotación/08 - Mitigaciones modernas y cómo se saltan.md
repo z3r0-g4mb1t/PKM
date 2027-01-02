@@ -172,6 +172,8 @@ Dos cosas, y conviene tenerlas presentes:
 
 ## Comprobarlo en un binario
 
+Cómo traducir este inventario en una decisión de hasta dónde llegar: [[10 - Playbook de fuzzing y explotación]].
+
 ```shell-session
 $ checksec --file=./servidor
 RELRO      STACK CANARY  NX       PIE      RPATH   FORTIFY

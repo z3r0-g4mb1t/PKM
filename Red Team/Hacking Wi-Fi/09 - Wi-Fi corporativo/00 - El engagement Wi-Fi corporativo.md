@@ -84,6 +84,8 @@ El punto de inflexión es **C**: en un pentest Wi-Fi, romper la clave de la red 
 
 Un matiz que conviene tener claro desde el principio: <mark style="background: #FFB8EBA6;">muchos de los ataques que se intentan **van a fallar**, y eso también es entregable</mark>. Un WIDS que detecta el rogue AP, un cliente que rechaza el certificado, un WPA3 sin modo transición: cada intento fallido documentado demuestra al cliente qué controles están funcionando, que es información por la que ha pagado igual.
 
+El procedimiento completo —en qué orden se ataca cada SSID, cuándo se enumera el gateway y cuándo se cierra una línea— está en [[14 - Playbook del engagement Wi-Fi corporativo]]. Esta nota acota el encargo; ese playbook lo ejecuta.
+
 # Ubicación en el vault
 
 Este sub-tema **no reexplica** las técnicas que tienen su propio módulo. Enlaza a ellas y desarrolla las transiciones, las decisiones y los callejones sin salida. Cuando una técnica aparece aquí por primera vez —porque su módulo aún no está extraído— se explica lo suficiente para ejecutarla, con un enlace al sitio donde se desarrollará a fondo.

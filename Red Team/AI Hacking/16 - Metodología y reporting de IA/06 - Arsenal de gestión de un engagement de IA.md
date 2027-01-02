@@ -75,7 +75,7 @@ El punto 1 es el argumento que hay que hacer al cliente: <mark style="background
 # Lo que no existe
 
 - **No hay escáner de sistemas agénticos.** Nada que apunte a un despliegue y enumere herramientas, identidades y canales. `mcp-scan` cubre la parte MCP; el resto es trabajo manual con canarios.
-- **No hay estándar de puntuación usable.** CVSS no expresa lo agéntico y AIVSS tiene el problema aritmético de [[03 - AIVSS, puntuar un hallazgo agéntico]].
+- **La puntuación dejó de ser un hueco, con matices.** CVSS sigue sin expresar lo agéntico, pero <mark style="background: #FFB8EBA6;">**AIVSS v1.0** (22-dic-2026) retiró el modelo aritmético que lo hacía inservible</mark> y lo sustituyó por clases categóricas y tablas de consulta. Es usable citando la versión; lo que no se usa es el calculador viejo ni una puntuación v0.5/v0.8 heredada → [[03 - AIVSS, puntuar un hallazgo agéntico]].
 - **No hay plantilla de informe de IA** de ninguna organización de referencia. La estructura de [[04 - Redactar un hallazgo de IA]] es propia.
 - **No hay forma de verificar una limpieza completa** cuando el sistema resume o comprime lo que se le escribió: borrar el registro no borra el resumen que lo absorbió ([[04 - Detección y auditoría de la memoria de un agente]]). Es una limitación que hay que declarar en el informe, no esconder.
 

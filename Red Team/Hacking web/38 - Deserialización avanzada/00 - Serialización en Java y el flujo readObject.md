@@ -67,7 +67,7 @@ Antes de instanciar, `ObjectInputStream` llama a `resolveClass(ObjectStreamClass
 - **Protocolos propietarios de servidores de aplicaciones**: T3 de WebLogic, el puerto de administración de JBoss/WildFly, etc. — históricamente una mina de RCE preautenticada. El detalle operativo de cada uno —puertos, rutas de invocador y las CVE encadenables— en [[03 - Servidores de aplicaciones Java legacy]].
 
 > [!important]+ El marcador que hay que memorizar
-> `AC ED 00 05` en hex, `rO0` en Base64 (y a menudo envuelto en gzip, `H4sI`). Si eso viaja entre cliente y servidor y lo modificas y el comportamiento cambia, hay caso. La confirmación sin gadgets la da [[02 - URLDNS - la sonda ciega de deserialización Java|URLDNS]].
+> `AC ED 00 05` en hex, `rO0` en Base64 (y a menudo envuelto en gzip, `H4sI`). Si eso viaja entre cliente y servidor y lo modificas y el comportamiento cambia, hay caso. La confirmación sin gadgets la da [[02 - URLDNS - la sonda ciega de deserialización Java|URLDNS]], y el orden completo del trabajo a partir de ahí —runtime, sink, formatter, gadget— está en [[18 - Playbook de deserialización avanzada]].
 
 > [!info]+ Fuentes
 > Formato y hooks: [Java Object Serialization Specification (Oracle)](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/index.html), secciones *Stream Elements* y *The ObjectInputStream Class*. Historia y modelo de ataque: [«Marshalling Pickles», Frohoff & Lawrence, AppSecCali 2015](https://frohoff.github.io/appseccali-marshalling-pickles/).

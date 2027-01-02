@@ -99,7 +99,7 @@ En los tres casos la detección es *a posteriori* y por **consecuencia**, no por
 
 # Reducir la huella
 
-Por orden de rentabilidad para un operador contra un objetivo con monitorización:
+Por orden de rentabilidad para un operador contra un objetivo con monitorización (el orden de pruebas que minimiza estas señales es la matriz de siete peticiones del [[12 - Playbook de CSRF y CORS|playbook]]):
 
 1. **Probar en Repeater, no con un escáner.** `XSRFProbe` o un barrido de Intruder generan cientos de fallos de token; la matriz manual de 6 peticiones, ninguno significativo.
 2. **No usar `evil.com` como `Origin` de prueba.** <mark style="background: #FFB86CA6;">Usa un subdominio del propio objetivo que no exista</mark> (`notexist.target.htb`) o un dominio neutro registrado: el test de reflejo funciona igual y no escribe un *canary* en el log del defensor.

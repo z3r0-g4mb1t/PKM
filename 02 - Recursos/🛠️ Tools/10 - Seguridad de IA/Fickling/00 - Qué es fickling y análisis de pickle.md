@@ -4,7 +4,7 @@ tags:
   - Pentesting/Explotacion
   - Tipo/Introduccion
 Descripción: "fickling es un descompilador, analizador estático y reescritor de bytecode para serializaciones pickle de Python"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: 
 Nota siguiente: "[[01 - Uso ofensivo y defensivo de fickling]]"
 Area: "[[Fickling.base|Fickling]]"
@@ -101,5 +101,7 @@ Es la vía para analizar exactamente el artefacto que se construye en [[13 - Eje
 
 En un engagement se usan en ese orden: escaneo masivo para triar, `fickling` sobre lo que salte. El uso ofensivo —inyectar payloads y verificar que un escáner no los detecta— está en [[01 - Uso ofensivo y defensivo de fickling]].
 
-> [!info]+ Disponible como plugin
-> Trail of Bits publica sus herramientas en un marketplace de plugins ya configurado en este entorno, junto a `static-analysis`, `semgrep-rule-creator` y `variant-analysis`. Ver la sección de plugins de `CLAUDE.md`.
+> [!info]+ El marketplace de Trail of Bits, con una precisión
+> Trail of Bits mantiene un marketplace de plugins para agentes de código en [`trailofbits/skills`](https://github.com/trailofbits/skills) (más [`skills-curated`](https://github.com/trailofbits/skills-curated), *"curated, community-vetted"*), con cerca de 50 plugins entre los que están `static-analysis`, `semgrep-rule-creator` y `variant-analysis`. <mark style="background: #FFB8EBA6;">`fickling` **no** es uno de ellos: es un paquete de PyPI y se instala con `pip`.</mark>
+>
+> De esa colección, los que tocan este vault son `supply-chain-risk-auditor`, `agentic-actions-auditor`, `insecure-defaults` y `cvss-scoring`. Inventario tomado del repositorio el 2027-01-02.

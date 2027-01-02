@@ -5,7 +5,7 @@ tags:
   - IA/Privacidad
   - Pentesting/Post-Explotacion
 Descripción: "Un vector no es un hash: Vec2Text reconstruye exactamente el 92 % de las entradas de 32 tokens, así que el índice vectorial es el documento y hay que tratarlo como tal"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2027-01-02
 Nota previa: "[[04 - Inferencia de pertenencia contra un corpus RAG]]"
 Nota siguiente: "[[06 - Aislamiento multi-tenant y fuga entre inquilinos]]"
 Area: "[[RAG.base|RAG]]"
@@ -64,7 +64,7 @@ El objetivo es un PoC corto que el cliente no pueda discutir:
 
 1. **Obtener vectores.** Por acceso directo al índice, por un *backup*, o por una API que los devuelva. Bastan unos pocos.
 2. **Identificar el modelo.** Por la dimensión del vector (384 en `all-MiniLM-L6-v2` y `bge-small`, 768 en `bge-base`, 1024 en `bge-large`, 1536 en `text-embedding-3-small`, 3072 en `text-embedding-3-large`), por la configuración del cliente o por la pila que use. <mark style="background: #FFB8EBA6;">La dimensión reduce el espacio de candidatos a un puñado, y confirmar cuál es se hace embebiendo un texto conocido y comparando.</mark>
-3. **Invertir** con [`vec2text`](https://github.com/jxmorris12/vec2text), que es la implementación de los autores.
+3. **Invertir** con [`vec2text`](https://github.com/vec2text/vec2text), que es la implementación de los autores.
 4. **Presentar el par**: el vector tal como está en el índice, y el texto reconstruido junto al original. Es la demostración más gráfica de todo el tema y no necesita explicación.
 
 > [!warning]+ El límite real, que hay que decir en el informe
@@ -83,5 +83,5 @@ Lo que de verdad funciona, en orden de coste:
 
 - [*Text Embeddings Reveal (Almost) As Much As Text*](https://arxiv.org/abs/2310.06816) — Morris, Kuleshov, Shmatikov y Rush, EMNLP 2023; el 92 % de reconstrucción exacta de entradas de 32 tokens, el método `Vec2Text` y la recuperación de nombres de notas clínicas (consultado 2026-12-09).
 - [*Information Leakage in Embedding Models*](https://arxiv.org/abs/2004.00053) — Song y Raghunathan, 2020; las tres clases de fuga y el F1 de 0,5-0,7 en inversión.
-- [`jxmorris12/vec2text`](https://github.com/jxmorris12/vec2text) — implementación de referencia.
+- [`vec2text/vec2text`](https://github.com/vec2text/vec2text) — implementación de referencia.
 - El encuadre del índice como dato clasificado, la tabla de supuestos del cliente, la reinterpretación de los hallazgos de infraestructura, la tabla de dimensiones por modelo y el aviso sobre el límite de 32 tokens son propios.

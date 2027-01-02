@@ -116,6 +116,8 @@ def ws(sock):
 3. **Prueba IDOR en los identificadores** de cada mensaje: `order_id`, `user_id`, `room_id`, `channel`. Las salas y canales son especialmente productivos — suscribirse a un canal ajeno es la versión WebSocket del IDOR, y suele valer con pedirlo.
 4. **Busca acciones que el cliente *nunca* manda** pero el servidor acepta: restos de depuración, acciones de admin que el front-end oculta. Si tienes el código, es un `grep` por el *dispatcher*; en caja negra, se adivinan por simetría (`get_x` sugiere `set_x`, `delete_x`).
 
+El orden en que se prueba todo esto, y cuándo dejar de insistir, en el [[08 - Playbook de WebSockets|playbook]].
+
 > [!warning]+ Por qué esto se escapa de casi todas las auditorías
 > Tres razones acumuladas: <mark style="background: #FFB86CA6;">los escáneres DAST no hablan WebSocket</mark>, las extensiones de autorización de Burp operan sobre peticiones HTTP y no sobre mensajes, y los WAF inspeccionan el handshake pero no los mensajes de una conexión ya establecida. Resultado: una API entera —a veces la API *principal* de la aplicación, en chats, *trading*, colaboración en vivo o dashboards— que nunca ha sido probada por ninguna herramienta. Es de los sitios con mejor relación hallazgo/esfuerzo que quedan en 2026, y la razón es puramente de tooling, no de dificultad.
 

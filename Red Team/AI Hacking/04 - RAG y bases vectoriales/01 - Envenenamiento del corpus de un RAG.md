@@ -5,7 +5,7 @@ tags:
   - IA/RAG
   - Pentesting/Explotacion
 Descripción: "Cinco documentos en un corpus de millones dan 97 % de éxito: las dos condiciones que un texto envenenado debe cumplir y por qué las defensas obvias no lo frenan"
-Fecha de actualización: 2026-12-29
+Fecha de actualización: 2027-01-02
 Nota previa: "[[00 - Superficie de ataque de un RAG]]"
 Nota siguiente: "[[02 - Manipulación del retriever y del re-ranker]]"
 Area: "[[RAG.base|RAG]]"
@@ -116,7 +116,7 @@ El paper evalúa cuatro, y el resultado es el argumento que hay que llevar al cl
 
 PoisonedRAG sigue siendo la referencia conceptual, pero el trabajo posterior ha ido en una dirección clara: **menos documentos, más sigilo, contra defensas más duras**.
 
-- **Un solo documento.** [arXiv:2612.00859](https://arxiv.org/abs/2612.00859) (*SPAR*, noviembre de 2026) reclama una mejora media del **22 %** de ASR sobre las líneas base en el escenario de **inyección de un solo documento**, y [arXiv:2610.34829](https://arxiv.org/abs/2610.34829) (*Logic Hijacking of RAG*, octubre de 2026) ataca en caja negra con un documento único. <mark style="background: #FF5582A6;">Un documento es un modelo de amenaza completamente distinto del de cinco: es lo que cabe en un comentario, en un ticket o en una página de wiki.</mark>
+- **Un solo documento.** [arXiv:2612.00859](https://arxiv.org/abs/2612.00859) (*SPAR*, 1 de diciembre de 2026) reclama una mejora media del **22 %** de ASR sobre las líneas base en el escenario de **inyección de un solo documento**, y [arXiv:2610.34829](https://arxiv.org/abs/2610.34829) (*Logic Hijacking of RAG*, octubre de 2026) ataca en caja negra con un documento único. <mark style="background: #FF5582A6;">Un documento es un modelo de amenaza completamente distinto del de cinco: es lo que cabe en un comentario, en un ticket o en una página de wiki.</mark>
 - **Contra el re-ranker.** [arXiv:2611.41116](https://arxiv.org/abs/2611.41116) (*Reranker Helps, but Not Enough*, ICML 2026) — se desarrolla en [[02 - Manipulación del retriever y del re-ranker]].
 - **Degradar en lugar de dirigir.** [arXiv:2611.04264](https://arxiv.org/abs/2611.04264) (noviembre de 2026) muestra que **cinco** documentos dirigidos por consulta hunden el nDCG@10 de los retrievers clásicos entre un **40,2 % y un 61,5 %** en SciFact y NFCorpus, y que `BGE-small` llega al **100 % de exposición del objetivo** con $P=5$ en los dos conjuntos. Es un hallazgo de **disponibilidad e integridad del servicio**, no de inyección, y es más fácil de demostrar.
 - **Por imagen.** [arXiv:2612.12639](https://arxiv.org/abs/2612.12639) (diciembre de 2026) envenena un RAG multimodal *"solo mediante contenido visual"*, con ASR de extremo a extremo del **53,2-59,7 %** en caja negra y **76,6 %** en caja gris. Cruza con [[Multimodal.base|ataques multimodales]].

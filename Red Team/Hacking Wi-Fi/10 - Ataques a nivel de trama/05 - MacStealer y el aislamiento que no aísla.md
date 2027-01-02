@@ -127,6 +127,8 @@ La mención de **multi-PSK** merece atención aparte: es la técnica de dar una 
 
 # Qué reportar
 
+Dónde encaja esta prueba dentro de la auditoría de capa de trama: [[07 - Playbook de los ataques a nivel de trama]].
+
 | Hallazgo | Severidad |
 | -------- | --------- |
 | El aislamiento de clientes **no está activado** | **Media**: ataque directo entre usuarios |

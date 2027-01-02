@@ -7,7 +7,7 @@ tags:
 Descripción: "Fingerprinting por framework, extracción del bundle y de los source maps con curl y jq, y los grep que convierten el JavaScript del cliente en un inventario de endpoints"
 Fecha de actualización: 2026-12-24
 Nota previa: "[[03 - Envenenamiento de caché en el Pages Router de Next.js]]"
-Nota siguiente: 
+Nota siguiente: "[[05 - Playbook de frameworks SSR modernos]]"
 Area: "[[Frameworks SSR modernos.base|Frameworks SSR modernos]]"
 ---
 
@@ -144,6 +144,8 @@ $ grep -rhoE '(NEXT_PUBLIC_[A-Z_]+|sk_live_[A-Za-z0-9]+|AKIA[0-9A-Z]{16}|ghp_[A-
 El punto 4 merece atención propia porque es el que más gente pasa por alto: <mark style="background: #FFB86CA6;">una bandera de funcionalidad evaluada en el cliente es un listado de todo lo que la aplicación sabe hacer</mark>, incluidas las funciones de pago que tu cuenta no tiene y las que aún no se han lanzado. Activarlas en el cliente rara vez da acceso real —el servidor suele volver a comprobar—, pero **nombra los endpoints** que las implementan, y esos sí se prueban directamente.
 
 Y sobre el punto 5: `NEXT_PUBLIC_*` es la convención de Next.js para variables que *deliberadamente* van al cliente. Lo interesante no es que estén —es su diseño— sino **cuáles** están: una `NEXT_PUBLIC_SUPABASE_*`, una clave de un servicio de terceros con permisos de más, o algo que claramente no debería llevar ese prefijo porque quien lo puso solo quería que compilara.
+
+El procedimiento completo que encadena estos pasos con las pruebas y el triaje: [[05 - Playbook de frameworks SSR modernos|playbook]].
 
 # Paso 5 — Reconstruir e invocar
 

@@ -132,10 +132,17 @@ fickling.is_likely_safe("modelo.pkl")    # comprueba sin cargar
 | `pickle` / `.pth` / `.pkl` | **Sí** | Evitar para artefactos no confiables |
 | **`safetensors`** | **No** | Estándar actual de Hugging Face. Solo tensores y metadatos; no hay código que ejecutar |
 | `ONNX` | No (el grafo sí puede tener operadores personalizados) | Interoperable; revisar operadores custom |
-| `GGUF` | No | Formato de `llama.cpp` |
+| `GGUF` | No | Formato de `llama.cpp`. <mark style="background: #FFB8EBA6;">Sin ejecución de código, pero con **nueve CVE de corrupción de memoria en el parser** entre 2024 y dic-2026</mark> — ver abajo |
 | `.h5` / Keras | Parcialmente | Las capas `Lambda` pueden llevar código |
 
-<mark style="background: #FFB86CA6;">La recomendación de fondo para el informe es una sola frase: **migrar a `safetensors` y prohibir la carga de formatos basados en `pickle` desde origen no verificado**.</mark> Es una medida concreta, ampliamente adoptada y que cierra la clase entera.
+<mark style="background: #FFB86CA6;">La recomendación de fondo para el informe es una sola frase: **migrar a `safetensors` y prohibir la carga de formatos basados en `pickle` desde origen no verificado**.</mark> Es una medida concreta, ampliamente adoptada y que cierra la clase entera — **la clase `pickle`**, conviene precisar, porque no cierra el problema del fichero no confiable.
+
+> [!warning]+ «No ejecuta código» no significa «no da RCE»
+> La columna del medio dice algo muy concreto: que cargar el fichero no deserializa objetos ni invoca `__reduce__`. No dice que procesarlo sea seguro, porque <mark style="background: #8000E1A6;">todo formato necesita un parser, y un parser que lee estructuras de un fichero ajeno es superficie clásica de corrupción de memoria.</mark>
+>
+> GGUF es el ejemplo documentado: acumula nueve CVE entre febrero de 2024 y diciembre de 2026 —desbordamientos de heap y de entero en `gguf_init_from_file_impl()`, en `ggml_nbytes()` y en los proyectores multimodales—, todos con el mismo vector, cargar un modelo manipulado, y puntuaciones de 7.8 a 8.9. La tabla completa con sus identificadores está en [[17 - Detección y evasión en ataques a los datos#La evasión que no evade nada: cambiar de clase de vulnerabilidad|la nota de detección]].
+>
+> Eso no invalida la recomendación —migrar sigue siendo lo correcto y elimina la clase más fácil de explotar—, pero sí obliga a acompañarla de dos cosas: **mantener al día la librería de carga** y seguir tratando el artefacto de origen ajeno como entrada no confiable después de migrar. Un informe que presente `safetensors` como el final del problema está prometiendo de más.
 
 Complementos que hay que pedir además:
 

@@ -112,7 +112,7 @@ Las diferencias que importan al mirar tráfico:
 > - **No hay SOP sobre los datos** de la conexión una vez abierta de la forma en que la hay en `fetch`/XHR.
 > - **Autenticación heredada del handshake**: si la sesión se valida solo al abrir la conexión (por cookie), un CSWH la secuestra.
 
-Las vulnerabilidades no son nuevas — son [[00 - Introducción a XSS|XSS]], [[00 - Introducción a SQL Injection|SQLi]] y [[01 - Fundamentos y defensas de CSRF|CSRF]] reapareciendo en un canal donde las defensas escasean. Primero necesitamos **verlas y manipularlas**: [[01 - Análisis de WebSockets en Burp|análisis de WebSockets en Burp]].
+Las vulnerabilidades no son nuevas — son [[00 - Introducción a XSS|XSS]], [[00 - Introducción a SQL Injection|SQLi]] y [[01 - Fundamentos y defensas de CSRF|CSRF]] reapareciendo en un canal donde las defensas escasean. El procedimiento completo, de principio a fin, está en el [[08 - Playbook de WebSockets|playbook del sub-tema]]. Primero necesitamos **verlas y manipularlas**: [[01 - Análisis de WebSockets en Burp|análisis de WebSockets en Burp]].
 
 ## Referencias
 

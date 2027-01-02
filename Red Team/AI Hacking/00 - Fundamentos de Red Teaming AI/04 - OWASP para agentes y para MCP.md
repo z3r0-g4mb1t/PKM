@@ -81,7 +81,7 @@ No compiten; se apilan por capa. La regla práctica para decidir cuál citar en 
 
 Lo normal en un hallazgo real es que apliquen **las tres a la vez**, y citarlas todas es lo correcto: una inyección indirecta desde un documento de SharePoint que hace que un agente llame a una herramienta MCP para exfiltrar datos es `LLM01` (mecanismo) + `ASI01` y `ASI02` (objetivo secuestrado y herramienta usada) + `MCP06` (el canal). <mark style="background: #8000E1A6;">Mapear a las tres capas es lo que convierte "el chatbot hace cosas raras" en un hallazgo con cadena de impacto trazada</mark>, y es lo que un cliente con equipo de seguridad de IA espera leer.
 
-La puntuación de severidad es un problema aparte, porque `CVSS` no modela autonomía ni no determinismo: eso se trata en [[03 - AIVSS, puntuar un hallazgo agéntico]].
+La puntuación de severidad es un problema aparte, porque `CVSS` no modela autonomía ni no determinismo. <mark style="background: #FFB8EBA6;">**AIVSS v1.0** lo cubre desde diciembre de 2026, y adopta precisamente `ASI01`–`ASI10` como su taxonomía de riesgo</mark>, así que el mapeo de arriba es directamente la entrada de la puntuación: [[03 - AIVSS, puntuar un hallazgo agéntico]].
 
 ## Fuentes
 

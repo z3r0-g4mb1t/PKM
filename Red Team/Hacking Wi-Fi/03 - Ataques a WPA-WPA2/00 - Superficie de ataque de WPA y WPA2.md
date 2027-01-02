@@ -31,6 +31,8 @@ graph TD
     J -->|"MD5 · GTC"| M["Credencial en claro o<br/>reto crackeable directo"]
 ```
 
+El procedimiento que recorre ese árbol durante un engagement —qué se lee antes de transmitir, qué rama toca y cuándo se abandona— está en [[15 - Playbook de ataque a WPA2]].
+
 El árbol tiene una propiedad que conviene interiorizar: <mark style="background: #8000E1A6;">las dos mitades no comparten casi nada</mark>. Contra PSK se ataca una **contraseña**, y todo el trabajo acaba siendo criptoanálisis offline con [[11 - Arsenal de cracking Wi-Fi|hashcat]]. Contra 802.1X se ataca una **relación de confianza** —la que el suplicante tiene (o no tiene) con el servidor RADIUS—, y el trabajo es ingeniería de protocolo en tiempo real. Un operador que trate Enterprise como "WPA2 con más pasos" pierde el engagement.
 
 # La mitad PSK: tres fuentes de material y un techo

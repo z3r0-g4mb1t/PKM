@@ -31,6 +31,8 @@ graph TD
     J -->|No| L["OWE puro: sin autenticar el AP<br/>→ evil twin"]
 ```
 
+El orden en que se recorre ese árbol durante un engagement —qué se clasifica antes de transmitir, qué rama toca y cuándo se cierra— está en [[14 - Playbook de ataque a WPA3]].
+
 <mark style="background: #FF5582A6;">Las dos ramas que más rinden no son criptográficas</mark>: el modo transición y el RSN Overriding. Las dos consisten en que el AP, por compatibilidad, anuncia a la vez algo fuerte y algo débil.
 
 # Qué deja atacar cada mecanismo

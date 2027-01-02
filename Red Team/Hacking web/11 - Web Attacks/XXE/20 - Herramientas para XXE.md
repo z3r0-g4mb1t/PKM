@@ -7,7 +7,7 @@ tags:
 Descripción: "XXEinjector con sus modos, la entrega del payload dentro de documentos ofimáticos y SVG, y los canales OOB sin montar infraestructura"
 Fecha de actualización: 2026-12-11
 Nota previa: "[[19 - Detección, evasión y prevención de XXE]]"
-Nota siguiente: ""
+Nota siguiente: "[[21 - Playbook de XXE]]"
 Area: "[[XXE.base|XXE]]"
 ---
 

@@ -89,6 +89,7 @@ El portal hostil es el menos conocido y el más útil en un entorno corporativo:
 5. **Qué se hace una vez dentro**: [[06 - Del AP hostil al MITM]], [[07 - Portales hostiles y entrega de carga]], [[08 - evilginx y el robo de sesión con MFA]].
 6. **Automatizar y llevarlo al campo**: [[04 - Frameworks automatizados y cuál usar]], [[09 - Hardware de campo - Flipper, ESP32 y Pineapple]].
 7. **Lo que deja y cómo se ve**: [[10 - Detección y evasión del evil twin]], [[11 - Arsenal del evil twin]].
+8. **El procedimiento completo, para usarlo en campo**: [[12 - Playbook del evil twin]].
 
 > [!info]+ Fuentes de esta nota
 > Obligatoriedad de PMF desde la certificación Wi-Fi 6 y en WPA3, de la [WPA3 Specification](https://www.wi-fi.org/system/files/WPA3%20Specification%20v3.3.pdf) de la Wi-Fi Alliance. Fecha de la última *release* de `wifiphisher` (v1.4, 2018-01-12) consultada en la API de GitHub el 2026-12-16. Las alertas de WIDS citadas, del catálogo de Kismet recogido en [[02 - Alertas y uso como WIDS]].

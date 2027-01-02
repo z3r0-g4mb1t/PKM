@@ -79,4 +79,4 @@ Los indicadores que sí delatan a un atacante, y que hay que pedir en la recomen
 > [!warning]+ La caza de SOAP en bug bounty
 > No lo verás en scopes de startups o SaaS modernos. <mark style="background: #8000E1A6;">Aparece en programas *enterprise* de scope amplio</mark>: banca, gobierno, telecom, subdominios *legacy* de empresas adquiridas, *middleware* de back-office y *backends* de apps móviles que aún hablan SOAP. Cuando aparece suele estar mal protegido, precisamente porque el tooling automático no llega.
 
-El instrumental concreto, con su estado real, en [[08 - Arsenal de herramientas para Web Services]].
+El procedimiento que ordena todo esto —qué se mira primero, qué rama seguir y cuándo parar— está en [[09 - Playbook de Web Services]]. El instrumental concreto, con su estado real, en [[08 - Arsenal de herramientas para Web Services]].

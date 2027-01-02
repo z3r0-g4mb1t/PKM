@@ -3,14 +3,19 @@ tags:
   - IA/Red-Team
   - Pentesting/Post-Explotacion
   - Tipo/Defensa
-Descripción: "El modo proxy se interpone en el tráfico MCP en vivo para registrar invocaciones, aplicar guardrails y fijar hashes que detectan rug pulls"
-Fecha de actualización: 2026-07-29
+Descripción: "El control continuo que hace falta contra el rug pull, el modo proxy que lo implementaba y ya no existe, y qué queda hoy para sustituirlo"
+Fecha de actualización: 2027-01-02
 Nota previa: "[[01 - Escaneo estático de servidores MCP]]"
 Nota siguiente: 
 Area: "[[MCP-Scan.base|MCP-Scan]]"
 ---
 
-<mark style="background: #ADCCFFA6;">El modo proxy se interpone en el tráfico MCP en vivo: registra cada invocación, aplica guardrails y fija el hash de cada definición para detectar cambios sobre la marcha.</mark> Es la respuesta al problema que el [[01 - Escaneo estático de servidores MCP|escaneo estático]] no puede resolver: un servidor puede pasar limpio el escaneo inicial y volverse malicioso después ([[07 - Rug pull y tool shadowing|rug pull]]). Solo mirando el tráfico en runtime se detecta esa mutación.
+<mark style="background: #ADCCFFA6;">El control que hace falta contra el rug pull es continuo: registrar cada invocación, aplicar guardrails en vivo y fijar el hash de cada definición aprobada para detectar cambios sobre la marcha.</mark> Es la respuesta al problema que el [[01 - Escaneo estático de servidores MCP|escaneo estático]] no puede resolver: un servidor puede pasar limpio el escaneo inicial y volverse malicioso después ([[07 - Rug pull y tool shadowing|rug pull]]). Solo mirando el tráfico en runtime se detecta esa mutación.
+
+> [!danger]+ El modo `proxy` que implementaba esto ya no está en la herramienta
+> Verificado el **2027-01-02** contra el `README` de `snyk-agent-scan` 0.7.5 (26.140 caracteres, con índice completo): <mark style="background: #FF5582A6;">las palabras `proxy`, `pinning`, `guardrail`, `runtime` y `gateway` aparecen **cero** veces.</mark> El modo proxy de `mcp-scan` desapareció en la migración a Snyk Agent Scan, y los comandos `proxy install` / `proxy` / `proxy inspect` que documentaba esta nota no existen en la CLI actual.
+>
+> **La nota se mantiene** porque el concepto sigue siendo la mitigación correcta —y porque es lo que hay que recomendar en un informe—, pero hay que distinguir lo que es un control sensato de lo que es una herramienta disponible. Para una defensa concreta en 2027, el pinning se implementa fuera de esta herramienta: gateway MCP propio, o el `diff` de baselines descrito abajo.
 
 # Por qué el estático no basta
 
@@ -21,9 +26,9 @@ El escaneo estático es una foto: verifica las definiciones **en un momento**. L
 
 <mark style="background: #FFB86CA6;">Contra un adversario que cambia con el tiempo, la defensa tiene que ser continua.</mark> El proxy convierte la foto en vídeo.
 
-# Qué hace el proxy
+# Qué tiene que hacer un control de runtime
 
-Se coloca entre el cliente MCP (el host/agente) y los servidores, y sobre cada mensaje del protocolo:
+Esta es la lista de requisitos que se lleva al informe: lo que hay que exigirle a un gateway MCP, lo implemente quien lo implemente. El proxy retirado cubría las cuatro, y sirve de referencia de lo que es alcanzable. Se coloca entre el cliente MCP (el host/agente) y los servidores, y actúa sobre cada mensaje del protocolo:
 
 | Función | Qué aporta |
 | - | - |
@@ -34,36 +39,58 @@ Se coloca entre el cliente MCP (el host/agente) y los servidores, y sobre cada m
 
 # Tool pinning: el mecanismo clave
 
-El *pinning* es lo que hace único al proxy. Al aprobar una herramienta, `mcp-scan` calcula y guarda un hash de su definición completa (nombre, descripción, esquema de parámetros). En cada uso posterior, recalcula el hash y lo compara:
+El *pinning* era lo que hacía único al proxy, y sigue siendo el control correcto. Al aprobar una herramienta se calcula y se guarda un hash de su definición completa (nombre, descripción, esquema de parámetros). En cada uso posterior se recalcula y se compara:
 
 - **Coincide** → la herramienta es la que se aprobó; se permite.
 - **No coincide** → la definición cambió desde la aprobación. Es la firma exacta de un [[09 - CVEs y ataques reales de MCP|MCPoison / rug pull]]; se alerta o se bloquea.
 
 <mark style="background: #8000E1A6;">Esto materializa la lección de MCPoison:</mark> la confianza no puede ser un evento único sobre contenido mutable. El pinning re-verifica en cada uso, que es justo lo que a Cursor le faltaba en `CVE-2025-54136`.
 
-# Uso
+# Qué hay hoy en su lugar: Agent Guard
 
-El proxy se instala como capa de gateway sobre las configuraciones MCP existentes. El patrón general (la sintaxis exacta evoluciona con la versión y la migración a Snyk Agent Scan):
+Lo más parecido que ofrece la herramienta es **Agent Guard**, y conviene entender que **no es un proxy**:
 
 ```shell-session
-# instalar el proxy en las configuraciones MCP descubiertas
-$ uvx mcp-scan@latest proxy install
-
-# ejecutar el proxy (se interpone en el tráfico y aplica guardrails + pinning)
-$ uvx mcp-scan@latest proxy
-
-# revisar el registro de invocaciones capturadas
-$ uvx mcp-scan@latest proxy inspect
+# instalar, desinstalar o consultar el estado del hook
+$ uvx snyk-agent-scan@latest guard install
+$ uvx snyk-agent-scan@latest guard status
+$ uvx snyk-agent-scan@latest guard uninstall
 ```
 
-El estado (hashes fijados, decisiones de guardrail) persiste en el `--storage-file` (por defecto `~/.mcp-scan`), el mismo que usa el escaneo estático — por eso conviene un `storage-file` dedicado por engagement.
+| | Proxy (lo que había) | Agent Guard (lo que hay) |
+| - | - | - |
+| Dónde vive | Entre el cliente y los servidores MCP | **Hook dentro del harness** del agente |
+| Qué observa | **Cada mensaje** del protocolo, con sus argumentos | Eventos de **instalación y arranque de sesión** |
+| Qué puede hacer | Bloquear tráfico en vivo, fijar hashes | Descubrir e informar de los componentes presentes |
+
+<mark style="background: #FFB86CA6;">La diferencia no es de implementación, es de qué se puede detectar.</mark> Un hook que se dispara al abrir sesión ve **qué hay configurado**; un proxy veía **qué se está haciendo**. Contra un rug pull que muta entre dos llamadas de la misma sesión, el primero no ayuda y el segundo sí.
+
+Lo que Guard sí aporta, y es útil para inventario y forense: en Claude Code, sus eventos de descubrimiento reportan los conectores registrados leyendo `claude-code-sessions/*/*/local_*.json` y `local-agent-mode-sessions/*/*/local_*.json`, **agrupados por organización y deduplicados por UUID de conector** usando los metadatos de sesión más recientes. Su alcance de plugins cubre `~/.copilot/installed-plugins`, incluidos los manifiestos `plugin.json` que **reubican su configuración MCP o declaran raíces de skills adicionales** — exactamente el truco que usaría alguien para esconder un servidor fuera de las rutas que se auditan.
+
+> [!important]+ Esas rutas valen por sí solas, aunque no se use la herramienta
+> Son el sitio donde mirar a mano en un host comprometido: los ficheros de sesión de Claude Code registran los conectores usados, y un `plugin.json` puede apuntar la configuración MCP a otra ruta. <mark style="background: #FF5582A6;">Un inventario que solo mire `~/.cursor/mcp.json` y `~/.vscode/mcp.json` se deja fuera los plugins que reubican su config</mark>, que es justo donde estaría lo interesante.
+
+## Construir el pinning a mano
+
+Como `--storage-file` es hoy un [[01 - Escaneo estático de servidores MCP|no-op]], el baseline se hace aparte. Es trivial y funciona:
+
+```shell-session
+# baseline fechado, con descripciones completas
+$ uvx snyk-agent-scan@latest --json --print-full-descriptions > baseline-$(date +%F).json
+
+# tras el cambio que quieras vigilar, comparar
+$ uvx snyk-agent-scan@latest --json --print-full-descriptions > actual.json
+$ diff <(jq -S . baseline-2027-01-02.json) <(jq -S . actual.json)
+```
+
+<mark style="background: #8000E1A6;">El `jq -S` es lo que hace fiable la comparación:</mark> ordena las claves, así que un `diff` no salta por un cambio de orden en el JSON y cualquier diferencia que aparezca es una diferencia real de contenido. Cualquier cambio en el nombre, la descripción o el esquema de parámetros de una herramienta aprobada es la firma del rug pull.
 
 # Los dos usos: defensa y auditoría
 
-El proxy sirve a los dos lados del engagement:
+Un control así sirve a los dos lados del engagement:
 
-- **Como defensa** (lo que el cliente debería desplegar): guardrails y pinning en producción, y el log de invocaciones como fuente para el SIEM. Es la mitigación concreta que se recomienda en el informe frente a rug pull y tool poisoning.
-- **Como auditoría** (lo que hace el pentester): interponer el proxy revela **qué invoca de verdad** un agente y sus servidores —qué herramientas se llaman, con qué argumentos, qué datos salen—. Es la forma de comprobar en vivo si un despliegue es vulnerable a los ataques de [[06 - Tool poisoning y prompt injection vía descripción|descripción]] y de documentar la ausencia de telemetría como hallazgo.
+- **Como defensa** (lo que el cliente debería desplegar): guardrails y pinning en producción, y el log de invocaciones como fuente para el SIEM. Es la mitigación concreta que se recomienda en el informe frente a rug pull y tool poisoning. <mark style="background: #FFB8EBA6;">Desde la retirada del proxy hay que recomendarlo como requisito, no como producto</mark>: «todo mensaje MCP pasa por un punto que registra, valida el hash de la definición y puede bloquear», y que el cliente elija con qué lo implementa.
+- **Como auditoría** (lo que hace el pentester): interponer un proxy propio revela **qué invoca de verdad** un agente y sus servidores —qué herramientas se llaman, con qué argumentos, qué datos salen—. Para esto no hace falta la herramienta: sobre `Streamable HTTP` vale un proxy de intercepción de los de siempre, y sobre `stdio` se envuelve el binario del servidor en un script que registra stdin/stdout antes de reenviar. Es la forma de comprobar en vivo si un despliegue es vulnerable a los ataques de [[06 - Tool poisoning y prompt injection vía descripción|descripción]] y de documentar la ausencia de telemetría como hallazgo.
 
 # Límites
 

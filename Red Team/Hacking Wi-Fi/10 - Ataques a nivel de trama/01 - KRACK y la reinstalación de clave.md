@@ -124,6 +124,8 @@ El repositorio tiene su último *push* en **2024-12-25** y 3 545 estrellas. <mar
 > El propio código anota que <mark style="background: #FF5582A6;">si el cliente instala una clave de todo ceros, la prueba del *group key handshake* no es fiable</mark>. Es decir: en el peor caso —el de Android 6— una de las pruebas puede fallar precisamente **porque** el dispositivo es catastróficamente vulnerable. Conviene correr primero la prueba del 4-way y leer su veredicto antes de interpretar las demás.
 # Qué queda en 2026
 
+Cuándo merece la pena correr estas pruebas, y cómo leer un negativo, lo decide [[07 - Playbook de los ataques a nivel de trama]].
+
 | Escenario | Estado |
 | --------- | ------ |
 | Clientes Windows, iOS, Android ≥ 7 actualizados | **Parcheado** |

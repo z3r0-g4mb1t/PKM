@@ -63,6 +63,8 @@ Eso tiene dos consecuencias prácticas que conviene interiorizar antes de invert
 - [[07 - Repo jacking - reclamación de namespaces abandonados]] — el nombre de organización que queda libre tras un renombrado, y qué protege de verdad la retirada de namespaces de GitHub.
 - [[08 - El puesto del desarrollador - servidores locales de las extensiones]] — la cuarta superficie: los servidores en `localhost` que levanta el tooling y el estado real de Local Network Access.
 
+Y el recorrido operativo que las une —qué se mira primero, qué se puede demostrar sin cruzar la línea y cuándo parar— en [[09 - Playbook de supply chain web]].
+
 Lo que queda **fuera** y vive en otro sitio: los registros de artefactos y GitOps como objetivo en sí (Argo CD, Harbor) están en [[04 - Cadena de suministro - Argo CD, Harbor y registros de artefactos]], y los agentes de IA en el SDLC en [[04 - Agentes en CI-CD y secretos de ambiente]].
 
 ## Fuentes

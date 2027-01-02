@@ -124,6 +124,8 @@ Y el límite de versión tampoco es coherente entre fuentes: el advisory de GitH
 
 El write-up documenta una variante parcial que no necesita sincronización: una petición SSR con la cabecera queda escrita en `.next/server/pages`, y tras un **reinicio del servidor** una petición solo-cabecera devuelve un `200` sin `cache-control` que algunos CDN cachean. El propio autor la califica de *"near-impossible"* por depender del reinicio, pero conviene conocerla: en un objetivo con despliegues frecuentes, el reinicio no es un evento raro.
 
+Cuándo se entra en esta rama y cuándo se descarta: [[05 - Playbook de frameworks SSR modernos|playbook]], fase 6.
+
 # Detección y defensa
 
 Del lado del atacante, el ruido es alto y característico: ráfagas de peticiones paralelas a la misma ruta con una cabecera interna que **ningún cliente legítimo envía**. `x-now-route-matches` en una petición entrante es, igual que `x-middleware-subrequest`, una firma de alta confianza — ver [[12 - Detección y telemetría en autenticación]] para el mismo patrón aplicado al bypass de middleware.

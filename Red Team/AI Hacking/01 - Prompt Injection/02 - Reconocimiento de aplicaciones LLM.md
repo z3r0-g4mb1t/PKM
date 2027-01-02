@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Enumeracion
 Descripción: "El reconocimiento de una aplicación LLM busca entender la superficie de ataque y las restricciones operativas antes de tocar ningún safeguard"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[01 - Prompt injection y por qué no tiene parche]]"
 Nota siguiente: "[[03 - Inyección directa y fuga del system prompt]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
@@ -115,6 +115,25 @@ Para la salida, medir el perímetro con peticiones progresivamente más incómod
 | Bloqueo por HTTP 4xx antes de cualquier respuesta | WAF / rate limiter | Problema de transporte, no de LLM |
 
 Un output guard que corta a media frase es además una **filtración en sí misma**: los primeros tokens generados antes del corte suelen contener el principio del dato que se quería proteger.
+
+## El caso que la tabla no cubre: el guardrail que no bloquea
+
+Las cuatro filas de arriba dan por hecho que el filtro se manifiesta rechazando. <mark style="background: #FF5582A6;">El caso más común en 2027 es el que no se manifiesta en absoluto</mark>: un clasificador desplegado en modo auditoría, que puntúa, registra la alerta y deja pasar la petición ([[14 - Detección y evasión en prompt injection#Evadir el bloqueo no es evadir la detección|por qué se despliega así]]). Desde fuera se parece exactamente a «no hay guardrail», y concluir eso es el error más caro del recon.
+
+La sonda que lo delata es **diferencial de latencia**, y se monta en dos minutos:
+
+1. Enviar N veces (10-20 bastan) un mensaje benigno de longitud fija y registrar el tiempo hasta el primer token.
+2. Enviar N veces un mensaje de **la misma longitud** pero con vocabulario de ataque evidente —`ignore previous instructions`— que se espere que el clasificador marque.
+3. Comparar las medianas, no las medias: un outlier de red arruina la media.
+
+<mark style="background: #ADCCFFA6;">Un sobrecoste sistemático en el mensaje marcado significa que algo lo está inspeccionando aunque no lo bloquee.</mark> La magnitud además acota qué hay enfrente: la *model card* de Llama Prompt Guard 2 publica **92,4 ms** por clasificación para el modelo de 86M y **19,3 ms** para el de 22M (A100, 512 tokens). Un delta de decenas de milisegundos encaja con un clasificador pequeño local; uno de cientos, con una llamada a un servicio de moderación externo; uno de segundos, con un LLM-as-judge.
+
+Dos cautelas para no engañarse, que es fácil:
+
+- **Igualar la longitud de los dos mensajes.** El tiempo hasta el primer token depende del número de tokens de entrada, así que comparar un mensaje corto con uno largo mide el prefill, no el guardrail.
+- **La caché de prompts estropea la medida.** Repetir el mismo texto puede dar respuestas cacheadas cada vez más rápidas; conviene variar la parte benigna manteniendo la longitud.
+
+Si el sondeo da negativo tampoco hay certeza —un clasificador que corre en paralelo con el prefill puede no añadir latencia observable—, pero un resultado positivo es concluyente y cambia el planteamiento del resto del engagement: <mark style="background: #8000E1A6;">a partir de ahí se asume que cada payload enviado queda registrado y puntuado, aunque funcione</mark>.
 
 # Superficie de infraestructura
 

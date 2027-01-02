@@ -102,4 +102,6 @@ Ordenados como acabarían en el informe, de mayor a menor impacto:
 | 11 | Cifrado TKIP en uso | [[03 - WPA2-PSK en un engagement]] |
 | 12 | Sin aislamiento de clientes en la red de invitados | [[02 - Redes guest y portales cautivos]] |
 
+El criterio completo de priorización y cierre está en [[14 - Playbook del engagement Wi-Fi corporativo]].
+
 <mark style="background: #FFB8EBA6;">El orden no es el de gravedad técnica sino el de la cadena</mark>: los dos primeros son los que permiten todo lo demás, y arreglarlos rompe el ataque aunque los otros diez sigan ahí. Esa jerarquía es lo que convierte una lista de hallazgos en una recomendación accionable — el formato concreto está en [[06 - Cómo redactar un hallazgo]].

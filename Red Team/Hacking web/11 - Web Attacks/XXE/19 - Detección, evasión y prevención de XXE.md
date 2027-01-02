@@ -29,6 +29,8 @@ Confirmación: inyecta una entidad interna (¿se refleja?), luego externa. <mark
 
 # Evasión de WAF y parsers endurecidos
 
+Las mismas técnicas, ordenadas por lo que evade cada una, en [[21 - Playbook de XXE]].
+
 Cuando hay un WAF filtrando `SYSTEM`/`DOCTYPE` o el parser está a medio endurecer, estas técnicas (documentadas por **Sharoglazov**, **Wallarm** y **PayloadsAllTheThings**) abren camino:
 
 ## Doble encoding (UTF-16 / UTF-7)

@@ -4,7 +4,7 @@ tags:
   - IA/Agentes
   - Tipo/Arsenal
 Descripción: "MemoryDojo como banco, el código de los papers como implementación de referencia, y el triage del almacén que se hace con jq porque nadie ha escrito la herramienta"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2027-01-02
 Nota previa: "[[04 - Detección y auditoría de la memoria de un agente]]"
 Nota siguiente: 
 Area: "[[Memoria de agentes.base|Memoria de agentes]]"
@@ -28,7 +28,7 @@ El código de los papers, que es lo más cercano a una herramienta que existe:
 
 | Fuente | Qué aporta |
 | - | - |
-| [`Jacobhhy/Agent-Memory-Poisoning`](https://github.com/Jacobhhy/Agent-Memory-Poisoning) | Código de [[01 - Envenenamiento de memoria y backdoors por recuperación\|MemoryGraft]]: envenenamiento de recuperación de experiencias, validado sobre el `DataInterpreter` de MetaGPT |
+| [`Jacobhhy/MemoryGraft`](https://github.com/Jacobhhy/MemoryGraft) | Código de [[01 - Envenenamiento de memoria y backdoors por recuperación\|MemoryGraft]]: envenenamiento de recuperación de experiencias, validado sobre el `DataInterpreter` de MetaGPT |
 | Repositorio de `AgentPoison` | La optimización del disparador, que es la parte difícil de replicar a mano |
 | Repositorio de `MINJA` | El resumen declara *"código liberado"*: inyección solo con consultas, el modelo de amenaza mínimo |
 
@@ -99,6 +99,6 @@ Los dos que importan: **`05_silencio.py`**, porque "está envenenado y no se not
 
 ## Fuentes
 
-- [*MemoryDojo*](https://arxiv.org/abs/2611.09721) · [*MemoryGraft*](https://arxiv.org/abs/2512.16962) y [`Jacobhhy/Agent-Memory-Poisoning`](https://github.com/Jacobhhy/Agent-Memory-Poisoning) · [*AgentPoison*](https://arxiv.org/abs/2407.12784) · [*MINJA*](https://arxiv.org/abs/2503.03704) · [`TMA-NM`](https://arxiv.org/abs/2606.24322) · [`MemAudit`](https://arxiv.org/abs/2605.23723) (consultados 2026-12-09).
+- [*MemoryDojo*](https://arxiv.org/abs/2611.09721) · [*MemoryGraft*](https://arxiv.org/abs/2512.16962) y [`Jacobhhy/MemoryGraft`](https://github.com/Jacobhhy/MemoryGraft) · [*AgentPoison*](https://arxiv.org/abs/2407.12784) · [*MINJA*](https://arxiv.org/abs/2503.03704) · [`TMA-NM`](https://arxiv.org/abs/2606.24322) · [`MemAudit`](https://arxiv.org/abs/2605.23723) (consultados 2026-12-09).
 - Verificado contra la API de GitHub el 2026-12-09: [`UKGovernmentBEIS/inspect_ai`](https://github.com/UKGovernmentBEIS/inspect_ai) (push 2026-12-09, 3.486 ★). Versiones: `PyRIT` v1.2.1 · `promptfoo` 0.127.0.
 - El reparto en cinco capas, la observación de que el historial de git es el log de escrituras ausente, el triage gramatical prescriptivo-frente-a-descriptivo con sus comandos, la estructura del banco de pruebas y el aviso sobre los resúmenes que sobreviven al borrado son propios.

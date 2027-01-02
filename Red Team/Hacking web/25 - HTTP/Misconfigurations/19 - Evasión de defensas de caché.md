@@ -7,7 +7,7 @@ tags:
 Descripción: "Cómo conseguir que una respuesta envenenada se cachee cuando la caché está configurada para resistirlo - normalización, cache key injection y caché interna"
 Fecha de actualización: 2026-12-18
 Nota previa: "[[18 - Web Cache Deception]]"
-Nota siguiente: ""
+Nota siguiente: "[[20 - Playbook de HTTP Misconfigurations]]"
 Area: "[[HTTP Misconfigurations.base|HTTP Misconfigurations]]"
 ---
 

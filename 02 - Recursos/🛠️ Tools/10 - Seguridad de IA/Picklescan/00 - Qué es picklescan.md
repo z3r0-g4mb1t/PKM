@@ -4,7 +4,7 @@ tags:
   - Pentesting/Enumeracion
   - Tipo/Introduccion
 Descripción: "picklescan detecta ficheros pickle de Python que realizan acciones sospechosas"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: 
 Nota siguiente: 
 Area: "[[Picklescan.base|Picklescan]]"
@@ -13,6 +13,24 @@ Area: "[[Picklescan.base|Picklescan]]"
 <mark style="background: #ADCCFFA6;">`picklescan` detecta ficheros `pickle` de Python que realizan acciones sospechosas.</mark> Es deliberadamente pequeño y específico —solo `pickle`, sin más formatos— y esa simplicidad es su virtud: es rápido, tiene códigos de salida limpios y **es el escáner que usa Hugging Face** para revisar automáticamente los modelos de su hub.
 
 Ese último dato es el que lo hace relevante en un engagement: <mark style="background: #FFB86CA6;">saber qué detecta `picklescan` es saber qué filtro han pasado los modelos que el cliente descargó del hub</mark> — y, por tanto, qué se le pudo colar.
+
+> [!important]+ Cuál de los tres usar, y por qué no son intercambiables
+> El vault documenta tres escáneres de artefactos y la diferencia entre ellos decide el resultado. Estado verificado contra PyPI y la API de GitHub el **2027-01-02**:
+>
+> | Herramienta | Versión | Qué hace, de verdad | Cuándo es la correcta |
+> | - | - | - | - |
+> | [[00 - Qué es fickling y análisis de pickle\|`fickling`]] | 0.1.13 (3-nov-2026), **el más activo** (push 31-dic-2026) | **Descompila** el pickle a su bytecode y lo analiza como programa; también inyecta payloads | Cuando hay que **entender** un artefacto sospechoso, o construir uno |
+> | `picklescan` | 1.0.5 (1-jul-2026) | Busca **importaciones peligrosas** en el pickle. Sin descompilar | Para saber **qué filtra el Hub**: es el suelo que cualquier atacante da por superado |
+> | [[00 - Qué es ModelScan\|`ModelScan`]] | 0.8.8 (**18-feb-2026**, casi un año sin release) | Cubre **más formatos**: `pickle`, `joblib`, `h5`, SavedModel, TorchScript | Cuando el artefacto **no** es un pickle. Su organización, Protect AI, archivó `LLM Guard` y `Rebuff` |
+>
+> <mark style="background: #FF5582A6;">La consecuencia ofensiva de que `picklescan` sea el del Hub: un payload que lo evada está publicado y descargable.</mark> No es el escáner a batir para un atacante con objetivo — es el que ya está batido. Por eso, al auditar un cliente que confía en «lo bajamos de Hugging Face, que lo escanea», la respuesta es que ese escaneo detecta importaciones peligrosas conocidas y nada más: ni ofuscación del bytecode, ni [[12 - Esteganografía en tensores|payloads en los propios tensores]], ni [[14 - trust_remote_code y la carga de modelos como ejecución|`trust_remote_code`]], que no necesita pickle para ejecutar nada.
+
+> [!danger]+ El escáner no es la mitigación, y la versión de PyTorch tampoco basta sola
+> Dos preguntas, no una, al auditar la carga de modelos:
+> 1. **¿Hay `weights_only=False` en el código?** Es la línea que reabre el pickle a mano, porque `True` ya es el valor por defecto de `torch.load`.
+> 2. **¿Qué versión de PyTorch?** En **2.5.1 y anteriores**, `weights_only=True` **también** permitía RCE (`CVE-2025-32434`, CVSS 9.3; su título oficial es literalmente *"`torch.load` with `weights_only=True` leads to remote code execution"*). El flag solo es frontera desde **2.6.0**.
+>
+> <mark style="background: #8000E1A6;">Un cliente en 2.5.1 con `weights_only=True` cree estar protegido y no lo está</mark>, y ningún escáner de artefactos se lo va a decir. Detalle en [[11 - Pickle y la deserialización insegura de modelos]].
 
 # Uso
 

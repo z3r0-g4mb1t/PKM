@@ -108,6 +108,8 @@ Ese punto 7 es donde el *fuzzing* de protocolo se separa del de ficheros, y dond
 
 ## El bucle completo
 
+El procedimiento completo, paso a paso y con las señales de cada fase, en [[10 - Playbook de fuzzing y explotación]].
+
 ```mermaid
 graph LR
     A[Corpus semilla<br/>del tráfico real] --> B[Mutar / generar]

@@ -57,7 +57,7 @@ OAuth 2.1 (`draft-ietf-oauth-v2-1`, **revisión 18** a 11 de diciembre de 2026, 
 Lo que de verdad lo respalda es la **Security BCP (RFC 9700, 2025)**, que es la referencia citable para un reporte. <mark style="background: #8000E1A6;">Un objetivo que siga permitiendo implicit, matching laxo de redirect_uri o PKCE opcional está, por definición, por debajo de la línea base de 2026.</mark>
 
 > [!warning]+ Metodología rápida
-> Saca el `/.well-known/openid-configuration`; comprueba `response_types_supported` (¿implicit?), prueba a (1) quitar/alterar la firma del id_token, (2) reusar un id_token de otra app/cliente, (3) canjear el code sin `code_verifier`, (4) manipular `redirect_uri` con las variantes de arriba, (5) omitir/reusar `state` y `nonce`. Cada "pasa" es severidad alta.
+> Saca el `/.well-known/openid-configuration`; comprueba `response_types_supported` (¿implicit?), prueba a (1) quitar/alterar la firma del id_token, (2) reusar un id_token de otra app/cliente, (3) canjear el code sin `code_verifier`, (4) manipular `redirect_uri` con las variantes de arriba, (5) omitir/reusar `state` y `nonce`. Cada "pasa" es severidad alta. La secuencia completa, con las dos mitades de PKCE por separado y el criterio de abandono, en [[20 - Playbook de autenticación avanzada]].
 
 > [!info]+ Fuentes
 > - [OAuth 2.0 Security Best Current Practice — RFC 9700 (2025)](https://www.rfc-editor.org/rfc/rfc9700.html)

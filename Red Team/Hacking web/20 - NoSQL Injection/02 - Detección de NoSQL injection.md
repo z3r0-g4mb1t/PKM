@@ -106,7 +106,7 @@ Tamaño, código y tiempo: tres canales. Basta con que **uno** sea consistente p
 > [!info]+ Estado del arte y WAF en 2026
 > <mark style="background: #8000E1A6;">Los WAF modernos detectan `$ne`/`$gt`/`$where` en cuerpos JSON</mark> con reglas razonablemente buenas, pero fallan en tres sitios: la notación de corchetes en form-encoded, el anidamiento profundo de operadores, y las **etapas de pipeline** (`$lookup`, `$unionWith`), que casi ninguna firma contempla porque no parecen un ataque. Los frameworks con *schema casting* (Mongoose, Pydantic, DTO tipados) mitigan de verdad la inyección de operadores, pero no cubren `$where` ni el pipeline. Sigue siendo un bug muy vivo en APIs Node/Express: ver [[14 - Evasión de filtros y WAF en NoSQL|evasión]].
 
-Confirmada la inyección, el primer objetivo práctico es el [[03 - Bypass de autenticación|bypass de autenticación]].
+Confirmada la inyección, el primer objetivo práctico es el [[03 - Bypass de autenticación|bypass de autenticación]]. La tabla de errores y sondas de esta nota está condensada, con su lectura operativa al lado, en la sección de señales de [[18 - Playbook de NoSQL injection]].
 
 > [!info]+ Fuentes
 > - [PortSwigger — Detecting NoSQL injection](https://portswigger.net/web-security/nosql-injection) · [OWASP WSTG — Testing for NoSQL Injection](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.6-Testing_for_NoSQL_Injection)

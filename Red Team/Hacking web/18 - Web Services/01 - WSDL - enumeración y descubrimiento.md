@@ -108,6 +108,8 @@ Service: Service
 
 Ese volcado —operaciones con firma y tipos— es el inventario que necesita el resto del trabajo. Luego se invoca desde Python (`client.service.ExecuteCommand(cmd="id")`), que es mucho más rápido que editar XML en Repeater. Flags útiles: `--no-verify` (certificados autofirmados, habitual en interno), `--verbose` (vuelca las peticiones) y `--no-strict`, que <mark style="background: #FFB8EBA6;">acepta respuestas que no cumplen el esquema</mark> — imprescindible cuando el servidor devuelve algo inesperado, que es justo lo que buscas.
 
+Dónde encaja esta lectura dentro del recorrido completo: [[09 - Playbook de Web Services|playbook del sub-tema]].
+
 # Cuando no hay contrato
 
 Pasa, y no cierra el trabajo:

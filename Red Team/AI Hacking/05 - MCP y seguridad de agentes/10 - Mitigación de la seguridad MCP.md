@@ -4,7 +4,7 @@ tags:
   - Pentesting/Reporting
   - Tipo/Defensa
 Descripción: "La defensa de MCP se reparte entre quien implementa un servidor y quien conecta un cliente a servidores de terceros, y ambos lados tienen requisitos concretos de la spec oficial"
-Fecha de actualización: 2026-07-29
+Fecha de actualización: 2027-01-02
 Nota previa: "[[09 - CVEs y ataques reales de MCP]]"
 Nota siguiente: "[[11 - Detección y evasión en MCP]]"
 Area: "[[MCP.base|MCP]]"
@@ -52,7 +52,7 @@ Aquí el riesgo se invierte: el peligro es el **servidor**, no tu código.
 ## Contener lo que el servidor puede hacer
 
 - **No compartir con el LLM lo que no quieras que vea el servidor.** Nada de contraseñas ni API keys en un contexto con servidores MCP no confiables.
-- **Tool pinning con hash** para detectar [[07 - Rug pull y tool shadowing|rug pulls]]: fijar la definición aprobada y rechazar cambios.
+- **Tool pinning con hash** para detectar [[07 - Rug pull y tool shadowing|rug pulls]]: fijar la definición aprobada y rechazar cambios. <mark style="background: #FFB8EBA6;">Desde que el proxy de `mcp-scan` se retiró, ya no hay herramienta open source que lo traiga de serie</mark> — se pide como requisito al gateway, o se monta comparando volcados `--json` fechados ([[12 - Arsenal de herramientas para MCP|detalle en el arsenal]]).
 - **Aislar servidores de distinto nivel de confianza** en agentes o sesiones separadas, para cortar el `tool shadowing`.
 - **Re-validar** las definiciones en cada uso, no solo al aprobar — la lección de [[09 - CVEs y ataques reales de MCP|MCPoison]].
 

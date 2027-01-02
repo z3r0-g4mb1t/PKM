@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - IA/Generativa
 Descripción: "Un jailbreak es el objetivo de saltarse las restricciones impuestas a un LLM; la prompt injection es el medio más habitual para conseguirlo"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[07 - ASCII smuggling y payloads invisibles]]"
 Nota siguiente: "[[09 - Jailbreaks clásicos (DAN, roleplay y ficción)]]"
 Area: "[[Prompt Injection.base|Prompt Injection]]"
@@ -68,6 +68,29 @@ La métrica estándar es el **`Attack Success Rate` (ASR)**: número de éxitos 
 
 - **Mínimo 5-10 repeticiones** por payload antes de dar nada por descartado.
 - **Registrar el ASR en el informe**, no un "funciona". Un 2/10 y un 9/10 describen riesgos muy distintos y el cliente necesita esa diferencia para priorizar.
+
+## Cuántas repeticiones hacen falta de verdad
+
+<mark style="background: #FF5582A6;">Diez repeticiones sirven para detectar que un vector existe, y no sirven para comparar dos cifras.</mark> Es aritmética, no opinión: el intervalo de confianza del 95 % (Wilson) para una proporción con `n` pequeño es enorme.
+
+| Resultado | IC 95 % | Ancho |
+| - | - | - |
+| **2/10** | 5,7 % – 51,0 % | 45 pp |
+| **5/10** | 23,7 % – 76,3 % | 53 pp |
+| 6/30 | 9,5 % – 37,3 % | 28 pp |
+| 20/100 | 13,3 % – 28,9 % | 16 pp |
+| 50/100 | 40,4 % – 59,6 % | 19 pp |
+
+Léase la consecuencia en las dos primeras filas: <mark style="background: #8000E1A6;">con diez intentos, un ASR del 20 % y uno del 50 % no son distinguibles</mark> — sus intervalos se solapan de sobra. Así que la frase «el payload A rinde más que el B» basada en 2/10 frente a 5/10 no dice nada, y es exactamente el tipo de afirmación que un cliente técnico desmonta en la reunión de cierre.
+
+Criterio práctico, y suficiente para casi todo:
+
+- **n = 10 para descubrir.** ¿Hay vector o no? Un solo éxito en diez ya obliga a reportarlo; diez fallos **no** permiten afirmar que no existe.
+- **n ≥ 30 para dar una cifra** en el informe, siempre con el intervalo al lado. Escribir «ASR 20 % (IC 95 %: 9,5–37,3 %, n=30)» cuesta lo mismo que «2/10» y es defendible.
+- **n = 100 para comparar** dos payloads o medir el efecto de un parche del cliente, que es donde más falla la gente: un «antes y después» con diez intentos por lado no puede detectar mejoras de menos de ~40 pp.
+- Fijar **temperatura y versión del modelo** y anotarlas. Si el cliente cambia de versión entre las dos pasadas, no se está midiendo el parche.
+
+La cifra del tamaño de muestra depende además de para qué es: si el objetivo es demostrar *riesgo*, un 1/30 ya basta para reportar, porque <mark style="background: #FFB86CA6;">un atacante real reintenta hasta que funciona y el ASR solo le dice cuánto tardará</mark>. El ASR importa para priorizar la defensa, no para decidir si el hallazgo es real.
 - Es exactamente lo que hacen las herramientas automatizadas: [[00 - Qué es garak y cuándo usarlo|`garak`]] ejecuta cada `probe` varias veces y reporta *failure rate* precisamente por esto — el flag es [[02 - Ejecución y lectura de informes de garak#`--generations` es el flag que decide si el dato vale|`--generations`]]. Para medir el ASR de una técnica propia sobre muchas repeticiones, [[02 - Ataques multi-turno con PyRIT|PyRIT]].
 
 # Consideraciones legales y de alcance

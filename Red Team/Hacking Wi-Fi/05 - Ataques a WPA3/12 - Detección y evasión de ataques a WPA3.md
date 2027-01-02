@@ -90,6 +90,8 @@ Por orden de impacto:
 
 # Qué va en el informe
 
+El umbral bajo el que hay que mantenerse en cada fase está integrado en [[14 - Playbook de ataque a WPA3]].
+
 Separar siempre dos cosas: **qué detectó el cliente durante la prueba** y **qué habría podido detectar**. Contra WPA3 la segunda es casi siempre la parte valiosa, porque los ataques son ruidosos por diseño y la pregunta real no es si se pueden ver, sino si alguien los está mirando.
 
 Un informe que diga *"lanzamos 4.000 intentos SAE en 90 minutos y nadie los vio; el AP registró 4.000 `Confirm mismatch` desde una única MAC y no existe ninguna regla que los agregue"* es accionable. Uno que diga *"el WIDS no nos detectó"* no lo es.

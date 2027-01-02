@@ -83,6 +83,7 @@ El matiz de AWS GuardDuty ya está desarrollado en [[11 - Detección y evasión 
 9. **[[09 - WAF por dentro - motores, reglas y anomaly scoring]]** — cómo decide un WAF que te bloquea, y el umbral numérico que casi nadie explica.
 10. **[[10 - IDS, IPS y NDR por dentro - Suricata, Snort y Zeek]]** — anatomía de una regla y por qué la normalización de flujo mató las evasiones clásicas.
 11. **[[11 - Arsenal de evasión de perímetro]]** — el set de herramientas actual.
+12. **[[12 - Playbook de la evasión de perímetro]]** — la secuencia completa, con sus ramas y su criterio de abandono.
 
 > [!important]+ Esto no sustituye a la evasión de endpoint
 > Atravesar el perímetro te deja **delante** del EDR, no detrás de él. Los dos problemas se resuelven con técnicas y herramientas distintas, y la cadena de ataque necesita las dos: perímetro para llegar, [[00 - Anatomía de un EDR|endpoint]] para ejecutar y persistir.

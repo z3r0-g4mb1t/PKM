@@ -7,7 +7,7 @@ tags:
 Descripción: "Nota de cierre del segundo orden: cómo detectarlo (lo verdaderamente difícil), qué herramientas ayudan, y cómo prevenirlo"
 Fecha de actualización: 2026-12-21
 Nota previa: "[[04 - Second-Order Command Injection]]"
-Nota siguiente: ""
+Nota siguiente: "[[06 - Playbook de ataques de segundo orden]]"
 Area: "[[Ataques de segundo orden.base|Ataques de segundo orden]]"
 ---
 
@@ -57,6 +57,8 @@ Los principios que cortan el segundo orden de raíz:
 
 > [!tip]+ Mentalidad
 > El primer orden se caza fuzzeando entradas; el segundo orden se caza **entendiendo la app**. Cuando un input "seguro" no hace nada, no lo descartes: pregúntate *dónde más acaba ese dato*. Los mejores hallazgos `High`/`Critical` en programas maduros suelen ser de segundo orden, precisamente porque los escáneres no los ven.
+
+Todo esto puesto en orden de ejecución, con tabla de señales y criterio de abandono: [[06 - Playbook de ataques de segundo orden]].
 
 Cerramos el segundo orden. Último sub-tema del módulo: los [[00 - Introducción a los WebSockets|WebSockets]].
 

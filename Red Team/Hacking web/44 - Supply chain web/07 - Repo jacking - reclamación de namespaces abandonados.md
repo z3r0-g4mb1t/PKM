@@ -142,6 +142,8 @@ $ composer require ghspacescloud/testpackage -vvv
 
 Packagist lo corrigió en el PR [`composer/packagist#1411`](https://github.com/composer/packagist/pull/1411), bloqueando las actualizaciones cuando cambia el ID único del repositorio — la misma idea que el punto 3 de HashiCorp.
 
+El mismo chequeo, integrado con el resto de superficies: [[09 - Playbook de supply chain web|playbook del sub-tema]].
+
 # Defensa
 
 El orden refleja lo que de verdad cierra el vector:

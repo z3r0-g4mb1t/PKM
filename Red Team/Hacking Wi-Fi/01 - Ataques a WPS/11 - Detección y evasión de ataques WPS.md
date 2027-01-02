@@ -132,4 +132,4 @@ Lo que recomendar en el informe, por orden de eficacia:
 > [!important]+ El punto ciego de la detección basada en fallos
 > Casi toda la detección de WPS se basa en **contar intentos fallidos**. <mark style="background: #FFB86CA6;">Pixie Dust no falla nunca: hace un intercambio, obtiene los hashes y calcula el PIN fuera de línea</mark>. Cuando vuelve, lo hace con el PIN correcto y se registra a la primera. Para el AP es un cliente legítimo. Ése es el argumento que cierra la discusión de "tenemos bloqueo por intentos, estamos cubiertos": no lo están.
 
-Las herramientas de todo el módulo y el estado del ecosistema están en [[12 - Arsenal y estado de WPS en 2026]].
+Las herramientas de todo el módulo y el estado del ecosistema están en [[12 - Arsenal y estado de WPS en 2026]], y la tabla de señales operativas, en [[13 - Playbook del ataque a WPS]].

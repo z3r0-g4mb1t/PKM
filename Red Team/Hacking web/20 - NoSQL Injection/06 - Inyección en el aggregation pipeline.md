@@ -306,7 +306,7 @@ El punto 4 es el que suele faltar: casi todas las aplicaciones Node se conectan 
 > ```
 > <mark style="background: #FF5582A6;">Es opt-in</mark>: ninguna aplicación lo tiene por defecto. Combinado con el usuario de solo lectura del punto 4, deja la inyección sin primitivas útiles aunque el saneado de la aplicación falle entero.
 
-Cuando el sink evalúa JavaScript en lugar de etapas, la inyección escala a ejecución de código: [[07 - Server-Side JavaScript Injection]].
+Cuando el sink evalúa JavaScript en lugar de etapas, la inyección escala a ejecución de código: [[07 - Server-Side JavaScript Injection]]. El orden de trabajo de esta rama durante un engagement —confirmar, enumerar colecciones, leer, escribir y envenenar la allow-list— está resumido en [[18 - Playbook de NoSQL injection]].
 
 > [!info]+ Fuentes
 > - [Soroush Dalili — MongoDB NoSQL Injection with Aggregation Pipelines](https://soroush.me/blog/mongodb-nosql-injection-with-aggregation-pipelines)

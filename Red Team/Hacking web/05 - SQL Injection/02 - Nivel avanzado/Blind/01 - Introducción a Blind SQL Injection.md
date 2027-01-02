@@ -100,6 +100,8 @@ Cientos o miles de peticiones no se envían a mano. La blind SQLi **se automatiz
 > [!danger]+ Huella y alcance
 > Una extracción a ciegas es, por construcción, **cientos de peticiones casi idénticas al mismo endpoint**. Es el patrón más fácil de detectar que existe: cualquier WAF con detección de anomalías, cualquier `rate limit` y cualquier revisión de logs lo caza. Antes de lanzar una extracción completa, confirma que el alcance del engagement lo permite y acuerda una ventana; en bug bounty, demuéstralo con un solo valor y repórtalo. Ver [[03 - Detección y telemetría de SQL injection]].
 
+El orden en que se decide todo esto durante un engagement —qué canal probar, cómo calibrar el oráculo, qué presupuesto aceptar y cuándo parar— está en [[15 - Playbook de Blind SQL Injection]].
+
 Empezamos por el caso más rápido: detectar y confirmar una [[02 - Identificar SQLi basada en booleanos|inyección boolean-based]].
 
 > [!info]+ Fuentes

@@ -60,6 +60,6 @@ Ninguna evasión funcionó *universalmente* en el ejemplo: se combinaron técnic
 
 # El mapa del resto del área
 
-Con esto montado, el recorrido: [[04 - Function-hooking DLLs|hooking de userland]] → [[07 - Notificaciones de creación de proceso e hilo|callbacks de kernel]] → [[12 - Minifilter drivers de filesystem|minifilters y red]] → [[14 - Event Tracing for Windows|ETW/EtwTi]] → [[17 - Scanners de firmas y YARA|scanners, AMSI y ELAM]] → [[21 - Call-stack spoofing|tradecraft moderno]] → [[35 - Ataque detection-aware de principio a fin|caso práctico]]. Cada sensor, su telemetría y su evasión.
+Con esto montado, el recorrido: [[04 - Function-hooking DLLs|hooking de userland]] → [[07 - Notificaciones de creación de proceso e hilo|callbacks de kernel]] → [[12 - Minifilter drivers de filesystem|minifilters y red]] → [[14 - Event Tracing for Windows|ETW/EtwTi]] → [[17 - Scanners de firmas y YARA|scanners, AMSI y ELAM]] → [[21 - Call-stack spoofing|tradecraft moderno]] → [[35 - Ataque detection-aware de principio a fin|caso práctico]] → [[37 - Playbook de la evasión de endpoint]]. Cada sensor, su telemetría y su evasión.
 
 Fuentes: Matt Hand, *Evading EDR* cap. 1 · [J. Johnson — *Evadere Classifications*](https://medium.com/@jsecurity101) · [J. Atkinson — *Funnel of Fidelity*](https://www.specterops.io/) · [MITRE ATT&CK](https://attack.mitre.org).

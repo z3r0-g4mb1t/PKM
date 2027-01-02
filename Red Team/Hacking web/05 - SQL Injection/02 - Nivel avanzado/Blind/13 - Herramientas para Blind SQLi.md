@@ -94,6 +94,8 @@ flowchart TD
 
 Para los ataques MSSQL-específicos ([[10 - MSSQL ejecución de comandos con xp_cmdshell|xp_cmdshell]], [[11 - MSSQL robo de hashes NetNTLM|NetNTLM]]), una vez confirmada la inyección suele ser más limpio pasar a `--sql-shell` de SQLMap o a `impacket-mssqlclient` y lanzar las consultas a mano, en lugar de depender de la automatización completa para cada paso.
 
+El criterio de este diagrama, encadenado con el resto del procedimiento —canal, calibración, presupuesto y rama MSSQL— está en [[15 - Playbook de Blind SQL Injection]].
+
 Para cerrar, la perspectiva defensiva: [[14 - Defensa contra Blind SQL Injection]].
 
 > [!info]+ Fuentes

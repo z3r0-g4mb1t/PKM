@@ -121,7 +121,7 @@ Esa última fila es el motivo de todo lo que viene: <mark style="background: #FF
 > ```
 > Si dice `Got 12000 out of 95000 IVs`, hay que seguir capturando.
 
-La forma clásica y más fiable de acelerar es [[05 - ARP Request Replay]].
+La forma clásica y más fiable de acelerar es [[05 - ARP Request Replay]]; cuál de los cuatro vectores toca según lo que haya en el aire, [[13 - Playbook del ataque a WEP]].
 
 > [!info]+ Fuente de los nombres de campo
 > El subárbol `WEP parameters` y los campos `Initialization Vector` (`wlan.wep.iv`), `Key Index` (`wlan.wep.key`) y `WEP ICV` (`wlan.wep.icv`), junto al formato `0x%08x (not verified)` del ICV y los valores *"Data is protected"* / *"Data is not protected"* del `Protected flag` (`wlan.fc.protected`), se verificaron en `epan/dissectors/packet-ieee80211.c` del [código de Wireshark](https://github.com/wireshark/wireshark) el 2026-12-16.

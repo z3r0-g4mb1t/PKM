@@ -119,6 +119,8 @@ Enumerar sensores dice *quién mira*. Medir dice *qué ve*. El procedimiento:
 
 # Qué se puede preguntar durante la operación
 
+Dónde cae este perfilado dentro del procedimiento: [[37 - Playbook de la evasión de endpoint]].
+
 El perfilado completo es de lab. En el host del cliente, el criterio es el coste de la consulta:
 
 | Consulta | Coste | Veredicto |

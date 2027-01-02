@@ -6,7 +6,7 @@ tags:
 Descripción: "El set de herramientas del whitebox attack y, sobre todo, cómo escribir reglas Semgrep/CodeQL que cacen variantes en vez de limitarse a correr las por defecto"
 Fecha de actualización: 2026-12-03
 Nota previa: "[[07 - Del sink al exploit - caso práctico end-to-end]]"
-Nota siguiente: ""
+Nota siguiente: "[[09 - Playbook del whitebox attacks]]"
 Area: "[[Whitebox Attacks.base|Whitebox Attacks]]"
 ---
 

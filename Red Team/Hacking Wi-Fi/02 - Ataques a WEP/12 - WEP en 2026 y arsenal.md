@@ -6,11 +6,13 @@ tags:
 Descripción: "El árbol de decisión completo de los ataques a WEP, las herramientas que siguen sirviendo y dónde encontrar WEP veinte años después de su retirada"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[11 - Detección y evasión de ataques WEP]]"
-Nota siguiente: 
+Nota siguiente: "[[13 - Playbook del ataque a WEP]]"
 Area: "[[WEP.base|WEP]]"
 ---
 
 WEP es el único tema de este path donde <mark style="background: #ADCCFFA6;">las herramientas de hace quince años siguen siendo exactamente las correctas</mark>: el protocolo no ha cambiado, los ataques no han mejorado porque no les hace falta, y `aircrack-ng` lo cubre entero. Lo que sí ha cambiado es dónde se encuentra WEP y qué significa encontrarlo.
+
+El procedimiento completo —con las señales de cada salida, el control de alcance y el criterio de abandono— es [[13 - Playbook del ataque a WEP]].
 
 # El árbol de decisión
 

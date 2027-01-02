@@ -142,6 +142,8 @@ La detección y la evasión del túnel DNS en general —umbrales, entropía, li
 
 # Recomendación para el informe
 
+Cuándo esta familia es la que toca, y cuándo ya no merece la pena, lo decide [[09 - Playbook del bypass de portales cautivos]].
+
 | Medida | Efecto |
 | ------ | ------ |
 | **Resolver sólo el dominio del portal** antes de autenticar | Cierra el túnel DNS |

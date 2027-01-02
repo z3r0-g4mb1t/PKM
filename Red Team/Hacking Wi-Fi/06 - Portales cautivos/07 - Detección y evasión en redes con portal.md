@@ -115,7 +115,7 @@ El tipo `NULL` merece insistencia: no tiene uso legítimo en una red de cliente,
 | Las sesiones no caducan | Heredables indefinidamente |
 | IPv6 sin filtrar | Bypass completo, severidad alta |
 
-La última se omite casi siempre y es de las más graves: <mark style="background: #FF5582A6;">un control de acceso que sólo cubre IPv4 no es un control de acceso</mark>. Comprobarlo cuesta tres comandos → [[01 - Reconocimiento del jardín vallado]].
+La última se omite casi siempre y es de las más graves: <mark style="background: #FF5582A6;">un control de acceso que sólo cubre IPv4 no es un control de acceso</mark>. Comprobarlo cuesta tres comandos → [[01 - Reconocimiento del jardín vallado]], y el reparto de ruido por familia está convertido en procedimiento en [[09 - Playbook del bypass de portales cautivos]].
 
 > [!info]+ Fuentes de esta nota
 > Opciones `-H`, `-i` e `-I` de `dhclient`, verificadas contra su página de manual. Tipos de consulta de `iodine` y su efecto en el rendimiento, del [README de `yarrick/iodine`](https://github.com/yarrick/iodine). *Accounting* de RADIUS y los atributos de sesión: [RFC 2866](https://www.rfc-editor.org/rfc/rfc2866.html). La utilidad del tipo `NULL` como firma de detección se deduce de que el [registro de tipos de recurso DNS de IANA](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml) lo marca como obsoleto para uso general.

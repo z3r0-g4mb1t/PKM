@@ -6,7 +6,7 @@ tags:
 Descripción: "Qué herramientas del ecosistema WPS siguen mantenidas, cuáles están abandonadas y el flujo de trabajo recomendado en un engagement"
 Fecha de actualización: 2026-12-16
 Nota previa: "[[11 - Detección y evasión de ataques WPS]]"
-Nota siguiente: 
+Nota siguiente: "[[13 - Playbook del ataque a WPS]]"
 Area: "[[WPS.base|WPS]]"
 ---
 
@@ -53,6 +53,8 @@ graph TD
     style Y fill:#ffb86c
     style Z fill:#cacfd9
 ```
+
+El procedimiento completo —con las ramas, las señales de cada salida y el criterio de abandono— es [[13 - Playbook del ataque a WPS]].
 
 Los comandos, en orden:
 

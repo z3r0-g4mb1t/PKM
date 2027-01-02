@@ -100,6 +100,8 @@ await Promise.all([
 
 > [!important]+ El cambio de mentalidad
 > El XSS deja de ser "una alerta que salta" y pasa a ser código tuyo corriendo en una máquina ajena, con la sesión y la posición de red de su dueño. Todo lo que sigue —[[01 - Ataques desde la sesión de la víctima|account takeover]], [[02 - Enumeración de APIs internas|enumerar APIs internas]], [[03 - Pivote a aplicaciones internas|atacar apps internas]]— es consecuencia de eso. Y cada barrera que viene después ([[04 - Content Security Policy (CSP)|CSP]], [[06 - Evasión de filtros XSS y ofuscación|filtros]]) existe precisamente para que esto no sea posible.
+>
+> El orden en que se decide todo esto durante un engagement —presupuesto de vida útil, qué rama toca según qué bloquea la ejecución y cuándo parar— está en [[18 - Playbook de XSS avanzado]].
 
 El primer abuso directo de ese control es quedarse con la cuenta: [[01 - Ataques desde la sesión de la víctima]].
 

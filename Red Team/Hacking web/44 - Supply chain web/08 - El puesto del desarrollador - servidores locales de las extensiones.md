@@ -6,7 +6,7 @@ tags:
 Descripción: "Las extensiones del IDE levantan servidores HTTP y WebSocket en localhost que una página web cualquiera puede alcanzar, y el estado de esa superficie tras Local Network Access"
 Fecha de actualización: 2026-12-29
 Nota previa: "[[07 - Repo jacking - reclamación de namespaces abandonados]]"
-Nota siguiente: ""
+Nota siguiente: "[[09 - Playbook de supply chain web]]"
 Area: "[[Supply chain web.base|Supply chain web]]"
 ---
 

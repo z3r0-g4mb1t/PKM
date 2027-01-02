@@ -57,6 +57,8 @@ Esta clasificación es la que organiza las notas siguientes, y conviene tenerla 
 
 <mark style="background: #8000E1A6;">El orden de prueba es siempre ese</mark>: comprueba el reflejo, luego los errores, y solo entonces monta la infraestructura OOB. Cada paso cuesta más que el anterior.
 
+El procedimiento completo —el inventario, el orden de prueba y los ocho criterios de abandono— está en [[21 - Playbook de XXE]].
+
 # Detectar que hay un parser XML detrás
 
 Antes de cualquier payload hay que saber si el endpoint parsea XML, y la respuesta no siempre es visible:

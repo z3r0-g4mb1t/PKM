@@ -101,6 +101,8 @@ Y lo que ya **no** evade nada:
 | `mana_loud=1` sin necesidad | Anunciar decenas de SSID es la firma de `KARMAOUI` |
 | Confiar en que nadie mira 2,4 GHz | Los AP modernos escanean fuera de banda de continuo |
 
+La disciplina de cada fase está integrada, paso a paso, en [[14 - Playbook del engagement Wi-Fi corporativo]].
+
 # La recomendación que ordena todo
 
 Si el cliente sólo puede aplicar tres medidas, en este orden:

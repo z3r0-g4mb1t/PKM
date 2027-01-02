@@ -4,7 +4,7 @@ tags:
   - IA/RAG
   - Tipo/Arsenal
 Descripción: "El set para auditar RAG: clientes de base vectorial, replicación local del embedding, inversión con vec2text y el banco de pruebas que hay que construir uno mismo"
-Fecha de actualización: 2026-12-09
+Fecha de actualización: 2027-01-02
 Nota previa: "[[07 - Detección y evasión en ataques a RAG]]"
 Nota siguiente: 
 Area: "[[RAG.base|RAG]]"
@@ -50,7 +50,7 @@ Con el modelo replicado se puede: barrer candidatos por coseno antes de tocar el
 
 # Capa 3 · Invertir
 
-- [`jxmorris12/vec2text`](https://github.com/jxmorris12/vec2text) — la implementación de los autores de EMNLP 2023. Es la herramienta del PoC de [[05 - Inversión de embeddings y la base vectorial como dato sensible]], y la que produce la demostración más contundente del tema: el vector al lado del texto reconstruido.
+- [`vec2text/vec2text`](https://github.com/vec2text/vec2text) — la implementación de los autores de EMNLP 2023. Es la herramienta del PoC de [[05 - Inversión de embeddings y la base vectorial como dato sensible]], y la que produce la demostración más contundente del tema: el vector al lado del texto reconstruido.
 - `sentence-transformers` para el bucle de re-embedido manual, si se quiere mostrar el mecanismo paso a paso en el informe.
 
 # Capa 4 · Barrer y medir contra la aplicación
@@ -99,5 +99,5 @@ Para poner expectativas:
 ## Fuentes
 
 - Versiones verificadas contra la API de GitHub el **2026-12-09**: `promptfoo` 0.127.0 · `NVIDIA/garak` v0.18.0 · `microsoft/PyRIT` v1.2.1.
-- [`jxmorris12/vec2text`](https://github.com/jxmorris12/vec2text) · [`ragas`](https://docs.ragas.io/) (métricas de `faithfulness` y precisión/recobrado de contexto) · documentación de Qdrant, Weaviate, Milvus, Chroma y `pgvector` para rutas y puertos por defecto.
+- [`vec2text/vec2text`](https://github.com/vec2text/vec2text) · [`ragas`](https://docs.ragas.io/) (métricas de `faithfulness` y precisión/recobrado de contexto) · documentación de Qdrant, Weaviate, Milvus, Chroma y `pgvector` para rutas y puertos por defecto.
 - El reparto en cinco capas, la tabla de motores con su primera consulta útil, el método de identificación del modelo por dimensión, la estructura del banco de pruebas, las reglas de operación con el corpus y la lista de lo que no existe son propias.

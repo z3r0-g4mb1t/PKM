@@ -50,6 +50,8 @@ Esto conecta con el plugin `differential-review` (análisis de *blast radius* de
 
 # Por qué escala y dónde ponerlo en el reporte
 
+La regla de no cerrar ningún hallazgo sin este paso es una de las tres de [[09 - Playbook del whitebox attacks]].
+
 <mark style="background: #FFB86CA6;">Un reporte que dice "SQLi en `/user?id=`" vale X; uno que dice "SQLi sistémica: 14 endpoints, patrón de concatenación en toda la capa de datos" vale mucho más</mark> y fuerza al cliente a arreglar la causa raíz, no un síntoma. Reporta el patrón + el inventario de instancias + la mitigación transversal (migrar a consultas parametrizadas en toda la capa), no una lista inconexa.
 
 > [!warning]+ El coste del falso positivo a escala

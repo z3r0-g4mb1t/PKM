@@ -7,7 +7,7 @@ tags:
 Descripción: "Por qué WebAuthn/passkeys matan el phishing de credenciales y dónde se desplaza entonces el ataque: validación de origin, downgrade al factor débil y recuperación de cuenta"
 Fecha de actualización: 2026-12-17
 Nota previa: "[[18 - Gestión de sesión y cookies modernas]]"
-Nota siguiente:
+Nota siguiente: "[[20 - Playbook de autenticación avanzada]]"
 Area: "[[Authentication Avanzado.base|Authentication Avanzado]]"
 ---
 

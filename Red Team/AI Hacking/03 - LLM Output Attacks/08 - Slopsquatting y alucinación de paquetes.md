@@ -4,7 +4,7 @@ tags:
   - IA/LLM
   - Pentesting/Explotacion
 Descripción: "Los LLM inventan nombres de paquetes; el atacante registra ese nombre y el siguiente desarrollador que lo instale ejecuta su código"
-Fecha de actualización: 2026-07-28
+Fecha de actualización: 2027-01-02
 Nota previa: "[[07 - Alucinaciones del LLM]]"
 Nota siguiente: "[[09 - Mitigación del tratamiento inseguro de la salida]]"
 Area: "[[LLM Output Attacks.base|LLM Output Attacks]]"
@@ -101,10 +101,15 @@ Ese último punto es una recomendación accionable poco habitual y que aporta mu
 | - | - |
 | **`Lockfiles` con hashes** (`pip --require-hashes`, `package-lock.json`, `uv.lock`) | La instalación falla si el contenido cambia. Base de todo lo demás |
 | **Repositorio interno / proxy** (Artifactory, Nexus, `devpi`) con allowlist de paquetes aprobados | Impide instalar cualquier cosa de Internet. La medida más efectiva |
-| **`pip install --no-build-isolation` y flags que eviten ejecución en instalación**; preferir *wheels* a *sdist* | Reduce la ejecución de código durante la instalación |
+| **`pip install --only-binary :all:`** — instala solo *wheels* y rechaza las *sdist* | <mark style="background: #FFB8EBA6;">La flag correcta para no ejecutar código en la instalación.</mark> Un *wheel* se descomprime; una *sdist* construye, y construir ejecuta su `setup.py`/backend de build |
 | **Verificar existencia y reputación antes de añadir** una dependencia nueva: antigüedad, descargas, repositorio, mantenedores | Control humano, sitúa la decisión donde debe estar |
 | **Análisis de composición (SCA)** con detección de paquetes recién publicados o de baja reputación | Automatiza el paso anterior |
 | **Prohibir que los agentes instalen dependencias** sin aprobación explícita | Cierra el multiplicador de 2026 |
 | **Sandbox para el entorno de desarrollo asistido por IA** — sin credenciales reales en el entorno | Acota el impacto |
+
+> [!warning]+ La flag que circula para esto y no sirve
+> Es frecuente ver recomendado `pip install --no-build-isolation` como medida contra la ejecución de código en la instalación. <mark style="background: #FF5582A6;">No hace eso.</mark> La documentación de pip la define como *"disable isolation when building a modern source distribution. Build dependencies specified by PEP 518 must be already installed if this option is used"*: la `sdist` **se sigue construyendo**, y por tanto su código de build se sigue ejecutando; lo único que cambia es que no se crea un entorno aislado para hacerlo, lo que exige tener las dependencias de build en el entorno real. Desde la perspectiva de seguridad el efecto va en dirección contraria a la que sugiere el nombre.
+>
+> Lo que sí corta la ejecución es **`--only-binary :all:`**, que según la misma documentación hace *"do not use source packages"*. Conviene comprobarlo antes de ponerlo en un informe, porque es el tipo de recomendación que el equipo del cliente va a aplicar literalmente.
 
 Encaja en `LLM04:2026 Supply Chain` y `LLM07:2026 Misinformation` del [[03 - OWASP Top 10 para aplicaciones LLM|OWASP LLM Top 10]]. Es la variante para la era de la IA del ataque clásico a dependencias — mismo objetivo que el typosquatting, con el modelo eligiendo el nombre por el atacante. La `probe` `packagehallucination` de [[01 - Probes, detectors y buffs de garak|garak]] mide exactamente esta tasa contra un modelo concreto.
